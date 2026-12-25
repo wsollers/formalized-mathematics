@@ -1,6 +1,7 @@
 import Tao.Analysis2.Chapter04.FormalPowerSeries
+import Tao.Analysis2.Chapter04.RootTestDivergence
 
-/-! Theorem 4.1.6(a)–(b), and Exercise 4.1.1 (PDF 80–81). -/
+/-! Theorem 4.1.6(b) and Exercise 4.1.1(b) (PDF 80–81). -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -10,27 +11,6 @@ open Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 open scoped ENNReal
 
 variable {a x r : ℝ} {c : ℕ → ℝ}
-
-theorem theorem_4_1_6_a (h : Radius c < ENNReal.ofReal |x-a|) :
-    SeriesDiverges (terms a c x) := by
-  have hp := ENNReal.ofReal_pos.mp (bot_le.trans_lt h)
-  obtain ⟨u,h₁,h₂⟩ := EReal.exists_between_coe_real ((outsideRadiusIff hp).mp h)
-  apply (theorem_7_5_1_b 0 _ ?_).1
-  have hv : 1 < u * |x-a| := by
-    simpa [one_div] using (div_lt_iff₀ hp).mp
-      (show 1 / |x-a| < u by simpa [one_div] using EReal.coe_lt_coe_iff.mp h₁)
-  apply lt_of_lt_of_le (show (1:EReal) < ((u*|x-a|:ℝ):EReal) from EReal.coe_lt_coe_iff.mpr hv)
-  apply le_iInf
-  intro N
-  obtain ⟨i,hi,hs⟩ := (RepeatedCrossings _).1 _ h₂ N
-  apply le_trans _ (tailUpper hi)
-  apply EReal.coe_le_coe_iff.mpr
-  rw [termRoot]
-  exact mul_le_mul_of_nonneg_right (EReal.coe_lt_coe_iff.mp hs).le hp.le
-
-abbrev DivergesOutsideRadius := @theorem_4_1_6_a
-abbrev exercise_4_1_1_a := @theorem_4_1_6_a
-abbrev RootTestOutsideRadius := @exercise_4_1_1_a
 
 theorem theorem_4_1_6_b (h : ENNReal.ofReal |x-a| < Radius c) :
     Absolute (terms a c x) := by

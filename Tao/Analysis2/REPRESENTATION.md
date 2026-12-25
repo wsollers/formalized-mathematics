@@ -1004,6 +1004,15 @@ finite q ≥ 0. Every positive-degree root is q, including q = 0.
 Part (b) gives the remaining upper limit +∞. Since the extended
 reciprocal is its own inverse, every radius also occurs.
 
+For Theorem 4.1.6(a), use the root test as in Exercise 4.1.1.
+Outside the radius the distance d = |x−a| is positive. Choose
+a real r between 1/d and the upper limit of the coefficient
+roots. Every tail has a root above r. Multiplication by d
+gives a term root above rd > 1 in every tail. For the divergence
+test itself, a convergent series has terms tending to zero by
+subtraction of successive partial sums. Eventually each term
+then has absolute value below one, making its root at most one.
+
 `terms` has index zero for the constant term. `indexedPowers` uses
 Chapter 3's series notation with term one corresponding to index zero.
 `PowerSeriesSum` uses the ordered sum when it exists, with the fallback
