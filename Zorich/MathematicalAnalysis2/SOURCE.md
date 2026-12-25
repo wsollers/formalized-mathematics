@@ -35,7 +35,7 @@ The scan and its extracts stay outside Git.
 | §10.2.4 Problems and exercises | 77 | 60 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 61–62 |
 | §10.3.2 The general rules for differentiation | 79–80 | 62–63 |
-| §10.3.3 Some examples through the matrix inverse approximation | 80–85 | 63–68 |
+| §10.3.3 Some examples through the exponential series in Example 7 | 80–85 | 63–68 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the matrix inverse approximation
-(printed pp. 1–68, PDF 18:1–85:31). The next passage begins at PDF 85:32.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the exponential series in Example 7
+(printed pp. 1–68, PDF 18:1–85:50). The next passage begins at PDF 85:51.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the matrix inverse approximation | 80–85 | 25 | 0 | 1 | 26 |
-| Cumulative | 18–85 | 715 | 16 | 33 | 764 |
+| §10.3.3 Some examples through the exponential series in Example 7 | 80–85 | 27 | 0 | 1 | 28 |
+| Cumulative | 18–85 | 717 | 16 | 33 | 766 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -720,6 +720,10 @@ and the expansion needed for the differential of inversion.
 [MatrixInverseApproximation](Chapter10/MatrixInverseApproximation.lean)
 specializes the inverse expansion to square matrices and gives the little-o
 meaning of the first approximation.
+
+[OperatorExponential](Chapter10/OperatorExponential.lean) defines (10.37)
+and proves absolute convergence in Example 7 by comparison with the real
+exponential series.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

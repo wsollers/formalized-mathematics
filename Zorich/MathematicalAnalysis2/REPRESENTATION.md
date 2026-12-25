@@ -1926,3 +1926,10 @@ for all sufficiently small h. The two matrix inverse identities identify
 both inverses with their operator counterparts. Transporting (10.33) through
 this isometry gives the error o(h) in the displayed approximation. The final
 sentence points back to the higher terms of (10.36).
+
+PDF 85:32–50. The nth term is scalar multiplication of the nth
+composition power by the reciprocal of n! in the base field. The power
+estimate from (10.35) bounds its norm by ‖A‖ⁿ/n!. The numerical series
+converges, and the operator space is complete by the one-input case of
+§10.2, Proposition 3. These give absolute convergence and identify the
+sum with the definition in (10.37).
