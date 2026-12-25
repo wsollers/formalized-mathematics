@@ -1,5 +1,6 @@
 import Tao.Analysis2.Chapter04.PolynomialAnalyticity
 import Tao.Analysis2.Chapter04.TaylorCoefficients
+import Tao.Analysis2.Chapter04.ScaledGeometric
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-! Exercise 4.2.7 (PDF 85). Differentiate the geometric expansion m times.
@@ -12,24 +13,6 @@ noncomputable section
 open Set Filter Topology Tao.Analysis1.Chapter07
 
 variable {r x : ℝ}
-
-def geometricQuotient (r x : ℝ) := r / (r-x)
-
-theorem exercise_4_2_7_geometric (hr : 0 < r) :
-    Expansion univ (geometricQuotient r) 0 r (fun n => r⁻¹^n) := by
-  apply expansionOfSums hr (subset_univ _)
-  intro x hx
-  have hx' : |x| < r := by simpa using memCentered.mp hx
-  have h : |x/r| < 1 := by rw [abs_div,abs_of_pos hr,div_lt_one hr]; exact hx'
-  have he : terms 0 (fun n => r⁻¹^n) x = fun n => (x/r)^n := by
-    funext n
-    simp [terms,PowerTerm,definition_4_1_1,div_eq_mul_inv,mul_pow,mul_comm]
-  have hs := ((lemma_7_3_3 _).2 h).2
-  rw [show 1-x/r = (r-x)/r by field_simp,one_div,inv_div] at hs
-  rw [he]
-  exact hs
-
-abbrev ScaledGeometricExpansion := @exercise_4_2_7_geometric
 
 theorem geometricDerivative (m : ℕ) (hx : x ∈ centered 0 r) :
     DerivativeOn (centered 0 r) (geometricQuotient r) m x =
