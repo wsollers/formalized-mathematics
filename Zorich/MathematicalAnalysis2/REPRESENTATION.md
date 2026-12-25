@@ -2367,3 +2367,11 @@ agree on U, then at each point in U the same increment equation and
 remainder work for both. Proposition 1 of §10.3 identifies their
 linear parts. This gives the displayed equivalence on PDF 93 for
 any differentiable representative.
+
+PDF 93:25–46. The scalar of A is A(1), and both unit inputs
+in (10.26) give |A(1)|. Divide (10.31) by the nonzero increment
+and use PDF 78:49 for the limit of the remainder ratio to identify
+the derivative coefficient with the ordinary real derivative.
+The two points in (10.52) are x and y = x + δ in U. Apply the
+norm identity to the difference operator and use equality of
+distances in the two continuity conditions.
