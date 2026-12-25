@@ -107,8 +107,7 @@ theorem p354_l100 : IsTopologicalAddGroup sparseGroup ∧ T2Space sparseGroup �
   have few : {i : ℕ × ℝ | (1 : ZMod 2) ≠ 0}.Countable :=
     show (fun _ => 1) ∈ (sparseGroup : Set RowCube) from
       closed.closure_eq ▸ sparseDense (fun _ => 1)
-  obtain ⟨i,miss⟩ := few.exists_notMem
-  exact miss one_ne_zero
+  exact not_countable_univ (few.mono fun _ _ => one_ne_zero)
 abbrev CountableSupportGivesNoncompactCountablyCompactGroup := p354_l100
 
 def sparseTrace : Set boundedRows := Subtype.val ⁻¹' (sparseGroup : Set RowCube)
@@ -131,8 +130,9 @@ theorem p387_l63 : IsTopologicalAddGroup boundedRows ∧ T35Space boundedRows �
     ⟨fun i => if i.1 < k then 1 else 0, k,fun n late => by simp [not_lt.mpr late]⟩
   obtain ⟨f,cluster⟩ := theorem_7_1_2_ii.mp compact steps
   obtain ⟨n,tail⟩ := f.property
-  obtain ⟨r,miss⟩ := (tail n le_rfl).exists_notMem
-  have zero : f.val (n,r) = 0 := not_not.mp miss
+  obtain ⟨r,zero⟩ : ∃ r, f.val (n,r) = 0 := by
+    by_contra! nonzero
+    exact not_countable_univ ((tail n le_rfl).mono fun r _ => nonzero r)
   have test : Continuous (fun g : boundedRows => g.val (n,r)) :=
     (continuous_apply _).comp continuous_subtype_val
   have near := (isOpen_discrete ({0} : Set (ZMod 2)) |>.preimage test).mem_nhds
