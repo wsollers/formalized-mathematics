@@ -1984,3 +1984,11 @@ PDF 86:28–33. The star in (10.40) denotes the real matrix transpose
 and E denotes the identity matrix. Membership in SO(3) gives orthogonality
 at each t, which immediately yields O(t)O(t)ᵀ = E. This uses neither
 the determinant condition nor differentiability of the path.
+
+PDF 86:34–38. Verify bilinearity of matrix multiplication by holding
+each factor fixed in turn. Example 5 then gives the two terms of the product
+rule in their original order. Transposition is continuous linear, so by
+Example 3 it commutes with taking the time derivative. Use Example 4 for
+the pair of factors (O, Oᵀ) and apply the chain rule to matrix multiplication.
+Since (10.40) makes this product constant, Example 1 gives zero on the
+right. Evaluation at unit time increment yields the displayed identity.

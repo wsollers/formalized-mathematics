@@ -177,3 +177,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ExponentialDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.CommutingExponentialIncrement
 import Zorich.MathematicalAnalysis2.Chapter10.ScalarExponentialExpansion
 import Zorich.MathematicalAnalysis2.Chapter10.MovingFrame
+import Zorich.MathematicalAnalysis2.Chapter10.DifferentiatedOrthogonality
