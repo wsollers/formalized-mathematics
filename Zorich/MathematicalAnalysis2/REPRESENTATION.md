@@ -2103,3 +2103,15 @@ proves the formula for every cutoff at least its degree. The exponential
 is a linear operator equal to the substitution P(X+a), represented by
 `Polynomial.taylor a`. The original, obstruction and correction have
 separate inventory entries.
+
+PDF 88:51–55. The scan gives 1 ≤ i ≤ n and eᵢ = Xⁿ⁻ⁱ/(n−i)!.
+Exact degree n excludes zero. Even the space of degree at most n
+requires n+1 basis vectors. Keep the printed vectors on the space of
+degree less than n. For degree at most n, prepend Xⁿ/n! by using n+1
+in the same theorem. Reverse the monomial basis and scale each vector
+by the reciprocal of its degree factorial. In the column convention,
+differentiation carries each vector to the next and the constant to
+zero. For translation, use the substitution from part (b) and expand
+(X+a)ᵐ/m!. The coordinate of degree p ≤ m is aᵐ⁻ᵖ/(m−p)!, after
+multiplying the ordinary coefficient by p!. This gives the stated
+lower triangular matrices.
