@@ -38,30 +38,6 @@ theorem positiveEndpoints (b : ℕ → ℝ) :
     rw [signed,add_comm (1:ℤ),← Nat.cast_one (R := ℤ),← Nat.cast_add,zpow_natCast,mul_comm]
   simp [hs]
 
-theorem reflectCoefficients (c : ℕ → ℝ) :
-    Radius (fun n => c n * (-1)^n) = Radius c ∧
-    ∀ x, atUnitRadius (fun n => c n * (-1)^n) x ↔ atUnitRadius c (-x) := by
-  constructor
-  · have he : coefficientRoots (fun n => c n * (-1)^n) = coefficientRoots c := by
-      funext i
-      rw [coefficientRootAt,coefficientRootAt,abs_mul,abs_pow]
-      simp
-    exact congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he
-  · intro x
-    have he : terms 0 (fun n => c n * (-1)^n) x = terms 0 c (-x) := by
-      funext i
-      simp [terms,PowerTerm,definition_4_1_1,mul_assoc,← mul_pow]
-    rw [atUnitRadius,he]
-    rfl
-
-theorem exercise_4_1_2_c :
-    ∃ c, Radius c = 1 ∧ atUnitRadius c 1 ∧ ¬ atUnitRadius c (-1) := by
-  obtain ⟨c,hc,hr,hl⟩ := exercise_4_1_2_b
-  exact ⟨_,(reflectCoefficients c).1.trans hc,((reflectCoefficients c).2 1).mpr hl,
-    fun h => hr (by simpa using ((reflectCoefficients c).2 (-1)).mp h)⟩
-
-abbrev OnlyRightEndpointConverges := exercise_4_1_2_c
-
 theorem exercise_4_1_2_d :
     ∃ c, Radius c = 1 ∧ atUnitRadius c 1 ∧ atUnitRadius c (-1) := by
   obtain ⟨hp,_,hL,hc⟩ := exercise_7_5_3_convergent

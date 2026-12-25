@@ -1113,6 +1113,11 @@ multiply an alternating tail by its first sign. Induction on the
 length puts the result between zero and the first magnitude.
 Those magnitudes tend to zero, so completeness gives a limit.
 
+For part (c), multiply the nth coefficient by (−1)ⁿ. This leaves
+its absolute value and hence the radius unchanged. At x every
+term becomes the original term at −x, exchanging the two
+endpoint conclusions of part (b).
+
 In the other examples changing the constant coefficient leaves both convergence
 tests unchanged. The four patterns use geometric, harmonic, reflected
 harmonic and reciprocal-square coefficients.

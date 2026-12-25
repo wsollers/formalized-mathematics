@@ -348,6 +348,8 @@ predicate and coefficient roots give a geometric example that
 diverges at both endpoints. Part (b) (`exercise_4_1_2_b`)
 uses harmonic blocks, the alternating tail bound and completeness
 of the reals to get convergence only at the left endpoint.
+Part (c) (`exercise_4_1_2_c`) reflects that example in the
+same module to get convergence only at the right endpoint.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

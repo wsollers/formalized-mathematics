@@ -1,7 +1,8 @@
 import Tao.Analysis2.Chapter04.GeometricEndpoints
 
-/-! Exercise 4.1.2(b) (PDF 81). Give degree n > 0 the coefficient 1/n.
-Compare harmonic blocks at 1 and bound alternating tails at −1. -/
+/-! Exercise 4.1.2(b,c) (PDF 81). Give degree n > 0 the coefficient 1/n.
+Compare harmonic blocks at 1 and bound alternating tails at −1. Reflect
+the series to obtain the reverse endpoint behavior. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -111,6 +112,34 @@ theorem exercise_4_1_2_b :
     simpa [one_div] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
 abbrev OnlyLeftEndpointConverges := exercise_4_1_2_b
+
+/-- Reflection preserves the coefficient magnitudes and exchanges the
+two endpoints. In fact the reflected terms at x equal the old terms at −x. -/
+theorem reflectCoefficients (c : ℕ → ℝ) :
+    Radius (fun n => c n * (-1)^n) = Radius c ∧
+    ∀ x, atUnitRadius (fun n => c n * (-1)^n) x ↔ atUnitRadius c (-x) := by
+  constructor
+  · have sameRoots : coefficientRoots (fun n => c n * (-1)^n) = coefficientRoots c := by
+      funext i
+      rw [coefficientRootAt, coefficientRootAt, abs_mul, abs_pow]
+      simp
+    exact congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) sameRoots
+  · intro x
+    have reflected : terms 0 (fun n => c n * (-1)^n) x = terms 0 c (-x) := by
+      funext i
+      simp [terms, PowerTerm, definition_4_1_1, mul_assoc, ← mul_pow]
+    unfold atUnitRadius
+    rw [reflected]
+
+theorem exercise_4_1_2_c :
+    ∃ c, Radius c = 1 ∧ atUnitRadius c 1 ∧ ¬ atUnitRadius c (-1) := by
+  obtain ⟨c, radius, divergesRight, convergesLeft⟩ := exercise_4_1_2_b
+  obtain ⟨unchanged, reflected⟩ := reflectCoefficients c
+  refine ⟨fun n => c n * (-1)^n, unchanged.trans radius, (reflected 1).mpr convergesLeft, ?_⟩
+  intro converges
+  exact divergesRight (by simpa using (reflected (-1)).mp converges)
+
+abbrev OnlyRightEndpointConverges := exercise_4_1_2_c
 
 end
 
