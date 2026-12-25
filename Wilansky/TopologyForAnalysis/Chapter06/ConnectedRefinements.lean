@@ -50,23 +50,26 @@ theorem problem_6_7_205_cut (x : Angles) : (ShiftIntegerAngles x).val < 0 ↔ x.
   exact ⟨le_of_lt,fun weak => lt_of_le_of_ne weak different⟩
 abbrev ShiftOpensClosedHalf := problem_6_7_205_cut
 
+private theorem transportedProperties {X Y : Type*} [TopologicalSpace Y] [ConnectedSpace Y]
+    [CompactSpace Y] [MetrizableSpace Y] (e : X ≃ Y) :
+    letI := e.topologicalSpace
+    ConnectedSpace X ∧ CompactSpace X ∧ MetrizableSpace X := by
+  letI := e.topologicalSpace
+  let homeo := e.homeomorph
+  exact ⟨homeo.connectedSpace_iff.mpr inferInstance,homeo.symm.compactSpace,
+    homeo.isEmbedding.metrizableSpace⟩
+
 theorem problem_6_7_118 :
     ∃ t u : TopologicalSpace Angles,
       (@ConnectedSpace Angles t ∧ @CompactSpace Angles t ∧ @MetrizableSpace Angles t) ∧
       (@ConnectedSpace Angles u ∧ @CompactSpace Angles u ∧ @MetrizableSpace Angles u) ∧
       ¬ @PreconnectedSpace Angles (t ⊓ u) := by
-  let t := (inferInstance : TopologicalSpace Angles)
-  let u := induced ShiftIntegerAngles t
   haveI : ConnectedSpace Angles :=
     isConnected_iff_connectedSpace.mp (isConnected_Icc (show -(π/2) ≤ π/2 by linarith [pi_pos]))
-  have homeo : @Homeomorph Angles Angles u t := ShiftIntegerAngles.homeomorph
-  have connected : @ConnectedSpace Angles u := by
-    apply connectedSpace_iff_univ.mpr
-    rw [← homeo.symm.surjective.range_eq]
-    exact isConnected_range homeo.symm.continuous
-  refine ⟨t,u,⟨inferInstance,inferInstance,inferInstance⟩,
-    ⟨connected,homeo.symm.compactSpace,homeo.isEmbedding.metrizableSpace⟩,?_⟩
-  apply problem_6_7_117 (S := {x : Angles | x.val ≤ 0})
+  refine ⟨inferInstance,ShiftIntegerAngles.topologicalSpace,⟨inferInstance,inferInstance,inferInstance⟩,
+    transportedProperties ShiftIntegerAngles,?_⟩
+  refine problem_6_7_117 (t := inferInstance) (u := ShiftIntegerAngles.topologicalSpace)
+    (S := {x : Angles | x.val ≤ 0}) ?_ ?_ ?_ ?_
   · exact ⟨angle 0,by simp [angle]⟩
   · intro full
     have member : angle 1 ∈ {x : Angles | x.val ≤ 0} := by rw [full]; trivial
