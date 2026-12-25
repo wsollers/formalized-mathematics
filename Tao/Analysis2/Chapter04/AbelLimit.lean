@@ -29,4 +29,27 @@ theorem p087_l60 (hd : NumericalSeriesSumsTo d D) :
 
 abbrev NormalizedAbelLimit := @p087_l60
 
+/-- On PDF 87 the right endpoint uses q = R. With q = −R the same
+substitution incorporates the reflection of the coefficients. -/
+theorem p087_l57 {q : ℝ} (hq : q ≠ 0) (a x : ℝ) (c : ℕ → ℝ) :
+    terms 0 (fun n => c n * q^n) ((x-a)/q) = terms a c x := by
+  funext n
+  unfold terms PowerTerm definition_4_1_1
+  rw [sub_zero, mul_assoc, ← mul_pow, mul_div_cancel₀ _ hq]
+
+abbrev RescalePowerSeriesTerms := @p087_l57
+
+lemma reflectedAbelCoefficients (c : ℕ → ℝ) (R : ℝ) :
+    (fun n => c n * (-R)^n) = fun n => ((-1)^n * c n) * R^n := by
+  funext n
+  rw [neg_pow]
+  ring
+
+/-- Equal term sequences have the same ordered sum. -/
+lemma rescalePowerSeriesValue {q : ℝ} (hq : q ≠ 0) (a x : ℝ) (c : ℕ → ℝ) :
+    PowerSeriesSum 0 (fun n => c n * q^n) ((x-a)/q) = PowerSeriesSum a c x := by
+  classical
+  exact congrArg (fun u => if h : Chapter03.NumericalSeriesConverges u then h.choose else 0)
+    (p087_l57 hq a x c)
+
 end Tao.Analysis2.Chapter04

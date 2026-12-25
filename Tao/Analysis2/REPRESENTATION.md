@@ -1321,7 +1321,10 @@ give the area of Fg as the boundary difference minus the area of fG.
 Take limits of the boundary term and the given integral as x tends
 to infinity. The endpoint proof keeps the original order of the series,
 so it also applies to conditionally convergent boundary values. Signed
-rescaling by R or −R implements the two endpoint substitutions.
+rescaling by q = R or q = −R implements the two endpoint
+substitutions. For dₙ = cₙqⁿ and y = (x−a)/q, the identity
+q y = x−a gives dₙyⁿ = cₙ(x−a)ⁿ term by term. Thus the ordered
+sum is unchanged. In the second case dₙ = ((−1)ⁿcₙ)Rⁿ.
 For the normalized series subtract D from the sum over 0 ≤ n < N.
 This gives S₀ = −D. The partial sums tend to D, so Sₙ tends to zero.
 Adding the next summand yields dₙ = Sₙ₊₁ − Sₙ.

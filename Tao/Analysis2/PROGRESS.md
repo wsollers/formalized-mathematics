@@ -447,6 +447,8 @@ to be zero (`p089_l20_limsup`). As on PDF 88, the nonnegative
 error itself then tends to zero (`p089_l20`). Squeezing the
 distance to D gives the normalized endpoint limit (`p087_l60`)
 without requiring absolute convergence at one.
+The substitution in `p087_l57` preserves each term and the
+ordered sum. With the negative sign it reflects the coefficients.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

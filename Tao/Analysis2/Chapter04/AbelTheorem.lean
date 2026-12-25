@@ -14,14 +14,6 @@ open scoped Classical
 
 variable {c : ℕ → ℝ} {a R q L : ℝ}
 
-theorem p087_l57 (hq : q ≠ 0) (a x : ℝ) (c : ℕ → ℝ) :
-    terms 0 (fun n => c n * q^n) ((x-a)/q) = terms a c x := by
-  funext n
-  unfold terms PowerTerm definition_4_1_1
-  rw [sub_zero,mul_assoc,← mul_pow,mul_div_cancel₀ _ hq]
-
-abbrev RescalePowerSeriesTerms := @p087_l57
-
 theorem abelEndpoint (hR : 0 < R) (hq : |q| = R)
     (h : SumsTo (fun n => c n*q^n) L) :
     Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a+q)) (𝓝 L) := by
@@ -37,8 +29,7 @@ theorem abelEndpoint (hR : 0 < R) (hq : |q| = R)
       exact memCentered.mp hx
   apply ((p087_l60 h).comp ht).congr
   intro x
-  exact congrArg (fun s => if H : SeriesConverges s then SeriesValue _ H else 0)
-    (p087_l57 hn a x c)
+  exact rescalePowerSeriesValue hn a x c
 
 theorem theorem_4_3_1_right (hR : 0 < R) (h : SumsTo (fun n => c n*R^n) L) :
     Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a+R)) (𝓝 L) :=
