@@ -135,3 +135,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.LargestEigenvalue
 import Zorich.MathematicalAnalysis2.Chapter10.InverseEigenvalue
 import Zorich.MathematicalAnalysis2.Chapter10.MatrixNormEstimates
 import Zorich.MathematicalAnalysis2.Chapter10.OrthonormalMatrixBounds
+import Zorich.MathematicalAnalysis2.Chapter10.PolynomialDifferentiation

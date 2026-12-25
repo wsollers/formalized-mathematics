@@ -1666,3 +1666,12 @@ Formula (10.27) then bounds the row length by the operator norm. For a unit inpu
 (10.16) bounds the square of each output coordinate by the corresponding squared
 row length. Sum and apply (10.26). Finally, summing the squared row bounds gives
 the last estimate. Positive dimension is implicit in the printed maximum.
+
+PDF 77:38–46. Keep the original real polynomial vector space. Map a polynomial to
+its restriction to the unit interval in L². Equality almost everywhere gives
+equality of the continuous restrictions and hence polynomial equality. The induced
+norm is the printed square root of the integral of the square. All integrands here
+are continuous. To test differentiation, use the powers from the endpoint example
+on PDF 70:34–41. Their squared lengths are `1/(2n+1)`. Passing from `xⁿ⁺¹` to
+`(n+1)xⁿ` increases length by a factor at least `n+1`, precluding a finite norm
+in Proposition 1. The polynomial norm instances are local to the proof.
