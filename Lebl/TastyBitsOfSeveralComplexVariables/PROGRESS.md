@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 339 modules and the book aggregate is
+The build target for all 340 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 101 source records
+[issue register](coverage/issues.json) tracks the 100 source records
 that remain open.
 
 ## Source inventory
@@ -21,14 +21,14 @@ counts each source item once, excluding helpers and aliases.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
-| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 117 | 2 | 5 |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 118 | 2 | 4 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1842** | **105** | **101** |
+| **Total** | **371 of 371 exercise headings** | **1843** | **105** | **100** |
 
 ## Chapter00
 
@@ -1554,6 +1554,15 @@ boundary trace and all interior derivatives unchanged. The regular
 field now gives the same integral on the boundary as the bulk
 term, with no inner sphere.
 
+[The higher-dimensional example](Chapter05/ThinBoxes.lean) on p. 161
+(`p161_l60`) has a supplied construction. The footnote cites Wiegerinck
+and the text gives no proof. In every dimension at least two, a countable
+family of sheared polydiscs covers a dense family of complex lines and
+has summable volume. On each line, the estimate from the proof of
+Lemma 5.2.1 grows more slowly than the disc radius. Schwarz's lemma
+forces constancy along the line. Continuity then gives constancy on
+the whole domain. Finite volume makes the constant one a basis.
+
 [Exercise 5.2.3(b)](Chapter05/Puncture.lean) on p. 161
 (`exercise_5_2_3_b`) has a supplied proof of removal across a
 holomorphic zero set. Parallel transverse discs have compactly
@@ -1565,7 +1574,7 @@ Theorem 1.6.1 now gives a holomorphic extension. A second application
 of Fubini shows that the zero set has volume zero, so the extension
 preserves the norm.
 
-Two dimension assertions remain open. General smooth-boundary
+The planar dimension dichotomy remains open. General smooth-boundary
 measure and Dirichlet theory are missing. The general Szegő expansion
 requires continuity of the supplied densities. The ball evaluation
 argument does not assume them.

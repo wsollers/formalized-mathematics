@@ -742,6 +742,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `euclid_volume` compares Gaussians to fix the Haar scalar. The Bergman
   subspace lives in `Lp ℂ 2`; evaluations use the unique holomorphic
   representative on an open set, not an arbitrary a.e. representative.
+- In the example on p. 161, `ThinBoxes.region` is the union of the
+  images of polydiscs under complex shears with determinant one.
+  Before doubling, the first two radii are 4ᵏ and 2⁻ʲ⁻ᵏ/4ᵏ, and the
+  others are one. The index j selects a line through the origin from
+  a countable family with dense slopes. The index k exhausts that line
+  while allowing a summable bound for volume. The conclusion asserts
+  both module finiteness and complex dimension one.
 - In Exercise 5.2.3(b), `regularSet U g` is the complement in `U` of
   the zero set of the nontrivial holomorphic function `g`. The extension
   agrees pointwise there and preserves the Bergman norm. Transverse

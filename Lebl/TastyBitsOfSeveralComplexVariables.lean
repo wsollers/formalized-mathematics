@@ -187,6 +187,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Series
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Reproducing
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Joint
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Dimensions
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.ThinBoxes
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Dilation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.ChangeOfVariables
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Disc
