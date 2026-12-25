@@ -41,14 +41,14 @@ theorem problem_8_1_109_b (f : X → ℝ) :
   rw [continuousAt_infty]
   constructor
   · intro cont m
-    obtain ⟨K,closed,compact,avoids⟩ := cont _
-      ((isOpen_compl_image_coe.mpr ⟨Metric.isClosed_closedBall,isCompact_closedBall (0 : ℝ) m⟩)
-        .mem_nhds infty_notMem_image_coe)
+    have opened := isOpen_compl_image_coe.mpr
+      ⟨Metric.isClosed_closedBall,isCompact_closedBall (0 : ℝ) m⟩
+    obtain ⟨K,closed,compact,avoids⟩ := cont _ (opened.mem_nhds infty_notMem_image_coe)
     refine ⟨K,closed,compact,fun x small => ?_⟩
     by_contra missing
     apply avoids missing
-    exact ⟨f x,by simpa [Metric.mem_closedBall,Real.dist_eq] using
-      le_of_lt (show |f x| < m from small),rfl⟩
+    refine ⟨f x,?_,rfl⟩
+    simpa [Metric.mem_closedBall,Real.dist_eq] using le_of_lt (show |f x| < m from small)
   · intro escapes N near
     obtain ⟨L,⟨_,compact⟩,inside⟩ := hasBasis_nhds_infty.mem_iff.mp near
     obtain ⟨r,bound⟩ := compact.isBounded.subset_closedBall (0 : ℝ)
