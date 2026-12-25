@@ -2083,3 +2083,11 @@ as each partial differential. Along (t,t) for nonzero t the function is
 one. Continuity at the origin would give zero as a second limit along
 that same diagonal. By PDF 79:24–26 this discontinuity rules out
 differentiability. Only results proved in this volume are used.
+
+PDF 88:40–45. Supply the finite version of the calculation in (10.35).
+Use the given nilpotence exponent k, with no minimality requirement.
+Splitting the sum from degree zero through k first at its last term and
+then at its first shows that the sum through degree k − 1 minus its
+one-step shift is E. Multiplication on either side by E − A gives this
+difference. The candidate inverse is a finite sum of continuous linear
+operators, so no completeness or norm restriction is needed.

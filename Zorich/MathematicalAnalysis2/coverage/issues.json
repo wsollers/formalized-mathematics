@@ -172,6 +172,7 @@
     {"id":"p087_l28","pdf":[87,87],"printed":["70","70"],"lines":[28,28],"reason":"Subsection heading for partial derivatives."},
     {"id":"p087_l50","pdf":[87,87],"printed":["70","70"],"lines":[50,55],"reason":"The text layer places the left side of the angular velocity matrix at the end of this page. It is part of the display already covered by p087_l03."},
     {"id":"p088_l01","pdf":[88,88],"printed":["71","71"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p088_l12","pdf":[88,88],"printed":["71","71"],"lines":[12,16],"reason":"Transition from real functions to Proposition 3, with a pointer to Example 9 of §9.2 on the product topology."}
+    {"id":"p088_l12","pdf":[88,88],"printed":["71","71"],"lines":[12,16],"reason":"Transition from real functions to Proposition 3, with a pointer to Example 9 of §9.2 on the product topology."},
+    {"id":"p088_l39","pdf":[88,88],"printed":["71","71"],"lines":[39,39],"reason":"Subsection heading for the problems and exercises."}
   ]
 }
