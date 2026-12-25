@@ -1550,6 +1550,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   form in each parametrization by the weight at the image point.
   `FaceStokes.interiorSum` integrates the derivatives of these pieces
   and `FaceStokes.faceSum` adds their signed face integrals.
+- `Intrinsic.HasTopIntegral` uses any finite decomposition of a top
+  form into smooth intrinsic forms supported compactly within oriented
+  charts. Each summand integrates the coefficient on the ordered
+  parameter axes. For a compact manifold, a common smooth partition
+  compares these values across all decompositions and compatible
+  oriented atlases. This construction only needs finite sums.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient

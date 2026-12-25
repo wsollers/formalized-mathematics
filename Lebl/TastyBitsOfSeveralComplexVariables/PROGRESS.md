@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 402 modules and the book aggregate is
+The build target for all 403 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 157 | 3 | 10 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 158 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1892** | **107** | **80** |
+| **Total** | **371 of 371 exercise headings** | **1893** | **107** | **80** |
 
 ## Chapter00
 
@@ -2903,9 +2903,17 @@ Each differential has the same support bound. Their sum is the
 differential of the original form. Both sums of local integrals
 agree by the single-chart result.
 
-**Open:** For Theorem C.6 these two sums still need to be identified
-with the oriented integral on the manifold and the induced integral
-on its boundary, independently of the partition. The comparison between
+The [intrinsic integral](AppendixC/TopIntegral.lean)
+(`p224_l03_atlas`) of a top form on a compact oriented manifold is
+independent of the finite decomposition into chart pieces and the
+compatible oriented atlas. The supplied proof uses the determinant
+of the transition derivative and a common partition of unity.
+`interiorSumIntegral` identifies the sum of the differentiated
+pieces with the integral of the exterior derivative.
+
+**Open:** For Theorem C.6 the signed face sum still needs to be
+identified with the integral on the induced oriented boundary,
+including the endpoint convention. The comparison between
 real de Rham cohomology and singular cohomology remains open in
 positive degrees (`p223_l58`).
 Separate records distinguish the printed domain, orientation, dimension
