@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 386 modules and the book aggregate is
+The build target for all 387 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 84 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 141 | 3 | 14 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 142 | 3 | 14 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1876** | **107** | **84** |
+| **Total** | **371 of 371 exercise headings** | **1877** | **107** | **84** |
 
 ## Chapter00
 
@@ -2737,6 +2737,17 @@ require summability of the integrals of the absolute values.
 The coefficient in the example fails global absolute integrability,
 so it gives no objection to a reading with that additional condition.
 The unqualified statement `p218_l37` remains open.
+
+The supplied [curve criterion](AppendixC/CurveDirections.lean)
+(`p218_l38_direction`) reduces orientability on p. 218 to a continuous
+choice of unit tangent direction. In dimension one the determinant
+of the transition derivative relates the velocities in the two
+parameters. Normalize the velocity in each oriented chart. These
+directions agree on overlaps and give a continuous field. Conversely,
+given such a field, reflect the parameter when necessary, exchanging
+the initial and terminal rays. Continuity keeps the chosen direction
+on a smaller neighborhood. Constructing a global choice for every
+curve is still needed for `p218_l38`.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.

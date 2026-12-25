@@ -1455,6 +1455,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   restrictions, then applies the comparison sign to one coordinate
   to obtain an outward-first atlas. For curves,
   `ConsistentEndpointSigns` compares the incident rays locally.
+- `Curve.follows` tests the chosen field against the two possible
+  normalized velocities of each curve patch. The norm is the
+  ambient coordinate norm. Only continuity on the embedded set is
+  required. The patch restriction uses an open ambient window and
+  the interior of its preimage in the full parameter line.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.
