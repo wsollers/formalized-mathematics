@@ -2330,3 +2330,11 @@ supremum is immediate for distinct endpoints. Finally use the
 subintervals [t,1−t] and their common bound by the open segment
 supremum. Continuity of the mapping and of the norm gives (10.46)
 as t decreases to zero.
+
+PDF 92:12–37. The mapping g(y) = f(y) − A(y − x) restricts to
+Zorich’s F(t) = f(x + th) − A(th). Its increment at y has the
+linear part f′(y) − A and the same remainder as f in (10.31).
+Apply the segment version of Theorem 1 to g. This incorporates
+the bound for the linear part on h and the supremum over the real
+parameter in the printed proof. The endpoint difference simplifies
+to f(x + h) − f(x) − Ah.
