@@ -366,6 +366,16 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   `PerfectQuotient.fill` shows every cycle is a sum of these boundaries.
   No planar winding number is assigned outside the plane.
 
+- Remark 6.3.3 (printed and PDF p. 158, lines 34–35) uses
+  `SmoothBoundary.GraphAt`. In the coordinates `p + c * z` with
+  nonzero complex scale, the domain locally lies strictly above a
+  smooth graph through the origin. For each positive integer N the
+  supplied `p158_l34_flatten` gives a smooth map F tracing this graph
+  on the real axis. Its differential at zero is complex multiplication
+  by a nonzero number. Near zero, Dbar F is a smooth multiple of
+  (Im z)^N and the absolute vertical gap from the graph at Re F(z)
+  is at least |Im z| / 2. This step concerns the coordinates only.
+
 - Remark 6.3.3 (printed and PDF p. 158, lines 35–37) uses
   `AnalyticBoundary.GraphAt`. After translation and a nonzero complex
   scaling the domain is locally the strict epigraph of a real analytic

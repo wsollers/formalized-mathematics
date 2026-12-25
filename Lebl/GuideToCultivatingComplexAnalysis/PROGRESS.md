@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 249 modules and the book aggregate is
+The build target for all 250 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -22,7 +22,7 @@ results of proof checking.
 | Chapter 3, Line Integrals and Rudimentary Cauchy Theorems | 52–90 | 97 | 266 | 15 | 1 | 282 |
 | Chapter 4, The Logarithm and Cauchy | 91–121 | 52 | 194 | 6 | 2 | 202 |
 | Chapter 5, Counting Zeros and Singularities | 122–147 | 76 | 205 | 8 | 4 | 217 |
-| Chapter 6, Montel and Riemann | 148–164 | 39 | 123 | 13 | 3 | 139 |
+| Chapter 6, Montel and Riemann | 148–164 | 39 | 124 | 13 | 3 | 140 |
 | Chapter 7, Harmonic Functions | 165–194 | 65 | 199 | 13 | 3 | 215 |
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
@@ -30,7 +30,7 @@ results of proof checking.
 | Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1773 | 503 | 37 | 2313 |
+| Cumulative | 6–294 | 607 | 1774 | 503 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -250,6 +250,15 @@ second term's integral by π/c. The first tends to zero for fixed c.
 Yet every chord costs at least 1/2 by integration up to the first
 crossing of the circle of radius r/2. Fubini gives a contradiction.
 Compactness now gives a unique limit and a continuous extension.
+
+For the smooth case of Remark 6.3.3, Lebl refers the reader to more
+advanced literature. The supplied step `p158_l34_flatten` takes a finite
+Taylor polynomial of the boundary parametrization in the imaginary
+direction. In its conjugate-linear derivative all but the last term
+cancel. The normal derivative of the signed graph height at the origin
+is one plus the square of the slope. Comparing each point to its real
+projection shows that the upper side maps into the domain. The smooth
+extension of the Riemann map itself remains open.
 
 For the real analytic case of Remark 6.3.3 (`remark_6_3_3_analytic`),
 Lebl refers the reader to more advanced literature. This supplied proof
