@@ -2257,3 +2257,12 @@ By part (c) the associated matrix is O(O⁻¹Ȯ)O⁻¹ = ȮO⁻¹. Apply the
 corrected spatial velocity formula in part (e) and compare the
 velocity at each point with that in part (f) at time zero. This
 gives both the vector and the tangential speed of Example 8.
+
+PDF 90:5–7. For the oriented orthonormal frames of part (c), changing
+the fixed frame replaces O by PO for constant P in SO(3). Differentiate
+to obtain P Ȯ. Thus the spatial angular matrix changes by conjugation
+by P. Part (c) gives the new components Pω of the same geometric vector.
+
+For a fixed frame of opposite orientation, the right-handed coordinate
+rule yields −Pω. The matrix −P lies in SO(3) and induces the same
+conjugation as P, which proves this axial vector sign rule.
