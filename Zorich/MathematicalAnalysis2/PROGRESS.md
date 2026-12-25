@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the inversion map in Example 6
-(printed pp. 1–66, PDF 18:1–83:58). The next passage begins at PDF 84:1.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the norm estimate for Proposition 2
+(printed pp. 1–67, PDF 18:1–84:2). The next passage begins at PDF 84:3.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the inversion map in Example 6 | 80–83 | 17 | 0 | 1 | 18 |
-| Cumulative | 18–83 | 707 | 16 | 33 | 756 |
+| §10.3.3 Some examples through the norm estimate for Proposition 2 | 80–84 | 18 | 0 | 1 | 19 |
+| Cumulative | 18–84 | 708 | 16 | 33 | 757 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -694,6 +694,10 @@ Example 5(e) for any fixed basis by expanding one row at a time.
 [OperatorInversion](Chapter10/OperatorInversion.lean) defines the inversion
 mapping in Example 6 on the stated domain and verifies the inverse identities
 and uniqueness. The differentiation argument follows Proposition 2.
+
+[InversePerturbationBound](Chapter10/InversePerturbationBound.lean)
+proves the norm estimate on PDF 84:17–20 as a prerequisite for Proposition 2.
+The proposition itself and its intervening formulas remain to be proved.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

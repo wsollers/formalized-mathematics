@@ -1870,3 +1870,11 @@ takes value zero outside U for use with (10.31), which evaluates the map
 only on its domain. If B is another inverse, applying the chosen inverse
 to A(B y) = y proves agreement at every y. No completeness assumption is
 needed for this definition.
+
+PDF 84:3–6 and 17–20. Before applying the composition inequality, compare
+the norm of a bundled operator with the continuous linear norm of §10.2.
+The estimate (10.28) bounds the operator norm from above and each ratio
+in (10.26) gives the reverse comparison upon taking the supremum. Hence
+the supplement to §10.2, Proposition 2, applies to A⁻¹ and h in this notation.
+The strict radius condition ensures positivity of the inverse norm, so
+q = ‖A⁻¹‖ ‖h‖ is strictly below one and bounds the norm of Δ = −A⁻¹h.
