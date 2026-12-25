@@ -205,3 +205,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.RotatedAngularVelocity
 import Zorich.MathematicalAnalysis2.Chapter10.BodyAngularVelocity
 import Zorich.MathematicalAnalysis2.Chapter10.BodyAndSpatialVelocity
 import Zorich.MathematicalAnalysis2.Chapter10.RightHandedRotation
+import Zorich.MathematicalAnalysis2.Chapter10.InstantaneousTopRotation

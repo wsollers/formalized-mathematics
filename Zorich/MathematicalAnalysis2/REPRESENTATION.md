@@ -2250,3 +2250,10 @@ time gives the negative perpendicular component. This identifies the
 time derivative of the sine and cosine terms with ω × r(t). Convert
 this derivative into the linear part of (10.31) as in part (d).
 If ω = 0 the same position formula gives the constant path.
+
+PDF 90:3–4. By part (d) read the three angular coordinates of
+O⁻¹Ȯ. Send the resulting body vector into the spatial frame by O.
+By part (c) the associated matrix is O(O⁻¹Ȯ)O⁻¹ = ȮO⁻¹. Apply the
+corrected spatial velocity formula in part (e) and compare the
+velocity at each point with that in part (f) at time zero. This
+gives both the vector and the tangential speed of Example 8.

@@ -180,6 +180,7 @@
     {"id":"p088_l39","pdf":[88,88],"printed":["71","71"],"lines":[39,39],"reason":"Subsection heading for the problems and exercises."},
     {"id":"p089_l01","pdf":[89,89],"printed":["72","72"],"lines":[1,2],"reason":"Running head."},
     {"id":"p089_l20","pdf":[89,89],"printed":["72","72"],"lines":[20,22],"reason":"After the Jacobi identity, a motivation for studying the exponential in relation to Lie groups and algebras and a pointer to Problem 1."},
-    {"id":"p089_l57","pdf":[89,89],"printed":["72","72"],"lines":[57,58],"reason":"Footnote 2 refers to Problem 8 of §15.2 for the precise definition of a Lie group, as noted at p089_l16."}
+    {"id":"p089_l57","pdf":[89,89],"printed":["72","72"],"lines":[57,58],"reason":"Footnote 2 refers to Problem 8 of §15.2 for the precise definition of a Lie group, as noted at p089_l16."},
+    {"id":"p090_l01","pdf":[90,90],"printed":["73","73"],"lines":[1,2],"reason":"Running head."}
   ]
 }
