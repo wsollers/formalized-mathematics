@@ -2137,3 +2137,9 @@ Supply the proof of invertibility by applying the product argument
 of part (b) to A and −A in each order. Both products equal the
 exponential of zero. These two identities give the continuous inverse
 in the sense of Example 6.
+
+PDF 88:62–66. The parameter t in φ_A(t) = exp(tA) is real even when
+the Banach space X is complex. Embed t into the field of X and use
+continuity of scalar multiplication. The differentiability established
+in Example 7 implies continuity of the exponential on the whole
+operator space, hence also along this line.

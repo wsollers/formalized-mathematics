@@ -191,3 +191,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.PolynomialOperatorMatrices
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialConjugation
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialOfSum
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialInverse
+import Zorich.MathematicalAnalysis2.Chapter10.ExponentialPath
