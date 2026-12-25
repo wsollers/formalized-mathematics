@@ -199,6 +199,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Poisson
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.HarmonicMeasure
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.SurfaceDomination
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Dirichlet
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.SzegoExpansion
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.BallPolynomials
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Orthogonality
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Moments

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 345 modules and the book aggregate is
+The build target for all 346 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 97 source records
+[issue register](coverage/issues.json) tracks the 96 source records
 that remain open.
 
 ## Source inventory
@@ -21,14 +21,14 @@ counts each source item once, excluding helpers and aliases.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
-| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 121 | 2 | 1 |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1846** | **105** | **97** |
+| **Total** | **371 of 371 exercise headings** | **1847** | **105** | **96** |
 
 ## Chapter00
 
@@ -1629,11 +1629,22 @@ argument and states harmonic reproduction without proof.
    reproduces every harmonic function continuous on the closure.
 
 The argument shares the line derivative and maximum principle calculation
-with the [ball formula](Chapter02/SphericalPoisson.lean). The remaining
-general Szegő expansion still needs to be linked to these densities.
+with the [ball formula](Chapter02/SphericalPoisson.lean).
 
-The initial review used text and images. The new graph and
-Bochner–Martinelli modules have also been checked locally in Lean.
+[Equation (5.2)](Chapter05/SzegoExpansion.lean) on p. 166
+(`equation_5_2_general`) has a supplied proof for every smoothly
+bounded domain in positive complex dimension. Use the L² densities
+constructed on p. 165 to extend the basis functions holomorphically
+to the interior. Integrating continuous holomorphic traces against
+any two reproducing densities gives the same values. By density the
+Hardy evaluations, Riesz vectors and Szegő kernels agree. Apply
+the abstract expansion `equation_5_2` to these evaluations. Reflecting
+the second coordinate takes each compact subset of U × U* to a
+compact subset of U × U, so the series converges uniformly there.
+
+The initial review used text and images. The graph, Bochner–Martinelli,
+Bergman dimension, surface measure, Poisson and Szegő proofs have
+also been checked locally in Lean. No Chapter 5 records remain open.
 
 ## Chapter06
 

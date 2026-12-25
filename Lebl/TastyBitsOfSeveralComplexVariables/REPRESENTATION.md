@@ -787,6 +787,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   in the L² norm. The result concerns reproduction on this test class
   and makes no claim of a pointwise boundary formula or of solvability
   for arbitrary prescribed continuous boundary values.
+- Equation (5.2) takes its second argument η in the conjugate domain
+  U*. The map `originalPoint` conjugates η coordinate by coordinate to
+  recover w in U. The second factor is then the complex conjugate of
+  the basis function evaluated at w. The partial sums run over finite
+  subsets of the basis index set. The Hardy evaluations and interior
+  kernel agree for any choice satisfying `DirichletData`.
 - For the ball, `surfaceArea` is transported from `volume.toSphere`, not
   normalized to probability. The squared bulk and boundary monomial norms
   are `πⁿα!/(n+|α|)!` and `2πⁿα!/(n−1+|α|)!`. The pairing in the closed
