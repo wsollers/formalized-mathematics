@@ -1816,3 +1816,13 @@ the component linear parts. To recover the product error estimate of §10.1,
 Example 6, place each remainder on its axis and use (10.20). Each summand
 retains its norm and is o(h), so the finite sum is o(h). The resulting
 expansion and uniqueness give the asserted equality of operators.
+
+PDF 82:19–83:27. The input space carries any of the finite product norms
+with 1 ≤ p ≤ ∞. Expand by multilinearity, using the set of slots in which
+the increment was chosen. The empty set cancels A(x). A singleton gives a
+continuous linear term by fixing all other entries and projecting onto that
+coordinate. For each larger set extract the norm of one increment from
+(10.27) and bound it by ‖h‖. The remaining product is continuous and zero
+at h = 0 because it still contains another increment. This proves the
+little-o estimate for each mixed term and hence for their finite sum.
+Uniqueness identifies the sum over singleton sets as the differential.

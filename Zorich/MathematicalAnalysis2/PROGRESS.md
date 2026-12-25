@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Example 4
-(printed pp. 1–65, PDF 18:1–82:18). The next passage begins at PDF 82:19.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the differential in Example 5
+(printed pp. 1–66, PDF 18:1–83:27). The next passage begins at PDF 83:28.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through Example 4 | 80–82 | 9 | 0 | 0 | 9 |
-| Cumulative | 18–82 | 699 | 16 | 32 | 747 |
+| §10.3.3 Some examples through the differential in Example 5 | 80–83 | 10 | 0 | 0 | 10 |
+| Cumulative | 18–83 | 700 | 16 | 32 | 748 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -670,6 +670,10 @@ specializes Example 3 to multiplication by a real constant.
 [ProductDifferential](Chapter10/ProductDifferential.lean) proves Example 4
 for all finite product norms of §10.1, including the maximum norm. It also
 identifies the differential with the tuple of component differentials.
+
+[MultilinearDifferential](Chapter10/MultilinearDifferential.lean) proves
+Example 5 by expanding over the subsets of coordinates. The terms with one
+increment give the differential, and the rest after cancellation are o(h).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
