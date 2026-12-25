@@ -1,6 +1,7 @@
 import Tao.Analysis2.Chapter03.ConvolutionAssociativity
+import Tao.Analysis2.Chapter03.KernelMass
 
-/-! Lemma 3.8.14 and Exercise 3.8.6 (PDF 75, 78). -/
+/-! Lemma 3.8.14 and Exercise 3.8.6(b) (PDF 75, 78). -/
 
 namespace Tao.Analysis2.Chapter03
 
@@ -20,7 +21,7 @@ theorem splitAtRadius (hf : Continuous f) (hr : RI (Icc (-1) 1) f A)
   exact ⟨l,m,r,hl,hm,hr',((RI.append hl hm (by linarith) (by linarith)).append
     hr' (by linarith) hd.le).unique hr⟩
 
-theorem exercise_3_8_6_a (hg : ApproximateIdentity ε δ g) :
+private theorem massForConvolutionEstimate (hg : ApproximateIdentity ε δ g) :
     ∃ m, RI (Icc (-δ) δ) g m ∧ 1 - 2*ε ≤ m ∧ m ≤ 1 := by
   obtain ⟨hε,hδ,hd,hs,hp,hc,hI,ht⟩ := hg
   have h := (compactIntegralOn hc hs).mp hI
@@ -34,8 +35,6 @@ theorem exercise_3_8_6_a (hg : ApproximateIdentity ε δ g) :
       (abs_le.mpr ⟨by linarith [hx.1],hx.2⟩)))
   exact ⟨m,hm,by linarith [mul_pos hε hδ],hu⟩
 
-abbrev KernelMassNearZero := @exercise_3_8_6_a
-
 theorem absoluteIntegralBound (h : RI (Icc a b) f A) (k : RI (Icc a b) g B)
     (hv : ∀ y ∈ Icc a b, |f y| ≤ g y) : |A| ≤ B := by
   apply abs_le.mpr
@@ -47,7 +46,7 @@ theorem lemma_3_8_14 (hf : Continuous f) (hs : SupportedOn 0 1 f)
     (hu : ∀ x y, |x-y| < δ → |f x - f y| < ε)
     (hg : ApproximateIdentity ε δ g) (x : ℝ) :
     |Convolution f g x - f x| ≤ (1 + 4*M)*ε := by
-  obtain ⟨m,hm,hm₁,hm₂⟩ := exercise_3_8_6_a hg
+  obtain ⟨m,hm,hm₁,hm₂⟩ := massForConvolutionEstimate hg
   obtain ⟨hε,hδ,hd,hsg,hp,hc,hI,ht⟩ := hg
   rw [convolutionCommutativeForEstimates hf hc ⟨0,1,hs⟩ ⟨-1,1,hsg⟩]
   have hc' := (p073_l43 hc hf hsg x).1

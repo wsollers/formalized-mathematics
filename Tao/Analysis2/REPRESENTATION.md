@@ -891,6 +891,12 @@ y = 1/4. Continuity gives a subinterval on which it exceeds
 half that value. The resulting rectangle has positive area,
 so the convolution cannot be zero there.
 
+In Exercise 3.8.6(a), inserting a cut into each lower and upper
+step function proves additivity on adjacent intervals. Two such
+cuts separate the central mass from the tails. Each tail lies
+between zero and the area of a rectangle of height ε and width
+1−δ. Subtracting both from the unit integral gives the printed bounds.
+
 For Lemma 3.8.14 the estimates hold on the entire line. Continuity
 extends the strict bound for |y|<δ to a weak bound at the endpoints.
 The proof splits the integral at both endpoints, as in Exercise

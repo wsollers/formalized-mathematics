@@ -261,6 +261,8 @@ of the coefficients before fixing x, then integrates the
 finite sum on [0,1]. The qualification `p074_l21` now uses
 a positive rectangle under the integrand at x = −1/4 to show
 why the polynomial conclusion need only hold on [0,1].
+Exercise 3.8.6(a) splits the Darboux integral at −δ and δ,
+then bounds each tail between zero and ε(1−δ).
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10
