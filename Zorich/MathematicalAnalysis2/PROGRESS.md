@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 4(c)
-(printed pp. 1–72, PDF 18:1–89:8). The next passage begins at PDF 89:9.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 4(d)
+(printed pp. 1–72, PDF 18:1–89:11). The next passage begins at PDF 89:12.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 4(c) | 88–89 | 13 | 0 | 2 | 15 |
-| Cumulative | 18–89 | 755 | 16 | 36 | 807 |
+| §10.3.5 Problems and exercises through Exercise 4(d) | 88–89 | 14 | 0 | 2 | 16 |
+| Cumulative | 18–89 | 756 | 16 | 36 | 808 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -828,6 +828,9 @@ deduces the determinant identity of Exercise 4(b) from part (a).
 
 [PositiveExponentialDeterminant](Chapter10/PositiveExponentialDeterminant.lean)
 proves strict positivity in Exercise 4(c) over the reals.
+
+[MatrixExponentialSymmetries](Chapter10/MatrixExponentialSymmetries.lean)
+establishes the two identities of Exercise 4(d) entry by entry.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

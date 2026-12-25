@@ -2170,3 +2170,11 @@ PDF 89:8. For a real finite-dimensional space, including ℝⁿ, apply
 Exercise 2(b) to the two equal summands A/2. By Exercise 2(c)
 the determinant of exp(A/2) multiplied by that of exp(−A/2) is one.
 Its square is therefore strictly positive and equals det(exp A).
+
+PDF 89:9–11. Here A* means ordinary transpose and the overbar means
+entrywise complex conjugation. Use the matrix of the operator in (10.37)
+in the standard coordinate basis. Evaluation at a basis vector followed
+by projection to a coordinate gives a convergent series for each entry.
+Transpose takes each power to the same power of the transpose.
+Conjugation is continuous and additive and fixes the reciprocal
+factorials, so it too passes through this series.
