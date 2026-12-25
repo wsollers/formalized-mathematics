@@ -1469,6 +1469,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   and a vector. Reversing a nonzero vector negates its Boolean
   choice. The choice is constant on successive forward directions.
   The finite set of marks need not cover the curve.
+- `EveryCurveOrientable` uses the compact product of the discrete
+  two-point choices at all pairs of points and tangent vectors.
+  Agreement on a chart interval only tests two of these coordinates.
+  Continuity is then proved locally by using a smaller parameter
+  interval in the chart, intersected with the chart model.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 389 modules and the book aggregate is
+The build target for all 390 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 84 source records
+[issue register](coverage/issues.json) tracks the 83 source records
 that remain open.
 
 ## Source inventory
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 144 | 3 | 14 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 145 | 3 | 13 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1879** | **107** | **84** |
+| **Total** | **371 of 371 exercise headings** | **1880** | **107** | **83** |
 
 ## Chapter00
 
@@ -2746,8 +2746,7 @@ parameters. Normalize the velocity in each oriented chart. These
 directions agree on overlaps and give a continuous field. Conversely,
 given such a field, reflect the parameter when necessary, exchanging
 the initial and terminal rays. Continuity keeps the chosen direction
-on a smaller neighborhood. Constructing a global choice for every
-curve is still needed for `p218_l38`.
+on a smaller neighborhood.
 
 For the supplied construction on p. 218,
 [consecutive marked arcs](AppendixC/ConsecutiveArcs.lean)
@@ -2769,7 +2768,16 @@ in the opposite direction. Thus the sets of directed marks
 reachable in the two orientations are distinct. A well-order
 chooses one of them consistently. Splitting at interior marks
 extends the agreement to every chart interval with marked ends.
-The passage from finite choices to a continuous field remains.
+
+The supplied proof of [orientability of curves](AppendixC/CurveOrientation.lean)
+on p. 218 (`p218_l38`) now takes a cluster point of the finite
+choices in the compact product of two-point spaces. Given any
+chart interval, fix the choices at both ends in a neighborhood of
+the cluster point and require both ends to be marked. This proves
+agreement on every chart interval. The sign is locally constant
+in each parameter, including at endpoints, so the selected unit
+tangents form a continuous field. The criterion gives a positive
+atlas without any connectedness or compactness assumption.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.
@@ -2787,8 +2795,8 @@ space. Each term of the atlas sum is unchanged.
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization
 on overlaps and the identification of graph
-integrals with actual boundary integrals. Other gaps include general
-curve and Möbius orientability arguments, ambient extension,
+integrals with actual boundary integrals. Other gaps include the
+Möbius nonorientability argument, ambient extension,
 the intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.
