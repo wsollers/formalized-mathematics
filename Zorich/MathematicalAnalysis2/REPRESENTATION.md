@@ -2304,3 +2304,29 @@ along the tangent is τ. Since e₃ is the unit normal to the osculating
 plane, the length |τ| of its derivative measures the speed at which
 that plane turns. This calculation uses the frame at positive
 curvature established in the preceding formulas.
+
+PDF 90:43–92:11. Parametrize the segment by x + t h for real t,
+including when the spaces are complex. Use the operator norm of
+§10.2 and the differential of §10.3. The supremum in (10.46) and
+(10.47) is taken in the extended nonnegative reals. This allows
+unbounded derivatives. The zero increment gives equality independently
+of the supremum.
+
+First work on a closed parameter interval inside (0,1). For a finite
+upper bound M, suppose the estimate with M + ε fails for some ε > 0.
+The lengths along the line are parameter differences times ‖h‖.
+The triangle inequality shows that a failing interval has a failing
+half. Iterate this choice. The intervals stay inside the open segment,
+and the supremum of their left endpoints lies in every interval.
+The lengths halve at each step, so both endpoints approach this point.
+Split again at the common point to obtain (10.49′). The tolerance is
+chosen before bisection, so the point and sequence may depend on it.
+
+At this point apply (10.31) and (10.28). The remainder is bounded
+by ε times the increment length for all sufficiently small increments,
+contradicting (10.49′). Let ε decrease to zero to get (10.48).
+Apply it with the closed subinterval supremum in (10.47). An infinite
+supremum is immediate for distinct endpoints. Finally use the
+subintervals [t,1−t] and their common bound by the open segment
+supremum. Continuity of the mapping and of the norm gives (10.46)
+as t decreases to zero.

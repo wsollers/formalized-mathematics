@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3
-(printed pp. 1–73, PDF 18:1–90:32). The next passage begins at PDF 90:33.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3 and §10.4.1 through Theorem 1
+(printed pp. 1–75, PDF 18:1–92:11). The next passage begins at PDF 92:12.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -42,7 +42,8 @@ Unreviewed material is outside the current counts.
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
 | §10.3.5 Problems and exercises | 88–90 | 34 | 0 | 5 | 39 |
-| Cumulative | 18–90 | 776 | 16 | 39 | 831 |
+| §10.4.1 The finite-increment theorem through Theorem 1 | 90–92 | 9 | 1 | 0 | 10 |
+| Cumulative | 18–92 | 785 | 17 | 39 | 841 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -886,6 +887,12 @@ straight-line counterexample.
 [GeometricTorsion](Chapter10/GeometricTorsion.lean) identifies torsion
 as the signed rate of rotation of the Frenet frame about its tangent.
 This completes the source pass for §10.3.
+
+[IncrementBisection](Chapter10/IncrementBisection.lean) constructs
+nested failing intervals. [ClosedIncrementBound](Chapter10/ClosedIncrementBound.lean)
+uses differentiability at their common point to rule out failure.
+[FiniteIncrementTheorem](Chapter10/FiniteIncrementTheorem.lean)
+takes the endpoint limit in Theorem 1 of §10.4.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
