@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
-import Tao.Analysis2.Chapter04.GeometricEndpoints
+import Tao.Analysis2.Chapter04.HarmonicEndpoints
 import Tao.Analysis2.Chapter04.RadiusExamples
 import Tao.Analysis1.Chapter07.Alternating
 
@@ -37,14 +37,6 @@ theorem positiveEndpoints (b : ℕ → ℝ) :
     funext i
     rw [signed,add_comm (1:ℤ),← Nat.cast_one (R := ℤ),← Nat.cast_add,zpow_natCast,mul_comm]
   simp [hs]
-
-theorem exercise_4_1_2_b :
-    ∃ c, Radius c = 1 ∧ ¬ atUnitRadius c 1 ∧ atUnitRadius c (-1) := by
-  exact ⟨positiveCoefficients unitFrac,positiveRadiusOne exercise_7_5_3_divergent.2.2.1,
-    fun h => p183_l38.2 ((positiveEndpoints _).1.mp h),
-    (positiveEndpoints _).2.mpr example_7_2_13.1⟩
-
-abbrev OnlyLeftEndpointConverges := exercise_4_1_2_b
 
 theorem reflectCoefficients (c : ℕ → ℝ) :
     Radius (fun n => c n * (-1)^n) = Radius c ∧

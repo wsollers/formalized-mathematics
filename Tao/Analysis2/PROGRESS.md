@@ -345,7 +345,9 @@ so the series diverges. The radius calculation in Example 4.1.7
 now depends only on results in this book and Mathlib. In
 Exercise 4.1.2(a) (`exercise_4_1_2_a`) the same convergence
 predicate and coefficient roots give a geometric example that
-diverges at both endpoints.
+diverges at both endpoints. Part (b) (`exercise_4_1_2_b`)
+uses harmonic blocks, the alternating tail bound and completeness
+of the reals to get convergence only at the left endpoint.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

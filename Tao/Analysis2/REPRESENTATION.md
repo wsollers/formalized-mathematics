@@ -1105,6 +1105,14 @@ are one. Every positive-degree root is one. At |x| ≥ 1 the
 terms have magnitude at least one, so the series diverges.
 Inside the unit interval the convergence theorem applies.
 
+For the second example, take c₀ = 0 and cₙ = 1/n for n > 0.
+The roots are the reciprocals of the nth roots of n and tend
+to one. At x = 1 the n terms from degree n+1 to 2n have sum
+at least 1/2, contradicting the Cauchy condition. At x = −1
+multiply an alternating tail by its first sign. Induction on the
+length puts the result between zero and the first magnitude.
+Those magnitudes tend to zero, so completeness gives a limit.
+
 In the other examples changing the constant coefficient leaves both convergence
 tests unchanged. The four patterns use geometric, harmonic, reflected
 harmonic and reciprocal-square coefficients.
