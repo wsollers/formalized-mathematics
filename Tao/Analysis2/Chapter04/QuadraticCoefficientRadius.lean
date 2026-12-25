@@ -1,6 +1,6 @@
 import Tao.Analysis2.Chapter04.LinearCoefficientRadius
 
-/-! Example 4.1.5(b) (PDF 80). At positive degrees the roots of
+/-! Example 4.1.5(b,c) (PDF 80). At positive degrees the roots of
 q raised to the square of the degree are ordinary powers of q. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -39,6 +39,18 @@ theorem example_4_1_5_b :
   exact ⟨infinite, (p080_l04 _).2 infinite⟩
 
 abbrev ZeroRadius := example_4_1_5_b
+
+theorem example_4_1_5_c :
+    rootUpperLimit (coefficientRoots (fun n => (2:ℝ)⁻¹^(n^2))) = 0 ∧
+    Radius (fun n => (2:ℝ)⁻¹^(n^2)) = ∞ := by
+  have decay : Tendsto (coefficientRoots (fun n => (2:ℝ)⁻¹^(n^2))) atTop (𝓝 0) := by
+    have powers := (tendsto_pow_atTop_nhds_zero_of_lt_one (show (0:ℝ) ≤ 2⁻¹ by norm_num)
+      (by norm_num)).comp (tendsto_add_atTop_nat 1)
+    exact powers.congr fun i => (quadraticPowerRoots (by norm_num : (0:ℝ) ≤ 2⁻¹) i).symm
+  have zeroGrowth := (rootUpperLimitOfTendsto decay).trans EReal.coe_zero
+  exact ⟨zeroGrowth, (p080_l04 _).1 zeroGrowth⟩
+
+abbrev InfiniteRadius := example_4_1_5_c
 
 end
 

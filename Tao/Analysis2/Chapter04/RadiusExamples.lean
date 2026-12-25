@@ -2,7 +2,7 @@ import Tao.Analysis2.Chapter04.FormalPowerSeries
 import Tao.Analysis2.Chapter04.QuadraticCoefficientRadius
 import Tao.Analysis1.Chapter07.Boundary
 
-/-! Remark 4.1.4 and Example 4.1.5(c) (PDF 80). -/
+/-! Realizing the values in Remark 4.1.4 (PDF 80). -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -15,19 +15,6 @@ theorem rootsOfPowers {q : ℝ} (hq : 0 ≤ q) (i : ℕ) :
     LabelledRoots 0 (fun n => q^n) i = q := by
   rw [positiveLabelRoot,abs_of_nonneg (pow_nonneg hq _),
     Real.pow_rpow_inv_natCast hq (by omega : i+1 ≠ 0)]
-
-theorem example_4_1_5_c :
-    UpperLimit (LabelledRoots 0 (fun n => (2:ℝ)⁻¹^(n^2))) = 0 ∧
-    Radius (fun n => (2:ℝ)⁻¹^(n^2)) = ∞ := by
-  have hl : Approaches (LabelledRoots 0 (fun n => (2:ℝ)⁻¹^(n^2))) 0 := by
-    have h := (tendsto_pow_atTop_nhds_zero_of_lt_one (show (0:ℝ) ≤ 2⁻¹ by norm_num)
-      (by norm_num)).comp (tendsto_add_atTop_nat 1)
-    exact h.congr fun i => (quadraticPowerRoots (by norm_num : (0:ℝ) ≤ 2⁻¹) i).symm
-  have he := ((EqualEnvelopes ..).mp hl).1
-  rw [EReal.coe_zero] at he
-  exact ⟨he,(p080_l04 _).1 he⟩
-
-abbrev InfiniteRadius := example_4_1_5_c
 
 theorem remark_4_1_4_range (r : ℝ≥0∞) :
     ∃ c, (UpperLimit (LabelledRoots 0 c)).toENNReal = r ∧ Radius c = r⁻¹ := by

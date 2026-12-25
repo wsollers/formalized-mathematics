@@ -995,6 +995,9 @@ Thus the coefficient roots have upper limit two and radius 1/2.
 For part (b), the nth root of q^(n²) is qⁿ when q ≥ 0 and n ≥ 1.
 Taking q = 2 makes each tail unbounded above, so the infimum of
 the tail suprema is positive infinity and the radius is zero.
+For part (c), q = 1/2 makes the roots tend to zero. Their upper
+limit is zero by the finite-limit argument in part (a), giving
+infinite radius by the other reciprocal convention.
 
 `terms` has index zero for the constant term. `indexedPowers` uses
 Chapter 3's series notation with term one corresponding to index zero.
