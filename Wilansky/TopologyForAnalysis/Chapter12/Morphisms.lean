@@ -162,12 +162,13 @@ theorem problem_12_2_113_b (large : ∀ S : Set H, (interior S).Nonempty →
   intro U near
   obtain ⟨V,valid,small⟩ := smallDifferences near
   obtain ⟨y,inside⟩ := large V ⟨1,mem_interior_iff_mem_nhds.mpr valid⟩
+  have member : y ∈ f ⁻¹' V := interior_subset inside
   have shifted : (· * y) ⁻¹' (f ⁻¹' V) ∈ 𝓝 (1 : G) :=
     (continuous_id.mul continuous_const).continuousAt.preimage_mem_nhds
       (by simpa using mem_interior_iff_mem_nhds.mp inside)
   exact mem_of_superset shifted fun x hit => by
     change f x ∈ U
-    simpa using small (f (x*y)) hit (f y) (interior_subset inside)
+    simpa using small (f (x*y)) hit (f y) member
 abbrev InteriorPreservingPreimagesForceContinuity := @problem_12_2_113_b -- 279:38-41
 
 theorem problem_12_2_116 [LocallyCompactSpace G] [T2Space H] (continuous : Continuous f)
