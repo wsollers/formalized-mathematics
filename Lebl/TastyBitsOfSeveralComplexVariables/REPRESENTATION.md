@@ -1489,6 +1489,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   boundary point this is required for both the parametrization
   and the function in that parametrization. The distinction matters
   because `SmoothFunction` uses `ContDiffOn` on the closed model side.
+- In the supplied reflection construction, `Reflection.Index` pairs
+  a moment order with a node of that block. The scales are at most
+  −1. Their moments with the signed weights converge absolutely and
+  equal 1 in every order, including order zero. For a multilinear
+  derivative the reflection scales the normal component in each
+  argument and leaves the tangential component unchanged. This
+  identity concerns evaluation at a face fixed by the reflections.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.
