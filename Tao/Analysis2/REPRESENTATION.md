@@ -1406,7 +1406,11 @@ analyticity throughout the interval.
 
 ## §4.5 Exponential series and Euler’s number
 
-The exponential is defined by the ordered series. The ratio test,
+The exponential is the sum function for the coefficients 1/n! at
+center zero. The nth term simplifies to xⁿ/n!. Uniqueness of limits
+identifies the sum of this ordered series with the defined value
+whenever it converges. Theorem 4.5.2(a) supplies convergence for
+every real x. The ratio test,
 differentiation of power series, Volume I fundamental theorem and the
 convolution of the scaled expansions at xt and yt establish its laws.
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.

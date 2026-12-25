@@ -1,9 +1,10 @@
+import Tao.Analysis2.Chapter04.ExponentialTerms
 import Tao.Analysis2.Chapter04.ProductPowerSeries
 import Tao.Analysis2.Chapter04.RecenteringBounds
 import Tao.Analysis2.Chapter04.RadiusByConvergence
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 
-/-! Definition 4.5.1 and Theorem 4.5.2(a–c), Exercise 4.5.1
+/-! Theorem 4.5.2(a–c), Exercise 4.5.1
 (PDF 92–94). Use the ratio test, recentering and termwise differentiation. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -13,18 +14,6 @@ noncomputable section
 open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
   Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
 open scoped ENNReal
-
-def reciprocalFactorial (n : ℕ) : ℝ := 1 / n.factorial
-
-def definition_4_5_1 := PowerSeriesSum 0 reciprocalFactorial
-
-abbrev seriesExp := definition_4_5_1
-
-def expTerms (x : ℝ) (n : ℕ) := x^n / (n.factorial : ℝ)
-
-theorem expTermsEq (x : ℝ) : terms 0 reciprocalFactorial x = expTerms x := by
-  funext n
-  simp [terms,PowerTerm,definition_4_1_1,reciprocalFactorial,expTerms,div_eq_mul_inv,mul_comm]
 
 theorem exercise_4_5_1_ratio {x : ℝ} (hx : x ≠ 0) :
     Approaches (ratios (magnitude (expTerms x))) 0 := by
@@ -52,8 +41,7 @@ theorem exponentialAbsolute (x : ℝ) : Absolute (expTerms x) := by
 
 theorem exponentialSum (x : ℝ) : SumsTo (expTerms x) (seriesExp x) := by
   obtain ⟨L,hL⟩ := (proposition_7_2_9 (exponentialAbsolute x)).choose
-  rw [← expTermsEq] at hL ⊢
-  rw [seriesExp,definition_4_5_1,sumOfConvergentTerms hL]
+  rw [seriesExpOfOrderedSum hL]
   exact hL
 
 theorem exponentialRadius : Radius reciprocalFactorial = ∞ := by

@@ -469,6 +469,9 @@ of finite diagonals with sum U V. Factoring (x−a)ⁿ from the
 degree n diagonal now gives the expansion with convolved
 coefficients and ordered sum f(x)g(x) (`theorem_4_4_1_series`).
 
+Definition 4.5.1 (`definition_4_5_1`) uses the power series at
+zero with coefficients 1/n!. The term identity and the value of
+any convergent sequence of partial sums are proved in this volume.
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.
