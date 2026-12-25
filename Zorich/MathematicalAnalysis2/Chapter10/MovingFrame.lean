@@ -53,7 +53,15 @@ theorem example_10_3_8 {motion : TopMotion} {t : ℝ}
   have value := congrArg (fun L : continuousLinearSubspace ℝ ℝ ℝ => L.val 1) linearPart
   exact value.trans (congrFun axisVelocity j)
 
+-- PDF 86:28–33. Forget the determinant condition in SO(3).
+-- Orthogonality identifies the transpose as the inverse at every time.
+theorem formula_10_40 (motion : TopMotion) (t : ℝ) :
+    frameMatrix motion t * (frameMatrix motion t).transpose = 1 := by
+  have orthogonal := (Matrix.mem_specialOrthogonalGroup_iff.mp (motion t).property).1
+  exact (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mp orthogonal
+
 abbrev VelocityOfMovingFrame := @example_10_3_8
+abbrev OrthogonalityOfMovingFrame := formula_10_40
 
 end
 end Zorich.MathematicalAnalysis2.Chapter10

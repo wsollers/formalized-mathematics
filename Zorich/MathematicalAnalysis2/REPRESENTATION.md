@@ -1979,3 +1979,8 @@ is O(t)x, so Example 3 gives the velocity Ȯ(t)x by linear postcomposition.
 Apply this first to the coordinate unit vectors, then project onto the jth
 coordinate to obtain the entries of Ȯ(t). This supplies the details of the
 identification made in the text.
+
+PDF 86:28–33. The star in (10.40) denotes the real matrix transpose
+and E denotes the identity matrix. Membership in SO(3) gives orthogonality
+at each t, which immediately yields O(t)O(t)ᵀ = E. This uses neither
+the determinant condition nor differentiability of the path.
