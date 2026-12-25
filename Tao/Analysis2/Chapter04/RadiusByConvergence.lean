@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter04.RadiusTests
+import Tao.Analysis2.Chapter04.ConvergenceThreshold
 import Tao.Analysis1.Chapter07.Boundary
 
 /-! Example 4.1.7 (PDF 81). Recover the radius from convergence and
@@ -10,23 +10,6 @@ noncomputable section
 
 open Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 open scoped ENNReal
-
-theorem p081_l15 (a : ℝ) (c : ℕ → ℝ) (R : ℝ≥0∞)
-    (inside : ∀ x, ENNReal.ofReal |x-a| < R → SeriesConverges (terms a c x))
-    (outside : ∀ x, R < ENNReal.ofReal |x-a| → SeriesDiverges (terms a c x)) :
-    Radius c = R := by
-  rcases lt_trichotomy (Radius c) R with h|h|h
-  · obtain ⟨r,hr,h₁,h₂⟩ := ENNReal.lt_iff_exists_real_btwn.mp h
-    have he : |a+r-a| = r := by rw [add_sub_cancel_left,abs_of_nonneg hr]
-    exact (theorem_4_1_6_a (a := a) (x := a+r) (c := c) (by rwa [he])
-      (inside (a+r) (by rwa [he]))).elim
-  · exact h
-  · obtain ⟨r,hr,h₁,h₂⟩ := ENNReal.lt_iff_exists_real_btwn.mp h
-    have he : |a+r-a| = r := by rw [add_sub_cancel_left,abs_of_nonneg hr]
-    exact (outside (a+r) (by rwa [he])
-      (proposition_7_2_9 (theorem_4_1_6_b (by rwa [he]))).choose).elim
-
-abbrev RecoverRadiusFromConvergence := p081_l15
 
 def indexTail (x : ℝ) := dropTerms 1 (terms 1 (fun n => n) x)
 

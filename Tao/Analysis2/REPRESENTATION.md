@@ -1077,6 +1077,13 @@ area of a singleton when y = z. Corollary 3.6.2 then identifies
 the limit of the ordered sums of these areas with the integral
 of the sum. Its label i = n+1 corresponds to degree n.
 
+The criterion on PDF 81 recovers the radius from convergence
+strictly within a proposed threshold and divergence strictly beyond
+it. If the threshold and radius differ, take a finite r strictly
+between them. At a+r the test and Theorem 4.1.6(a,b) then disagree.
+This argument covers zero and infinite radii without any hypothesis
+on the boundary.
+
 Example 4.1.7 drops the zero coefficient before using the ratio test.
 At the center all positive-degree terms vanish. For the endpoint
 examples changing the constant coefficient leaves both convergence
