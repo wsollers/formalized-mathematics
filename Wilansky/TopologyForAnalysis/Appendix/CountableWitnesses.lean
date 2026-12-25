@@ -30,7 +30,7 @@ private theorem rightDenseSample (S : Set ℝ) :
   have ordered (x y : isolated) (same : tag x = tag y) : y.val.val ≤ x.val.val := by
     by_contra! less
     exact gap x y.val ⟨less,(left y).trans (same ▸ right x)⟩
-  haveI : Countable isolated := Countable.of_injective tag fun x y same =>
+  haveI : Countable isolated := Function.Injective.countable (f := tag) fun x y same =>
     Subtype.ext (Subtype.ext (le_antisymm (ordered y x same.symm) (ordered x y same)))
   refine ⟨ordinary ∪ isolated,few.union (Set.to_countable isolated),fun x b greater => ?_⟩
   by_cases alone : x ∈ isolated
@@ -82,7 +82,9 @@ theorem p379_l81 : SeparableSpace (ℝ → ℝ) ∧ IsTopologicalAddGroup (ℝ �
   obtain ⟨sample,few,dense⟩ := exists_countable_dense countableSupport.toAddSubgroup
   have small : (⋃ f ∈ sample, {x | f.val x ≠ 0}).Countable :=
     few.biUnion fun f _ => f.property
-  obtain ⟨x,absent⟩ := small.exists_notMem
+  obtain ⟨x,_,absent⟩ := not_subset.mp
+    (show ¬ (univ : Set ℝ) ⊆ ⋃ f ∈ sample, {x | f.val x ≠ 0}
+      from fun full => not_countable_univ (small.mono full))
   have test : Continuous (fun f : countableSupport.toAddSubgroup => f.val x) :=
     (continuous_apply _).comp continuous_subtype_val
   have zero : sample ⊆ {f : countableSupport.toAddSubgroup | f.val x = 0} :=
