@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 383 modules and the book aggregate is
+The build target for all 384 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 84 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 138 | 3 | 14 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 139 | 3 | 14 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1873** | **107** | **84** |
+| **Total** | **371 of 371 exercise headings** | **1874** | **107** | **84** |
 
 ## Chapter00
 
@@ -2700,6 +2700,17 @@ initial ray met a terminal chart at zero, its transition would be
 nonpositive immediately to the right of zero. Its right derivative
 is the positive transition determinant, which forces positive values
 on that same interval. Thus every incident chart gives the same sign.
+
+The [single-chart case](AppendixC/ChartChange.lean) of p. 218,
+lines 37–38 (`p218_l37_single`), uses the integral defined on
+p. 221. On each overlap the chain rule holds up to the boundary
+because each parameter model is convex with nonempty interior.
+Project the derivative to the rows of one coefficient. The
+corresponding minor acquires the positive transition determinant,
+which gives the Jacobian in the change of variables formula.
+The coefficients vanish off the common chart image. This proves
+independence of a single patch, with no compactness assumption.
+Independence under changing a whole division remains open.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.

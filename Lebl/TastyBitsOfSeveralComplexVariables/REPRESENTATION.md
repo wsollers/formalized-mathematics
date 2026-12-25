@@ -1470,6 +1470,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   circle and hemisphere formulas are parametrized integrals. The spherical
   columns are polar angle then azimuth, with polar angle integrated from
   zero to `π/2` and azimuth from `-π` to `π`.
+- `SingleChartIndependence` compares two `HasSinglePatchIntegral`
+  values in the same orientation. On the overlap the absolute value
+  in the measure change applies to the positive transition determinant.
+  The individual row minors retain their signs. Passing from one patch
+  to two arbitrary divisions also requires controlling the doubly
+  localized sum.
 - For `j : Fin (n+1)` the increasing blade omitting `j` acquires the
   factor `(-1)^j.val` in its differential. `Band` describes **closed**
   coordinate fibers. `GraphFlux` takes upper minus lower with that factor.
