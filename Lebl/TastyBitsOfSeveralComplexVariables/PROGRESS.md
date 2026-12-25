@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 335 modules and the book aggregate is
+The build target for all 339 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 104 source records
+[issue register](coverage/issues.json) tracks the 103 source records
 that remain open.
 
 ## Source inventory
@@ -21,14 +21,14 @@ counts each source item once, excluding helpers and aliases.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
-| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 115 | 2 | 7 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1839** | **105** | **104** |
+| **Total** | **371 of 371 exercise headings** | **1840** | **105** | **103** |
 
 ## Chapter00
 
@@ -1512,6 +1512,32 @@ expansion, biholomorphic change of variables, the polydisc and punctured
 disc, and the Hardy trace closure. The ball computations use Gaussian
 moments, degree regrouping and unnormalized sphere measure.
 
+[Theorem 5.1.1](Chapter05/BochnerMartinelli.lean) on pp. 157–160
+(`theorem_5_1_1`) follows Lebl’s proof of the Bochner–Martinelli
+formula by excision. The [boundary frames](Chapter05/GraphFrame.lean)
+come from the oriented graph of Proposition 2.2.9. The frame sends
+the positive last direction to the outward normal. A finite
+[partition of unity](Chapter05/GraphAtlas.lean) localizes the integral
+to graph patches and interior patches. The supplied proof of
+[Stokes on a patch](Chapter05/GraphPatch.lean) flattens the graph
+by vertical translation. Tangential derivatives integrate to zero.
+The vertical derivative contributes the value at the upper endpoint,
+with the signed projected area of the graph.
+
+Choose a small closed ball about the pole inside the domain. Subtract
+the same compactly supported copy of the function near the pole in
+both applications of Stokes. Their difference is the original bulk
+integral on the annulus. On the sphere the denominator is constant,
+so apply Stokes to the numerator. The ball volume gives the central
+value with coefficient one. The remaining terms have norm at most
+2Mr by the uniform derivative bounds of p. 159. Let the radius
+decrease to zero and use integrability of the bulk term.
+
+The surface integral uses oriented charts directly, with no assumed
+Gauss law. `atlas_independent` proves independence of the partition,
+charts and neighborhood used for a given function. The earlier
+current and conditional flux results remain separate.
+
 [Exercise 5.2.3(b)](Chapter05/Puncture.lean) on p. 161
 (`exercise_5_2_3_b`) has a supplied proof of removal across a
 holomorphic zero set. Parallel transverse discs have compactly
@@ -1523,13 +1549,14 @@ Theorem 1.6.1 now gives a holomorphic extension. A second application
 of Fubini shows that the zero set has volume zero, so the extension
 preserves the norm.
 
-Open: the general geometric Martinelli formula and its holomorphic and
-exterior cases (including 5.1.3) and two dimension assertions. General smooth-boundary
+The holomorphic and exterior cases of the geometric Martinelli
+formula and two dimension assertions remain open. General smooth-boundary
 measure and Dirichlet theory are missing; the general Szegő expansion
 requires continuity of the supplied densities. The ball evaluation
 argument does not assume them.
 
-Source pages, drafts and records were reviewed as text and images only.
+The initial review used text and images. The new graph and
+Bochner–Martinelli modules have also been checked locally in Lean.
 
 ## Chapter06
 

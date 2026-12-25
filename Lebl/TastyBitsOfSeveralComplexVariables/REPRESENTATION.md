@@ -711,9 +711,25 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   It is not defined as a surface integral. `boundaryFlux` instead uses
   `FluxData.area` and the outward complex normal with the factor `1/2`.
   Their identification uses `FluxData.gauss`, a hypothesis about
-  nonsingular fields. Constructing it for smooth domains remains open.
-  In contrast the compact formula, radial-cutoff mean and compact
-  solution use no such data.
+  nonsingular fields. The compact formula, radial-cutoff mean and
+  compact solution use no such data.
+- `theorem_5_1_1` uses `Chapter02.SmoothBoundary`, the oriented
+  defining functions of §2.2. As in the current version, smoothness
+  of f on the closure is represented by an extension to a neighborhood
+  V. One continuous derivative on V suffices. `Graph.Atlas U V` is
+  constructed from these hypotheses. The theorem gives the same
+  result for every choice of such charts and weights.
+- In a volume-preserving frame write the interior as t < φ(y).
+  Integrating the contraction of the volume form with v over this
+  graph uses the coefficient vₜ − Dφ(y)vᵧ against ordinary dy.
+  Indeed, subtracting the tangent vector (vᵧ, Dφ(y)vᵧ) leaves this
+  multiple of the positive vertical vector. Taking the outward
+  direction first fixes the sign, independently of the frame’s
+  orientation. This coefficient already includes the area factor.
+  For the omitted barred differential, `Graph.barredIntegral` combines
+  the two coordinate contractions with coefficients 1/2 and i/2.
+  The interleaved volume multiplier (2i)ⁿ gives `scale n` as above.
+  `martinelliIntegral` thus uses direct graph integrals on the frontier.
 - `sphereTransform` uses polar surface area and the unit sphere's
   outward normal `x`. For the trace `conj (x i)`, its barred derivative
   at zero in slot `i` is `scale n * (n−1)/2` times the surface integral
