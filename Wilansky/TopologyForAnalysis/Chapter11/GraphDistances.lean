@@ -23,8 +23,12 @@ theorem graphUniformity (f : X → Y) :
   refine le_antisymm (le_inf ?_ ?_) ?_
   · exact problem_11_1_9 _ _ fun x y => le_add_of_nonneg_right dist_nonneg
   · apply uniformContinuous_iff_le_comap.mp
-    exact Metric.uniformContinuous_iff.mpr fun ε positive =>
-      ⟨ε,positive,fun {_ _} close => lt_of_le_of_lt (le_add_of_nonneg_left dist_nonneg) close⟩
+    apply (@Metric.uniformContinuous_iff X Y (GraphSumDistance f) _ f).mpr
+    intro ε positive
+    refine ⟨ε,positive,?_⟩
+    intro x y close
+    change dist x y + dist (f x) (f y) < ε at close
+    exact lt_of_le_of_lt (le_add_of_nonneg_left dist_nonneg) close
   · apply UniformSpace.le_def.mpr
     apply (@Metric.uniformity_basis_dist X (GraphSumDistance f)).ge_iff.mpr
     intro ε positive
@@ -33,7 +37,7 @@ theorem graphUniformity (f : X → Y) :
       UniformSpace.le_def.mp inf_le_left (Metric.uniformity_basis_dist.mem_of_mem half)
     have second : Prod.map f f ⁻¹' DistanceStrip (ε/2) ∈ 𝓤[d.toUniformSpace ⊓ WeakUniformity f] :=
       UniformSpace.le_def.mp inf_le_right
-        ((problem_11_2_5 _).mp (p240_l60 f) _ (Metric.uniformity_basis_dist.mem_of_mem half))
+        (preimage_mem_comap (Metric.uniformity_basis_dist.mem_of_mem half))
     apply mem_of_superset (inter_mem first second)
     rintro ⟨x,y⟩ ⟨(one : dist x y < ε/2),(two : dist (f x) (f y) < ε/2)⟩
     change dist x y + dist (f x) (f y) < ε
@@ -76,7 +80,8 @@ theorem problem_11_4_119_b (anchor : ∀ i, Z i) (i : ι) :
   intro j
   by_cases same : j = i
   · subst j
-    simpa using (uniformContinuous_id : UniformContinuous (id : Z i → _))
+    simp only [Function.update_self]
+    exact uniformContinuous_id
   · simpa [Function.update_of_ne same] using
       (uniformContinuous_const : UniformContinuous (fun _ : Z i => anchor j))
 abbrev UniformSectionOfProductProjection := @problem_11_4_119_b -- 247:3-5
@@ -88,7 +93,8 @@ abbrev CompleteInhabitedUniformProductHasCompleteFactors := @problem_11_4_119_c 
 theorem problem_11_4_119_d (small : TotallyBounded (univ : Set (∀ i, Z i)))
     (anchor : ∀ i, Z i) (i : ι) : TotallyBounded (univ : Set (Z i)) := by
   obtain ⟨s,_,splits⟩ := problem_11_4_119_b anchor i
-  exact (small.image (Pi.uniformContinuous_proj Z i)).subset fun x _ =>
-    ⟨s x,trivial,splits x⟩
+  apply (small.image (Pi.uniformContinuous_proj Z i)).subset
+  intro x _
+  exact ⟨s x,mem_univ _,splits x⟩
 abbrev PrecompactInhabitedUniformProductHasPrecompactFactors := @problem_11_4_119_d -- 247:5-6
 end Wilansky.TopologyForAnalysis.Chapter11
