@@ -51,8 +51,9 @@ theorem p359_l59_counterexample :
       exact isCompact_empty.isCountablyCompact
     · haveI := small.to_subtype
       let fiber := fun x : ℝ => (⟨(n,x),member⟩ : ↥((Prod.fst : ℕ × ℝ → ℕ) ⁻¹' U))
-      exact (not_countable (Countable.of_injective fiber (fun _ _ same =>
-        congrArg (fun p => p.val.2) same))).elim
+      have injective : Function.Injective fiber :=
+        fun _ _ same => congrArg Prod.snd (congrArg Subtype.val same)
+      exact (not_countable injective.countable).elim
   · intro compact
     have projection : Continuous (Prod.fst : ℕ × ℝ → ℕ) := continuous_induced_dom
     have onto : Function.Surjective (Prod.fst : ℕ × ℝ → ℕ) := fun n => ⟨(n,0),rfl⟩
