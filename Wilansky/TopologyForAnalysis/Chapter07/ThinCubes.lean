@@ -41,9 +41,7 @@ private theorem thinSequential (b : Bool) : IsSeqCompact (thin b) := by
       (Classical.byContradiction fun changed => member (mem_iUnion.2 ⟨indices n, changed⟩)))
 
 private theorem allTrueOutside : (fun _ : ℝ => true) ∉ thin false := by
-  intro small
-  obtain ⟨i, absent⟩ := (show {i : ℝ | true ≠ false}.Countable from small).exists_notMem
-  exact absent Bool.true_ne_false
+  simpa [thin] using (not_countable_univ (α := ℝ))
 
 theorem p154_l09 : T2Space BinaryCube ∧ IsSeqCompact (thin false) ∧
     IsCountablyCompact (thin false) ∧ ¬ IsClosed (thin false) ∧ ¬ IsCompact (thin false) := by
@@ -79,9 +77,12 @@ private theorem denseTrace (b : Bool) : Dense (Subtype.val ⁻¹' thin b : Set m
 private theorem disjointThin : Disjoint (thin false) (thin true) := by
   apply disjoint_left.2
   intro point sparse dense
-  obtain ⟨i, outside⟩ := ((show {i | point i ≠ false}.Countable from sparse).union
-    (show {i | point i ≠ true}.Countable from dense)).exists_notMem
-  exact outside (by cases value : point i <;> simp [value])
+  change {i | point i ≠ false}.Countable at sparse
+  change {i | point i ≠ true}.Countable at dense
+  apply not_countable_univ (α := ℝ)
+  apply (sparse.union dense).mono
+  intro i _
+  cases value : point i <;> simp [value]
 
 def mixedTopology := SimpleExtension (inferInstance : TopologicalSpace mixedCube) light
 
