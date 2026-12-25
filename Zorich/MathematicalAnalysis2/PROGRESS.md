@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the linear term in Example 7
-(printed pp. 1–68, PDF 18:1–85:50). The next passage begins at PDF 85:51.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the corrected exponential expansion
+(printed pp. 1–68, PDF 18:1–85:63). The next passage begins at PDF 86:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the linear term in Example 7 | 80–85 | 28 | 0 | 1 | 29 |
-| Cumulative | 18–85 | 718 | 16 | 33 | 767 |
+| §10.3.3 Some examples through the corrected exponential expansion | 80–85 | 30 | 0 | 2 | 32 |
+| Cumulative | 18–85 | 720 | 16 | 34 | 770 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -728,6 +728,10 @@ exponential series.
 [ExponentialLinearPart](Chapter10/ExponentialLinearPart.lean) proves
 convergence, linearity and the norm bound on PDF 85:54–63 for the linear term
 used in (10.38). The expansion itself is a separate assertion.
+
+[ExponentialExpansion](Chapter10/ExponentialExpansion.lean) proves the
+corrected expansion at zero and a counterexample to (10.38) as printed.
+The original record `formula_10_38` remains open.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -172,3 +172,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.OperatorInverseDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.MatrixInverseApproximation
 import Zorich.MathematicalAnalysis2.Chapter10.OperatorExponential
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialLinearPart
+import Zorich.MathematicalAnalysis2.Chapter10.ExponentialExpansion

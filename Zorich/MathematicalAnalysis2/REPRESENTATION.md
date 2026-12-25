@@ -1940,3 +1940,13 @@ without commuting h and A. The norm bound for each is ‖A‖ⁿ ‖h‖. Cancel
 n+1 against (n+1)! gives a convergent majorant with sum exp(‖A‖) ‖h‖.
 Absolute convergence at each h allows termwise addition and scalar
 multiplication. The majorant gives continuity and the asserted norm bound.
+
+PDF 85:51–53. The printed limit in (10.38) reads h → ∞. Take A = 0
+on the real line and h = −tE with t > 2. The linear term is h, so the
+remainder is (exp(−t) − 1 + t)E and its norm exceeds ‖h‖/2. This refutes
+the claim at infinity. For the limit h → 0, expand each power in order.
+Multiplying the previous remainder on the left by A+h and adding h times
+the previous linear term collects all words with two or more increments.
+For ‖h‖ ≤ 1 their sum in degree n has norm at most (‖A‖ + 2)ⁿ ‖h‖².
+After division by n! the series is bounded by (exp(‖A‖ + 2) − 1) ‖h‖²,
+giving the little-o term required to differentiate the exponential.
