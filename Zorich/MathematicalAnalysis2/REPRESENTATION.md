@@ -2216,3 +2216,11 @@ fills in the displayed matrix with the given signs. Read the (3,2),
 expand. They give the three coordinates of the cross product in the
 specified order. Reconstruction applies this calculation to every
 pair of real skew-symmetric matrices of size three.
+
+PDF 89:44–47. The correspondence of part (b) allows the argument
+to start with an arbitrary vector ω. Example 8 already gives Ωr = ω × r.
+To see that rotations preserve the cross product, express the scalar
+triple product as a determinant. Rotating all three arguments multiplies
+it by det P = 1. Orthogonality then gives P(u × v) = Pu × Pv.
+Evaluate the conjugate matrix at an arbitrary vector and cancel P
+with its inverse on the second cross product argument.
