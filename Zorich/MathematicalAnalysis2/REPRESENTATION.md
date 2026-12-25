@@ -2063,3 +2063,15 @@ f(a). The attachment at aᵢ is onto, so the tangent map is unique. A
 separate definition names the total differential on the full product
 when that differential exists. The final extracted lines 50–55 of PDF
 87 lie in the left half of the earlier angular velocity display.
+
+PDF 88:12–35. The cited Example 9 of §9.2 illustrates the product
+topology with the real plane. For the general product, the coordinate
+slice is isometric and pulls the original neighborhood back to a
+neighborhood of aᵢ. Supply the indicated proof by substituting a single
+axis increment into (10.31). The product norm of that increment equals
+its original norm, so the restricted remainder is still of smaller order.
+Uniqueness identifies the partial differential with the axis restriction
+(10.21). To obtain (10.45), use the linear decomposition (10.22) in
+Example 9 of §10.2. The input h and its components are displacements
+under the tangent space identifications of PDF 81:7–15. The proof
+requires only differentiability at a.
