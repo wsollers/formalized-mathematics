@@ -29,8 +29,12 @@ theorem exercise_4_5_5_integrate (ha : -1 < a) (hab : a ≤ b) (hb : b < 1) :
     have ht' : HasDerivAt (fun z : ℝ => 1-z) (-1) t := (hasDerivAt_id' t).const_sub 1
     have h := ((theorem_4_5_6_a_derivative (hn t ht)).comp t ht').neg
     simpa only [Function.comp_def,Pi.neg_def,mul_neg_one,neg_neg,reciprocal] using h
-  have hE := (hI.congr he).unique (primitiveIntegral hab hc hd)
-  rw [hE] at hL
+  have primitive : Chapter03.RiemannArea (PowerSeriesSum 0 (fun _ => 1)) a b
+      (-seriesLog (1-b) - -seriesLog (1-a)) :=
+    areaByPrimitive (F := fun z => -seriesLog (1-z)) hab (hc.congr he)
+      fun t ht => (hd t ht).congr_deriv (he ht).symm
+  rw [hI.lower.unique primitive.lower] at hL
+  change NumericalSeriesSumsTo _ _
   simpa only [sub_zero,one_mul,Nat.cast_add,Nat.cast_one] using hL
 
 abbrev IntegratedGeometricDifference := @exercise_4_5_5_integrate

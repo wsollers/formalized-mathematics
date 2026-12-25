@@ -329,7 +329,10 @@ For `theorem_4_1_6_d` the scaled tail comparison and the application
 of Theorem 3.7.1 to the polynomial partial sums now use only this
 volume and Mathlib. The uniform convergence to the derivative
 (`theorem_4_1_6_d_uniform`) follows on the full smaller closed
-interval, including its endpoints.
+interval, including its endpoints. Part (e) (`theorem_4_1_6_e`)
+uses the local Riemann integral, Corollary 3.6.2 and the ordered
+partial sums. The integral now feeds the logarithm calculation
+without a change of integral conventions.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

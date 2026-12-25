@@ -1069,9 +1069,13 @@ derivative on [a−r,a+r] agrees everywhere with the uniform sum
 of the differentiated series. The same uniform bound applies to
 the error from the ordinary derivative at both endpoints.
 
-For part (e), apply Corollary 3.6.2 over any closed subinterval.
-The integral formula uses y ≤ z as required by the interval notation,
-with the singleton case proved separately.
+For part (e), take the larger of the two smaller radii chosen
+at y and z. The full interval [y,z] lies in the resulting closed
+segment, so the M-test bound restricts to [y,z]. Evaluate each
+monomial by the primitive cₙ(x−a)ⁿ⁺¹/(n+1), using the Riemann
+area of a singleton when y = z. Corollary 3.6.2 then identifies
+the limit of the ordered sums of these areas with the integral
+of the sum. Its label i = n+1 corresponds to degree n.
 
 Example 4.1.7 drops the zero coefficient before using the ratio test.
 At the center all positive-degree terms vanish. For the endpoint

@@ -14,8 +14,8 @@ open scoped ENNReal
 def atUnitRadius (c : ℕ → ℝ) (x : ℝ) := SeriesConverges (terms 0 c x)
 
 theorem constantUnitRadius : Radius (fun _ => 1) = 1 := by
-  have he : LabelledRoots 0 (fun _ => 1) = fun _ => 1 :=
-    funext fun i => by rw [positiveLabelRoot,abs_one,Real.one_rpow]
+  have he : coefficientRoots (fun _ => 1) = fun _ => 1 :=
+    funext fun i => by rw [coefficientRootAt,abs_one,Real.one_rpow]
   have hu := ((EqualEnvelopes (fun _ => 1) 1).mp tendsto_const_nhds).1
   apply (congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he).trans
   apply (congrArg (fun L : EReal => L.toENNReal⁻¹) hu).trans
@@ -37,9 +37,9 @@ def positiveCoefficients (b : ℕ → ℝ) (n : ℕ) := b (n-1)
 
 theorem positiveRadiusOne {b : ℕ → ℝ} (h : Approaches (LabelledRoots 1 b) 1) :
     Radius (positiveCoefficients b) = 1 := by
-  have he : LabelledRoots 0 (positiveCoefficients b) = LabelledRoots 1 b := by
+  have he : coefficientRoots (positiveCoefficients b) = LabelledRoots 1 b := by
     funext i
-    rw [positiveLabelRoot]
+    rw [coefficientRootAt]
     simp [LabelledRoots,theorem_7_5_1_roots,rootTail,dropTerms,positiveCoefficients]
   apply (congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he).trans
   apply (congrArg (fun L : EReal => L.toENNReal⁻¹) ((EqualEnvelopes ..).mp h).1).trans
@@ -71,9 +71,9 @@ theorem reflectCoefficients (c : ℕ → ℝ) :
     Radius (fun n => c n * (-1)^n) = Radius c ∧
     ∀ x, atUnitRadius (fun n => c n * (-1)^n) x ↔ atUnitRadius c (-x) := by
   constructor
-  · have he : LabelledRoots 0 (fun n => c n * (-1)^n) = LabelledRoots 0 c := by
+  · have he : coefficientRoots (fun n => c n * (-1)^n) = coefficientRoots c := by
       funext i
-      rw [positiveLabelRoot,positiveLabelRoot,abs_mul,abs_pow]
+      rw [coefficientRootAt,coefficientRootAt,abs_mul,abs_pow]
       simp
     exact congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he
   · intro x
