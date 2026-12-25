@@ -1741,3 +1741,10 @@ operator from Proposition 1. In the linear combination, multiplying a remainder
 by a scalar multiplies the norm ratio by its magnitude. Adding the resulting
 little-o remainders gives an expansion with precisely the asserted linear part.
 No hypothesis of differentiability throughout the domain is introduced.
+
+PDF 80:10–16. Write `k = f(x+h) − f(x)`. In the supplied proof of rule (b),
+continuity gives k → 0 and (10.28) applied to the first expansion gives k = O(h).
+The second remainder β is zero at zero, so its little-o estimate extends to
+the case k = 0 even for nonzero h. Substitution leaves the sum of the image of
+the first remainder under the second differential and β(k). Each is o(h) by
+the respective bounds. Uniqueness identifies the composed linear part.

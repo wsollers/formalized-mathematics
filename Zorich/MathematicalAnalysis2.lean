@@ -145,3 +145,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DifferentialContinuity
 import Zorich.MathematicalAnalysis2.Chapter10.AbsoluteValueDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.AffineDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.LinearityOfDifferentiation
+import Zorich.MathematicalAnalysis2.Chapter10.DifferentialChainRule
