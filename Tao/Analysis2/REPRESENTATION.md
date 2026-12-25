@@ -1350,7 +1350,9 @@ With ε = 1 this comparison also gives a finite upper bound near one.
 Hence the upper limit is nonnegative. Were it positive, taking ε
 strictly between zero and that upper limit would contradict the
 bound just proved. Thus the upper limit is zero.
-Taking half of a prescribed tolerance also proves convergence directly.
+For every ε > 0 the zero upper limit puts the error below ε
+sufficiently near one. Since the error is nonnegative, this bounds
+its distance from zero, proving ordinary convergence on [0,1).
 
 ## §4.4 Multiplication of power series
 

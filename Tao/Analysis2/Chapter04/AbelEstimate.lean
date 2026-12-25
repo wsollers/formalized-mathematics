@@ -131,6 +131,21 @@ theorem p089_l20_limsup (hd : NumericalSeriesSumsTo d D) :
 
 abbrev AbsoluteAbelErrorUpperLimit := @p089_l20_limsup
 
+/-- By nonnegativity, a zero upper limit forces the ordinary limit
+of the weighted absolute error to be zero (PDF 88–89). -/
+theorem p089_l20 (hd : NumericalSeriesSumsTo d D) :
+    Tendsto (errorTotal d D) (𝓝[Ico (0:ℝ) 1] 1) (𝓝 0) := by
+  apply Metric.tendsto_nhds.mpr
+  intro ε positive
+  have small := eventually_lt_of_limsup_lt ((p089_l20_limsup hd).trans_lt positive)
+    (abelErrorBoundedAbove hd)
+  filter_upwards [self_mem_nhdsWithin, small] with y hy bound
+  have nonnegative := (abs_nonneg _).trans (p088_l32 hd hy).2
+  rw [Real.dist_eq, sub_zero, abs_of_nonneg nonnegative]
+  exact bound
+
+abbrev AbsoluteAbelErrorTendsToZero := @p089_l20
+
 end
 
 end Tao.Analysis2.Chapter04

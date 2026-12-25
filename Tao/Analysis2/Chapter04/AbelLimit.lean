@@ -11,19 +11,6 @@ open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
 variable {d : ℕ → ℝ} {D : ℝ}
 
-theorem p089_l20 (hd : SumsTo d D) :
-    Tendsto (errorTotal d D) (𝓝[Ico (0:ℝ) 1] 1) (𝓝 0) := by
-  apply Metric.tendsto_nhds.mpr
-  intro ε hε
-  obtain ⟨N,hN⟩ := p089_l03 hd (half_pos hε)
-  have ht := (p089_l11 d D N (ε/2)).eventually (gt_mem_nhds (half_lt_self hε))
-  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds ht] with y hy hb
-  have hn := (abs_nonneg _).trans (p088_l32 hd hy).2
-  rw [Real.dist_eq,sub_zero,abs_of_nonneg hn]
-  exact lt_of_le_of_lt (hN y hy) hb
-
-abbrev AbsoluteAbelErrorTendsToZero := @p089_l20
-
 theorem p087_l60 (hd : SumsTo d D) :
     Tendsto (PowerSeriesSum 0 d) (𝓝[Ioo (-1:ℝ) 1] 1) (𝓝 D) := by
   apply Metric.tendsto_nhds.mpr

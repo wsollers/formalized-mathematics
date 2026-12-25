@@ -443,7 +443,8 @@ and tail estimate (`p089_l03`). Each of the first N + 1 terms
 vanishes in the limit at one. This gives the printed upper
 limit bound by ε (`p089_l11`, `abelUpperLimitBound`).
 Nonnegativity and the arbitrariness of ε force the upper limit
-to be zero (`p089_l20_limsup`).
+to be zero (`p089_l20_limsup`). As on PDF 88, the nonnegative
+error itself then tends to zero (`p089_l20`).
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
