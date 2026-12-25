@@ -676,6 +676,17 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   equations may have repeated factors. The conclusion about nonzero
   differentials applies at points admitting a regular local equation.
   The cover used to solve Cousin II has one patch per point of U.
+- The second footnote on p. 155 uses normalized cubical singular
+  cohomology. `Cubical.IntegralH2Vanishes X` expresses exactness at
+  degree two over ℤ. A cochain assigns an integer to each continuous
+  map from the closed unit cube of its degree into X and vanishes on
+  maps ignoring any coordinate. These are precisely homomorphisms on
+  the free cubical chains modulo degenerate cubes. The coboundary sums
+  opposite-face differences with signs +, −, + in coordinate order.
+  `delta_normal`, `delta_two_normal` and `coboundary_squared` check
+  normalization and the complex identity. The comparison constructs
+  a cocycle on all singular squares, including squares whose image
+  lies in no single patch. No comparison theorem is assumed.
 
 ## Chapter05
 

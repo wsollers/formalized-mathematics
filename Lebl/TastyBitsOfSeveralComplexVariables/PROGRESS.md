@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 331 modules and the book aggregate is
+The build target for all 333 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 106 source records
+[issue register](coverage/issues.json) tracks the 105 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 204 | 5 | 19 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 205 | 5 | 18 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1837** | **105** | **106** |
+| **Total** | **371 of 371 exercise headings** | **1838** | **105** | **105** |
 
 ## Chapter00
 
@@ -1396,6 +1396,31 @@ zero set. Its differential is nonzero wherever a regular local equation
 exists. An arbitrary pair of initial equations, such as z and z², can
 have incompatible multiplicities, so taking their ratios directly
 would fail.
+
+The [second footnote on p. 155](Chapter04/IntegralCorrection.lean)
+(`p155_l45`) gives a sufficient topological condition for Cousin II
+on a domain of holomorphy. The supplied proof follows Lebl’s
+logarithm construction. Refine by balls and take skew logarithms.
+Their triple sum divided by 2πi is an integer constant on each
+triple overlap. At each point, use the ball centered there as the
+third chart. This gives integer functions on double overlaps with
+the prescribed triple defect.
+
+The [cubical comparison](Chapter04/Cubical.lean) takes differences of
+these functions at the endpoints of small edges. The resulting local
+cochains have a common coboundary on small squares. Subdivide arbitrary
+singular squares, correcting the outer edges so that the values on
+small squares stay fixed. A Lebesgue number on each parameter cube
+gives eventual stabilization. Internal faces cancel, so the resulting
+integer 2-cochain is closed on every singular cube.
+
+Vanishing of H²(U, ℤ) gives a global primitive. Subtract it on each
+ball, then contract paths to the center to write the remaining closed
+edge cochains as endpoint differences. The resulting integers on
+double overlaps are constant and have the required triple defect.
+Changing branches by their multiples of 2πi gives additive Cousin
+data. Solve by the result on p. 153 and descend the exponentials
+to the original cover.
 
 **Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.
