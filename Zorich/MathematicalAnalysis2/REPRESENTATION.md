@@ -1878,3 +1878,10 @@ in (10.26) gives the reverse comparison upon taking the supremum. Hence
 the supplement to §10.2, Proposition 2, applies to A⁻¹ and h in this notation.
 The strict radius condition ensures positivity of the inverse norm, so
 q = ‖A⁻¹‖ ‖h‖ is strictly below one and bounds the norm of Δ = −A⁻¹h.
+
+PDF 84:10–16. Factor A+h as A composed with F = E + A⁻¹h. This uses
+only the identity AA⁻¹ = E on Y. The reduction (10.34) then says that
+a continuous inverse for F yields one for A+h. Substituting F⁻¹A⁻¹ on both
+sides of AF verifies the two identities, hence uniqueness identifies the
+inverse. The construction of F⁻¹ under the radius condition belongs to
+the ensuing series argument.

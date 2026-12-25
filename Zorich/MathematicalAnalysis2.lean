@@ -164,3 +164,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.TripleProductDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.DeterminantDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.OperatorInversion
 import Zorich.MathematicalAnalysis2.Chapter10.InversePerturbationBound
+import Zorich.MathematicalAnalysis2.Chapter10.PerturbedInverseFactorization
