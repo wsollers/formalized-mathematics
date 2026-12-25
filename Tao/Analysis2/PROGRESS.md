@@ -224,8 +224,7 @@ now bounds the kernel integral by extending each lower step
 function of the quadratic minorant by zero.
 Lemma 3.8.8 (`lemma_3_8_8`, also Exercise 3.8.2(c))
 normalizes the polynomial by scaling upper and lower sums
-and bounds its tail by n(1−δ²)ⁿ. The existing convolution
-estimates still use the earlier Riemann relation.
+and bounds its tail by n(1−δ²)ⁿ.
 Definition 3.8.9 and the verification in `p073_l43` now
 use the local Darboux integral. The integrand is continuous and
 vanishes outside every supporting interval for the first factor.
@@ -263,6 +262,10 @@ a positive rectangle under the integrand at x = −1/4 to show
 why the polynomial conclusion need only hold on [0,1].
 Exercise 3.8.6(a) splits the Darboux integral at −δ and δ,
 then bounds each tail between zero and ε(1−δ).
+Lemma 3.8.14 (`lemma_3_8_14`, Exercise 3.8.6(b)) now uses
+the same integral to bound both tails and compare the central
+integral with f(x) times its kernel mass. Corollary 3.8.15
+can therefore apply Lemmas 3.8.8, 3.8.13 and 3.8.14 directly.
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10

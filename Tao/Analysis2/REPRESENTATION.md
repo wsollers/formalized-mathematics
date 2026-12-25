@@ -793,8 +793,6 @@ hull. Each extra cell has area zero. Since the function vanishes
 off each interval, the two extended steps remain ordered. Taking
 the corresponding bounds in both directions proves equality.
 An empty support interval forces the function to vanish everywhere.
-The existing convolution and kernel arguments still express the
-same definition using the earlier Riemann relation `CompactIntegral`.
 
 The approximation to the identity is the normalized
 power of 1−x² on [−1,1], extended by zero. For positive n set
@@ -813,8 +811,7 @@ factor, so the extended polynomial has unit integral. Its values
 at both endpoints vanish, ensuring continuity after extension by
 zero. The upper bound on 1/A gives the stated tail estimate.
 `ApproximationToIdentity` records these conditions as in
-Definition 3.8.6. The earlier convolution estimates use the
-same polynomial construction with their own integral relation.
+Definition 3.8.6. Lemma 3.8.14 uses this same definition.
 
 The discussion of the Dirac delta in Remark 3.8.7 gives motivation for the approximation
 and specifies no topology or mode of convergence to a distribution.
@@ -861,12 +858,6 @@ of f. The convolution has the constant value cA on [1,2].
 This argument uses continuity of g and its constant value on
 [0,2], so the conclusion also holds without a support bound on g.
 
-Some later estimates retain `Convolution` with the earlier
-Riemann relation. For continuous factors with compactly supported
-first factor, `convolutionAgreement` proves that the two
-representations coincide by comparing each integral to the same
-primitive increment. The direct reflection proof uses only the
-Darboux definition and the support argument.
 Remark 3.8.10 lists applications without a mathematical assertion.
 
 For Lemma 3.8.13, the binomial formula gives the powers xᵏ(−y)ʲ⁻ᵏ.
@@ -899,8 +890,14 @@ between zero and the area of a rectangle of height ε and width
 
 For Lemma 3.8.14 the estimates hold on the entire line. Continuity
 extends the strict bound for |y|<δ to a weak bound at the endpoints.
-The proof splits the integral at both endpoints, as in Exercise
-3.8.6. The three corollaries successively handle supported functions,
+After the two cuts of Exercise 3.8.6, the central integral
+lies between (f(x)−ε)m and (f(x)+ε)m, where m is the mass in
+part (a). Thus its error from f(x) is at most εm+M(1−m),
+bounded by ε+2Mε. On each tail the absolute integrand is
+at most Mε and the length is at most one. Adding these bounds
+gives (1+4M)ε.
+
+The three corollaries successively handle supported functions,
 functions vanishing at the endpoints and arbitrary functions on the
 unit interval. Theorem 3.8.3 composes with the inverse affine map on
 proper intervals. The constant value f(a) handles the empty interval
