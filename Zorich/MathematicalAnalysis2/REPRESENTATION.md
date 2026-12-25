@@ -1767,3 +1767,12 @@ PDF 80:42–81:6. Example 2 declares f on X, then writes x ∈ A without
 introducing A. The proof uses only x ∈ X and works at every point of that
 domain, hence also on any subset A of X. The continuous linear transformation
 itself supplies the linear part of (10.31), with zero remainder by additivity.
+
+PDF 81:7–15. A vector based at a has one component with index in {a}.
+Parallel translation assigns the same displacement to this index, and
+evaluation at the only index is inverse to this assignment. The one-component
+norm equals the original norm. No origin is needed in the space of base
+points, so this works equally for the affine case. Conjugating the differential
+by these isometries gives a continuous linear map between the spaces based
+at x and f(x). Its value on the vector attached at x is the image vector
+attached at f(x).

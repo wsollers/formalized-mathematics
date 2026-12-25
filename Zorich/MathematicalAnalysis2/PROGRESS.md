@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Example 2
-(printed pp. 1–64, PDF 18:1–81:6). The next passage begins at PDF 81:7.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the identification of tangent spaces
+(printed pp. 1–64, PDF 18:1–81:15). The next passage begins at PDF 81:16.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through Example 2 | 80–81 | 2 | 0 | 0 | 2 |
-| Cumulative | 18–81 | 692 | 16 | 32 | 740 |
+| §10.3.3 Some examples through the identification of tangent spaces | 80–81 | 3 | 0 | 0 | 3 |
+| Cumulative | 18–81 | 693 | 16 | 32 | 741 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -644,6 +644,10 @@ Both the linear part and the remainder are zero on admissible increments.
 
 [LinearDifferential](Chapter10/LinearDifferential.lean) proves Example 2
 by canceling the value at x in the additive expansion of f(x+h).
+
+[AttachedVectors](Chapter10/AttachedVectors.lean) identifies the space of
+displacements at each base point with the underlying vector space by a
+linear isometry and gives the differential between the two attached spaces.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
