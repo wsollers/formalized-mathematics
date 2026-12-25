@@ -64,8 +64,8 @@ theorem problem_8_1_201 [Uncountable X] [DiscreteTopology X] :
   choose U member avoids using fun n => basis.2 _
     (isOpen_compl_singleton.mem_nhds (show (∞ : OnePoint X) ≠ ↑(sequence n)
       from (coe_ne_infty _).symm))
-  apply problem_8_1_132.2
-  refine (p047_l27 _).mpr ⟨range U,countable_range _,?_,?_⟩
+  apply (problem_8_1_132 (X := X)).2
+  refine (p047_l27 (∞ : OnePoint X)).mpr ⟨range U,countable_range _,?_,?_⟩
   · rintro _ ⟨n,rfl⟩; exact basis.1 _ (member n)
   · intro N near
     obtain ⟨V,belongs,inside⟩ := basis.2 _ near
