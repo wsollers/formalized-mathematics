@@ -915,6 +915,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   whenever the two maxima exist. The chart bound is vacuous for
   an empty singular locus and assigns no dimension to the empty set.
   No analyticity assumption on the singular locus enters the proof.
+- In the projection step for Theorem 6.5.11 the center is the
+  origin. The critical locus in the source cylinder consists of the
+  points of X where no neighborhood gives an injective restriction
+  of the projection. Each completion is holomorphic throughout the
+  cylinder and agrees with the base projection followed by inclusion
+  at height zero on X. Its Jacobian is taken in the ambient space.
+  The proof uses the single component of the local parametrization
+  in §6.7 and the open projection lemma from Exercise 6.7.7.
 - In Exercise 6.6.4 (p. 190) the dense open part is written as
   the intersection of the patch with an ambient open set. Equality
   of the two germs means agreement in a neighborhood of the point.

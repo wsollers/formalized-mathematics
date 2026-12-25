@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 367 modules and the book aggregate is
+The build target for all 369 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 90 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 276 | 17 | 11 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 277 | 17 | 11 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1861** | **107** | **90** |
+| **Total** | **371 of 371 exercise headings** | **1862** | **107** | **90** |
 
 ## Chapter00
 
@@ -1746,6 +1746,24 @@ If the bound were the dimension of the patch, induction and separation
 of the sheet of height zero would make the patch agree locally with
 the whole variety somewhere. That point would be regular. Analyticity
 of the singular locus in general remains open.
+
+The [projection step](Chapter06/CriticalProjection.lean)
+(`theorem_6_5_11_projection`) uses the finite sheets of pp. 189
+and 194. Fix an adapted projection at an irreducible germ. At a
+point where it is locally injective on X, exactly one sheet tends
+to the point along a convergent subsequence of labeled fibers.
+[Interpolation](Chapter06/SheetDifferentials.lean) prescribes a
+first derivative there and separates the other limiting values.
+Taking the product over the sheets gives an equation on the whole
+cylinder with the desired vertical derivative.
+
+These equations complete the projection to a local biholomorphism.
+The inverse theorem and openness of projection then give a flat
+chart. Hence the failure of local injectivity is cut out on X by
+the Jacobians of all holomorphic completions. One such critical
+locus can include regular points. The proof still needs projections
+detecting all regular points near the center and an argument for
+unions of irreducible pieces.
 
 On pp. 171–172, the literal boundary assertion `p171_l52` stays open.
 The function z(4 + (z − 1) exp(1/(z − 1))) has just one simple zero
