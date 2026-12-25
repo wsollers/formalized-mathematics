@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 136 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1870** | **107** | **85** |
+| **Total** | **371 of 371 exercise headings** | **1871** | **107** | **85** |
 
 ## Chapter00
 
@@ -2650,6 +2650,18 @@ hemisphere computations. The Stokes work includes a full-space cancellation,
 an outward-first upper-half-space formula, a lower-regularity box reference,
 and the compact coordinate-band calculation via Fubini and the fundamental
 theorem. The last calculation gives a signed sum of graph integrals.
+
+The ambient window in Figure C.1 on p. 217 can equal the chart
+image for the full-space identity patch (`p217_l08_equal`), so
+`p217_l08_strict` remains open as a false universal reading. The
+[local criterion](AppendixC/Charts.lean) (`p217_l08_corrected`)
+proves strict inclusion at boundary points and in positive
+codimension. If the manifold contains an ambient neighborhood of
+the point, the inverse extension used for the transition maps on
+p. 218 agrees with the chart inverse throughout a neighborhood.
+Differentiating makes both differentials injective, so the
+dimensions agree. The inverse function theorem then transfers
+neighborhoods to the parameter space and back.
 
 The [induced orientation](AppendixC/Orientation.lean) on p. 218
 (`p218_l20_induced`) comes from restricting the given atlas to the

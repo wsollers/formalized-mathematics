@@ -1430,6 +1430,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   for upper charts. Curves also admit terminal charts on the other ray.
   `Boundary M k` uses failure of the source to be a neighborhood in the
   full coordinate space. It is **not** the ambient frontier.
+- The local criterion for Figure C.1 concerns each point in a
+  patch. At a full-dimensional interior point a smaller window
+  can lie entirely in the manifold. Equality for the original,
+  possibly larger window is a separate condition.
 - `Orientation` is a covering family with positive transition determinants,
   not necessarily maximal. For an inward last coordinate on an `m`-patch
   the outward-first convention gives the restricted coordinates sign

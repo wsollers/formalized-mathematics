@@ -237,6 +237,79 @@ theorem p217_l08_equal (n : ℕ) :
   rw [p217_l08,univ_inter]
 abbrev PatchCanFillNeighborhood := p217_l08_equal
 
+/-- At a chart point the ambient neighborhood can fit inside M exactly
+in full dimension away from the boundary. -/
+lemma ambient_neighborhood_iff (c : Patch M k) {x : R k} (hx : x ∈ source c) :
+    M ∈ 𝓝 (c.φ x) ↔ k = n ∧ source c ∈ 𝓝 x := by
+  have smooth := c.smooth x hx
+  constructor
+  · intro neighborhood
+    have window := inter_mem neighborhood (c.openW.mem_nhds (c.into hx).2)
+    obtain ⟨g,regular,equal⟩ := inverse_extension c hx
+    rw [nhdsWithin_eq_nhds.mpr window] at equal
+    -- The inverse agrees with its smooth extension on a whole ambient
+    -- neighborhood, so differentiating gives a right inverse there.
+    have inverse : c.φ ∘ g =ᶠ[𝓝 (c.φ x)] id := by
+      filter_upwards [equal,window] with y hy member
+      exact (congrArg c.φ hy).trans (c.right member)
+    have atPoint : g (c.φ x) = x := equal.eq_of_nhds.trans (c.left hx)
+    have atInverse : DifferentiableAt ℝ c.φ (g (c.φ x)) := by
+      rw [atPoint]
+      exact smooth.differentiableAt (by simp)
+    have derivative := atInverse.hasFDerivAt.comp (c.φ x)
+      (regular.differentiableAt (by simp)).hasFDerivAt
+    have identity := (derivative.congr_of_eventuallyEq inverse.symm).fderiv
+    rw [fderiv_id] at identity
+    have injection : Injective (fderiv ℝ g (c.φ x)) := by
+      intro v w relation
+      change ContinuousLinearMap.id ℝ (R n) v = ContinuousLinearMap.id ℝ (R n) w
+      rw [identity]
+      simp only [ContinuousLinearMap.comp_apply,relation]
+    -- Both differentials are injective. Equality of dimensions makes
+    -- the inverse differential surjective as well.
+    have forward := LinearMap.finrank_le_finrank_of_injective
+      (f := (fderiv ℝ c.φ x).toLinearMap) (c.rank x hx)
+    have backward := LinearMap.finrank_le_finrank_of_injective
+      (f := (fderiv ℝ g (c.φ x)).toLinearMap) injection
+    simp only [R,Module.finrank_fintype_fun_eq_card,Fintype.card_fin] at forward backward
+    have dimension : k = n := le_antisymm forward backward
+    subst n
+    refine ⟨rfl,?_⟩
+    have full : (fderiv ℝ g (c.φ x)).range = ⊤ :=
+      LinearMap.range_eq_top.mpr ((LinearMap.injective_iff_surjective
+        (f := (fderiv ℝ g (c.φ x)).toLinearMap)).mp injection)
+    have covers := (regular.hasStrictFDerivAt (by simp)).map_nhds_eq_of_surj full
+    rw [atPoint] at covers
+    rw [← covers,Filter.mem_map]
+    filter_upwards [equal,window] with y hy member
+    change g y ∈ source c
+    rw [hy]
+    exact c.onto member
+  rintro ⟨rfl,interior⟩
+  have full : (fderiv ℝ c.φ x).range = ⊤ :=
+    LinearMap.range_eq_top.mpr ((LinearMap.injective_iff_surjective
+      (f := (fderiv ℝ c.φ x).toLinearMap)).mp (c.rank x hx))
+  rw [← (smooth.hasStrictFDerivAt (by simp)).map_nhds_eq_of_surj full,Filter.mem_map]
+  exact mem_of_superset interior fun y hy => (c.into hy).1
+
+/-- The strict comparison in Figure C.1 holds for positive codimension
+and at boundary points. The preceding identity patch rules out a
+universal strict comparison at full-dimensional interior points. -/
+theorem p217_l08_corrected (c : Patch M k) {x : R k} (hx : x ∈ source c) :
+    (M ∈ 𝓝 (c.φ x) ↔ k = n ∧ c.φ x ∉ Boundary M k) ∧
+    (k < n ∨ c.φ x ∈ Boundary M k → c.φ '' source c ⊂ c.W) := by
+  have criterion : M ∈ 𝓝 (c.φ x) ↔ k = n ∧ c.φ x ∉ Boundary M k := by
+    rw [ambient_neighborhood_iff c hx,boundary_in_chart c hx,not_not]
+  refine ⟨criterion,fun obstruction => ⟨c.into.image_subset.trans inter_subset_right,?_⟩⟩
+  intro fills
+  have neighborhood : M ∈ 𝓝 (c.φ x) :=
+    mem_of_superset (c.openW.mem_nhds (c.into hx).2)
+      (fills.trans (c.into.image_subset.trans inter_subset_left))
+  obtain ⟨dimension,interior⟩ := criterion.mp neighborhood
+  exact obstruction.elim (fun lt => lt.ne dimension) interior
+
+abbrev StrictPatchImageCriterion := @p217_l08_corrected
+
 theorem p217_l47 (U : Set (R n)) (ho : IsOpen U) : Embedded U n := by
   refine ⟨fun p _ => ⟨fullPatch U ho, mem_univ p⟩, eq_empty_of_forall_notMem ?_⟩
   intro p hp
