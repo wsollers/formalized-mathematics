@@ -136,20 +136,22 @@ abbrev RealLineContinuousPermutationsInvertible := problem_14_3_103_topological 
 theorem realEpiOnto (f : asHaus ℝ ⟶ asHaus ℝ) (epic : Epi f) : Function.Surjective f.hom := by
   intro x
   have low : ∃ t : ℝ, f.hom t ≤ x := by
-    by_contra! above
+    by_contra missing
+    have above (t : ℝ) : x ≤ f.hom t := le_of_not_ge fun h => missing ⟨t,h⟩
     let clamp : asHaus ℝ ⟶ asHaus ℝ := ObjectProperty.homMk
       (TopCat.ofHom (X := ℝ) (Y := ℝ) ⟨fun t => max t x,continuous_id.max continuous_const⟩)
     have agrees : f ≫ clamp = f ≫ 𝟙 _ := by
-      apply ObjectProperty.hom_ext; ext t; exact max_eq_left (above t).le
+      apply ObjectProperty.hom_ext; ext t; exact max_eq_left (above t)
     have impossible : max (x-1) x = x-1 :=
       congrArg (fun g : asHaus ℝ ⟶ asHaus ℝ => g.hom (x-1)) ((cancel_epi f).mp agrees)
     exact (sub_lt_self x zero_lt_one).not_ge (max_eq_left_iff.mp impossible)
   have high : ∃ t : ℝ, x ≤ f.hom t := by
-    by_contra! below
+    by_contra missing
+    have below (t : ℝ) : f.hom t ≤ x := le_of_not_ge fun h => missing ⟨t,h⟩
     let clamp : asHaus ℝ ⟶ asHaus ℝ := ObjectProperty.homMk
       (TopCat.ofHom (X := ℝ) (Y := ℝ) ⟨fun t => min t x,continuous_id.min continuous_const⟩)
     have agrees : f ≫ clamp = f ≫ 𝟙 _ := by
-      apply ObjectProperty.hom_ext; ext t; exact min_eq_left (below t).le
+      apply ObjectProperty.hom_ext; ext t; exact min_eq_left (below t)
     have impossible : min (x+1) x = x+1 :=
       congrArg (fun g : asHaus ℝ ⟶ asHaus ℝ => g.hom (x+1)) ((cancel_epi f).mp agrees)
     exact (lt_add_one x).not_ge (min_eq_left_iff.mp impossible)
