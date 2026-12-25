@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 370 modules and the book aggregate is
+The build target for all 371 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 90 source records
+[issue register](coverage/issues.json) tracks the 89 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 278 | 17 | 11 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1863** | **107** | **90** |
+| **Total** | **371 of 371 exercise headings** | **1864** | **107** | **89** |
 
 ## Chapter00
 
@@ -1744,8 +1744,7 @@ Project along the line. A regular graph downstairs lifts on a smaller
 open set, as in `p194_l39`, so a bound on regular dimensions descends.
 If the bound were the dimension of the patch, induction and separation
 of the sheet of height zero would make the patch agree locally with
-the whole variety somewhere. That point would be regular. Analyticity
-of the singular locus in general remains open.
+the whole variety somewhere. That point would be regular.
 
 The [projection step](Chapter06/CriticalProjection.lean)
 (`theorem_6_5_11_projection`) uses the finite sheets of pp. 189
@@ -1777,7 +1776,24 @@ coordinates P, the derivative loses rank only when t is an eigenvalue
 of the derivative of π on that graph. At least one tilt therefore
 projects the graph injectively near the point. The finite intersection
 of the critical loci on X cuts out precisely the singular points
-near the center. Combining the irreducible pieces remains open.
+near the center.
+
+The [branch argument](Chapter06/SingularBranches.lean) completes
+Theorem 6.5.11 (`theorem_6_5_11`) in all dimensions. Apply Proposition
+6.7.3 to the germ at a point. A regular germ of the union lies in
+one branch by primality. If a second branch met the first there, it
+would be locally contained in the first. On a representative of the
+second branch with connected regular locus, this containment would
+extend back to the center, contradicting irredundancy. Away from
+all other branches a regular chart is already a chart of the union.
+Thus the singular locus near the center is the union of the singular
+loci of the branches and all their pairwise intersections.
+
+The supplied proof uses the independently proved decomposition and
+local projection results of §6.7. The topology and chart comparison
+proved earlier give relative nowhere density and the dimension drop.
+For each nonempty locus the regular dimensions have an attained
+maximum by Lemma 6.5.10 and the ambient dimension bound.
 
 On pp. 171–172, the literal boundary assertion `p171_l52` stays open.
 The function z(4 + (z − 1) exp(1/(z − 1))) has just one simple zero
@@ -2347,8 +2363,7 @@ Global irreducibility then forces any nonempty class to be all of X.
 Exercise 6.7.10 propagates an attained maximum along the resulting
 chain using harmonic comparison and the disc maximum principle.
 
-Open work includes the general singular-locus theorem and local
-parametrization in higher codimension.
+The general resolution assertion on p. 197 remains open.
 
 ## AppendixA
 

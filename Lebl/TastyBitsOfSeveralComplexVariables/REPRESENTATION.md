@@ -929,6 +929,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   many projections before testing any nearby point. It includes
   dimension zero, where there is one choice of free coordinates
   and the single tilt suffices.
+- The general Theorem 6.5.11 uses an irredundant finite family of
+  analytic germs at each center. The singular loci of the members
+  and the intersections of distinct members describe the singular
+  locus on a common neighborhood. For every nonempty locus its
+  global dimension is an attained maximum. In particular, if the
+  singular locus is nonempty the theorem supplies both maxima and
+  proves the printed strict inequality.
 - In Exercise 6.6.4 (p. 190) the dense open part is written as
   the intersection of the patch with an ambient open set. Equality
   of the two germs means agreement in a neighborhood of the point.
