@@ -327,7 +327,9 @@ The continuity conclusion (`theorem_4_1_6_c`) and its exercise now
 use the same book-local proof on neighborhoods of interior points.
 For `theorem_4_1_6_d` the scaled tail comparison and the application
 of Theorem 3.7.1 to the polynomial partial sums now use only this
-volume and Mathlib.
+volume and Mathlib. The uniform convergence to the derivative
+(`theorem_4_1_6_d_uniform`) follows on the full smaller closed
+interval, including its endpoints.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

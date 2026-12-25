@@ -1064,7 +1064,10 @@ derivative prefixes of length n, with base value c₀ at a.
 Uniqueness of the pointwise limit identifies the resulting
 primitive with the original sum throughout the smaller closed
 interval, and relative derivatives give ordinary derivatives at
-interior points.
+interior points. Since |x−a| ≤ r < R implies |x−a| < R, the
+derivative on [a−r,a+r] agrees everywhere with the uniform sum
+of the differentiated series. The same uniform bound applies to
+the error from the ordinary derivative at both endpoints.
 
 For part (e), apply Corollary 3.6.2 over any closed subinterval.
 The integral formula uses y ≤ z as required by the interval notation,

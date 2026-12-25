@@ -107,6 +107,29 @@ abbrev DifferentiatePowerSeries := @theorem_4_1_6_d
 abbrev exercise_4_1_1_d := @theorem_4_1_6_d
 abbrev VerifyDifferentiatePowerSeries := @exercise_4_1_1_d
 
+/-- The endpoints of the smaller closed interval are themselves
+interior to the full convergence interval. Hence the uniform limit is
+the ordinary derivative on the entire smaller interval. -/
+theorem theorem_4_1_6_d_uniform (a : ℝ) (hr : 0 < r) (hR : ENNReal.ofReal r < Radius c) :
+    SeriesOnInterval (a-r) (a+r) (indexedPowers a (derivativeCoefficients c))
+      (deriv (PowerSeriesSum a c)) := by
+  have uniform := (powerSeriesMTest hr.le (derivativeSeriesAbsolute a hr.le hR)).1
+  have same : (fun x : ↥(Icc (a-r) (a+r)) => deriv (PowerSeriesSum a c) x) =
+      fun x : ↥(Icc (a-r) (a+r)) => PowerSeriesSum a (derivativeCoefficients c) x := by
+    funext x
+    have distance : |x.val-a| ≤ r := abs_le.mpr
+      ⟨by linarith [x.property.1], by linarith [x.property.2]⟩
+    have inside : x.val ∈ convergenceInterval a c :=
+      (ENNReal.ofReal_le_ofReal distance).trans_lt hR
+    exact (theorem_4_1_6_d inside).deriv
+  unfold SeriesOnInterval
+  rw [same]
+  exact uniform
+
+abbrev UniformDerivativePowerSeries := @theorem_4_1_6_d_uniform
+abbrev exercise_4_1_1_d_uniform := @theorem_4_1_6_d_uniform
+abbrev VerifyUniformDerivativeSeries := @exercise_4_1_1_d_uniform
+
 end
 
 end Tao.Analysis2.Chapter04
