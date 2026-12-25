@@ -1360,6 +1360,10 @@ Every y in (−1,1) sufficiently near one is also in [0,1).
 On that interval the distance from the power series sum to D
 lies between zero and the weighted absolute error. Squeezing gives
 the normalized limit D throughout the original approach to one.
+For q = R > 0 the inequality |x−a| < R gives |(x−a)/R| < 1.
+The rescaled variable tends to one as x approaches a + R.
+Composing with this substitution proves the right endpoint limit
+using only convergence of the ordered series ∑ cₙRⁿ.
 
 ## §4.4 Multiplication of power series
 

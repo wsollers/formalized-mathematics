@@ -52,4 +52,35 @@ lemma rescalePowerSeriesValue {q : ℝ} (hq : q ≠ 0) (a x : ℝ) (c : ℕ → 
   exact congrArg (fun u => if h : Chapter03.NumericalSeriesConverges u then h.choose else 0)
     (p087_l57 hq a x c)
 
+variable {c : ℕ → ℝ} {a R q L : ℝ}
+
+/-- Rescale the interval and take the limit at one. The signed
+displacement q has magnitude R, so the new variable lies in (−1,1)
+and tends to one as x approaches a + q. -/
+theorem abelEndpoint (hR : 0 < R) (hq : |q| = R)
+    (endpointSum : NumericalSeriesSumsTo (fun n => c n*q^n) L) :
+    Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a+q)) (𝓝 L) := by
+  have nonzero := abs_pos.mp (hq.trans_gt hR)
+  have substitution : Tendsto (fun x => (x-a)/q) (𝓝[centered a R] (a+q))
+      (𝓝[Ioo (-1:ℝ) 1] 1) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨?_, ?_⟩
+    · have continuous : Continuous (fun x => (x-a)/q) := by fun_prop
+      simpa only [add_sub_cancel_left, div_self nonzero] using
+        (continuous.tendsto (a+q)).mono_left (nhdsWithin_le_nhds (s := centered a R))
+    · filter_upwards [self_mem_nhdsWithin] with x inside
+      rw [mem_Ioo, ← abs_lt, abs_div, hq, div_lt_one hR]
+      exact memCentered.mp inside
+  apply ((p087_l60 endpointSum).comp substitution).congr
+  intro x
+  exact rescalePowerSeriesValue nonzero a x c
+
+/-- Theorem 4.3.1 at the right endpoint (PDF 86–87). Use dₙ = cₙRⁿ
+and y = (x−a)/R with the given sum of the ordered endpoint series. -/
+theorem theorem_4_3_1_right (hR : 0 < R)
+    (h : NumericalSeriesSumsTo (fun n => c n*R^n) L) :
+    Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a+R)) (𝓝 L) :=
+  abelEndpoint hR (abs_of_pos hR) h
+
+abbrev AbelRightEndpoint := @theorem_4_3_1_right
+
 end Tao.Analysis2.Chapter04

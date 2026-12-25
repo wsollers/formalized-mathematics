@@ -12,30 +12,7 @@ open Set Filter Topology Tao.Analysis1.Chapter07
 
 open scoped Classical
 
-variable {c : ℕ → ℝ} {a R q L : ℝ}
-
-theorem abelEndpoint (hR : 0 < R) (hq : |q| = R)
-    (h : SumsTo (fun n => c n*q^n) L) :
-    Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a+q)) (𝓝 L) := by
-  have hn := abs_pos.mp (hq.trans_gt hR)
-  have ht : Tendsto (fun x => (x-a)/q) (𝓝[centered a R] (a+q))
-      (𝓝[Ioo (-1:ℝ) 1] 1) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
-    · have hc : Continuous (fun x => (x-a)/q) := by fun_prop
-      simpa only [add_sub_cancel_left,div_self hn] using
-        (hc.tendsto (a+q)).mono_left (nhdsWithin_le_nhds (s := centered a R))
-    · filter_upwards [self_mem_nhdsWithin] with x hx
-      rw [mem_Ioo,← abs_lt,abs_div,hq,div_lt_one hR]
-      exact memCentered.mp hx
-  apply ((p087_l60 h).comp ht).congr
-  intro x
-  exact rescalePowerSeriesValue hn a x c
-
-theorem theorem_4_3_1_right (hR : 0 < R) (h : SumsTo (fun n => c n*R^n) L) :
-    Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a+R)) (𝓝 L) :=
-  abelEndpoint hR (abs_of_pos hR) h
-
-abbrev AbelRightEndpoint := @theorem_4_3_1_right
+variable {c : ℕ → ℝ} {a R L : ℝ}
 
 theorem theorem_4_3_1_left (hR : 0 < R) (h : SumsTo (fun n => c n*(-R)^n) L) :
     Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a-R)) (𝓝 L) := by
