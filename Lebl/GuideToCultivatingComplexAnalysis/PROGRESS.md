@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 252 modules and the book aggregate is
+The build target for all 253 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -44,8 +44,15 @@ For the real Riemann integral inequality on p. 12 (`p012_l43`), the
 Guide now uses its own step functions from Appendix B, p. 270. Cut
 values are unrestricted. If l and u enclose f, the step functions
 |l| ± (u − l) enclose |f|. Both l and −u lie below |f|, which proves
-the integral estimate by letting the gap tend to zero. The complex
-estimate and Chapter 3 partition arguments still use Basic Analysis I.
+the integral estimate by letting the gap tend to zero.
+
+Proposition 1.1.4 now uses the same step envelopes for both components.
+The sum of the two step gaps bounds the error in the modulus, giving
+its Riemann integrability. Following Exercise 1.1.4, take the common
+partition of the two lower step functions and apply the triangle
+inequality to the complex sum of their weighted values. Letting both
+gaps tend to zero gives the stated estimate. The older line integral
+and partition interfaces in Chapters 1 and 3 still use Basic Analysis I.
 
 Chapter 2 includes §§2.1–2.4, including conformality. The four sections
 have 8, 23, 12 and 18 exercise headings, respectively, represented by

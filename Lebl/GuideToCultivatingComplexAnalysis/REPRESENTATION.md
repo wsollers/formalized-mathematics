@@ -24,11 +24,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   equality of the nonempty envelopes. `Riemann.area` is the lower
   integral. `AppendixB.Step.value` uses interval integrals to evaluate
   finite sums of rectangle areas for step functions alone.
-- Complex Riemann integrals use `RI`, `Has`, `Part` and `area` from
-  `Lebl.BasicAnalysis1.Chapter05`, component by component on `[a,b]` with
-  `a ≤ b`. The norm estimate uses small Darboux gaps and projection onto
-  the integral itself. The right-endpoint sum estimate records the exercise
-  hint independently. No Lebesgue-integrability substitution is used.
+- Proposition 1.1.4 uses `Chapter01.Riemann.componentwise` and
+  `Riemann.integral` for the componentwise definition on p. 12.
+  On a common refinement, any tag inside each open cell gives the
+  same value for both step functions. `Riemann.stepTriangle` adds
+  those weighted values using the usual triangle inequality. The
+  right-endpoint estimate and the line integral bridge still use
+  `Part`, `RI`, `Has` and `area` from `Lebl.BasicAnalysis1.Chapter05`.
 - `polar` writes the unit phase on the right. `Arguments` is set-valued
   and empty at zero. `PrincipalArgument` requires a nonzero input, takes
   values in `(-π,π]`, and jumps across the negative axis. A sector requires
