@@ -126,8 +126,10 @@ theorem problem_7_1_106 (closed : ClosedGraph f) : KCFunction f := by
     problem_7_1_11.1 compact source sourceProper inf_le_left
   have imageLimit : Tendsto f G (𝓝 y) := (map_mono finer).trans (equality.le.trans limit)
   have pointLimit : Tendsto id G (𝓝 point) := tendsto_id.mono_right converges
-  have same : y = f point := IsClosed.mem_of_tendsto closed
-    (pointLimit.prodMk_nhds imageLimit) (Eventually.of_forall fun _ => rfl)
+  have same : y = f point := by
+    change (point,y) ∈ Graph f
+    exact IsClosed.mem_of_tendsto closed (pointLimit.prodMk_nhds imageLimit)
+      (Eventually.of_forall fun _ => rfl)
   exact ⟨point, member, same.symm⟩
 abbrev ClosedGraphCompactImageByFilters := @problem_7_1_106
 
@@ -146,8 +148,10 @@ theorem problem_7_1_107 (closed : ClosedGraph f) {K : Set Y} (compact : IsCompac
   have imageLimit : Tendsto f lift (𝓝 y) := equality.le.trans converges
   have pointLimit : Tendsto id lift (𝓝 point) :=
     tendsto_id.mono_right (inf_le_left.trans limit)
-  have same : y = f point := IsClosed.mem_of_tendsto closed
-    (pointLimit.prodMk_nhds imageLimit) (Eventually.of_forall fun _ => rfl)
+  have same : y = f point := by
+    change (point,y) ∈ Graph f
+    exact IsClosed.mem_of_tendsto closed (pointLimit.prodMk_nhds imageLimit)
+      (Eventually.of_forall fun _ => rfl)
   exact same ▸ member
 abbrev ClosedGraphCompactPreimage := @problem_7_1_107
 
