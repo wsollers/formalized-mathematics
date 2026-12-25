@@ -30,11 +30,9 @@ theorem exercise_4_6_12_absolute (z : ℂ) : Summable (fun n => ‖complexExpTer
     apply summable_of_ne_finset_zero (s := {0})
     intro n hn
     simp [complexExpTerm,show n ≠ 0 by simpa using hn]
-  have ht : complexRatios (complexExpTerm z) = ratios (magnitude (expTerms ‖z‖)) := by
-    rw [complexRatiosEq]
-    congr 1
+  have ht : complexRatios (complexExpTerm z) = absoluteRatios (expTerms ‖z‖) := by
     funext n
-    rw [magnitude,← complexExpNorm,abs_norm]
+    simp only [complexRatios, norm_div, absoluteRatios, ← complexExpNorm, abs_norm]
   have hu := ((EqualEnvelopes ..).mp (exercise_4_5_1_ratio (p099_l17 hz).1.ne')).1
   have hn (n : ℕ) : complexExpTerm z n ≠ 0 :=
     div_ne_zero (pow_ne_zero _ hz) (by exact_mod_cast (Nat.factorial_pos n).ne')

@@ -15,21 +15,6 @@ open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
   Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
 open scoped ENNReal
 
-theorem exercise_4_5_1_ratio {x : ℝ} (hx : x ≠ 0) :
-    Approaches (ratios (magnitude (expTerms x))) 0 := by
-  have h := proposition_6_1_11.mul_const |x|
-  rw [zero_mul] at h
-  apply h.congr
-  intro n
-  have h₁ : 0 < |x| := abs_pos.mpr hx
-  have h₂ : 0 < (n.factorial:ℝ) := by positivity
-  simp only [unitFrac,ratios,magnitude,expTerms,Nat.factorial_succ,Nat.cast_mul,Nat.cast_add,
-    Nat.cast_one,abs_div,abs_pow,abs_mul,abs_of_pos h₂,abs_of_pos (show 0 < (n:ℝ)+1 by positivity)]
-  rw [pow_succ]
-  field_simp
-
-abbrev ExponentialTermRatio := @exercise_4_5_1_ratio
-
 theorem exponentialAbsolute (x : ℝ) : Absolute (expTerms x) := by
   by_cases hx : x = 0
   · subst x
