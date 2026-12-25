@@ -3,39 +3,6 @@ import Tao.Analysis2.Chapter04.ReciprocalExpansion
 import Tao.Analysis2.Chapter04.ExpansionDerivative
 import Tao.Analysis1.Chapter07.Boundary
 
-/-! Remark 4.2.13 (PDF 84). -/
-
-namespace Tao.Analysis2.Chapter04
-
-noncomputable section
-
-open Set Filter Topology Tao.Analysis1.Chapter07
-open scoped ENNReal
-
-theorem remark_4_2_13 :
-    Expansion ({1}ᶜ) reciprocal 0 1 (fun _ => 1) ∧
-    Expansion ({1}ᶜ) reciprocal (1/2) (1/2) (fun n => 2^(n+1)) ∧
-    Radius (fun n => 2^(n+1)) = 1/2 := by
-  refine ⟨example_4_2_2.1,?_,?_⟩
-  · have he : reciprocalCoefficients (1/2) = fun n => 2^(n+1) := by
-      funext n
-      norm_num [reciprocalCoefficients]
-    rw [← he]
-    have h := reciprocalExpansion (a := 1/2) (by norm_num)
-    norm_num at h
-    exact h
-  · have hr : Tao.Analysis1.Chapter06.Approaches (ratios (fun n => (2:ℝ)^(n+1))) 2 := by
-      apply tendsto_const_nhds.congr
-      intro i
-      rw [ratios,pow_succ _ (i+1)]
-      field_simp
-    have ht := p197_l25 0 (fun _ => by positivity) hr
-    have growth := ((Tao.Analysis1.Chapter06.EqualEnvelopes ..).mp ht).1
-    apply (congrArg (fun L : EReal => L.toENNReal⁻¹) growth).trans
-    norm_num [one_div]
-
-abbrev ReciprocalAtDistinctCenters := remark_4_2_13
-
-end
-
-end Tao.Analysis2.Chapter04
+/-! The expansions and the local differentiability claim are proved in
+ReciprocalExpansion and ExpansionDerivative. The ratio tests used later by
+ExponentialSeries and ComplexRatioTest still require the boundary import. -/

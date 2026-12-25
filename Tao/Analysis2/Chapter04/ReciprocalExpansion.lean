@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.PowerExpansion
+import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
 /-! Example 4.2.2 (PDF 82). Use the geometric sum with constant term
 restored. At the centers 0 and 2 the respective ratios are x and −(x−2). -/
@@ -77,6 +78,40 @@ theorem exercise_4_2_2 : RealAnalyticOn ({1}ᶜ) reciprocal := by
   exact ⟨|1-center|, reciprocalCoefficients center, reciprocalExpansion away⟩
 
 abbrev ReciprocalAnalyticOffPole := exercise_4_2_2
+
+/-- At degree n > 0 the nth root of 2^(n+1) is 2 times the
+nth root of 2. This tends to 2 as the exponent 1/n tends to zero. -/
+lemma twicePowerRootLimit :
+    Tendsto (coefficientRoots (fun n => (2:ℝ)^(n+1))) atTop (𝓝 2) := by
+  have reciprocalLimit : Tendsto (fun i : ℕ => ((i+1:ℕ):ℝ)⁻¹) atTop (𝓝 0) := by
+    simpa [one_div] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  have factor := (tendsto_const_nhds (x := (2:ℝ))).rpow reciprocalLimit (Or.inl two_ne_zero)
+  have product := factor.const_mul 2
+  rw [Real.rpow_zero, mul_one] at product
+  apply product.congr
+  intro i
+  rw [coefficientRootAt, abs_of_pos (by positivity), pow_succ _ (i+1),
+    Real.mul_rpow (by positivity) (by positivity),
+    Real.pow_rpow_inv_natCast (by positivity) (Nat.succ_ne_zero i)]
+
+/-- Remark 4.2.13 (PDF 84). At one half the geometric ratio is
+2(x−1/2), and the root test gives radius 1/2. -/
+theorem remark_4_2_13 :
+    Expansion ({1}ᶜ) reciprocal 0 1 (fun _ => 1) ∧
+    Expansion ({1}ᶜ) reciprocal (1/2) (1/2) (fun n => 2^(n+1)) ∧
+    Radius (fun n => 2^(n+1)) = 1/2 := by
+  refine ⟨example_4_2_2.1, ?_, ?_⟩
+  · have coefficients : reciprocalCoefficients (1/2) = fun n => 2^(n+1) := by
+      funext n
+      norm_num [reciprocalCoefficients]
+    rw [← coefficients]
+    have expansion := reciprocalExpansion (a := 1/2) (by norm_num)
+    norm_num at expansion
+    exact expansion
+  · rw [Radius, definition_4_1_3, rootUpperLimitOfTendsto twicePowerRootLimit]
+    norm_num [one_div]
+
+abbrev ReciprocalAtDistinctCenters := remark_4_2_13
 
 end
 

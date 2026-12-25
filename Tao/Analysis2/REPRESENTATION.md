@@ -1144,6 +1144,11 @@ and two are respectively x and −(x−2). For Exercise 4.2.2,
 the complement of the closed singleton {1} is open. Each
 center a in it has the positive witness radius |1−a|, so the
 same expansion proves analyticity throughout this domain.
+At the center 1/2 in Remark 4.2.13, the geometric ratio becomes
+2(x−1/2), yielding coefficients 2ⁿ⁺¹. For n > 0 the nth root
+of 2ⁿ⁺¹ equals 2 times 2 raised to 1/n. The latter factor tends
+to one, giving root limit two and hence radius 1/2.
+
 Remark 4.2.3 mentions complex analyticity without a specific claim.
 
 The sum and the function agree throughout the expansion interval.

@@ -363,7 +363,9 @@ zero and two by restoring its constant term. Exercise 4.2.2
 (`exercise_4_2_2`) supplies explicit expansion witnesses at
 every point of the open domain excluding one. The local
 regularity claim (`p082_l26`) now invokes both cited parts of
-Theorem 4.1.6 on the expansion interval.
+Theorem 4.1.6 on the expansion interval. For Remark 4.2.13
+(`remark_4_2_13`) the positive-degree roots give the radius
+directly at the new center.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
