@@ -112,7 +112,9 @@ theorem theorem_12_3_4 [TopologicalSpace G] [IsTopologicalGroup G] (N : Subgroup
     · intro y member
       by_contra outside
       have positive := strict y outside
-      exact lt_irrefl _ (mem_iInter₂.mp member _ (balls.mem_of_mem positive))
+      have inside := mem_iInter₂.mp member {z | QuotientLength p q z < QuotientLength p q y}
+        (balls.mem_of_mem positive)
+      exact lt_irrefl (QuotientLength p q y) inside
     rw [p263_l45]
     exact subset_closure
   intro separated y different
@@ -123,7 +125,7 @@ abbrev NormalQuotientLengthAndSeparation := @theorem_12_3_4 -- 284:19-26
 def signLog (x : ℝ) := if x > 0 then |Real.log x| else 1
 theorem problem_12_3_8_counterexample :
     ∃ x y : ℝ, x ≠ 0 ∧ y ≠ 0 ∧ signLog x + signLog y < signLog (x*y) := by
-  refine ⟨-Real.exp 3,-1,by positivity,by norm_num,?_⟩
+  refine ⟨-Real.exp 3,-1,neg_ne_zero.mpr (Real.exp_pos 3).ne',by norm_num,?_⟩
   have positive := Real.exp_pos 3
   simp only [neg_mul_neg,mul_one,signLog,if_pos positive,Real.log_exp]
   rw [if_neg (by linarith : ¬ -Real.exp 3 > 0)]
