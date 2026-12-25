@@ -1376,6 +1376,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   vanishes only at an allowed pole, and without infinity all generators
   have finite limits there. The totalized values at the poles play no
   role on K. Components are taken in the full spherical complement.
+- For the supporting estimate in Theorem B.31, only the center a of
+  the disc of radius r must lie outside K. The pole w may lie in K.
+  The replacement F(z) + (w−m)F(z)² uses a common neighborhood and
+  a common holomorphic F for every pole in the disc. It is bounded
+  by 4000/r on K. We compare it with 1/(z−w) only at distances
+  greater than 4r, with error at most 6000r²/|z−w|³. Thus there is
+  no use of a totalized reciprocal at the pole.
 - For Theorem B.36, the zero and pole sets index two products. A
   multiplicity function is required to be positive only on its own
   set. Each set misses a punctured neighborhood of every point of

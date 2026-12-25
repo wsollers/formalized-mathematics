@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 376 modules and the book aggregate is
+The build target for all 377 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 87 source records
 that remain open.
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 144 | 13 | 7 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 145 | 13 | 7 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1866** | **107** | **87** |
+| **Total** | **371 of 371 exercise headings** | **1867** | **107** | **87** |
 
 ## Chapter00
 
@@ -2537,6 +2537,21 @@ the term containing f(b) drops out. The class is therefore entire
 and vanishes at infinity. Apply the normed-space form of Liouville’s
 theorem (B.6), then multiply by b and pass to infinity to recover
 the vanishing of the class of f.
+
+Mergelyan’s theorem on p. 213 (`theorem_B_31`) remains open.
+Lebl omits the proof and explains why Runge’s theorem alone does
+not suffice. A supplied [kernel estimate](AppendixB/MergelyanKernel.lean)
+(`theorem_B_31_kernel`) handles singularities near the boundary.
+Given a disc centered at a outside K, start with the square root
+z−a of (z−a)². Move the second branch point b off K until it reaches
+the circle. A nearby move changes the square root by a factor
+defined using the ordinary logarithm. The connected complement
+therefore forces continuation to reach the circle. Choose the sign
+on the exterior of the doubled disc so the root stays close to z−a.
+A quadratic correction gives a holomorphic replacement for the Cauchy
+kernel with error decaying as the inverse cube of the distance.
+Smoothing the data, estimating the resulting integrals and passing
+to polynomial approximants remain to be proved.
 
 [Theorem B.36](AppendixB/Products.lean) on p. 214
 (`theorem_B_36`) has a supplied proof of the Weierstrass product
