@@ -1263,7 +1263,9 @@ and radius R. Compare the ordered partial sums to obtain absolute
 convergence. This justifies using the unordered sum for the value
 of each new coefficient. The triangle inequality for finite sums
 passes to the limit and bounds that value by C R/(R−|b−a|)ᵐ⁺¹.
-This also yields a bound uniform in the order after rescaling. For the final interchange, insert zero entries for
+For part (d) use R = r−ε with 0 < ε < s. Part (a) gives
+R−|b−a| ≥ s−ε > 0, so C R/(s−ε) is a single positive constant
+multiplying (s−ε)⁻ᵐ for every m. For the final interchange, insert zero entries for
 m>n. The absolute row totals come from the binomial formula applied
 to |b−a|+|x−b|. They form a convergent series. Theorem 8.2.2 of
 Volume I now applies, and deleting the leading m zero entries of each

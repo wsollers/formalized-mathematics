@@ -2,7 +2,7 @@ import Tao.Analysis2.Chapter04.GeometricDerivatives
 import Tao.Analysis2.Chapter04.NestedExpansions
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 
-/-! Exercise 4.2.8(c) (PDF 86). At a fixed order m, write n = i + m
+/-! Exercise 4.2.8(c–d) (PDF 86). At a fixed order m, write n = i + m
 and compare the translated terms with the differentiated geometric
 series at the distance between the two centers. -/
 
@@ -12,7 +12,7 @@ noncomputable section
 
 open Chapter03 Set Filter Topology
 
-variable {a b r R C : ℝ} {E : Set ℝ} {f : ℝ → ℝ} {c : ℕ → ℝ}
+variable {a b r s ε R C : ℝ} {E : Set ℝ} {f : ℝ → ℝ} {c : ℕ → ℝ}
 
 /-- Convergence of the ordered sums of absolute values suffices to
 use the unordered sum as the value of the translated coefficient. -/
@@ -71,6 +71,30 @@ theorem exercise_4_2_8_c (h : Expansion E f a r c) (hd : |b-a| < r) (m : ℕ) :
   exact ⟨absolute, (summableOfAbsoluteSeries absolute).hasSum.tendsto_sum_nat⟩
 
 abbrev TranslatedCoefficientsExist := @exercise_4_2_8_c
+
+theorem exercise_4_2_8_d (h : Expansion E f a r c) (hs : centered b s ⊆ centered a r)
+    (hε : 0 < ε) (he : ε < s) :
+    ∃ C > 0, ∀ m, |shiftedCoefficients c a b m| ≤ C * (s-ε)⁻¹^m := by
+  have displacement := (exercise_4_2_8_a (hε.trans he) hs).1
+  rw [abs_sub_comm] at displacement
+  have innerPositive := sub_pos.mpr he
+  have outer : ε < r := by linarith [abs_nonneg (b-a)]
+  have outerPositive := sub_pos.mpr outer
+  have denominator : s-ε ≤ r-ε-|b-a| := by linarith
+  have inside : |b-a| < r-ε := by linarith
+  obtain ⟨C, positive, bound⟩ := exercise_4_2_8_b h hε outer
+  refine ⟨C*(r-ε)/(s-ε), by positivity, fun m => ?_⟩
+  calc
+    _ ≤ C * ((r-ε)/(r-ε-|b-a|)^(m+1)) :=
+      (translatedSeriesComparison inside bound m).2
+    _ ≤ C * ((r-ε)/(s-ε)^(m+1)) :=
+      mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_left outerPositive.le (by positivity)
+        (pow_le_pow_left₀ innerPositive.le denominator _)) positive.le
+    _ = _ := by
+      rw [pow_succ, inv_pow]
+      field_simp
+
+abbrev TranslatedCoefficientBound := @exercise_4_2_8_d
 
 end
 
