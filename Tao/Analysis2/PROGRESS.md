@@ -388,6 +388,8 @@ above the degree (`exercise_4_2_1_beyond`), the derivative is
 identically zero. The coefficient identity in Corollary 4.2.10
 (`corollary_4_2_10_coeff`) matches the differentiated expansion
 at the center to the corresponding monomial as in Exercise 4.2.4.
+Substitution of those coefficients (`corollary_4_2_10`) gives
+Taylor’s formula throughout the original interval.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

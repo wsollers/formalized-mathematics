@@ -30,4 +30,30 @@ abbrev DerivativesDetermineCoefficients := @corollary_4_2_10_coeff
 abbrev exercise_4_2_4_coeff := @corollary_4_2_10_coeff
 abbrev VerifyTaylorCoefficients := @exercise_4_2_4_coeff
 
+noncomputable section
+
+/- Taylor’s formula (PDF 83–84). Divide by k! at each order, including
+order zero. Substitution leaves both the domain and the radius unchanged. -/
+def p084_l06 (E : Set ℝ) (f : ℝ → ℝ) (a : ℝ) (n : ℕ) :=
+  DerivativeOn E f n a / (n.factorial:ℝ)
+
+abbrev TaylorCoefficients := p084_l06
+
+theorem Expansion.taylor (h : Expansion E f a r c) : TaylorCoefficients E f a = c := by
+  funext k
+  have positive : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
+  rw [TaylorCoefficients, p084_l06, corollary_4_2_10_coeff h, div_eq_iff positive.ne']
+  exact mul_comm _ _
+
+theorem corollary_4_2_10 (h : Expansion E f a r c) :
+    Expansion E f a r (TaylorCoefficients E f a) := by
+  rw [h.taylor]
+  exact h
+
+abbrev TaylorFormula := @corollary_4_2_10
+abbrev exercise_4_2_4 := @corollary_4_2_10
+abbrev VerifyTaylorFormula := @exercise_4_2_4
+
+end
+
 end Tao.Analysis2.Chapter04

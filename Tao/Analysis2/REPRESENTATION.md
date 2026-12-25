@@ -1207,7 +1207,10 @@ differentiated expansion at its center. Every positive-length
 partial sum there is the constant term. Uniqueness of the limit
 therefore identifies the derivative with that term. By Exercise
 4.2.1 this is exactly the derivative of order k of the kth
-monomial at the center, hence k! cₖ, also when k = 0.
+monomial at the center, hence k! cₖ, also when k = 0. Divide
+by the positive number k! at each order to identify the coefficient
+sequence with the Taylor coefficients. Substitution preserves the
+original radius and the sum at every point in the open interval.
 The proof of polynomial analyticity translates by the binomial formula
 first. The independent Taylor computation then checks its coefficients.
 For Example 4.2.5, differentiate |x|³ separately on each side of zero.
