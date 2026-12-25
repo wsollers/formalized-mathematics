@@ -1574,6 +1574,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   positive dimension it uses `OutwardFirstBoundary` and the intrinsic
   integral. `theorem_C_6` gives a common value and proves uniqueness
   for each integral separately.
+- `ClassicalStokes.weightedIntegral` uses the partition of p. 221 with
+  the classical vector calculus densities, including the tangent
+  and area factors. The field has three scalar components smooth
+  at each surface point. Complex coefficients allow real fields
+  through the usual inclusion. The area vector follows the order
+  of the two parameter axes.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient

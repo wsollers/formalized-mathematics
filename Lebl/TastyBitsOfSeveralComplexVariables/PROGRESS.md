@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 406 modules and the book aggregate is
+The build target for all 407 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 161 | 3 | 9 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 162 | 3 | 9 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1896** | **107** | **79** |
+| **Total** | **371 of 371 exercise headings** | **1897** | **107** | **79** |
 
 ## Chapter00
 
@@ -2931,6 +2931,14 @@ negative at an initial point and positive at a terminal point.
 Summing over the partition gives the signed point integral of
 p. 219. This completes the supplied proof for smooth compact
 oriented embedded manifolds with boundary.
+
+The [classical specialization](AppendixC/ClassicalStokes.lean)
+(`p224_l15_corrected`) applies Theorem C.6 to the one-form of a
+smooth vector field in three-space. Its boundary density is the
+field paired with the tangent. Its derivative pairs curl with the
+oriented area vector. The printed degree two remains recorded as
+incorrect in `p224_l15_original` because a two-form would give
+divergence and a three-dimensional integral.
 
 **Open:** The comparison between real de Rham cohomology and singular
 cohomology remains open in positive degrees (`p223_l58`).
