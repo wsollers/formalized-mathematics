@@ -2123,3 +2123,11 @@ of left and right multiplication to pass the identity to the sum. This
 argument applies whenever the original series converges. For the
 exponential defined in Example 7 the hypothesis that X is complete
 ensures convergence for all operators.
+
+PDF 88:59. Supply the proof from (10.37). Commutation allows the
+binomial expansion of (A+B)ⁿ in the operator algebra. Divide by n! to
+obtain the terms AᵏBⁿ⁻ᵏ/(k!(n−k)!) for k from zero to n. The scalar
+majorant from Example 7 ensures absolute convergence, so these groups
+sum to the product of the two exponential series whenever both converge.
+On the complete space of Example 7 this proves the asserted identity
+for all commuting operators.
