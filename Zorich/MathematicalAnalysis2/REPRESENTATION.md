@@ -2230,3 +2230,14 @@ matrix curve. Its time derivative yields the linear term h ↦ h Ȯ(t)
 of (10.31), so Example 8 applies with this velocity. Left multiplication
 of (10.41) by Oᵀ gives Oᵀ Ȯ = −Ȯᵀ O. Since O⁻¹ = Oᵀ, this is precisely
 the skew symmetry of the body angular velocity O⁻¹ Ȯ.
+
+PDF 89:51–52. Follow Example 8 with columns of O equal to the moving
+axes in spatial coordinates. For a fixed body point x, r = Ox and
+ṙ = Ȯx. Substitution of x = O⁻¹r gives ṙ = ȮO⁻¹r. Expressing the velocity
+in the moving frame instead gives O⁻¹ṙ = O⁻¹Ȯx, retaining the matrix of
+part (d).
+
+To test the printed order, use columns e₃, (cos t, sin t, 0) and
+(−sin t, cos t, 0). This smooth curve in SO(3) fixes the spatial
+position e₃ of the first body axis. At zero its velocity is zero,
+but O⁻¹Ȯ applied to e₃ is −e₂.
