@@ -79,7 +79,21 @@ theorem p086_l34 {motion : TopMotion} {t : ℝ}
   rw [velocity] at vanishes
   exact vanishes
 
+-- PDF 86:39–44. Multiply on the right by O(t), keeping the order
+-- of the factors, then use the other orthogonality identity.
+theorem formula_10_41 {motion : TopMotion} {t : ℝ}
+    (d : definition_10_3_1 Set.univ (frameMatrix motion) t ℝ) :
+    frameVelocity d =
+      -(frameMatrix motion t * (frameVelocity d).transpose * frameMatrix motion t) := by
+  have orthogonal := (Matrix.mem_specialOrthogonalGroup_iff.mp (motion t).property).1
+  have inverse : (frameMatrix motion t).transpose * frameMatrix motion t = 1 :=
+    (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp orthogonal
+  have multiplied := congrArg (fun M : FrameMatrix => M * frameMatrix motion t) (p086_l34 d)
+  rw [add_mul, mul_assoc (frameVelocity d), inverse, mul_one, zero_mul] at multiplied
+  exact eq_neg_of_add_eq_zero_left multiplied
+
 abbrev DifferentiatedFrameOrthogonality := @p086_l34
+abbrev FrameVelocityFromItsTranspose := @formula_10_41
 
 end
 end Zorich.MathematicalAnalysis2.Chapter10

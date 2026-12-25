@@ -1992,3 +1992,8 @@ Example 3 it commutes with taking the time derivative. Use Example 4 for
 the pair of factors (O, Oᵀ) and apply the chain rule to matrix multiplication.
 Since (10.40) makes this product constant, Example 1 gives zero on the
 right. Evaluation at unit time increment yields the displayed identity.
+
+PDF 86:39–44. Right multiplication of the differentiated identity
+by O(t) places O(t)ᵀO(t) immediately after Ȯ(t). Orthogonality makes
+this pair the identity. Moving the second term to the other side yields
+(10.41), with the order of all three factors preserved.
