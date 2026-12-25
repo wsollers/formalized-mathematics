@@ -1714,3 +1714,9 @@ so choosing the pointwise differentials does not assign arbitrary values outside
 The codomain is the space of continuous linear transformations from §10.2.3.
 The pointwise property in Definition 2 characterizes this function uniquely.
 The definition imposes no continuity assumption on the dependence on x.
+
+PDF 79:24–26. Equation (10.31) with h = 0 forces the remainder to vanish at
+zero. For sufficiently small nonzero increments, the little-o bound with
+tolerance one bounds the remainder by ‖h‖. The interior hypothesis makes these
+increments admissible. Both terms of the expansion therefore tend to zero.
+Substituting h = y − x proves continuity of the given mapping at x.
