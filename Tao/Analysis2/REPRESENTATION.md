@@ -1275,6 +1275,11 @@ column m gives the translated coefficient times (x−b)ᵐ. The column
 sums form an absolutely convergent series whose ordered partial sums
 therefore tend to f(x).
 
+For part (f), any b in the original open interval satisfies |b−a| < r.
+Choose s = r−|b−a|. The triangle inequality puts every x with |x−b| < s
+in the original interval and hence in E. Part (e) supplies a convergent
+expansion on that neighborhood, giving real analyticity at b.
+
 The flat function cited by Remarks 4.2.9 and 4.2.11 uses the usual
 real exponential. The proof of Exercise 4.5.4 uses the derivative
 rule for a polynomial in 1/x times the flat function, then inducts

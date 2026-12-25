@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.RecenteringSeries
+import Tao.Analysis2.Chapter04.RecenteringBounds
 
 /-! First half of Theorem 4.4.1 (PDF 90–91). For two absolutely
 convergent series bound the partial sums of absolute rows by DC,

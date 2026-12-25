@@ -1,4 +1,3 @@
-import Tao.Analysis2.Chapter04.RecenteringBounds
 import Tao.Analysis2.Chapter04.BinomialRows
 
 /-! Exercise 4.2.8(f), PDF 86. Choose a positive radius at each point. -/
@@ -11,13 +10,17 @@ variable {a b r s x : ℝ} {E : Set ℝ} {f : ℝ → ℝ} {c : ℕ → ℝ}
 
 theorem exercise_4_2_8_f (h : Expansion E f a r c) (hb : b ∈ centered a r) :
     RealAnalyticAt E f b := by
-  have hpos := sub_pos.mpr (memCentered.mp hb)
-  have hs : centered b (r-|b-a|) ⊆ centered a r := by
-    intro x hx
+  have positive : 0 < r - |b-a| := sub_pos.mpr (memCentered.mp hb)
+  have nested : centered b (r - |b-a|) ⊆ centered a r := by
+    intro x inside
     apply memCentered.mpr
-    exact (abs_sub_le x b a).trans_lt (by linarith [memCentered.mp hx])
-  exact ⟨_,shiftedCoefficients c a b,expansionOfSums hpos (hs.trans h.2.1)
-    (fun x hx => (exercise_4_2_8_e h hs hx).2)⟩
+    calc
+      |x-a| ≤ |x-b| + |b-a| := abs_sub_le x b a
+      _ < r := (lt_sub_iff_add_lt.mp (memCentered.mp inside))
+  refine ⟨r - |b-a|, shiftedCoefficients c a b,
+    expansionOfSums positive (nested.trans h.2.1) ?_⟩
+  intro x inside
+  exact (exercise_4_2_8_e h nested inside).2
 
 abbrev AnalyticAtEveryInteriorCenter := @exercise_4_2_8_f
 
