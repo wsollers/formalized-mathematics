@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.PolynomialAnalyticity
+import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-! Exercise 4.2.7 (PDF 85). Differentiate the geometric expansion m times.

@@ -1223,8 +1223,10 @@ by zeros. Its ordered partial sums stabilize at the corresponding
 polynomial. At an arbitrary center b take the common radius 1,
 multiply each translated series by its coefficient and add them
 inductively. Both operations hold at each finite cutoff and pass
-to limits. The independent Taylor computation then checks the
-coefficients.
+to limits. Apply Taylor’s formula to the resulting expansion of
+(x−a)ⁿ at b. This identifies the full sequence, including the zero
+tail. At every order m ≤ n, Exercise 4.2.1 also gives the coefficient
+directly by dividing the mth derivative at b by m!.
 For Example 4.2.5, differentiate |x|³ separately on each side of zero.
 The two derivatives are 3x|x| and 6|x|. At zero bound the first
 remainder |y|³ by ε|y| for |y| ≤ min(1, ε) and the second
