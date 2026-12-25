@@ -2,8 +2,7 @@ import Tao.Analysis2.Chapter04.PowerSeriesDerivative
 import Tao.Analysis2.Chapter04.ReciprocalExpansion
 import Tao.Analysis1.Chapter07.Boundary
 
-/-! Local differentiability, Remark 4.2.13 and Exercise 4.2.2
-(PDF 82, 84–85). -/
+/-! Local differentiability and Remark 4.2.13 (PDF 82, 84). -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -29,11 +28,6 @@ theorem p082_l26 (h : RealAnalyticAt E f a) :
   exact ⟨r,h.1,h.2.1,hd.continuousOn,hd⟩
 
 abbrev LocalContinuityAndDifferentiability := @p082_l26
-
-theorem exercise_4_2_2 : RealAnalyticOn ({1}ᶜ) reciprocal :=
-  ⟨isClosed_singleton.isOpen_compl,fun _ ha => ⟨_,_,reciprocalExpansion ha⟩⟩
-
-abbrev ReciprocalAnalyticOffPole := exercise_4_2_2
 
 theorem remark_4_2_13 :
     Expansion ({1}ᶜ) reciprocal 0 1 (fun _ => 1) ∧

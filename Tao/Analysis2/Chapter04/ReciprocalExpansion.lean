@@ -68,6 +68,16 @@ theorem example_4_2_2 :
 
 abbrev ReciprocalAtZeroAndTwo := example_4_2_2
 
+/-- Exercise 4.2.2 (PDF 85). The distance from the center to the
+excluded point gives a positive radius at every point of the domain. -/
+theorem exercise_4_2_2 : RealAnalyticOn ({1}ᶜ) reciprocal := by
+  refine ⟨isClosed_singleton.isOpen_compl, ?_⟩
+  intro center member
+  have away : center ≠ 1 := member
+  exact ⟨|1-center|, reciprocalCoefficients center, reciprocalExpansion away⟩
+
+abbrev ReciprocalAnalyticOffPole := exercise_4_2_2
+
 end
 
 end Tao.Analysis2.Chapter04
