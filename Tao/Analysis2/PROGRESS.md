@@ -266,6 +266,9 @@ Lemma 3.8.14 (`lemma_3_8_14`, Exercise 3.8.6(b)) now uses
 the same integral to bound both tails and compare the central
 integral with f(x) times its kernel mass. Corollary 3.8.15
 can therefore apply Lemmas 3.8.8, 3.8.13 and 3.8.14 directly.
+In the hint to Exercise 3.8.8 (`exercise_3_8_8_hint`), the
+Darboux integral of f times a polynomial vanishes by finite
+linearity. Negative coefficients exchange upper and lower sums.
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10

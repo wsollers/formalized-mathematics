@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter03.WeierstrassApproximation
+import Tao.Analysis2.Chapter03.PolynomialMoments
 import Tao.Analysis2.Chapter03.ConvolutionPolynomial
 import Tao.Analysis2.Chapter03.DerivativeSeries
 import Tao.Analysis2.Chapter03.CompleteFunctions
@@ -75,7 +76,7 @@ theorem p072_l30 (hf : ContinuousOn f (Icc a b)) :
 
 abbrev UniformPolynomialSequence := @p072_l30
 
-theorem exercise_3_8_8_hint (h : ∀ n : ℕ, RI (Icc 0 1) (fun x => f x*x^n) 0)
+private theorem momentsForUniformLimit (h : ∀ n : ℕ, RI (Icc 0 1) (fun x => f x*x^n) 0)
     {P : ℝ → ℝ} (hp : PolynomialOn (Icc 0 1) P) : RI (Icc 0 1) (fun x => f x*P x) 0 := by
   obtain ⟨n,c,hc⟩ := hp
   have hi := finiteSumIntegral (Finset.range (n+1))
@@ -86,8 +87,6 @@ theorem exercise_3_8_8_hint (h : ∀ n : ℕ, RI (Icc 0 1) (fun x => f x*x^n) 0)
   dsimp only
   rw [hc hx,expansion,Finset.mul_sum]
   exact Finset.sum_congr rfl (fun _ _ => by ring)
-
-abbrev VanishingPolynomialMoments := @exercise_3_8_8_hint
 
 theorem exercise_3_8_8 (hf : ContinuousOn f (Icc 0 1))
     (h : ∀ n : ℕ, RI (Icc 0 1) (fun x => f x*x^n) 0) :
@@ -104,7 +103,7 @@ theorem exercise_3_8_8 (hf : ContinuousOn f (Icc 0 1))
     rw [← mul_sub,abs_mul,mul_comm]
     exact (mul_le_mul (hn n h x).le (hb x) (abs_nonneg _) hη.le).trans_lt (by rwa [mul_comm])
   obtain ⟨A,hA,hL⟩ := uniformIntegralLimit (s := fun _ => 0)
-    (fun n _ => exercise_3_8_8_hint h (hp n)) hu
+    (fun n _ => momentsForUniformLimit h (hp n)) hu
   have he : A = 0 := proposition_1_1_20 example_1_1_4 hL
     (fun ε hε => ⟨1,le_rfl,fun _ _ => (example_1_1_4.self _).trans_le hε.le⟩)
   rw [he] at hA

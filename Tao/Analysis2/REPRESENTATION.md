@@ -902,9 +902,16 @@ functions vanishing at the endpoints and arbitrary functions on the
 unit interval. Theorem 3.8.3 composes with the inverse affine map on
 proper intervals. The constant value f(a) handles the empty interval
 and singleton separately. The density statement uses §3.4's uniform
-metric on bounded maps. Exercise 3.8.8 uses uniform convergence of
-products and Volume I's zero-integral criterion for nonnegative
-continuous functions.
+metric on bounded maps.
+
+The first step of Exercise 3.8.8 uses only the vanishing moments.
+For each coefficient, scale the lower and upper step functions,
+reversing their roles if the coefficient is negative. Adding the
+resulting integrals gives zero. Equality of the two products on
+[0,1] suffices because it preserves all lower and upper steps.
+The remaining argument uses uniform convergence of products
+and Volume I's zero-integral criterion for nonnegative continuous
+functions.
 
 ## §3.8 Further remarks
 
