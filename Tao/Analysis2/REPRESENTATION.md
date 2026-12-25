@@ -1182,8 +1182,17 @@ its ordered partial sums by comparison. Theorem 4.1.6(a) then gives
 the radius bound for the next step on the entire original interval.
 At interior points restriction to the original domain preserves
 slopes. Iterating gives the rising product and factorial formulas.
-Evaluating at the
-center leaves the kth monomial contribution, as in Exercise 4.2.1.
+
+For Corollary 4.2.7 keep the full domain E at each induction step.
+The interval of expansion about a is open and contained in E. At
+each point of this interval the derivative within E therefore agrees
+with the ordinary derivative. This preserves the same neighborhood
+for every order. At the center the existence of a relative slope for
+each resulting expansion gives smoothness on E, and those expansions
+also show that every derivative is real analytic on E.
+
+Evaluating at the center leaves the kth monomial contribution, as
+in Exercise 4.2.1.
 The proof of polynomial analyticity translates by the binomial formula
 first. The independent Taylor computation then checks its coefficients.
 For Example 4.2.5, differentiate |x|³ separately on each side of zero.

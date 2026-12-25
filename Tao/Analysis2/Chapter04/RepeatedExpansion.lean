@@ -84,6 +84,25 @@ abbrev DifferentiatedExpansion := @proposition_4_2_6
 abbrev exercise_4_2_3 := @proposition_4_2_6
 abbrev VerifyDifferentiatedExpansion := @exercise_4_2_3
 
+/-- Corollary 4.2.7 (PDF 83). For every center use the same induction
+as in Proposition 4.2.6, retaining E as the ambient domain. At each
+step the open expansion interval is a neighborhood in E, so the
+derivative relative to E agrees there with the ordinary derivative. -/
+theorem corollary_4_2_7 (h : RealAnalyticOn E f) :
+    SmoothOn E f ∧ ∀ k, RealAnalyticOn E (DerivativeOn E f k) := by
+  have atEveryCenter (k : ℕ) (a : ℝ) (member : a ∈ E) :
+      RealAnalyticAt E (DerivativeOn E f k) a := by
+    obtain ⟨radius, coefficients, expansion⟩ := h.2 a member
+    exact ⟨radius, _, expansion.iterate k⟩
+  constructor
+  · intro k j _ a member
+    obtain ⟨radius, coefficients, expansion⟩ := atEveryCenter j a member
+    have inside : a ∈ centered a radius := memCentered.mpr (by simpa using expansion.1)
+    exact ⟨_, expansion.hasSlope inside⟩
+  · exact fun k => ⟨h.1, atEveryCenter k⟩
+
+abbrev AnalyticFunctionsSmoothWithAnalyticDerivatives := @corollary_4_2_7
+
 end
 
 end Tao.Analysis2.Chapter04
