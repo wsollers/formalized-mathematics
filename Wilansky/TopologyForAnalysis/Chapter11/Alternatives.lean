@@ -63,9 +63,7 @@ private def arms := horizontal '' thin false ∪ vertical '' thin false
 private def firstArm : Set arms := {p | p.val.2 = corner}
 
 private theorem missesCorner : corner ∉ thin false := by
-  intro support
-  obtain ⟨i,absent⟩ := (show {i : ℝ | true ≠ false}.Countable from support).exists_notMem
-  exact absent Bool.true_ne_false
+  simpa [corner,thin] using (not_countable_univ (α := ℝ))
 
 private theorem firstArmClopen : IsClopen firstArm := by
   have other : firstArmᶜ = {p : arms | p.val.1 = corner} := by
