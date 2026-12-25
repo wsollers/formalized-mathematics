@@ -1802,3 +1802,8 @@ of x follows from differentiability there. Apply Example 2 at f(x) to A
 on all of Y, then use rule (b) with that domain for the second mapping.
 Replacing the second differential by A gives the asserted composition.
 Only differentiability of f at the chosen point is required.
+
+PDF 81:35–36. Set Y = Z = ℝ and take the outer map to send t to ct.
+Composing it with f gives the function u ↦ c f(u). Composing it with
+the differential of f gives scalar multiplication of that operator by c.
+The domain remains an arbitrary real normed space.
