@@ -1440,6 +1440,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   A continuous retraction clamps the last coordinate to zero when
   it is negative. Smoothness is checked on the chart overlap inside
   the half-space, where the retraction fixes every point.
+- For the smooth-domain example on p. 217, `SmoothBoundary U` uses
+  the signed local equations on p. 54. The corrected manifold is
+  `closure U`. In each boundary chart the closure corresponds to
+  the region where the defining function is nonpositive. Its wall
+  maps to the frontier of U. The argument works for disconnected
+  open sets as well.
 - `Orientation` is a covering family with positive transition determinants,
   not necessarily maximal. For an inward last coordinate on an `m`-patch
   the outward-first convention gives the restricted coordinates sign

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 382 modules and the book aggregate is
+The build target for all 383 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 84 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 137 | 3 | 14 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 138 | 3 | 14 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1872** | **107** | **84** |
+| **Total** | **371 of 371 exercise headings** | **1873** | **107** | **84** |
 
 ## Chapter00
 
@@ -2672,6 +2672,19 @@ On overlaps the transition is the smooth map of p. 218 expressed
 in the new coordinates. Transferring interior neighborhoods through
 the coordinate changes identifies the manifold boundary with the
 one defined by the embedded patches.
+
+The example on p. 217, lines 47–49, needs the closure of the
+domain. The inclusion chart gives the open domain empty intrinsic
+boundary (`p217_l47`), so `p217_l49_original` fails whenever the
+frontier is nonempty (`p217_l49`). The supplied
+[closure theorem](AppendixC/DomainClosure.lean)
+(`p217_l49_corrected`) keeps the inclusion on the interior.
+At a frontier point choose a transverse vector with last
+coordinate one. Project along it onto the horizontal plane and
+replace the last coordinate by the negative of the signed
+defining function of Definition 2.2.1. The derivative is invertible
+near the point. Restrict the inverse to the closed upper half-space
+to obtain the required chart, with the point on the wall.
 
 The [induced orientation](AppendixC/Orientation.lean) on p. 218
 (`p218_l20_induced`) comes from restricting the given atlas to the
