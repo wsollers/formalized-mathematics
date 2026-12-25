@@ -1544,6 +1544,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   source of the boundary patch from p. 218. The sign is zero in
   full-space charts, (−1)ᵏ⁺¹ in upper charts of dimension k + 1,
   and positive at a terminal endpoint.
+- `Intrinsic.WeightCover` uses smooth ambient weights subordinate to
+  the windows of a chosen oriented atlas. The finite sum of the weights
+  is one on the manifold. `WeightCover.part` multiplies an intrinsic
+  form in each parametrization by the weight at the image point.
+  `FaceStokes.interiorSum` integrates the derivatives of these pieces
+  and `FaceStokes.faceSum` adds their signed face integrals.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient

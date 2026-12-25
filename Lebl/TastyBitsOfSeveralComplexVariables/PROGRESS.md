@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 401 modules and the book aggregate is
+The build target for all 402 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 156 | 3 | 10 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 157 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1891** | **107** | **80** |
+| **Total** | **371 of 371 exercise headings** | **1892** | **107** | **80** |
 
 ## Chapter00
 
@@ -2896,9 +2896,16 @@ chart gives the outward-first sign and subtracting the positive
 ray from the whole line gives the positive terminal endpoint.
 The supplied proof checks absolute integrability on both sides.
 
-**Open:** For Theorem C.6 the local identities still need to be summed
-over a smooth partition and identified with the oriented integral on
-the manifold and the induced integral on its boundary. The comparison between
+The [partition argument](AppendixC/StokesPartition.lean)
+(`p224_l03_partition`) uses p. 221 to split the form on a compact
+manifold into finitely many smooth pieces supported within charts.
+Each differential has the same support bound. Their sum is the
+differential of the original form. Both sums of local integrals
+agree by the single-chart result.
+
+**Open:** For Theorem C.6 these two sums still need to be identified
+with the oriented integral on the manifold and the induced integral
+on its boundary, independently of the partition. The comparison between
 real de Rham cohomology and singular cohomology remains open in
 positive degrees (`p223_l58`).
 Separate records distinguish the printed domain, orientation, dimension
