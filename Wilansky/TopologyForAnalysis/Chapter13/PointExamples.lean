@@ -87,7 +87,7 @@ theorem problem_13_4_3_b :
     rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_mul,abs_of_pos positive]
     exact mul_lt_of_lt_one_right positive (abs_lt.mpr (Chapter04.LineToOpenInterval x).property))⟩
   letI := small.to_subtype
-  exact not_countable (Countable.of_injective scale fun x y same =>
+  exact not_countable (Function.Injective.countable (f := scale) fun x y same =>
     Chapter04.LineToOpenInterval.injective (Subtype.ext
       (mul_left_cancel₀ positive.ne' (congrArg Subtype.val same))))
 abbrev HausdorffSpaceWithoutCountableTightness := problem_13_4_3_b -- 317:38-41 | The join of Euclidean and cocountable opens is Hausdorff but has no countable tightness.
