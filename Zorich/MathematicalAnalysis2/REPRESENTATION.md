@@ -1894,3 +1894,9 @@ geometric series gives absolute convergence. Multiplying the sum by Δ
 on either side gives precisely the sum with the initial identity term removed.
 Subtract the common tail in each order to obtain the two inverse identities.
 The proof also applies to the zero space.
+
+PDF 84:48–53. For B = A⁻¹, put Δ = −Bh and use ‖Δ‖ ≤ ‖B‖ ‖h‖ < 1.
+The inverse of E + Bh is the sum of the powers of Δ. Right composition
+with B is a continuous linear operation, so it carries that convergent
+series to the series with terms ΔⁿB. The sign identity writes the terms
+as (−1)ⁿ(Bh)ⁿB. By (10.34) the resulting sum is the inverse of A+h.
