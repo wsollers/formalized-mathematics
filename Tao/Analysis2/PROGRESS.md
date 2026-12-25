@@ -412,7 +412,9 @@ Part (c) (`exercise_4_2_8_c`) proves absolute convergence of each
 new coefficient by comparison with the differentiated geometric
 series at the distance between the centers. Part (d)
 (`exercise_4_2_8_d`) obtains one positive constant for all orders
-by bounding the denominator below by s−ε.
+by bounding the denominator below by s−ε. Part (e)
+(`exercise_4_2_8_e`) computes the absolute binomial row sums,
+then uses Fubini to recover the function from the new coefficients.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

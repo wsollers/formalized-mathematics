@@ -1265,11 +1265,15 @@ of each new coefficient. The triangle inequality for finite sums
 passes to the limit and bounds that value by C R/(R−|b−a|)ᵐ⁺¹.
 For part (d) use R = r−ε with 0 < ε < s. Part (a) gives
 R−|b−a| ≥ s−ε > 0, so C R/(s−ε) is a single positive constant
-multiplying (s−ε)⁻ᵐ for every m. For the final interchange, insert zero entries for
-m>n. The absolute row totals come from the binomial formula applied
-to |b−a|+|x−b|. They form a convergent series. Theorem 8.2.2 of
-Volume I now applies, and deleting the leading m zero entries of each
-column yields the new coefficient times (x−b)ᵐ.
+multiplying (s−ε)⁻ᵐ for every m. In part (e) insert zero entries for m > n. The absolute row totals
+come from the binomial formula applied to |b−a|+|x−b|. Since this
+displacement is strictly below r, Theorem 4.1.6(b) gives convergence
+of their sum. Fubini for the resulting absolutely summable array
+equates the sums by rows and by columns. Each row gives one term
+of the original expansion. Dropping the first m zero entries of
+column m gives the translated coefficient times (x−b)ᵐ. The column
+sums form an absolutely convergent series whose ordered partial sums
+therefore tend to f(x).
 
 The flat function cited by Remarks 4.2.9 and 4.2.11 uses the usual
 real exponential. The proof of Exercise 4.5.4 uses the derivative
