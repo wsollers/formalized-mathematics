@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the tangent matrix
-(printed pp. 1–64, PDF 18:1–81:21). The next passage begins at PDF 81:22.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the real scaling map
+(printed pp. 1–64, PDF 18:1–81:24). The next passage begins at PDF 81:25.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the tangent matrix | 80–81 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–81 | 694 | 16 | 32 | 742 |
+| §10.3.3 Some examples through the real scaling map | 80–81 | 5 | 0 | 0 | 5 |
+| Cumulative | 18–81 | 695 | 16 | 32 | 743 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -652,6 +652,9 @@ linear isometry and gives the differential between the two attached spaces.
 [TangentMatrix](Chapter10/TangentMatrix.lean) transports a basis to every
 point and proves that a continuous linear map and its differential have
 identical matrices in the corresponding bases.
+
+[RealScalingDifferential](Chapter10/RealScalingDifferential.lean) computes
+the tangent map of real multiplication, keeping both base points explicit.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

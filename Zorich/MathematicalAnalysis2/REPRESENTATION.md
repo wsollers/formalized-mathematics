@@ -1783,3 +1783,8 @@ matrix gives the coordinates at f(x) of the image of a basis vector at x.
 Detaching that image recovers the value of the original map on the chosen
 basis vector by Example 2. This proves equality entry by entry and applies
 in particular to the displayed real coordinate spaces of dimensions m and n.
+
+PDF 81:22–24. Multiplication by a real scalar a is the continuous linear
+map a times the identity. By Example 2 its differential is that same map.
+Attaching the displacements as in the preceding remark sends h at x to ah
+at ax, also when a = 0.
