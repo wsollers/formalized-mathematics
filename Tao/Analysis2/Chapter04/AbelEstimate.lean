@@ -14,32 +14,6 @@ open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
 variable {d : ℕ → ℝ} {D y ε : ℝ}
 
-theorem abelInteriorSum (hd : SumsTo d D) (hy : |y| < 1) :
-    SumsTo (terms 0 d y) (PowerSeriesSum 0 d y) := by
-  obtain ⟨M,hM,hb⟩ := ConvergentMajorant _ ⟨0,exercise_7_2_3 ⟨D,hd⟩⟩
-  have hg := proposition_7_2_14_b ((lemma_7_3_3 |y|).2 (by rwa [abs_abs])).2 M
-  have hm (n) : |terms 0 d y n| ≤ M * |y|^n := by
-    rw [terms,PowerTerm,definition_4_1_1,sub_zero,abs_mul,abs_pow]
-    exact mul_le_mul_of_nonneg_right (hb n) (by positivity)
-  obtain ⟨L,_,hL,_⟩ := exercise_7_3_1 hm hg
-  rw [sumOfConvergentTerms hL]
-  exact hL
-
-theorem p088_l12 (hd : SumsTo d D) (hy : |y| < 1) :
-    SumsTo (fun n => remainder d D (n+1) * (y^(n+1)-y^n))
-      (D - PowerSeriesSum 0 d y) := by
-  obtain ⟨hz,hr,he⟩ := p087_l81 hd
-  have hs := abelInteriorSum hd hy
-  have heq : terms 0 d y = fun n => (remainder d D (n+1) - remainder d D n) * y^n := by
-    funext n
-    rw [terms,PowerTerm,definition_4_1_1,sub_zero,← he]
-  rw [heq] at hs
-  have h := lemma_4_3_2 hr (tendsto_pow_atTop_nhds_zero_iff.mpr hy) hs
-  simp only [hz, zero_mul, pow_zero, mul_one, zero_sub, neg_neg] at h
-  exact h
-
-abbrev AbelRemainderSeries := @p088_l12
-
 def weight (y : ℝ) (n : ℕ) := y^n - y^(n+1)
 
 def weightedError (d : ℕ → ℝ) (D y : ℝ) (n : ℕ) :=

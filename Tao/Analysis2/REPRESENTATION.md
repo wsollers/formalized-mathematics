@@ -1325,6 +1325,11 @@ rescaling by R or −R implements the two endpoint substitutions.
 For the normalized series subtract D from the sum over 0 ≤ n < N.
 This gives S₀ = −D. The partial sums tend to D, so Sₙ tends to zero.
 Adding the next summand yields dₙ = Sₙ₊₁ − Sₙ.
+Since the series of coefficients converges, its terms have a common
+absolute bound M. For |y| < 1 the geometric series with terms M|y|ⁿ
+bounds the absolute terms of the power series. Apply Lemma 4.3.2 to
+Sₙ and yⁿ. Both tend to zero, so the boundary contribution is
+−S₀y⁰ = D and the series of Sₙ₊₁(yⁿ⁺¹ − yⁿ) sums to D − ∑ dₙyⁿ.
 The geometric differences telescope, bounding the absolute error by a
 finite sum and a tail controlled by an arbitrary positive tolerance.
 Taking half of a prescribed tolerance proves convergence directly and
