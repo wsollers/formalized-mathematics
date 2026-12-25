@@ -1853,3 +1853,11 @@ At the standard frame with the same frame as the increment, all three
 terms equal one. The last two printed terms vanish by alternation, giving
 one in place of three. The original, correction and obstruction have
 separate inventory entries.
+
+PDF 83:38–45. Coordinates of the input vectors are rows as in §10.2,
+Example 8. Transposition identifies the resulting determinant with the
+alternating form of the given basis over either ℝ or ℂ. Only finiteness of
+the multilinear norm is needed. This follows from the finite basis as on
+PDF 70:19–21 and gives continuity by Proposition 1 of §10.2. Example 5
+then supplies the sum with row i replaced by the coordinates of hᵢ.
+The basis need not be orthonormal.

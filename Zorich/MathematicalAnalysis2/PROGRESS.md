@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Example 5(d)
-(printed pp. 1–66, PDF 18:1–83:37). The next passage begins at PDF 83:38.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Example 5(e)
+(printed pp. 1–66, PDF 18:1–83:45). The next passage begins at PDF 83:46.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through Example 5(d) | 80–83 | 15 | 0 | 1 | 16 |
-| Cumulative | 18–83 | 705 | 16 | 33 | 754 |
+| §10.3.3 Some examples through Example 5(e) | 80–83 | 16 | 0 | 1 | 17 |
+| Cumulative | 18–83 | 706 | 16 | 33 | 755 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -687,6 +687,9 @@ the differential of the cross product in Euclidean three-space.
 [TripleProductDifferential](Chapter10/TripleProductDifferential.lean) proves
 the corrected formula for Example 5(d) and exhibits a counterexample to
 the printed formula. The original record `example_10_3_5_d` remains open.
+
+[DeterminantDifferential](Chapter10/DeterminantDifferential.lean) proves
+Example 5(e) for any fixed basis by expanding one row at a time.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
