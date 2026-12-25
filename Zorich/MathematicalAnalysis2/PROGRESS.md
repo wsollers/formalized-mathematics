@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3 and §10.4.1
-(printed pp. 1–75, PDF 18:1–92:44). The next passage begins at PDF 92:45.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1 and §10.4.2a through the definition of continuous differentiability
+(printed pp. 1–76, PDF 18:1–93:24). The next passage begins at PDF 93:25.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -43,7 +43,8 @@ Unreviewed material is outside the current counts.
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
 | §10.3.5 Problems and exercises | 88–90 | 34 | 0 | 5 | 39 |
 | §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
-| Cumulative | 18–92 | 788 | 17 | 39 | 844 |
+| §10.4.2a Continuously differentiable mappings through the definition of continuous differentiability | 92–93 | 4 | 2 | 0 | 6 |
+| Cumulative | 18–93 | 792 | 19 | 39 | 850 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -904,6 +905,10 @@ increment expansion only within that set.
 
 The same module proves the restricted form of the corollary by
 subtracting A on the line. This completes §10.4.1.
+
+[ContinuousDifferentiability](Chapter10/ContinuousDifferentiability.lean)
+defines C¹(U,Y) with the transformation norm of §10.2 and verifies
+the derivative continuity criterion on the actual domain U.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

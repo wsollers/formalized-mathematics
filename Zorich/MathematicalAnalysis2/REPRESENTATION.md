@@ -2355,3 +2355,15 @@ on the closed segment. For any point with interior parameter t,
 subtract A from the representative L(t) of the linear part.
 This leaves both the set of admissible increments and the
 remainder unchanged. Apply the preceding restricted estimate to g.
+
+PDF 92:45–93:24. Represent (10.50) by restriction to the subtype U.
+Use the operator-valued derivative of §10.3 for (10.51) and the
+transformation norm on its target from PDF 75:6–7. The normed group
+instance is local to avoid imposing a different topology elsewhere.
+
+Members of C¹(U,Y) are functions on U. Their ambient representatives
+are useful for the notation f(x + h) in (10.31). If two such functions
+agree on U, then at each point in U the same increment equation and
+remainder work for both. Proposition 1 of §10.3 identifies their
+linear parts. This gives the displayed equivalence on PDF 93 for
+any differentiable representative.
