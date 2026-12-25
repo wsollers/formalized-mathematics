@@ -1686,6 +1686,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   `Integrable` allows representatives changed on product-null sets;
   the witnesses for E.1.6 distinguish these from an everywhere measurable
   diagonal. The completed line uses `NullMeasurableSpace` and `completion`.
+- `rectangleProductExists` exposes the countable-cover property in
+  the construction of `p231_l68_general`. `RectangleProduct` records
+  the rectangle masses and a countable cover by finite-price rectangles
+  for each finite-mass set. A finite price allows a factor of infinite
+  mass when the other factor is null. `RectangleProduct.Localization`
+  retains these null strips separately from the two σ-finite restrictions.
+  `integrableCompletion` checks equivalence of real integrability
+  before and after completion.
 - In §E.2 the real inner product places the normal first. A hyperplane
   needs a nonzero normal, whereas an affine function may be constant.
   The half-space intersection and singleton-contact formulations use

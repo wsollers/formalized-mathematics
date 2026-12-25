@@ -17,11 +17,12 @@ private def rectangle (s : Set (X × Y)) :=
 private def sliceMass (ν : Measure Y) (s : Set (X × Y)) (x : X) :=
   ν (Prod.mk x ⁻¹' s)
 
+omit [MeasurableSpace X] in
 private lemma slice_rectangle (ν : Measure Y) (A : Set X) (B : Set Y) :
     sliceMass ν (A ×ˢ B) = A.indicator (fun _ => ν B) := by
   classical
   funext x
-  by_cases h : x ∈ A <;> simp [sliceMass, mk_preimage_prod_right_eq_if, h]
+  by_cases h : x ∈ A <;> simp [sliceMass, h]
 
 private def price (μ : Measure X) (ν : Measure Y) (s : Set (X × Y)) : ℝ≥0∞ := by
   classical
@@ -35,9 +36,18 @@ private lemma price_rectangle {A : Set X} {B : Set Y} (a : MeasurableSet A)
   have r : rectangle (A ×ˢ B) := ⟨A,B,a,b,rfl⟩
   rw [price,if_pos r,slice_rectangle,lintegral_indicator_const a,mul_comm]
 
-theorem p231_l68_general (μ : Measure X) (ν : Measure Y) :
-    ∃ ρ : Measure (X × Y), ∀ (A : Set X) (B : Set Y), MeasurableSet A → MeasurableSet B →
-      ρ (A ×ˢ B) = μ A * ν B := by
+/-- A rectangle-cover product. Every set of finite mass has a
+countable cover by rectangles of finite price. The latter condition
+does not follow from the rectangle rule alone. -/
+structure RectangleProduct (μ : Measure X) (ν : Measure Y) (ρ : Measure (X × Y)) : Prop where
+  mass : ∀ (A : Set X) (B : Set Y), MeasurableSet A → MeasurableSet B →
+    ρ (A ×ˢ B) = μ A * ν B
+  covers : ∀ s, ρ s < ∞ → ∃ (A : ℕ → Set X) (B : ℕ → Set Y),
+    (∀ i, MeasurableSet (A i) ∧ MeasurableSet (B i) ∧ μ (A i) * ν (B i) < ∞) ∧
+    s ⊆ ⋃ i, A i ×ˢ B i
+
+lemma rectangleProductExists (μ : Measure X) (ν : Measure Y) :
+    ∃ ρ, RectangleProduct μ ν ρ := by
   have z : price μ ν ∅ = 0 := by
     simpa using price_rectangle (μ := μ) (ν := ν) MeasurableSet.empty MeasurableSet.empty
   let m := OuterMeasure.ofFunction (price μ ν) z
@@ -69,7 +79,24 @@ theorem p231_l68_general (μ : Measure X) (ν : Measure Y) :
             price_rectangle a (b.inter hD), price_rectangle a (b.diff hD),
             price_rectangle a b, ← mul_add, measure_inter_add_sdiff _ hD]
       · rw [price_other μ ν t ht]; exact le_top
-  refine ⟨m.toMeasure gen,fun A B a b => ?_⟩
+  refine ⟨m.toMeasure gen, fun A B a b => ?_, ?_⟩
+  case refine_2 =>
+    intro s hs
+    have bound : m (toMeasurable (m.toMeasure gen) s) < ∞ := by
+      rw [← toMeasure_apply m gen (measurableSet_toMeasurable _ _), measure_toMeasurable]
+      exact hs
+    change OuterMeasure.ofFunction (price μ ν) z (toMeasurable (m.toMeasure gen) s) < ∞ at bound
+    rw [OuterMeasure.ofFunction_eq_iInf_mem _ _ (price_other μ ν)] at bound
+    obtain ⟨t,ht,cov,small⟩ := (show ∃ t : ℕ → Set (X × Y), (∀ i, rectangle (t i)) ∧
+        toMeasurable (m.toMeasure gen) s ⊆ ⋃ i, t i ∧ (∑' i, price μ ν (t i)) < ∞ by
+      simpa only [iInf_lt_iff, exists_prop] using bound)
+    unfold rectangle at ht
+    choose A B ha hb eq using ht
+    refine ⟨A, B, fun i => ⟨ha i, hb i, ?_⟩, ?_⟩
+    · have h := lt_of_le_of_lt (ENNReal.le_tsum i) small
+      rwa [eq i, price_rectangle (ha i) (hb i)] at h
+    simp_rw [eq] at cov
+    exact (subset_toMeasurable _ _).trans cov
   rw [toMeasure_apply _ _ (a.prod b)]
   refine le_antisymm ((OuterMeasure.ofFunction_le _).trans_eq (price_rectangle a b)) ?_
   rw [show m = OuterMeasure.ofFunction (price μ ν) z from rfl,
@@ -90,6 +117,12 @@ theorem p231_l68_general (μ : Measure X) (ν : Measure Y) :
     _ = ∑' i, price μ ν (t i) := by
       rw [lintegral_tsum meas]
       exact tsum_congr fun i => by rw [price,if_pos (ht i)]
+
+theorem p231_l68_general (μ : Measure X) (ν : Measure Y) :
+    ∃ ρ : Measure (X × Y), ∀ (A : Set X) (B : Set Y), MeasurableSet A → MeasurableSet B →
+      ρ (A ×ˢ B) = μ A * ν B := by
+  obtain ⟨ρ,h⟩ := rectangleProductExists μ ν
+  exact ⟨ρ,h.mass⟩
 abbrev ProductMeasureByRectangleCovers := @p231_l68_general
 
 theorem p231_l68 [SFinite ν] (A : Set X) (B : Set Y) :

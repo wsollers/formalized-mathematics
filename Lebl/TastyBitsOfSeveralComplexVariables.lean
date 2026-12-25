@@ -403,6 +403,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.SimpleLimits
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Integrals
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Convergence
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Products
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.FubiniCovers
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Diagonal
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Separation
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Exposed
