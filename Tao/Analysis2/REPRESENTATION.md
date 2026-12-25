@@ -1085,6 +1085,10 @@ This argument covers zero and infinite radii without any hypothesis
 on the boundary.
 
 Example 4.1.7 drops the zero coefficient before using the ratio test.
+The tail entry i is (i+1)(x−1)ⁱ⁺¹. For x ≠ 1 all these entries are
+nonzero, and the ratio of consecutive magnitudes simplifies to
+(1 + 1/(i+1))|x−1|. The reciprocal tends to zero, so the ratio
+tends to |x−1|.
 At the center all positive-degree terms vanish. For the endpoint
 examples changing the constant coefficient leaves both convergence
 tests unchanged. The four patterns use geometric, harmonic, reflected

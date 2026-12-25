@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter04.ConvergenceThreshold
+import Tao.Analysis2.Chapter04.WeightedPowerRatios
 import Tao.Analysis1.Chapter07.Boundary
 
 /-! Example 4.1.7 (PDF 81). Recover the radius from convergence and
@@ -10,31 +10,6 @@ noncomputable section
 
 open Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 open scoped ENNReal
-
-def indexTail (x : ℝ) := dropTerms 1 (terms 1 (fun n => n) x)
-
-theorem indexTailFormula (x : ℝ) (i : ℕ) :
-    indexTail x i = Tao.Analysis1.Chapter06.count i * (x-1)^(i+1) := by
-  simp [indexTail,dropTerms,terms,PowerTerm,definition_4_1_1,Tao.Analysis1.Chapter06.count,
-    Nat.add_comm 1 i]
-
-theorem indexTailNonzero {x : ℝ} (hx : x ≠ 1) (i : ℕ) : indexTail x i ≠ 0 := by
-  rw [indexTailFormula]
-  exact mul_ne_zero (countPos i).ne' (pow_ne_zero _ (sub_ne_zero.mpr hx))
-
-theorem example_4_1_7_ratio {x : ℝ} (hx : x ≠ 1) :
-    Approaches (ratios (magnitude (indexTail x))) |x-1| := by
-  have h := p197_l26.mul_const |x-1|
-  rw [one_mul] at h
-  apply h.congr
-  intro i
-  have hp : 0 < |x-1| := abs_pos.mpr (sub_ne_zero.mpr hx)
-  rw [ratios,ratios,magnitude,magnitude,indexTailFormula,indexTailFormula,
-    abs_mul,abs_mul,abs_pow,abs_pow,abs_of_pos (countPos _),abs_of_pos (countPos _),
-    pow_succ _ (i+1)]
-  field_simp
-
-abbrev RatioOfWeightedPowers := @example_4_1_7_ratio
 
 theorem example_4_1_7_inner (x : ℝ) (h : |x-1| < 1) :
     SeriesConverges (terms 1 (fun n => n) x) := by
