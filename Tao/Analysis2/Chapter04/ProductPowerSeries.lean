@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.DiagonalSeries
+import Tao.Analysis2.Chapter04.RecenteringBounds
 
 /-! Multiplication of power series, Theorem 4.4.1 (PDF 89–92). -/
 

@@ -460,6 +460,9 @@ For §4.4 the absolute row bound gives summability of the array.
 Each row sums to U vₙ, so the ordered sum by rows is U V
 (`p091_l20`). The first Fubini interchange (`p091_l38`) shows
 that the column sums converge in order to the same product.
+After inserting zeros before each shifted column, the second
+interchange (`p091_l66`) yields an absolutely convergent series
+of finite diagonals with sum U V.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

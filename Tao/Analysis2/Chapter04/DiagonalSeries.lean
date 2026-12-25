@@ -8,7 +8,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter08
+open Chapter03
 
 variable {u v : ℕ → ℝ} {U V : ℝ}
 
@@ -63,15 +63,20 @@ theorem p092_l22 (u v : ℕ → ℝ) (n : ℕ) :
 
 abbrev DiagonalHasFiniteSupport := p092_l22
 
-theorem p091_l66 (hu : Absolute u) (hv : Absolute v) (hs : SumsTo u U) (ht : SumsTo v V) :
-    Absolute (sequenceConvolution u v) ∧ SumsTo (sequenceConvolution u v) (U*V) := by
-  rw [AbsoluteSummabilityBridge] at hu hv
-  obtain ⟨_,_,_,ha,h₁,_,h₂⟩ :=
-    theorem_8_2_2 ((ListedSummability corollary_8_1_13).mpr (diagonalArraySummable hu hv))
-  simp only [p091_l48 hv] at h₁
-  rw [remark_7_2_3 h₁ (p091_l38 hu hv hs ht)] at h₂
-  simp only [p092_l22] at ha h₂
-  exact ⟨ha,h₂⟩
+theorem p091_l66 (hu : AbsolutelyConvergentNumericalSeries u)
+    (hv : AbsolutelyConvergentNumericalSeries v)
+    (hs : NumericalSeriesSumsTo u U) (ht : NumericalSeriesSumsTo v V) :
+    AbsolutelyConvergentNumericalSeries (sequenceConvolution u v) ∧
+    NumericalSeriesSumsTo (sequenceConvolution u v) (U*V) := by
+  have first := summableOfAbsoluteSeries hu
+  have second := summableOfAbsoluteSeries hv
+  -- Shifting a column by m and inserting m zeros leaves its sum unchanged.
+  have rows : NumericalSeriesSumsTo (fun m => ∑' n, diagonalArray u v (m,n)) (U*V) := by
+    simp only [p091_l48 second]
+    exact p091_l38 first second hs ht
+  -- In the new order only 0 ≤ m ≤ n contributes to the term of degree n.
+  have columns := orderedSumByColumns (diagonalArraySummable first second) rows
+  simpa only [p092_l22] using columns
 
 abbrev ProductByDiagonals := @p091_l66
 

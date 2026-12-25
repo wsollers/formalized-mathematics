@@ -1388,8 +1388,12 @@ For the first use of Fubini, identify
 the ordered row sum with the sum of the absolutely summable array.
 The interchange proved for Exercise 4.2.8(e) gives the same limit
 for the ordered series of column sums. After the change of index to total degree, a condition
-on the indices implements extension by zero. A fresh summability proof
-justifies a second exchange. The finite diagonals yield the convolution
+on the indices implements extension by zero. The first m terms of
+shifted row m are zero. The tail has the same terms as column m
+of the original array, so both its value and its absolute sum are
+preserved. This gives absolute summability of the shifted array and
+justifies the second use of Fubini. Its columns vanish beyond the
+total degree. The finite diagonals yield the convolution
 coefficients and the recentering theorem gives analyticity throughout
 the interval.
 
