@@ -295,6 +295,9 @@ for zero growth and zero radius for infinite growth.
 Remark 4.1.4 (`remark_4_1_4`) now proves the upper limit
 nonnegative from the first element of each tail. This justifies
 comparing the radius to a positive distance using reciprocals.
+Example 4.1.5(a) (`example_4_1_5_a`) now derives the limit
+of the nth roots of n by geometric decay. A comparison of tail
+suprema identifies the upper limit of the coefficient roots.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

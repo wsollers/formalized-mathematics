@@ -985,6 +985,14 @@ zero with positive infinity, as required on PDF 80. The open
 interval of convergence is represented by the strict distance bound,
 including the zero and infinite radius cases.
 
+In Example 4.1.5(a), taking positive-degree roots gives
+2n^(1/n). For each ε > 0 the sequence n/(1+ε)ⁿ tends to zero,
+so eventually 1 ≤ n < (1+ε)ⁿ. The nth roots of n therefore
+tend to one. To pass from a finite limit L to the upper limit,
+observe that every real number above L bounds some tail from
+above, and each real number below L is exceeded in every tail.
+Thus the coefficient roots have upper limit two and radius 1/2.
+
 `terms` has index zero for the constant term. `indexedPowers` uses
 Chapter 3's series notation with term one corresponding to index zero.
 `PowerSeriesSum` uses the ordered sum when it exists, with the fallback
