@@ -218,4 +218,45 @@ theorem theorem_E_1_6_i_covers {ρ : Measure (X × Y)} (h : RectangleProduct μ 
 
 abbrev RectangleCoverFubiniSections := @theorem_E_1_6_i_covers
 
+namespace RectangleProduct.Localization
+
+variable {f : X × Y → ℝ} (L : Localization μ ν f)
+
+/-- After integration in the second variable, the result agrees
+almost everywhere with the zero extension of the inner integral
+on the σ-finite subproduct. -/
+lemma innerAlmostEverywhere :
+    (fun x => ∫ y, f (x,y) ∂ν) =ᵐ[μ]
+      L.A.indicator (fun x => ∫ y in L.B, f (x,y) ∂ν) := by
+  filter_upwards [L.sections] with x same
+  by_cases hx : x ∈ L.A
+  · rw [indicator_of_mem hx, ← integral_indicator L.right]
+    exact integral_congr_ae same.1
+  rw [indicator_of_notMem hx, integral_congr_ae (same.2 hx)]
+  exact integral_zero _ _
+
+lemma integrableInner
+    (h : Integrable (fun x => ∫ y in L.B, f (x,y) ∂ν) (μ.restrict L.A)) :
+    Integrable (fun x => ∫ y, f (x,y) ∂ν) μ :=
+  ((integrable_indicator_iff L.left).mpr h).congr L.innerAlmostEverywhere.symm
+
+end RectangleProduct.Localization
+
+/-- Theorem E.1.6(ii) for the completed rectangle-cover product.
+Integrability on the restricted factors passes to the original ones
+by the almost-everywhere identities in both directions. -/
+theorem theorem_E_1_6_ii_covers {ρ : Measure (X × Y)} (h : RectangleProduct μ ν ρ)
+    {f : X × Y → ℝ} (int : Integrable (fun p : NullMeasurableSpace (X × Y) ρ => f p) ρ.completion) :
+    Integrable (fun y => ∫ x, f (x,y) ∂μ) ν ∧
+    Integrable (fun x => ∫ y, f (x,y) ∂ν) μ := by
+  have int := (RectangleProduct.integrableCompletion (μ := ρ) (g := f)).mp int
+  obtain ⟨L⟩ := h.localization int
+  letI := L.sigmaLeft
+  letI := L.sigmaRight
+  have restricted := h.integrableRestriction L int
+  exact ⟨L.swap.integrableInner restricted.integral_prod_right,
+    L.integrableInner restricted.integral_prod_left⟩
+
+abbrev RectangleCoverIntegrableIntegrals := @theorem_E_1_6_ii_covers
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixE

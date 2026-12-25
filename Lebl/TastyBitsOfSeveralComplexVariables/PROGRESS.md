@@ -30,8 +30,8 @@ no separate entries.
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 164 | 3 | 9 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
-| AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 91 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1901** | **107** | **79** |
+| AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 92 | 17 | 7 |
+| **Total** | **371 of 371 exercise headings** | **1902** | **107** | **79** |
 
 ## Chapter00
 
@@ -3001,6 +3001,12 @@ the null strips leaves σ-finite restrictions on which the usual
 section theorem applies. This proves integrability of almost every
 section in each direction for the product constructed on p. 231.
 
+For [E.1.6(ii)](AppendixE/FubiniCovers.lean)
+(`theorem_E_1_6_ii_covers`), integrate first in one variable on
+the same σ-finite restrictions. Extend by zero in the other variable.
+The resulting integrable function agrees almost everywhere with
+the original inner integral. Exchanging the factors gives both orders.
+
 **Open:** Two unrestricted simple-function claims fail on an infinite
 atom. The three clauses of E.1.6 need more than completeness and the
 rectangle rule to hold for every choice of product. The examples use
@@ -3012,7 +3018,7 @@ and qualified results have separate drafts.
 ## End of book
 
 The source pass covers pages 5–235. Pages 236–248 are further reading,
-index and notation, not another unit. The 2,087 ledger records include
+index and notation, not another unit. The 2,088 ledger records include
 corrections and counterexamples. Exercise headings count once across
 parts (66 + 122 + 42 + 57 + 18 + 66). Neither count measures proved results.
 
