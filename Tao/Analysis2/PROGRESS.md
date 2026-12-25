@@ -129,6 +129,9 @@ and Darboux bounds. The continuous variant (`p057_l60`) uses a
 local proof of the integral formula for continuous derivatives on
 [0,1] by approximation with secant slopes. The moving bump at `p058_l04` uses the same
 rectangle calculation on each sufficiently large symmetric interval.
+The power example after Remark 3.2.8 (`p059_l04`) now isolates
+a witness to error greater than 1/2 for every exponent. The
+inventory credits the existing left limit in Example 3.2.5.
 Exercise 3.2.2(c) on the open interval
 (`exercise_3_2_2_c`) now uses finite geometric sums and the
 pointwise decay from part (b). On the closed segment,

@@ -87,15 +87,22 @@ theorem p058_l31 (n : ℕ) :
 
 abbrev ExactPowerThresholds := p058_l31
 
+/-- Each exponent has a witness to a fixed positive error on [0,1]. -/
+lemma powerErrorNearOne (n : ℕ) :
+    ∃ x : Chapter01.UnitSegment, 1 / 2 < RealDistance (segmentPower n x) (endpointValue x) := by
+  obtain ⟨x, inside, large⟩ := largePowerNearOne n
+  refine ⟨⟨x, inside.1.le, inside.2.le⟩, ?_⟩
+  change 1 / 2 < |x^n - endpointValue x|
+  rw [endpointValue, if_neg inside.2.ne, sub_zero]
+  exact large.trans_le (le_abs_self _)
+
 theorem p059_l04 : ¬ ∃ f, UniformLimitIn RealDistance segmentPower f := by
-  rintro ⟨f,h⟩
-  rw [remark_3_2_8 example_1_1_4 h example_3_2_4.2.2.1] at h
-  obtain ⟨N,_,ht⟩ := h (1/2) (by norm_num)
-  obtain ⟨x,hx,hp⟩ := largePowerNearOne (N+1)
-  have hb := ht (N+1) (by omega) ⟨x,hx.1.le,hx.2.le⟩
-  change |x^(N+1) - endpointValue x| < 1/2 at hb
-  rw [endpointValue,if_neg hx.2.ne,sub_zero] at hb
-  exact hp.not_ge ((le_abs_self _).trans hb.le)
+  rintro ⟨f, uniform⟩
+  have pointwise := example_3_2_4.2.2.1
+  rw [remark_3_2_8 example_1_1_4 uniform pointwise] at uniform
+  obtain ⟨N, _, bound⟩ := uniform (1 / 2) (by norm_num)
+  obtain ⟨x, large⟩ := powerErrorNearOne (N + 1)
+  exact large.not_ge (bound (N + 1) (Nat.lt_succ_self N) x).le
 
 abbrev NoUniformLimitForPowers := p059_l04
 

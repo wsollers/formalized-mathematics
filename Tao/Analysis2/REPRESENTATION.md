@@ -494,6 +494,13 @@ With x fixed in [0,1), the inner limit equals the endpoint function,
 whose limit from the left is zero. The argument identifies each
 `limUnder` value using the corresponding convergence proof.
 
+The counterexample on PDF 59 lines 3–5 uses this same left limit.
+For each n some x in (0,1) has xⁿ > 1/2, while the pointwise
+limit from Example 3.2.4 is zero at x. Remark 3.2.8 fixes the only
+possible uniform limit. Taking n = N+1 contradicts any proposed
+uniform threshold N. This argument concerns [0,1]. Exercise 3.2.2(b)
+uses the same witnesses on (−1,1).
+
 Example 3.2.6 uses a local Darboux definition of the Riemann integral
 on a closed interval. `StepArea` calculates a finite step function’s
 area from open cells by height times length, joining adjacent pieces.
