@@ -1479,6 +1479,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   angle `2t` and two for the vector of signed length `h − 1` at
   angle `t`. The parameter rectangle is `[0,π] × [0,2]`. The exact
   relation on the two ends is `(0,h) ∼ (π,2 − h)`.
+- `Mobius.core t` is the parameter pair `(πt,1)`. Its image makes
+  one circuit for `0 ≤ t ≤ 1`. The determinant sign is the Jacobian
+  divided by its absolute value. It is independent of any choice
+  among the patches of the proposed orientation through that point.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.

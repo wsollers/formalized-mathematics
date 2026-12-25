@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 391 modules and the book aggregate is
+The build target for all 392 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 83 source records
+[issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
 
 ## Source inventory
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 146 | 3 | 13 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 147 | 3 | 12 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1881** | **107** | **83** |
+| **Total** | **371 of 371 exercise headings** | **1882** | **107** | **82** |
 
 ## Chapter00
 
@@ -2787,9 +2787,16 @@ identifies exactly the two ends by reflection. Compactness makes
 it a quotient map onto the surface. The half-angle formula gives
 a smooth inverse on an angular slice. Its derivative gives full
 rank, and the reflected identification carries the upper edge to
-the lower one for the boundary charts. The remaining step of
-`p218_l40` is to deduce the sign obstruction from any proposed
-orientation of the strip.
+the lower one for the boundary charts.
+
+The supplied [nonorientability proof](AppendixC/MobiusOrientation.lean)
+on p. 218 (`p218_l40`) assumes an oriented atlas and follows the
+middle circle. In each chart the inverse composed with the strip
+parametrization has an invertible derivative. The positive transition
+determinant makes its sign independent of the chart. This sign is
+continuous, but differentiation of the end identification multiplies
+it by −1. The intermediate value theorem (`p218_l40_seam`) would
+force the sign to vanish.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.
@@ -2807,8 +2814,7 @@ space. Each term of the atlas sum is unchanged.
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization
 on overlaps and the identification of graph
-integrals with actual boundary integrals. Other gaps include the
-Möbius nonorientability argument, ambient extension,
+integrals with actual boundary integrals. Other gaps include ambient extension,
 the intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.
