@@ -136,3 +136,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.InverseEigenvalue
 import Zorich.MathematicalAnalysis2.Chapter10.MatrixNormEstimates
 import Zorich.MathematicalAnalysis2.Chapter10.OrthonormalMatrixBounds
 import Zorich.MathematicalAnalysis2.Chapter10.PolynomialDifferentiation
+import Zorich.MathematicalAnalysis2.Chapter10.PolynomialMultiplication

@@ -1675,3 +1675,9 @@ are continuous. To test differentiation, use the powers from the endpoint exampl
 on PDF 70:34–41. Their squared lengths are `1/(2n+1)`. Passing from `xⁿ⁺¹` to
 `(n+1)xⁿ` increases length by a factor at least `n+1`, precluding a finite norm
 in Proposition 1. The polynomial norm instances are local to the proof.
+
+PDF 77:47–49. Integrating the pointwise inequality `x² P(x)² ≤ P(x)²` on the
+unit interval bounds the norm of multiplication by x by one. On `xⁿ` the squared
+ratio in (10.26) is `(2n+1)/(2n+3)`. Given a proposed smaller norm M, take n
+large enough that `1/(n+1) < 1 − M²`. The squared ratio then exceeds M²,
+contradicting (10.27). This reasoning uses only the supremum in the definition.

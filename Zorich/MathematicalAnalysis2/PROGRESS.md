@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 5(a)
-(printed pp. 1–60, PDF 18:1–77:46). The next passage begins at PDF 77:47.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 5(b)
+(printed pp. 1–60, PDF 18:1–77:49). The next passage begins at PDF 77:50.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 5(a) | 77 | 13 | 1 | 1 | 15 |
-| Cumulative | 18–77 | 672 | 16 | 32 | 720 |
+| §10.2.4 Problems and exercises through Exercise 5(b) | 77 | 14 | 1 | 1 | 16 |
+| Cumulative | 18–77 | 673 | 16 | 32 | 721 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -600,6 +600,9 @@ bounds for an orthonormal basis (`exercise_10_2_4_d_corrected`).
 
 [PolynomialDifferentiation](Chapter10/PolynomialDifferentiation.lean) constructs the
 polynomial norm of Exercise 5 and proves discontinuity of differentiation in part (a).
+
+[PolynomialMultiplication](Chapter10/PolynomialMultiplication.lean) proves the exact
+norm of multiplication by x in Exercise 5(b) using the same monomial lengths.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

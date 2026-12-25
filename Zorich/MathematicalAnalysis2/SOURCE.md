@@ -32,7 +32,7 @@ The scan and its extracts stay outside Git.
 | §10.2.1 Definitions and examples | 66–68 | 49–51 |
 | §10.2.2 The norm of a transformation | 68–72 | 51–55 |
 | §10.2.3 The space of continuous transformations | 73–76 | 56–59 |
-| §10.2.4 Problems and exercises through Exercise 5(a) | 77 | 60 |
+| §10.2.4 Problems and exercises through Exercise 5(b) | 77 | 60 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
