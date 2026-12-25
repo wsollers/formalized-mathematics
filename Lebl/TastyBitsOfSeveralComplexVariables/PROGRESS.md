@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 392 modules and the book aggregate is
+The build target for all 393 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 147 | 3 | 12 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 148 | 3 | 12 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1882** | **107** | **82** |
+| **Total** | **371 of 371 exercise headings** | **1883** | **107** | **82** |
 
 ## Chapter00
 
@@ -2798,6 +2798,18 @@ continuous, but differentiation of the end identification multiplies
 it by −1. The intermediate value theorem (`p218_l40_seam`) would
 force the sign to vanish.
 
+On p. 219 the supplied [ambient extension proof](AppendixC/AmbientExtension.lean)
+(`p219_l03_interior`) gives the equivalence for every embedded
+manifold without boundary. Project the parametrization to tangent
+coordinates. The inverse stays smooth on a common neighborhood
+because the derivative stays invertible there. Compose the chart
+expression of the function with that inverse. To glue the local
+extensions, use a smooth partition of unity as on p. 221, taken on
+the open union of their windows. The manifold need not be closed.
+The same argument (`p219_l03_patches`) reduces the general case
+to simultaneous smooth extension in the parameters at boundary
+points. This half-space step remains open.
+
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.
 This union is open and the windows cover it. Restricting its smooth
@@ -2814,7 +2826,8 @@ space. Each term of the atlas sum is unchanged.
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization
 on overlaps and the identification of graph
-integrals with actual boundary integrals. Other gaps include ambient extension,
+integrals with actual boundary integrals. Other gaps include smooth extension
+through a boundary face,
 the intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.

@@ -1483,6 +1483,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   one circuit for `0 ≤ t ≤ 1`. The determinant sign is the Jacobian
   divided by its absolute value. It is independent of any choice
   among the patches of the proposed orientation through that point.
+- In the extension problem on p. 219, `AmbientExtension.extendsNear`
+  asks for one extension that is smooth on a whole neighborhood and
+  agrees with the given map on the relative neighborhood. At a
+  boundary point this is required for both the parametrization
+  and the function in that parametrization. The distinction matters
+  because `SmoothFunction` uses `ContDiffOn` on the closed model side.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.
