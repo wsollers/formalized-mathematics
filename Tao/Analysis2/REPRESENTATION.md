@@ -1256,9 +1256,14 @@ tend to zero, so eventually their magnitudes are below one. Add one
 to the sum of the earlier magnitudes to obtain a common positive
 bound C. Division by (r−ε)ⁿ gives the coefficient estimate.
 
-The majorant in Exercise 4.2.7 gives absolute
-convergence for each new coefficient and a bound uniform in its order
-after rescaling. For the final interchange, insert zero entries for
+For part (c) fix R strictly between |b−a| and r and use part (b)
+with ε = r−R. After writing n = i+m, the absolute value of each
+term is at most C times term i of Exercise 4.2.7 with x = |b−a|
+and radius R. Compare the ordered partial sums to obtain absolute
+convergence. This justifies using the unordered sum for the value
+of each new coefficient. The triangle inequality for finite sums
+passes to the limit and bounds that value by C R/(R−|b−a|)ᵐ⁺¹.
+This also yields a bound uniform in the order after rescaling. For the final interchange, insert zero entries for
 m>n. The absolute row totals come from the binomial formula applied
 to |b−a|+|x−b|. They form a convergent series. Theorem 8.2.2 of
 Volume I now applies, and deleting the leading m zero entries of each

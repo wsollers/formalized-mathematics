@@ -408,6 +408,9 @@ For Exercise 4.2.8(a) (`exercise_4_2_8_a`), containment of the
 open intervals bounds the distance between their centers.
 Part (b) (`exercise_4_2_8_b`) uses the vanishing terms of the
 series at a + (r−ε). A finite sum handles the initial terms.
+Part (c) (`exercise_4_2_8_c`) proves absolute convergence of each
+new coefficient by comparison with the differentiated geometric
+series at the distance between the centers.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
