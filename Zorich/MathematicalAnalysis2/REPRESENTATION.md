@@ -2043,3 +2043,13 @@ to the axis, including zero velocity when ω = 0. The velocities of the
 three frame vectors determine the spatial matrix and hence ω uniquely.
 This supplies the argument at each differentiability point without
 assuming results from the later exercise.
+
+PDF 87:29–41. The displayed arrow and Definition 3 specify Y as
+the target, also called V once on line 32. The text on line 39 puts
+aᵢ in X. Its space is Xᵢ, identified with the affine slice of X through
+a by sending u to a plus the displacement u − aᵢ on axis i. This
+isometry works for each finite product norm of §10.1, including the
+maximum norm. Taking the inverse image of U supplies the claimed open
+neighborhood of aᵢ. In the convention of (10.31) the function has
+ambient type and its domain is specified separately. The coordinate
+formula holds on the entire slice and in particular on this domain.

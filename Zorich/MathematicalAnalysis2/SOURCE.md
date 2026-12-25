@@ -36,6 +36,7 @@ The scan and its extracts stay outside Git.
 | §10.3.1 Mappings differentiable at a point | 78–79 | 61–62 |
 | §10.3.2 The general rules for differentiation | 79–80 | 62–63 |
 | §10.3.3 Some examples | 80–87 | 63–70 |
+| §10.3.4 The partial derivatives of a mapping through Definition 3 | 87 | 70 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

@@ -181,3 +181,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DifferentiatedOrthogonality
 import Zorich.MathematicalAnalysis2.Chapter10.AngularVelocityMatrix
 import Zorich.MathematicalAnalysis2.Chapter10.EulerAngles
 import Zorich.MathematicalAnalysis2.Chapter10.SpatialAngularVelocity
+import Zorich.MathematicalAnalysis2.Chapter10.PartialMapping

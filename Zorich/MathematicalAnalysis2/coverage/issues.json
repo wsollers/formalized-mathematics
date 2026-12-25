@@ -168,6 +168,7 @@
     {"id":"p085_l01","pdf":[85,85],"printed":["68","68"],"lines":[1,2],"reason":"Running head."},
     {"id":"p085_l30","pdf":[85,85],"printed":["68","68"],"lines":[30,31],"reason":"Pointer to the higher terms already provided by the series (10.36), with no additional formula stated."},
     {"id":"p086_l01","pdf":[86,86],"printed":["69","69"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p087_l01","pdf":[87,87],"printed":["70","70"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p087_l01","pdf":[87,87],"printed":["70","70"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p087_l28","pdf":[87,87],"printed":["70","70"],"lines":[28,28],"reason":"Subsection heading for partial derivatives."}
   ]
 }
