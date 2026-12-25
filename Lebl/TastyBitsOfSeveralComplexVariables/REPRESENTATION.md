@@ -1075,6 +1075,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   disc with the preimage of the target ball. The image equals
   the zero locus inside that ball and has local dimension one
   at the specified value.
+- The obstruction on p. 197 uses a pure surface of local dimension
+  two at the vertex. The domain can be any open subset of ℂ². The
+  proof only requires that the map have values in the cone and hit
+  the vertex. It therefore excludes injective local parametrizations
+  even without requiring surjectivity onto a neighborhood.
 - Theorem 6.7.6 uses the last coordinate of a finite tuple for
   the distinguished scalar base. All preceding coordinates are
   vertical. Its local form takes dimension one at the origin.

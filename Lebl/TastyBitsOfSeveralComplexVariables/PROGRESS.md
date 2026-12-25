@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 366 modules and the book aggregate is
+The build target for all 367 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 90 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 275 | 17 | 11 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 276 | 17 | 11 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1860** | **107** | **90** |
+| **Total** | **371 of 371 exercise headings** | **1861** | **107** | **90** |
 
 ## Chapter00
 
@@ -1878,6 +1878,25 @@ a closed ball in its plane, and its diameter is twice its radius.
 The same continuation argument used in dimension two forces a
 point outside the slice if the local germ extends inside the
 hypersurface in one fixed neighborhood.
+
+The [quadric cone](Chapter06/QuadraticCone.lean) supplies the
+obstruction on p. 197 (`p197_l09_obstruction`). The parametrization
+(u,v) ↦ (u²,uv,v²) of xz = y² covers the surface. Pullback gives
+global irreducibility by the identity theorem and local irreducibility
+at the vertex by primality of the kernel on germs.
+
+For an injective holomorphic map from an open subset of the plane
+ℂ² into the cone, the first and last coordinate germs at a preimage
+of zero cannot have a common nonunit factor. Its zeros would be
+isolated, contrary to Exercise 1.2.21. By Theorem 6.4.2 and the
+existence of square roots of units, the map lifts through the
+parametrization. The lift is injective, so its image contains a
+neighborhood of zero. Opposite nonzero points there would have the
+same image on the cone.
+
+The broader resolution statement (`p197_l09`) remains open. The
+quadratic map identifies opposite points even away from the vertex,
+so it does not give a resolution.
 
 Example 6.8.1 (p. 197, `example_6_8_1`) follows the printed
 normalization at an arbitrary point. Flatten the regular holomorphic
