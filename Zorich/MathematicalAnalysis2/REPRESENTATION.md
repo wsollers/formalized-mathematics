@@ -2349,3 +2349,9 @@ over the open segment, as in Theorem 1. For a finite supremum
 repeat (10.49′) on [ε,1−ε]. All points in the bisection and in
 the remainder estimate stay on the segment. Let ε decrease to zero
 using continuity on the closed segment at both endpoints.
+
+PDF 92:43–44. The mapping g used in the corollary is continuous
+on the closed segment. For any point with interior parameter t,
+subtract A from the representative L(t) of the linear part.
+This leaves both the set of admissible increments and the
+remainder unchanged. Apply the preceding restricted estimate to g.

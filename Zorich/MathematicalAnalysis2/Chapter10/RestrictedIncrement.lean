@@ -97,5 +97,30 @@ theorem p092_l38 (L : ℝ → continuousLinearSubspace K X Y)
 
 abbrev FiniteIncrementOnRestrictedMapping := @p092_l38
 
+-- PDF 92:43–44. Subtract A(th) along the segment as in the corollary.
+-- The remainder estimate is unchanged on all admissible increments.
+theorem p092_l43 (A : continuousLinearSubspace K X Y) (L : ℝ → continuousLinearSubspace K X Y)
+    (continuous : ContinuousOn f (segmentDomain K x h)) (expansion : segmentExpansion x h f L) :
+    ENNReal.ofReal ‖f (x + h) - f x - A.val h‖ ≤
+      (⨆ t ∈ Ioo (0 : ℝ) 1, linearTransformationNorm (L t - A).val) * ENNReal.ofReal ‖h‖ := by
+  let g := fun y => f y - A.val (y - x)
+  have continuousA : Continuous A.val := A.property
+  have continuousG : ContinuousOn g (segmentDomain K x h) :=
+    continuous.sub (continuousA.comp (continuous_id.sub continuous_const)).continuousOn
+  have restricted : segmentExpansion x h g (fun t => L t - A) := by
+    intro t member
+    obtain ⟨α, equation, remainder⟩ := expansion t member
+    refine ⟨α, ?_, remainder⟩
+    intro k belongs
+    let y := segmentPoint K x h t
+    change f (y + k) - A.val (y + k - x) - (f y - A.val (y - x)) =
+      ((L t).val k - A.val k) + α k
+    rw [sub_sub_sub_comm, ← map_sub, sub_sub_sub_cancel_right, add_sub_cancel_left,
+      equation k belongs, add_sub_right_comm]
+  have estimate := p092_l38 (fun t => L t - A) continuousG restricted
+  simpa only [g, add_sub_cancel_left, sub_self, map_zero, sub_zero, sub_right_comm] using estimate
+
+abbrev RestrictedLinearRemainderBound := @p092_l43
+
 end
 end Zorich.MathematicalAnalysis2.Chapter10

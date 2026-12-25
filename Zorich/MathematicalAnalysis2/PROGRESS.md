@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3 and §10.4.1 through the restricted mapping estimate
-(printed pp. 1–75, PDF 18:1–92:42). The next passage begins at PDF 92:43.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3 and §10.4.1
+(printed pp. 1–75, PDF 18:1–92:44). The next passage begins at PDF 92:45.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -42,8 +42,8 @@ Unreviewed material is outside the current counts.
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
 | §10.3.5 Problems and exercises | 88–90 | 34 | 0 | 5 | 39 |
-| §10.4.1 The finite-increment theorem through the restricted mapping estimate | 90–92 | 11 | 1 | 0 | 12 |
-| Cumulative | 18–92 | 787 | 17 | 39 | 843 |
+| §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
+| Cumulative | 18–92 | 788 | 17 | 39 | 844 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -901,6 +901,9 @@ along the segment.
 [RestrictedIncrement](Chapter10/RestrictedIncrement.lean) proves
 the estimate for a mapping restricted to the segment, using the
 increment expansion only within that set.
+
+The same module proves the restricted form of the corollary by
+subtracting A on the line. This completes §10.4.1.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
