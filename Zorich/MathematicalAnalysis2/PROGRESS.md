@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 5(b)
-(printed pp. 1–60, PDF 18:1–77:49). The next passage begins at PDF 77:50.
+The source pass covers Chapter 9, §10.1 and §10.2
+(printed pp. 1–60, PDF 18:1–77:51). The next passage begins at PDF 78:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 5(b) | 77 | 14 | 1 | 1 | 16 |
-| Cumulative | 18–77 | 673 | 16 | 32 | 721 |
+| §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
+| Cumulative | 18–77 | 674 | 16 | 32 | 722 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -603,6 +603,9 @@ polynomial norm of Exercise 5 and proves discontinuity of differentiation in par
 
 [PolynomialMultiplication](Chapter10/PolynomialMultiplication.lean) proves the exact
 norm of multiplication by x in Exercise 5(b) using the same monomial lengths.
+
+[ProjectionComposition](Chapter10/ProjectionComposition.lean) finishes §10.2.4 with
+the strict composition bound of Exercise 6 for projections onto the coordinate axes.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

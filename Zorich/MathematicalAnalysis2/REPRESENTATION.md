@@ -1681,3 +1681,10 @@ unit interval bounds the norm of multiplication by x by one. On `xⁿ` the squar
 ratio in (10.26) is `(2n+1)/(2n+3)`. Given a proposed smaller norm M, take n
 large enough that `1/(n+1) < 1 − M²`. The squared ratio then exceeds M²,
 contradicting (10.27). This reasoning uses only the supremum in the definition.
+
+PDF 77:50–51. Use the projections onto the two coordinate axes in the real
+Euclidean plane, as requested. Both maps are idempotent. Each fixes its unit
+basis vector and shortens or preserves every other length, giving norm one by
+(10.26). The second projection vanishes on the range of the first, so the
+composition has norm zero. The comparison uses the same continuous operator
+norm as the supplement to Proposition 2.
