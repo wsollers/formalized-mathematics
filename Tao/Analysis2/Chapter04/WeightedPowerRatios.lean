@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.ConvergenceThreshold
+import Tao.Analysis2.Chapter03.ClosedGeometricSeries
 
 /-! Example 4.1.7 (PDF 81). The coefficient of degree zero vanishes.
 Start the ratio test with the term of degree one. -/
@@ -35,6 +36,53 @@ theorem example_4_1_7_ratio {x : ℝ} (hx : x ≠ 1) :
   field_simp
 
 abbrev RatioOfWeightedPowers := @example_4_1_7_ratio
+
+/-- Adding back a finite initial segment changes only the limiting sum. -/
+lemma convergenceFromTail {u : ℕ → ℝ} (k : ℕ)
+    (tail : Chapter03.NumericalSeriesConverges (fun i => u (k+i))) :
+    Chapter03.NumericalSeriesConverges u := by
+  obtain ⟨L, limit⟩ := tail
+  let initial := ∑ j ∈ Finset.range k, u j
+  refine ⟨initial + L, (tendsto_add_atTop_iff_nat k).mp ?_⟩
+  apply (limit.const_add initial).congr'
+  filter_upwards with n
+  rw [Nat.add_comm n k, Finset.sum_range_add]
+
+/-- Once consecutive ratios fall below q < 1, iteration bounds the
+remaining terms by a multiple of the geometric series of ratio q. -/
+lemma ratioTestConvergence {u : ℕ → ℝ} {L : ℝ} (nonzero : ∀ i, u i ≠ 0)
+    (ratios : Tendsto (absoluteRatios u) atTop (𝓝 L)) (below : L < 1) :
+    Chapter03.AbsolutelyConvergentNumericalSeries u := by
+  obtain ⟨q, larger, smaller⟩ := exists_between (max_lt below zero_lt_one)
+  obtain ⟨above, positive⟩ := max_lt_iff.mp larger
+  obtain ⟨N, bound⟩ := eventually_atTop.1 (ratios.eventually (gt_mem_nhds above))
+  have geometric (n : ℕ) : |u (N+n)| ≤ |u N| * q^n := by
+    induction n with
+    | zero => simp
+    | succ n previous =>
+      have step : |u (N+n+1)| ≤ q * |u (N+n)| :=
+        ((div_lt_iff₀ (abs_pos.mpr (nonzero _))).mp (bound (N+n) (by omega))).le
+      rw [pow_succ, ← mul_assoc, mul_comm _ q]
+      exact step.trans (mul_le_mul_of_nonneg_left previous positive.le)
+  have comparison : Chapter03.NumericalSeriesConverges (fun i : ℕ => |u N| * q^(i+1)) := by
+    obtain ⟨sum, limit⟩ := (Chapter03.p066_l27 positive smaller).2
+    refine ⟨|u N| * sum, ?_⟩
+    simpa only [Finset.mul_sum] using limit.const_mul |u N|
+  apply convergenceFromTail (N+1)
+  apply orderedSeriesComparison _ comparison
+  intro i
+  rw [abs_abs, add_assoc, Nat.add_comm 1 i]
+  exact geometric (i+1)
+
+theorem example_4_1_7_inner (x : ℝ) (h : |x-1| < 1) :
+    Chapter03.NumericalSeriesConverges (terms 1 (fun n => n) x) := by
+  by_cases center : x = 1
+  · subst x
+    exact ⟨_, (p079_l25 _ _).1⟩
+  have absolute := ratioTestConvergence (indexTailNonzero center) (example_4_1_7_ratio center) h
+  exact convergenceFromTail 1 (numericalConvergenceOfAbsolute absolute)
+
+abbrev WeightedPowersConvergeInside := example_4_1_7_inner
 
 end
 

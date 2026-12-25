@@ -1088,7 +1088,13 @@ Example 4.1.7 drops the zero coefficient before using the ratio test.
 The tail entry i is (i+1)(x−1)ⁱ⁺¹. For x ≠ 1 all these entries are
 nonzero, and the ratio of consecutive magnitudes simplifies to
 (1 + 1/(i+1))|x−1|. The reciprocal tends to zero, so the ratio
-tends to |x−1|.
+tends to |x−1|. Below distance one, choose q strictly between
+that distance and one. Beyond some N, consecutive magnitudes
+have ratio at most q. The nth subsequent term is bounded by
+the magnitude at N times qⁿ. Compare with the geometric series,
+then restore the finite initial segment using the identity
+for a sum over a range of length k+n. At x = 1 the center
+calculation applies directly.
 At the center all positive-degree terms vanish. For the endpoint
 examples changing the constant coefficient leaves both convergence
 tests unchanged. The four patterns use geometric, harmonic, reflected

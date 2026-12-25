@@ -336,7 +336,10 @@ without a change of integral conventions. The radius criterion
 (`p081_l15`) compares the tested convergence threshold with the
 two root tests in this volume. The ratio limit in Example 4.1.7
 (`example_4_1_7_ratio`) now follows from the reciprocal limit
-and cancellation at each noncentral argument.
+and cancellation at each noncentral argument. For
+`example_4_1_7_inner`, iteration of the eventual ratio bound
+and geometric comparison give absolute convergence of the
+tail, then convergence of the full series.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

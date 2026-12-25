@@ -11,17 +11,6 @@ noncomputable section
 open Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 open scoped ENNReal
 
-theorem example_4_1_7_inner (x : ℝ) (h : |x-1| < 1) :
-    SeriesConverges (terms 1 (fun n => n) x) := by
-  by_cases hx : x = 1
-  · subst x
-    exact ⟨_,(p079_l25 _ _).1⟩
-  have he := ((EqualEnvelopes ..).mp (example_4_1_7_ratio hx)).1
-  exact (drop_iff _ 1).mp (corollary_7_5_3_a 1 (indexTailNonzero hx)
-    (he.trans_lt (EReal.coe_lt_coe_iff.mpr h))).2
-
-abbrev WeightedPowersConvergeInside := example_4_1_7_inner
-
 theorem example_4_1_7_outer (x : ℝ) (h : 1 < |x-1|) :
     SeriesDiverges (terms 1 (fun n => n) x) := by
   have hx : x ≠ 1 := by rintro rfl; norm_num at h
