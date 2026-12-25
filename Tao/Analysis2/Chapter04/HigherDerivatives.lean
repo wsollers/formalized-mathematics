@@ -64,8 +64,8 @@ theorem Expansion.derive (h : Expansion E f a r c) :
     rw [derivWithin_of_mem_nhds hm]
     exact (h.derivative hx).deriv
   have ht := (proposition_7_2_9 hh).choose
-  rw [hd,PowerSeriesSum,p080_l47,dif_pos ht]
-  exact valueSums ht
+  rw [hd]
+  exact orderedPowerSeriesSum ht
 
 theorem Expansion.iterate (h : Expansion E f a r c) (k : ℕ) :
     Expansion E (DerivativeOn E f k) a r (derivativeCoefficients^[k] c) := by

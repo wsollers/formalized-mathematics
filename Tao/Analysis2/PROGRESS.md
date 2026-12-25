@@ -312,6 +312,10 @@ radius, the roots of the terms exceed a fixed number above
 one in every tail. Theorem 4.1.6(b) (`theorem_4_1_6_b`,
 Exercise 4.1.1(b)) now proves the convergence half of the
 root test locally by geometric comparison.
+The sum function in Theorem 4.1.6 (`p080_l47`) now selects the
+limit of the ordered partial sums defined in this volume.
+Uniqueness identifies it with every established sum, including
+at convergent boundary points.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

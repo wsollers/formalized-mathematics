@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.RadiusTests
+import Tao.Analysis2.Chapter04.OrderedPowerSeries
 import Tao.Analysis2.Chapter03.DerivativeSeries
 
 /-! Theorem 4.1.6(c). On a closed interval inside the radius, the series of
@@ -13,24 +14,10 @@ open scoped ENNReal Classical
 
 variable {a x r : ℝ} {c : ℕ → ℝ}
 
-def convergenceInterval (a : ℝ) (c : ℕ → ℝ) := {x : ℝ | ENNReal.ofReal |x-a| < Radius c}
-
-def p080_l47 (a : ℝ) (c : ℕ → ℝ) (x : ℝ) :=
-  if h : SeriesConverges (terms a c x) then SeriesValue _ h else 0
-
-abbrev PowerSeriesSum := p080_l47
-
-theorem sumOfConvergentTerms {L : ℝ} (h : SumsTo (terms a c x) L) :
-    PowerSeriesSum a c x = L := by
-  have hc : SeriesConverges (terms a c x) := ⟨L,h⟩
-  rw [PowerSeriesSum,p080_l47,dif_pos hc]
-  exact remark_7_2_3 (valueSums hc) h
-
 theorem p080_l49 (hx : x ∈ convergenceInterval a c) :
     SumsTo (terms a c x) (PowerSeriesSum a c x) := by
   have h := (proposition_7_2_9 (theorem_4_1_6_b hx)).choose
-  rw [PowerSeriesSum,p080_l47,dif_pos h]
-  exact valueSums h
+  exact orderedPowerSeriesSum h
 
 abbrev OrderedSumInsideRadius := @p080_l49
 

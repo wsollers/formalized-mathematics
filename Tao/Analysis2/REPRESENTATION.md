@@ -1024,8 +1024,11 @@ the ordered partial sums of the absolute values.
 
 `terms` has index zero for the constant term. `indexedPowers` uses
 Chapter 3's series notation with term one corresponding to index zero.
-`PowerSeriesSum` uses the ordered sum when it exists, with the fallback
-value off this domain immaterial to every assertion. An actual sum is
+`PowerSeriesSum` chooses the limit of the partial sums over 0 ≤ i < N
+when these sums converge. Uniqueness makes the selection independent
+of the convergence witness. This also covers conditionally convergent
+endpoints. The value zero assigned in the divergent case serves only
+to define a function on the whole real line. An actual sum is
 proved on the open interval. The M-test compares with the absolute
 series at the right endpoint of each smaller closed interval. For
 0 ≤ r < s the bound
