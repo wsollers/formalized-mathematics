@@ -2178,3 +2178,15 @@ by projection to a coordinate gives a convergent series for each entry.
 Transpose takes each power to the same power of the transpose.
 Conjugation is continuous and additive and fixes the reciprocal
 factorials, so it too passes through this series.
+
+PDF 89:12–13. The displayed matrix has rows (−1, 0) and (1, −1).
+The exercise omits the scalar field after a complex part (d). Over ℝ
+every exponential has the square root exp(A/2) by Exercise 2(b).
+If a real matrix B squared to the display, the lower-left entry
+would force tr B ≠ 0. The upper-right entry would then force B₁₂ = 0,
+so the top-left entry would be a real square equal to −1.
+
+Over ℂ let N have just one nonzero entry, −1 in position (2,1).
+It commutes with πi I. Since N² = 0, its exponential is I + N.
+The exponential of πi I is −I, so Exercise 2(b) gives the displayed
+matrix as exp(πi I + N).

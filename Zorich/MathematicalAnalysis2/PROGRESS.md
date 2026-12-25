@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 4(d)
-(printed pp. 1–72, PDF 18:1–89:11). The next passage begins at PDF 89:12.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 4(e)
+(printed pp. 1–72, PDF 18:1–89:13). The next passage begins at PDF 89:14.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 4(d) | 88–89 | 14 | 0 | 2 | 16 |
-| Cumulative | 18–89 | 756 | 16 | 36 | 808 |
+| §10.3.5 Problems and exercises through Exercise 4(e) | 88–89 | 16 | 0 | 3 | 19 |
+| Cumulative | 18–89 | 758 | 16 | 37 | 811 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -831,6 +831,10 @@ proves strict positivity in Exercise 4(c) over the reals.
 
 [MatrixExponentialSymmetries](Chapter10/MatrixExponentialSymmetries.lean)
 establishes the two identities of Exercise 4(d) entry by entry.
+
+[NegativeJordanExponential](Chapter10/NegativeJordanExponential.lean)
+proves Exercise 4(e) over ℝ and supplies the complex counterexample.
+The unqualified record `exercise_10_3_4_e` remains open.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
