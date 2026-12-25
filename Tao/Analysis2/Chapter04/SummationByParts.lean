@@ -2,28 +2,15 @@ import Tao.Analysis2.Chapter04.UniformPowerSeries
 import Tao.Analysis2.Chapter04.FiniteSummationByParts
 import Tao.Analysis1.Chapter11.Parts
 
-/-! §4.3. Lemma 4.3.2, the continuous analogue and Exercise 4.3.1
-(PDF 87, 89). Prefixes of length N stop at index N−1. -/
+/-! Remark 4.3.3 (PDF 87). The continuous analogue of summation by parts. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
-  Tao.Analysis1.Chapter11
+open Set Filter Topology Tao.Analysis1.Chapter11
 
-variable {a b : ℕ → ℝ} {A B L : ℝ}
-
-theorem lemma_4_3_2 (ha : Approaches a A) (hb : Approaches b B)
-    (hs : SumsTo (fun n => (a (n+1)-a n)*b n) L) :
-    SumsTo (fun n => a (n+1)*(b (n+1)-b n)) (A*B - a 0*b 0 - L) := by
-  apply (((ha.mul hb).sub_const (a 0*b 0)).sub hs).congr
-  intro N
-  exact sub_eq_of_eq_add' (exercise_4_3_1_hint a b N).symm
-
-abbrev SummationByParts := @lemma_4_3_2
-abbrev exercise_4_3_1 := @lemma_4_3_2
-abbrev VerifySummationByParts := @exercise_4_3_1
+variable {A L : ℝ}
 
 theorem remark_4_3_3 {F G f g t u I : ℝ → ℝ}
     (hd : ∀ x ≥ 0, Antiderivative (Icc 0 x) f F ∧ Antiderivative (Icc 0 x) g G)

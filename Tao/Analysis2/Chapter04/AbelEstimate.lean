@@ -47,7 +47,8 @@ theorem p088_l12 (hd : SumsTo d D) (hy : |y| < 1) :
     rw [terms,PowerTerm,definition_4_1_1,sub_zero,← he]
   rw [heq] at hs
   have h := lemma_4_3_2 hr (tendsto_pow_atTop_nhds_zero_iff.mpr hy) hs
-  simpa only [hz,zero_mul,pow_zero,mul_one,zero_sub,neg_neg] using h
+  simp only [hz, zero_mul, pow_zero, mul_one, zero_sub, neg_neg] at h
+  exact h
 
 abbrev AbelRemainderSeries := @p088_l12
 

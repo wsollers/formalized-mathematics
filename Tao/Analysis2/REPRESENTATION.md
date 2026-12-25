@@ -1299,6 +1299,11 @@ For the hint to Exercise 4.3.1, add the two finite sums at each
 index n. The combined term is aₙ₊₁bₙ₊₁ − aₙbₙ. Summing over N
 terms leaves aₙbₙ at the endpoint n = N minus a₀b₀. The printed
 sums through index N therefore use N + 1 terms.
+For Lemma 4.3.2 the boundary expression tends to AB − a₀b₀.
+Subtracting the first partial sum, which tends to L, gives
+convergence of the second series to M = AB − a₀b₀ − L. The
+equivalent equation L = AB − a₀b₀ − M keeps the first sum on
+the left as in the printed formula.
 The comparison with integration by parts takes limits of the Volume I
 finite-interval identity with explicit integrability and convergence
 hypotheses. The endpoint proof keeps the original order of the series,
