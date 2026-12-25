@@ -1380,7 +1380,11 @@ endpoint implications are stated separately.
 The first array has rows indexed by the second sequence. The row
 estimate is valid even when the first absolute sum is interpreted as a
 totalized infinite sum. The subsequent summability argument uses both
-absolute convergence hypotheses. For the first use of Fubini, identify
+absolute convergence hypotheses. Write U and V for the two ordered
+sums. For each n, summing uₘvₙ over m gives U vₙ. Multiplying the
+partial sums of v by the constant U shows that the ordered sum
+of the rows is U V.
+For the first use of Fubini, identify
 the ordered row sum with the sum of the absolutely summable array.
 The interchange proved for Exercise 4.2.8(e) gives the same limit
 for the ordered series of column sums. After the change of index to total degree, a condition

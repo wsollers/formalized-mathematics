@@ -456,9 +456,10 @@ limit (`theorem_4_3_1_left`). The full theorem (`theorem_4_3_1`)
 uses the ordered series of this volume for both independent
 endpoint hypotheses and the convergence statement in the interior.
 
-For §4.4 the absolute row bound and array summability proofs feed
-the first Fubini interchange (`p091_l38`). The column sums converge
-in order to the product of the two sums.
+For §4.4 the absolute row bound gives summability of the array.
+Each row sums to U vₙ, so the ordered sum by rows is U V
+(`p091_l20`). The first Fubini interchange (`p091_l38`) shows
+that the column sums converge in order to the same product.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
