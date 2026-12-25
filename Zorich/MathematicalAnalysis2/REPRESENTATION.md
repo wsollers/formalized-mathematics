@@ -2165,3 +2165,8 @@ PDF 89:6–7. Over ℂ the determinant equals the product of the
 eigenvalues with algebraic multiplicity. Applying Exercise 4(a)
 makes this the product of scalar exponentials. The sum of the
 exponents is the trace of A.
+
+PDF 89:8. For a real finite-dimensional space, including ℝⁿ, apply
+Exercise 2(b) to the two equal summands A/2. By Exercise 2(c)
+the determinant of exp(A/2) multiplied by that of exp(−A/2) is one.
+Its square is therefore strictly positive and equals det(exp A).
