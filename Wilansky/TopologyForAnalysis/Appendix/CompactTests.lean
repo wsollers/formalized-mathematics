@@ -20,8 +20,9 @@ abbrev CompactSpacesHemicompact := @p363_l13
 theorem p363_l40 [Countable X] (small : Pseudofinite X) : Hemicompact X := by
   let tests : Set (Set X) := {K | IsClosed K ∧ IsCompact K}
   refine ⟨tests,?_,Subset.rfl,fun K valid => ⟨K,valid,Subset.rfl⟩⟩
-  exact (countable_setOf_finite_subset (countable_univ : (univ : Set X).Countable)).mono
-    fun K valid => ⟨small K valid.2,subset_univ K⟩
+  apply (countable_setOf_finite_subset (countable_univ : (univ : Set X).Countable)).mono
+  intro K valid
+  exact ⟨small K valid.2,subset_univ K⟩
 abbrev CountablePseudofiniteSpacesHemicompact := @p363_l40
 
 theorem p373_l34 [DiscreteTopology X] : Pseudofinite X :=
@@ -110,7 +111,9 @@ theorem p365_l19 [CompactlyCoherentSpace X] {S : Set X} (closed : IsClosed S) :
   constructor
   · rintro ⟨y,inside,equal⟩
     have member : x ∈ F := show x.val ∈ S from equal ▸ y.property
-    exact ⟨⟨x,member⟩,(show inclusion ⟨x,member⟩ = y from Subtype.ext equal.symm).symm ▸ inside,rfl⟩
+    refine ⟨⟨x,member⟩,?_,rfl⟩
+    change inclusion ⟨x,member⟩ ∈ A
+    rwa [show inclusion ⟨x,member⟩ = y from Subtype.ext equal.symm]
   · rintro ⟨y,inside,rfl⟩
     exact ⟨inclusion y,inside,rfl⟩
 abbrev ClosedSubspacesPassCompactTests := @p365_l19
@@ -134,7 +137,9 @@ theorem p386_l43 [CompactlyCoherentSpace X] (localTests : ∀ K : Set X, IsCompa
   constructor
   · rintro ⟨y,inside,equal⟩
     have member : x ∈ V := show x.val ∈ S from equal ▸ y.property
-    exact ⟨⟨x,member⟩,(show inclusion ⟨x,member⟩ = y from Subtype.ext equal.symm).symm ▸ inside,rfl⟩
+    refine ⟨⟨x,member⟩,?_,rfl⟩
+    change inclusion ⟨x,member⟩ ∈ U
+    rwa [show inclusion ⟨x,member⟩ = y from Subtype.ext equal.symm]
   · rintro ⟨y,inside,rfl⟩
     exact ⟨inclusion y,inside,rfl⟩
 abbrev OpenSubspacesFromLocallyCompactTests := @p386_l43
@@ -158,8 +163,9 @@ theorem p365_l89 {fine coarse : TopologicalSpace X} (refines : fine ≤ coarse)
     (closed : @CompactSetsClosed X coarse) : @CompactSetsClosed X fine := by
   intro K compact
   have oldCompact : @IsCompact X coarse K := by
-    simpa only [image_id] using compact.image (continuous_id_of_le refines)
-  exact (closed K oldCompact).preimage (continuous_id_of_le refines)
+    simpa only [image_id] using @IsCompact.image X X fine coarse K id compact
+      (continuous_id_of_le refines)
+  exact (closed K oldCompact).mono refines
 abbrev RefinementPreservesClosedCompactSets := @p365_l89
 
 theorem p387_l75 [CompactSpace X] (failure : ¬ T2Space X) :
@@ -174,12 +180,12 @@ theorem p365_l92 : ∃ (X : Type) (_ : TopologicalSpace X),
   exact ⟨OnePoint RationalCopy,inferInstance,closed,fun square => notClosed (square _ small)⟩
 abbrev ClosedCompactSetsNeedNotSurviveSquaring := p365_l92
 
-universe u
+universe u v
 
 def p386_l28 (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ {Y : Type u} [TopologicalSpace Y] (f : X → Y),
     (∀ K : Set X, IsClosed K → IsCompact K → ContinuousOn f K) → Continuous f
-abbrev ClosedCompactContinuityTest := @p386_l28
+abbrev ClosedCompactContinuityTest := @p386_l28.{u,v}
 
 theorem p365_l17_counterexample {A : Type u} [TopologicalSpace A]
     (test : ClosedCompactContinuityTest.{u,u} A) : CompactlyCoherentSpace A := by
