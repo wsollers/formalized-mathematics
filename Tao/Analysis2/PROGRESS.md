@@ -422,6 +422,9 @@ from a local proof of the polynomial factor derivative rule.
 In Remark 4.2.11 (`remark_4_2_11`) all Taylor partial sums
 vanish while the function is strictly positive at r/2 for r > 0.
 
+Exercise 4.3.1 (`exercise_4_3_1_hint`) combines the two finite
+sums term by term and telescopes the differences of products.
+
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

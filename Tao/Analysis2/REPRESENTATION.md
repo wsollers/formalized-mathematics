@@ -1295,7 +1295,10 @@ with the Taylor series there.
 
 ## §4.3 Abel’s theorem
 
-The summation by parts proof uses prefixes of length N starting at zero.
+For the hint to Exercise 4.3.1, add the two finite sums at each
+index n. The combined term is aₙ₊₁bₙ₊₁ − aₙbₙ. Summing over N
+terms leaves aₙbₙ at the endpoint n = N minus a₀b₀. The printed
+sums through index N therefore use N + 1 terms.
 The comparison with integration by parts takes limits of the Volume I
 finite-interval identity with explicit integrability and convergence
 hypotheses. The endpoint proof keeps the original order of the series,

@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.UniformPowerSeries
+import Tao.Analysis2.Chapter04.FiniteSummationByParts
 import Tao.Analysis1.Chapter11.Parts
 
 /-! §4.3. Lemma 4.3.2, the continuous analogue and Exercise 4.3.1
@@ -13,23 +14,12 @@ open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
 variable {a b : ℕ → ℝ} {A B L : ℝ}
 
-theorem exercise_4_3_1_hint (a b : ℕ → ℝ) (N : ℕ) :
-    Prefix (fun n => (a (n+1)-a n)*b n) N +
-      Prefix (fun n => a (n+1)*(b (n+1)-b n)) N = a N*b N - a 0*b 0 := by
-  induction N with
-  | zero => simp
-  | succ N ih =>
-    rw [prefix_succ,prefix_succ]
-    linarith
-
-abbrev SummationByPartsPrefixes := exercise_4_3_1_hint
-
 theorem lemma_4_3_2 (ha : Approaches a A) (hb : Approaches b B)
     (hs : SumsTo (fun n => (a (n+1)-a n)*b n) L) :
     SumsTo (fun n => a (n+1)*(b (n+1)-b n)) (A*B - a 0*b 0 - L) := by
   apply (((ha.mul hb).sub_const (a 0*b 0)).sub hs).congr
   intro N
-  linarith [exercise_4_3_1_hint a b N]
+  exact sub_eq_of_eq_add' (exercise_4_3_1_hint a b N).symm
 
 abbrev SummationByParts := @lemma_4_3_2
 abbrev exercise_4_3_1 := @lemma_4_3_2
