@@ -48,7 +48,7 @@ private lemma isolatedFace (o : IsOpen U) (pos : 0 < R)
 
 -- On the complement of the discriminant each zero lies on just one
 -- local sheet. The sheet through the zero section must be that section.
-private lemma separateSection (o : IsOpen U) (pos : 0 < R)
+lemma separateSection (o : IsOpen U) (pos : 0 < R)
     (hol : DifferentiableOn ℂ F (U ×ˢ ball 0 R))
     (sectionZero : ∀ x ∈ U, F (x,0) = 0) {p : Space n} (hp : p ∈ U)
     {z : ℂ} (hz : z ∈ ball (0 : ℂ) R) (nonzero : F (p,z) ≠ 0) :

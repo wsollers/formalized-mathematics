@@ -908,6 +908,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   of the free and dependent coordinate spaces. The point goes
   to zero. The local graph equivalence holds for any subset,
   since the two implications only use the chart data.
+- For Theorem 6.5.11 (p. 187), each chart of the singular locus
+  has strictly smaller dimension than some regular charts of the
+  original variety arbitrarily near its center. This compares all
+  entries in the maximum on p. 186 and gives strict inequality
+  whenever the two maxima exist. The chart bound is vacuous for
+  an empty singular locus and assigns no dimension to the empty set.
+  No analyticity assumption on the singular locus enters the proof.
 - In Exercise 6.6.4 (p. 190) the dense open part is written as
   the intersection of the patch with an ambient open set. Equality
   of the two germs means agreement in a neighborhood of the point.

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 346 modules and the book aggregate is
+The build target for all 347 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 96 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 263 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1847** | **105** | **96** |
+| **Total** | **371 of 371 exercise headings** | **1848** | **105** | **96** |
 
 ## Chapter00
 
@@ -1734,6 +1734,18 @@ complexifications, local fiber regularity, reciprocity and extension of
 regular germs. The ledger separates the empty-set exception in 6.5.10,
 the obstruction to fixed-parameter interpolation in 6.7.8
 and the counterexample to the converse in 6.7.9.
+
+Lebl states Theorem 6.5.11 on p. 187 without proof. The supplied
+[dimension argument](Chapter06/SingularDimension.lean)
+(`theorem_6_5_11_dimension`) extends the patch argument of Exercise
+6.6.4 to arbitrary codimension. Flatten a regular patch in the
+singular locus and tilt a transverse line while fixing the patch.
+Project along the line. A regular graph downstairs lifts on a smaller
+open set, as in `p194_l39`, so a bound on regular dimensions descends.
+If the bound were the dimension of the patch, induction and separation
+of the sheet of height zero would make the patch agree locally with
+the whole variety somewhere. That point would be regular. Analyticity
+of the singular locus in general remains open.
 
 On pp. 171–172, the literal boundary assertion `p171_l52` stays open.
 The function z(4 + (z − 1) exp(1/(z − 1))) has just one simple zero
