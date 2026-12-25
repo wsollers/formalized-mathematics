@@ -157,6 +157,7 @@
     {"id":"p079_l41","pdf":[79,79],"printed":["62","62"],"lines":[41,44],"reason":"Section heading and standing conventions on normed spaces and open sets for the rules below."},
     {"id":"p080_l01","pdf":[80,80],"printed":["63","63"],"lines":[1,2],"reason":"Running head."},
     {"id":"p080_l32","pdf":[80,80],"printed":["63","63"],"lines":[32,33],"reason":"Notice that the proofs of rules a, b and c are omitted with a pointer to the finite-dimensional treatment in §8.3."},
-    {"id":"p080_l34","pdf":[80,80],"printed":["63","63"],"lines":[34,34],"reason":"Subsection heading for the examples."}
+    {"id":"p080_l34","pdf":[80,80],"printed":["63","63"],"lines":[34,34],"reason":"Subsection heading for the examples."},
+    {"id":"p081_l01","pdf":[81,81],"printed":["64","64"],"lines":[1,2],"reason":"Running head."}
   ]
 }

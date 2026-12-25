@@ -1762,3 +1762,8 @@ PDF 80:35–41. A neighborhood is represented by membership of x in its interior
 The constant value y₀ is required only on that neighborhood. Thus both f(x+h)
 and f(x) equal y₀ whenever x+h lies there. Taking the zero transformation
 in (10.31) leaves the identically zero remainder, which is o(h).
+
+PDF 80:42–81:6. Example 2 declares f on X, then writes x ∈ A without
+introducing A. The proof uses only x ∈ X and works at every point of that
+domain, hence also on any subset A of X. The continuous linear transformation
+itself supplies the linear part of (10.31), with zero remainder by additivity.

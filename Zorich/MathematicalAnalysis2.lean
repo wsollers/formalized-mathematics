@@ -148,3 +148,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.LinearityOfDifferentiation
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentialChainRule
 import Zorich.MathematicalAnalysis2.Chapter10.InverseDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.ConstantDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.LinearDifferential
