@@ -1516,6 +1516,9 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   construction uses real linear maps; the singular comparison for real forms
   is distinct from cohomology with complex coefficients.
 - Chart integration uses **signed** row minors, never absolute values.
+  `ParameterMeasureFactors` unfolds the default measure on `R k` in
+  `ParametricIntegral` to the product over `Fin k`. The ambient
+  dimension `n` indexes the rows available for the minors.
   `HasAtlasIntegral` requires integrable local densities and an unordered
   sum; subordination uses support closed relative to the manifold. Explicit
   circle and hemisphere formulas are parametrized integrals. The spherical
