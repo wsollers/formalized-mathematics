@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter04.AbelLimit
 import Tao.Analysis2.Chapter04.RealAnalytic
 
-/-! Theorem 4.3.1 (PDF 86–89). Use a signed radius to combine the
-coefficient substitution and the reflection in the left endpoint proof. -/
+/-! Theorem 4.3.1 (PDF 86–89). Combine the normalized right endpoint
+limit with reflection of the coefficients at the left endpoint. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -12,14 +12,7 @@ open Set Filter Topology Tao.Analysis1.Chapter07
 
 open scoped Classical
 
-variable {c : ℕ → ℝ} {a R L : ℝ}
-
-theorem theorem_4_3_1_left (hR : 0 < R) (h : SumsTo (fun n => c n*(-R)^n) L) :
-    Tendsto (PowerSeriesSum a c) (𝓝[centered a R] (a-R)) (𝓝 L) := by
-  rw [sub_eq_add_neg a R]
-  exact abelEndpoint hR ((abs_neg R).trans (abs_of_pos hR)) h
-
-abbrev AbelLeftEndpoint := @theorem_4_3_1_left
+variable {c : ℕ → ℝ} {R : ℝ}
 
 theorem theorem_4_3_1 (a : ℝ) (hR : 0 < R) (hr : Radius c = ENNReal.ofReal R) :
     (∀ x ∈ centered a R, SumsTo (terms a c x) (PowerSeriesSum a c x)) ∧

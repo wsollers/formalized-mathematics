@@ -450,7 +450,9 @@ without requiring absolute convergence at one.
 The substitution in `p087_l57` preserves each term and the
 ordered sum. With the negative sign it reflects the coefficients.
 At a + R the rescaled variable tends to one within (−1,1), giving
-the right endpoint limit (`theorem_4_3_1_right`).
+the right endpoint limit (`theorem_4_3_1_right`). Reflecting x
+about a and replacing cₙ by (−1)ⁿcₙ yields the left endpoint
+limit (`theorem_4_3_1_left`).
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

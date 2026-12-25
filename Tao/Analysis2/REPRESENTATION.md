@@ -1364,6 +1364,10 @@ For q = R > 0 the inequality |x−a| < R gives |(x−a)/R| < 1.
 The rescaled variable tends to one as x approaches a + R.
 Composing with this substitution proves the right endpoint limit
 using only convergence of the ordered series ∑ cₙRⁿ.
+For the left endpoint apply this right endpoint result to (−1)ⁿcₙ.
+The map x ↦ a + (a−x) preserves the interval and sends a−R to a+R.
+The reflected term ((−1)ⁿcₙ)(a−x)ⁿ is exactly cₙ(x−a)ⁿ, so
+composing with the reflection recovers the original series.
 
 ## §4.4 Multiplication of power series
 
