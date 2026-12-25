@@ -44,13 +44,14 @@ def productFilter (F L : Filter G) := map (fun p : G × G => p.1*p.2) (F ×ˢ L)
 theorem lemma_12_2_4_left {F L : Filter G} (first : @Cauchy G (LeftStructure G) F)
     (second : @Cauchy G (LeftStructure G) L) :
     @Cauchy G (LeftStructure G) (productFilter F L) := by
+  letI := LeftStructure G
   haveI := first.1
   haveI := second.1
   refine theorem_12_1_1.1.cauchy_iff.mpr ⟨by unfold productFilter; infer_instance,?_⟩
   intro U near
   obtain ⟨V,valid,triple⟩ := tripleSmall near
   obtain ⟨B,inside,closeB⟩ := (theorem_12_1_1.1.cauchy_iff.mp second).2 V valid
-  obtain ⟨b,member⟩ := nonempty_of_mem inside
+  obtain ⟨b,member⟩ := Filter.nonempty_of_mem inside
   have shifted : (fun x => b⁻¹*x*b) ⁻¹' V ∈ 𝓝 (1 : G) :=
     ((continuous_const.mul continuous_id).mul continuous_const).continuousAt.preimage_mem_nhds
       (by simpa)
@@ -72,10 +73,12 @@ private theorem inverseProduct (F L : Filter G) :
 theorem lemma_12_2_4_right {F L : Filter G} (first : @Cauchy G (RightStructure G) F)
     (second : @Cauchy G (RightStructure G) L) :
     @Cauchy G (RightStructure G) (productFilter F L) := by
-  have small := lemma_12_2_4_left (second.map problem_12_2_105_a)
-    (first.map problem_12_2_105_a)
+  have small := lemma_12_2_4_left
+    (@Cauchy.map G G (RightStructure G) (LeftStructure G) L Inv.inv second problem_12_2_105_a)
+    (@Cauchy.map G G (RightStructure G) (LeftStructure G) F Inv.inv first problem_12_2_105_a)
   rw [← inverseProduct] at small
-  simpa [map_map,Function.comp_def] using small.map problem_12_2_105_b
+  have mapped := (lemma_12_2_3_a _).mp small
+  rwa [map_map,show (Inv.inv : G → G) ∘ Inv.inv = id from funext inv_inv,map_id] at mapped
 abbrev RightCauchyFilterProduct := @lemma_12_2_4_right -- 276:41-45
 theorem lemma_12_2_4_both {F L : Filter G} (first : @Cauchy G (BilateralStructure G) F)
     (second : @Cauchy G (BilateralStructure G) L) :
@@ -88,13 +91,16 @@ abbrev BilateralCauchyFilterProduct := @lemma_12_2_4_both -- 276:41-45
 theorem problem_12_2_201 {u x : ℕ → G}
     (small : @Cauchy G (BilateralStructure G) (map u atTop)) (limit : Tendsto x atTop (𝓝 1)) :
     Tendsto (fun n => u n * x n * (u n)⁻¹) atTop (𝓝 1) := by
+  letI := RightStructure G
   have right := (cauchy_inf_uniformSpace.mp small).2
+  apply tendsto_def.mpr
   intro U near
   obtain ⟨V,valid,triple⟩ := tripleSmall near
   obtain ⟨A,inside,close⟩ := (problem_12_1_18_a.cauchy_iff.mp right).2 V valid
   obtain ⟨k,member⟩ := (show ∀ᶠ n in atTop, u n ∈ A from inside).exists
   have shifted : Tendsto (fun n => u k*x n*(u k)⁻¹) atTop (𝓝 1) := by
     simpa using ((limit.const_mul (u k)).mul_const (u k)⁻¹)
+  change ∀ᶠ n in atTop, u n * x n * (u n)⁻¹ ∈ U
   filter_upwards [mem_map.mp inside,shifted.eventually_mem valid] with n hn smallX
   rw [show u n*x n*(u n)⁻¹ =
     u n*(u k)⁻¹*(u k*x n*(u k)⁻¹)*(u k*(u n)⁻¹) by group]
@@ -125,16 +131,16 @@ theorem problem_12_2_103 :
   exact isClosed_iInter fun x =>
     (isClosed_eq (by fun_prop) continuous_const).inter (isClosed_eq (by fun_prop) continuous_const)
 abbrev IntervalHomeomorphismsClosedInverseGraph := problem_12_2_103 -- 278:41-45
+open UniformSpace in
 theorem problem_12_2_104 :
     @CompleteSpace IntervalGroup
       (UniformSpace.comap asMap inferInstance ⊓
         UniformSpace.comap (fun f : IntervalGroup => asMap f⁻¹) inferInstance) := by
-  let graph := fun f : IntervalGroup => (asMap f,asMap f⁻¹)
-  have inducing : @IsUniformInducing IntervalGroup (IntervalMaps × IntervalMaps)
-      (UniformSpace.comap asMap inferInstance ⊓
-        UniformSpace.comap (fun f : IntervalGroup => asMap f⁻¹) inferInstance) _ graph := by
+  letI : UniformSpace IntervalGroup := UniformSpace.comap asMap inferInstance ⊓
+    UniformSpace.comap (fun f : IntervalGroup => asMap f⁻¹) inferInstance
+  have inducing : IsUniformInducing (fun f : IntervalGroup => (asMap f,asMap f⁻¹)) := by
     constructor
-    rw [uniformity_prod,comap_inf,comap_comap,comap_comap]
+    rw [uniformity_prod,Filter.comap_inf,Filter.comap_comap,Filter.comap_comap]
     rfl
   exact (completeSpace_iff_isComplete_range inducing).mpr problem_12_2_103.isComplete
 abbrev SimultaneousUniformCompletenessOfMapsAndInverses := problem_12_2_104 -- 278:46-47
