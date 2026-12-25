@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 403 modules and the book aggregate is
+The build target for all 404 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 158 | 3 | 10 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 159 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1893** | **107** | **80** |
+| **Total** | **371 of 371 exercise headings** | **1894** | **107** | **80** |
 
 ## Chapter00
 
@@ -2911,8 +2911,14 @@ of the transition derivative and a common partition of unity.
 `interiorSumIntegral` identifies the sum of the differentiated
 pieces with the integral of the exterior derivative.
 
+The [boundary restriction](AppendixC/BoundaryTrace.lean)
+(`p224_l03_restriction`) pulls a smooth intrinsic form back to
+the boundary. In the boundary patch of p. 218 it inserts a zero
+in the final coordinate of each argument. The supplied proof shows
+smoothness and independence of the charts for any embedded inclusion.
+
 **Open:** For Theorem C.6 the signed face sum still needs to be
-identified with the integral on the induced oriented boundary,
+identified with the integral of this restriction on the oriented boundary,
 including the endpoint convention. The comparison between
 real de Rham cohomology and singular cohomology remains open in
 positive degrees (`p223_l58`).

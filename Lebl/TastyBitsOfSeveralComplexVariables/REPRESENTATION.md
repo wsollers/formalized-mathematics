@@ -1556,6 +1556,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   parameter axes. For a compact manifold, a common smooth partition
   compares these values across all decompositions and compatible
   oriented atlases. This construction only needs finite sums.
+- `Restriction.restrict` sends a form to an embedded subset by
+  composing a smaller chart with the inverse of a larger chart.
+  The derivative of this change of parameters acts on each vector
+  argument. Full rank of the larger chart identifies these vectors
+  on overlaps. `Intrinsic.boundaryTrace` specializes this linear
+  operation to the boundary, including degree zero.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient
