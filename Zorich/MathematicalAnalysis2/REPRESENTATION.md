@@ -1842,3 +1842,14 @@ PDF 83:34–35. Write the cross product of §10.2, Example 7, with two
 arguments. Its norm is one, so the transformation is continuous. The
 two-slot case of Example 5 gives h₁ × x₂ + x₁ × h₂. Preserving the argument
 order matters because interchanging the factors changes the sign.
+
+PDF 83:36–37. The scan shows x₂ as the first entry in both of the last
+two terms of the scalar triple product differential. Use the determinant
+of the three rows in the positively oriented standard orthonormal basis
+to represent the scalar triple product. By §10.2, Example 8, it is trilinear
+and has norm one in these coordinates. Applying the general formula in
+Example 5 leaves x₁ fixed when either of the other two arguments varies.
+At the standard frame with the same frame as the increment, all three
+terms equal one. The last two printed terms vanish by alternation, giving
+one in place of three. The original, correction and obstruction have
+separate inventory entries.
