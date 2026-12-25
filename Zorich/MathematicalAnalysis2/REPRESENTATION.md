@@ -2131,3 +2131,9 @@ majorant from Example 7 ensures absolute convergence, so these groups
 sum to the product of the two exponential series whenever both converge.
 On the complete space of Example 7 this proves the asserted identity
 for all commuting operators.
+
+PDF 88:60–61. In (10.37) at zero only the identity term remains.
+Supply the proof of invertibility by applying the product argument
+of part (b) to A and −A in each order. Both products equal the
+exponential of zero. These two identities give the continuous inverse
+in the sense of Example 6.
