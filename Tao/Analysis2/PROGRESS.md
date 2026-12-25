@@ -302,7 +302,10 @@ Example 4.1.5(b) (`example_4_1_5_b`) now proves that the
 roots 2ⁿ exceed every finite bound in every tail. The reciprocal
 convention then gives radius zero. In Example 4.1.5(c)
 (`example_4_1_5_c`), the same calculation with base 1/2
-gives upper limit zero and infinite radius.
+gives upper limit zero and infinite radius. For the range
+assertion in Remark 4.1.4 (`remark_4_1_4_range`), geometric
+coefficients realize every finite root growth. Part (b) supplies
+the infinite case.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

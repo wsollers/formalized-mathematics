@@ -52,6 +52,28 @@ theorem example_4_1_5_c :
 
 abbrev InfiniteRadius := example_4_1_5_c
 
+/-! The range of the root growth and of the radius in Remark 4.1.4. -/
+
+theorem rootsOfPowers {q : ℝ} (hq : 0 ≤ q) (i : ℕ) :
+    coefficientRoots (fun n => q^n) i = q := by
+  rw [coefficientRootAt, abs_of_nonneg (pow_nonneg hq _),
+    Real.pow_rpow_inv_natCast hq (Nat.succ_ne_zero i)]
+
+theorem remark_4_1_4_range (r : ℝ≥0∞) :
+    ∃ c, (rootUpperLimit (coefficientRoots c)).toENNReal = r ∧ Radius c = r⁻¹ := by
+  suffices growth : ∃ c, (rootUpperLimit (coefficientRoots c)).toENNReal = r by
+    obtain ⟨c, value⟩ := growth
+    exact ⟨c, value, congrArg (·⁻¹) value⟩
+  by_cases infinite : r = ∞
+  · refine ⟨fun n => (2:ℝ)^(n^2), ?_⟩
+    rw [example_4_1_5_b.1, EReal.toENNReal_top, infinite]
+  · refine ⟨fun n => r.toReal^n, ?_⟩
+    have constant : Tendsto (coefficientRoots (fun n => r.toReal^n)) atTop (𝓝 r.toReal) :=
+      tendsto_const_nhds.congr fun i => (rootsOfPowers ENNReal.toReal_nonneg i).symm
+    rw [rootUpperLimitOfTendsto constant, EReal.real_coe_toENNReal, ENNReal.ofReal_toReal infinite]
+
+abbrev EveryRootGrowthAndRadius := remark_4_1_4_range
+
 end
 
 end Tao.Analysis2.Chapter04

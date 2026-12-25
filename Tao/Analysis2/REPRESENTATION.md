@@ -999,6 +999,11 @@ For part (c), q = 1/2 makes the roots tend to zero. Their upper
 limit is zero by the finite-limit argument in part (a), giving
 infinite radius by the other reciprocal convention.
 
+To realize the full range in Remark 4.1.4, take cₙ = qⁿ for
+finite q ≥ 0. Every positive-degree root is q, including q = 0.
+Part (b) gives the remaining upper limit +∞. Since the extended
+reciprocal is its own inverse, every radius also occurs.
+
 `terms` has index zero for the constant term. `indexedPowers` uses
 Chapter 3's series notation with term one corresponding to index zero.
 `PowerSeriesSum` uses the ordered sum when it exists, with the fallback
