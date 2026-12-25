@@ -1530,6 +1530,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   are the quotients by `realExact` and `complexExact` using the
   coboundaries of p. 223. At degree zero `realInitial` checks that
   the denominator agrees with the image of the initial zero space.
+- For `DegreeZero.singular` on p. 223, a singular zero-simplex is a
+  point and a singular one-simplex is a continuous map of the unit
+  interval. Real cochains in those degrees are arbitrary functions
+  on these sets. The coboundary uses the terminal value minus the
+  initial value. This computes the degree-zero quotient without
+  imposing continuity on the cochains or smoothness on paths.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient

@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 399 modules and the book aggregate is
+The build target for all 400 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 154 | 3 | 10 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 155 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1889** | **107** | **80** |
+| **Total** | **371 of 371 exercise headings** | **1890** | **107** | **80** |
 
 ## Chapter00
 
@@ -2875,14 +2875,23 @@ projection](AppendixC/RealForms.lean) (`p223_l58_real`) commutes
 with changes of coordinates and with the differential. In particular
 a complex primitive of a real form gives a real primitive by taking
 its real part. The projection passes to the quotient of closed forms
-by exact forms and retracts the inclusion in every degree. The
-isomorphism with singular cohomology in `p223_l58` remains open.
+by exact forms and retracts the inclusion in every degree.
+
+In [degree zero](AppendixC/DeRhamZero.lean) the supplied proof of
+`p223_l58_zero` identifies the two real cohomology groups by evaluation
+on points. A closed zero-form is constant on small convex parameter
+neighborhoods by the mean value inequality, also at the boundary.
+Its values therefore agree at the ends of every continuous path.
+Conversely, singular cocycles are constant along the images of local
+parameter segments and give closed zero-forms. The initial images in
+both complexes vanish.
 
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization
 on overlaps and the identification of graph
 integrals with actual boundary integrals. The comparison between
-real de Rham cohomology and singular cohomology remains open.
+real de Rham cohomology and singular cohomology remains open in
+positive degrees (`p223_l58`).
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.
 

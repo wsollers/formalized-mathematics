@@ -372,6 +372,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.SmoothAmbient
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.ParameterMeasure
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Intrinsic
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.RealForms
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.DeRhamZero
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.AtlasRefinement
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.PatchSums
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Derivative
