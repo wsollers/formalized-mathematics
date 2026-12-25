@@ -947,7 +947,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   matrix rank over the complex numbers. The minor equations follow
   from rank and conversely give a factorization as an outer product.
   Row and column permutations carry the pivot chart to each of
-  the six possible positions.
+  the six possible positions. The final claim concerns equality
+  of the common zero germs of the functions. In the supplied proof
+  the cyclic minors have column pairs (1,2), (2,3), (3,1), changing
+  the sign of the printed (1,3) minor. Integer polynomials encode
+  differential operators acting on complex holomorphic germs.
+  Their pairing with a germ takes values in the complex numbers,
+  so the positive integer factors from differentiation stay nonzero.
 - For the component step on p. 188, `SheetSelection` stores the
   vertical entry first and projects to the tail. The ambient set
   may contain the entire product. The discriminant data are the
