@@ -1562,6 +1562,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   argument. Full rank of the larger chart identifies these vectors
   on overlaps. `Intrinsic.boundaryTrace` specializes this linear
   operation to the boundary, including degree zero.
+- For a positive-dimensional boundary, `OutwardFirstBoundary` gives
+  the sign comparing the restricted chart with any induced oriented
+  boundary chart. `FaceStokes.signedChange` multiplies the transition
+  determinant by this sign to recover the absolute Jacobian.
+  `boundarySumIntegral` identifies the sum of the face contributions
+  with the intrinsic oriented integral of the boundary restriction.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient

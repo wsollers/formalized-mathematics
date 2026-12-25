@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 404 modules and the book aggregate is
+The build target for all 405 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 159 | 3 | 10 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 160 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1894** | **107** | **80** |
+| **Total** | **371 of 371 exercise headings** | **1895** | **107** | **80** |
 
 ## Chapter00
 
@@ -2917,9 +2917,15 @@ the boundary. In the boundary patch of p. 218 it inserts a zero
 in the final coordinate of each argument. The supplied proof shows
 smoothness and independence of the charts for any embedded inclusion.
 
-**Open:** For Theorem C.6 the signed face sum still needs to be
-identified with the integral of this restriction on the oriented boundary,
-including the endpoint convention. The comparison between
+The [oriented boundary integral](AppendixC/OrientedBoundary.lean)
+(`p224_l03_boundary`) proves Theorem C.6 when the boundary dimension
+is positive. The supplied argument proves the boundary compact,
+uses a second partition there and applies the outward-first sign
+to compare the restricted charts with the induced atlas. Both
+integrals exist and have the same unique value.
+
+**Open:** For Theorem C.6 on curves identify the signed face sum with
+the point integral over the endpoints. The comparison between
 real de Rham cohomology and singular cohomology remains open in
 positive degrees (`p223_l58`).
 Separate records distinguish the printed domain, orientation, dimension
