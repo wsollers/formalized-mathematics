@@ -167,3 +167,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.InversePerturbationBound
 import Zorich.MathematicalAnalysis2.Chapter10.PerturbedInverseFactorization
 import Zorich.MathematicalAnalysis2.Chapter10.OperatorGeometricSeries
 import Zorich.MathematicalAnalysis2.Chapter10.InverseOperatorSeries
+import Zorich.MathematicalAnalysis2.Chapter10.InverseExpansion

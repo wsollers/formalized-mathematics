@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the inverse series in Proposition 2
-(printed pp. 1–67, PDF 18:1–84:2). The next passage begins at PDF 84:3.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Proposition 2
+(printed pp. 1–68, PDF 18:1–85:15). The next passage begins at PDF 85:16.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the inverse series in Proposition 2 | 80–84 | 21 | 0 | 1 | 22 |
-| Cumulative | 18–84 | 711 | 16 | 33 | 760 |
+| §10.3.3 Some examples through Proposition 2 | 80–85 | 23 | 0 | 1 | 24 |
+| Cumulative | 18–85 | 713 | 16 | 33 | 762 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -697,7 +697,7 @@ and uniqueness. The differentiation argument follows Proposition 2.
 
 [InversePerturbationBound](Chapter10/InversePerturbationBound.lean)
 proves the norm estimate on PDF 84:17–20 as a prerequisite for Proposition 2.
-The full inversion expansion (10.33) is still pending.
+The operator norm in this estimate agrees with the one defined in §10.2.
 
 [PerturbedInverseFactorization](Chapter10/PerturbedInverseFactorization.lean)
 proves (10.34), reducing the problem to inversion of the second factor on X.
@@ -708,6 +708,10 @@ and its sum is both a left and a right inverse of the identity minus Δ.
 
 [InverseOperatorSeries](Chapter10/InverseOperatorSeries.lean) obtains
 (10.36) from (10.34) and (10.35), including invertibility of A+h.
+
+[InverseExpansion](Chapter10/InverseExpansion.lean) completes Proposition 2.
+The quadratic tail estimate gives (10.33) as the second conclusion of the
+proposition.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -163,6 +163,7 @@
     {"id":"p082_l01","pdf":[82,82],"printed":["65","65"],"lines":[1,2],"reason":"Running head."},
     {"id":"p083_l01","pdf":[83,83],"printed":["66","66"],"lines":[1,2],"reason":"Running head."},
     {"id":"p083_l57","pdf":[83,83],"printed":["66","66"],"lines":[57,58],"reason":"Transition to Proposition 2, which will settle differentiability of the inversion mapping."},
-    {"id":"p084_l01","pdf":[84,84],"printed":["67","67"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p084_l01","pdf":[84,84],"printed":["67","67"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p085_l01","pdf":[85,85],"printed":["68","68"],"lines":[1,2],"reason":"Running head."}
   ]
 }

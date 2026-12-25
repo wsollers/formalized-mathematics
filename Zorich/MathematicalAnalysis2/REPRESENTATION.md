@@ -1900,3 +1900,13 @@ The inverse of E + Bh is the sum of the powers of Δ. Right composition
 with B is a continuous linear operation, so it carries that convergent
 series to the series with terms ΔⁿB. The sign identity writes the terms
 as (−1)ⁿ(Bh)ⁿB. By (10.34) the resulting sum is the inverse of A+h.
+
+PDF 84:3–85:15. Formula (10.36) supplies invertibility and convergence
+under the printed strict radius condition. Separate the terms B and −BhB
+for B = A⁻¹. From term n+2 extract the factor ‖B‖³ ‖h‖². The remaining
+bound qⁿ sums to 1/(1−q) when ‖B‖ ‖h‖ ≤ q < 1. Taking q = 1/2 for all
+sufficiently small h gives a fixed multiple of ‖h‖², hence an o(h) error.
+The neighborhood argument uses a positive inverse norm only when B ≠ 0.
+If B = 0, the identity BA = E forces every vector of X to be zero and
+the error vanishes identically. The reciprocal of zero is zero in Lean,
+so the strict radius clause alone gives no information in this case.
