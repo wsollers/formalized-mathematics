@@ -1502,6 +1502,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   with any such axis. The local extension in `p219_l03_reflections`
   allows a finite-dimensional real normed source and a Banach target,
   so it applies to vector-valued charts and complex-valued functions.
+  `SmoothAmbientExtension` applies it to both maps with height
+  `x (Fin.last k)` on the upper model and `-x 0` on the terminal
+  model. A full chart, including a zero-dimensional one, has open
+  source and needs no reflection.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.

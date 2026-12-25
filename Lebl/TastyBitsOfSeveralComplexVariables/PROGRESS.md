@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 395 modules and the book aggregate is
+The build target for all 396 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 150 | 3 | 12 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 151 | 3 | 11 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1885** | **107** | **82** |
+| **Total** | **371 of 371 exercise headings** | **1886** | **107** | **81** |
 
 ## Chapter00
 
@@ -2825,8 +2825,17 @@ half-space by compactness. On the opposite side sum the reflected
 maps. Differentiate in the interior and pass to the boundary by
 continuity using the uniform bounds from the absolute moments.
 The matching derivatives glue at every order, giving a single
-smooth extension near the chosen point. It remains to apply this
-supplied result to both maps of every boundary chart for `p219_l03`.
+smooth extension near the chosen point.
+
+The [ambient extension equivalence](AppendixC/SmoothAmbient.lean)
+(`p219_l03`) now includes manifolds with boundary. Apply the
+half-space construction to the parametrization and the function in
+the same parameters, using the last coordinate as height or its
+negative for a terminal curve chart. The patch argument gives one
+smooth ambient function on an open neighborhood of the entire
+manifold. The converse is the restriction result `p219_l02`.
+Lebl states the equivalence without proof on p. 219. The forward
+argument here is supplied.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.
@@ -2844,9 +2853,8 @@ space. Each term of the atlas sum is unchanged.
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization
 on overlaps and the identification of graph
-integrals with actual boundary integrals. Other gaps include smooth extension
-through a boundary face,
-the intrinsic de Rham complex and the singular cohomology comparison.
+integrals with actual boundary integrals. Other gaps include the
+intrinsic de Rham complex and the singular cohomology comparison.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.
 
