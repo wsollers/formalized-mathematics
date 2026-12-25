@@ -2266,3 +2266,10 @@ by P. Part (c) gives the new components Pω of the same geometric vector.
 For a fixed frame of opposite orientation, the right-handed coordinate
 rule yields −Pω. The matrix −P lies in SO(3) and induces the same
 conjugation as P, which proves this axial vector sign rule.
+
+PDF 90:8–13. Work in the Euclidean three-space of Example 7′ on an
+open parameter domain. Natural parametrization means that the signed
+length from s to nearby t, the integral of the Euclidean speed, is t − s.
+Smoothness gives continuous speed. The fundamental theorem of calculus
+yields its value at s by differentiating the upper endpoint. The
+derivative of t − s is one.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 5(h)
-(printed pp. 1–73, PDF 18:1–90:7). The next passage begins at PDF 90:8.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 6(a)
+(printed pp. 1–73, PDF 18:1–90:13). The next passage begins at PDF 90:14.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 5(h) | 88–90 | 29 | 0 | 4 | 33 |
-| Cumulative | 18–90 | 771 | 16 | 38 | 825 |
+| §10.3.5 Problems and exercises through Exercise 6(a) | 88–90 | 30 | 0 | 4 | 34 |
+| Cumulative | 18–90 | 772 | 16 | 38 | 826 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -870,6 +870,9 @@ the initial velocity of the corresponding rotation at every point.
 [FixedFrameChange](Chapter10/FixedFrameChange.lean) verifies the
 coordinate independence in Exercise 5(h) and records the sign change
 under a reflection.
+
+[ArcLengthTangent](Chapter10/ArcLengthTangent.lean) proves the
+unit tangent property of Exercise 6(a) from the integral for arc length.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
