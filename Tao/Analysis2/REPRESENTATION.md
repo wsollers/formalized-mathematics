@@ -1214,8 +1214,12 @@ original radius and the sum at every point in the open interval.
 In Corollary 4.2.12 the two expansions may use different radii.
 Their nth derivatives at the common center are the same, so
 n! cₙ = n! dₙ. Cancel the nonzero factorial for each n.
-The proof of polynomial analyticity translates by the binomial formula
-first. The independent Taylor computation then checks its coefficients.
+For Exercise 4.2.5 write x−a = (x−b) + (b−a). Apply the binomial
+formula and use m ≤ n in each summand to express the binomial
+coefficient as n!/(m!(n−m)!). Neither factor in this denominator
+vanishes. This translation precedes the proof of polynomial
+analyticity. The independent Taylor computation then checks its
+coefficients.
 For Example 4.2.5, differentiate |x|³ separately on each side of zero.
 The two derivatives are 3x|x| and 6|x|. At zero bound the first
 remainder |y|³ by ε|y| for |y| ≤ min(1, ε) and the second

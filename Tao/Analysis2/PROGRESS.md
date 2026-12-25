@@ -392,6 +392,9 @@ Substitution of those coefficients (`corollary_4_2_10`) gives
 Taylor’s formula throughout the original interval.
 Corollary 4.2.12 (`corollary_4_2_12`) cancels the shared
 nonzero factorial to prove uniqueness at a fixed center.
+Exercise 4.2.5 (`exercise_4_2_5`) translates each monomial by
+the binomial formula and converts its coefficients to factorials
+without assuming analyticity.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

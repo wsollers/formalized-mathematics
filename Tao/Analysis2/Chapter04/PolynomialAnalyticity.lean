@@ -1,6 +1,6 @@
 import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Tao.Analysis2.Chapter03.IntervalPolynomials
-import Tao.Analysis1.Chapter07.Products
+import Tao.Analysis2.Chapter04.BinomialTranslation
 
 /-! Exercises 4.2.5–6 (PDF 85). Translate monomials by the binomial formula
 before identifying their Taylor coefficients. -/
@@ -12,16 +12,6 @@ noncomputable section
 open Chapter03 Set Filter Topology Tao.Analysis1.Chapter07
 
 variable {a b r x : ℝ} {E : Set ℝ} {c d : ℕ → ℝ} {f g : ℝ → ℝ}
-
-def translated (a b : ℝ) (n m : ℕ) :=
-  (n.factorial:ℝ) / ((m.factorial:ℝ) * ((n-m).factorial:ℝ)) * (b-a)^(n-m)
-
-theorem exercise_4_2_5 (a b x : ℝ) (n : ℕ) :
-    (x-a)^n = ∑ m ∈ Finset.range (n+1), translated a b n m * (x-b)^m := by
-  rw [show x-a = x-b+(b-a) by ring,exercise_7_1_4]
-  exact Finset.sum_congr rfl fun m _ => by unfold translated; ring
-
-abbrev TranslatePowerAtNewCenter := exercise_4_2_5
 
 def truncated (n : ℕ) (c : ℕ → ℝ) (m : ℕ) := if m ≤ n then c m else 0
 
