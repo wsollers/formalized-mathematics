@@ -1536,6 +1536,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   on these sets. The coboundary uses the terminal value minus the
   initial value. This computes the degree-zero quotient without
   imposing continuity on the cochains or smoothness on paths.
+- For Theorem C.6, `FaceStokes.interiorDensity` evaluates the intrinsic
+  differential on the parameter axes. `faceDensity` inserts the
+  tangential axes via the last-coordinate plane. `faceDomain` is
+  the edge of the source in these coordinates. When the chart meets
+  the boundary, `restrictedSource` identifies this domain with the
+  source of the boundary patch from p. 218. The sign is zero in
+  full-space charts, (−1)ᵏ⁺¹ in upper charts of dimension k + 1,
+  and positive at a terminal endpoint.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient

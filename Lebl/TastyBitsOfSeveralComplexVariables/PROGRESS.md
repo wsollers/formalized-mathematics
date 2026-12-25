@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 400 modules and the book aggregate is
+The build target for all 401 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 155 | 3 | 10 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 156 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1890** | **107** | **80** |
+| **Total** | **371 of 371 exercise headings** | **1891** | **107** | **80** |
 
 ## Chapter00
 
@@ -2886,10 +2886,19 @@ Conversely, singular cocycles are constant along the images of local
 parameter segments and give closed zero-forms. The initial images in
 both complexes vanish.
 
-**Open:** Theorem C.6 for general compact oriented manifolds with boundary
-is not proved. The missing steps include pullback and localization
-on overlaps and the identification of graph
-integrals with actual boundary integrals. The comparison between
+The [single-chart Stokes identity](AppendixC/FaceStokes.lean)
+(`p224_l03_patch`) on p. 224 applies to an intrinsic form supported
+in a compact subset of the chart image. Extend its omitted-coordinate
+coefficients across the face and cut off their extensions. Evaluate
+the alternating derivative on the coordinate axes and integrate
+one derivative at a time. The full-space integral vanishes. An upper
+chart gives the outward-first sign and subtracting the positive
+ray from the whole line gives the positive terminal endpoint.
+The supplied proof checks absolute integrability on both sides.
+
+**Open:** For Theorem C.6 the local identities still need to be summed
+over a smooth partition and identified with the oriented integral on
+the manifold and the induced integral on its boundary. The comparison between
 real de Rham cohomology and singular cohomology remains open in
 positive degrees (`p223_l58`).
 Separate records distinguish the printed domain, orientation, dimension
