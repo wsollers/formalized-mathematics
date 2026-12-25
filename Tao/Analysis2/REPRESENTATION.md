@@ -1287,9 +1287,11 @@ On the positive half-line the product and chain rules replace p
 by X²(p−p′). At zero the difference quotient has polynomial factor
 p(X)X, and exponential decay gives limit zero. Induction from the
 constant polynomial one shows that every derivative has this form
-and vanishes at zero. The Taylor series
-there is identically zero, so it fails to represent the function on
-any neighborhood.
+and vanishes at zero. For Remark 4.2.11, every Taylor coefficient
+and every partial sum at the center zero vanishes. Thus the series
+has sum zero for every x. In any interval (−r,r) the value at r/2
+is strictly positive. Uniqueness of the limit rules out equality
+with the Taylor series there.
 
 ## §4.3 Abel’s theorem
 

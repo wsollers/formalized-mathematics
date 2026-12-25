@@ -419,6 +419,8 @@ For part (f) (`exercise_4_2_8_f`), the expansion at each new center b
 has positive radius r−|b−a|. The smoothness and vanishing
 derivatives in Exercise 4.5.4 (`exercise_4_5_4_flat`) follow
 from a local proof of the polynomial factor derivative rule.
+In Remark 4.2.11 (`remark_4_2_11`) all Taylor partial sums
+vanish while the function is strictly positive at r/2 for r > 0.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter04.TaylorCoefficients
+import Tao.Analysis2.Chapter04.TaylorAtCenter
 import Tao.Analysis2.Chapter04.FlatDerivatives
 
 /-! Exercise 4.5.4 (PDF 95), cited in Remarks 4.2.9 and 4.2.11 (PDF 83–84).
@@ -9,22 +9,26 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter07
+open Set Filter
 
 theorem remark_4_2_11 :
-    (∀ x, SumsTo (terms 0 (TaylorCoefficients univ flatExample 0) x) 0) ∧
-    ∀ r > 0, ∃ x ∈ centered 0 r, ¬ SumsTo (terms 0 (TaylorCoefficients univ flatExample 0) x)
-      (flatExample x) := by
-  have hs (x : ℝ) : SumsTo (terms 0 (TaylorCoefficients univ flatExample 0) x) 0 := by
+    (∀ x, NumericalSeriesSumsTo (terms 0 (TaylorCoefficients univ flatExample 0) x) 0) ∧
+    ∀ r > 0, ∃ x ∈ centered 0 r,
+      ¬ NumericalSeriesSumsTo (terms 0 (TaylorCoefficients univ flatExample 0) x)
+        (flatExample x) := by
+  have zeroSeries (x : ℝ) :
+      NumericalSeriesSumsTo (terms 0 (TaylorCoefficients univ flatExample 0) x) 0 := by
+    -- Every finite partial sum is zero because every derivative at zero vanishes.
     apply tendsto_const_nhds.congr
     intro n
-    simp [Prefix,definition_7_2_2_prefix,terms,PowerTerm,definition_4_1_1,TaylorCoefficients,
-      p084_l06,exercise_4_5_4_flat.2]
-  refine ⟨hs,fun r hr => ⟨r/2,by constructor <;> linarith,fun h => ?_⟩⟩
-  have hp : 0 < flatExample (r/2) := by
-    rw [flatExample,if_pos (half_pos hr)]
+    simp [terms, PowerTerm, definition_4_1_1, TaylorCoefficients, p084_l06, exercise_4_5_4_flat.2]
+  refine ⟨zeroSeries, fun r positive => ?_⟩
+  have inside : r/2 ∈ centered 0 r := by constructor <;> linarith
+  have nonzero : 0 < flatExample (r/2) := by
+    rw [flatExample, if_pos (half_pos positive)]
     exact Real.exp_pos _
-  exact hp.ne (remark_7_2_3 (hs _) h)
+  refine ⟨r/2, inside, fun agrees => ?_⟩
+  exact nonzero.ne (tendsto_nhds_unique (zeroSeries _) agrees)
 
 abbrev TaylorSeriesFailsEveryNeighborhood := remark_4_2_11
 
