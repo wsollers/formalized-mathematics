@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.HigherDerivatives
+import Tao.Analysis2.Chapter04.SmoothMonomials
 
 /-! Exercise 4.2.1 (PDF 85). Repeatedly differentiate one monomial. -/
 
@@ -6,32 +7,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter10
-
-def monomial (a c : ℝ) (n : ℕ) (x : ℝ) := c * (x-a)^n
-
-theorem monomialSlope (a c : ℝ) (n : ℕ) (x : ℝ) :
-    HasDerivAt (monomial a c n) (c*n*(x-a)^(n-1)) x := by
-  apply HasDerivAt.congr_deriv ((((hasDerivAt_id' x).sub_const a).fun_pow n).const_mul c)
-  ring
-
-theorem monomialStep (a c : ℝ) (n : ℕ) :
-    derivWithin (monomial a c n) univ = monomial a (c*n) (n-1) := by
-  funext x
-  rw [derivWithin_univ]
-  exact (monomialSlope _ _ _ _).deriv
-
-theorem exercise_4_2_1_smooth (a c : ℝ) (n : ℕ) :
-    SmoothOn univ (monomial a c n) := by
-  intro k
-  induction k generalizing n c with
-  | zero => exact (p082_l34 _ _ 0).2.1
-  | succ k ih =>
-    apply (p082_l34 _ _ k).2.2.2.mpr
-    rw [monomialStep]
-    exact ⟨fun x _ => ⟨_,relativeSlopeOnLine (monomialSlope _ _ _ _)⟩,ih _ _⟩
-
-abbrev MonomialsSmooth := exercise_4_2_1_smooth
+open Set
 
 theorem exercise_4_2_1 (a c : ℝ) (n k : ℕ) (h : k ≤ n) :
     DerivativeOn univ (monomial a c n) k =

@@ -1191,8 +1191,12 @@ for every order. At the center the existence of a relative slope for
 each resulting expansion gives smoothness on E, and those expansions
 also show that every derivative is real analytic on E.
 
-Evaluating at the center leaves the kth monomial contribution, as
-in Exercise 4.2.1.
+Exercise 4.2.1 proves smoothness of c(x−a)ⁿ by induction on the
+order of differentiability. The first derivative has coefficient cn
+and degree n−1. At n = 0 natural subtraction leaves degree zero
+and the coefficient vanishes, so the same induction handles constants.
+Evaluating the differentiated expansion at the center leaves the
+kth monomial contribution.
 The proof of polynomial analyticity translates by the binomial formula
 first. The independent Taylor computation then checks its coefficients.
 For Example 4.2.5, differentiate |x|³ separately on each side of zero.
