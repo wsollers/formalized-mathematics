@@ -1734,3 +1734,10 @@ that condition. The points in A and B have differences in X and Y respectively.
 Translating by a identifies nonzero increments with points different from a.
 Both substitutions preserve the little-o estimate. The resulting equivalence
 explains the convention in the last three lines about later vector notation.
+
+PDF 79:41–80:9. The proof of rule (a) is supplied here from Definition 1.
+For a map differentiable only at the given point, `differentialAt` selects the unique
+operator from Proposition 1. In the linear combination, multiplying a remainder
+by a scalar multiplies the norm ratio by its magnitude. Adding the resulting
+little-o remainders gives an expansion with precisely the asserted linear part.
+No hypothesis of differentiability throughout the domain is introduced.

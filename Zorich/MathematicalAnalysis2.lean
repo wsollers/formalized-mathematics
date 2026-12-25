@@ -144,3 +144,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DerivativeMapping
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentialContinuity
 import Zorich.MathematicalAnalysis2.Chapter10.AbsoluteValueDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.AffineDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.LinearityOfDifferentiation

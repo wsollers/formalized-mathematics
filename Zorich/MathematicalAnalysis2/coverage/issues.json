@@ -153,6 +153,8 @@
     {"id":"p078_l18","pdf":[78,78],"printed":["61","61"],"lines":[18,25],"reason":"Comparison with the earlier finite-dimensional definition, reminder of terminology and transition to uniqueness."},
     {"id":"p079_l01","pdf":[79,79],"printed":["62","62"],"lines":[1,2],"reason":"Running head."},
     {"id":"p079_l29","pdf":[79,79],"printed":["62","62"],"lines":[29,29],"reason":"Transition to the remark on affine spaces."},
-    {"id":"p079_l38","pdf":[79,79],"printed":["62","62"],"lines":[38,40],"reason":"Convention for interpreting subsequent vector-space statements in affine spaces."}
+    {"id":"p079_l38","pdf":[79,79],"printed":["62","62"],"lines":[38,40],"reason":"Convention for interpreting subsequent vector-space statements in affine spaces."},
+    {"id":"p079_l41","pdf":[79,79],"printed":["62","62"],"lines":[41,44],"reason":"Section heading and standing conventions on normed spaces and open sets for the rules below."},
+    {"id":"p080_l01","pdf":[80,80],"printed":["63","63"],"lines":[1,2],"reason":"Running head."}
   ]
 }
