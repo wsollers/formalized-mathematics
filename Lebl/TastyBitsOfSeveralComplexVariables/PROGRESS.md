@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 329 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 109 source records
+[issue register](coverage/issues.json) tracks the 108 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 200 | 5 | 22 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 201 | 5 | 21 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1833** | **105** | **109** |
+| **Total** | **371 of 371 exercise headings** | **1834** | **105** | **108** |
 
 ## Chapter00
 
@@ -1351,6 +1351,11 @@ domain as a domain of holomorphy. Apply the vanishing statement on
 p. 139 in bidegree (0, 1), then use the smooth splitting and common
 primitive of Theorem 4.6.5 later in §4.6. No restriction on the cover
 or on the complementary components is needed.
+
+For [Cousin I in several variables](Chapter04/CousinDomains.lean)
+on p. 153 (`p153_l04`), the domain of holomorphy hypothesis gives
+vanishing in bidegree (0, 1) by the claim on p. 139. Theorem 4.6.5
+then splits every holomorphic additive cocycle on the given cover.
 
 **Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.

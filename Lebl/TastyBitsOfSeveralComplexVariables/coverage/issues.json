@@ -46,7 +46,6 @@
     {"id":"remark_4_5_8_ii","pdf":[151,151],"lines":[10,11],"issue":"The smooth Levi–Hartogs equivalence and the general Levi problem remain open in Chapter 2."},
     {"id":"remark_4_5_8_iii_v","pdf":[151,151],"lines":[12,15],"issue":"The three Hartogs tests are related in Chapter 2, but their general implication to holomorphic convexity is missing."},
     {"id":"p152_l34","pdf":[152,152],"lines":[32,34],"issue":"An arbitrary additive transition has not been represented by differences of local meromorphic functions."},
-    {"id":"p153_l04","pdf":[153,153],"lines":[4,5],"issue":"Missing the general analytic first-vanishing theorem; the conditional implication is proved."},
     {"id":"p155_l24","pdf":[155,155],"lines":[24,26],"issue":"The proof below uses first vanishing; its derivation from the domain hypothesis is open."},
     {"id":"exercise_4_6_5","pdf":[155,155],"lines":[36,43],"issue":"The stated hypothesis only controls the function near the hypersurface; it may vanish elsewhere, so the ratios do not supply a continuous unit splitting over the complement."},
     {"id":"p155_l44","pdf":[155,155],"lines":[44,44],"issue":"The regular division lemma does not cover singular or multiple components; compatible orders or reduced local equations are needed."},
