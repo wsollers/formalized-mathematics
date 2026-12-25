@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 407 modules and the book aggregate is
+The build target for all 408 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 162 | 3 | 9 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 163 | 3 | 9 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1897** | **107** | **79** |
+| **Total** | **371 of 371 exercise headings** | **1898** | **107** | **79** |
 
 ## Chapter00
 
@@ -2939,6 +2939,15 @@ field paired with the tangent. Its derivative pairs curl with the
 oriented area vector. The printed degree two remains recorded as
 incorrect in `p224_l15_original` because a two-form would give
 divergence and a three-dimensional integral.
+
+The [open-domain correction](AppendixC/OpenBand.lean)
+(`p224_l20_open`) uses strict fibers. The printed inclusive endpoints
+contradict openness (`p224_l23`). Fubini gives integrability of the
+partial derivative on almost every fiber. Integrating from the
+midpoint extends the coefficient to both ends on those fibers.
+The signed integral of the trace difference gives the signed
+partial integral. The separate geometric issue of identifying a
+graph sum with a boundary integral remains in `p224_l54_boundary`.
 
 **Open:** The comparison between real de Rham cohomology and singular
 cohomology remains open in positive degrees (`p223_l58`).

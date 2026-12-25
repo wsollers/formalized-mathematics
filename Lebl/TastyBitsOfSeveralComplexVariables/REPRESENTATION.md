@@ -1580,6 +1580,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   at each surface point. Complex coefficients allow real fields
   through the usual inclusion. The area vector follows the order
   of the two parameter axes.
+- `OpenBand` has the same smooth lower and upper bounds as `Band`,
+  with strict inequalities on the fibers of an open set. On fibers
+  with integrable partial derivative, `OpenBand.extendSlice` extends
+  the coefficient by integrating from the midpoint. Only almost
+  everywhere values of the endpoint traces enter the formula.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient
