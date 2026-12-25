@@ -13,14 +13,14 @@ variable {a x r : ℝ} {c : ℕ → ℝ}
 
 theorem insideRadiusIff (hr : 0 < r) :
     ENNReal.ofReal r < Radius c ↔ UpperLimit (LabelledRoots 0 c) < ((r⁻¹:ℝ):EReal) := by
-  rw [Radius,definition_4_1_3,ENNReal.lt_inv_iff_lt_inv,← ENNReal.ofReal_inv_of_pos hr,
+  rw [← inv_inv (Radius c), (remark_4_1_4 c).2.2, ENNReal.lt_inv_iff_lt_inv,← ENNReal.ofReal_inv_of_pos hr,
     ← EReal.coe_ennreal_lt_coe_ennreal_iff,EReal.coe_toENNReal (remark_4_1_4 c).2.1,
     EReal.coe_ennreal_ofReal]
   simp [max_eq_left (inv_nonneg.mpr hr.le)]
 
 theorem outsideRadiusIff (hr : 0 < r) :
     Radius c < ENNReal.ofReal r ↔ ((r⁻¹:ℝ):EReal) < UpperLimit (LabelledRoots 0 c) := by
-  rw [Radius,definition_4_1_3,ENNReal.inv_lt_iff_inv_lt,← ENNReal.ofReal_inv_of_pos hr,
+  rw [← inv_inv (Radius c), (remark_4_1_4 c).2.2, ENNReal.inv_lt_iff_inv_lt,← ENNReal.ofReal_inv_of_pos hr,
     ← EReal.coe_ennreal_lt_coe_ennreal_iff,EReal.coe_toENNReal (remark_4_1_4 c).2.1,
     EReal.coe_ennreal_ofReal]
   simp [max_eq_left (inv_nonneg.mpr hr.le)]

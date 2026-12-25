@@ -966,11 +966,13 @@ the limit of the sums over 0 ≤ i < N. At the center, the term for i = 0
 is c₀ and every term with positive index is zero. Thus for N ≥ 1 the
 sum is c₀ and the sum of the absolute values is |c₀|.
 
-The radius depends only on the coefficients. Volume I's `LabelledRoots`
-at starting label zero skips precisely the constant term, retaining
-the root at each positive index. `UpperLimit` takes values in the
-extended reals. Its nonnegativity allows lossless conversion to
-extended nonnegative reals before taking the reciprocal. The open
+The radius depends only on the coefficients. Entry i of
+`coefficientRoots` uses the term of degree 1+i with root degree
+i+1. This omits precisely the constant term. The upper limit
+`rootUpperLimit` is the infimum of the suprema of all tails in
+the extended reals. Nonnegativity allows lossless conversion to
+the extended nonnegative reals. Taking the reciprocal exchanges
+zero with positive infinity, as required on PDF 80. The open
 interval of convergence is represented by the strict distance bound,
 including the zero and infinite radius cases.
 

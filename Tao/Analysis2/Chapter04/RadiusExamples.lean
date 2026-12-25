@@ -39,7 +39,7 @@ theorem example_4_1_5_a :
   have he := ((EqualEnvelopes ..).mp hl).1
   constructor
   · exact he
-  · rw [Radius,definition_4_1_3,he]
+  · apply (congrArg (fun L : EReal => L.toENNReal⁻¹) he).trans
     norm_num [one_div]
 
 theorem example_4_1_5_b :

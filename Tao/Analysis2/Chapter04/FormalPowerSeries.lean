@@ -1,7 +1,5 @@
-import Tao.Analysis2.Chapter04.PowerSeriesCenter
+import Tao.Analysis2.Chapter04.PowerSeriesRadius
 import Tao.Analysis1.Chapter07.RootTest
-import Mathlib.Data.ENNReal.Inv
-import Mathlib.Data.EReal.Operations
 
 /-! The radius of convergence of a formal power series (PDF 79–80). -/
 
@@ -11,18 +9,6 @@ noncomputable section
 
 open Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 open scoped ENNReal
-
-def definition_4_1_3 (c : ℕ → ℝ) : ℝ≥0∞ :=
-  (UpperLimit (LabelledRoots 0 c)).toENNReal⁻¹
-
-abbrev Radius := definition_4_1_3
-
-theorem p080_l04 (c : ℕ → ℝ) :
-    (UpperLimit (LabelledRoots 0 c) = 0 → Radius c = ∞) ∧
-    (UpperLimit (LabelledRoots 0 c) = ⊤ → Radius c = 0) := by
-  constructor <;> intro h <;> simp [Radius,definition_4_1_3,h]
-
-abbrev RadiusEndpointConventions := p080_l04
 
 theorem remark_4_1_4 (c : ℕ → ℝ) :
     (∀ i, 0 ≤ LabelledRoots 0 c i) ∧ 0 ≤ UpperLimit (LabelledRoots 0 c) ∧

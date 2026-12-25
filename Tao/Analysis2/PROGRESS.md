@@ -285,7 +285,10 @@ including its exercise is complete. Section 4.4 is complete.
 At the center of a formal series (§4.1, `p079_l25`), every
 nonempty partial sum equals the constant coefficient. The proof
 also sums the absolute values using Chapter 3's definition of
-numerical convergence.
+numerical convergence. Definition 4.1.3 now takes the infimum
+of the tail suprema of the coefficient roots at positive degrees.
+The reciprocal conventions (`p080_l04`) give infinite radius
+for zero growth and zero radius for infinite growth.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

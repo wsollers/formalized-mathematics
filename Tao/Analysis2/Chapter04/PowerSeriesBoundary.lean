@@ -17,7 +17,9 @@ theorem constantUnitRadius : Radius (fun _ => 1) = 1 := by
   have he : LabelledRoots 0 (fun _ => 1) = fun _ => 1 :=
     funext fun i => by rw [positiveLabelRoot,abs_one,Real.one_rpow]
   have hu := ((EqualEnvelopes (fun _ => 1) 1).mp tendsto_const_nhds).1
-  rw [Radius,definition_4_1_3,he,hu,EReal.real_coe_toENNReal,ENNReal.ofReal_one,inv_one]
+  apply (congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he).trans
+  apply (congrArg (fun L : EReal => L.toENNReal⁻¹) hu).trans
+  rw [EReal.real_coe_toENNReal, ENNReal.ofReal_one, inv_one]
 
 theorem constantConverges (x : ℝ) : atUnitRadius (fun _ => 1) x ↔ |x| < 1 := by
   have he : terms 0 (fun _ => 1) x = fun n => x^n := funext fun n => by
@@ -39,7 +41,9 @@ theorem positiveRadiusOne {b : ℕ → ℝ} (h : Approaches (LabelledRoots 1 b) 
     funext i
     rw [positiveLabelRoot]
     simp [LabelledRoots,theorem_7_5_1_roots,rootTail,dropTerms,positiveCoefficients]
-  rw [Radius,definition_4_1_3,he,((EqualEnvelopes ..).mp h).1,EReal.real_coe_toENNReal,ENNReal.ofReal_one,inv_one]
+  apply (congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he).trans
+  apply (congrArg (fun L : EReal => L.toENNReal⁻¹) ((EqualEnvelopes ..).mp h).1).trans
+  rw [EReal.real_coe_toENNReal, ENNReal.ofReal_one, inv_one]
 
 theorem positiveEndpoints (b : ℕ → ℝ) :
     (atUnitRadius (positiveCoefficients b) 1 ↔ SeriesConverges b) ∧
@@ -71,8 +75,7 @@ theorem reflectCoefficients (c : ℕ → ℝ) :
       funext i
       rw [positiveLabelRoot,positiveLabelRoot,abs_mul,abs_pow]
       simp
-    rw [Radius,definition_4_1_3,he]
-    rfl
+    exact congrArg (fun u => (rootUpperLimit u).toENNReal⁻¹) he
   · intro x
     have he : terms 0 (fun n => c n * (-1)^n) x = terms 0 c (-x) := by
       funext i

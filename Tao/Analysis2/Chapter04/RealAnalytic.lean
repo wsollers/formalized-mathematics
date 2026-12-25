@@ -138,7 +138,8 @@ theorem remark_4_2_13 :
       rw [ratios,pow_succ _ (i+1)]
       field_simp
     have ht := p197_l25 0 (fun _ => by positivity) hr
-    rw [Radius,definition_4_1_3,((Tao.Analysis1.Chapter06.EqualEnvelopes ..).mp ht).1]
+    have growth := ((Tao.Analysis1.Chapter06.EqualEnvelopes ..).mp ht).1
+    apply (congrArg (fun L : EReal => L.toENNReal⁻¹) growth).trans
     norm_num [one_div]
 
 abbrev ReciprocalAtDistinctCenters := remark_4_2_13
