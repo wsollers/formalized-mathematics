@@ -1055,6 +1055,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   where the line and the isolated origin have different local
   dimensions. In higher codimension the proof supplies the missing
   reduction to the plane instead of assuming local parametrization.
+- In the counterexample on p. 191, `VerticalFaces.pair` identifies
+  the coordinate model of the local ring with the product plane.
+  The linear frame and both positive radii vary freely. An open
+  face requires strict inequality in the other coordinate, excluding
+  the distinguished boundary.
 - For Theorem 6.6.5 there are two shrinkings. Each preparation
   uses its own cylinder, repairing the simultaneous face claim
   on p. 191. The joint discriminant in the intercept and tilt

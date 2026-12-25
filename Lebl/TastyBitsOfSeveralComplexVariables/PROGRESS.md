@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 354 modules and the book aggregate is
+The build target for all 355 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 94 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 267 | 15 | 15 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 268 | 15 | 15 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1852** | **105** | **94** |
+| **Total** | **371 of 371 exercise headings** | **1853** | **105** | **94** |
 
 ## Chapter00
 
@@ -1804,10 +1804,14 @@ at the germ level is independent of the representative and
 connectedness arguments of Exercise 6.6.2.
 
 The simultaneous face condition in Theorem 6.6.5 (p. 191,
-`p191_l10`) stays open as printed. The reduced equation
-zw(w − z)(w − iz) is a union of four complex lines. Away from their
-common origin each line is locally the entire zero set, and the origin
-is in their closure. Any frame avoiding both open faces would make
+`p191_l10`) stays open as printed. The supplied [four-line
+counterexample](Chapter06/FourLineGenerator.lean) (`p191_l10_generator`)
+verifies the hypotheses at the origin. The zero set of zw(w − z)(w − iz)
+is a pure hypersurface by Theorem 6.5.9. The polynomial generates its
+whole vanishing ideal there. Divide a vanishing germ by one linear
+factor at a time. Each quotient vanishes on the other lines away from
+the origin and hence also there by continuity along those lines.
+Any frame avoiding both open faces would make
 the weighted squared coordinate norms agree along all four lines.
 Polarization gives equality everywhere, impossible for an invertible
 map (`p191_l10_counterexample`). Once each vertical direction has
