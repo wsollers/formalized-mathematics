@@ -1136,6 +1136,11 @@ would give divergence at a+s by Theorem 4.1.6(a). The definition
 on all of E retains the explicit openness hypothesis.
 
 The geometric example at a≠1 has coefficients (1−a)⁻ⁿ⁻¹.
+The positive powers of q sum to q/(1−q) by Exercise 3.2.2(c).
+Adding back the constant term gives 1/(1−q). For q = (x−a)/(1−a)
+the inequality |x−a| < |1−a| ensures |q| < 1. Multiply by
+1/(1−a) to obtain the reciprocal function. The ratios at zero
+and two are respectively x and −(x−2).
 Remark 4.2.3 mentions complex analyticity without a specific claim.
 
 The derivative operator iterates `derivWithin` on the fixed domain.

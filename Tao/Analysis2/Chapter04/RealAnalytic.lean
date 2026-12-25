@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter04.PowerSeriesDerivative
-import Tao.Analysis2.Chapter04.PowerExpansion
+import Tao.Analysis2.Chapter04.ReciprocalExpansion
 import Tao.Analysis1.Chapter07.Boundary
 
-/-! Local differentiability, Example 4.2.2, Remark 4.2.13 and Exercise 4.2.2
+/-! Local differentiability, Remark 4.2.13 and Exercise 4.2.2
 (PDF 82, 84–85). -/
 
 namespace Tao.Analysis2.Chapter04
@@ -29,52 +29,6 @@ theorem p082_l26 (h : RealAnalyticAt E f a) :
   exact ⟨r,h.1,h.2.1,hd.continuousOn,hd⟩
 
 abbrev LocalContinuityAndDifferentiability := @p082_l26
-
-def reciprocal (x : ℝ) := 1/(1-x)
-def reciprocalCoefficients (a : ℝ) (n : ℕ) := (1-a)⁻¹^(n+1)
-
-theorem reciprocalExpansion (ha : a ≠ 1) :
-    Expansion ({1}ᶜ) reciprocal a |1-a| (reciprocalCoefficients a) := by
-  have hp := abs_pos.mpr (sub_ne_zero.mpr ha.symm)
-  have hs : centered a |1-a| ⊆ ({1}ᶜ : Set ℝ) := by
-    intro x hx h
-    rw [mem_singleton_iff] at h
-    exact lt_irrefl _ (h ▸ memCentered.mp hx)
-  apply expansionOfSums hp hs
-  intro x hx
-  have h₁ : 1-a ≠ 0 := sub_ne_zero.mpr ha.symm
-  have h₂ : 1-x ≠ 0 := sub_ne_zero.mpr (show x ≠ 1 from hs hx).symm
-  have hr : |(x-a)/(1-a)| < 1 := by
-    rw [abs_div,div_lt_one hp]
-    exact memCentered.mp hx
-  have h := proposition_7_2_14_b ((lemma_7_3_3 _).2 hr).2 (1-a)⁻¹
-  have he : terms a (reciprocalCoefficients a) x =
-      fun n => (1-a)⁻¹ * ((x-a)/(1-a))^n := by
-    funext n
-    rw [terms,PowerTerm,definition_4_1_1,reciprocalCoefficients,pow_succ,div_eq_mul_inv,mul_pow]
-    ring
-  rw [he,show reciprocal x = (1-a)⁻¹ * (1/(1-(x-a)/(1-a))) by
-    rw [show 1-(x-a)/(1-a) = (1-x)/(1-a) by field_simp; ring]
-    unfold reciprocal
-    field_simp]
-  exact h
-
-theorem example_4_2_2 :
-    Expansion ({1}ᶜ) reciprocal 0 1 (fun _ => 1) ∧
-      Expansion ({1}ᶜ) reciprocal 2 1 (fun n => (-1)^(n+1)) := by
-  constructor
-  · have he : reciprocalCoefficients 0 = fun _ => 1 := by
-      funext n
-      simp [reciprocalCoefficients]
-    simpa [he] using reciprocalExpansion (a := 0) (by norm_num)
-  · have he : reciprocalCoefficients 2 = fun n => (-1)^(n+1) := by
-      funext n
-      norm_num [reciprocalCoefficients]
-    rw [← he]
-    convert reciprocalExpansion (a := 2) (by norm_num) using 1
-    norm_num
-
-abbrev ReciprocalAtZeroAndTwo := example_4_2_2
 
 theorem exercise_4_2_2 : RealAnalyticOn ({1}ᶜ) reciprocal :=
   ⟨isClosed_singleton.isOpen_compl,fun _ ha => ⟨_,_,reciprocalExpansion ha⟩⟩
