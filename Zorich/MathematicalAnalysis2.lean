@@ -202,3 +202,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.CrossProductLieAlgebra
 import Zorich.MathematicalAnalysis2.Chapter10.SkewMatrixLieAlgebra
 import Zorich.MathematicalAnalysis2.Chapter10.AngularLieIsomorphism
 import Zorich.MathematicalAnalysis2.Chapter10.RotatedAngularVelocity
+import Zorich.MathematicalAnalysis2.Chapter10.BodyAngularVelocity

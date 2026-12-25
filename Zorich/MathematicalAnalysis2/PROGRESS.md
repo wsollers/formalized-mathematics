@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 5(c)
-(printed pp. 1–72, PDF 18:1–89:47). The next passage begins at PDF 89:48.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 5(d)
+(printed pp. 1–72, PDF 18:1–89:50). The next passage begins at PDF 89:51.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 5(c) | 88–89 | 23 | 0 | 3 | 26 |
-| Cumulative | 18–89 | 765 | 16 | 37 | 818 |
+| §10.3.5 Problems and exercises through Exercise 5(d) | 88–89 | 24 | 0 | 3 | 27 |
+| Cumulative | 18–89 | 766 | 16 | 37 | 819 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -850,6 +850,9 @@ the two Lie brackets.
 
 [RotatedAngularVelocity](Chapter10/RotatedAngularVelocity.lean)
 proves both the action and the conjugation identity of Exercise 5(c).
+
+[BodyAngularVelocity](Chapter10/BodyAngularVelocity.lean)
+proves skew symmetry in Exercise 5(d) with the inverse on the left.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

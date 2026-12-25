@@ -2224,3 +2224,9 @@ triple product as a determinant. Rotating all three arguments multiplies
 it by det P = 1. Orthogonality then gives P(u × v) = Pu × Pv.
 Evaluate the conjugate matrix at an arbitrary vector and cancel P
 with its inverse on the second cross product argument.
+
+PDF 89:48–50. Read smoothness of the rotation as smoothness of the
+matrix curve. Its time derivative yields the linear term h ↦ h Ȯ(t)
+of (10.31), so Example 8 applies with this velocity. Left multiplication
+of (10.41) by Oᵀ gives Oᵀ Ȯ = −Ȯᵀ O. Since O⁻¹ = Oᵀ, this is precisely
+the skew symmetry of the body angular velocity O⁻¹ Ȯ.
