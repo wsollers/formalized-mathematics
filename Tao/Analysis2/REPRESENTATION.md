@@ -1157,6 +1157,11 @@ interval. At each point the same equality holds on a neighborhood,
 so Theorem 4.1.6(d) gives the derivative there.
 
 The derivative operator iterates `derivWithin` on the fixed domain.
+Order zero returns f, order one gives its derivative relative to E,
+and the successor rule applies the same relative derivative to the
+preceding function. These identities hold for the operator itself.
+The differentiability conditions determine when its values represent
+the derivatives in Definition 4.2.4.
 Differentiability to order k requires Volume I slopes at every point
 through order k−1, including the limit-point condition. For k=0 the
 function is unchanged. The recursive clauses in Definition 4.2.4 are

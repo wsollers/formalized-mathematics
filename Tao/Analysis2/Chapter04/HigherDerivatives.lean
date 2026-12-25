@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.RealAnalytic
+import Tao.Analysis2.Chapter04.IteratedDerivative
 
 /-! Definition 4.2.4 and Proposition 4.2.6 (PDF 82–83), Exercise 4.2.3 (PDF 85). -/
 
@@ -10,11 +11,6 @@ open Set Filter Topology Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter10
 open scoped ENNReal
 
 variable {a x r : ℝ} {c : ℕ → ℝ} {E : Set ℝ} {f : ℝ → ℝ}
-
-def definition_4_2_4_derivative (E : Set ℝ) (f : ℝ → ℝ) (k : ℕ) :=
-  (fun u : ℝ → ℝ => derivWithin u E)^[k] f
-
-abbrev DerivativeOn := definition_4_2_4_derivative
 
 def definition_4_2_4 (E : Set ℝ) (f : ℝ → ℝ) (k : ℕ) :=
   ∀ j < k, ∀ x ∈ E, DifferentiableHere E (DerivativeOn E f j) x
@@ -30,7 +26,7 @@ theorem p082_l34 (E : Set ℝ) (f : ℝ → ℝ) (k : ℕ) :
     DerivativeOn E f (k+1) = derivWithin (DerivativeOn E f k) E ∧
     (DifferentiableTimes E f (k+1) ↔
       (∀ x ∈ E, DifferentiableHere E f x) ∧ DifferentiableTimes E (derivWithin f E) k) := by
-  refine ⟨rfl,fun _ h => by omega,Function.iterate_succ_apply' _ k _,?_⟩
+  refine ⟨derivativeOnZero E f, fun _ h => by omega, derivativeOnSucc E f k, ?_⟩
   constructor
   · exact fun h => ⟨h 0 (by omega),fun j hj => h (j+1) (by omega)⟩
   · rintro ⟨h,h'⟩ (_|j) hj
