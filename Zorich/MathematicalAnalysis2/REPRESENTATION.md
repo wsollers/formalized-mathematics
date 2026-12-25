@@ -2018,3 +2018,15 @@ prescribed signs and yields a skew matrix. The two constructions undo
 one another, proving dimension three and uniqueness of the parameters
 of the given velocity. The comparison with the position of the body
 starts later on line 18.
+
+PDF 87:18–21. The text suggests Euler angles without specifying a
+convention or proof. Use the product Z(a)Y(b)Z(c), with Z and Y rotations
+about the third and second coordinate axes. The first two angles place
+the third column of the desired frame. Its horizontal projection gives
+a, and the height and projected length give b. At either pole any a works.
+After undoing these two rotations, the remaining matrix fixes the third
+axis. Orthogonality and determinant one force its planar block to be a
+rotation Z(c). This covers every position. To see independence, restrict
+the three angles to (0, π). The bottom right entry determines b, then
+the top right and bottom left entries determine a and c since sin b > 0.
+No global uniqueness of Euler angles is assumed.

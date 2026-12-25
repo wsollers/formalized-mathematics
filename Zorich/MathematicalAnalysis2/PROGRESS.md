@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the three angular velocity parameters
-(printed pp. 1–70, PDF 18:1–87:18). The next passage begins at PDF 87:18.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the position of the moving frame
+(printed pp. 1–70, PDF 18:1–87:21). The next passage begins at PDF 87:22.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the three angular velocity parameters | 80–87 | 40 | 0 | 2 | 42 |
-| Cumulative | 18–87 | 730 | 16 | 34 | 780 |
+| §10.3.3 Some examples through the position of the moving frame | 80–87 | 41 | 0 | 2 | 43 |
+| Cumulative | 18–87 | 731 | 16 | 34 | 781 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -765,6 +765,10 @@ the displayed velocity matrix from its three indicated entries by (10.42).
 [AngularVelocityMatrix](Chapter10/AngularVelocityMatrix.lean) proves
 that the skew matrices have three independent parameters and recovers
 the unique triple specifying a frame velocity.
+
+[EulerAngles](Chapter10/EulerAngles.lean) supplies the construction
+behind the comparison with the position of the frame. Every rotation
+has a Z–Y–Z representation, unique within the open cube (0, π)³.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
