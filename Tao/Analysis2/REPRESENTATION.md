@@ -1055,9 +1055,18 @@ For 0 ≤ r < s the bound
 
     (s−r)(n+1)rⁿ ≤ sⁿ⁺¹−rⁿ⁺¹
 
-controls the differentiated series. The proof applies Theorem 3.7.1
-to original prefixes of length n+1 and derivative prefixes of length
-n, then Corollary 3.6.2 to the integral over any closed subinterval.
+controls the differentiated series. Choose s below the radius,
+drop the constant term from the absolute series at a+s and
+multiply the tail by 1/(s−r). This bounds the absolute derivative
+terms at a+r and permits the same M-test as in part (c).
+Theorem 3.7.1 applies to original prefixes of length n+1 and
+derivative prefixes of length n, with base value c₀ at a.
+Uniqueness of the pointwise limit identifies the resulting
+primitive with the original sum throughout the smaller closed
+interval, and relative derivatives give ordinary derivatives at
+interior points.
+
+For part (e), apply Corollary 3.6.2 over any closed subinterval.
 The integral formula uses y ≤ z as required by the interval notation,
 with the singleton case proved separately.
 

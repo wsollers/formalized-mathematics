@@ -57,7 +57,8 @@ theorem Expansion.derive (h : Expansion E f a r c) :
   intro x hx
   have hh : Absolute (terms a (derivativeCoefficients c) x) := by
     have habs := derivativeSeriesAbsolute a (abs_nonneg _) (h.inside hx)
-    unfold Absolute definition_7_2_8 at habs ⊢
+    unfold Chapter03.AbsolutelyConvergentNumericalSeries at habs
+    change Chapter03.NumericalSeriesConverges (fun n => |terms a (derivativeCoefficients c) x n|)
     simpa [terms,PowerTerm,definition_4_1_1,abs_mul,abs_pow] using habs
   have hd : derivWithin f E x = PowerSeriesSum a (derivativeCoefficients c) x := by
     have hm : E ∈ 𝓝 x := mem_of_superset (Ioo_mem_nhds hx.1 hx.2) h.2.1
