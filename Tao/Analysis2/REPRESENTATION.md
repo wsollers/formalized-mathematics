@@ -1368,6 +1368,12 @@ For the left endpoint apply this right endpoint result to (−1)ⁿcₙ.
 The map x ↦ a + (a−x) preserves the interval and sends a−R to a+R.
 The reflected term ((−1)ⁿcₙ)(a−x)ⁿ is exactly cₙ(x−a)ⁿ, so
 composing with the reflection recovers the original series.
+For Theorem 4.3.1 the radius hypothesis is R > 0 with the
+extended radius equal to the image of the real number R.
+This gives convergence to the sum function throughout (a−R,a+R).
+At each endpoint, convergence of its own ordered series identifies
+the value of that function there by uniqueness of limits. The two
+endpoint implications are stated separately.
 
 ## §4.4 Multiplication of power series
 
