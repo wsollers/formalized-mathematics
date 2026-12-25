@@ -1162,10 +1162,14 @@ and the successor rule applies the same relative derivative to the
 preceding function. These identities hold for the operator itself.
 The differentiability conditions determine when its values represent
 the derivatives in Definition 4.2.4.
-Differentiability to order k requires Volume I slopes at every point
-through order k−1, including the limit-point condition. For k=0 the
-function is unchanged. The recursive clauses in Definition 4.2.4 are
-proved equivalent to this representation.
+
+Differentiability to order k requires a relative slope at every
+point through order k−1. A slope at x requires membership in E,
+membership in the closure of E ∖ {x}, and a derivative within E.
+The closure condition excludes isolated points. In a neighborhood
+of x, an interval ending at x witnesses that condition directly.
+For k = 0 the condition on earlier derivatives is empty. For k = 1
+it is exactly relative differentiability of the original function.
 
 Differentiating a local expansion uses Theorem 4.1.6(d). At interior
 points restriction to the original domain preserves slopes. Iterating

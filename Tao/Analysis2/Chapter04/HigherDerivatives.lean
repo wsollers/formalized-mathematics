@@ -12,11 +12,6 @@ open scoped ENNReal
 
 variable {a x r : ℝ} {c : ℕ → ℝ} {E : Set ℝ} {f : ℝ → ℝ}
 
-def definition_4_2_4 (E : Set ℝ) (f : ℝ → ℝ) (k : ℕ) :=
-  ∀ j < k, ∀ x ∈ E, DifferentiableHere E (DerivativeOn E f j) x
-
-abbrev DifferentiableTimes := definition_4_2_4
-
 def definition_4_2_4_smooth (E : Set ℝ) (f : ℝ → ℝ) := ∀ k, DifferentiableTimes E f k
 
 abbrev SmoothOn := definition_4_2_4_smooth
@@ -25,7 +20,7 @@ theorem p082_l34 (E : Set ℝ) (f : ℝ → ℝ) (k : ℕ) :
     DerivativeOn E f 0 = f ∧ DifferentiableTimes E f 0 ∧
     DerivativeOn E f (k+1) = derivWithin (DerivativeOn E f k) E ∧
     (DifferentiableTimes E f (k+1) ↔
-      (∀ x ∈ E, DifferentiableHere E f x) ∧ DifferentiableTimes E (derivWithin f E) k) := by
+      (∀ x ∈ E, RelativeDifferentiable E f x) ∧ DifferentiableTimes E (derivWithin f E) k) := by
   refine ⟨derivativeOnZero E f, fun _ h => by omega, derivativeOnSucc E f k, ?_⟩
   constructor
   · exact fun h => ⟨h 0 (by omega),fun j hj => h (j+1) (by omega)⟩
@@ -39,13 +34,8 @@ theorem Expansion.restrict (h : Expansion E f a r c) :
     Expansion (centered a r) f a r c := ⟨h.1,Subset.rfl,h.2.2⟩
 
 theorem Expansion.hasSlope (h : Expansion E f a r c) (hx : x ∈ centered a r) :
-    HasSlope E f x (PowerSeriesSum a (derivativeCoefficients c) x) := by
-  have hc := openCluster hx
-  have hE : Tao.Analysis1.Chapter09.Cluster E x := by
-    intro ε hε
-    obtain ⟨_,y,⟨hy,hn⟩,he⟩ := hc ε hε
-    exact ⟨hε,y,⟨h.2.1 hy,hn⟩,he⟩
-  exact exercise_10_1_1 (wholeD.mpr (h.derivative hx)) (subset_univ _) (h.2.1 hx) hE
+    RelativeSlope E f x (PowerSeriesSum a (derivativeCoefficients c) x) :=
+  relativeSlopeOfNeighborhood (mem_of_superset (Ioo_mem_nhds hx.1 hx.2) h.2.1) (h.derivative hx)
 
 theorem Expansion.derive (h : Expansion E f a r c) :
     Expansion E (derivWithin f E) a r (derivativeCoefficients c) := by

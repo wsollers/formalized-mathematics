@@ -29,7 +29,7 @@ theorem exercise_4_2_1_smooth (a c : ℝ) (n : ℕ) :
   | succ k ih =>
     apply (p082_l34 _ _ k).2.2.2.mpr
     rw [monomialStep]
-    exact ⟨fun x _ => ⟨_,wholeD.mpr (monomialSlope _ _ _ _)⟩,ih _ _⟩
+    exact ⟨fun x _ => ⟨_,relativeSlopeOnLine (monomialSlope _ _ _ _)⟩,ih _ _⟩
 
 abbrev MonomialsSmooth := exercise_4_2_1_smooth
 

@@ -367,7 +367,9 @@ Theorem 4.1.6 on the expansion interval. For Remark 4.2.13
 (`remark_4_2_13`) the positive-degree roots give the radius
 directly at the new center. The derivative operator in Definition
 4.2.4 (`definition_4_2_4_derivative`) has independent proofs
-of its zero, first and successor rules.
+of its zero, first and successor rules. The differentiability
+predicate (`definition_4_2_4`) requires a relative slope at each
+point and each order below k, including the limit-point condition.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

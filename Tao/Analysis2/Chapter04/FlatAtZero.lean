@@ -40,7 +40,7 @@ theorem exercise_4_5_4_flat :
   · intro k j _ x _
     obtain ⟨p,hp⟩ := polynomialDerivativeFactor j
     rw [hp]
-    exact ⟨_,wholeD.mpr (expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul p x)⟩
+    exact ⟨_,relativeSlopeOnLine (expNegInvGlue.hasDerivAt_polynomial_eval_inv_mul p x)⟩
   · intro k
     obtain ⟨p,hp⟩ := polynomialDerivativeFactor k
     simp [hp]

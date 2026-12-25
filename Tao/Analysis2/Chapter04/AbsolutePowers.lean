@@ -62,15 +62,15 @@ theorem example_4_2_5 :
   refine ⟨?_,h₂,?_⟩
   · intro j hj x _
     interval_cases j
-    · exact ⟨_,wholeD.mpr (absoluteCubeSlope x)⟩
-    · change DifferentiableHere univ (DerivativeOn univ f 1) x
+    · exact ⟨_,relativeSlopeOnLine (absoluteCubeSlope x)⟩
+    · change RelativeDifferentiable univ (DerivativeOn univ f 1) x
       rw [h₁]
-      exact ⟨_,wholeD.mpr (absoluteCubeSecondSlope x)⟩
+      exact ⟨_,relativeSlopeOnLine (absoluteCubeSecondSlope x)⟩
   · intro h
     obtain ⟨L,hL⟩ := h 2 (by norm_num) 0 (mem_univ _)
-    change HasSlope univ (DerivativeOn univ f 2) 0 L at hL
+    change RelativeSlope univ (DerivativeOn univ f 2) 0 L at hL
     rw [h₂] at hL
-    have hd := (wholeD.mp hL).const_mul (6:ℝ)⁻¹
+    have hd := (hasDerivWithinAt_univ.mp hL.2.2).const_mul (6:ℝ)⁻¹
     apply example_10_1_6
     have he : (fun y : ℝ => (6:ℝ)⁻¹ * (6 * |y|)) = fun y => |y| := by
       funext y
@@ -85,7 +85,7 @@ theorem example_4_2_8 :
       ∀ a : ℝ, a ≠ 0 → RealAnalyticAt univ (fun x => |x|) a := by
   constructor
   · rintro ⟨r,c,h⟩
-    exact example_10_1_6 ⟨_,h.hasSlope (memCentered.mpr (by simpa using h.1))⟩
+    exact not_differentiableAt_abs_zero (h.derivative (memCentered.mpr (by simpa using h.1))).differentiableAt
   · intro a ha
     let c (n : ℕ) := if n = 0 then |a| else if 0 < a then (1:ℝ) else -1
     refine ⟨|a|,truncated 1 c,finiteExpansion (abs_pos.mpr ha) (subset_univ _) 1 ?_⟩
