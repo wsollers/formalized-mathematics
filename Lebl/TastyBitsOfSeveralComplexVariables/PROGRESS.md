@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 333 modules and the book aggregate is
+The build target for all 335 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 105 source records
+[issue register](coverage/issues.json) tracks the 104 source records
 that remain open.
 
 ## Source inventory
@@ -20,7 +20,7 @@ counts each source item once, excluding helpers and aliases.
 | Chapter01 | Holomorphic functions in several variables, §§1.1–1.6, PDF/printed 13–46 | 254 | 8 | 3 |
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
-| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 205 | 5 | 18 |
+| Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 114 | 2 | 8 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
@@ -28,7 +28,7 @@ counts each source item once, excluding helpers and aliases.
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1838** | **105** | **105** |
+| **Total** | **371 of 371 exercise headings** | **1839** | **105** | **104** |
 
 ## Chapter00
 
@@ -1421,6 +1421,34 @@ double overlaps are constant and have the required triple defect.
 Changing branches by their multiples of 2πi gives additive Cousin
 data. Solve by the result on p. 153 and descend the exponentials
 to the original cover.
+
+The parenthesis in [Exercise 4.6.6](Chapter04/PlaneCousin.lean)
+on p. 156 (`p156_l03`) states that Cousin II is always solvable on
+a plane domain. The supplied proof uses Exercise 4.4.19 and the
+continuous splitting criterion on p. 155. On an overlap the ratio
+of two local solutions is a single holomorphic unit.
+[Approximate it](Chapter04/PlaneUnits.lean) on a compact set by a
+rational function with relative error below one, using Runge’s
+theorem (B.30). The quotient of the approximation by the unit
+has a principal logarithm. Extend that logarithm by Tietze and
+exponentiate. This leaves only linear factors to consider.
+
+To join two compact pieces, thicken them within their solution
+neighborhoods. Each linear factor without a zero on the intersection
+is a unit on at least one piece. Dividing out the two factors of
+the ratio gives matching continuous solutions. Upgrade them to a
+holomorphic solution and repeat by compact induction.
+
+Exhaust the domain by closed discs with a shrinking collar of the
+complement removed. On each stage, a linear factor whose zero lies
+outside the stage differs from a global unit by a factor having a
+continuous logarithm. Move the zero to the complement or absorb
+it into a constant when it lies beyond the disc. Thus the ratios
+between successive solutions extend to continuous units on the
+domain. Accumulate these corrections to obtain exact agreement on
+earlier stages, then apply the continuous criterion once more.
+This supplies the hypothesis used by `exercise_4_6_6` without invoking
+the Weierstrass theorem the exercise asks us to deduce.
 
 **Chapter02 cross-references:** `Chapter04/Hartogs.lean` now supplies
 `theorem_4_3_1` for `p050_l45` and `p135_l11_shell` for `p050_l49`.

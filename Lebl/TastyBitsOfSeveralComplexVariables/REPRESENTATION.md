@@ -687,6 +687,14 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   normalization and the complex identity. The comparison constructs
   a cocycle on all singular squares, including squares whose image
   lies in no single patch. No comparison theorem is assumed.
+- For the parenthesis on p. 156, `PlaneUnits.Splits K L S f` expresses
+  equality on S with a quotient of continuous units on K and L.
+  The applications take S to be a compact intersection or a stage
+  of an exhaustion. A stage consists of the points of norm at most
+  k + 1 at distance at least 1/(k + 1) from every exterior point.
+  This convention also covers the whole plane. The coordinate
+  identification of ℂ with `Space 1` retains the original arbitrary
+  cover throughout. The conclusion `p154_l32` gives holomorphic units.
 
 ## Chapter05
 
