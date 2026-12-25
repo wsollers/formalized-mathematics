@@ -1933,3 +1933,10 @@ estimate from (10.35) bounds its norm by ‖A‖ⁿ/n!. The numerical series
 converges, and the operator space is complete by the one-input case of
 §10.2, Proposition 3. These give absolute convergence and identify the
 sum with the definition in (10.37).
+
+PDF 85:54–63. In the term of degree n+1 there are n+1 possible positions
+of h. The ith summand is Aⁿ⁻ⁱhAⁱ for 0 ≤ i ≤ n, so all positions occur
+without commuting h and A. The norm bound for each is ‖A‖ⁿ ‖h‖. Canceling
+n+1 against (n+1)! gives a convergent majorant with sum exp(‖A‖) ‖h‖.
+Absolute convergence at each h allows termwise addition and scalar
+multiplication. The majorant gives continuity and the asserted norm bound.
