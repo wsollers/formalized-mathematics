@@ -282,6 +282,11 @@ of §4.1 are complete. All eight exercises of §4.2 are complete.
 Exercise 4.5.4 is proved with Remarks 4.2.9 and 4.2.11. Section 4.3
 including its exercise is complete. Section 4.4 is complete.
 
+At the center of a formal series (§4.1, `p079_l25`), every
+nonempty partial sum equals the constant coefficient. The proof
+also sums the absolute values using Chapter 3's definition of
+numerical convergence.
+
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

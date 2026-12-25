@@ -961,6 +961,11 @@ The L² product with real factors has the metric of Remark 1.1.10.
 ## §4.1 Formal power series
 
 The center and coefficient sequence determine a series of functions.
+For the question after Example 4.1.2, `NumericalSeriesSumsTo` gives
+the limit of the sums over 0 ≤ i < N. At the center, the term for i = 0
+is c₀ and every term with positive index is zero. Thus for N ≥ 1 the
+sum is c₀ and the sum of the absolute values is |c₀|.
+
 The radius depends only on the coefficients. Volume I's `LabelledRoots`
 at starting label zero skips precisely the constant term, retaining
 the root at each positive index. `UpperLimit` takes values in the
