@@ -1515,6 +1515,15 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   its differential takes derivatives only inside the open set. The quotient
   construction uses real linear maps; the singular comparison for real forms
   is distinct from cohomology with complex coefficients.
+- `Intrinsic.forms M k q` assigns a smooth complex-valued alternating
+  map of degree `q` to each parameter point of each chart of a
+  `k`-dimensional manifold. All tangent arguments transform by the
+  derivative of the transition. Values outside each source are fixed
+  to zero. `Intrinsic.coordinateDifferential` proves Lebl's coordinate
+  formula for every component, using the determinant pairing of
+  p. 220 and relative derivatives on the face. Compatibility of the
+  resulting forms is proved before defining the linear maps in the
+  complex.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient

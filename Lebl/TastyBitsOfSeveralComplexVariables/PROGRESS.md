@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 397 modules and the book aggregate is
+The build target for all 398 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 152 | 3 | 11 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 153 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1887** | **107** | **81** |
+| **Total** | **371 of 371 exercise headings** | **1888** | **107** | **80** |
 
 ## Chapter00
 
@@ -2858,11 +2858,23 @@ Each is Lipschitz on a smaller neighborhood. A countable subcover
 then transfers Hausdorff nullity to Lebesgue nullity in the parameter
 space. Each term of the atlas sum is unchanged.
 
+The [intrinsic de Rham complex](AppendixC/Intrinsic.lean) on p. 223
+(`p223_l43`) uses compatible families of forms in all parametrizations.
+The supplied coordinate check expands the wedge of tangent vectors
+in the exterior-power basis. Expanding each determinant along its
+first row gives Lebl's rule with the new differential on the left.
+Differentiating the transition produces second derivatives that
+cancel by symmetry under alternation. As on p. 223, the same
+cancellation gives d² = 0. Density of the interior and uniqueness
+of relative derivatives include points on a boundary face. The
+initial image is zero and all forms above the dimension vanish.
+This construction uses complex-valued forms with real-linear arrows.
+
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization
 on overlaps and the identification of graph
-integrals with actual boundary integrals. Other gaps include the
-intrinsic de Rham complex and the singular cohomology comparison.
+integrals with actual boundary integrals. The comparison between
+real de Rham cohomology and singular cohomology remains open.
 Separate records distinguish the printed domain, orientation, dimension
 and integration-variable conventions from the corrections or obstructions.
 
