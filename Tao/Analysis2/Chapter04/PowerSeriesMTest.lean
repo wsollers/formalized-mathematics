@@ -58,6 +58,27 @@ abbrev UniformOnSmallerIntervals := @theorem_4_1_6_c_uniform
 abbrev exercise_4_1_1_c_uniform := @theorem_4_1_6_c_uniform
 abbrev VerifyUniformPowerSeries := @exercise_4_1_1_c_uniform
 
+/-- At every interior point choose a smaller interval containing a
+neighborhood of that point. This also works when the radius is infinite. -/
+theorem smallerRadius {x : ℝ} (hx : x ∈ convergenceInterval a c) :
+    ∃ r > 0, ENNReal.ofReal r < Radius c ∧ x ∈ Ioo (a-r) (a+r) := by
+  obtain ⟨r, _, distance, below⟩ := ENNReal.lt_iff_exists_real_btwn.mp hx
+  obtain ⟨inside, positive⟩ := ENNReal.ofReal_lt_ofReal_iff'.mp distance
+  obtain ⟨left, right⟩ := abs_lt.mp inside
+  exact ⟨r, positive, below, by constructor <;> linarith⟩
+
+theorem theorem_4_1_6_c (a : ℝ) (c : ℕ → ℝ) :
+    ContinuousOn (PowerSeriesSum a c) (convergenceInterval a c) := by
+  intro x inside
+  obtain ⟨r, positive, below, left, right⟩ := smallerRadius inside
+  have continuous := (theorem_4_1_6_c_uniform a positive below).2
+  have atPoint := continuous x ⟨left.le, right.le⟩
+  exact (atPoint.continuousAt (Icc_mem_nhds left right)).continuousWithinAt
+
+abbrev ContinuousPowerSeriesSum := theorem_4_1_6_c
+abbrev exercise_4_1_1_c := theorem_4_1_6_c
+abbrev VerifyContinuousPowerSeries := exercise_4_1_1_c
+
 end
 
 end Tao.Analysis2.Chapter04

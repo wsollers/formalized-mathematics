@@ -323,6 +323,8 @@ the series of absolute values to the original series. Example
 away from the center. Theorem 4.1.6(c)
 (`theorem_4_1_6_c_uniform`) now uses the comparison of ordered
 partial sums to verify the M-test on each smaller closed interval.
+The continuity conclusion (`theorem_4_1_6_c`) and its exercise now
+use the same book-local proof on neighborhoods of interior points.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

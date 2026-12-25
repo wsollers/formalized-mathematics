@@ -1047,6 +1047,9 @@ a+r bounds the sup norm on [a−r,a+r] because |x−a| ≤ r.
 Comparison of ordered sums gives convergence of the series of
 sup norms. Theorem 3.5.7 supplies a continuous uniform limit,
 and uniqueness at each point identifies it with the sum function.
+For any interior x choose a finite r with |x−a| < r < R. Then
+[a−r,a+r] is a neighborhood of x, so continuity on this segment
+gives continuity at x. The argument includes R = +∞.
 
 For 0 ≤ r < s the bound
 
