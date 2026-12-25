@@ -169,3 +169,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.OperatorGeometricSeries
 import Zorich.MathematicalAnalysis2.Chapter10.InverseOperatorSeries
 import Zorich.MathematicalAnalysis2.Chapter10.InverseExpansion
 import Zorich.MathematicalAnalysis2.Chapter10.OperatorInverseDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.MatrixInverseApproximation

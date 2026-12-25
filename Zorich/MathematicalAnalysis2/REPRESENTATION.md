@@ -1918,3 +1918,11 @@ In either case A is an interior point. The transformation h ↦ −BhB is
 continuous linear by composition on the two sides. Subtracting B in
 (10.33) now gives (10.31) with this linear part and the same error term.
 Only X is assumed complete.
+
+PDF 85:23–31. Represent matrices by their actions on the Euclidean
+coordinate space. The operator norm on matrices has the usual topology of
+entrywise convergence. Continuity of the determinant keeps A+h nonsingular
+for all sufficiently small h. The two matrix inverse identities identify
+both inverses with their operator counterparts. Transporting (10.33) through
+this isometry gives the error o(h) in the displayed approximation. The final
+sentence points back to the higher terms of (10.36).
