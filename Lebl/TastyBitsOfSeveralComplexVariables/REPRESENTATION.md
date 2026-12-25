@@ -1585,6 +1585,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   with integrable partial derivative, `OpenBand.extendSlice` extends
   the coefficient by integrating from the midpoint. Only almost
   everywhere values of the endpoint traces enter the formula.
+- For a nonempty compact `Band`, `p224_l54_obstruction` uses the
+  differentiability of the upper bound within the full projection
+  at a horizontal extremum. The geometric obstruction concerns
+  `Embedded` for the frontier and `EmbeddedWithBoundary` for the
+  region in ambient dimension at least two. It does not invalidate
+  the signed graph difference as a numerical functional.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient
