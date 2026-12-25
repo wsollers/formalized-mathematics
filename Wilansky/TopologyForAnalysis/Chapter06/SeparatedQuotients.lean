@@ -30,8 +30,8 @@ theorem theorem_6_7_5_b (quotient : IsQuotientMap f) (dense : ∀ y, Dense (f �
 abbrev DenseFibersGiveIndiscreteQuotient := @theorem_6_7_5_b
 theorem p136_l34 : ¬ @T1Space Bool ⊤ ∧
     @IsQuotientMap Bool Unit ⊤ inferInstance (fun _ => ()) ∧ T1Space Unit := by
-  refine ⟨fun h => Chapter04.example_4_1_1 Bool h.toT0Space,?_,inferInstance⟩
   letI : TopologicalSpace Bool := ⊤
+  refine ⟨fun _ => Chapter04.example_4_1_1 Bool inferInstance,?_,inferInstance⟩
   exact problem_6_5_10 continuous_const (g := fun _ => true) continuous_const
     (fun _ => Subsingleton.elim _ _)
 abbrev QuotientTOneWithoutSourceTOne := p136_l34
@@ -63,8 +63,9 @@ theorem problem_6_7_108_b (X : Type*) [TopologicalSpace X] :
 abbrev SeparationProjectionClosed := problem_6_7_108_b
 theorem problem_6_7_109_a [RegularSpace X] : T3Space (SeparationQuotient X) := inferInstance
 abbrev RegularClassSpaceTThree := @problem_6_7_109_a
-theorem problem_6_7_109_b [R0Space X] [NormalSpace X] : T4Space (SeparationQuotient X) :=
-  ⟨example_6_7_4_b,inferInstance⟩
+theorem problem_6_7_109_b [R0Space X] [NormalSpace X] : T4Space (SeparationQuotient X) := by
+  haveI := example_6_7_4_b (X := X)
+  infer_instance
 abbrev NormalSymmetricClassSpaceTFour := @problem_6_7_109_b
 theorem problem_6_7_110_a [T3Space (SeparationQuotient X)] : RegularSpace X :=
   isInducing_mk.regularSpace
@@ -86,11 +87,20 @@ abbrev NormalityFromClassSpace := @problem_6_7_110_b
 abbrev problem_6_7_111_def (X : Type*) [TopologicalSpace X] := DiscreteTopology (SeparationQuotient X)
 abbrev Semidiscrete := problem_6_7_111_def
 theorem problem_6_7_111_a [R0Space X] : Semidiscrete X ↔ ∀ x : X, IsOpen (closure {x}) := by
-  have same (x : X) : mk ⁻¹' {mk x} = closure ({x} : Set X) := by
+  have same (x : X) : SeparationQuotient.mk ⁻¹' {SeparationQuotient.mk x} = closure {x} := by
     ext y
     exact example_6_7_4_a y x
-  simp only [Semidiscrete,problem_6_7_111_def,discreteTopology_iff_isOpen_singleton,
-    ← isQuotientMap_mk.isCoinducing.isOpen_preimage, surjective_mk.forall,same]
+  change DiscreteTopology (SeparationQuotient X) ↔ _
+  rw [discreteTopology_iff_isOpen_singleton]
+  constructor
+  · intro discrete x
+    rw [← same x]
+    exact (discrete _).preimage continuous_mk
+  intro opened y
+  obtain ⟨x,rfl⟩ := surjective_mk y
+  apply isQuotientMap_mk.isCoinducing.isOpen_preimage.mp
+  rw [same x]
+  exact opened x
 abbrev SemidiscreteSingletonCriterion := @problem_6_7_111_a
 theorem problem_6_7_111_b [R0Space X] (discrete : Semidiscrete X) (S : Set X) :
     IsOpen (closure S) := by
@@ -114,7 +124,7 @@ theorem localCompactImage (regular : Continuous f) (opened : IsOpenMap f) (onto 
   exact ⟨f '' K,opened.image_mem_nhds neighbor,image_subset_iff.mpr inside,compact.image regular⟩
 theorem problem_6_7_123 [Countable X] [LocallyCompactSpace X] [RegularSpace X] :
     SecondCountableTopology X := by
-  haveI : Countable (SeparationQuotient X) := Countable.of_surjective mk surjective_mk
+  haveI : Countable (SeparationQuotient X) := surjective_mk.countable
   haveI : LocallyCompactSpace (SeparationQuotient X) :=
     localCompactImage continuous_mk isOpenMap_mk surjective_mk
   haveI := Chapter05.problem_5_4_202 (X := SeparationQuotient X)
