@@ -133,3 +133,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DiscontinuousIdentity
 import Zorich.MathematicalAnalysis2.Chapter10.EuclideanOperators
 import Zorich.MathematicalAnalysis2.Chapter10.LargestEigenvalue
 import Zorich.MathematicalAnalysis2.Chapter10.InverseEigenvalue
+import Zorich.MathematicalAnalysis2.Chapter10.MatrixNormEstimates

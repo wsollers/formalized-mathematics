@@ -1651,3 +1651,11 @@ zero. Part (a) makes μ positive. Applying B shows that B y is an eigenvector
 of B B* with eigenvalue 1/μ. Applying the same calculation to B accounts for
 every eigenvalue of B B*. Thus part (b) for B uses the reciprocal of the first
 entry of the ordered list for A.
+
+PDF 77:28–37. Exercise 4(d) specifies “some basis”. For an arbitrary basis
+the first bound can fail even if the two basis vectors are orthogonal. Take
+`T(x,y) = (y,0)` in the Euclidean plane. The coordinate bound gives operator
+norm at most one, attained on the second unit vector. In the basis `(e₁, 2e₂)`
+the first row is `(0,2)`. Hence the maximum row length is at least two.
+The original statement is retained as `matrixNormEstimates` with the finite
+operator norm represented by its real value, as justified by PDF 70:19–21.

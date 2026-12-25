@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 4(c)
-(printed pp. 1–60, PDF 18:1–77:27). The next passage begins at PDF 77:28.
+The source pass covers Chapter 9, §10.1, §10.2.1, §10.2.2, §10.2.3 and §10.2.4 through Exercise 4(d)
+(printed pp. 1–60, PDF 18:1–77:37). The next passage begins at PDF 77:38.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 4(c) | 77 | 9 | 1 | 0 | 10 |
-| Cumulative | 18–77 | 668 | 16 | 31 | 715 |
+| §10.2.4 Problems and exercises through Exercise 4(d) | 77 | 10 | 1 | 1 | 12 |
+| Cumulative | 18–77 | 669 | 16 | 32 | 717 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -589,6 +589,11 @@ from the largest eigenvalue of A A* using (10.16) and (10.26).
 
 [InverseEigenvalue](Chapter10/InverseEigenvalue.lean) proves Exercise 4(c) by tracking
 eigenvectors through the inverse and applying the norm formula of part (b).
+
+[MatrixNormEstimates](Chapter10/MatrixNormEstimates.lean) records the printed chain
+of Exercise 4(d) as `matrixNormEstimates`. The first inequality fails in a scaled
+basis (`exercise_10_2_4_d_obstruction`), so `exercise_10_2_4_d` remains open.
+The version with an orthonormal basis requires a separate proof.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
