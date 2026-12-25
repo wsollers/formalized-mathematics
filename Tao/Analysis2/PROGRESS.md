@@ -481,7 +481,9 @@ recovers the defining series, giving differentiability everywhere
 and the identity exp′ = exp (`theorem_4_5_2_b`).
 Theorem 4.1.6(e) supplies termwise Riemann integration. Cancelling
 the two constant terms gives the endpoint difference for every
-a ≤ b (`theorem_4_5_2_c`).
+a ≤ b (`theorem_4_5_2_c`). Theorem 4.4.1 and the binomial
+formula of Exercise 4.2.5 give exp(x+y) = exp(x)exp(y)
+by evaluating the scaled product at t = 1 (`theorem_4_5_2_d`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

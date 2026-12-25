@@ -1424,8 +1424,14 @@ Theorem 4.1.6(e). The integral of the nth term is
 (bⁿ⁺¹−aⁿ⁺¹)/(n+1)!. The first k integrated terms sum to the
 difference of the first k+1 terms at b and a because their
 constant terms cancel. Taking limits proves the formula for
-Riemann area, including when a = b. The convolution of the
-scaled expansions at xt and yt gives the addition formula.
+Riemann area, including when a = b.
+
+On −2 < t < 2 expand exp(xt) and exp(yt) in powers of t.
+Their product has the convolution coefficients by Theorem 4.4.1.
+Apply the finite binomial formula of Exercise 4.2.5 at x+y
+with centers zero and y. Dividing by n! identifies each
+convolution coefficient as (x+y)ⁿ/n!. At t = 1 the same
+ordered series therefore sums to exp(x+y) and exp(x)exp(y).
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.
 This identifies the function in the earlier flat example.
 
