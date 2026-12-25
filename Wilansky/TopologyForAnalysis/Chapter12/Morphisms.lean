@@ -29,9 +29,11 @@ variable [TopologicalSpace G] [IsTopologicalGroup G] {f : G →* H}
 
 theorem theorem_12_2_1 {a : G} (atPoint : ContinuousAt f a) : Continuous f := by
   apply continuous_of_continuousAt_one
-  have shift : Tendsto (a * ·) (𝓝 1) (𝓝 a) := by simpa using
-    (continuous_const.mul continuous_id : Continuous (a * ·)).tendsto 1
-  simpa [Function.comp_def] using (atPoint.tendsto.comp shift).const_mul (f a)⁻¹
+  have shift : Tendsto (a * ·) (𝓝 1) (𝓝 a) := (map_mul_left_nhds_one a).le
+  have translated := (atPoint.tendsto.comp shift).const_mul (f a)⁻¹
+  rw [inv_mul_cancel] at translated
+  rw [ContinuousAt,map_one]
+  exact translated.congr fun x => by simp [Function.comp_def]
 abbrev ContinuityAtAnyPointSuffices := @theorem_12_2_1 -- 271:40-50 continuous_of_continuousAt_one
 
 theorem lemma_12_2_1 (images : ∀ U ∈ 𝓝 (1 : G), f '' U ∈ 𝓝 (1 : H)) : IsOpenMap f := by
@@ -47,8 +49,13 @@ theorem lemma_12_2_2 (g : G → H) :
   rw [theorem_12_1_1.1.tendsto_iff theorem_12_1_1.1]
   refine forall_congr' fun U => imp_congr_right fun _ => exists_congr fun V =>
     and_congr_right fun _ => ?_
-  simp only [← p262_l17, image_subset_iff, subset_def, mem_preimage, Prod.forall]
-  rfl
+  simp only [← p262_l17,subset_def,mem_preimage,Prod.forall]
+  constructor
+  · intro control
+    rintro x _ ⟨y,close,rfl⟩
+    exact control x y close
+  intro images x y close
+  exact images x (g y) ⟨y,close,rfl⟩
 abbrev UniformityByCommonTranslateControl := @lemma_12_2_2 -- 272:16-32
 
 theorem theorem_12_2_2 (regular : Continuous f) :
@@ -128,8 +135,9 @@ theorem problem_12_2_112 (large : ∀ U ∈ 𝓝 (1 : G), (interior (closure (f 
   have inclusion : (f '' V) ×ˢ (f '' V) ⊆
       (fun p : H × H => p.1 / p.2) ⁻¹' (f '' U) :=
     fun _ h => imageDivImage (fun a ha b hb => by simpa [div_eq_mul_inv] using small a ha b hb) h.1 h.2
+  have division : Continuous (fun p : H × H => p.1 / p.2) := continuous_div'
   have result : x*y/y ∈ closure (f '' U) :=
-    (continuous_fst.div continuous_snd).closure_preimage_subset _ (closure_mono inclusion pair)
+    division.closure_preimage_subset _ (closure_mono inclusion pair)
   simpa using result
 abbrev SomewhereDenseImagesGiveAlmostOpenness := @problem_12_2_112 -- 279:27-33
 
@@ -150,6 +158,7 @@ abbrev InteriorPreservingImagesForceOpenness := @problem_12_2_113_a -- 279:34-37
 theorem problem_12_2_113_b (large : ∀ S : Set H, (interior S).Nonempty →
     (interior (f ⁻¹' S)).Nonempty) : Continuous f := by
   apply continuous_of_tendsto_nhds_one
+  apply tendsto_def.mpr
   intro U near
   obtain ⟨V,valid,small⟩ := smallDifferences near
   obtain ⟨y,inside⟩ := large V ⟨1,mem_interior_iff_mem_nhds.mpr valid⟩
@@ -165,7 +174,7 @@ theorem problem_12_2_116 [LocallyCompactSpace G] [T2Space H] (continuous : Conti
     (_onto : Function.Surjective f) (almost : AlmostOpenAtUnit f) : IsOpenMap f := by
   apply lemma_12_2_1
   intro U near
-  obtain ⟨K,contained,compact,inside⟩ := LocallyCompactSpace.local_compact_nhds 1 U near
+  obtain ⟨K,contained,inside,compact⟩ := local_compact_nhds near
   have imageNear := almost K contained
   rw [(compact.image continuous).isClosed.closure_eq] at imageNear
   exact mem_of_superset imageNear (image_mono inside)
