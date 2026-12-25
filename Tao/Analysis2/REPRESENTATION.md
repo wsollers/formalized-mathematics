@@ -1322,7 +1322,9 @@ Take limits of the boundary term and the given integral as x tends
 to infinity. The endpoint proof keeps the original order of the series,
 so it also applies to conditionally convergent boundary values. Signed
 rescaling by R or −R implements the two endpoint substitutions.
-For the normalized series the partial-sum discrepancies tend to zero.
+For the normalized series subtract D from the sum over 0 ≤ n < N.
+This gives S₀ = −D. The partial sums tend to D, so Sₙ tends to zero.
+Adding the next summand yields dₙ = Sₙ₊₁ − Sₙ.
 The geometric differences telescope, bounding the absolute error by a
 finite sum and a tail controlled by an arbitrary positive tolerance.
 Taking half of a prescribed tolerance proves convergence directly and

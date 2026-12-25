@@ -430,6 +430,8 @@ Remark 4.3.3 (`remark_4_3_3`) now derives the finite Riemann
 integration by parts identity in this volume and passes to the
 improper limit. The primitive hypotheses apply for x > 0. The
 singleton cutoff [0,0] has zero area and needs no derivative.
+For Abel’s theorem (`p087_l81`) the discrepancies of the first
+N terms start at −D, tend to zero and recover dₙ by differencing.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

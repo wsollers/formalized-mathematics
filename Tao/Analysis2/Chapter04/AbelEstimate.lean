@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.SummationByParts
+import Tao.Analysis2.Chapter04.AbelRemainders
 import Tao.Analysis2.Chapter04.UniformPowerSeries
 import Tao.Analysis1.Chapter08.Families
 
@@ -12,20 +13,6 @@ noncomputable section
 open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
 variable {d : ℕ → ℝ} {D y ε : ℝ}
-
-def remainder (d : ℕ → ℝ) (D : ℝ) (N : ℕ) := Prefix d N - D
-
-theorem p087_l81 (hd : SumsTo d D) :
-    remainder d D 0 = -D ∧ Approaches (remainder d D) 0 ∧
-    ∀ n, d n = remainder d D (n+1) - remainder d D n := by
-  refine ⟨by simp [remainder],?_,fun n => ?_⟩
-  · have ht := hd.sub_const D
-    rw [sub_self] at ht
-    exact ht
-  · rw [remainder,remainder,prefix_succ]
-    ring
-
-abbrev EndpointRemainders := @p087_l81
 
 theorem abelInteriorSum (hd : SumsTo d D) (hy : |y| < 1) :
     SumsTo (terms 0 d y) (PowerSeriesSum 0 d y) := by
