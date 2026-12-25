@@ -117,13 +117,13 @@ theorem problem_6_7_104 (kc : Chapter05.CompactSetsClosed X) (failure : ¬ T2Spa
 abbrev KCWithoutClosedGraph := @problem_6_7_104
 
 theorem problem_6_7_112_a {t' : TopologicalSpace X} {s' : TopologicalSpace Y}
-    (first : t' ≤ t) (second : s' ≤ s) (closed : ClosedGraph f) :
+    (first : t' ≤ t) (second : s' ≤ s) (closed : @ClosedGraph X Y t s f) :
     @ClosedGraph X Y t' s' f := by
   change IsClosed[@instTopologicalSpaceProd X Y t s] (Graph f) at closed
   exact closed.mono (problem_6_4_2 first second)
 abbrev RefinementPreservesClosedGraph := @problem_6_7_112_a
 theorem problem_6_7_112_b [sep : T2Space Y] {t' : TopologicalSpace X} {s' : TopologicalSpace Y}
-    (first : t' ≤ t) (second : s' ≤ s) (regular : Continuous f) :
+    (first : t' ≤ t) (second : s' ≤ s) (regular : Continuous[t,s] f) :
     @ClosedGraph X Y t' s' f :=
   @problem_6_7_112_a X Y t s f t' s' first second (@problem_6_7_6 X Y t s f sep regular)
 abbrev CoarserContinuitySufficesForClosedGraph := @problem_6_7_112_b
@@ -167,7 +167,7 @@ def problem_6_7_120 (f : X → Y) :
   apply continuous_inf_rng.mpr
   refine ⟨continuous_fst.comp continuous_subtype_val,?_⟩
   apply continuous_induced_rng.mpr
-  have same : f ∘ (graphEquiv f).symm = Prod.snd ∘ Subtype.val := funext fun p => Eq.symm p.property
+  have same : f ∘ (graphEquiv f).invFun = Prod.snd ∘ Subtype.val := funext fun p => Eq.symm p.property
   rw [same]
   exact continuous_snd.comp continuous_subtype_val
 abbrev GraphAsSupOfSourceAndWeakTopology := @problem_6_7_120
