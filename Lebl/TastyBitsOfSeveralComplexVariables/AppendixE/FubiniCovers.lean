@@ -259,4 +259,68 @@ theorem theorem_E_1_6_ii_covers {ρ : Measure (X × Y)} (h : RectangleProduct μ
 
 abbrev RectangleCoverIntegrableIntegrals := @theorem_E_1_6_ii_covers
 
+namespace RectangleProduct
+
+/-- Completing the measure does not change the integral. The
+identity into the original measurable space preserves the measure. -/
+lemma integralCompletion {g : X → ℝ} (int : Integrable g μ) :
+    (∫ x : NullMeasurableSpace X μ, g x ∂μ.completion) = ∫ x, g x ∂μ := by
+  let e : NullMeasurableSpace X μ → X := id
+  have me : Measurable e := fun _ h => h.nullMeasurableSet
+  have mapped : μ.completion.map e = μ := by
+    ext s hs
+    rw [Measure.map_apply me hs]
+    rfl
+  have h : AEStronglyMeasurable g (μ.completion.map e) := mapped.symm ▸ int.aestronglyMeasurable
+  have eq := integral_map me.aemeasurable h
+  rw [mapped] at eq
+  exact eq.symm
+
+variable {ρ : Measure (X × Y)} {f : X × Y → ℝ} (L : Localization μ ν f)
+
+/-- The two omitted strips are product-null even when the other
+factor has infinite mass. Thus restriction leaves the integral unchanged. -/
+lemma integralRestriction (h : RectangleProduct μ ν ρ) :
+    (∫ p, f p ∂ρ) = ∫ p, f p ∂((μ.restrict L.A).prod (ν.restrict L.B)) := by
+  rw [restrictEq L h, ← integral_indicator (L.left.prod L.right)]
+  have left : ∀ᵐ p ∂ρ, p ∉ L.U ×ˢ univ := by
+    simp only [ae_iff, not_not, setOf_mem_eq]
+    rw [h.mass _ _ L.stripLeft MeasurableSet.univ, L.nullLeft, zero_mul]
+  have right : ∀ᵐ p ∂ρ, p ∉ univ ×ˢ L.V := by
+    simp only [ae_iff, not_not, setOf_mem_eq]
+    rw [h.mass _ _ MeasurableSet.univ L.stripRight, L.nullRight, mul_zero]
+  apply integral_congr_ae
+  filter_upwards [left, right] with p hx hy
+  by_cases inside : p ∈ L.A ×ˢ L.B
+  · exact (indicator_of_mem inside f).symm
+  rw [indicator_of_notMem inside]
+  exact not_ne_iff.mp fun nz => inside (L.supportOn p.1
+    (fun h => hx ⟨h,mem_univ _⟩) p.2 (fun h => hy ⟨mem_univ _,h⟩) nz)
+
+lemma Localization.iteratedRestriction :
+    (∫ x, ∫ y, f (x,y) ∂ν ∂μ) = ∫ x in L.A, ∫ y in L.B, f (x,y) ∂ν ∂μ := by
+  rw [integral_congr_ae L.innerAlmostEverywhere, integral_indicator L.left]
+
+end RectangleProduct
+
+/-- Theorem E.1.6(iii) for the completed rectangle-cover product.
+All three integrals reduce to their counterparts on the same σ-finite
+subproduct, so Fubini there gives both equalities. -/
+theorem theorem_E_1_6_iii_covers {ρ : Measure (X × Y)} (h : RectangleProduct μ ν ρ)
+    {f : X × Y → ℝ} (int : Integrable (fun p : NullMeasurableSpace (X × Y) ρ => f p) ρ.completion) :
+    (∫ p : NullMeasurableSpace (X × Y) ρ, f p ∂ρ.completion) =
+      (∫ y, ∫ x, f (x,y) ∂μ ∂ν) ∧
+    (∫ p : NullMeasurableSpace (X × Y) ρ, f p ∂ρ.completion) =
+      ∫ x, ∫ y, f (x,y) ∂ν ∂μ := by
+  have int := (RectangleProduct.integrableCompletion (μ := ρ) (g := f)).mp int
+  obtain ⟨L⟩ := h.localization int
+  letI := L.sigmaLeft
+  letI := L.sigmaRight
+  have restricted := h.integrableRestriction L int
+  have eq := (RectangleProduct.integralCompletion int).trans (h.integralRestriction L)
+  exact ⟨eq.trans ((integral_prod_symm f restricted).trans L.swap.iteratedRestriction.symm),
+    eq.trans ((integral_prod f restricted).trans L.iteratedRestriction.symm)⟩
+
+abbrev RectangleCoverFubiniBothOrders := @theorem_E_1_6_iii_covers
+
 end Lebl.TastyBitsOfSeveralComplexVariables.AppendixE
