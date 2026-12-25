@@ -992,6 +992,9 @@ tend to one. To pass from a finite limit L to the upper limit,
 observe that every real number above L bounds some tail from
 above, and each real number below L is exceeded in every tail.
 Thus the coefficient roots have upper limit two and radius 1/2.
+For part (b), the nth root of q^(n²) is qⁿ when q ≥ 0 and n ≥ 1.
+Taking q = 2 makes each tail unbounded above, so the infimum of
+the tail suprema is positive infinity and the radius is zero.
 
 `terms` has index zero for the constant term. `indexedPowers` uses
 Chapter 3's series notation with term one corresponding to index zero.

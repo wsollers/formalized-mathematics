@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter04.FormalPowerSeries
-import Tao.Analysis2.Chapter04.LinearCoefficientRadius
+import Tao.Analysis2.Chapter04.QuadraticCoefficientRadius
 import Tao.Analysis1.Chapter07.Boundary
 
-/-! Remark 4.1.4 and Example 4.1.5(b,c) (PDF 80). -/
+/-! Remark 4.1.4 and Example 4.1.5(c) (PDF 80). -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -16,26 +16,6 @@ theorem rootsOfPowers {q : ℝ} (hq : 0 ≤ q) (i : ℕ) :
   rw [positiveLabelRoot,abs_of_nonneg (pow_nonneg hq _),
     Real.pow_rpow_inv_natCast hq (by omega : i+1 ≠ 0)]
 
-theorem quadraticPowerRoots {q : ℝ} (hq : 0 ≤ q) (i : ℕ) :
-    LabelledRoots 0 (fun n => q^(n^2)) i = q^(i+1) := by
-  rw [positiveLabelRoot,abs_of_nonneg (pow_nonneg hq _),sq,pow_mul,
-    Real.pow_rpow_inv_natCast (pow_nonneg hq _) (by omega : i+1 ≠ 0)]
-
-theorem example_4_1_5_b :
-    UpperLimit (LabelledRoots 0 (fun n => (2:ℝ)^(n^2))) = ⊤ ∧
-    Radius (fun n => (2:ℝ)^(n^2)) = 0 := by
-  have he : UpperLimit (LabelledRoots 0 (fun n => (2:ℝ)^(n^2))) = ⊤ := by
-    by_contra h
-    obtain ⟨r,hr,_⟩ := EReal.exists_between_coe_real (lt_top_iff_ne_top.mpr h)
-    obtain ⟨N,hN⟩ := (EventualOuterBounds _).1 _ hr
-    have hl := (tendsto_pow_atTop_atTop_of_one_lt (show (1:ℝ) < 2 by norm_num)).comp
-      (tendsto_add_atTop_nat 1)
-    obtain ⟨i,hi,ht⟩ := ((eventually_ge_atTop N).and (hl.eventually (eventually_ge_atTop r))).exists
-    have hb := EReal.coe_lt_coe_iff.mp (hN i hi)
-    rw [quadraticPowerRoots (by norm_num : 0 ≤ (2:ℝ))] at hb
-    exact hb.not_ge ht
-  exact ⟨he,(p080_l04 _).2 he⟩
-
 theorem example_4_1_5_c :
     UpperLimit (LabelledRoots 0 (fun n => (2:ℝ)⁻¹^(n^2))) = 0 ∧
     Radius (fun n => (2:ℝ)⁻¹^(n^2)) = ∞ := by
@@ -47,7 +27,6 @@ theorem example_4_1_5_c :
   rw [EReal.coe_zero] at he
   exact ⟨he,(p080_l04 _).1 he⟩
 
-abbrev ZeroRadius := example_4_1_5_b
 abbrev InfiniteRadius := example_4_1_5_c
 
 theorem remark_4_1_4_range (r : ℝ≥0∞) :
@@ -57,7 +36,8 @@ theorem remark_4_1_4_range (r : ℝ≥0∞) :
     exact ⟨c,hc,congrArg (·⁻¹) hc⟩
   by_cases hr : r = ∞
   · refine ⟨fun n => (2:ℝ)^(n^2),?_⟩
-    rw [example_4_1_5_b.1,hr,EReal.toENNReal_top]
+    rw [hr]
+    exact (congrArg EReal.toENNReal example_4_1_5_b.1).trans EReal.toENNReal_top
   · refine ⟨fun n => r.toReal^n,?_⟩
     have h : Approaches (LabelledRoots 0 (fun n => r.toReal^n)) r.toReal :=
       tendsto_const_nhds.congr (fun i => (rootsOfPowers ENNReal.toReal_nonneg i).symm)

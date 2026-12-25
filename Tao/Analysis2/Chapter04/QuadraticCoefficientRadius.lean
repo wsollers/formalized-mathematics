@@ -1,0 +1,45 @@
+import Tao.Analysis2.Chapter04.LinearCoefficientRadius
+
+/-! Example 4.1.5(b) (PDF 80). At positive degrees the roots of
+q raised to the square of the degree are ordinary powers of q. -/
+
+namespace Tao.Analysis2.Chapter04
+
+noncomputable section
+
+open Filter Topology
+open scoped ENNReal
+
+theorem quadraticPowerRoots {q : ℝ} (hq : 0 ≤ q) (i : ℕ) :
+    coefficientRoots (fun n => q^(n^2)) i = q^(i+1) := by
+  rw [coefficientRootAt, abs_of_nonneg (pow_nonneg hq _), sq, pow_mul,
+    Real.pow_rpow_inv_natCast (pow_nonneg hq _) (Nat.succ_ne_zero i)]
+
+/-- Each tail exceeds every finite bound. -/
+lemma rootUpperLimitOfTendstoTop {u : ℕ → ℝ} (grows : Tendsto u atTop atTop) :
+    rootUpperLimit u = ⊤ := by
+  apply top_unique
+  apply le_iInf
+  intro N
+  by_contra! finite
+  obtain ⟨r, above, _⟩ := EReal.exists_between_coe_real finite
+  obtain ⟨i, hi, large⟩ :=
+    ((eventually_ge_atTop N).and (grows.eventually (eventually_ge_atTop r))).exists
+  apply above.not_ge
+  exact le_iSup_of_le i (le_iSup_of_le hi (EReal.coe_le_coe_iff.mpr large))
+
+theorem example_4_1_5_b :
+    rootUpperLimit (coefficientRoots (fun n => (2:ℝ)^(n^2))) = ⊤ ∧
+    Radius (fun n => (2:ℝ)^(n^2)) = 0 := by
+  have grows : Tendsto (coefficientRoots (fun n => (2:ℝ)^(n^2))) atTop atTop := by
+    have powers := (tendsto_pow_atTop_atTop_of_one_lt (show (1:ℝ) < 2 by norm_num)).comp
+      (tendsto_add_atTop_nat 1)
+    exact powers.congr fun i => (quadraticPowerRoots (by norm_num : (0:ℝ) ≤ 2) i).symm
+  have infinite := rootUpperLimitOfTendstoTop grows
+  exact ⟨infinite, (p080_l04 _).2 infinite⟩
+
+abbrev ZeroRadius := example_4_1_5_b
+
+end
+
+end Tao.Analysis2.Chapter04
