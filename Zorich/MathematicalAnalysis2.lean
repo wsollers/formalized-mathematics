@@ -199,3 +199,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.PositiveExponentialDeterminant
 import Zorich.MathematicalAnalysis2.Chapter10.MatrixExponentialSymmetries
 import Zorich.MathematicalAnalysis2.Chapter10.NegativeJordanExponential
 import Zorich.MathematicalAnalysis2.Chapter10.CrossProductLieAlgebra
+import Zorich.MathematicalAnalysis2.Chapter10.SkewMatrixLieAlgebra

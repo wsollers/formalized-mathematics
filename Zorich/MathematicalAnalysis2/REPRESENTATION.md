@@ -2202,3 +2202,10 @@ by anticommutativity and the left-nested cyclic identity as printed.
 For LA₁ take an oriented orthonormal coordinate frame and apply
 Example 7 of §10.2. Expanding the coordinate products gives the sign
 change and cancellation of all terms in the Jacobi sum.
+
+PDF 89:26–29. Use the real vector space of skew-symmetric
+three-by-three matrices from Example 8. Transposition reverses
+products and hence sends AB − BA to BA − AB. Distributivity gives
+linearity in each argument. Exchanging the arguments changes the
+sign. Expanding the Jacobi sum cancels the ordered triple products
+in pairs.
