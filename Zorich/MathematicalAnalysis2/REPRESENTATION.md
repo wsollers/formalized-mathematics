@@ -2273,3 +2273,11 @@ length from s to nearby t, the integral of the Euclidean speed, is t − s.
 Smoothness gives continuous speed. The fundamental theorem of calculus
 yields its value at s by differentiating the upper endpoint. The
 derivative of t − s is one.
+
+PDF 90:14–16. Differentiate ‖e₁‖² = 1 to obtain 2⟨e₁,e₁′⟩ = 0.
+The length of e₁′ is the curvature k, and its normalized vector e₂
+is perpendicular to e₁. The instruction to form a unit vector from e₁′
+requires k > 0. The theorem proves this exact criterion, with no
+curvature restriction on orthogonality. The normalization function
+returns zero at zero, so e₁′ = k e₂ still holds there, but it selects
+no unit direction there.
