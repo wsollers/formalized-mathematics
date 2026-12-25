@@ -234,4 +234,46 @@ theorem p157_l28 (smooth : Chapter02.SmoothBoundary U) (bounded : Bornology.IsBo
   simpa [setIntegral_congr_fun smooth.1.measurableSet zero] using formula A
 abbrev HolomorphicMartinelliFormula := @p157_l28
 
+-- Exercise 5.1.3, p. 160. The pole can lie in the extension
+-- neighborhood V. Cut off there, away from the entire closure of U,
+-- so that the same charts and weights work for the exterior formula.
+theorem exercise_5_1_3 (smooth : Chapter02.SmoothBoundary U) (bounded : Bornology.IsBounded U)
+    (openV : IsOpen V) (inside : closure U ⊆ V) (extension : ContDiffOn ℝ 1 f V)
+    (outside : z ∉ closure U) :
+    Nonempty (Atlas U V) ∧ ∀ A : Atlas U V,
+      martinelliIntegral A z f - (∫ x in U, wedge (fun i => db i f) z x) = 0 := by
+  have openU := smooth.1
+  refine ⟨atlas_exists openU bounded (graph_of_smooth smooth) openV inside,fun A => ?_⟩
+  obtain ⟨r,positive,disjoint⟩ := Metric.nhds_basis_closedBall.mem_iff.mp
+    (isClosed_closure.isOpen_compl.mem_nhds outside)
+  let cutoff : ContDiffBump z := ⟨r/2,r,half_pos positive,half_lt_self positive⟩
+  let F (x : E n) := (1 - (cutoff x : ℂ)) * f x
+  have regular : ContDiffOn ℝ 1 F V :=
+    (contDiffOn_const.sub (ofRealCLM.contDiff.comp cutoff.contDiff).contDiffOn).mul extension
+  have vanishes : F =ᶠ[𝓝 z] 0 := by
+    filter_upwards [closedBall_mem_nhds z cutoff.rIn_pos] with x hx
+    simp [F,cutoff.one_of_mem_closedBall hx]
+  have agrees (x) (hx : x ∈ closure U) : F =ᶠ[𝓝 x] f := by
+    have away : x ∉ tsupport cutoff := by
+      rw [cutoff.tsupport_eq]
+      exact fun h => disjoint h hx
+    filter_upwards [notMem_tsupport_iff_eventuallyEq.mp away] with y hy
+    simp [F,hy]
+  have sameBoundary : martinelliIntegral A z F = martinelliIntegral A z f := by
+    unfold martinelliIntegral
+    congr 1
+    apply Finset.sum_congr rfl
+    intro i _
+    apply barred_trace A openU
+    intro x hx
+    exact congrArg (· * raw 0 z i x) (agrees x hx.1).eq_of_nhds
+  have sameBulk : EqOn (wedge (fun i => db i F) z) (wedge (fun i => db i f) z) U := by
+    intro x hx
+    simp only [wedge,db,Chapter04.barred,(agrees x (subset_closure hx)).fderiv_eq]
+  rw [← sameBoundary,← setIntegral_congr_fun openU.measurableSet sameBulk,
+    ← geometric_action A openU bounded openV inside regular (g := 0)
+      contDiff_const (by simp) vanishes]
+  exact exercise_5_1_3_current openU (regular.mono (subset_closure.trans inside)) outside
+abbrev ExteriorMartinelliFormula := @exercise_5_1_3
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter05

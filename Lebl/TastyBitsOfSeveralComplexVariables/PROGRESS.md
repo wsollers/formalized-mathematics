@@ -5,7 +5,7 @@
 Lake includes this book in the [default build](../../BUILD.md).
 The build target for all 339 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 102 source records
+[issue register](coverage/issues.json) tracks the 101 source records
 that remain open.
 
 ## Source inventory
@@ -21,14 +21,14 @@ counts each source item once, excluding helpers and aliases.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
-| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 116 | 2 | 6 |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 117 | 2 | 5 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1841** | **105** | **102** |
+| **Total** | **371 of 371 exercise headings** | **1842** | **105** | **101** |
 
 ## Chapter00
 
@@ -1498,8 +1498,8 @@ control the continuous definer away from the hypersurface in 4.6.5.
 ## Chapter05
 
 The 124 records cover 18 exercise headings (5, 10 and 3 by section).
-The 30 exercise records include alternatives and intermediate results;
-29 are drafts and one is open. Separate part records cover 5.1.4,
+All 30 exercise records, including alternatives and intermediate
+results, have proofs. Separate part records cover 5.1.4,
 5.2.2, 5.2.3 and 5.2.4. The three requirements of 5.2.5 are conjuncts
 of a single characterization.
 
@@ -1545,6 +1545,15 @@ differentiability makes every barred derivative vanish. The bulk
 integrand is therefore zero and the outward boundary integral
 alone recovers the value, for every choice of atlas.
 
+[Exercise 5.1.3](Chapter05/BochnerMartinelli.lean) on p. 160
+(`exercise_5_1_3`) has a supplied proof by Stokes. The pole lies
+outside the closure, possibly in the neighborhood on which the
+extension of f is given. Cut off the extension near that point
+in a closed ball disjoint from the closure. This leaves the
+boundary trace and all interior derivatives unchanged. The regular
+field now gives the same integral on the boundary as the bulk
+term, with no inner sphere.
+
 [Exercise 5.2.3(b)](Chapter05/Puncture.lean) on p. 161
 (`exercise_5_2_3_b`) has a supplied proof of removal across a
 holomorphic zero set. Parallel transverse discs have compactly
@@ -1556,9 +1565,8 @@ Theorem 1.6.1 now gives a holomorphic extension. A second application
 of Fubini shows that the zero set has volume zero, so the extension
 preserves the norm.
 
-The exterior case of the geometric Martinelli
-formula and two dimension assertions remain open. General smooth-boundary
-measure and Dirichlet theory are missing; the general Szegő expansion
+Two dimension assertions remain open. General smooth-boundary
+measure and Dirichlet theory are missing. The general Szegő expansion
 requires continuity of the supplied densities. The ball evaluation
 argument does not assume them.
 
