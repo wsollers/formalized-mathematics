@@ -2091,3 +2091,15 @@ then at its first shows that the sum through degree k − 1 minus its
 one-step shift is E. Multiplication on either side by E − A gives this
 difference. The candidate inverse is a finite sum of continuous linear
 operators, so no completeness or norm restriction is needed.
+
+PDF 88:46–50. For every k, differentiating Xᵏ exactly k times gives k!,
+so the printed nilpotence assertion is false. Differentiation is locally
+nilpotent. For a polynomial of degree at most n, after n differentiations
+only a constant can remain. Thus (10.37) acts on that polynomial by the
+finite sum of (aD)ⁱ/i! for i from zero to n. No operator norm is needed.
+For a monomial Xʲ the descending factorial divided by i! is the binomial
+coefficient, yielding (X+a)ʲ. Expanding a polynomial in monomials now
+proves the formula for every cutoff at least its degree. The exponential
+is a linear operator equal to the substitution P(X+a), represented by
+`Polynomial.taylor a`. The original, obstruction and correction have
+separate inventory entries.
