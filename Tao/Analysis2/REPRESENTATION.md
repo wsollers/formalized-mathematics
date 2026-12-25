@@ -1013,6 +1013,15 @@ test itself, a convergent series has terms tending to zero by
 subtraction of successive partial sums. Eventually each term
 then has absolute value below one, making its root at most one.
 
+For part (b), at the center only the constant coefficient remains.
+For positive distance d below the radius, choose r above the
+upper limit of the coefficient roots and below 1/d. In some tail
+the coefficient roots are below r, so the upper limit of the
+term roots is at most rd < 1. For the convergence test choose q
+strictly between this upper limit and one. Eventually each
+absolute term is at most qⁿ, giving the required convergence of
+the ordered partial sums of the absolute values.
+
 `terms` has index zero for the constant term. `indexedPowers` uses
 Chapter 3's series notation with term one corresponding to index zero.
 `PowerSeriesSum` uses the ordered sum when it exists, with the fallback
