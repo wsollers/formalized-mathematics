@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Proposition 2
-(printed pp. 1–68, PDF 18:1–85:15). The next passage begins at PDF 85:16.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the differential of inversion
+(printed pp. 1–68, PDF 18:1–85:22). The next passage begins at PDF 85:23.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through Proposition 2 | 80–85 | 23 | 0 | 1 | 24 |
-| Cumulative | 18–85 | 713 | 16 | 33 | 762 |
+| §10.3.3 Some examples through the differential of inversion | 80–85 | 24 | 0 | 1 | 25 |
+| Cumulative | 18–85 | 714 | 16 | 33 | 763 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -712,6 +712,10 @@ and its sum is both a left and a right inverse of the identity minus Δ.
 [InverseExpansion](Chapter10/InverseExpansion.lean) completes Proposition 2.
 The quadratic tail estimate gives (10.33) as the second conclusion of the
 proposition.
+
+[OperatorInverseDifferential](Chapter10/OperatorInverseDifferential.lean)
+returns to Example 6. Proposition 2 gives both the interior point condition
+and the expansion needed for the differential of inversion.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

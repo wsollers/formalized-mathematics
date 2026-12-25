@@ -1910,3 +1910,11 @@ The neighborhood argument uses a positive inverse norm only when B ≠ 0.
 If B = 0, the identity BA = E forces every vector of X to be zero and
 the error vanishes identically. The reciprocal of zero is zero in Lean,
 so the strict radius clause alone gives no information in this case.
+
+PDF 85:16–22. Proposition 2 gives a ball about A contained in U when
+the inverse B has positive norm. If B = 0, the identity AB = E forces
+all vectors of Y to be zero, so every operator from X to Y equals A.
+In either case A is an interior point. The transformation h ↦ −BhB is
+continuous linear by composition on the two sides. Subtracting B in
+(10.33) now gives (10.31) with this linear part and the same error term.
+Only X is assumed complete.
