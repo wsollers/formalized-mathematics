@@ -989,6 +989,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the specified base set. The latter takes the closure of a component
   relative to the full open cylinder. The graph dimension and regular
   locus are defined for arbitrary sets, independently of analyticity.
+- In the higher-codimension decomposition on p. 189, the equations
+  for a component closure are indexed by all entire scalar functions.
+  Definition 6.5.1 allows such a family. On regular fibers each
+  product ranges over the actual points of the component, without a
+  global ordering. The separating test function can depend on the
+  point and on a convergent subsequence of ordered fibers.
 - Corollary 6.6.3 uses a finite family in one open neighborhood
   of the base point. Each member is a pure hypersurface with
   connected regular locus. The empty germ uses an empty family.

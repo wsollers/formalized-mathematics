@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 353 modules and the book aggregate is
+The build target for all 354 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 95 source records
+[issue register](coverage/issues.json) tracks the 94 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 266 | 15 | 16 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 267 | 15 | 15 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1851** | **105** | **95** |
+| **Total** | **371 of 371 exercise headings** | **1852** | **105** | **94** |
 
 ## Chapter00
 
@@ -1969,8 +1969,20 @@ If a tuple of branches meets the variety, projection of a regular patch
 and the identity principle put its entire graph in the variety. Each
 connected component meets a fixed finite fiber. Their relative closures
 cover the representative and have pure dimension and connected regular
-loci. The general decomposition (`p189_l31`) still needs analytic
-equations for the relative closures across the exceptional fibers.
+loci.
+
+The supplied [higher-codimension decomposition](Chapter06/AnalyticPieces.lean)
+on p. 189 (`p189_l31`) finishes the proof. For each entire test
+function, take the product of the differences of its values at the
+given point and at the points of a component fiber. The product is
+bounded on the cylinder and extends by Theorem 1.6.1. It vanishes on
+the relative closure of the component. Conversely, approach a point
+outside this closure through regular fibers. Pass to a subsequence
+on which all sheet values converge. A product of coordinate differences
+separates the point from every limit. The corresponding equation
+therefore excludes the point, even when some limits coincide. This
+gives analytic pieces in one common neighborhood in every dimension.
+The empty germ uses the empty family.
 
 Corollary 6.6.3 (p. 189, `corollary_6_6_3`) uses the same
 finite component factors. Near a point off the discriminant, a
