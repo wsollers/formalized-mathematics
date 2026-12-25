@@ -399,6 +399,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Basis
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixD.Factorization
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Measure
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Simple
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.SimpleLimits
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Integrals
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Convergence
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixE.Products

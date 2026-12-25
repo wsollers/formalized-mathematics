@@ -1660,6 +1660,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   spaces the draft identifies it with `lintegral` by truncating simple
   approximants on a finite-mass exhaustion. The infinite atom explains
   why this is not the definition used for general integration below.
+- `approximationSupport` and `realApproximationSupport` use σ-finiteness
+  of the measure restricted to the set where the limit is nonzero.
+  This support is the ordinary function support. Pointwise convergence
+  requires every such point to lie in at least one approximant's support.
+  The constant one tests the universal statement `p230_l72_iff`.
 - `ℝ≥0∞` allows infinite values and masses. `HasSignedIntegral` uses
   `EReal` and requires at least one finite sign mass. The Bochner integral
   represents finite integrals; Jensen does not presume integrability of

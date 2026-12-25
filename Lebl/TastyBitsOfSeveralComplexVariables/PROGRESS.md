@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 409 modules and the book aggregate is
+The build target for all 410 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -30,8 +30,8 @@ no separate entries.
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 164 | 3 | 9 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
-| AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1899** | **107** | **79** |
+| AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 90 | 17 | 7 |
+| **Total** | **371 of 371 exercise headings** | **1900** | **107** | **79** |
 
 ## Chapter00
 
@@ -2986,6 +2986,13 @@ construction by rectangle covers, Tonelli and Fubini, the integral
 inequalities, separation, density of exposed points, the ordinary hull
 of extreme points, relative affine support and smooth partitions of unity.
 
+The [simple approximation criterion](AppendixE/SimpleLimits.lean)
+(`p230_l72_iff`) gives a necessary and sufficient condition for the
+claim on p. 230. All measurable real functions, or all measurable
+complex functions, admit pointwise simple approximations exactly
+when the measure is σ-finite. For a single function only its nonzero
+set needs a countable cover by sets of finite measure.
+
 **Open:** Two unrestricted simple-function claims fail on an infinite
 atom. The three clauses of E.1.6 need more than completeness and the
 rectangle rule to hold for every choice of product. The examples use
@@ -2997,7 +3004,7 @@ and qualified results have separate drafts.
 ## End of book
 
 The source pass covers pages 5–235. Pages 236–248 are further reading,
-index and notation, not another unit. The 2,026 ledger records include
+index and notation, not another unit. The 2,086 ledger records include
 corrections and counterexamples. Exercise headings count once across
 parts (66 + 122 + 42 + 57 + 18 + 66). Neither count measures proved results.
 
