@@ -51,7 +51,7 @@ theorem example_6_6_1_b : ¬ ContinuousAt ratio (0,0) := by
   intro regular
   have inherited : ContinuousAt (fun t : ℝ => ratio (t,t)) 0 :=
     regular.comp (f := fun t : ℝ => (t,t)) (x := 0) (continuous_id.prodMk continuous_id).continuousAt
-  have nonzero : ∀ᶠ t in 𝓝[≠] (0:ℝ), ratio (t,t) = (1:ℝ)/2 := by
+  have diagonal : (fun t => ratio (t,t)) =ᶠ[𝓝[≠] (0:ℝ)] (fun _ => (1:ℝ)/2) := by
     filter_upwards [self_mem_nhdsWithin] with t off
     have diff : t ≠ 0 := off
     unfold ratio
@@ -59,7 +59,7 @@ theorem example_6_6_1_b : ¬ ContinuousAt ratio (0,0) := by
     field_simp
     ring
   have wrong : ratio (0,0) = (1:ℝ)/2 :=
-    tendsto_nhds_unique (inherited.continuousWithinAt.congr' nonzero.symm) tendsto_const_nhds
+    tendsto_nhds_unique (Tendsto.congr' diagonal inherited.continuousWithinAt) tendsto_const_nhds
   norm_num [ratio] at wrong
 abbrev RatioFailsJointContinuity := example_6_6_1_b
 theorem example_6_6_1_c (f : X × Y → Z) : Continuous f ↔
@@ -76,7 +76,7 @@ theorem example_6_6_1_c (f : X × Y → Z) : Continuous f ↔
   have criteria := Chapter04.theorem_4_2_2 (f := f) (x := (x,y))
   apply (criteria.1.trans criteria.2).mpr
   intro D _ _ _ pair limit
-  exact preserves D (Prod.fst ∘ pair) (Prod.snd ∘ pair) x y limit.fst limit.snd
+  exact preserves D (Prod.fst ∘ pair) (Prod.snd ∘ pair) x y limit.fst_nhds limit.snd_nhds
 abbrev JointContinuityByPairedNets := @example_6_6_1_c
 theorem example_6_6_2 (M : Type*) [PseudoMetricSpace M] :
     Continuous (fun p : M × M => dist p.1 p.2) := continuous_fst.dist continuous_snd
