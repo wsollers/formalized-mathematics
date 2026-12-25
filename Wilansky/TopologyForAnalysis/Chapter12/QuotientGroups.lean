@@ -69,15 +69,14 @@ abbrev IdentityComponentNormal := @problem_12_3_3 -- 285:21-25 Subgroup.connecte
 theorem problem_12_3_4_hint :
     (Subgroup.center G : Set G) = ⋂ a : G, {x : G | x*a*x⁻¹*a⁻¹ = 1} := by
   ext x
-  rw [Subgroup.mem_center_iff,mem_iInter]
-  simp only [mem_setOf_eq,mul_inv_eq_one]
+  rw [SetLike.mem_coe,Subgroup.mem_center_iff,mem_iInter]
+  simp only [mem_setOf_eq,mul_inv_eq_iff_eq_mul,one_mul]
   exact ⟨fun central a => (central a).symm,fun commutes a => (commutes a).symm⟩
 abbrev CenterIsCommonCommutatorFiber := @problem_12_3_4_hint -- 285:26-27
 theorem problem_12_3_4 [T2Space G] : IsClosed (Subgroup.center G : Set G) := by
-  change IsClosed {z : G | ∀ x, x*z = z*x}
-  simp only [setOf_forall]
-  exact isClosed_iInter fun x => isClosed_eq (continuous_const.mul continuous_id)
-    (continuous_id.mul continuous_const)
+  rw [problem_12_3_4_hint]
+  exact isClosed_iInter fun a =>
+    isClosed_eq (show Continuous (fun x : G => x*a*x⁻¹*a⁻¹) by fun_prop) continuous_const
 abbrev HausdorffGroupCenterClosed := @problem_12_3_4 -- 285:26-27
 theorem problem_12_3_11 [LocallyCompactSpace G] (N : Subgroup G) :
     LocallyCompactSpace (G ⧸ N) := inferInstance
@@ -93,7 +92,7 @@ theorem problem_12_3_109_a [ConnectedSpace G] (N : Subgroup G) :
   (QuotientGroup.isQuotientMap_mk N).surjective.connectedSpace QuotientGroup.continuous_mk
 abbrev ConnectedCosetSpace := @problem_12_3_109_a -- 286:52-54
 
-variable [TopologicalSpace H] {f : G →* H}
+variable [target : TopologicalSpace H] {f : G →* H}
 abbrev p283_l11 (f : G →* H) := IsQuotientMap f
 abbrev QuotientHomomorphism := @p283_l11 -- 283:11-12 =Topology.IsQuotientMap
 
@@ -114,12 +113,14 @@ theorem p283_l26 :
 abbrev AdditiveQuotientNeedNotBeClosed := p283_l26 -- 283:25-27
 theorem theorem_12_3_1_a (quotient : IsQuotientMap f) : IsTopologicalGroup H := by
   have openQuotient := MonoidHom.isOpenQuotientMap_of_isQuotientMap quotient
-  refine { continuous_inv := ?_, continuous_mul := ?_ }
-  · rw [← openQuotient.continuous_comp_iff]
-    simpa [Function.comp_def] using quotient.continuous.comp (continuous_inv (G := G))
-  rw [← (openQuotient.prodMap openQuotient).continuous_comp_iff]
-  simpa [Function.comp_def,Prod.map] using
-    quotient.continuous.comp (continuous_mul : Continuous fun p : G × G => p.1*p.2)
+  exact {
+    continuous_mul := by
+      rw [← (openQuotient.prodMap openQuotient).continuous_comp_iff]
+      simpa [Function.comp_def,Prod.map] using
+        quotient.continuous.comp (continuous_mul : Continuous fun p : G × G => p.1*p.2)
+    continuous_inv := by
+      rw [← openQuotient.continuous_comp_iff]
+      simpa [Function.comp_def] using quotient.continuous.comp (continuous_inv (G := G)) }
 abbrev QuotientHasGroupOperations := @theorem_12_3_1_a -- 282:5-7
 theorem theorem_12_3_1_b (quotient : IsQuotientMap f) :
     (𝓝 (1 : H)).HasBasis (fun U => SymmetricSubset U ∧ f ⁻¹' U ∈ 𝓝 (1 : G)) id := by
@@ -137,9 +138,10 @@ theorem theorem_12_3_2_kernel (quotient : IsQuotientMap f) :
   rfl
 abbrev HausdorffRangeIffClosedKernel := @theorem_12_3_2_kernel -- 282:51-55
 theorem problem_12_3_1 (quotient : IsQuotientMap f) {t : TopologicalSpace H}
-    (regular : @Continuous G H _ t f) : ‹TopologicalSpace H› ≤ t := by
-  intro S opened
-  exact quotient.isOpen_preimage.mp (regular.isOpen_preimage S opened)
+    (regular : @Continuous G H _ t f) : target ≤ t := by
+  obtain ⟨⟨coinduced_eq⟩,_⟩ := quotient
+  rw [coinduced_eq]
+  exact continuous_iff_coinduced_le.mp regular
 abbrev QuotientFinestCompatibleTopology := @problem_12_3_1 -- 285:12-16
 theorem theorem_12_3_6 (regular : Continuous f) :
     ∃ g : G ⧸ f.ker →* H, Continuous g ∧ Function.Injective g ∧
