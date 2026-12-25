@@ -1688,3 +1688,13 @@ basis vector and shortens or preserves every other length, giving norm one by
 (10.26). The second projection vanishes on the range of the first, so the
 composition has norm zero. The comparison uses the same continuous operator
 norm as the supplement to Proposition 2.
+
+PDF 78:5–25 and 78:49. The unnumbered display after the final extracted line is
+part of footnote 1. The filter of increments uses both `h ≠ 0` and `x + h ∈ E`.
+Given ε positive, the little-o estimate with ε/2 makes the quotient strictly
+smaller than ε. Conversely multiply the quotient bound by the positive input
+norm. Equation (10.31) holds for all admissible points including the base point
+itself. A total function represents the map on E, with no conditions on its
+values off E. The continuous linear part belongs to the space built in §10.2.3.
+Definition 2 records the differential as a relation until uniqueness is proved.
+The comparison with §8.2 introduces no dependency on another volume.

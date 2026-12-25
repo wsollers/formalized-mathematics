@@ -33,6 +33,7 @@ The scan and its extracts stay outside Git.
 | §10.2.2 The norm of a transformation | 68–72 | 51–55 |
 | §10.2.3 The space of continuous transformations | 73–76 | 56–59 |
 | §10.2.4 Problems and exercises | 77 | 60 |
+| §10.3.1 Mappings differentiable at a point through Definition 2 | 78 | 61 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
