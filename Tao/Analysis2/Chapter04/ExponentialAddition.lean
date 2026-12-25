@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter04.ExponentialTerms
 import Tao.Analysis2.Chapter04.ProductPowerSeries
 
-/-! Theorem 4.5.2(d), Exercise 4.5.1 (PDF 92–94). Multiply the
+/-! Theorem 4.5.2(d–e), Exercise 4.5.1 (PDF 92–94). Multiply the
 series for exp(xt) and exp(yt) on an interval containing t = 1. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -40,6 +40,32 @@ theorem theorem_4_5_2_d (x y : ℝ) : seriesExp (x+y) = seriesExp x * seriesExp 
     (product.2.2.2 _ inside)
 
 abbrev ExponentialAdditionFormula := theorem_4_5_2_d
+
+/-- At zero only the constant term contributes. -/
+theorem seriesExpZero : seriesExp 0 = 1 := by
+  have value := sumOfConvergentTerms (p079_l25 0 reciprocalFactorial).1
+  simpa [seriesExp, definition_4_5_1, reciprocalFactorial] using value
+
+lemma seriesExpTimesOpposite (x : ℝ) : seriesExp x * seriesExp (-x) = 1 := by
+  rw [← theorem_4_5_2_d, add_neg_cancel, seriesExpZero]
+
+theorem seriesExpPositive (x : ℝ) : 0 < seriesExp x := by
+  have nonzero : seriesExp (x/2) ≠ 0 :=
+    left_ne_zero_of_mul_eq_one (seriesExpTimesOpposite (x/2))
+  have square := theorem_4_5_2_d (x/2) (x/2)
+  rw [add_halves] at square
+  rw [square]
+  exact mul_self_pos.mpr nonzero
+
+/-- Theorem 4.5.2(e) (PDF 93). The product at opposite arguments
+is one, so the negative argument gives the reciprocal. -/
+theorem theorem_4_5_2_e :
+    seriesExp 0 = 1 ∧ ∀ x, 0 < seriesExp x ∧ seriesExp (-x) = 1 / seriesExp x := by
+  refine ⟨seriesExpZero, fun x => ⟨seriesExpPositive x, ?_⟩⟩
+  rw [eq_div_iff (seriesExpPositive x).ne', mul_comm]
+  exact seriesExpTimesOpposite x
+
+abbrev ExponentialPositiveAndInverse := theorem_4_5_2_e
 
 end
 

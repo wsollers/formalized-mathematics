@@ -1432,6 +1432,10 @@ Apply the finite binomial formula of Exercise 4.2.5 at x+y
 with centers zero and y. Dividing by n! identifies each
 convolution coefficient as (x+y)ⁿ/n!. At t = 1 the same
 ordered series therefore sums to exp(x+y) and exp(x)exp(y).
+Since exp(0) is the constant coefficient 1, the addition formula
+gives exp(x)exp(−x) = 1. In particular exp(x/2) cannot vanish.
+Squaring it gives exp(x) > 0. Dividing the product identity by
+this positive value gives the formula for exp(−x).
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.
 This identifies the function in the earlier flat example.
 
