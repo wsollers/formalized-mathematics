@@ -2053,3 +2053,13 @@ maximum norm. Taking the inverse image of U supplies the claimed open
 neighborhood of aᵢ. In the convention of (10.31) the function has
 ambient type and its domain is specified separately. The coordinate
 formula holds on the entire slice and in particular on this domain.
+
+PDF 87:42–49 and 88:3–11. The four printed symbols ∂ᵢf(a), Dᵢf(a),
+∂f/∂xᵢ(a) and f′ₓᵢ(a) denote the same operator. Apply the pointwise
+definition of the differential to the partial mapping at aᵢ. Only this
+mapping needs to be differentiable. Since its value at aᵢ is f(a), the
+identification of tangent spaces on PDF 81:7–15 attaches the result at
+f(a). The attachment at aᵢ is onto, so the tangent map is unique. A
+separate definition names the total differential on the full product
+when that differential exists. The final extracted lines 50–55 of PDF
+87 lie in the left half of the earlier angular velocity display.

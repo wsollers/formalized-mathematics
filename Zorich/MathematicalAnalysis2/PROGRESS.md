@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.3 and §10.3.4 through Definition 3
-(printed pp. 1–70, PDF 18:1–87:41). The next passage begins at PDF 87:42.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.3 and §10.3.4 through the partial and total differentials
+(printed pp. 1–71, PDF 18:1–88:11). The next passage begins at PDF 88:12.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -40,8 +40,8 @@ Unreviewed material is outside the current counts.
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
-| §10.3.4 The partial derivatives of a mapping through Definition 3 | 87 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–87 | 736 | 16 | 34 | 786 |
+| §10.3.4 The partial derivatives of a mapping through the partial and total differentials | 87–88 | 7 | 0 | 0 | 7 |
+| Cumulative | 18–88 | 739 | 16 | 34 | 789 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -778,6 +778,10 @@ velocity field and the speed of each point.
 [PartialMapping](Chapter10/PartialMapping.lean) implements (10.43),
 (10.44) and Definition 3. The coordinate insertion is isometric, so
 the partial mapping has an open neighborhood as its domain.
+
+[PartialDifferential](Chapter10/PartialDifferential.lean) implements
+Definition 4 and the term total differential. It proves the identification
+of the partial derivative with the map of attached tangent spaces.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

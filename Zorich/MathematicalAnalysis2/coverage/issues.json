@@ -169,6 +169,8 @@
     {"id":"p085_l30","pdf":[85,85],"printed":["68","68"],"lines":[30,31],"reason":"Pointer to the higher terms already provided by the series (10.36), with no additional formula stated."},
     {"id":"p086_l01","pdf":[86,86],"printed":["69","69"],"lines":[1,2],"reason":"Running head."},
     {"id":"p087_l01","pdf":[87,87],"printed":["70","70"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p087_l28","pdf":[87,87],"printed":["70","70"],"lines":[28,28],"reason":"Subsection heading for partial derivatives."}
+    {"id":"p087_l28","pdf":[87,87],"printed":["70","70"],"lines":[28,28],"reason":"Subsection heading for partial derivatives."},
+    {"id":"p087_l50","pdf":[87,87],"printed":["70","70"],"lines":[50,55],"reason":"The text layer places the left side of the angular velocity matrix at the end of this page. It is part of the display already covered by p087_l03."},
+    {"id":"p088_l01","pdf":[88,88],"printed":["71","71"],"lines":[1,2],"reason":"Running head."}
   ]
 }
