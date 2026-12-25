@@ -2150,3 +2150,13 @@ and tA commute, Exercise 2(b) gives the product law. Multiplicative ℝ
 writes the additive group of real parameters multiplicatively, so its
 identity corresponds to zero. The homomorphism is required to recover
 the given path at every real parameter.
+
+PDF 89:3–5. Use a finite-dimensional complex normed space, including
+ℂⁿ, and list eigenvalues as the roots of the characteristic polynomial
+with their algebraic multiplicities. Exercise 4(a) gives no proof. Apply
+(10.37) to a generalized eigenvector x. Modulo the previous kernel in
+the chain for μ, the powers Aⁿ act on x as μⁿ. This kernel is closed,
+so the comparison passes to the sum and exp A − exp μ lowers the same
+chain. Independence gives a lower bound on each multiplicity by adding
+the dimensions for all μ with the given exponential. Both lists have
+length equal to the dimension over ℂ, giving equality.
