@@ -10,8 +10,9 @@ universe u
 variable {X : Type u} {I : Type*} (family : I → TopologicalSpace X)
 
 theorem theorem_6_7_1_t0 [Nonempty I] (each : ∀ i, @T0Space X (family i)) :
-    @T0Space X (SupTopology family) :=
-  problem_4_1_4_a (iInf_le family (Classical.arbitrary I)) (each _)
+    @T0Space X (SupTopology family) := by
+  letI := SupTopology family
+  exact problem_4_1_4_a (iInf_le family (Classical.arbitrary I)) (each _)
 abbrev SupPreservesKolmogorov := @theorem_6_7_1_t0
 theorem theorem_6_7_1_t1 [Nonempty I] (each : ∀ i, @T1Space X (family i)) :
     @T1Space X (SupTopology family) :=
@@ -26,24 +27,25 @@ theorem theorem_6_7_1_regular (each : ∀ i, @RegularSpace X (family i)) :
 abbrev SupPreservesRegularity := @theorem_6_7_1_regular
 theorem theorem_6_7_1_t3 [Nonempty I] (each : ∀ i, @T3Space X (family i)) :
     @T3Space X (SupTopology family) :=
-  ⟨theorem_6_7_1_t0 family (fun i => (each i).toT0Space),
-    theorem_6_7_1_regular family (fun i => (each i).toRegularSpace)⟩
+  @T3Space.mk X (SupTopology family)
+    (theorem_6_7_1_t0 family (fun i => (each i).toT0Space))
+    (theorem_6_7_1_regular family (fun i => (each i).toRegularSpace))
 abbrev SupPreservesTThree := @theorem_6_7_1_t3
 theorem theorem_6_7_1_cr (each : ∀ i, @CompletelyRegularSpace X (family i)) :
     @CompletelyRegularSpace X (SupTopology family) := completelyRegularSpace_iInf each
 abbrev SupPreservesCompleteRegularity := @theorem_6_7_1_cr
 theorem theorem_6_7_1_t35 [Nonempty I] (each : ∀ i, @T35Space X (family i)) :
     @T35Space X (SupTopology family) :=
-  ⟨theorem_6_7_1_t0 family (fun i => (each i).toT0Space),
-    theorem_6_7_1_cr family (fun i => (each i).toCompletelyRegularSpace)⟩
+  @T35Space.mk X (SupTopology family)
+    (theorem_6_7_1_t0 family (fun i => (each i).toT0Space))
+    (theorem_6_7_1_cr family (fun i => (each i).toCompletelyRegularSpace))
 abbrev SupPreservesTychonoff := @theorem_6_7_1_t35
 
 variable {A : I → Type*} [spaces : ∀ i, TopologicalSpace (A i)] (tests : ∀ i, X → A i)
 theorem p134_l17 : ¬ @T0Space (ℝ × ℝ) vertical := by
   intro distinguished
   have sep := p115_l04 (Z := fun _ : Unit => ℝ) (fun _ => Prod.fst : Unit → ℝ × ℝ → ℝ)
-    (by simpa [WeakFamily,definition_6_3_2,SupTopology,p109_l21,WeakBy,definition_6_3_1,
-      vertical] using distinguished)
+    (by rw [p114_l42]; exact distinguished)
   obtain ⟨_,apart⟩ := sep (show ((0,0) : ℝ × ℝ) ≠ (0,1) by simp)
   exact apart rfl
 abbrev VerticalStripsNotKolmogorov := p134_l17
@@ -60,14 +62,14 @@ theorem theorem_6_7_3_regular [∀ i, RegularSpace (A i)] : RegularSpace (∀ i,
   inferInstance
 abbrev ProductRegular := @theorem_6_7_3_regular
 theorem theorem_6_7_3_t3 [∀ i, T3Space (A i)] : T3Space (∀ i, A i) :=
-  ⟨inferInstance,inferInstance⟩
+  inferInstance
 abbrev ProductTThree := @theorem_6_7_3_t3
 theorem theorem_6_7_3_cr [∀ i, CompletelyRegularSpace (A i)] :
     CompletelyRegularSpace (∀ i, A i) :=
   theorem_6_7_2_b (A := A) (fun i => eval i)
 abbrev ProductCompletelyRegular := @theorem_6_7_3_cr
 theorem theorem_6_7_3_t35 [∀ i, T35Space (A i)] : T35Space (∀ i, A i) :=
-  ⟨inferInstance,theorem_6_7_3_cr⟩
+  inferInstance
 abbrev ProductTychonoff := @theorem_6_7_3_t35
 theorem problem_6_7_1_a [∀ i, T0Space (A i)] : T0Space (∀ i, A i) := inferInstance
 abbrev ProductKolmogorov := @problem_6_7_1_a
@@ -79,7 +81,9 @@ theorem p131_l37 : (∃ f : ℝ → ℝ, Injective f ∧
     ¬ ∃ g : ℝ → I → Icc (0:ℝ) 1, @IsEmbedding _ _ rationalExtension inferInstance g := by
   refine ⟨⟨id,injective_id,continuous_id_of_le inf_le_left⟩,?_⟩
   rintro ⟨g,embedding⟩
-  exact p111_l42.2 embedding.isInducing.regularSpace
+  apply p111_l42.2
+  rw [embedding.isInducing.eq_induced]
+  exact regularSpace_induced g
 abbrev ContinuousSeparationInsufficientForEmbedding := @p131_l37
 theorem problem_6_7_114 (i : I) :
     letI : TopologicalSpace X := SupTopology family
@@ -88,8 +92,11 @@ theorem problem_6_7_114 (i : I) :
   let diagonalMap : X → I → X := fun x _ => x
   have induced : @IsInducing X (I → X) (SupTopology family)
       (@Pi.topologicalSpace I (fun _ => X) family) diagonalMap := by
-    simpa only [induced_id] using
-      (@inducing_iInf_to_pi I (fun _ => X) family X (fun _ => id))
+    have identityFamily : (fun i => induced (id : X → X) (family i)) = family :=
+      funext fun i => @induced_id X (family i)
+    have diagonal := @inducing_iInf_to_pi I (fun _ => X) family X (fun _ => id)
+    rw [identityFamily] at diagonal
+    exact diagonal
   letI := SupTopology family
   letI : TopologicalSpace (I → X) := @Pi.topologicalSpace I (fun _ => X) family
   have embedding : @IsEmbedding X (I → X) (SupTopology family)
