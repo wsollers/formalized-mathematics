@@ -1997,3 +1997,8 @@ PDF 86:39–44. Right multiplication of the differentiated identity
 by O(t) places O(t)ᵀO(t) immediately after Ȯ(t). Orthogonality makes
 this pair the identity. Moving the second term to the other side yields
 (10.41), with the order of all three factors preserved.
+
+PDF 86:45–50. Coincidence at time t means column i of O(t) is the
+ith coordinate unit vector for each i. Its action on these vectors thus
+agrees with the identity. Substituting O(t) = E into (10.41) yields
+Ȯ(t) = −Ȯ(t)ᵀ without assuming that the frames agree at nearby times.

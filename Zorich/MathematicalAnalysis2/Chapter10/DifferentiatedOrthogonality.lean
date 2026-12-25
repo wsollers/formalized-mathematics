@@ -92,8 +92,23 @@ theorem formula_10_41 {motion : TopMotion} {t : ℝ}
   rw [add_mul, mul_assoc (frameVelocity d), inverse, mul_one, zero_mul] at multiplied
   exact eq_neg_of_add_eq_zero_left multiplied
 
+-- PDF 86:45–50. Coincidence of the axes at the chosen instant
+-- fixes the columns of O(t), without constraining O at other times.
+theorem formula_10_42 {motion : TopMotion} {t : ℝ}
+    (d : definition_10_3_1 Set.univ (frameMatrix motion) t ℝ)
+    (coincide : ∀ i, (frameMatrix motion t).col i = Pi.single i 1) :
+    frameMatrix motion t = 1 ∧ frameVelocity d = -(frameVelocity d).transpose := by
+  have identityAtTime : frameMatrix motion t = 1 := by
+    apply Matrix.ext_of_mulVec_single
+    intro i
+    rw [Matrix.one_mulVec, Matrix.mulVec_single_one]
+    exact coincide i
+  refine ⟨identityAtTime, ?_⟩
+  simpa only [identityAtTime, one_mul, mul_one] using formula_10_41 d
+
 abbrev DifferentiatedFrameOrthogonality := @p086_l34
 abbrev FrameVelocityFromItsTranspose := @formula_10_41
+abbrev SkewSymmetryAtCoincidentFrames := @formula_10_42
 
 end
 end Zorich.MathematicalAnalysis2.Chapter10

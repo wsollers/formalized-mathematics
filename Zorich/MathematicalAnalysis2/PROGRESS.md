@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through formula (10.41)
-(printed pp. 1–69, PDF 18:1–86:44). The next passage begins at PDF 86:45.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through formula (10.42)
+(printed pp. 1–69, PDF 18:1–86:50). The next passage begins at PDF 87:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through formula (10.41) | 80–86 | 37 | 0 | 2 | 39 |
-| Cumulative | 18–86 | 727 | 16 | 34 | 777 |
+| §10.3.3 Some examples through formula (10.42) | 80–86 | 38 | 0 | 2 | 40 |
+| Cumulative | 18–86 | 728 | 16 | 34 | 778 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -755,6 +755,9 @@ applies the chain rule and Examples 1, 3, 4 and 5 to differentiate (10.40).
 
 [DifferentiatedOrthogonality](Chapter10/DifferentiatedOrthogonality.lean)
 isolates the frame velocity in (10.41) by right multiplication.
+
+[DifferentiatedOrthogonality](Chapter10/DifferentiatedOrthogonality.lean)
+proves (10.42) at an instant when the frames coincide.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
