@@ -1,3 +1,4 @@
+import Tao.Analysis2.Chapter04.HigherDerivatives
 import Tao.Analysis2.Chapter04.MonomialDerivatives
 
 /-! Corollaries 4.2.10 and 4.2.12 and Exercise 4.2.4 (PDF 83–85).

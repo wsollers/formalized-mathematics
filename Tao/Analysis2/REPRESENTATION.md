@@ -1198,6 +1198,10 @@ and the coefficient vanishes, so the same induction handles constants.
 For k + 1 ≤ n, the new coefficient gains the factor n−k, which is
 positive and cancels the leading factor in (n−k)!. This gives
 c n!/(n−k−1)! at the next order. At k = n the derivative is n! c.
+Differentiating this constant gives the zero function at order n + 1.
+Induction starting at that order shows that every further derivative
+is also the zero function.
+
 Evaluating the differentiated expansion at the center leaves the
 kth monomial contribution.
 The proof of polynomial analyticity translates by the binomial formula

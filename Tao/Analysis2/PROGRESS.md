@@ -383,7 +383,9 @@ The smoothness part of Exercise 4.2.1 (`exercise_4_2_1_smooth`)
 uses induction on the order for arbitrary monomial coefficients
 and degrees, including degree zero. The formula for orders up to
 the degree (`exercise_4_2_1`) now follows from the monomial rule
-and cancellation of one factorial step at a time.
+and cancellation of one factorial step at a time. At orders
+above the degree (`exercise_4_2_1_beyond`), the derivative is
+identically zero.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
