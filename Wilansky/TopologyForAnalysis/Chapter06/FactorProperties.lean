@@ -21,7 +21,7 @@ theorem problem_6_7_102_countablyCompact [CountablyCompactSpace (∀ i, A i)] :
     CountablyCompactSpace (A i) := by
   apply isCountablyCompact_univ_iff.mp
   rw [← (p117_l13 (A := A) i).range_eq,← image_univ]
-  exact isCountablyCompact_univ.image (continuous_apply _)
+  exact CountablyCompactSpace.isCountablyCompact_univ.image (continuous_apply i)
 abbrev CountablyCompactProductCountablyCompactFactors := @problem_6_7_102_countablyCompact
 theorem problem_6_7_102_local [LocallyCompactSpace (∀ i, A i)] : LocallyCompactSpace (A i) :=
   localCompactImage (continuous_apply i) (isOpenMap_eval i) (p117_l13 (A := A) i)
