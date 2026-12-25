@@ -11,8 +11,7 @@ theorem problem_6_7_117 {X : Type*} {t u : TopologicalSpace X} {S : Set X}
     ¬ @PreconnectedSpace X (t ⊓ u) := by
   letI := t ⊓ u
   intro connected
-  have both : IsClopen S :=
-    ⟨closed.preimage (continuous_id_of_le inf_le_left),inf_le_right S opened⟩
+  have both : IsClopen S := ⟨closed.mono inf_le_left,opened.mono inf_le_right⟩
   exact proper (both.eq_univ inhabited)
 abbrev ComplementaryOpennessDisconnectsSup := @problem_6_7_117
 
@@ -21,7 +20,9 @@ private def angle (n : ℤ) : Angles :=
   ⟨arctan n,(neg_pi_div_two_lt_arctan _).le,(arctan_lt_pi_div_two _).le⟩
 private theorem uniqueAngle : Injective angle := by
   intro m n same
-  exact Int.cast_injective (α := ℝ) (arctan_injective (congrArg Subtype.val same))
+  apply Int.cast_injective (α := ℝ)
+  apply arctan_strictMono.injective
+  exact congrArg (fun x : Angles => x.val) same
 private def previous : Equiv.Perm ℤ where
   toFun n := n - 1
   invFun n := n + 1
@@ -57,7 +58,7 @@ theorem problem_6_7_118 :
   let t := (inferInstance : TopologicalSpace Angles)
   let u := induced ShiftIntegerAngles t
   haveI : ConnectedSpace Angles :=
-    isConnected_iff_connectedSpace.mp (isConnected_Icc (by linarith [pi_pos]))
+    isConnected_iff_connectedSpace.mp (isConnected_Icc (show -(π/2) ≤ π/2 by linarith [pi_pos]))
   have homeo : @Homeomorph Angles Angles u t := ShiftIntegerAngles.homeomorph
   have connected : @ConnectedSpace Angles u := by
     apply connectedSpace_iff_univ.mpr
@@ -87,13 +88,13 @@ abbrev DiscretePowerDiagonal := problem_6_7_121
 
 theorem problem_6_7_204_b : ∃ t u : TopologicalSpace Bool,
     @T2Space Bool (t ⊓ u) ∧ ¬ @ClosedGraph Bool Bool t u id := by
-  refine ⟨⊥,⊤,by simp; infer_instance,fun closed => ?_⟩
-  have sectionMap : Continuous[⊤,@instTopologicalSpaceProd Bool Bool ⊥ ⊤]
-      (fun x => (true,x)) := continuous_const.prodMk continuous_id
-  have single : IsClosed[⊤] ({true} : Set Bool) := closed.preimage sectionMap
+  refine ⟨inferInstance,⊤,t2Space_antitone inf_le_left (inferInstance : T2Space Bool),fun closed => ?_⟩
+  have single := @problem_6_7_103_a Bool Bool inferInstance ⊤ id closed {true} isCompact_singleton
+  rw [image_id] at single
+  letI : TopologicalSpace Bool := ⊤
   rcases (isOpen_top_iff _).mp single.isOpen_compl with empty | full
   · exact Bool.false_ne_true (show false ∈ ({true} : Set Bool) by
-      rw [compl_eq_empty_iff.mp empty]; trivial)
+      rw [compl_empty_iff.mp empty]; trivial)
   exact (show true ∈ ({true}ᶜ : Set Bool) by rw [full]; trivial) rfl
 abbrev HausdorffSupWithoutClosedIdentityGraph := problem_6_7_204_b
 
