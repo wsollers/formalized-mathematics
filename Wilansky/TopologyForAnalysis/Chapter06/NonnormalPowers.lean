@@ -108,7 +108,7 @@ theorem problem_6_7_202 : ¬ NormalSpace (ℝ → ℕ) := by
   have apart : Disjoint (marked e 0) (marked e 1) := by
     refine disjoint_left.mpr fun f zero one => ?_
     apply not_countable (α := ℝ)
-    apply Countable.of_injective (fun i : ℝ => f (e (.inl i)))
+    apply Function.Injective.countable (f := fun i : ℝ => f (e (.inl i)))
     intro i j same
     by_contra distinct
     exact zero_ne_one ((zero i j distinct same).symm.trans (one i j distinct same))
