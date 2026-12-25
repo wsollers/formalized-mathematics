@@ -1950,3 +1950,9 @@ the previous linear term collects all words with two or more increments.
 For ‖h‖ ≤ 1 their sum in degree n has norm at most (‖A‖ + 2)ⁿ ‖h‖².
 After division by n! the series is bounded by (exp(‖A‖ + 2) − 1) ‖h‖²,
 giving the little-o term required to differentiate the exponential.
+
+PDF 86:3–6. Use the entire operator space as the domain. The series for
+L(A) gives the continuous linear term. The remainder from the corrected
+version of (10.38) is o(h) at zero and therefore also along the admissible
+nonzero increments of Definition 1. Uniqueness identifies L(A) with the
+differential at A.
