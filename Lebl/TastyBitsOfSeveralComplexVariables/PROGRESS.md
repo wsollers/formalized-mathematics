@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 390 modules and the book aggregate is
+The build target for all 391 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 83 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 145 | 3 | 13 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 146 | 3 | 13 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1880** | **107** | **83** |
+| **Total** | **371 of 371 exercise headings** | **1881** | **107** | **83** |
 
 ## Chapter00
 
@@ -2778,6 +2778,18 @@ agreement on every chart interval. The sign is locally constant
 in each parameter, including at endpoints, so the selected unit
 tangents form a continuous field. The criterion gives a positive
 atlas without any connectedness or compactness assumption.
+
+The supplied [Möbius strip construction](AppendixC/MobiusStrip.lean)
+on p. 218 (`p218_l40_strip`) embeds the strip in four real
+coordinates. The base circle turns through twice the angle of the
+fiber direction. The parametrization of the closed rectangle
+identifies exactly the two ends by reflection. Compactness makes
+it a quotient map onto the surface. The half-angle formula gives
+a smooth inverse on an angular slice. Its derivative gives full
+rank, and the reflected identification carries the upper edge to
+the lower one for the boundary charts. The remaining step of
+`p218_l40` is to deduce the sign obstruction from any proposed
+orientation of the strip.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.

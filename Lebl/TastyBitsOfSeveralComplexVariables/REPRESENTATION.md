@@ -1474,6 +1474,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   Agreement on a chart interval only tests two of these coordinates.
   Continuity is then proved locally by using a smaller parameter
   interval in the chart, intersected with the chart model.
+- For the Möbius strip the text prescribes no ambient dimension.
+  `Mobius.ribbon t h` uses two coordinates for the base circle at
+  angle `2t` and two for the vector of signed length `h − 1` at
+  angle `t`. The parameter rectangle is `[0,π] × [0,2]`. The exact
+  relation on the two ends is `(0,h) ∼ (π,2 − h)`.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.
