@@ -1419,9 +1419,13 @@ expand about zero on the interval of radius |x|+1 and apply
 Exercise 4.2.8(f) at x. This proves analyticity.
 Theorem 4.1.6(d) permits differentiation at every real x. Its
 derivative coefficient (n+1)/(n+1)! reduces to 1/n!, giving
-exp′(x) = exp(x). The Volume I fundamental theorem and the
-convolution of the scaled expansions at xt and yt establish
-the integral and addition formulas.
+exp′(x) = exp(x) and hence continuity. To integrate on [a,b] use
+Theorem 4.1.6(e). The integral of the nth term is
+(bⁿ⁺¹−aⁿ⁺¹)/(n+1)!. The first k integrated terms sum to the
+difference of the first k+1 terms at b and a because their
+constant terms cancel. Taking limits proves the formula for
+Riemann area, including when a = b. The convolution of the
+scaled expansions at xt and yt gives the addition formula.
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.
 This identifies the function in the earlier flat example.
 

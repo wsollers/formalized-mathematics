@@ -1,3 +1,4 @@
+import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 import Tao.Analysis2.Chapter04.DerivativeOnSmallerIntervals
 import Tao.Analysis2.Chapter04.WeightedPowerRatios
 import Tao.Analysis2.Chapter04.RecenteringSeries
@@ -107,6 +108,35 @@ theorem exponentialDifferentiable : Differentiable ℝ seriesExp ∧ deriv serie
   refine ⟨fun x => (theorem_4_5_2_b x).differentiableAt, ?_⟩
   funext x
   exact (theorem_4_5_2_b x).deriv
+
+/-- Theorem 4.5.2(c) (PDF 92). Integrate the series by Theorem 4.1.6(e).
+The constant terms of the two endpoint series cancel. -/
+theorem theorem_4_5_2_c :
+    Continuous seriesExp ∧ ∀ a b : ℝ, a ≤ b →
+      RiemannArea seriesExp a b (seriesExp b - seriesExp a) := by
+  refine ⟨exponentialDifferentiable.1.continuous, ?_⟩
+  intro a b ordered
+  have inside : Icc a b ⊆ convergenceInterval 0 reciprocalFactorial :=
+    fun x _ => exponentialInside x
+  obtain ⟨A, area, integralSeries⟩ := theorem_4_1_6_e ordered inside
+  have value : A = seriesExp b - seriesExp a := by
+    apply tendsto_nhds_unique integralSeries
+    have difference := ((exponentialSum b).sub (exponentialSum a)).comp
+      (tendsto_add_atTop_nat 1)
+    apply difference.congr
+    intro k
+    change (∑ n ∈ Finset.range (k+1), expTerms b n) -
+      (∑ n ∈ Finset.range (k+1), expTerms a n) = _
+    rw [← Finset.sum_sub_distrib, Finset.sum_range_succ']
+    have constant : expTerms b 0 - expTerms a 0 = 0 := by simp [expTerms]
+    rw [constant, add_zero]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    simp only [expTerms, reciprocalFactorial, Nat.factorial_succ, Nat.cast_mul, sub_zero]
+    field_simp
+  rw [← value]
+  exact area
+
+abbrev ExponentialContinuityAndIntegral := theorem_4_5_2_c
 
 end
 

@@ -479,6 +479,9 @@ Recenter the expansion on (−|x|−1, |x|+1) to obtain analyticity
 at every x (`theorem_4_5_2_a`). Termwise differentiation
 recovers the defining series, giving differentiability everywhere
 and the identity exp′ = exp (`theorem_4_5_2_b`).
+Theorem 4.1.6(e) supplies termwise Riemann integration. Cancelling
+the two constant terms gives the endpoint difference for every
+a ≤ b (`theorem_4_5_2_c`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.
