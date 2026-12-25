@@ -1776,3 +1776,10 @@ points, so this works equally for the affine case. Conjugating the differential
 by these isometries gives a continuous linear map between the spaces based
 at x and f(x). Its value on the vector attached at x is the image vector
 attached at f(x).
+
+PDF 81:16–21. Transporting a basis along the attachment isometry makes
+sense for arbitrary index sets. For finite bases, each column of the tangent
+matrix gives the coordinates at f(x) of the image of a basis vector at x.
+Detaching that image recovers the value of the original map on the chosen
+basis vector by Example 2. This proves equality entry by entry and applies
+in particular to the displayed real coordinate spaces of dimensions m and n.

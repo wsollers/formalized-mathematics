@@ -150,3 +150,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.InverseDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.ConstantDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.LinearDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.AttachedVectors
+import Zorich.MathematicalAnalysis2.Chapter10.TangentMatrix
