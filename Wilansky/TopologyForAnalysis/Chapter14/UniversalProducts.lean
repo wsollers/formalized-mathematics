@@ -111,7 +111,7 @@ theorem problem_14_3_203 (D : ι → Type u) [∀ i, TopologicalSpace (D i)]
   intro T topology coherent a
   let assemble : T → ∀ i, D i := fun t i => a i t
   have cont : Continuous assemble := continuous_pi fun i => (a i).continuous
-  refine ⟨⟨mk _ ∘ assemble, (continuous_map_of_continuous cont).comp continuous_mk⟩,
+  refine ⟨⟨CompactCoherentification.mk _ ∘ assemble, (continuous_map_of_continuous cont).comp continuous_mk⟩,
     fun _ _ => rfl,fun b projects => ?_⟩
   ext t
   exact unwrap.injective (funext (projects t))
