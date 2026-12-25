@@ -977,8 +977,10 @@ The radius depends only on the coefficients. Entry i of
 `coefficientRoots` uses the term of degree 1+i with root degree
 i+1. This omits precisely the constant term. The upper limit
 `rootUpperLimit` is the infimum of the suprema of all tails in
-the extended reals. Nonnegativity allows lossless conversion to
-the extended nonnegative reals. Taking the reciprocal exchanges
+the extended reals. Each root is nonnegative. Each tail supremum
+dominates its first root, so zero bounds all these suprema below
+and therefore bounds their infimum below. This permits conversion
+to the extended nonnegative reals without changing the value. Taking the reciprocal exchanges
 zero with positive infinity, as required on PDF 80. The open
 interval of convergence is represented by the strict distance bound,
 including the zero and infinite radius cases.

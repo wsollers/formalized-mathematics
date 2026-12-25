@@ -292,6 +292,9 @@ numerical convergence. Definition 4.1.3 now takes the infimum
 of the tail suprema of the coefficient roots at positive degrees.
 The reciprocal conventions (`p080_l04`) give infinite radius
 for zero growth and zero radius for infinite growth.
+Remark 4.1.4 (`remark_4_1_4`) now proves the upper limit
+nonnegative from the first element of each tail. This justifies
+comparing the radius to a positive distance using reciprocals.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
