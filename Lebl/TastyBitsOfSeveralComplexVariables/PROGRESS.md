@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 398 modules and the book aggregate is
+The build target for all 399 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 82 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 153 | 3 | 10 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 154 | 3 | 10 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1888** | **107** | **80** |
+| **Total** | **371 of 371 exercise headings** | **1889** | **107** | **80** |
 
 ## Chapter00
 
@@ -2869,6 +2869,14 @@ cancellation gives d² = 0. Density of the interior and uniqueness
 of relative derivatives include points on a boundary face. The
 initial image is zero and all forms above the dimension vanish.
 This construction uses complex-valued forms with real-linear arrows.
+
+For the real coefficients on p. 223, the supplied [real-part
+projection](AppendixC/RealForms.lean) (`p223_l58_real`) commutes
+with changes of coordinates and with the differential. In particular
+a complex primitive of a real form gives a real primitive by taking
+its real part. The projection passes to the quotient of closed forms
+by exact forms and retracts the inclusion in every degree. The
+isomorphism with singular cohomology in `p223_l58` remains open.
 
 **Open:** Theorem C.6 for general compact oriented manifolds with boundary
 is not proved. The missing steps include pullback and localization

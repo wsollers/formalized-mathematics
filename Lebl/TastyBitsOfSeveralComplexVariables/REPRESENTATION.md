@@ -1524,6 +1524,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   p. 220 and relative derivatives on the face. Compatibility of the
   resulting forms is proved before defining the linear maps in the
   complex.
+- `Intrinsic.realForms` is the fixed subspace of real-part projection.
+  The lemma `real_iff` equates this condition with vanishing imaginary
+  part on every tuple of real arguments. The real and complex groups
+  are the quotients by `realExact` and `complexExact` using the
+  coboundaries of p. 223. At degree zero `realInitial` checks that
+  the denominator agrees with the image of the initial zero space.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient
