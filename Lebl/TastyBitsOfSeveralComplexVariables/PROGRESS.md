@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 349 modules and the book aggregate is
+The build target for all 351 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 95 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 264 | 15 | 16 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 265 | 15 | 16 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1849** | **105** | **95** |
+| **Total** | **371 of 371 exercise headings** | **1850** | **105** | **95** |
 
 ## Chapter00
 
@@ -1948,6 +1948,19 @@ Theorem 6.6.1 (p. 188, `theorem_6_6_1`) now combines the
 principal ideal from Exercise 6.6.3 with the local zero germ
 recovery of Exercise 6.5.2. The same equation defines the original
 analytic germ and generates its full vanishing ideal.
+
+Lebl mentions higher codimension before Corollary 6.6.3 without
+giving the argument. The supplied [simultaneous preparation
+step](Chapter06/SimultaneousPreparation.lean) (`p189_l31_preparation`)
+starts with an isolated vertical plane as in `p194_l39`. Eliminate
+one variable at a time to get [analytic projected germs](Chapter06/ProjectedGerms.lean).
+Keeping the graph of each vertical coordinate gives a Weierstrass
+polynomial over the same base. On a regular chart, separate the
+coordinate roots in turn. Projection becomes injective on a smaller
+patch, hence has open image there. This proves that the projected
+germ fills a neighborhood and that regular points above any dense
+subset of the base are dense upstairs. The general decomposition
+(`p189_l31`) still needs analytic pieces with connected regular loci.
 
 Corollary 6.6.3 (p. 189, `corollary_6_6_3`) uses the same
 finite component factors. Near a point off the discriminant, a

@@ -976,6 +976,13 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   restricts to the prepared cylinder. `ReducedProduct` proves the
   simple-root assertion and vanishing of the division remainder.
   The quotient defines a holomorphic germ even at a singular point.
+- For the higher-codimension preparation on p. 189, `CylinderData`
+  records a single linear frame followed by translation to the point
+  of the germ. The two balls use the coordinate sup norms. Each
+  vertical coordinate satisfies a separate polynomial equation.
+  A tuple of roots need not lie in the variety. Finiteness and
+  surjectivity refer to the actual fibers. This construction fits
+  inside any prescribed neighborhood of a point in the pure germ.
 - Corollary 6.6.3 uses a finite family in one open neighborhood
   of the base point. Each member is a pure hypersurface with
   connected regular locus. The empty germ uses an empty family.
