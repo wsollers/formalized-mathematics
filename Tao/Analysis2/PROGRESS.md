@@ -372,6 +372,8 @@ predicate (`definition_4_2_4`) requires a relative slope at each
 point and each order below k, including the limit-point condition.
 The proof of the recursive rules (`p082_l34`) splits off the first
 derivative and shifts the remaining orders by one.
+Example 4.2.5 (`example_4_2_5`) computes both derivatives of |x|³
+including at zero and rules out a third derivative there.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

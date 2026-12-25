@@ -1181,8 +1181,11 @@ gives the rising product and factorial formulas. Evaluating at the
 center leaves the kth monomial contribution, as in Exercise 4.2.1.
 The proof of polynomial analyticity translates by the binomial formula
 first. The independent Taylor computation then checks its coefficients.
-The positive and negative sides of the absolute cube are handled
-separately and the two slopes at zero use the linear error criterion.
+For Example 4.2.5, differentiate |x|³ separately on each side of zero.
+The two derivatives are 3x|x| and 6|x|. At zero bound the first
+remainder |y|³ by ε|y| for |y| ≤ min(1, ε) and the second
+remainder 3|y|² by ε|y| for |y| ≤ ε/3. A derivative of 6|x|
+at zero would give one for |x| by multiplication by 1/6.
 
 ## §§4.2 and 4.5 Changing centers and flat functions
 
