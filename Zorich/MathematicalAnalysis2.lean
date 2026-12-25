@@ -215,3 +215,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.IncrementBisection
 import Zorich.MathematicalAnalysis2.Chapter10.ClosedIncrementBound
 import Zorich.MathematicalAnalysis2.Chapter10.FiniteIncrementTheorem
 import Zorich.MathematicalAnalysis2.Chapter10.LinearRemainderBound
+import Zorich.MathematicalAnalysis2.Chapter10.RestrictedIncrement

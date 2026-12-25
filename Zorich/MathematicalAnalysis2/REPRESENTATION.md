@@ -2338,3 +2338,14 @@ Apply the segment version of Theorem 1 to g. This incorporates
 the bound for the linear part on h and the supremum over the real
 parameter in the printed proof. The endpoint difference simplifies
 to f(x + h) − f(x) − Ah.
+
+PDF 92:38–42. The interior of the segment in X can be empty.
+Use (10.31) along the segment at interior parameters. An extension
+of the linear part from the line to X need not be unique. The
+estimate holds for every choice of such representatives, and the
+proof never uses a derivative away from the segment. For h = 0
+the increment vanishes. Otherwise take the derivative supremum
+over the open segment, as in Theorem 1. For a finite supremum
+repeat (10.49′) on [ε,1−ε]. All points in the bisection and in
+the remainder estimate stay on the segment. Let ε decrease to zero
+using continuity on the closed segment at both endpoints.
