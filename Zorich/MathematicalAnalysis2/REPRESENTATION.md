@@ -1885,3 +1885,12 @@ a continuous inverse for F yields one for A+h. Substituting F⁻¹A⁻¹ on both
 sides of AF verifies the two identities, hence uniqueness identifies the
 inverse. The construction of F⁻¹ under the radius condition belongs to
 the ensuing series argument.
+
+PDF 84:21–47. The isometry to the one-input transformation space in
+§10.2 transports the completeness of Proposition 3 to the bundled operator
+space. The composition estimate gives ‖Δⁿ‖ ≤ qⁿ by induction, starting
+with the norm bound one for the identity. Comparison with the scalar
+geometric series gives absolute convergence. Multiplying the sum by Δ
+on either side gives precisely the sum with the initial identity term removed.
+Subtract the common tail in each order to obtain the two inverse identities.
+The proof also applies to the zero space.
