@@ -17,15 +17,12 @@ theorem example_6_7_3_a : @T4Space ℝ RightHalfOpenTopology ∧
   exact ⟨example_5_3_2.1,example_5_3_2.2,inferInstance⟩
 abbrev SorgenfreySquareSeparable := example_6_7_3_a
 
-private theorem closedLine {t : TopologicalSpace ℝ}
-    (finer : t ≤ (inferInstance : TopologicalSpace ℝ)) :
-    IsClosed[squareTopology t] fallingLine :=
-  (isClosed_eq continuous_snd continuous_fst.neg).preimage
-    (continuous_id_of_le (problem_6_4_2 finer finer))
+private theorem closedLine : IsClosed fallingLine :=
+  isClosed_eq continuous_snd continuous_fst.neg
 
 theorem example_6_7_3_b : IsClosed[lowerPlane] fallingLine ∧
     @IsDiscrete _ lowerPlane fallingLine := by
-  refine ⟨closedLine p044_l13.le,?_⟩
+  refine ⟨closedLine.mono (problem_6_4_2 p044_l13.le p044_l13.le),?_⟩
   letI : TopologicalSpace ℝ := RightHalfOpenTopology
   apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
   intro p member
@@ -62,15 +59,20 @@ theorem problem_6_7_106 :
   refine lt_of_le_not_ge (sup_le (problem_6_4_2 p044_l13.le p044_l13.le)
     (problem_6_4_2 comparison comparison)) ?_
   let punctured := fallingLine \ {(0,0)}
-  have first : IsClosed[lowerPlane] punctured :=
-    isClosed_of_subset_discrete_closed diff_subset example_6_7_3_b.2 example_6_7_3_b.1
+  have first : IsClosed[lowerPlane] punctured := by
+    letI : TopologicalSpace (ℝ × ℝ) := lowerPlane
+    exact isClosed_of_subset_discrete_closed diff_subset example_6_7_3_b.2 example_6_7_3_b.1
   have second : IsClosed[upperPlane] punctured := by
+    have mirror : Continuous[leftHalfOpen,RightHalfOpenTopology] (fun x : ℝ => -x) :=
+      continuous_induced_dom
     have reflect : Continuous[upperPlane,lowerPlane] (fun p : ℝ × ℝ => (-p.1,-p.2)) :=
-      (continuous_induced_dom.comp continuous_fst).prodMk
-        (continuous_induced_dom.comp continuous_snd)
-    convert first.preimage reflect using 1
+      @Continuous.prodMap ℝ ℝ ℝ ℝ RightHalfOpenTopology RightHalfOpenTopology
+        leftHalfOpen leftHalfOpen _ _ mirror mirror
+    convert @IsClosed.preimage _ _ upperPlane lowerPlane _ reflect punctured first using 1
     ext p
     simp [punctured,fallingLine,Prod.ext_iff]
+    intro _
+    constructor <;> intro h <;> linarith
   intro reverse
   have ordinary : IsClosed punctured := isOpen_compl_iff.mp
     (reverse _ (isOpen_sup.mpr ⟨first.isOpen_compl,second.isOpen_compl⟩))
@@ -102,7 +104,8 @@ theorem problem_6_7_210 : @LindelofSpace ℝ RightHalfOpenTopology ∧
     @T2Space ℝ RightHalfOpenTopology ∧ @IsGδ _ lowerPlane (diagonal ℝ) ∧
     ¬ @SecondCountableTopology ℝ RightHalfOpenTopology :=
   ⟨example_5_3_2.2,t2Space_antitone p044_l13.le inferInstance,
-    isClosed_diagonal.isGδ.preimage (continuous_id_of_le (problem_6_4_2 p044_l13.le p044_l13.le)),
+    @IsGδ.preimage (ℝ × ℝ) (ℝ × ℝ) lowerPlane inferInstance id (diagonal ℝ)
+      (continuous_id_of_le (problem_6_4_2 p044_l13.le p044_l13.le)) isClosed_diagonal.isGδ,
     example_5_3_1_c⟩
 abbrev LindelofGDeltaDiagonalWithoutCountableBasis := problem_6_7_210
 
