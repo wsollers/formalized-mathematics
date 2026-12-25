@@ -434,6 +434,8 @@ For Abel’s theorem (`p087_l81`) the discrepancies of the first
 N terms start at −D, tend to zero and recover dₙ by differencing.
 For |y| < 1 geometric comparison gives absolute convergence, and
 Lemma 4.3.2 identifies the signed error series (`p088_l12`).
+The geometric differences telescope from any index. In particular,
+the comparison tail on PDF 88 sums to εyᴺ⁺¹ (`p088_l78`).
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

@@ -57,6 +57,35 @@ theorem p088_l12 (hd : NumericalSeriesSumsTo d D) (hy : |y| < 1) :
 
 abbrev AbelRemainderSeries := @p088_l12
 
+def weight (y : ℝ) (n : ℕ) := y^n - y^(n+1)
+
+theorem weightNonneg (hy : y ∈ Set.Ico (0:ℝ) 1) (n : ℕ) : 0 ≤ weight y n := by
+  rw [weight, pow_succ]
+  exact sub_nonneg.mpr (mul_le_of_le_one_right (pow_nonneg hy.1 n) hy.2.le)
+
+/-- Keep the initial power after the last term of the finite telescoping
+sum tends to zero. Starting at N + 1 leaves the tail used on PDF 88. -/
+theorem p088_l78 (hy : |y| < 1) (N : ℕ) :
+    NumericalSeriesSumsTo (fun n => weight y (N+n)) (y^N) := by
+  have powers := (tendsto_pow_atTop_nhds_zero_iff.mpr hy).comp (tendsto_add_atTop_nat N)
+  have limit := powers.const_sub (y^N)
+  rw [sub_zero] at limit
+  apply limit.congr
+  intro k
+  change y^N - y^(k+N) = ∑ n ∈ Finset.range k, weight y (N+n)
+  induction k with
+  | zero => simp
+  | succ k previous =>
+    rw [Finset.sum_range_succ, ← previous, weight, Nat.add_comm N k,
+      show k+1+N = k+N+1 by omega]
+    ring
+
+abbrev TelescopingAbelWeights := @p088_l78
+
+theorem scaledAbelTail (hy : |y| < 1) (N : ℕ) (ε : ℝ) :
+    NumericalSeriesSumsTo (fun n => ε * weight y (N+1+n)) (ε*y^(N+1)) := by
+  simpa only [Finset.mul_sum] using (p088_l78 hy (N+1)).const_mul ε
+
 end
 
 end Tao.Analysis2.Chapter04

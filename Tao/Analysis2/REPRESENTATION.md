@@ -1330,8 +1330,10 @@ absolute bound M. For |y| < 1 the geometric series with terms M|y|ⁿ
 bounds the absolute terms of the power series. Apply Lemma 4.3.2 to
 Sₙ and yⁿ. Both tend to zero, so the boundary contribution is
 −S₀y⁰ = D and the series of Sₙ₊₁(yⁿ⁺¹ − yⁿ) sums to D − ∑ dₙyⁿ.
-The geometric differences telescope, bounding the absolute error by a
-finite sum and a tail controlled by an arbitrary positive tolerance.
+Adding k successive weights yⁿ − yⁿ⁺¹ from degree K leaves
+yᴷ − yᴷ⁺ᵏ. The last power tends to zero for |y| < 1. Starting
+at K = N + 1 and multiplying by ε gives εyᴺ⁺¹. This controls
+the tail of the absolute error after the terms through degree N.
 Taking half of a prescribed tolerance proves convergence directly and
 gives the displayed upper limit.
 
