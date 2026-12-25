@@ -175,3 +175,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ExponentialLinearPart
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialExpansion
 import Zorich.MathematicalAnalysis2.Chapter10.ExponentialDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.CommutingExponentialIncrement
+import Zorich.MathematicalAnalysis2.Chapter10.ScalarExponentialExpansion

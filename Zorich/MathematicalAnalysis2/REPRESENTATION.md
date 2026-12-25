@@ -1961,3 +1961,11 @@ PDF 86:7–9. When Ah = hA, moving h past the i factors on its right
 turns Aⁿ⁻ⁱhAⁱ into Aⁿh. All n+1 positions give the same term. Cancelling
 n+1 against (n+1)! gives the nth term of (10.37) multiplied on the right
 by h. Summing yields L(A)h = (exp A)h.
+
+PDF 86:9–12. Take X to be the scalar field itself, so the operators
+on ℂ in this formula are complex linear. Each operator A multiplies by
+A(1). All increments therefore commute with A, and the preceding remark
+reduces the linear term of the corrected (10.38) to (exp A)h. For the
+scalar reading, the identification a ↦ aE takes the scalar exponential
+series to the operator series term by term. Since ‖hE‖ = ‖h‖, the
+little-o bound passes to the scalar expansion unchanged.
