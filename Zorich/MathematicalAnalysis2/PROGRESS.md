@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the constant derivative of a linear map
-(printed pp. 1–64, PDF 18:1–81:29). The next passage begins at PDF 81:30.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the formula in Example 3
+(printed pp. 1–64, PDF 18:1–81:34). The next passage begins at PDF 81:35.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through the constant derivative of a linear map | 80–81 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–81 | 696 | 16 | 32 | 744 |
+| §10.3.3 Some examples through the formula in Example 3 | 80–81 | 7 | 0 | 0 | 7 |
+| Cumulative | 18–81 | 697 | 16 | 32 | 745 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -659,6 +659,10 @@ the tangent map of real multiplication, keeping both base points explicit.
 [ConstantLinearDerivative](Chapter10/ConstantLinearDerivative.lean) restates
 Example 2 for the derivative mapping. The operator codomain and the role
 of continuity are explained in the representation notes.
+
+[LinearPostcomposition](Chapter10/LinearPostcomposition.lean) derives
+the formula in Example 3 by substituting the differential of the continuous
+linear map into the chain rule.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

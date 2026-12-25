@@ -1796,3 +1796,9 @@ continuity. Pointwise uniqueness identifies the derivative mapping with f
 at every point. Conversely, differentiability at every point implies continuity
 by PDF 79:24–26, so linearity alone cannot suffice. The discontinuous linear
 map of PDF 74:3–6 illustrates the obstruction.
+
+PDF 81:30–34. A neighborhood U is open by §9.1, Definition 5. Membership
+of x follows from differentiability there. Apply Example 2 at f(x) to A
+on all of Y, then use rule (b) with that domain for the second mapping.
+Replacing the second differential by A gives the asserted composition.
+Only differentiability of f at the chosen point is required.
