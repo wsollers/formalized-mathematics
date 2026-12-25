@@ -192,6 +192,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Dilation
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.ChangeOfVariables
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Disc
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Puncture
+import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.PlanarDimension
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Hardy
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.Poisson
 import Lebl.TastyBitsOfSeveralComplexVariables.Chapter05.BallPolynomials

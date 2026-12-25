@@ -749,6 +749,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   a countable family with dense slopes. The index k exhausts that line
   while allowing a summable bound for volume. The conclusion asserts
   both module finiteness and complex dimension one.
+- On p. 161, `PlanarBergmanDichotomy` uses `Space 1` for the plane.
+  The unique coordinate preserves volume. `Subsingleton (A U)` expresses
+  triviality and `¬ Module.Finite ℂ (A U)` expresses infinite dimension.
+  Divided differences take the derivative at their centers. In the
+  null-complement case the auxiliary independent family lives in
+  `A U × ℂ`, which would be finite dimensional if `A U` were.
 - In Exercise 5.2.3(b), `regularSet U g` is the complement in `U` of
   the zero set of the nontrivial holomorphic function `g`. The extension
   agrees pointwise there and preserves the Bergman norm. Transverse

@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 340 modules and the book aggregate is
+The build target for all 341 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 100 source records
+[issue register](coverage/issues.json) tracks the 99 source records
 that remain open.
 
 ## Source inventory
@@ -21,14 +21,14 @@ counts each source item once, excluding helpers and aliases.
 | Chapter02 | Convexity and pseudoconvexity, §§2.1–2.6, PDF/printed 47–103 | 346 | 18 | 16 |
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
-| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 118 | 2 | 4 |
+| Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 119 | 2 | 3 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 262 | 15 | 17 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1843** | **105** | **100** |
+| **Total** | **371 of 371 exercise headings** | **1844** | **105** | **99** |
 
 ## Chapter00
 
@@ -1574,10 +1574,25 @@ Theorem 1.6.1 now gives a holomorphic extension. A second application
 of Fubini shows that the zero set has volume zero, so the extension
 preserves the norm.
 
-The planar dimension dichotomy remains open. General smooth-boundary
-measure and Dirichlet theory are missing. The general Szegő expansion
-requires continuity of the supplied densities. The ball evaluation
-argument does not assume them.
+[The planar Bergman dichotomy](Chapter05/PlanarDimension.lean) on p. 161
+(`p161_l61`) has a supplied proof. Lebl gives a citation. Fix a nonzero
+square-integrable holomorphic function f and a point p where f(p) ≠ 0.
+If the complement has positive area, choose a bounded subset of positive
+area and integrate (w − p)²/(w − z) over it. This bounded holomorphic
+multiplier has nonzero derivative at p, so its powers times f are
+independent. For a null complement, subtract a multiple of the divided
+difference at p from each divided difference at a to cancel the 1/z
+term at infinity. Recording that multiple in an extra scalar coordinate
+makes any dependence give an identity Qf = P with polynomials P and Q.
+At an index with nonzero coefficient, Q is nonzero. The quotient P/Q
+is square-integrable off the zeros of Q in the plane. Exercise 5.2.3(b)
+extends it with unchanged norm, contradicting Exercise 5.2.2(a). Both
+exercises and the evaluation map on p. 162 come later in the book.
+Their proofs are independent of this dichotomy.
+
+General smooth-boundary measure and Dirichlet theory are missing.
+The general Szegő expansion requires continuity of the supplied
+densities. The ball evaluation argument does not assume them.
 
 The initial review used text and images. The new graph and
 Bochner–Martinelli modules have also been checked locally in Lean.
