@@ -1322,6 +1322,17 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   statement needs no specified directions on the local charts. It
   leaves separate the comparison with a given parametrization having
   inward left normals at differentiability points.
+- The approximation on pp. 205–206 uses the original positive
+  boundary cycle of Theorem B.1. The smaller open sets are interiors
+  of finite unions of closed grid squares. They exhaust compact
+  subsets as the mesh tends to zero through positive values.
+  Their polygonal boundary integrals sum the oriented sides after
+  shared sides cancel. The exposed sides give exactly the frontier,
+  including vertices where squares meet diagonally. No disjoint
+  simple-loop decomposition is required of these approximants.
+  For area integrals the half-open cells agree with the open set
+  up to a null set. Green on one rectangle uses the same density
+  2i times the barred derivative as Theorem B.2.
 - Theorem B.2 uses the same `PositiveBoundary` cycle as Theorem 4.1.1.
   The integral of the form is the sum of the individual integrals
   `IntegrateComplexForm` along the paths. `Green.density` evaluates

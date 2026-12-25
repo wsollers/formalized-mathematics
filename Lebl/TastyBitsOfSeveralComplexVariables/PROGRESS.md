@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 371 modules and the book aggregate is
+The build target for all 374 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 89 source records
+[issue register](coverage/issues.json) tracks the 88 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 143 | 13 | 8 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1864** | **107** | **89** |
+| **Total** | **371 of 371 exercise headings** | **1865** | **107** | **88** |
 
 ## Chapter00
 
@@ -2432,6 +2432,26 @@ the direction giving a jump of one into U. The total index minus the
 indicator of U then extends locally constantly across every loop and
 vanishes near infinity.
 
+The [inside approximation](AppendixB/InsideApproximation.lean)
+on pp. 205–206 (`p205_l59`) supplies Lebl’s proposed Green argument
+for the Cauchy formula. Keep every closed [mesh square](AppendixB/InnerMesh.lean)
+contained in U. The interior of their union eventually contains any
+given compact subset of U. Real first derivatives of a C¹ function
+on U are bounded on each of the resulting compact closures.
+
+For the [integral estimate](AppendixB/MeshIntegrals.lean), orient each
+square counterclockwise and cancel the shared sides. Every exposed
+side has a missing neighbor and lies close to the original frontier.
+A cover of that frontier by discs of mesh radius with bounded total
+radius gives a uniform bound for the remaining length. For smooth
+data apply Green on the squares and pass to the limit in the area
+integrals. Smooth approximation and the length bound then give
+convergence for every continuous function on the closure. The same
+limit holds with the Cauchy kernel since a small disc about the pole
+misses every sufficiently fine frontier. In particular holomorphic
+data have zero integral, and applying this to the divided difference
+as on p. 206 yields the Cauchy formula.
+
 [Theorem B.2](AppendixB/Green.lean) on p. 206 (`theorem_B_2`) now
 has a supplied proof of Green’s theorem for the positive boundary
 cycle of p. 205. Following Lebl’s reduction, apply the formula for
@@ -2533,8 +2553,7 @@ each compact set apart from finitely many terms. At each center,
 remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
-**Open:** Boundary approximation,
-the simple-loop characterization, Mergelyan,
+Open work includes the simple-loop characterization, Mergelyan,
 and the universal Koebe bound. The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
