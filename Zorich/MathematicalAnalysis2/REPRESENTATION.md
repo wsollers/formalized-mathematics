@@ -1826,3 +1826,9 @@ coordinate. For each larger set extract the norm of one increment from
 at h = 0 because it still contains another increment. This proves the
 little-o estimate for each mixed term and hence for their finite sum.
 Uniqueness identifies the sum over singleton sets as the differential.
+
+PDF 83:28–31. The product functional of §10.2, Example 5, has norm
+one and is therefore continuous. In the differential formula of §10.3,
+Example 5, the product in term i contains hᵢ in the slot of xᵢ. Isolating
+that slot leaves exactly the product over the other indices, including
+when one or more of the original factors are zero.
