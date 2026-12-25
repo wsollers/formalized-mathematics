@@ -360,6 +360,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Exterior
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Integration
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.ChartChange
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.AtlasRefinement
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.PatchSums
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Derivative
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Stokes
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.HalfSpace

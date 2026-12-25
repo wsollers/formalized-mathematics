@@ -1479,6 +1479,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   the manifold contains the nonzero coefficients. This allows
   noncompact manifolds and infinite divisions. Only finitely many
   products of weights can meet the compact set.
+- `PatchSumObstruction` tests only the convergence conditions in
+  `HasAtlasIntegral`. The two families of indicator weights are
+  locally constant on the open manifold. Each chart covers at most
+  two intervals and no chart of this orientation contains the entire
+  support. The example separates convergence of patch integrals
+  from absolute integrability of the global density.
 - For `j : Fin (n+1)` the increasing blade omitting `j` acquires the
   factor `(-1)^j.val` in its differential. `Band` describes **closed**
   coordinate fibers. `GraphFlux` takes upper minus lower with that factor.

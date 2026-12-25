@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 385 modules and the book aggregate is
+The build target for all 386 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 84 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 140 | 3 | 14 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 141 | 3 | 14 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1875** | **107** | **84** |
+| **Total** | **371 of 371 exercise headings** | **1876** | **107** | **84** |
 
 ## Chapter00
 
@@ -2720,6 +2720,23 @@ integrable and changes charts by the preceding overlap formula.
 Summing in either order recovers the two original atlas values.
 Without compact support, convergence of the original patch sums
 alone does not justify interchanging sums in the common refinement.
+
+The supplied [counterexample](AppendixC/PatchSums.lean)
+(`p218_l37_noncompact`) tests the sufficiency of `p221_l41`.
+On disjoint open intervals of equal length let the coefficient of
+the one-form alternate between 1 and −1. Pair consecutive intervals
+starting with the first, or leave the first alone and pair the rest.
+Both divisions use identity parametrizations in the same orientation.
+Example C.4 on p. 222 computes their integrals. In the first division
+all patch values vanish. In the second the only nonzero value is
+the length of the first interval. Each localized density is integrable,
+and both sums of patch values have finite support.
+
+Pages 219 and 221 ask that the sum exist. They do not explicitly
+require summability of the integrals of the absolute values.
+The coefficient in the example fails global absolute integrability,
+so it gives no objection to a reading with that additional condition.
+The unqualified statement `p218_l37` remains open.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.
