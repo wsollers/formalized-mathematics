@@ -1969,3 +1969,13 @@ reduces the linear term of the corrected (10.38) to (exp A)h. For the
 scalar reading, the identification a ↦ aE takes the scalar exponential
 series to the operator series term by term. Since ‖hE‖ = ‖h‖, the
 little-o bound passes to the scalar expansion unchanged.
+
+PDF 86:13–27. Choose the fixed point as origin and use oriented orthonormal
+frames of the same handedness. Column i of O(t) gives the spatial coordinates
+of the ith moving vector. Model the motion by a path in SO(3), differentiable
+at the time in question as a matrix-valued map. Its time derivative is the
+differential applied to 1. For a point with body coordinates x the position
+is O(t)x, so Example 3 gives the velocity Ȯ(t)x by linear postcomposition.
+Apply this first to the coordinate unit vectors, then project onto the jth
+coordinate to obtain the entries of Ȯ(t). This supplies the details of the
+identification made in the text.

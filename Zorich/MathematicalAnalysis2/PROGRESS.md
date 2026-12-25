@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Example 7
-(printed pp. 1–69, PDF 18:1–86:12). The next passage begins at PDF 86:13.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through the moving frame in Example 8
+(printed pp. 1–69, PDF 18:1–86:27). The next passage begins at PDF 86:28.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through Example 7 | 80–86 | 33 | 0 | 2 | 35 |
-| Cumulative | 18–86 | 723 | 16 | 34 | 773 |
+| §10.3.3 Some examples through the moving frame in Example 8 | 80–86 | 34 | 0 | 2 | 36 |
+| Cumulative | 18–86 | 724 | 16 | 34 | 774 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -743,6 +743,9 @@ sums the terms of L(A)h when A and h commute.
 [ScalarExponentialExpansion](Chapter10/ScalarExponentialExpansion.lean)
 derives (10.39) for operators on the real and complex lines and recovers
 the scalar expansion.
+
+[MovingFrame](Chapter10/MovingFrame.lean) identifies the velocity matrix
+in Example 8 and its action on points fixed to the rotating body.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
