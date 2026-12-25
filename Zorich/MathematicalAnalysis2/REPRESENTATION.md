@@ -2143,3 +2143,10 @@ the Banach space X is complex. Embed t into the field of X and use
 continuity of scalar multiplication. The differentiability established
 in Example 7 implies continuity of the exponential on the whole
 operator space, hence also along this line.
+
+PDF 88:67–69. Bundle each operator exp(tA) as a unit with inverse
+exp(−tA) using the two compositions from Exercise 2(c). Since sA
+and tA commute, Exercise 2(b) gives the product law. Multiplicative ℝ
+writes the additive group of real parameters multiplicatively, so its
+identity corresponds to zero. The homomorphism is required to recover
+the given path at every real parameter.

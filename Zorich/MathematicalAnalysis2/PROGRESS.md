@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 3(a)
-(printed pp. 1–71, PDF 18:1–88:66). The next passage begins at PDF 88:67.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 3(b)
+(printed pp. 1–71, PDF 18:1–88:69). The next passage begins at PDF 89:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 3(a) | 88 | 9 | 0 | 2 | 11 |
-| Cumulative | 18–88 | 751 | 16 | 36 | 803 |
+| §10.3.5 Problems and exercises through Exercise 3(b) | 88 | 10 | 0 | 2 | 12 |
+| Cumulative | 18–88 | 752 | 16 | 36 | 804 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -815,6 +815,9 @@ zero and inverse identities in Exercise 2(c).
 
 [ExponentialPath](Chapter10/ExponentialPath.lean) proves the continuity
 of the path in Exercise 3(a).
+
+[ExponentialPathHom](Chapter10/ExponentialPathHom.lean) proves the
+group homomorphism property in Exercise 3(b).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
