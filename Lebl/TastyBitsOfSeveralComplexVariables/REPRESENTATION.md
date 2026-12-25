@@ -1023,6 +1023,16 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   germ and every neighborhood. For germs through the point the
   regular locus is connected and nonempty. For the empty germ the
   empty representative has no separation.
+- For Theorem 6.7.4, the inverse linear frame `A.L.symm` puts the
+  original representative into product coordinates. The base
+  projection `A.π` takes the first k entries. The theorem records
+  the projected neighborhood and projected analytic set separately.
+  With `E` the zero set of the common discriminant, `A.Ordered H T m`
+  enumerates every fiber on T by m distinct holomorphic maps.
+  The same E works for density, connectedness and the covering.
+  The nonempty definition of `ProperSubvariety` holds when k is
+  positive. For k zero no pair of subsets of the base can satisfy
+  that definition and the exceptional set is empty.
 - Exercise 6.7.4 uses the base coordinates followed by the
   vertical variable in the product. The equivalence `split`
   stores the vertical variable in slot zero of the finite tuple.

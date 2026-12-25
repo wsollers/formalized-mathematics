@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 363 modules and the book aggregate is
+The build target for all 364 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 93 source records
+[issue register](coverage/issues.json) tracks the 91 source records
 that remain open.
 
 ## Source inventory
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 272 | 15 | 14 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 273 | 17 | 12 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1857** | **105** | **93** |
+| **Total** | **371 of 371 exercise headings** | **1858** | **107** | **91** |
 
 ## Chapter00
 
@@ -2049,6 +2049,33 @@ complement. This forces each local component to one side. The
 relative closures of the sides are finite analytic unions locally.
 Together they would give a global splitting. The opposite implication
 is the previously proved general direction of Exercise 6.7.3.
+
+The [local parametrization theorem](Chapter06/LocalParametrization.lean)
+on p. 194 (`theorem_6_7_4_corrected`) has a supplied proof in every
+dimension. Take the isolated vertical plane of pp. 194–195. Prepare
+the coordinates of the irreducible germ over one base as on p. 189.
+All limiting heights satisfy the same monic equations, whose roots
+lie strictly inside the vertical ball. This excludes the vertical
+boundary and makes the full projection proper.
+
+Over the complement of a common discriminant, primality selects one
+analytic component closure near zero. Every sheet component projects
+onto the regular base, and all its heights tend to zero at the origin.
+It therefore meets the selected closure and belongs to that component.
+The resulting manifold is dense in the whole representative. Local
+orderings give holomorphic inverse branches and a fixed positive fiber
+size. The sheet index is locally constant, giving a covering chart.
+Parts (i) and (ii) (`theorem_6_7_4_i`, `theorem_6_7_4_ii`) reference
+these conclusions in the same proof. The independent proof of
+part (iii) also applies to reducible germs.
+
+The printed `theorem_6_7_4` stays open as incorrect at dimension zero.
+The germ of the origin alone is regular of dimension zero by p. 185
+and hence irreducible. Its base is a point, which has no nonempty
+strict analytic subset as required on p. 182 (`p182_l42`). The proof
+shows this obstruction and uses the empty exceptional set in exactly
+this case. In positive dimension a coordinate hyperplane can be added
+to ensure a nonempty proper discriminant before selecting the sheets.
 
 Exercise 6.7.4 (p. 194, `exercise_6_7_4`) now proves local
 parametrization in pure codimension one. The adapted cylinder
