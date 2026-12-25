@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 388 modules and the book aggregate is
+The build target for all 389 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 84 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 143 | 3 | 14 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 144 | 3 | 14 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1878** | **107** | **84** |
+| **Total** | **371 of 371 exercise headings** | **1879** | **107** | **84** |
 
 ## Chapter00
 
@@ -2759,6 +2759,17 @@ away from the marks. Connectedness forces both interiors to agree,
 so the arcs reach the same next mark. Their normalized velocities
 remain equal because the distance between them is always zero or two.
 This proves uniqueness of a partner whenever one exists.
+
+The supplied [finite choice](AppendixC/FiniteDirections.lean)
+(`p218_l38_finite`) follows each arc and continues forward at
+the next mark. A chain returning in the opposite direction would
+have to retrace its first arc at the end. Remove those two arcs
+and repeat. Neither an empty chain nor a single arc can return
+in the opposite direction. Thus the sets of directed marks
+reachable in the two orientations are distinct. A well-order
+chooses one of them consistently. Splitting at interior marks
+extends the agreement to every chart interval with marked ends.
+The passage from finite choices to a continuous field remains.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.

@@ -1465,6 +1465,10 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   open interval avoids the set. `Curve.joins` relates the two
   endpoint directions pointing into this interval. The uniqueness
   assertion allows a direction to have no partner.
+- In `FiniteCurveDirections`, a pair consists of a marked point
+  and a vector. Reversing a nonzero vector negates its Boolean
+  choice. The choice is constant on successive forward directions.
+  The finite set of marks need not cover the curve.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.
