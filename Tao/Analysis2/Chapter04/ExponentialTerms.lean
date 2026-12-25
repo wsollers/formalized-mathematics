@@ -1,3 +1,4 @@
+import Tao.Analysis2.Chapter04.DerivativeOnSmallerIntervals
 import Tao.Analysis2.Chapter04.WeightedPowerRatios
 import Tao.Analysis2.Chapter04.RecenteringSeries
 
@@ -88,6 +89,24 @@ theorem theorem_4_5_2_a :
   exact exercise_4_2_8_f expansion (memCentered.mpr (by simp))
 
 abbrev ExponentialEntireRealAnalytic := theorem_4_5_2_a
+
+/-- Theorem 4.5.2(b) (PDF 92). The coefficient of degree n in
+the differentiated series is (n+1)/(n+1)! = 1/n!. -/
+theorem theorem_4_5_2_b (x : ℝ) : HasDerivAt seriesExp (seriesExp x) x := by
+  have coefficients : derivativeCoefficients reciprocalFactorial = reciprocalFactorial := by
+    funext n
+    simp only [derivativeCoefficients, reciprocalFactorial, Nat.factorial_succ, Nat.cast_mul]
+    field_simp
+  have derivative := theorem_4_1_6_d (exponentialInside x)
+  rw [coefficients] at derivative
+  exact derivative
+
+abbrev ExponentialDerivative := theorem_4_5_2_b
+
+theorem exponentialDifferentiable : Differentiable ℝ seriesExp ∧ deriv seriesExp = seriesExp := by
+  refine ⟨fun x => (theorem_4_5_2_b x).differentiableAt, ?_⟩
+  funext x
+  exact (theorem_4_5_2_b x).deriv
 
 end
 

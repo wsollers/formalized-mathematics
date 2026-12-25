@@ -4,8 +4,8 @@ import Tao.Analysis2.Chapter04.RecenteringBounds
 import Tao.Analysis2.Chapter04.RadiusByConvergence
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 
-/-! Theorem 4.5.2(b–c), Exercise 4.5.1
-(PDF 92–94). Differentiate the exponential series term by term. -/
+/-! Theorem 4.5.2(c), Exercise 4.5.1
+(PDF 92–94). Continuity and integration of the exponential function. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -14,17 +14,6 @@ noncomputable section
 open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
   Tao.Analysis1.Chapter10 Tao.Analysis1.Chapter11
 open scoped ENNReal
-
-theorem theorem_4_5_2_b (x : ℝ) : HasDerivAt seriesExp (seriesExp x) x := by
-  have he : derivativeCoefficients reciprocalFactorial = reciprocalFactorial := by
-    funext n
-    simp only [derivativeCoefficients,reciprocalFactorial,Nat.factorial_succ,Nat.cast_mul]
-    field_simp
-  have hd := theorem_4_1_6_d (exponentialInside x)
-  rw [he] at hd
-  exact hd
-
-abbrev ExponentialDerivative := theorem_4_5_2_b
 
 theorem primitiveIntegral {f F : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)
     (hc : ContinuousOn f (Icc a b)) (hd : ∀ x ∈ Icc a b, HasDerivAt F (f x) x) :

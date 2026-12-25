@@ -1417,8 +1417,11 @@ of §4.1 compares the tail with a geometric series. Absolute convergence
 at all points forces the radius to be infinite. For any real x,
 expand about zero on the interval of radius |x|+1 and apply
 Exercise 4.2.8(f) at x. This proves analyticity.
-Differentiation of power series, the Volume I fundamental theorem and
-the convolution of the scaled expansions at xt and yt establish the laws.
+Theorem 4.1.6(d) permits differentiation at every real x. Its
+derivative coefficient (n+1)/(n+1)! reduces to 1/n!, giving
+exp′(x) = exp(x). The Volume I fundamental theorem and the
+convolution of the scaled expansions at xt and yt establish
+the integral and addition formulas.
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.
 This identifies the function in the earlier flat example.
 
