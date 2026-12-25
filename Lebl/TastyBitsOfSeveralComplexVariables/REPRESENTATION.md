@@ -1473,9 +1473,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
 - `SingleChartIndependence` compares two `HasSinglePatchIntegral`
   values in the same orientation. On the overlap the absolute value
   in the measure change applies to the positive transition determinant.
-  The individual row minors retain their signs. Passing from one patch
-  to two arbitrary divisions also requires controlling the doubly
-  localized sum.
+  The individual row minors retain their signs.
+- `CompactAtlasIndependence` quantifies over all divisions of the
+  given orientation, with arbitrary index types. A compact subset of
+  the manifold contains the nonzero coefficients. This allows
+  noncompact manifolds and infinite divisions. Only finitely many
+  products of weights can meet the compact set.
 - For `j : Fin (n+1)` the increasing blade omitting `j` acquires the
   factor `(-1)^j.val` in its differential. `Band` describes **closed**
   coordinate fibers. `GraphFlux` takes upper minus lower with that factor.
