@@ -1460,6 +1460,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   ambient coordinate norm. Only continuity on the embedded set is
   required. The patch restriction uses an open ambient window and
   the interior of its preimage in the full parameter line.
+- A `Curve.Step` is a closed, nondegenerate interval in one
+  parametrization. Its endpoints lie in the marked set and its
+  open interval avoids the set. `Curve.joins` relates the two
+  endpoint directions pointing into this interval. The uniqueness
+  assertion allows a direction to have no partner.
 - Tangent arguments are real; the coefficient algebra is the exterior
   algebra of the dual of their complexification. `Smooth U k` uses finite
   sums of homogeneous constants multiplied by smooth scalar functions.

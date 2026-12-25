@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 387 modules and the book aggregate is
+The build target for all 388 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 84 source records
 that remain open.
@@ -28,10 +28,10 @@ no separate entries.
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 148 | 13 | 5 |
-| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 142 | 3 | 14 |
+| AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 143 | 3 | 14 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1877** | **107** | **84** |
+| **Total** | **371 of 371 exercise headings** | **1878** | **107** | **84** |
 
 ## Chapter00
 
@@ -2748,6 +2748,17 @@ given such a field, reflect the parameter when necessary, exchanging
 the initial and terminal rays. Continuity keeps the chosen direction
 on a smaller neighborhood. Constructing a global choice for every
 curve is still needed for `p218_l38`.
+
+For the supplied construction on p. 218,
+[consecutive marked arcs](AppendixC/ConsecutiveArcs.lean)
+(`p218_l38_arcs`) pair the directions at their ends that point
+into the interval. Two such arcs starting at the same mark in the
+same direction meet in their interiors by the positive one-sided
+transition derivative. An interior is open on the curve and closed
+away from the marks. Connectedness forces both interiors to agree,
+so the arcs reach the same next mark. Their normalized velocities
+remain equal because the distance between them is always zero or two.
+This proves uniqueness of a partner whenever one exists.
 
 The [general partition of unity](AppendixC/Integration.lean) for
 `p221_l42_general` uses the union of all ambient chart windows.
