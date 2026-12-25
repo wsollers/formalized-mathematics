@@ -1380,8 +1380,10 @@ endpoint implications are stated separately.
 The first array has rows indexed by the second sequence. The row
 estimate is valid even when the first absolute sum is interpreted as a
 totalized infinite sum. The subsequent summability argument uses both
-absolute convergence hypotheses. Volume I Theorem 8.2.2 first exchanges
-rows and columns. After the change of index to total degree, a condition
+absolute convergence hypotheses. For the first use of Fubini, identify
+the ordered row sum with the sum of the absolutely summable array.
+The interchange proved for Exercise 4.2.8(e) gives the same limit
+for the ordered series of column sums. After the change of index to total degree, a condition
 on the indices implements extension by zero. A fresh summability proof
 justifies a second exchange. The finite diagonals yield the convolution
 coefficients and the recentering theorem gives analyticity throughout
