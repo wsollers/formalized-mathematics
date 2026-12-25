@@ -21,6 +21,7 @@ theorem problem_6_4_201_a : IsNowhereDense cantorSet := by
     fun y => cantorSetHomeomorphNatToBool ⟨y.val,inside y.property⟩
   have continuous : Continuous encode :=
     cantorSetHomeomorphNatToBool.continuous.comp (continuous_subtype_val.subtype_mk _)
+  haveI : PreconnectedSpace (Ioo a b) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ioo
   have trivialImage := (isPreconnected_range continuous).subsingleton
   obtain ⟨y,lower,below⟩ := exists_between left
   have same : encode ⟨y,lower,below.trans right⟩ = encode ⟨x,left,right⟩ :=
@@ -69,14 +70,14 @@ theorem problem_6_4_206 : ¬ Composite ℝ := by
     rintro ⟨y,z⟩ outside
     by_cases left : y = (e 0).1
     · have right : z ≠ (e 0).2 := fun same => outside (Prod.ext left same)
-      refine ⟨({a} ×ˢ univ) ∪ (univ ×ˢ {z}),?_,.inl ⟨rfl,trivial⟩,.inr ⟨trivial,rfl⟩,
+      refine ⟨({a} ×ˢ Set.univ) ∪ (Set.univ ×ˢ {z}),?_,.inl ⟨rfl,trivial⟩,.inr ⟨trivial,rfl⟩,
         IsPreconnected.union (a,z) ⟨rfl,trivial⟩ ⟨trivial,rfl⟩
           (isPreconnected_singleton.prod isPreconnected_univ)
           (isPreconnected_univ.prod isPreconnected_singleton)⟩
       rintro _ (one|two) rfl
       · exact apartY one.1.symm
       exact right two.2.symm
-    refine ⟨(univ ×ˢ {b}) ∪ ({y} ×ˢ univ),?_,.inl ⟨trivial,rfl⟩,.inr ⟨rfl,trivial⟩,
+    refine ⟨(Set.univ ×ˢ {b}) ∪ ({y} ×ˢ Set.univ),?_,.inl ⟨trivial,rfl⟩,.inr ⟨rfl,trivial⟩,
       IsPreconnected.union (y,b) ⟨trivial,rfl⟩ ⟨rfl,trivial⟩
         (isPreconnected_univ.prod isPreconnected_singleton)
         (isPreconnected_singleton.prod isPreconnected_univ)⟩
@@ -85,20 +86,22 @@ theorem problem_6_4_206 : ¬ Composite ℝ := by
     exact left two.1.symm
   have punctured : IsPreconnected ({0}ᶜ : Set ℝ) := by
     rw [← e.isPreconnected_preimage] at connected
-    simpa using connected
+    simpa [Set.preimage,e.injective.eq_iff] using connected
   exact (punctured.ordConnected.out (show (-1:ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num)
     (show (1:ℝ) ∈ ({0}ᶜ : Set ℝ) by norm_num)
     (show (0:ℝ) ∈ Icc (-1) 1 by norm_num)) rfl
 abbrev RealLineNotComposite := problem_6_4_206
 
 theorem problem_6_6_101_a (G : Type*) [Group G] :
-    Continuous[.cofinite,.cofinite] (fun x : G => x⁻¹) :=
-  (Chapter04.problem_4_2_106 _ inv_injective).continuous
+    Continuous[.cofinite,.cofinite] (fun x : G => x⁻¹) := by
+  letI : TopologicalSpace G := .cofinite
+  exact (Chapter04.problem_4_2_106 _ inv_injective).continuous
 abbrev InversionContinuousCofinite := problem_6_6_101_a
 theorem problem_6_6_101_b (G : Type*) [Group G] :
     letI : TopologicalSpace G := .cofinite
-    ∀ x y, SeparateContinuity (fun p : G × G => p.1 * p.2) x y :=
-  fun x y => ⟨(Chapter04.problem_4_2_106 _ (mul_left_injective y)).continuous,
+    ∀ x y, SeparateContinuity (fun p : G × G => p.1 * p.2) x y := by
+  letI : TopologicalSpace G := .cofinite
+  exact fun x y => ⟨(Chapter04.problem_4_2_106 _ (mul_left_injective y)).continuous,
     (Chapter04.problem_4_2_106 _ (mul_right_injective x)).continuous⟩
 abbrev MultiplicationSeparatelyContinuousCofinite := problem_6_6_101_b
 theorem problem_6_6_101_c (G : Type*) [Group G] [Infinite G] :
@@ -169,7 +172,7 @@ abbrev SinglePointIndicatorsDiscrete := problem_6_7_201_b
 theorem problem_6_7_201_c : Uncountable spikes := by
   constructor
   intro small
-  exact not_countable (Countable.of_injective (fun x => (⟨spike x,mem_range_self _⟩ : spikes))
+  exact not_countable (Function.Injective.countable (f := fun x => (⟨spike x,mem_range_self _⟩ : spikes))
     (fun _ _ same => spikeInjective (congrArg Subtype.val same)))
 abbrev SinglePointIndicatorsUncountable := problem_6_7_201_c
 theorem problem_6_7_201_d : ¬ SeparableSpace spikes := by
@@ -185,7 +188,7 @@ theorem problem_6_7_201_e :
     filter_upwards [(finite_singleton (⟨spike x,mem_range_self _⟩ : spikes)).compl_mem_cofinite]
     rintro ⟨_,y,rfl⟩ notSame
     exact if_neg (show y ≠ x by rintro rfl; exact notSame rfl)
-  exact tendsto_const_nhds.congr' eventual.symm
+  exact tendsto_const_nhds.congr' (eventual.mono fun _ same => same.symm)
 abbrev CofiniteIndicatorsConvergeToZero := problem_6_7_201_e
 
 theorem problem_6_7_207 :
@@ -199,6 +202,7 @@ theorem problem_6_7_207 :
       exact ⟨fun same => ⟨p.2,Prod.ext (e.apply_eq_iff_eq_symm_apply.mpr same) rfl⟩,
         by rintro ⟨x,rfl⟩; exact (e.symm_apply_apply x).symm⟩
     rw [graphRange]
+    haveI : PreconnectedSpace (Ico (0:ℝ) 1) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ico
     exact isPreconnected_range (regular.prodMk continuous_id)
   exact problem_6_5_9.2 (problem_6_5_10 regular continuous e.apply_symm_apply)
 abbrev ConnectedClosedGraphDiscontinuousInverse := problem_6_7_207
@@ -218,10 +222,10 @@ theorem problem_6_7_211 :
     have same := Chapter05.p104_l14 weaker inferInstance inferInstance
     exact impossible (same.symm ▸ metric)
   refine ⟨t,theorem_6_7_3_t35,?_⟩
-  rw [empty,sInf_empty]
+  rw [empty]
   intro same
-  haveI : IndiscreteTopology (ℝ → Bool) := ⟨same⟩
-  exact Chapter04.example_4_1_1 _ (same ▸ (inferInstance : T0Space (ℝ → Bool)))
+  have indiscrete : t = ⊤ := same.trans (top_unique (le_sInf fun _ member => member.elim))
+  exact Chapter04.example_4_1_1 _ (indiscrete ▸ (inferInstance : T0Space (ℝ → Bool)))
 abbrev CompactTychonoffWithoutCoarserMetric := problem_6_7_211
 
 end Wilansky.TopologyForAnalysis.Chapter06
