@@ -923,6 +923,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   at height zero on X. Its Jacobian is taken in the ambient space.
   The proof uses the single component of the local parametrization
   in §6.7 and the open projection lemma from Exercise 6.7.7.
+- The irreducible case of Theorem 6.5.11 requires irreducibility
+  only at the specified point of X. Translation and the flat chart
+  criterion transport regularity. The proof chooses the finitely
+  many projections before testing any nearby point. It includes
+  dimension zero, where there is one choice of free coordinates
+  and the single tilt suffices.
 - In Exercise 6.6.4 (p. 190) the dense open part is written as
   the intersection of the patch with an ambient open set. Equality
   of the two germs means agreement in a neighborhood of the point.

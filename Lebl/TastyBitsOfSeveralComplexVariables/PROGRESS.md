@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 369 modules and the book aggregate is
+The build target for all 370 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
 [issue register](coverage/issues.json) tracks the 90 source records
 that remain open.
@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 277 | 17 | 11 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 278 | 17 | 11 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1862** | **107** | **90** |
+| **Total** | **371 of 371 exercise headings** | **1863** | **107** | **90** |
 
 ## Chapter00
 
@@ -1761,9 +1761,23 @@ These equations complete the projection to a local biholomorphism.
 The inverse theorem and openness of projection then give a flat
 chart. Hence the failure of local injectivity is cut out on X by
 the Jacobians of all holomorphic completions. One such critical
-locus can include regular points. The proof still needs projections
-detecting all regular points near the center and an argument for
-unions of irreducible pieces.
+locus can include regular points.
+
+The [irreducible case](Chapter06/TiltedProjections.lean) of Theorem
+6.5.11 (`theorem_6_5_11_irreducible`) now gives equations for the
+singular locus at every point where the germ is irreducible. The
+supplied proof starts with the pure representative from p. 194 and
+one finite projection π. For each choice P of k free coordinates,
+apply elimination to πz = tPz on X with t as parameter. Each point
+coordinate satisfies a monic polynomial in a common neighborhood.
+Thus small tilts π − tP still have isolated central fiber.
+
+Choose k + 1 such tilts for each P. On a regular graph with free
+coordinates P, the derivative loses rank only when t is an eigenvalue
+of the derivative of π on that graph. At least one tilt therefore
+projects the graph injectively near the point. The finite intersection
+of the critical loci on X cuts out precisely the singular points
+near the center. Combining the irreducible pieces remains open.
 
 On pp. 171–172, the literal boundary assertion `p171_l52` stays open.
 The function z(4 + (z − 1) exp(1/(z − 1))) has just one simple zero
