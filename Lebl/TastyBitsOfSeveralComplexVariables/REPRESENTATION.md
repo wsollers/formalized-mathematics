@@ -1340,10 +1340,16 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   its integral uses ordinary area. No boundary derivative is required.
 - Maps on open subsets are ambient functions with `DifferentiableOn`,
   `MapsTo`, `BijOn` and `EqOn` conditions. Inverse values use `invFunOn`.
-  Simply connected domains use `IsSimplyConnected`, not just a test on
-  simple paths. Monodromy specializes Chapter01 to one coordinate with
+  Simply connected domains use `IsSimplyConnected`.
+  Monodromy specializes Chapter01 to one coordinate with
   the initial disc centered at the path start. Normal convergence means
   uniform convergence separately on every compact subset.
+- On p. 207 `SimpleLoopCriterion` proves equivalence with testing
+  the simple closed piecewise regular paths of pp. 204–205. The
+  original parameter interval is traversed once by an increasing
+  affine change from [0,1]. Simplicity is injectivity on (a,b].
+  Path homotopies in the subtype of the domain keep the base point
+  fixed. The conclusion covers every continuous loop.
 - Taylor orders start at zero. Laurent powers use `ℤ`, with a summable
   majorant on each compact subset of the deleted disc. Residues use the
   normalized small-circle limit, identified with coefficient `-1` and

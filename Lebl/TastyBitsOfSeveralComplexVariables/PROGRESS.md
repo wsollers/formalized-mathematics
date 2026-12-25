@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 374 modules and the book aggregate is
+The build target for all 376 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 88 source records
+[issue register](coverage/issues.json) tracks the 87 source records
 that remain open.
 
 ## Source inventory
@@ -24,11 +24,11 @@ counts each source item once, excluding helpers and aliases.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 143 | 13 | 8 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 144 | 13 | 7 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1865** | **107** | **88** |
+| **Total** | **371 of 371 exercise headings** | **1866** | **107** | **87** |
 
 ## Chapter00
 
@@ -2472,6 +2472,25 @@ The divided difference has zero boundary integral, and the total
 index of the oriented cycle at the interior point is one. This
 recovers the value there, including when the open set has holes.
 
+The [simple-loop criterion](AppendixB/SimpleLoopCriterion.lean)
+on p. 207 (`p207_l33`) has a supplied proof. Suppose every simple
+closed piecewise regular loop contracts in the domain. When an
+embedded arc [leaves a closed disc and returns](AppendixB/SimpleExcursions.lean),
+the excursion and its return chord form such a loop. Thus one can
+replace that excursion by the chord up to homotopy in the domain.
+Nearby contacts also admit this replacement in a small convex
+neighborhood. A last successful contact before a first failure
+would leave a single excursion between them. This rules out failure
+even with infinitely many excursions.
+
+Consequently, when a path in the disc is appended to an embedded
+arc, the part from first contact to the new endpoint can be replaced
+by one straight segment. Having an embedded piecewise regular or
+constant representative is therefore locally constant as the endpoint
+moves along any continuous path. It holds at the start and hence at
+the end. A loop cannot have an injective representative on the whole
+closed interval, so it contracts.
+
 `circle_count_near` gives an alternative local count by Rouché.
 Chapter 6 uses `circle_moment` for the constant weight on page 170,
 for the inner-circle correction on page 171 and for the power weights
@@ -2553,8 +2572,8 @@ each compact set apart from finitely many terms. At each center,
 remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
-Open work includes the simple-loop characterization, Mergelyan,
-and the universal Koebe bound. The Koebe sharpness example is separate.
+Open work includes Mergelyan and the universal Koebe bound.
+The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
 the corrections and counterexamples have their own drafts.
