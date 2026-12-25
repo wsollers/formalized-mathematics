@@ -1247,8 +1247,11 @@ inside the radius of the scaled expansion. The factorial quotient is the same as
 translated monomial. The calculation handles every m≥0 and the full
 open interval, including negative x.
 
-Exercise 4.2.8 uses a real radius strictly between the center distance
-and the original radius. The majorant in Exercise 4.2.7 gives absolute
+In Exercise 4.2.8(a), s > 0 makes the inner interval nonempty.
+Inclusion gives a−r ≤ b−s and b+s ≤ a+r. These bounds give
+|a−b| ≤ r−s, and s > 0 gives r−s < r. We may therefore take
+a real radius strictly between the center distance and the original
+radius. The majorant in Exercise 4.2.7 gives absolute
 convergence for each new coefficient and a bound uniform in its order
 after rescaling. For the final interchange, insert zero entries for
 m>n. The absolute row totals come from the binomial formula applied

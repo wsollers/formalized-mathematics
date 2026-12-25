@@ -1,8 +1,9 @@
 import Tao.Analysis2.Chapter04.GeometricDerivatives
+import Tao.Analysis2.Chapter04.NestedExpansions
 import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Tao.Analysis1.Chapter08.DoubleSums
 
-/-! Exercise 4.2.8(a–d), PDF 85–86. The coefficient bounds use the
+/-! Exercise 4.2.8(b–d), PDF 85–86. The coefficient bounds use the
 comparison series of Exercise 4.2.7 at the distance between centers. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -13,14 +14,6 @@ open Set Filter Topology Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter08
 open scoped ENNReal
 
 variable {a b r s ε R C : ℝ} {E : Set ℝ} {f : ℝ → ℝ} {c : ℕ → ℝ}
-
-theorem exercise_4_2_8_a (hs : 0 < s) (h : centered b s ⊆ centered a r) :
-    |a-b| ≤ r-s ∧ |a-b| < r := by
-  obtain ⟨hl,hr⟩ := (Ioo_subset_Ioo_iff (by linarith : b-s < b+s)).mp h
-  have hd : |a-b| ≤ r-s := abs_le.mpr ⟨by linarith,by linarith⟩
-  exact ⟨hd,by linarith⟩
-
-abbrev DistanceBetweenCenters := @exercise_4_2_8_a
 
 theorem exercise_4_2_8_b (h : Expansion E f a r c) (hε : 0 < ε) (he : ε < r) :
     ∃ C > 0, ∀ n, |c n| ≤ C * (r-ε)⁻¹^n := by
