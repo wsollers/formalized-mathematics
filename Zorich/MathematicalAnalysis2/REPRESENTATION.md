@@ -2002,3 +2002,10 @@ PDF 86:45–50. Coincidence at time t means column i of O(t) is the
 ith coordinate unit vector for each i. Its action on these vectors thus
 agrees with the identity. Substituting O(t) = E into (10.41) yields
 Ȯ(t) = −Ȯ(t)ᵀ without assuming that the frames agree at nearby times.
+
+PDF 87:3–15. The scan gives rows (0, −ω³, ω²), (ω³, 0, −ω¹)
+and (−ω², ω¹, 0). Indices start at zero in Lean, so the three entries
+with positive signs are read at (2,1), (0,2) and (1,0) respectively.
+Each diagonal entry equals its negative by (10.42) and hence is zero.
+The entries opposite the chosen three have the reversed signs. Applying
+this reconstruction to the velocity at coincident frames gives Ω(t).
