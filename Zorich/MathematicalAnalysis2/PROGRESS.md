@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1 and §10.4.2a through Example 1
-(printed pp. 1–76, PDF 18:1–93:46). The next passage begins at PDF 93:47.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1 and §10.4.2a through the criterion of Example 2
+(printed pp. 1–77, PDF 18:1–94:22). The next passage begins at PDF 94:23.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -43,8 +43,8 @@ Unreviewed material is outside the current counts.
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
 | §10.3.5 Problems and exercises | 88–90 | 34 | 0 | 5 | 39 |
 | §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
-| §10.4.2a Continuously differentiable mappings through Example 1 | 92–93 | 9 | 2 | 0 | 11 |
-| Cumulative | 18–93 | 797 | 19 | 39 | 855 |
+| §10.4.2a Continuously differentiable mappings through the criterion of Example 2 | 92–94 | 13 | 2 | 0 | 15 |
+| Cumulative | 18–94 | 801 | 19 | 39 | 859 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -913,6 +913,10 @@ the derivative continuity criterion on the actual domain U.
 [ContinuousRealDerivative](Chapter10/ContinuousRealDerivative.lean)
 proves Example 1 by the scalar description of real linear maps and
 the difference identity (10.52).
+
+[ContinuousPartialDerivatives](Chapter10/ContinuousPartialDerivatives.lean)
+proves the criterion of Example 2 for finite products from the
+difference identity (10.53) and norm bounds (10.54).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

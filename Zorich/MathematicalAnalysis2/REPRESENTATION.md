@@ -2375,3 +2375,14 @@ the derivative coefficient with the ordinary real derivative.
 The two points in (10.52) are x and y = x + δ in U. Apply the
 norm identity to the difference operator and use equality of
 distances in the two continuity conditions.
+
+PDF 93:47–94:22. Use m throughout for the number of factors,
+written n in the opening line. Use the standard product norms from
+Example 6 of §10.1.2. Proposition 3 of §10.3 identifies each partial
+with the corresponding axis restriction. Subtract (10.45) at two
+points x and y = x + δ to obtain (10.53). For (10.54) evaluate first
+on a unit vector on one axis, then sum the bounds on a general unit
+input whose components have norm at most one. The upper bound by
+the sum holds also for the empty family. With differentiability
+assumed on U, the two inequalities give the two continuity
+implications by comparison and the limit of a finite sum.
