@@ -11,12 +11,12 @@ inductive RowPoint
   | leaf (row column : ℕ)
 open RowPoint
 
-private def tailSet (outer : Bool) (x : RowPoint) (k : ℕ) : Set RowPoint := fun y =>
-  y = x ∨ match outer, x, y with
-    | true, start, center n => k ≤ n
+private def tailSet (outer : Bool) (x : RowPoint) (k : ℕ) : Set RowPoint :=
+  {y | y = x ∨ match outer, x, y with
+    | true, start, RowPoint.center n => k ≤ n
     | true, finish, leaf n _ => k ≤ n
-    | false, center n, leaf i j => n = i ∧ k ≤ j
-    | _, _, _ => False
+    | false, RowPoint.center n, leaf i j => n = i ∧ k ≤ j
+    | _, _, _ => False}
 
 private theorem smallerTail {a b : ℕ} (larger : a ≤ b) (outer : Bool) (x : RowPoint) :
     tailSet outer x b ⊆ tailSet outer x a := by
@@ -45,11 +45,11 @@ private theorem tailOpen (outer : Bool) (x : RowPoint) (k : ℕ) :
   intro z next
   rcases next with rfl | further
   · exact .inr other
-  cases outer <;> cases x <;> cases y <;> cases z <;> simp_all
+  cases outer <;> cases x <;> cases y <;> simp_all <;> cases z <;> simp_all
 
 private def size : RowPoint → ℕ
   | start | finish => 0
-  | center n => n
+  | RowPoint.center n => n
   | leaf i j => i+j
 
 private theorem rowSeparation (outer inner : Bool) {x y : RowPoint} (different : x ≠ y) :
@@ -59,12 +59,14 @@ private theorem rowSeparation (outer inner : Bool) {x y : RowPoint} (different :
   refine ⟨_,_,tailOpen outer x k,tailOpen inner y k,.inl rfl,.inl rfl,?_⟩
   rw [Set.disjoint_left]
   intro z left right
-  rcases left with rfl | left
-  · cases inner <;> cases x <;> cases y <;> simp_all [tailSet,k,size] <;> omega
-  rcases right with rfl | right
-  · cases outer <;> cases x <;> cases y <;> simp_all [k,size] <;> omega
-  cases outer <;> cases inner <;> cases x <;> cases y <;> cases z <;>
-    simp_all [k,size] <;> omega
+  rcases left with same | left
+  · subst z
+    cases inner <;> cases x <;> cases y <;> simp_all [tailSet,k,size] <;> omega
+  rcases right with same | right
+  · subst z
+    cases outer <;> cases x <;> cases y <;> simp_all [k,size] <;> omega
+  cases outer <;> cases x <;> cases z <;> simp_all [k,size] <;>
+    cases inner <;> cases y <;> simp_all [k,size] <;> omega
 
 private theorem rowHausdorff (outer : Bool) : @T2Space RowPoint (rowTopology outer) :=
   ⟨fun _ _ different => rowSeparation outer outer different⟩
@@ -73,9 +75,9 @@ private abbrev commonRows := rowTopology true ⊔ rowTopology false
 private theorem leafInside {U : Set RowPoint} (opened : IsOpen[commonRows] U)
     (contains : start ∈ U) (minimum : ℕ) : ∃ i j, minimum ≤ i ∧ leaf i j ∈ U := by
   obtain ⟨a,above⟩ := (isOpen_sup.mp opened).1 start contains
-  have next : center (max a minimum) ∈ U := above (.inr (le_max_left _ _))
+  have next : RowPoint.center (max a minimum) ∈ U := above (.inr (le_max_left _ _))
   obtain ⟨b,inside⟩ := (isOpen_sup.mp opened).2 _ next
-  exact ⟨_,b,le_max_right _ _,inside (.inr ⟨rfl,le_rfl⟩)⟩
+  exact ⟨max a minimum,b,le_max_right _ _,inside (.inr ⟨rfl,le_rfl⟩)⟩
 
 private theorem commonNotHausdorff : ¬ @T2Space RowPoint commonRows := by
   letI := commonRows
@@ -94,19 +96,21 @@ theorem problem_6_2_201 :
   intro F proper x y first second
   by_contra different
   obtain ⟨U,V,left,right,hx,hy,apart⟩ := rowSeparation true false different
-  obtain ⟨_,both⟩ := nonempty_of_mem (inter_mem (first (left.mem_nhds hx))
-    (second (right.mem_nhds hy)))
+  obtain ⟨_,both⟩ := Filter.nonempty_of_mem (inter_mem
+    (first (@IsOpen.mem_nhds _ (rowTopology true) x U left hx))
+    (second (@IsOpen.mem_nhds _ (rowTopology false) y V right hy)))
   exact Set.disjoint_left.mp apart both.1 both.2
 abbrev MixedUniqueLimitsDoNotSeparateInf := problem_6_2_201
 
 theorem problem_6_7_204_a :
     @ClosedGraph RowPoint RowPoint (rowTopology true) (rowTopology false) id ∧
       ¬ @T2Space RowPoint commonRows := by
+  letI := @instTopologicalSpaceProd RowPoint RowPoint (rowTopology true) (rowTopology false)
   refine ⟨isOpen_compl_iff.mp (isOpen_iff_forall_mem_open.mpr ?_),commonNotHausdorff⟩
   rintro ⟨x,y⟩ outside
   obtain ⟨U,V,left,right,hx,hy,apart⟩ :=
     rowSeparation true false (show x ≠ y from fun same => outside same.symm)
-  refine ⟨_,?_,left.prod right,hx,hy⟩
+  refine ⟨_,?_,@IsOpen.prod RowPoint RowPoint (rowTopology true) (rowTopology false) U V left right,hx,hy⟩
   rintro ⟨a,b⟩ ⟨ha,hb⟩ (same : b = a)
   exact Set.disjoint_left.mp apart ha (same ▸ hb)
 abbrev ClosedIdentityGraphWithoutHausdorffInf := problem_6_7_204_a
@@ -117,6 +121,7 @@ theorem problem_6_2_204 :
       @IsDiscrete _ (rowTopology outer) rowSample) ∧ ¬ @IsDiscrete _ commonRows rowSample := by
   constructor
   · intro outer
+    letI := rowTopology outer
     refine ⟨rowHausdorff outer,isDiscrete_iff_forall_mem_exists_isOpen.mpr ?_⟩
     intro x member
     refine ⟨_,tailOpen outer x 0,Subset.antisymm ?_
@@ -125,6 +130,7 @@ theorem problem_6_2_204 :
     · exact same
     rcases member with rfl | ⟨⟨i,j⟩,rfl⟩ <;> rcases inside with rfl | ⟨⟨m,n⟩,rfl⟩ <;>
       cases outer <;> contradiction
+  letI := commonRows
   intro discrete
   obtain ⟨U,opened,same⟩ := isDiscrete_iff_forall_mem_exists_isOpen.mp discrete start (.inl rfl)
   obtain ⟨i,j,_,member⟩ := leafInside opened
