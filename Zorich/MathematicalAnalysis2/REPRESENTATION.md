@@ -1861,3 +1861,12 @@ the multilinear norm is needed. This follows from the finite basis as on
 PDF 70:19–21 and gives continuity by Proposition 1 of §10.2. Example 5
 then supplies the sum with row i replaced by the coordinates of hᵢ.
 The basis need not be orthonormal.
+
+PDF 83:46–58. A bundled continuous linear map consists of the same linear
+map and continuity proof used in §10.2. The function `textbookOperator`
+recovers the book’s subtype. Membership in U requires a continuous two-sided
+inverse. The map in Example 6 has domain exactly U. Its auxiliary extension
+takes value zero outside U for use with (10.31), which evaluates the map
+only on its domain. If B is another inverse, applying the chosen inverse
+to A(B y) = y proves agreement at every y. No completeness assumption is
+needed for this definition.

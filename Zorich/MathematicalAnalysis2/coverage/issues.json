@@ -161,6 +161,7 @@
     {"id":"p080_l34","pdf":[80,80],"printed":["63","63"],"lines":[34,34],"reason":"Subsection heading for the examples."},
     {"id":"p081_l01","pdf":[81,81],"printed":["64","64"],"lines":[1,2],"reason":"Running head."},
     {"id":"p082_l01","pdf":[82,82],"printed":["65","65"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p083_l01","pdf":[83,83],"printed":["66","66"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p083_l01","pdf":[83,83],"printed":["66","66"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p083_l57","pdf":[83,83],"printed":["66","66"],"lines":[57,58],"reason":"Transition to Proposition 2, which will settle differentiability of the inversion mapping."}
   ]
 }
