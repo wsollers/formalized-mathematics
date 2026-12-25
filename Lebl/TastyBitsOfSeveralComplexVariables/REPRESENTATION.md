@@ -1568,6 +1568,12 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   determinant by this sign to recover the absolute Jacobian.
   `boundarySumIntegral` identifies the sum of the face contributions
   with the intrinsic oriented integral of the boundary restriction.
+- `BoundaryOrientation` combines the two cases of Theorem C.6.
+  In dimension zero it uses `InducedEndpointSigns` and the unordered
+  signed sum of the evaluations of the restricted zero-form. In
+  positive dimension it uses `OutwardFirstBoundary` and the intrinsic
+  integral. `theorem_C_6` gives a common value and proves uniqueness
+  for each integral separately.
 - Chart integration uses **signed** row minors, never absolute values.
   `ParameterMeasureFactors` unfolds the default measure on `R k` in
   `ParametricIntegral` to the product over `Fin k`. The ambient
