@@ -1,9 +1,7 @@
 import Tao.Analysis2.Chapter03.WeierstrassApproximation
 import Tao.Analysis2.Chapter03.PolynomialMoments
-import Tao.Analysis2.Chapter03.ConvolutionPolynomial
-import Tao.Analysis2.Chapter03.DerivativeSeries
+import Tao.Analysis2.Chapter03.TermwiseDifferentiation
 import Tao.Analysis2.Chapter03.CompleteFunctions
-import Tao.Analysis1.Chapter11.Products
 
 /-! Polynomial density, the sequential form of Theorem 3.8.3 and Exercise 3.8.8
 (PDF 72, 78). -/
@@ -12,7 +10,7 @@ namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Tao.Analysis1.Chapter11
+open Chapter01 Chapter02 Set
 open scoped Classical
 
 variable {a b ε : ℝ} {f : ℝ → ℝ}
@@ -76,40 +74,34 @@ theorem p072_l30 (hf : ContinuousOn f (Icc a b)) :
 
 abbrev UniformPolynomialSequence := @p072_l30
 
-private theorem momentsForUniformLimit (h : ∀ n : ℕ, RI (Icc 0 1) (fun x => f x*x^n) 0)
-    {P : ℝ → ℝ} (hp : PolynomialOn (Icc 0 1) P) : RI (Icc 0 1) (fun x => f x*P x) 0 := by
-  obtain ⟨n,c,hc⟩ := hp
-  have hi := finiteSumIntegral (Finset.range (n+1))
-    (fun k x => c k * (f x*x^k)) (fun k => c k*0) (fun k => (h k).scale (c k))
-  simp only [mul_zero,Finset.sum_const_zero] at hi
-  apply hi.congr
-  intro x hx
-  dsimp only
-  rw [hc hx,expansion,Finset.mul_sum]
-  exact Finset.sum_congr rfl (fun _ _ => by ring)
-
 theorem exercise_3_8_8 (hf : ContinuousOn f (Icc 0 1))
-    (h : ∀ n : ℕ, RI (Icc 0 1) (fun x => f x*x^n) 0) :
+    (moments : ∀ n : ℕ, RiemannArea (fun x => f x*x^n) 0 1 0) :
     ∀ x ∈ Icc (0:ℝ) 1, f x = 0 := by
-  obtain ⟨P,hp,ht⟩ := p072_l30 hf
-  have hu : UniformOnSet (Icc 0 1) (fun n x => f x * P n x) (fun x => f x*f x) := by
-    obtain ⟨M,hM,hb⟩ := compactBound ((compactBridge (Icc (0:ℝ) 1)).mpr isCompact_Icc)
+  obtain ⟨P, polynomial, approximates⟩ := p072_l30 hf
+  have products : UniformOnSet (Icc 0 1) (fun n x => f x * P n x) (fun x => f x*f x) := by
+    obtain ⟨M, _, bound⟩ := compactBound ((compactBridge (Icc (0:ℝ) 1)).mpr isCompact_Icc)
       (continuousBridge.mpr (continuousOn_iff_continuous_restrict.mp hf))
     intro ε hε
-    obtain ⟨η,hη,hsmall⟩ := exists_pos_mul_lt hε M
-    obtain ⟨N,hN,hn⟩ := ht η hη
-    refine ⟨N,hN,fun n h x => ?_⟩
+    obtain ⟨η, hη, small⟩ := exists_pos_mul_lt hε M
+    obtain ⟨N, hN, near⟩ := approximates η hη
+    refine ⟨N, hN, fun n hn x => ?_⟩
     change |f x * P n x - f x * f x| < ε
-    rw [← mul_sub,abs_mul,mul_comm]
-    exact (mul_le_mul (hn n h x).le (hb x) (abs_nonneg _) hη.le).trans_lt (by rwa [mul_comm])
-  obtain ⟨A,hA,hL⟩ := uniformIntegralLimit (s := fun _ => 0)
-    (fun n _ => momentsForUniformLimit h (hp n)) hu
-  have he : A = 0 := proposition_1_1_20 example_1_1_4 hL
-    (fun ε hε => ⟨1,le_rfl,fun _ _ => (example_1_1_4.self _).trans_le hε.le⟩)
-  rw [he] at hA
+    rw [← mul_sub, abs_mul, mul_comm]
+    exact (mul_le_mul (near n hn x).le (bound x) (abs_nonneg _) hη.le).trans_lt
+      (by rwa [mul_comm])
+  have zero (n : ℕ) (_ : 0 < n) : ClosedIntervalArea (fun x => f x * P n x) 0 1 0 := by
+    rw [ClosedIntervalArea, if_pos zero_le_one]
+    exact exercise_3_8_8_hint moments (polynomial n)
+  obtain ⟨A, square, limit⟩ := theorem_3_6_1 (s := fun _ => 0) zero products
+  have vanishes : A = 0 := proposition_1_1_20 example_1_1_4 limit
+    (fun ε hε => ⟨1, le_rfl, fun _ _ => (example_1_1_4.self _).trans_le hε.le⟩)
+  rw [ClosedIntervalArea, if_pos zero_le_one, vanishes] at square
+  -- A nonzero value would place a rectangle of positive area below f².
   intro x hx
-  have hz := exercise_11_4_2 zero_lt_one (hf.mul hf) (fun _ _ => mul_self_nonneg _) hA x hx
-  exact mul_self_eq_zero.mp hz
+  by_contra nonzero
+  have positive := square.positiveAt zero_lt_one (hf.mul hf) (fun _ _ => mul_self_nonneg _)
+    hx (mul_self_pos.mpr nonzero)
+  exact lt_irrefl _ positive
 
 abbrev VanishingMomentsForceZero := @exercise_3_8_8
 

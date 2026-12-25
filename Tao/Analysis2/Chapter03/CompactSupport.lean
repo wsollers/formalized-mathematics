@@ -1,55 +1,73 @@
-import Tao.Analysis2.Chapter03.SupportIntervals
-import Tao.Analysis1.Chapter11.Monotone
+import Tao.Analysis2.Chapter03.PolynomialApproximationIdentity
 
-/-! §3.8. The integral representation used by the existing convolution
-and kernel proofs (PDF 72–73). -/
+/-! The support and integral conventions of §3.8 (PDF 72–73).
+The moment calculation and convolution estimates now use a common
+Darboux integral, including its zero value on an empty interval. -/
 
 namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Chapter01 Chapter02 Set Tao.Analysis1.Chapter11
-open scoped Classical
+open Set
 
-variable {a b c d t u ε δ : ℝ} {f : ℝ → ℝ}
+variable {a b c d t u : ℝ} {f : ℝ → ℝ}
 
-/-- The prior Riemann relation is still used by the convolution and kernel modules.
-The local Darboux formulation of Definition 3.8.4 is `CompactArea`. -/
-def CompactIntegral (f : ℝ → ℝ) (t : ℝ) :=
-  Continuous f ∧ ∃ a b, SupportedOn a b f ∧ RI (Icc a b) f t
+abbrev CompactIntegral := CompactArea
+abbrev ApproximateIdentity := ApproximationToIdentity
 
-theorem integralEnlargement (h : SupportedOn a b f) (s : Icc a b ⊆ Icc c d)
-    (hI : RI (Icc a b) f t) : RI (Icc c d) f t := by
-  apply (theorem_11_4_1_g hI boxCC s).congr
-  intro x _
-  by_cases hx : x ∈ Icc a b
-  · exact indicator_of_mem hx f
-  · rw [indicator_of_notMem hx,h x hx]
+theorem integralEnlargement (support : SupportedOn a b f) (included : Icc a b ⊆ Icc c d)
+    (area : ClosedIntervalArea f a b t) : ClosedIntervalArea f c d t := by
+  by_cases ordered : a ≤ b
+  · have left := (included (left_mem_Icc.mpr ordered)).1
+    have right := (included (right_mem_Icc.mpr ordered)).2
+    have larger := left.trans (ordered.trans right)
+    rw [ClosedIntervalArea, if_pos ordered] at area
+    rw [ClosedIntervalArea, if_pos larger]
+    have bounded : ∃ M, ∀ x ∈ Icc c d, |f x| ≤ M := by
+      obtain ⟨M, bound⟩ := area.bounded
+      refine ⟨max M 0, fun x _ => ?_⟩
+      by_cases inside : x ∈ Icc a b
+      · exact (bound x inside).trans (le_max_left _ _)
+      · rw [support x inside, abs_zero]
+        exact le_max_right _ _
+    obtain ⟨lower, upper, order⟩ := darbouxBounds larger bounded
+    have below : t ≤ lowerDarboux f c d := by
+      apply area.lower.2
+      rintro s ⟨h, step, minorant⟩
+      apply lower.1
+      refine ⟨_, step.extendByZero left right, fun x _ => ?_⟩
+      by_cases inside : x ∈ Icc a b
+      · rw [indicator_of_mem inside]
+        exact minorant x inside
+      · rw [indicator_of_notMem inside, support x inside]
+    have above : upperDarboux f c d ≤ t := by
+      apply area.upper.2
+      rintro s ⟨h, step, majorant⟩
+      apply upper.1
+      refine ⟨_, step.extendByZero left right, fun x _ => ?_⟩
+      by_cases inside : x ∈ Icc a b
+      · rw [indicator_of_mem inside]
+        exact majorant x inside
+      · rw [indicator_of_notMem inside, support x inside]
+    rw [le_antisymm (order.trans above) below] at lower
+    rw [le_antisymm above (below.trans order)] at upper
+    exact ⟨larger, bounded, lower, upper⟩
+  · have vanish : f = fun _ => 0 := funext fun x =>
+      support x fun hx => ordered (hx.1.trans hx.2)
+    rw [ClosedIntervalArea, if_neg ordered] at area
+    rw [area, vanish, ClosedIntervalArea]
+    split
+    · exact RiemannArea.zero (by assumption)
+    · rfl
 
-theorem supportIndependence (h : SupportedOn a b f) (k : SupportedOn c d f)
-    (hI : RI (Icc a b) f t) (hJ : RI (Icc c d) f u) : t = u := by
-  have hl := integralEnlargement h (Icc_subset_Icc (min_le_left a c) (le_max_left b d)) hI
-  have hr := integralEnlargement k (Icc_subset_Icc (min_le_right a c) (le_max_right b d)) hJ
-  exact hl.unique hr
+abbrev supportIndependence := @supportedAreaUnique
+abbrev compactIntegralOn := @compactAreaOn
 
-theorem compactIntegralOn (hf : Continuous f) (h : SupportedOn a b f) :
-    CompactIntegral f t ↔ RI (Icc a b) f t := by
-  refine ⟨?_,fun ht => ⟨hf,a,b,h,ht⟩⟩
-  rintro ⟨_,c,d,hc,ht⟩
-  obtain ⟨u,hu⟩ := corollary_11_5_2 (hf.continuousOn (s := Icc a b))
-  exact supportIndependence h hc hu ht ▸ hu
-
-theorem compactIntegralUnique (ht : CompactIntegral f t) (hu : CompactIntegral f u) : t = u := by
-  obtain ⟨_,a,b,h,hI⟩ := ht
-  obtain ⟨_,c,d,k,hJ⟩ := hu
-  exact supportIndependence h k hI hJ
-
-/-- Integral convention used by the existing convolution estimates.
-The Darboux formulation of Definition 3.8.6 is `ApproximationToIdentity`. -/
-def ApproximateIdentity (ε δ : ℝ) (g : ℝ → ℝ) : Prop :=
-  0 < ε ∧ 0 < δ ∧ δ < 1 ∧ SupportedOn (-1) 1 g ∧
-  (∀ x ∈ Icc (-1) 1, 0 ≤ g x) ∧ Continuous g ∧ CompactIntegral g 1 ∧
-  ∀ x, δ ≤ |x| → |x| ≤ 1 → |g x| ≤ ε
+theorem compactIntegralUnique (first : CompactIntegral f t) (second : CompactIntegral f u) :
+    t = u := by
+  obtain ⟨_, a, b, h, area⟩ := first
+  obtain ⟨_, c, d, k, other⟩ := second
+  exact supportedAreaUnique h k area other
 
 end
 

@@ -909,9 +909,12 @@ For each coefficient, scale the lower and upper step functions,
 reversing their roles if the coefficient is negative. Adding the
 resulting integrals gives zero. Equality of the two products on
 [0,1] suffices because it preserves all lower and upper steps.
-The remaining argument uses uniform convergence of products
-and Volume I's zero-integral criterion for nonnegative continuous
-functions.
+For the second step, let the polynomials converge uniformly to f.
+Boundedness of f gives uniform convergence of the products to f².
+Theorem 3.6.1 yields an integral equal to the limit of the zero
+integrals. If f(x) were nonzero, continuity of f² would place a
+rectangle of positive area below it, even if x were an endpoint.
+This contradicts the vanishing integral.
 
 ## §3.8 Further remarks
 

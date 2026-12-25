@@ -269,6 +269,11 @@ can therefore apply Lemmas 3.8.8, 3.8.13 and 3.8.14 directly.
 In the hint to Exercise 3.8.8 (`exercise_3_8_8_hint`), the
 Darboux integral of f times a polynomial vanishes by finite
 linearity. Negative coefficients exchange upper and lower sums.
+The conclusion of Exercise 3.8.8 (`exercise_3_8_8`) follows by
+passing to the uniform limit of f times the polynomials. The
+square f² has integral zero, so the positive rectangle argument
+excludes any nonzero value of f. All of §3.8 now uses this
+volume's definitions and proofs.
 
 All 37 exercises in Chapter 3 are proved. Theorem 3.8.3 includes the
 proof on PDF 77 and both density formulations. Exercise 4.7.10

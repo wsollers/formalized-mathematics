@@ -1,45 +1,23 @@
 import Tao.Analysis2.Chapter03.CompactSupport
 import Tao.Analysis2.Chapter03.ConvolutionLinearity
 
-/-! The earlier integral representation used by several convolution estimates
-(PDF 73–78). Definition 3.8.9 is in ConvolutionArea. -/
+/-! Names for the compact convolution and its supporting interval (PDF 73–74). -/
 
 namespace Tao.Analysis2.Chapter03
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter11
-open scoped Classical
+variable {a b : ℝ} {f g : ℝ → ℝ}
 
-variable {a b c d : ℝ} {f g : ℝ → ℝ}
-
-def Convolution (f g : ℝ → ℝ) (x : ℝ) :=
-  if h : ∃ t, CompactIntegral (integrand f g x) t then h.choose else 0
+abbrev Convolution := DarbouxConvolution
 
 theorem convolutionIntegral (hf : Continuous f) (hg : Continuous g)
     (hs : SupportedOn a b f) (x : ℝ) :
-    CompactIntegral (integrand f g x) (Convolution f g x) := by
-  obtain ⟨hc,hsup,_⟩ := p073_l43 hf hg hs x
-  obtain ⟨t,ht⟩ := corollary_11_5_2 (hc.continuousOn (s := Icc a b))
-  have he : ∃ t, CompactIntegral (integrand f g x) t := ⟨t,hc,a,b,hsup,ht⟩
-  rw [Convolution,dif_pos he]
-  exact he.choose_spec
+    CompactIntegral (integrand f g x) (Convolution f g x) :=
+  (p073_l43 hf hg hs x).2.2
 
-theorem convolutionOn (hf : Continuous f) (hg : Continuous g) (hs : SupportedOn a b f) (x : ℝ) :
-    RI (Icc a b) (integrand f g x) (Convolution f g x) := by
-  obtain ⟨hc,hsup,_⟩ := p073_l43 hf hg hs x
-  exact (compactIntegralOn hc hsup).mp (convolutionIntegral hf hg hs x)
-
-theorem convolutionSupport (hf : Continuous f) (hg : Continuous g)
-    (hs : SupportedOn a b f) (ht : SupportedOn c d g) :
-    SupportedOn (a+c) (b+d) (Convolution f g) := by
-  intro x hx
-  have hI := convolutionOn hf hg hs x
-  apply hI.unique
-  apply Has.zero hI.pos hI.box
-  intro y hy
-  have hn : x-y ∉ Icc c d := fun h => hx ⟨by linarith [hy.1,h.1],by linarith [hy.2,h.2]⟩
-  rw [integrand,ht (x-y) hn,mul_zero]
+abbrev convolutionOn := @convolutionAreaOn
+abbrev convolutionSupport := @darbouxConvolutionSupport
 
 end
 
