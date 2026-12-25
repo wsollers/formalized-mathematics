@@ -1239,7 +1239,11 @@ For Exercise 4.2.7 start with the ordered geometric sum from
 Exercise 3.2.2(c), restoring its constant term. For r > 0 and
 |x| < r, the ratio x/r has magnitude less than one, and
 1/(1−x/r) = r/(r−x). The term (x/r)ⁿ is r⁻ⁿxⁿ. In the
-differentiated series, index i represents n−m. The factorial quotient is the same as in the
+differentiated series, index i represents n−m. Proposition 4.2.6
+gives the series for the mth derivative, and the quotient rule
+computes that derivative as m! r/(r−x)ᵐ⁺¹. Divide both sides by
+m!. Theorem 4.1.6(b) gives absolute convergence because x remains
+inside the radius of the scaled expansion. The factorial quotient is the same as in the
 translated monomial. The calculation handles every m≥0 and the full
 open interval, including negative x.
 

@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.GeometricDerivatives
+import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Tao.Analysis1.Chapter08.DoubleSums
 
 /-! Exercise 4.2.8(a–d), PDF 85–86. The coefficient bounds use the

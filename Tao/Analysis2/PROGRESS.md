@@ -401,7 +401,9 @@ The comparison in Exercise 4.2.5 (`exercise_4_2_5_taylor`) now
 uses that expansion before applying Taylor’s formula, then checks
 the coefficients by Exercise 4.2.1. Exercise 4.2.7
 (`exercise_4_2_7_geometric`) uses the volume’s geometric sum
-with ratio x/r throughout the interval (−r,r).
+with ratio x/r throughout the interval (−r,r). The differentiated
+formula (`exercise_4_2_7`) divides by m! and proves absolute
+convergence at each interior point, including order zero.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

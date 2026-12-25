@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.PolynomialAnalyticity
-import Tao.Analysis2.Chapter04.TaylorCoefficients
 import Tao.Analysis2.Chapter04.ScaledGeometric
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
@@ -10,7 +9,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Filter Topology Tao.Analysis1.Chapter07
+open Set Filter Topology
 
 variable {r x : ℝ}
 
@@ -42,23 +41,24 @@ def binomialSeries (r x : ℝ) (m i : ℕ) :=
   translated 0 x (i+m) m * r⁻¹^(i+m)
 
 theorem exercise_4_2_7 (hr : 0 < r) (hx : x ∈ Ioo (-r) r) (m : ℕ) :
-    SumsTo (binomialSeries r x m) (r/(r-x)^(m+1)) ∧ Absolute (binomialSeries r x m) := by
+    NumericalSeriesSumsTo (binomialSeries r x m) (r/(r-x)^(m+1)) ∧
+      Chapter03.AbsolutelyConvergentNumericalSeries (binomialSeries r x m) := by
   have hx' : x ∈ centered 0 r := by simpa [centered] using hx
-  have h := (proposition_4_2_6 (exercise_4_2_7_geometric hr) m).2.2
-  have hh := h.scale (m.factorial:ℝ)⁻¹
+  have differentiated := (proposition_4_2_6 (exercise_4_2_7_geometric hr) m).2.2
+  have scaled := differentiated.scale (m.factorial : ℝ)⁻¹
   have he : terms 0 (fun i => (m.factorial:ℝ)⁻¹ *
       derivedCoefficient (fun n => r⁻¹^n) m i) x = binomialSeries r x m := by
     funext i
     simp only [terms,PowerTerm,definition_4_1_1,derivedCoefficient,binomialSeries,
       translated,Nat.add_sub_cancel,sub_zero]
     ring
-  have hs := hh.2.2.2 x hx'
-  have ha := theorem_4_1_6_b (hh.inside hx')
-  have hp : (m.factorial:ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero m
-  rw [he] at hs ha
-  dsimp only at hs
-  rw [geometricDerivative m hx',inv_mul_cancel_left₀ hp] at hs
-  exact ⟨hs,ha⟩
+  have sum := scaled.2.2.2 x hx'
+  have absolute := theorem_4_1_6_b (scaled.inside hx')
+  have nonzero : (m.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero m
+  rw [he] at sum absolute
+  dsimp only at sum
+  rw [geometricDerivative m hx', inv_mul_cancel_left₀ nonzero] at sum
+  exact ⟨sum, absolute⟩
 
 abbrev GeometricDerivativeSeries := @exercise_4_2_7
 
