@@ -1832,3 +1832,8 @@ one and is therefore continuous. In the differential formula of §10.3,
 Example 5, the product in term i contains hᵢ in the slot of xᵢ. Isolating
 that slot leaves exactly the product over the other indices, including
 when one or more of the original factors are zero.
+
+PDF 83:32–33. The real inner product is bilinear by §10.2, Example 6.
+The corrected norm criterion gives norm one since Euclidean three-space
+is nontrivial. The continuous transformation therefore satisfies Example 5.
+With two arguments the sum has exactly the terms ⟨h₁,x₂⟩ and ⟨x₁,h₂⟩.

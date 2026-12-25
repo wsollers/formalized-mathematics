@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Example 5(a)
-(printed pp. 1–66, PDF 18:1–83:31). The next passage begins at PDF 83:32.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1, §10.3.2 and §10.3.3 through Example 5(b)
+(printed pp. 1–66, PDF 18:1–83:33). The next passage begins at PDF 83:34.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -39,8 +39,8 @@ Unreviewed material is outside the current counts.
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
-| §10.3.3 Some examples through Example 5(a) | 80–83 | 11 | 0 | 0 | 11 |
-| Cumulative | 18–83 | 701 | 16 | 32 | 749 |
+| §10.3.3 Some examples through Example 5(b) | 80–83 | 12 | 0 | 0 | 12 |
+| Cumulative | 18–83 | 702 | 16 | 32 | 750 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -677,6 +677,9 @@ increment give the differential, and the rest after cancellation are o(h).
 
 [NumericalProductRule](Chapter10/NumericalProductRule.lean) applies
 Example 5 to the functional multiplying n real numbers.
+
+[InnerProductDifferential](Chapter10/InnerProductDifferential.lean) applies
+Example 5 to the inner product of two vectors in Euclidean three-space.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
