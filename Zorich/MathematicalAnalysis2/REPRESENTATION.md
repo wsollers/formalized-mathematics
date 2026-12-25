@@ -1788,3 +1788,11 @@ PDF 81:22–24. Multiplication by a real scalar a is the continuous linear
 map a times the identity. By Example 2 its differential is that same map.
 Attaching the displacements as in the preceding remark sends h at x to ah
 at ax, also when a = 0.
+
+PDF 81:25–29. The printed `f′ : X → Y` is ill-typed in the asserted equality
+`f′(x) = f`. By PDF 79:16–23 the codomain is the space of continuous linear
+maps from X to Y. The restatement refers explicitly to Example 2, so it inherits
+continuity. Pointwise uniqueness identifies the derivative mapping with f
+at every point. Conversely, differentiability at every point implies continuity
+by PDF 79:24–26, so linearity alone cannot suffice. The discontinuous linear
+map of PDF 74:3–6 illustrates the obstruction.
