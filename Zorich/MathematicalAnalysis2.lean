@@ -184,3 +184,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SpatialAngularVelocity
 import Zorich.MathematicalAnalysis2.Chapter10.PartialMapping
 import Zorich.MathematicalAnalysis2.Chapter10.PartialDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.SumOfPartialDifferentials
+import Zorich.MathematicalAnalysis2.Chapter10.PartialDerivativesWithoutDifferentiability

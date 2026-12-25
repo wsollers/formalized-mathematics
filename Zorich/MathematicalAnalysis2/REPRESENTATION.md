@@ -2075,3 +2075,11 @@ Uniqueness identifies the partial differential with the axis restriction
 Example 9 of §10.2. The input h and its components are displacements
 under the tangent space identifications of PDF 81:7–15. The proof
 requires only differentiability at a.
+
+PDF 88:36–38. Reproduce the numerical example directly in two real
+variables. Let f vanish on both coordinate axes and equal one elsewhere.
+Each partial mapping at the origin is constant, so Example 1 gives zero
+as each partial differential. Along (t,t) for nonzero t the function is
+one. Continuity at the origin would give zero as a second limit along
+that same diagonal. By PDF 79:24–26 this discontinuity rules out
+differentiability. Only results proved in this volume are used.

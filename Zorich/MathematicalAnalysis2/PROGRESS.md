@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.3 and §10.3.4 through Proposition 3
-(printed pp. 1–71, PDF 18:1–88:35). The next passage begins at PDF 88:36.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4
+(printed pp. 1–71, PDF 18:1–88:38). The next passage begins at PDF 88:39.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -40,8 +40,8 @@ Unreviewed material is outside the current counts.
 | §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
-| §10.3.4 The partial derivatives of a mapping through Proposition 3 | 87–88 | 9 | 0 | 0 | 9 |
-| Cumulative | 18–88 | 741 | 16 | 34 | 791 |
+| §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
+| Cumulative | 18–88 | 742 | 16 | 34 | 792 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -786,6 +786,10 @@ of the partial derivative with the map of attached tangent spaces.
 [SumOfPartialDifferentials](Chapter10/SumOfPartialDifferentials.lean)
 proves Proposition 3 and (10.45) by restricting (10.31) to each axis and
 applying (10.22) to the total differential.
+
+[PartialDerivativesWithoutDifferentiability](Chapter10/PartialDerivativesWithoutDifferentiability.lean)
+completes §10.3.4 by proving that partial derivatives at a point do not
+suffice for differentiability.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
