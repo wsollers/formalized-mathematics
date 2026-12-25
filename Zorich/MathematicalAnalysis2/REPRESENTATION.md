@@ -1726,3 +1726,11 @@ witness is the absolute value function. Use tolerance 1/2 in the remainder
 estimate and a small positive h. Adding the two equations (10.31) for h and
 −h eliminates the linear terms. The two remainders must sum to 2h, although
 each has magnitude at most h/2.
+
+PDF 79:30–40. The remark rewrites Definition 1 at a fixed base point a. Its
+display uses L(x) while x tends to a. We read this as the single operator at a
+from Definition 1. Allowing an arbitrary operator depending on x would change
+that condition. The points in A and B have differences in X and Y respectively.
+Translating by a identifies nonzero increments with points different from a.
+Both substitutions preserve the little-o estimate. The resulting equivalence
+explains the convention in the last three lines about later vector notation.

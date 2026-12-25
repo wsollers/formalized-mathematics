@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2 and §10.3.1 through the converse counterexample
-(printed pp. 1–62, PDF 18:1–79:28). The next passage begins at PDF 79:29.
+The source pass covers Chapter 9, §10.1, §10.2 and §10.3.1
+(printed pp. 1–62, PDF 18:1–79:40). The next passage begins at PDF 79:41.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -37,8 +37,8 @@ Unreviewed material is outside the current counts.
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
 | §10.2.4 Problems and exercises | 77 | 15 | 1 | 1 | 17 |
-| §10.3.1 Mappings differentiable at a point through the converse counterexample | 78–79 | 12 | 0 | 0 | 12 |
-| Cumulative | 18–79 | 686 | 16 | 32 | 734 |
+| §10.3.1 Mappings differentiable at a point | 78–79 | 13 | 0 | 0 | 13 |
+| Cumulative | 18–79 | 687 | 16 | 32 | 735 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -623,6 +623,9 @@ from the increment formula and continuity of its linear part.
 
 [AbsoluteValueDifferential](Chapter10/AbsoluteValueDifferential.lean) shows directly
 that the continuous function |x| fails Definition 1 at zero.
+
+[AffineDifferential](Chapter10/AffineDifferential.lean) verifies the remark ending
+§10.3.1 by translating the affine expansion into vector coordinates and back.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
