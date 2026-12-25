@@ -24,7 +24,9 @@ private theorem graphUpperBound {f : ℝ → ℝ} (closed : ClosedGraph f)
     · simp [orient,before.not_gt,before]
     simp [orient,after]
   have regularOrient : Continuous orient := by
-    by_cases order : x < y <;> simp [orient,order]
+    by_cases order : x < y
+    · simpa only [orient,if_pos order] using (continuous_id : Continuous (@id ℝ))
+    simpa only [orient,if_neg order] using (continuous_neg : Continuous (Neg.neg : ℝ → ℝ))
   have oneToOne : Injective orient := by
     intro a b equal
     by_cases order : x < y <;> simpa [orient,order] using equal
