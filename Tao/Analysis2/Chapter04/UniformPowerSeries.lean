@@ -14,13 +14,6 @@ open scoped ENNReal Classical
 
 variable {a x r : ℝ} {c : ℕ → ℝ}
 
-theorem p080_l49 (hx : x ∈ convergenceInterval a c) :
-    SumsTo (terms a c x) (PowerSeriesSum a c x) := by
-  have h := (proposition_7_2_9 (theorem_4_1_6_b hx)).choose
-  exact orderedPowerSeriesSum h
-
-abbrev OrderedSumInsideRadius := @p080_l49
-
 theorem p080_l46 (a : ℝ) (c : ℕ → ℝ) :
     0 < Radius c ↔ ∃ x ≠ a, SeriesConverges (terms a c x) := by
   constructor

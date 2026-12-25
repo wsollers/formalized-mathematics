@@ -1028,8 +1028,15 @@ Chapter 3's series notation with term one corresponding to index zero.
 when these sums converge. Uniqueness makes the selection independent
 of the convergence witness. This also covers conditionally convergent
 endpoints. The value zero assigned in the divergent case serves only
-to define a function on the whole real line. An actual sum is
-proved on the open interval. The M-test compares with the absolute
+to define a function on the whole real line.
+
+For a point inside the radius, Theorem 4.1.6(b) gives convergence
+of the series of absolute values. The triangle inequality bounds
+each finite tail in absolute value by the corresponding sum of
+absolute values. This transfers the Cauchy condition to the original
+partial sums. Completeness of the reals then supplies the limit.
+
+The M-test compares with the absolute
 series at the right endpoint of each smaller closed interval. For
 0 ≤ r < s the bound
 

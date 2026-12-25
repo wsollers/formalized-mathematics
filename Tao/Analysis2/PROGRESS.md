@@ -315,7 +315,10 @@ root test locally by geometric comparison.
 The sum function in Theorem 4.1.6 (`p080_l47`) now selects the
 limit of the ordered partial sums defined in this volume.
 Uniqueness identifies it with every established sum, including
-at convergent boundary points.
+at convergent boundary points. For existence throughout the
+open interval (`p080_l49`), the Cauchy condition passes from
+the series of absolute values to the original series. Example
+1.4.11 then gives a limit.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
