@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 5(a)
-(printed pp. 1–72, PDF 18:1–89:29). The next passage begins at PDF 89:30.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3.1–§10.3.4 and §10.3.5 through Exercise 5(b)
+(printed pp. 1–72, PDF 18:1–89:43). The next passage begins at PDF 89:44.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -41,8 +41,8 @@ Unreviewed material is outside the current counts.
 | §10.3.2 The general rules for differentiation | 79–80 | 3 | 0 | 0 | 3 |
 | §10.3.3 Some examples | 80–87 | 42 | 0 | 2 | 44 |
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
-| §10.3.5 Problems and exercises through Exercise 5(a) | 88–89 | 21 | 0 | 3 | 24 |
-| Cumulative | 18–89 | 763 | 16 | 37 | 816 |
+| §10.3.5 Problems and exercises through Exercise 5(b) | 88–89 | 22 | 0 | 3 | 25 |
+| Cumulative | 18–89 | 764 | 16 | 37 | 817 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -843,6 +843,10 @@ algebra laws for the cross product on oriented Euclidean three-space.
 [SkewMatrixLieAlgebra](Chapter10/SkewMatrixLieAlgebra.lean)
 establishes the Lie algebra laws of Exercise 5(a) for the matrix
 commutator.
+
+[AngularLieIsomorphism](Chapter10/AngularLieIsomorphism.lean)
+proves that the linear correspondence in Exercise 5(b) preserves
+the two Lie brackets.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

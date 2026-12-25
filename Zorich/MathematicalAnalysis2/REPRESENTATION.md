@@ -2209,3 +2209,10 @@ products and hence sends AB − BA to BA − AB. Distributivity gives
 linearity in each argument. Exchanging the arguments changes the
 sign. Expanding the Jacobi sum cancels the ordered triple products
 in pairs.
+
+PDF 89:30–43. Use the linear equivalence of Example 8. The inverse
+fills in the displayed matrix with the given signs. Read the (3,2),
+(1,3) and (2,1) entries of the commutator of two such matrices and
+expand. They give the three coordinates of the cross product in the
+specified order. Reconstruction applies this calculation to every
+pair of real skew-symmetric matrices of size three.
