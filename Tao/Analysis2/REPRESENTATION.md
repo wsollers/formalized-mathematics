@@ -1281,9 +1281,13 @@ in the original interval and hence in E. Part (e) supplies a convergent
 expansion on that neighborhood, giving real analyticity at b.
 
 The flat function cited by Remarks 4.2.9 and 4.2.11 uses the usual
-real exponential. The proof of Exercise 4.5.4 uses the derivative
-rule for a polynomial in 1/x times the flat function, then inducts
-on the order. Every derivative vanishes at zero. The Taylor series
+real exponential. In Exercise 4.5.4 differentiate the product of the flat function
+and p(1/x). On the negative half-line this is locally zero.
+On the positive half-line the product and chain rules replace p
+by X²(p−p′). At zero the difference quotient has polynomial factor
+p(X)X, and exponential decay gives limit zero. Induction from the
+constant polynomial one shows that every derivative has this form
+and vanishes at zero. The Taylor series
 there is identically zero, so it fails to represent the function on
 any neighborhood.
 
