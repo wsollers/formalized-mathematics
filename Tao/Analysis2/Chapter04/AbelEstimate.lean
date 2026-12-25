@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.SummationByParts
+import Tao.Analysis2.Chapter04.UniformPowerSeries
 import Tao.Analysis1.Chapter08.Families
 
 /-! Abel's theorem (PDF 87–89). Normalize at one and bound the remainder by

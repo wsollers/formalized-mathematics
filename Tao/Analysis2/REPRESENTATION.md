@@ -1304,9 +1304,22 @@ Subtracting the first partial sum, which tends to L, gives
 convergence of the second series to M = AB − a₀b₀ − L. The
 equivalent equation L = AB − a₀b₀ − M keeps the first sum on
 the left as in the printed formula.
-The comparison with integration by parts takes limits of the Volume I
-finite-interval identity with explicit integrability and convergence
-hypotheses. The endpoint proof keeps the original order of the series,
+In Remark 4.3.3, F and G denote the printed functions, and f and g
+their respective derivatives. Work on [0,x] for x > 0 with relative
+derivatives, including at the endpoints. Requiring a punctured-domain
+limit point on [0,0] would make the hypotheses impossible, so treat
+that cutoff separately using zero Riemann area.
+
+The finite formula needs no continuity assumption on f or g. For
+bounded Riemann integrable factors use lower and upper steps whose
+area difference is arbitrarily small. Clip one lower step at the
+negative of its absolute bound. The two approximation errors then
+control the product error, giving integrability of Fg. Compare each
+lower and upper step for (FG)′ with the increment of FG by the mean
+value theorem on each open cell. The product rule and linearity now
+give the area of Fg as the boundary difference minus the area of fG.
+Take limits of the boundary term and the given integral as x tends
+to infinity. The endpoint proof keeps the original order of the series,
 so it also applies to conditionally convergent boundary values. Signed
 rescaling by R or −R implements the two endpoint substitutions.
 For the normalized series the partial-sum discrepancies tend to zero.
