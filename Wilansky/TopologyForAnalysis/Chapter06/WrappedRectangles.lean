@@ -15,7 +15,7 @@ private theorem wrapFiber (s t : Icc (0:ℝ) 1) (equal : wrap s = wrap t) :
       (same : wrap x = wrap y) : x = y := by
     have matched : (⟨x.val,x.property.1,left⟩ : Ico (0:ℝ) 1) = ⟨y.val,y.property.1,right⟩ :=
       wrapHalfBijective.1 same
-    exact Subtype.ext (congrArg Subtype.val matched)
+    exact Subtype.ext (congrArg (Subtype.val : Ico (0:ℝ) 1 → ℝ) matched)
   let zero : Icc (0:ℝ) 1 := ⟨0,le_rfl,zero_le_one⟩
   rcases s.property.2.eq_or_lt with last | before
   · rcases t.property.2.eq_or_lt with other | earlier
@@ -63,8 +63,8 @@ private theorem identifyHorizontal {R : Strip → Strip → Prop}
     Quot.mk R (x,y) = Quot.mk R (x',y) := by
   rcases same with rfl | pair | pair
   · rfl
-  · exact Quot.sound (allows _ _ ⟨pair.1,pair.2,rfl⟩)
-  exact (Quot.sound (allows _ _ ⟨pair.1,pair.2,rfl⟩)).symm
+  · exact Quot.sound (allows (x,y) (x',y) ⟨pair.1,pair.2,rfl⟩)
+  exact (Quot.sound (allows (x',y) (x,y) ⟨pair.1,pair.2,rfl⟩)).symm
 
 theorem p126_l10 : ∃ f : Cylinder → (ℝ × ℝ) × ℝ, IsEmbedding f := by
   obtain ⟨turn,regular,_,ends,fibers⟩ := circleCoordinate 3 (by norm_num)
@@ -74,8 +74,9 @@ theorem p126_l10 : ∃ f : Cylinder → (ℝ × ℝ) × ℝ, IsEmbedding f := by
     simp only [position,ends _ _ related.1 related.2.1,same]
   have varies : Continuous (fun p : Strip => (turn p.1 : ℂ)) :=
     continuous_subtype_val.comp (regular.comp continuous_fst)
-  have cont : Continuous position := (varies.re.prodMk varies.im).prodMk
-    (continuous_subtype_val.comp continuous_snd)
+  have cont : Continuous position :=
+    ((Complex.continuous_re.comp varies).prodMk (Complex.continuous_im.comp varies)).prodMk
+      (continuous_subtype_val.comp continuous_snd)
   refine ⟨Quot.lift position respects,((continuous_quot_lift respects cont).isClosedEmbedding ?_).isEmbedding⟩
   intro a b
   induction a using Quot.ind with | mk a =>
@@ -116,8 +117,8 @@ theorem problem_6_5_104 : Nonempty (TorusRectangle ≃ₜ Circle × Circle) := b
       (fibers _ _ (congrArg Prod.fst same))).trans ?_
     rcases levels _ _ (congrArg Prod.snd same) with equal | pair | pair
     · exact congrArg (fun y => Quot.mk R (b.1,y)) equal
-    · exact Quot.sound (Or.inr ⟨pair.1,pair.2,rfl⟩)
-    exact (Quot.sound (Or.inr ⟨pair.1,pair.2,rfl⟩)).symm
+    · exact Quot.sound (show R (b.1,a.2) b from Or.inr ⟨pair.1,pair.2,rfl⟩)
+    exact (Quot.sound (show R b (b.1,a.2) from Or.inr ⟨pair.1,pair.2,rfl⟩)).symm
   exact ⟨(problem_6_5_5 (theorem_6_5_3 continuous hits) injective).homeomorph f⟩
 abbrev RectangleTorusIsCircleProduct := problem_6_5_104
 
