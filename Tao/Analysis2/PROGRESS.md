@@ -390,6 +390,8 @@ identically zero. The coefficient identity in Corollary 4.2.10
 at the center to the corresponding monomial as in Exercise 4.2.4.
 Substitution of those coefficients (`corollary_4_2_10`) gives
 Taylor’s formula throughout the original interval.
+Corollary 4.2.12 (`corollary_4_2_12`) cancels the shared
+nonzero factorial to prove uniqueness at a fixed center.
 
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places

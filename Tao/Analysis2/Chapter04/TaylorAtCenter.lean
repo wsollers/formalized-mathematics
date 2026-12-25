@@ -9,7 +9,7 @@ namespace Tao.Analysis2.Chapter04
 
 open Filter
 
-variable {a r : ℝ} {c : ℕ → ℝ} {E : Set ℝ} {f : ℝ → ℝ}
+variable {a r s : ℝ} {c d : ℕ → ℝ} {E : Set ℝ} {f : ℝ → ℝ}
 
 theorem Expansion.atCenter (h : Expansion E f a r c) : f a = c 0 := by
   have inside : a ∈ centered a r := memCentered.mpr (by simpa using h.1)
@@ -53,6 +53,20 @@ theorem corollary_4_2_10 (h : Expansion E f a r c) :
 abbrev TaylorFormula := @corollary_4_2_10
 abbrev exercise_4_2_4 := @corollary_4_2_10
 abbrev VerifyTaylorFormula := @exercise_4_2_4
+
+/-- Corollary 4.2.12 (PDF 84). The center is common, but the
+two radii can differ. Identify both products with the same derivative. -/
+theorem corollary_4_2_12
+    (first : Expansion E f a r c) (second : Expansion E f a s d) :
+    ∀ n, c n = d n := by
+  intro n
+  have equalProducts : n.factorial * c n = n.factorial * d n := calc
+    _ = DerivativeOn E f n a := (corollary_4_2_10_coeff first n).symm
+    _ = _ := corollary_4_2_10_coeff second n
+  have nonzero : (n.factorial : ℝ) ≠ 0 := by exact_mod_cast Nat.factorial_ne_zero n
+  exact mul_left_cancel₀ nonzero equalProducts
+
+abbrev UniqueExpansionAtCenter := @corollary_4_2_12
 
 end
 
