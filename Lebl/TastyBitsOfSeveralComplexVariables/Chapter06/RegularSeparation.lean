@@ -221,4 +221,28 @@ theorem p194_l03 {n : ℕ} {U X : Set (Space n)}
     (sub ⟨a.2.1 (incl r),subset_closure ⟨r,h⟩⟩).2
 abbrev GlobalIrreducibilityCriterion := @p194_l03
 
+/-- Page 194, lines 3–6, with the no-separation convention of Exercise
+6.7.3. The empty variety has no splitting into incomparable analytic
+sets, and its regular locus has no separation. -/
+theorem p194_l03_preconnected {n : ℕ} {U X : Set (Space n)}
+    (analytic : Subvariety U X) :
+    ¬ GloballyReducible U X ↔ IsPreconnected (Reg X) := by
+  rcases X.eq_empty_or_nonempty with empty | inhabited
+  · have regularEmpty : Reg X = ∅ := by
+      apply eq_empty_iff_forall_notMem.mpr
+      rintro point ⟨_,chart⟩
+      exact Set.notMem_empty point (empty.subset chart.1)
+    have irreducible : ¬ GloballyReducible U X := by
+      rintro ⟨_,Y,Z,_,_,cover,incomparable,_⟩
+      apply incomparable
+      intro point member
+      have inX := cover.symm.subset (Or.inl member)
+      exact (Set.notMem_empty point (empty.subset inX)).elim
+    rw [regularEmpty]
+    exact iff_of_true irreducible isPreconnected_empty
+  have regularInhabited := (lemma_6_5_10_nonempty analytic inhabited).1
+  exact (p194_l03 analytic inhabited).trans
+    ⟨IsConnected.isPreconnected,fun noSeparation => ⟨regularInhabited,noSeparation⟩⟩
+abbrev IrreducibleIffRegularPreconnected := @p194_l03_preconnected
+
 end Lebl.TastyBitsOfSeveralComplexVariables.Chapter06

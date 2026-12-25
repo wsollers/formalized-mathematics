@@ -1011,8 +1011,11 @@ Declarations use `Lebl.TastyBitsOfSeveralComplexVariables.Chapter02`.
   hypersurfaces and the `IsConnected` formulation for nonempty
   hypersurfaces. The empty set admits no splitting and its regular
   locus is empty, so the distinction matters.
-- The general criterion on p. 194 uses `GloballyReducible U X` and
-  `IsConnected (Reg X)` for nonempty X. Local dimensions may vary.
+- On p. 194 the absence of a global splitting is equivalent to
+  `IsPreconnected (Reg X)` for every analytic X, including the
+  empty subvariety. For nonempty X the regular locus is nonempty
+  and satisfies `IsConnected (Reg X)` exactly when X is irreducible.
+  Local dimensions may vary.
   In `pureEnvelopeOfGerm` the independent choices of coordinate
   roots give containment. Equality on a selected piece is a later
   consequence of germ irreducibility and propagation. For each open

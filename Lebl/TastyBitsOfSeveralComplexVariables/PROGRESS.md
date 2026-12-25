@@ -22,13 +22,13 @@ counts each source item once, excluding helpers and aliases.
 | Chapter03 | CR functions, §§3.1–3.4, PDF/printed 104–129 | 167 | 5 | 11 |
 | Chapter04 | The ∂̄ problem, §§4.1–4.6, PDF/printed 130–156 | 206 | 5 | 17 |
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
-| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 273 | 17 | 12 |
+| Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 274 | 17 | 12 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
 | AppendixB | Results from one complex variable, PDF/printed 204–215 | 142 | 13 | 9 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1858** | **107** | **91** |
+| **Total** | **371 of 371 exercise headings** | **1859** | **107** | **91** |
 
 ## Chapter00
 
@@ -2049,6 +2049,12 @@ complement. This forces each local component to one side. The
 relative closures of the sides are finite analytic unions locally.
 Together they would give a global splitting. The opposite implication
 is the previously proved general direction of Exercise 6.7.3.
+
+The no-separation formulation on p. 194 (`p194_l03_preconnected`)
+extends the criterion to every subvariety. If the variety is empty,
+each member of any decomposition is empty and its regular locus
+admits no separation. Otherwise Lemma 6.5.10 gives a regular point,
+so the stronger connectedness result `p194_l03` applies.
 
 The [local parametrization theorem](Chapter06/LocalParametrization.lean)
 on p. 194 (`theorem_6_7_4_corrected`) has a supplied proof in every
