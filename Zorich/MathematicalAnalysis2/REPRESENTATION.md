@@ -1659,3 +1659,10 @@ norm at most one, attained on the second unit vector. In the basis `(e₁, 2e₂
 the first row is `(0,2)`. Hence the maximum row length is at least two.
 The original statement is retained as `matrixNormEstimates` with the finite
 operator norm represented by its real value, as justified by PDF 70:19–21.
+
+PDF 77:28–37, correction. In an orthonormal basis the i-th row represents A* eᵢ.
+Applying A to this row and reading the i-th coordinate gives its squared length.
+Formula (10.27) then bounds the row length by the operator norm. For a unit input,
+(10.16) bounds the square of each output coordinate by the corresponding squared
+row length. Sum and apply (10.26). Finally, summing the squared row bounds gives
+the last estimate. Positive dimension is implicit in the printed maximum.

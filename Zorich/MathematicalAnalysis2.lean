@@ -134,3 +134,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.EuclideanOperators
 import Zorich.MathematicalAnalysis2.Chapter10.LargestEigenvalue
 import Zorich.MathematicalAnalysis2.Chapter10.InverseEigenvalue
 import Zorich.MathematicalAnalysis2.Chapter10.MatrixNormEstimates
+import Zorich.MathematicalAnalysis2.Chapter10.OrthonormalMatrixBounds

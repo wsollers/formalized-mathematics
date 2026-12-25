@@ -36,8 +36,8 @@ Unreviewed material is outside the current counts.
 | §10.2.1 Definitions and examples | 66–68 | 22 | 1 | 0 | 23 |
 | §10.2.2 The norm of a transformation | 68–72 | 29 | 1 | 4 | 34 |
 | §10.2.3 The space of continuous transformations | 73–76 | 14 | 0 | 0 | 14 |
-| §10.2.4 Problems and exercises through Exercise 4(d) | 77 | 10 | 1 | 1 | 12 |
-| Cumulative | 18–77 | 669 | 16 | 32 | 717 |
+| §10.2.4 Problems and exercises through Exercise 4(d) | 77 | 11 | 1 | 1 | 13 |
+| Cumulative | 18–77 | 670 | 16 | 32 | 718 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -593,7 +593,10 @@ eigenvectors through the inverse and applying the norm formula of part (b).
 [MatrixNormEstimates](Chapter10/MatrixNormEstimates.lean) records the printed chain
 of Exercise 4(d) as `matrixNormEstimates`. The first inequality fails in a scaled
 basis (`exercise_10_2_4_d_obstruction`), so `exercise_10_2_4_d` remains open.
-The version with an orthonormal basis requires a separate proof.
+The corrected hypothesis is stated separately.
+
+[OrthonormalMatrixBounds](Chapter10/OrthonormalMatrixBounds.lean) proves all three
+bounds for an orthonormal basis (`exercise_10_2_4_d_corrected`).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
