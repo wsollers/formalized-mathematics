@@ -347,6 +347,7 @@ import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Examples
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Runge
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.MergelyanKernel
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.MergelyanSmoothing
+import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Mergelyan
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Reflection
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixB.Products
 import Lebl.TastyBitsOfSeveralComplexVariables.AppendixC.Charts

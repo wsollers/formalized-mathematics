@@ -3,9 +3,9 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 378 modules and the book aggregate is
+The build target for all 379 modules and the book aggregate is
 `lake build Lebl.TastyBitsOfSeveralComplexVariables`. The
-[issue register](coverage/issues.json) tracks the 87 source records
+[issue register](coverage/issues.json) tracks the 86 source records
 that remain open.
 
 ## Source inventory
@@ -14,8 +14,8 @@ Implemented entries contain an authored definition or proof. Referenced
 entries reuse an existing result. The [manifest](coverage/manifest.json)
 counts each source item once. Separately tracked supporting results,
 including the two estimates for Theorem B.31, count as implemented
-entries while the full source statement remains open. Routine helper
-lemmas and aliases have no separate entries.
+entries in their own right. Routine helper lemmas and aliases have
+no separate entries.
 
 | Unit | Reviewed scope | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|
@@ -27,11 +27,11 @@ lemmas and aliases have no separate entries.
 | Chapter05 | Integral kernels, §§5.1–5.3, PDF/printed 157–166 | 122 | 2 | 0 |
 | Chapter06 | Complex analytic varieties, §§6.1–6.8, PDF/printed 167–202 | 279 | 17 | 10 |
 | AppendixA | Basic notation and terminology, PDF/printed 203 | 3 | 11 | 0 |
-| AppendixB | Results from one complex variable, PDF/printed 204–215 | 146 | 13 | 7 |
+| AppendixB | Results from one complex variable, PDF/printed 204–215 | 147 | 13 | 6 |
 | AppendixC | Differential forms and Stokes, PDF/printed 216–224 | 135 | 3 | 15 |
 | AppendixD | Algebra, PDF/printed 225–228 | 55 | 3 | 1 |
 | AppendixE | Real analysis, §§E.1–E.3, PDF/printed 229–235 | 89 | 17 | 7 |
-| **Total** | **371 of 371 exercise headings** | **1868** | **107** | **87** |
+| **Total** | **371 of 371 exercise headings** | **1869** | **107** | **86** |
 
 ## Chapter00
 
@@ -2541,9 +2541,10 @@ and vanishes at infinity. Apply the normed-space form of Liouville’s
 theorem (B.6), then multiply by b and pass to infinity to recover
 the vanishing of the class of f.
 
-Mergelyan’s theorem on p. 213 (`theorem_B_31`) remains open.
-Lebl omits the proof and explains why Runge’s theorem alone does
-not suffice. A supplied [kernel estimate](AppendixB/MergelyanKernel.lean)
+[Mergelyan’s theorem](AppendixB/Mergelyan.lean) on p. 213
+(`theorem_B_31`) has a supplied proof, including the case of empty
+interior. Lebl observes that Runge’s theorem alone does not suffice.
+A [kernel estimate](AppendixB/MergelyanKernel.lean)
 (`theorem_B_31_kernel`) handles singularities near the boundary.
 Given a disc centered at a outside K, start with the square root
 z−a of (z−a)². Move the second branch point b off K until it reaches
@@ -2562,8 +2563,24 @@ so local oscillation controls the derivative times r. On each open
 r-disc in K, differentiating the integrand in the complex center
 shows that the conjugate derivative of the average vanishes at
 the center. This puts every nonzero value within r of the complement.
-Estimating the resulting integrals uniformly and passing to polynomial
-approximants remain to be proved.
+
+Apply the integral formula on p. 133 to the smoothed function. Cover
+the support of its conjugate derivative by finitely many discs of
+radius 2r centered off K. Remove overlaps as each disc is used.
+The kernel replacement is affine in the pole, so each resulting
+integral needs only two coefficients and is holomorphic near K.
+Within distance 8r the error is controlled by a simple pole and a
+constant times 1/r. Farther away use the inverse cube estimate.
+Rescaling area by r² cancels the two factors of 1/r from the kernel
+and the derivative. The resulting uniform error tends to zero.
+
+The new holomorphic function is defined on a neighborhood U of K.
+To shrink U, join small closed discs covering the bounded part of
+its complement by paths in the complement of K to the exterior
+of a large disc. Removing this closed connected union leaves a
+neighborhood of K inside U whose spherical complement is connected.
+Apply Runge’s theorem with infinity as the only allowed pole. The
+approximants are polynomials, and the two errors add to less than ε.
 
 [Theorem B.36](AppendixB/Products.lean) on p. 214
 (`theorem_B_36`) has a supplied proof of the Weierstrass product
@@ -2599,7 +2616,7 @@ each compact set apart from finitely many terms. At each center,
 remove its term to see that the remaining sum is holomorphic there.
 The prescribed leading coefficient gives the exact pole order.
 
-Open work includes Mergelyan and the universal Koebe bound.
+The universal Koebe bound remains open.
 The Koebe sharpness example is separate.
 Five other records flag the constant-function case in B.18, ambiguous
 pole order, empty principal part, and two vanishing-weight exceptions;
