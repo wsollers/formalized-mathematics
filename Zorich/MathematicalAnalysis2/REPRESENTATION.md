@@ -2190,3 +2190,15 @@ Over ℂ let N have just one nonzero entry, −1 in position (2,1).
 It commutes with πi I. Since N² = 0, its exponential is I + N.
 The exponential of πi I is −I, so Exercise 2(b) gives the displayed
 matrix as exp(πi I + N).
+
+PDF 89:14–25. Exercise 5 describes continuity and analyticity of
+the group operation. Use joint continuity of multiplication and
+supply a manifold model for its analyticity. The preliminary wording
+here makes no separate demand on inversion. Footnote 2 refers to
+§15.2 for the precise definition.
+
+The Lie bracket uses the separate linearity tests of §10.2, followed
+by anticommutativity and the left-nested cyclic identity as printed.
+For LA₁ take an oriented orthonormal coordinate frame and apply
+Example 7 of §10.2. Expanding the coordinate products gives the sign
+change and cancellation of all terms in the Jacobi sum.
