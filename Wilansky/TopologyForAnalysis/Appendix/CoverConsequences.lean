@@ -145,7 +145,7 @@ theorem p380_l54 (spaces : ι → Type*) [∀ i, TopologicalSpace (spaces i)]
 abbrev KolmogorovProductFactors := @p380_l54
 
 theorem p383_l14 [NormalSpace X] [T0Space X] [R0Space X] : T4Space X :=
-  ⟨inferInstance,inferInstance⟩
+  inferInstance
 abbrev NormalSymmetricKolmogorovIsTFour := @p383_l14
 
 end Wilansky.TopologyForAnalysis.Appendix

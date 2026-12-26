@@ -59,7 +59,8 @@ abbrev FrechetExtremallyDisconnectedHausdorffIsDiscrete := @p360_l38
 
 theorem p361_l47 [Countable X] [CompactSpace X] [T2Space X] [ExtremallyDisconnected X] :
     Finite X :=
-  finite_univ_iff.mp ((problem_14_1_107 _ isCompact_univ).resolve_right countable_univ)
+  finite_univ_iff.mp ((problem_14_1_107 _ isCompact_univ).resolve_right
+    (fun uncountable => uncountable countable_univ))
 abbrev CountableCompactExtremallyDisconnectedHausdorffFinite := @p361_l47
 
 theorem p363_l67 {z : Beta ℕ} (outside : z ∉ range eta) : Hemicompact (AddedNaturalPoint z) := by
@@ -72,7 +73,8 @@ theorem p362_l43 {z : Beta ℕ} (outside : z ∉ range eta) :
       Pseudofinite (AddedNaturalPoint z) ∧ (∀ x : AddedNaturalPoint z, IsGδ {x}) ∧
       ¬ FirstCountableTopology (AddedNaturalPoint z) := by
   haveI := (problem_8_3_103_count z).to_subtype
-  exact ⟨inferInstance, ⟨inferInstance, problem_8_3_102 outside⟩, problem_8_3_103_b outside,
+  haveI := problem_8_3_102 outside
+  exact ⟨inferInstance, inferInstance, problem_8_3_103_b outside,
     fun x => by simpa using (Set.to_countable ({x}ᶜ : Set (AddedNaturalPoint z))).isGδ_compl,
     fun countable => problem_8_3_103_a outside (countable.nhds_generated_countable _)⟩
 abbrev PseudofiniteCountableNormalWithGDeltaPointsNotFirstCountable := @p362_l43
@@ -122,7 +124,7 @@ abbrev CountableConnectedHausdorffNotParacompact := @p371_l87
 
 theorem p382_l31 [CountablyCompactSpace X] [FirstCountableTopology X] [T2Space X] :
     T3Space X := by
-  refine ⟨inferInstance, RegularSpace.of_exists_mem_nhds_isClosed_subset ?_⟩
+  refine @T3Space.mk X _ inferInstance (RegularSpace.of_exists_mem_nhds_isClosed_subset ?_)
   intro x U near
   obtain ⟨V, small, opened, hit⟩ := mem_nhds_iff.mp near
   obtain ⟨basis, shrinks, around, refines⟩ := problem_3_1_7 (inferInstance : FirstCountableAt x)

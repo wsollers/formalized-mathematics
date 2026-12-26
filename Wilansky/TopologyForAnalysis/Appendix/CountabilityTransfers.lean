@@ -108,7 +108,8 @@ abbrev CountableClosedDiscreteSubsetsDoNotForceSeparability := p379_l14
 
 theorem p380_l74 : @IsTopologicalAddGroup ℝ ⊤ _ ∧
     @ContinuousSMul ℝ ℝ _ _ ⊤ ∧ ¬ @T0Space ℝ ⊤ :=
-  ⟨⟨⟨continuous_top⟩,⟨continuous_top⟩⟩,⟨continuous_top⟩,example_4_1_1 ℝ⟩
+  ⟨@IsTopologicalAddGroup.mk ℝ ⊤ _ ⟨continuous_top⟩ ⟨continuous_top⟩,
+    ⟨continuous_top⟩,example_4_1_1 ℝ⟩
 abbrev IndiscreteRealVectorGroupNotKolmogorov := p380_l74
 
 end Wilansky.TopologyForAnalysis.Appendix
