@@ -172,4 +172,39 @@ theorem exercise_A_1_5_b :
   exact forward.trans_ne (zero_ne_one.trans_eq reverse.symm)
 abbrev DirectedDistancesCanDiffer := @exercise_A_1_5_b -- 236:27-27
 
+/-- Supplied example for Exercise A.1.5(c). Zero distinguishes
+the two unit intervals, but the missing endpoints belong to the
+closure of the open interval. Both directed distances vanish. -/
+theorem exercise_A_1_5_c :
+    ∃ A B : NonemptyBoundedSet ℝ, A ≠ B ∧ symmetricDistance A B = 0 := by
+  have bound (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : dist 0 x ≤ 1 := by
+    rw [dist_comm, Real.dist_eq, sub_zero, abs_of_nonneg hx.1]
+    exact hx.2
+  obtain ⟨middle, left, right⟩ := exists_between (zero_lt_one : (0 : ℝ) < 1)
+  let A : NonemptyBoundedSet ℝ :=
+    ⟨Ioo 0 1, ⟨middle, left, right⟩, 0, 1, fun x hx => bound x (Ioo_subset_Icc_self hx)⟩
+  let B : NonemptyBoundedSet ℝ :=
+    ⟨Icc 0 1, ⟨0, le_rfl, zero_le_one⟩, 0, 1, bound⟩
+  refine ⟨A, B, ?_, ?_⟩
+  · intro same
+    have endpoint : (0 : ℝ) ∈ A.val := by
+      rw [same]
+      exact ⟨le_rfl, zero_le_one⟩
+    exact (lt_irrefl (0 : ℝ)) endpoint.1
+  · have zero (S T : Set ℝ) (h : ∀ x ∈ S, infDist x T = 0) : directedDistance S T = 0 := by
+      exact le_antisymm (Real.iSup_le (fun x : S => (h x.val x.property).le) le_rfl)
+        (Real.iSup_nonneg fun _ => infDist_nonneg)
+    have forward : directedDistance A.val B.val = 0 :=
+      zero _ _ fun _ hx => infDist_zero_of_mem (Ioo_subset_Icc_self hx)
+    have reverse : directedDistance B.val A.val = 0 := by
+      apply zero
+      intro x hx
+      apply infDist_zero_of_mem_closure
+      change x ∈ closure (Ioo (0 : ℝ) 1)
+      rw [closure_Ioo zero_ne_one]
+      exact hx
+    unfold symmetricDistance
+    rw [forward, reverse, max_self]
+abbrev DistinctSetsAtZeroDistance := @exercise_A_1_5_c -- 236:28-29
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
