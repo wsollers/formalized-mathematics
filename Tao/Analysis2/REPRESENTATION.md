@@ -1468,8 +1468,12 @@ At n = 0 both sides equal 1. The step from xn to xn+x multiplies
 the value by exp(x) by the addition formula. Thus exp(xn) = exp(x)ⁿ,
 which at x = 1 gives exp(n) = eⁿ. For a negative integer −(n+1),
 the reciprocal formula gives exp(−(n+1)) = 1/exp(n+1) = e⁻⁽ⁿ⁺¹⁾.
-The argument then proceeds through rational exponents before applying
-the rational approximation construction of Volume I.
+For a rational exponent q = m/n with n > 0, write e^q using
+the real power operation at the cast of q. The natural multiple
+identity gives exp(q)ⁿ = exp(m) = eᵐ. The exponent laws give
+(e^q)ⁿ = eᵐ. Both quantities are positive, so injectivity of the
+nth power on nonnegative reals gives exp(q) = e^q. This notation
+also lets us take limits along a rational approximation to x.
 
 ## §4.5 Logarithm, growth estimates and joint continuity
 

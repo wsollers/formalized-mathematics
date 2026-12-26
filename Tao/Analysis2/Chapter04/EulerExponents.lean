@@ -37,4 +37,19 @@ theorem exercise_4_5_3_integer (z : ℤ) : seriesExp z = eulerNumber ^ z := by
 
 abbrev EulerIntegerExponents := exercise_4_5_3_integer
 
+/-- For q = m/n both positive candidates have nth power eᵐ.
+The denominator n is positive, so the two candidates are equal. -/
+theorem exercise_4_5_3_rational (q : ℚ) :
+    seriesExp q = eulerNumber ^ (q:ℝ) := by
+  have numerator : (q:ℝ) * q.den = q.num := by exact_mod_cast Rat.mul_den_eq_num q
+  have positive : 0 < eulerNumber ^ (q:ℝ) := Real.rpow_pos_of_pos eulerPositive _
+  apply (pow_left_inj₀ (seriesExpPositive _).le positive.le q.den_pos.ne').mp
+  calc
+    seriesExp q ^ q.den = seriesExp ((q:ℝ) * q.den) := (expNaturalMultiple _ _).symm
+    _ = eulerNumber ^ q.num := by rw [numerator, exercise_4_5_3_integer]
+    _ = eulerNumber ^ ((q:ℝ) * q.den) := by rw [numerator, Real.rpow_intCast]
+    _ = (eulerNumber ^ (q:ℝ)) ^ q.den := Real.rpow_mul_natCast eulerPositive.le _ _
+
+abbrev EulerRationalExponents := exercise_4_5_3_rational
+
 end Tao.Analysis2.Chapter04
