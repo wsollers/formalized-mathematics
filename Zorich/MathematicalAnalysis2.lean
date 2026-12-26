@@ -223,3 +223,6 @@ import Zorich.MathematicalAnalysis2.Chapter10.NumericalPartialDerivatives
 import Zorich.MathematicalAnalysis2.Chapter10.TangentComparison
 import Zorich.MathematicalAnalysis2.Chapter10.CompactLipschitz
 import Zorich.MathematicalAnalysis2.Chapter10.UniformRemainder
+import Zorich.MathematicalAnalysis2.Chapter10.SuccessiveIncrements
+import Zorich.MathematicalAnalysis2.Chapter10.PartialRemainder
+import Zorich.MathematicalAnalysis2.Chapter10.SufficientDifferentiability

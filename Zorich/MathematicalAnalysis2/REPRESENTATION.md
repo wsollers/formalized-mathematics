@@ -2428,3 +2428,23 @@ Use the corollary on the segment with A = D(x). For 0 < t < 1
 the point x + th belongs to E by convexity and is at distance
 t‖h‖ ≤ ‖h‖ < δ from x. Each difference of derivatives therefore
 has norm bounded by ω(δ), giving (10.56).
+
+PDF 95:22–96:8. The fields Dᵢ represent the derivatives of the
+partial mappings on U in the sense of Definition 4. Only values
+on U matter. The set U is a neighborhood of x and need not itself
+be open. Continuity in the transformation norm is assumed at x only.
+
+The proof gives the finite version of the two-variable calculation.
+Add the components of h in descending order, so in two variables
+the intermediate point is (x₁,x₂ + h₂). The candidate L applies
+each Dᵢ(x) to its component and sums the results. The difference
+f(x + h) − f(x) − Lh telescopes into separate errors. Changing
+the base point within a coordinate line leaves its partial mapping
+unchanged. On each step apply the restricted corollary with Dᵢ(x)
+as the fixed linear part. The sum of the bounds gives (10.57).
+
+The base of each step approaches x and its length is at most ‖h‖.
+For all sufficiently small h the finitely many steps lie in U and
+each partial derivative difference has norm at most ε/(m+1) on
+its entire step. Thus (10.57) bounds the error by ε‖h‖. This also
+covers the empty product. Equation (10.31) now holds with L.
