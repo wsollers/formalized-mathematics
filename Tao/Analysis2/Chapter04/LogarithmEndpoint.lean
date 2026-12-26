@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.LogarithmPowerSeries
-import Tao.Analysis1.Chapter07.Alternating
 
 /-! Example 4.5.7, Exercise 4.5.6 (PDF 94–95). Use Abel's theorem
 after the alternating test, then translate and scale the expansion at one. -/
@@ -8,17 +7,22 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Set Filter Topology
 
-theorem example_4_5_7 : SumsTo (fun n : ℕ => (-1:ℝ)^n / ((n:ℝ)+1)) (seriesLog 2) := by
-  obtain ⟨L,hL⟩ := p094_l23
-  haveI := right_nhdsWithin_Ioo_neBot (show (0:ℝ) < 2 by norm_num)
-  have he := tendsto_nhds_unique (p094_l28 hL)
-    ((p093_l35.1.continuousAt (Ioi_mem_nhds (show (0:ℝ) < 2 by norm_num))).continuousWithinAt
-      (s := Ioo 0 2))
-  have hs := (DropPrefixLimit _ 1 _).mp hL
-  rw [he] at hs
-  simpa [Prefix,definition_7_2_2_prefix,logCoefficients,Nat.add_comm 1,pow_succ] using hs
+theorem example_4_5_7 :
+    NumericalSeriesSumsTo (fun n : ℕ => (-1 : ℝ)^n / ((n : ℝ) + 1)) (seriesLog 2) := by
+  obtain ⟨L, converges⟩ := p094_l23
+  have positive : (0 : ℝ) < 2 := by norm_num
+  haveI := right_nhdsWithin_Ioo_neBot positive
+  have value : L = seriesLog 2 := tendsto_nhds_unique (p094_l28 converges)
+    ((p093_l35.1.continuousAt (Ioi_mem_nhds positive)).continuousWithinAt (s := Ioo 0 2))
+  rw [← value]
+  have constant : logCoefficients 0 = 0 := by simp [logCoefficients]
+  have coefficient (n : ℕ) : logCoefficients (n+1) = (-1 : ℝ)^n / ((n : ℝ)+1) := by
+    simp [logCoefficients, pow_succ]
+  apply (converges.comp (tendsto_add_atTop_nat 1)).congr'
+  filter_upwards with n
+  simp only [Function.comp_apply, Finset.sum_range_succ', coefficient, constant, add_zero]
 
 abbrev AlternatingHarmonicByAbel := example_4_5_7
 

@@ -1566,7 +1566,10 @@ Multiplying each coefficient by 1^n preserves this sum. The right
 endpoint form of Abel’s theorem with center 1 and radius 1 gives
 the limit L of the power series as x approaches 2 from (0,2).
 On this interval the power series equals log x, so the left limit
-of the logarithm at 2 is also L.
+of the logarithm at 2 is also L. The logarithm is continuous at
+2, so uniqueness of the limit gives L = log 2. The partial sum
+of the first N+1 coefficients equals the sum of the first N
+terms of 1 − 1/2 + 1/3 − ⋯ since the constant coefficient is zero.
 
 For the growth result a unit-step ratio bound is iterated from an
 entire unit interval. This controls every sufficiently large real
