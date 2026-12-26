@@ -36,7 +36,7 @@ theorem etaEmbedding [T35Space X] : IsEmbedding (eta (X := X)) :=
   theorem_8_2_1.codRestrict _ _
 theorem etaDense : DenseRange (eta (X := X)) := by
   intro z
-  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,image_range]
+  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,← range_comp]
   exact z.property
 
 theorem p166_l56 [T35Space X] : CompactSpace (Beta X) ∧ T2Space (Beta X) ∧
@@ -66,9 +66,9 @@ abbrev SecondDualRespectsEvaluation := @p167_l44
 
 theorem p167_l31 [CompactSpace Y] [T2Space Y] (g : C(X,Y)) (z : Beta X) :
     SecondDualMap g z.val ∈ EvaluationImage Y := by
-  apply closure_minimal (s := EvaluationImage X)
-    (t := SecondDualMap g ⁻¹' EvaluationImage Y) _ ((isCompact_range evaluationContinuous).isClosed
-      .preimage (SecondDualMap g).continuous) z.property
+  have closed : IsClosed (EvaluationImage Y) := (isCompact_range evaluationContinuous).isClosed
+  refine closure_minimal (s := EvaluationImage X) ?_
+    (closed.preimage (SecondDualMap g).continuous) z.property
   rintro _ ⟨x,rfl⟩
   exact mem_range_self (g x)
 abbrev SecondDualLandsInCompactTargetImage := @p167_l31
