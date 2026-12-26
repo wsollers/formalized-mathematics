@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.EulerNumber
+import Tao.Analysis2.Chapter04.EulerExponents
 import Tao.Analysis1.Chapter06.RealPowers
 
 /-! Proposition 4.5.4 and Exercise 4.5.3 (PDF 93–95).
@@ -13,18 +14,6 @@ open Filter Topology Tao.Analysis1.Chapter05 Tao.Analysis1.Chapter06
 theorem p093_l27 : 1 < eulerNumber := exercise_4_5_1_positive zero_lt_one
 
 abbrev EulerNumberGreaterThanOne := p093_l27
-
-theorem expNaturalMultiple (x : ℝ) (n : ℕ) :
-    seriesExp (x * n) = seriesExp x ^ n := by
-  induction n with
-  | zero => simp [seriesExpZero]
-  | succ n ih =>
-    rw [Nat.cast_succ,mul_add,mul_one,theorem_4_5_2_d,ih,pow_succ]
-
-theorem exercise_4_5_3_natural (n : ℕ) : seriesExp n = eulerNumber ^ n := by
-  simpa only [one_mul,eulerNumber,definition_4_5_3] using expNaturalMultiple 1 n
-
-abbrev EulerNaturalExponents := exercise_4_5_3_natural
 
 theorem exercise_4_5_3_integer (z : ℤ) : seriesExp z = eulerNumber ^ z := by
   cases z with

@@ -1461,9 +1461,14 @@ k! divides n! for k ≤ n. If the resulting integer is u, then the
 scaled tail for n ≥ 3 gives u < n!e < u+1, excluding any integer
 value for n!e. The same tail
 estimate with n = 13 checks the rounded decimal in the text and rules
-out its literal interpretation as a prefix. The real exponent identity
-passes through natural, integer and rational exponents before applying
-the rational approximation construction of Volume I.
+out its literal interpretation as a prefix.
+
+To prove the exponent identity, first fix x and induct on n.
+At n = 0 both sides equal 1. The step from xn to xn+x multiplies
+the value by exp(x) by the addition formula. Thus exp(xn) = exp(x)ⁿ,
+which at x = 1 gives exp(n) = eⁿ. The argument then proceeds
+through integer and rational exponents before applying the rational
+approximation construction of Volume I.
 
 ## §4.5 Logarithm, growth estimates and joint continuity
 
