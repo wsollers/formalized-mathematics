@@ -82,17 +82,17 @@ private theorem reserve (P : Stage X Y) (x : X) (crowded : ∀ y : Y, ¬ IsOpen 
       · exact Or.inr ⟨u,old⟩
       exact Or.inl new.2)
     uniqueLeft := by
-      rintro u w t (a | ⟨rfl,rfl⟩) (b | ⟨rfl,rfl⟩)
+      rintro u w t (a | first) (b | second)
       · exact P.uniqueLeft a b
-      · exact (fresh ⟨_,a⟩).elim
-      · exact (fresh ⟨_,b⟩).elim
-      · rfl
+      · exact (fresh ⟨u,second.2 ▸ a⟩).elim
+      · exact (fresh ⟨t,first.2 ▸ b⟩).elim
+      · exact first.1.trans second.1.symm
     uniqueRight := by
-      rintro u w t (a | ⟨rfl,rfl⟩) (b | ⟨rfl,rfl⟩)
+      rintro u w t (a | first) (b | second)
       · exact P.uniqueRight a b
-      · exact (used ⟨_,a⟩).elim
-      · exact (used ⟨_,b⟩).elim
-      · rfl
+      · exact (used ⟨w,second.1 ▸ a⟩).elim
+      · exact (used ⟨t,first.1 ▸ b⟩).elim
+      · exact first.2.trans second.2.symm
     respects := by
       rintro u w (old | ⟨rfl,rfl⟩)
       · exact P.respects old
@@ -123,7 +123,8 @@ private theorem sectionOpen {cell U : Set X} (opened : IsOpen cell) (both : IsCl
     (condition : Prop) : IsOpen {x | x ∈ cell ∧ (x ∈ U ↔ condition)} := by
   by_cases holds : condition
   · simpa [holds,Set.setOf_and] using opened.inter both.isOpen
-  simpa [holds,Set.setOf_and] using opened.inter both.isClosed.isOpen_compl
+  simp only [holds,iff_false,Set.setOf_and]
+  exact opened.inter both.isClosed.isOpen_compl
 
 def precise (P : Stage X Y) (x : X) (n : ℕ) :=
   ∃ y, P.chosen x y ∧ ∀ᶠ u in 𝓝 x, ∀ v, P.possible u v → dist v y < reciprocal n
@@ -231,7 +232,7 @@ abbrev NonemptyCountableCrowdedMetricSpacesHomeomorphic := @problem_6_6_206_corr
 
 theorem problem_6_6_206_counterexample :
     (∀ x : Empty, ¬ IsOpen {x}) ∧ (∀ y : ℚ, ¬ IsOpen {y}) ∧ ¬ Nonempty (Empty ≃ₜ ℚ) :=
-  ⟨fun x => nomatch x,fun y => not_isOpen_singleton y,fun ⟨e⟩ => nomatch e.symm 0⟩
+  ⟨fun x => isEmptyElim x,not_isOpen_singleton,fun ⟨e⟩ => isEmptyElim (e.symm 0)⟩
 abbrev EmptyAndRationalsHaveNoIsolatedPoints := problem_6_6_206_counterexample
 
 theorem problem_6_6_207_a : Nonempty (ℚ ≃ₜ ℚ × ℚ) ∧ Composite ℚ := by
