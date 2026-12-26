@@ -69,7 +69,7 @@ theorem p172_l39 (source : Compactification e) (target : Compactification j)
     obtain ⟨x,rfl⟩ := source.2.1.toHomeomorph.surjective y
     rw [Function.comp_apply,Homeomorph.symm_apply_apply]
     exact congrFun agrees x
-  rw [equality,image_range,agrees]
+  rw [equality,← range_comp,agrees]
   exact ⟨target.2.1.comp (Homeomorph.isEmbedding _),rfl⟩
 abbrev ComparisonIdentifiesTheTwoCopies := @p172_l39
 
@@ -78,7 +78,7 @@ theorem p172_l43 [T2Space Y] (source : Compactification e) (target : Compactific
     h '' (range e)ᶜ = (range j)ᶜ := by
   have restricted := (p172_l39 source target h agrees).1
   have apart := Chapter04.lemma_4_3_1 source.2.2 h.continuous restricted
-  rw [image_range,agrees] at apart
+  rw [← range_comp,agrees] at apart
   refine Subset.antisymm (disjoint_left.mp apart) ?_
   intro z outside
   obtain ⟨y,rfl⟩ := onto z
@@ -190,7 +190,7 @@ theorem problem_8_4_1 [CompactSpace Y] (D : Set Y) :
     Compactification (Set.inclusion (subset_closure : D ⊆ closure D)) := by
   refine ⟨isCompact_iff_compactSpace.mp isClosed_closure.isCompact,
     IsEmbedding.subtypeVal.codRestrict _ _,fun z => ?_⟩
-  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,image_range]
+  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,← range_comp]
   change z.val ∈ closure (range (Subtype.val : D → Y))
   rw [Subtype.range_coe]; exact z.property
 abbrev ClosureCompactifiesSubspace := @problem_8_4_1
