@@ -1,6 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Ascoli
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Rotations
-import Lebl.BasicAnalysis2.Chapter11.FourierExercises
 import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
 
 noncomputable section
@@ -173,16 +172,5 @@ theorem exercise_6_1_12 {X E : Type*} [MetricSpace X] [CompactSpace X] [MetricSp
   UniformFun.tendsto_iff_tendstoUniformly.mp
     ((h.tendsto_uniformFun_iff_pi atTop g).mpr (tendsto_pi_nhds.mpr t))
 abbrev EquicontinuousUpgrade := @exercise_6_1_12
-
-open BasicAnalysis2.Chapter11
-theorem exercise_6_1_13_b (δ : ℝ) :
-    ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ i, 0 < s i) ∧
-      TendstoUniformly (fun i => rotating (s i)) (rotating δ) atTop := by
-  obtain ⟨s,h,p,t⟩ := exercise_6_1_13_hint.2 δ
-  refine ⟨s,h,p,Metric.tendstoUniformly_iff.mpr fun ε e => ?_⟩
-  filter_upwards [Metric.tendsto_nhds.mp t ε e] with i hi x
-  rw [dist_comm]
-  simpa [rotating,phaseAdd,← mul_sub,norm_mul,phaseNorm,dist_eq_norm] using! hi
-abbrev PrescribedRotation := exercise_6_1_13_b
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter06

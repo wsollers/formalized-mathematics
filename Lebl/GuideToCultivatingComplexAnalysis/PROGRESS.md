@@ -326,6 +326,11 @@ a cluster point of the forward sequence. Select a subsequence, drop
 its first term to ensure positive indices and map to the unit circle.
 Every point of the circle occurs as a limit by taking its argument.
 
+The supplied solution of Exercise 6.1.13(b) takes that subsequence
+for the prescribed phase exp(iδ). Factoring out exp(2πit) leaves
+the same error at every t, so convergence is uniform on [0, 1].
+This removes the last direct import from another textbook in Chapter 6.
+
 Remark 6.3.2 (`remark_6_3_2`) mentions the Schwarz–Christoffel formula
 without a proof. The supplied argument starts with the normalized
 Riemann map. Connectedness of the polygonal boundary gives simple

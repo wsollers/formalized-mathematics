@@ -360,8 +360,8 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   and an argument in [0, 1]. The sequence uses the positive integers
   as phases. The hint uses `Real.Angle` for the additive circle
   of period 2π and `unitPhase` for the corresponding complex number.
-  Part (b) still uses
-  `Lebl.BasicAnalysis2.Chapter11`.
+  Part (b) uses the same wave for the prescribed real phase δ and
+  explicitly requires the selected indices to be positive and increasing.
   Positive indices use `n+1` or a strictly increasing selection of positive
   frequencies; the sine obstruction even permits an initial zero frequency.
   `layer U n` uses radius `n+1` and boundary clearance `1/(n+1)`. The

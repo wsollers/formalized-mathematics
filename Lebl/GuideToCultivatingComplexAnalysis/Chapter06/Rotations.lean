@@ -96,4 +96,18 @@ theorem exercise_6_1_13_hint :
   exact mem_closure_of_tendsto tends (Eventually.of_forall fun i => ⟨s i, positive i, rfl⟩)
 abbrev IntegerAngleSelection := exercise_6_1_13_hint
 
+/-- Supplied solution of Exercise 6.1.13(b), p. 153. Choose the
+integer phases by the printed hint. The error at every t equals the
+distance between the two phases, so one cutoff works on all of [0, 1]. -/
+theorem exercise_6_1_13_b (δ : ℝ) :
+    ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ i, 0 < s i) ∧
+      TendstoUniformly (fun i => rotatingWave (s i)) (rotatingWave δ) atTop := by
+  obtain ⟨s, increasing, positive, tends⟩ := exercise_6_1_13_hint.2 δ
+  refine ⟨s, increasing, positive, Metric.tendstoUniformly_iff.mpr fun ε hε => ?_⟩
+  filter_upwards [Metric.tendsto_nhds.mp tends ε hε] with i close t
+  rw [dist_comm, dist_eq_norm, rotatingWave_factor, rotatingWave_factor,
+    ← mul_sub, norm_mul, unitPhase_norm, one_mul, ← dist_eq_norm]
+  exact close
+abbrev PrescribedRotation := exercise_6_1_13_b
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter06
