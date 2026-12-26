@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Sequences
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Equicontinuity
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Convergence
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.MetricSpace.HausdorffDistance
@@ -9,23 +10,6 @@ open Set Metric Filter Topology Chapter03
 open scoped Topology NNReal
 
 variable {ι X : Type*} [MetricSpace X] {F : ι → X → ℂ}
-abbrev definition_6_1_3 (F : ι → X → ℂ) (x : X) := EquicontinuousAt F x
-abbrev CommonModulusAt := @definition_6_1_3
-abbrev p150_l11 (F : ι → X → ℂ) := Equicontinuous F
-abbrev Equicontinuity := @p150_l11
-abbrev p150_l12 (F : ι → X → ℂ) := UniformEquicontinuous F
-abbrev GlobalModulus := @p150_l12
-
-theorem p150_l07 (x : X) : CommonModulusAt F x ↔
-    ∀ ε > 0, ∃ δ > 0, ∀ y, dist x y < δ → ∀ i, ‖F i x-F i y‖ < ε := by
-  simp only [CommonModulusAt,definition_6_1_3,Metric.equicontinuousAt_iff,
-    dist_comm x,dist_eq_norm (F _ _)]
-abbrev CommonRadiusTest := @p150_l07
-
-theorem p150_l13 : GlobalModulus F ↔
-    ∀ ε > 0, ∃ δ > 0, ∀ x y, dist x y < δ → ∀ i, ‖F i x-F i y‖ < ε :=
-  BasicAnalysis2.Chapter11.p173_l42 F
-abbrev UniformRadiusTest := @p150_l13
 
 theorem exercise_6_1_5 [Finite ι] (x : X) :
     (EquicontinuousAt F x ↔ ∀ i, ContinuousAt (F i) x) ∧

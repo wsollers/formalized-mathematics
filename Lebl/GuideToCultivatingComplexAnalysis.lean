@@ -129,6 +129,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.InversionIntegrals
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.TrigIntegrals
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Selection
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Sequences
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Equicontinuity
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Ascoli
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Waves
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Montel
