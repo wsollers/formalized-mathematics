@@ -2854,3 +2854,14 @@ ones by Proposition 4 of §10.2. This gives an isometry onto the
 multilinear space with factors in the listed order. Its inverse
 preserves continuity as well. No interchange of differentiation
 indices is required.
+
+PDF 102:59–61. The abbreviated symbols denote the same class
+with the target or domain understood. As in §10.4 a member is
+a mapping on U. A representative on X supplies the increments
+used in differentiating. The definition asks for continuous
+derivatives of every order through n, counting f as order zero.
+
+The supplied membership criterion uses the uniqueness of the
+successive tangents on U and continuity of each mapping that
+has a derivative there. It also verifies the order-one convention
+against the class on PDF 93:15–19.
