@@ -1633,8 +1633,14 @@ Quantifying over x gives precisely Definition 3.2.1 in both
 directions. The index at which the error becomes small may depend
 on x.
 
-Uniform convergence and ordered sums also have componentwise
-characterizations. For power series the norm coefficients
+For uniform convergence, Lemma 4.6.11 bounds each component error
+by the complex error, so the same index works for both components.
+Conversely, choose indices N and M giving errors below ε/2 for the
+real and imaginary parts on the whole domain. After max(N,M) the
+complex error is at most the sum of those errors and is below ε
+for every x.
+
+Ordered sums also have a componentwise characterization. For power series the norm coefficients
 give the radius. A geometric comparison proves the exterior divergence
 criterion. The complex ratio test uses the strict upper and lower
 ratio criteria from Volume I applied to the moduli.

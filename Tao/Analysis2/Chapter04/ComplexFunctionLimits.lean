@@ -36,6 +36,35 @@ theorem p100_l52_pointwise (F : ℕ → X → ℂ) (f : X → ℂ) :
 
 abbrev PointwiseByComplexComponents := @p100_l52_pointwise
 
+/-- A common index for the complex error works for each component.
+For the converse, take both component estimates at half the tolerance. -/
+theorem p100_l52_uniform (F : ℕ → X → ℂ) (f : X → ℂ) :
+    UniformLimitIn complexDistance F f ↔
+    UniformLimitIn RealDistance (fun n x => (F n x).re) (fun x => (f x).re) ∧
+    UniformLimitIn RealDistance (fun n x => (F n x).im) (fun x => (f x).im) := by
+  constructor
+  · intro uniform
+    constructor
+    · intro ε positive
+      obtain ⟨N, start, small⟩ := uniform ε positive
+      refine ⟨N, start, fun n later x => ?_⟩
+      have component := abs_le.mpr (lemma_4_6_11_parts (F n x - f x)).1
+      exact component.trans_lt (small n later x)
+    · intro ε positive
+      obtain ⟨N, start, small⟩ := uniform ε positive
+      refine ⟨N, start, fun n later x => ?_⟩
+      have component := abs_le.mpr (lemma_4_6_11_parts (F n x - f x)).2.1
+      exact component.trans_lt (small n later x)
+  · rintro ⟨realPart, imaginaryPart⟩ ε positive
+    obtain ⟨N, start, realBound⟩ := realPart _ (half_pos positive)
+    obtain ⟨M, _, imaginaryBound⟩ := imaginaryPart _ (half_pos positive)
+    refine ⟨max N M, start.trans_le (le_max_left _ _), fun n later x => ?_⟩
+    obtain ⟨afterN, afterM⟩ := max_lt_iff.mp later
+    have total := add_lt_add (realBound n afterN x) (imaginaryBound n afterM x)
+    exact (lemma_4_6_11_parts (F n x - f x)).2.2.trans_lt (total.trans_eq (add_halves ε))
+
+abbrev UniformByComplexComponents := @p100_l52_uniform
+
 end
 
 end Tao.Analysis2.Chapter04

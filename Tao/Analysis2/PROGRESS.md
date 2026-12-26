@@ -565,6 +565,8 @@ Pointwise reconstruction gives f = Re f + i Im f on an arbitrary
 domain, with no assumptions on f (`p100_l49`). Applying Lemma
 4.6.13 at each x gives both directions of the pointwise convergence
 criterion for complex-valued functions (`p100_l52_pointwise`).
+For uniform convergence the two component estimates at ε/2
+yield one common index for the whole domain (`p100_l52_uniform`).
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
