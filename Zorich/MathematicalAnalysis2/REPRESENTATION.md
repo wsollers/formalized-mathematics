@@ -2605,3 +2605,10 @@ shows that testing continuity of its derivative in common tangent spaces
 gives the same criterion as Definition 1 of §10.4. At order zero this
 is the original mapping. The argument does not assert differentiability
 at any new point.
+
+PDF 98:14–30. Definition 2 takes an arbitrary vector in X, identified
+with the tangent space at x. Write the quotient using multiplication by
+the inverse real parameter and approach zero from both sides, omitting
+zero itself. Openness of U ensures x + th belongs to U for all sufficiently
+small t, so the choice of values outside U has no effect. The limit is
+unique and the value Dₕf(x) is selected only given its existence.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4 and §10.5.1
-(printed pp. 1–81, PDF 18:1–98:13). The next passage begins at PDF 98:14.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through Definition 2
+(printed pp. 1–81, PDF 18:1–98:30). The next passage begins at PDF 98:31.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -47,7 +47,8 @@ Unreviewed material is outside the current counts.
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
-| Cumulative | 18–98 | 829 | 23 | 40 | 892 |
+| §10.5.2 Derivative with respect to a vector through Definition 2 | 98 | 1 | 0 | 0 | 1 |
+| Cumulative | 18–98 | 830 | 23 | 40 | 893 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1000,6 +1001,10 @@ preservation of the norm under this identification.
 finishes §10.5.1. The proof of the tangent-space remark (`p097_l43`)
 shows that translation to fixed base points preserves the operator norm
 and the criterion for continuous differentiability at each order.
+
+[DerivativeWithRespectToVector](Chapter10/DerivativeWithRespectToVector.lean)
+begins §10.5.2 with Definition 2. The supplied proof shows uniqueness
+and independence of the ambient representative.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
