@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 266 modules and the book aggregate is
+The build target for all 267 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 62 | 225 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 63 | 224 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1801 | 476 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1802 | 475 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -657,6 +657,12 @@ nonnegative. A point of disagreement gives a strictly positive
 integral, even if the point is an endpoint. Integrating the weighted
 triangle inequality from Example A.1.2 gives the last metric law.
 
+For the formulas of Exercise A.1.5 on p. 236, the sets have
+points and center bounds as in Definition A.1.10. These hypotheses
+ensure finite Hausdorff distance. Each directed supremum of
+infima lies below that distance. Conversely their maximum bounds
+every point-to-set distance in both directions.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
@@ -686,7 +692,7 @@ sequence limit draft relates positive indices to the shift used in
 Appendix A. There are no exercises or open records in this appendix.
 
 **Book coverage:** All 607 source exercise headings match the manifest.
-Their 771 exercise records comprise 579 implemented, 179 referenced
+Their 771 exercise records comprise 586 implemented, 172 referenced
 and 13 open. Those 13 affect distinct headings, leaving 594 headings
 with no open exercise part. The remaining 24 open records concern other items,
 including the boundary and covering results and the global inverse

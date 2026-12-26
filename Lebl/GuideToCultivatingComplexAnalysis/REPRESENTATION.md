@@ -697,6 +697,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   `interior` and `frontier`. A bound needs an actual center in the
   ambient type. Diameters use `Metric.ediam`; Hausdorff separation
   is asserted for **nonempty compact** sets, not arbitrary bounded sets.
+- In Exercise A.1.5, `NonemptyBoundedSet` uses the Guide's own center
+  bound. Enclosing each set in a closed ball gives the boundedness
+  needed to prove finiteness of the extended Hausdorff distance.
+  `directedDistance` takes the supremum of point-to-set distances,
+  and `symmetricDistance` takes the maximum in the two directions.
+  The identification with Mathlib's real Hausdorff distance uses
+  both nonemptiness and boundedness.
 - Exercise A.1.4 uses `IntervalFunctions 0 1` for the weight and
   the two functions, with strict positivity of the weight at every
   point. Mathlib's interval integral takes an integrand on ℝ.

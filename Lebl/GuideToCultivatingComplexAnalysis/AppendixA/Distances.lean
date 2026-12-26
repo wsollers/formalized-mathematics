@@ -2,15 +2,12 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Euclidean
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.GreatCircle
-import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.BoundedSets
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.HausdorffDistance
 import Lebl.BasicAnalysis1.Chapter07.FunctionMetrics
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
-
-abbrev p236_l03 := @p262_l32
-abbrev DirectedAndSymmetricDistances := @p236_l03 -- 236:3-19
 
 abbrev p236_l20 := @p262_l49
 abbrev UnboundedHausdorffDistance := @p236_l20 -- 236:20-20
