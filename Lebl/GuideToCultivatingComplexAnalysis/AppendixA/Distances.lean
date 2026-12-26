@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev exercise_A_1_5_a := @exercise_7_1_8_a
-abbrev HausdorffPseudometricLaws := @exercise_A_1_5_a -- 236:21-26
-
 abbrev exercise_A_1_5_b := @exercise_7_1_8_b
 abbrev DirectedDistancesCanDiffer := @exercise_A_1_5_b -- 236:27-27
 

@@ -92,4 +92,47 @@ theorem extendedHausdorffAgrees (A B : NonemptyBoundedSet X) :
   rw [(DirectedAndSymmetricDistances A B).2]
   exact ENNReal.ofReal_toReal (finiteHausdorffDistance A B)
 
+/-- Supplied solution of Exercise A.1.5(a). For a point in the
+first set, choose a point of the middle set within ε of its
+distance to that set. No infimum needs to be attained. Repeat
+the estimate in the other direction and take the maximum. -/
+theorem exercise_A_1_5_a (A B C : NonemptyBoundedSet X) :
+    0 ≤ symmetricDistance A B ∧ symmetricDistance A A = 0 ∧
+    symmetricDistance A B = symmetricDistance B A ∧
+    symmetricDistance A C ≤ symmetricDistance A B + symmetricDistance B C := by
+  have nonnegative (S T : NonemptyBoundedSet X) : 0 ≤ symmetricDistance S T :=
+    (Real.iSup_nonneg (fun _ : S.val => infDist_nonneg)).trans (le_max_left _ _)
+  have symmetry (S T : NonemptyBoundedSet X) :
+      symmetricDistance S T = symmetricDistance T S := max_comm _ _
+  have pointBound (S T : NonemptyBoundedSet X) {x : X} (hx : x ∈ S.val) :
+      infDist x T.val ≤ symmetricDistance S T := by
+    rw [(DirectedAndSymmetricDistances S T).2]
+    exact infDist_le_hausdorffDist_of_mem hx (finiteHausdorffDistance S T)
+  have oneWay (S T U : NonemptyBoundedSet X) :
+      directedDistance S.val U.val ≤ symmetricDistance S T + symmetricDistance T U := by
+    refine Real.iSup_le ?_ (add_nonneg (nonnegative S T) (nonnegative T U))
+    intro x
+    apply le_of_forall_pos_le_add
+    intro ε positive
+    obtain ⟨y, member, near⟩ := (infDist_lt_iff (x := x.val) T.property.1).mp
+      (lt_add_of_pos_right _ positive)
+    calc
+      infDist x.val U.val ≤ infDist y U.val + dist x.val y :=
+        infDist_le_infDist_add_dist
+      _ ≤ symmetricDistance T U + (symmetricDistance S T + ε) :=
+        add_le_add (pointBound T U member)
+          (near.le.trans (add_le_add (pointBound S T x.property) le_rfl))
+      _ = symmetricDistance S T + symmetricDistance T U + ε := by
+        rw [← add_assoc, add_comm (symmetricDistance T U)]
+  refine ⟨nonnegative A B, ?_, symmetry A B, ?_⟩
+  · have zero : directedDistance A.val A.val ≤ 0 := by
+      refine Real.iSup_le ?_ le_rfl
+      intro x
+      exact (infDist_le_dist_of_mem x.property).trans_eq (dist_self x.val)
+    exact le_antisymm (max_le zero zero) (nonnegative A A)
+  · apply max_le (oneWay A B C)
+    rw [symmetry A B, symmetry B C, add_comm]
+    exact oneWay C B A
+abbrev HausdorffPseudometricLaws := @exercise_A_1_5_a -- 236:21-26
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
