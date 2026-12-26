@@ -1,9 +1,8 @@
 import Tao.Analysis2.Chapter04.LogarithmInverse
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
-/-! Theorem 4.5.6(c–d), Exercise 4.5.5 (PDF 93–95).
-The reciprocal and power identities for the exponential
-give the corresponding logarithm laws. -/
+/-! Theorem 4.5.6(d), Exercise 4.5.5 (PDF 93–95).
+Express a real power in terms of the exponential before taking logarithms. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -12,14 +11,6 @@ noncomputable section
 open Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter11
 
 variable {x : ℝ}
-
-theorem theorem_4_5_6_c :
-    seriesLog 1 = 0 ∧ ∀ x, 0 < x → seriesLog (1/x) = -seriesLog x := by
-  refine ⟨by rw [← seriesExpZero,seriesLogExp],fun x hx => ?_⟩
-  apply seriesExpStrictMono.injective
-  rw [seriesExpLog (by positivity : 0 < 1/x),(theorem_4_5_2_e.2 _).2,seriesExpLog hx]
-
-abbrev LogarithmOfOneAndReciprocal := theorem_4_5_6_c
 
 theorem powerAsExponential (hx : 0 < x) (y : ℝ) :
     x^y = seriesExp (y * seriesLog x) := by

@@ -1523,7 +1523,10 @@ For a = b this uses the singleton area and the difference is zero.
 For x, y > 0, Theorem 4.5.2(d) gives
 exp(log x + log y) = exp(log x) exp(log y) = xy.
 Taking the logarithm and applying the other inverse identity gives
-log(xy) = log x + log y.
+log(xy) = log x + log y. Since exp(0) = 1, the same inverse
+identity gives log 1 = 0. For x > 0 the reciprocal formula in
+Theorem 4.5.2(e) gives exp(−log x) = 1/exp(log x) = 1/x.
+Taking logarithms now gives log(1/x) = −log x.
 
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
 series on both sides of zero. The harmonic series precludes a larger
