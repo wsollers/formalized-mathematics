@@ -33,7 +33,7 @@ theorem problem_7_3_209 {F : Filter X} [F.NeBot] (refines : F ≤ map net atTop)
     (show F.NeBot from inferInstance).ne (by rw [← recovers, collapse, map_bot])⟩
   obtain ⟨inhabited, directed⟩ := example_3_4_6_a (p052_l50 source)
   let selector := CanonicalNet (B := source.sets)
-  have exactFilter : map selector atTop = source := canonicalMap source
+  have exactFilter : map selector atTop = source := problem_3_4_103 source
   refine ⟨CanonicalIndex source.sets, inferInstance, directed, inhabited, net ∘ selector,
     ⟨selector, exactFilter.le.trans inf_le_left, rfl⟩, ?_⟩
   rw [← Filter.map_map, exactFilter, recovers]
@@ -73,12 +73,12 @@ theorem problem_7_1_208_reverse :
     intro start
     cases j
     · exact ⟨2*start, by omega, by simpa [terms] using mem_of_mem_nhds near⟩
-    · exact ⟨2*start+1, by omega, by simpa [terms, Nat.not_even_iff_odd.2
-        (show Odd (2*start+1) from ⟨start,rfl⟩)] using mem_of_mem_nhds near⟩
+    · exact ⟨2*start+1, by omega, by simpa [terms, Nat.even_add_one] using mem_of_mem_nhds near⟩
   obtain ⟨n, same⟩ := ((lemma_7_1_1 terms).1 cluster _
     ((isOpen_discrete {(fun _ : Bool => false)}).mem_nhds rfl)).exists
-  have left := congrFun (show terms n = _ from same) false
-  have right := congrFun (show terms n = _ from same) true
+  change terms n = (fun _ => false) at same
+  have left := congrFun same false
+  have right := congrFun same true
   by_cases parity : Even n <;> simp [terms, parity] at left right
 abbrev ProjectedClustersDoNotAssemble := problem_7_1_208_reverse
 
