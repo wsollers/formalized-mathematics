@@ -56,8 +56,9 @@ private theorem locallyConnectedProduct {ι : Type*} (factors : ι → Type*)
     refine ⟨V,fun i => ⟨openV i,_,hit i⟩,(finite.union exceptional).subset ?_,rfl⟩
     exact fun i changed => Classical.byContradiction fun absent => changed (unchanged i absent)
   have contains : point ∈ univ.pi V := fun i _ => hit i
-  exact ⟨_,fun _ pointInBox => inside (fun i _ => bound i (pointInBox i trivial)),
-    boxOpen,contains,⟨⟨point,contains⟩,isPreconnected_univ_pi connected⟩⟩
+  have smaller : univ.pi V ⊆ univ.pi sides := fun _ pointInBox i hi => bound i (pointInBox i hi)
+  exact ⟨univ.pi V,smaller.trans inside,boxOpen,contains,
+    ⟨⟨point,contains⟩,isPreconnected_univ_pi connected⟩⟩
 
 theorem p368_l13 {ι : Type*} [Finite ι] (factors : ι → Type*)
     [∀ i, TopologicalSpace (factors i)] [∀ i, LocallyConnectedSpace (factors i)] :

@@ -3,6 +3,7 @@ import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
 import Wilansky.TopologyForAnalysis.Chapter07.SequentialProducts
 import Wilansky.TopologyForAnalysis.Chapter08.Extensions
 import Wilansky.TopologyForAnalysis.Chapter12.QuotientGroups
+import Wilansky.TopologyForAnalysis.Chapter12.VectorSpaces
 import Mathlib.Data.Set.Pairwise.Lattice
 import Mathlib.Order.Zorn
 
@@ -107,9 +108,9 @@ theorem p379_l14 : ∃ topology : TopologicalSpace ℝ,
 abbrev CountableClosedDiscreteSubsetsDoNotForceSeparability := p379_l14
 
 theorem p380_l74 : @IsTopologicalAddGroup ℝ ⊤ _ ∧
-    @ContinuousSMul ℝ ℝ _ _ ⊤ ∧ ¬ @T0Space ℝ ⊤ :=
-  ⟨@IsTopologicalAddGroup.mk ℝ ⊤ _ ⟨continuous_top⟩ ⟨continuous_top⟩,
-    ⟨continuous_top⟩,example_4_1_1 ℝ⟩
+    @ContinuousSMul ℝ ℝ _ _ ⊤ ∧ ¬ @T0Space ℝ ⊤ := by
+  have vector := problem_12_4_2 (E := ℝ)
+  exact ⟨vector.1,vector.2,example_4_1_1 ℝ⟩
 abbrev IndiscreteRealVectorGroupNotKolmogorov := p380_l74
 
 end Wilansky.TopologyForAnalysis.Appendix
