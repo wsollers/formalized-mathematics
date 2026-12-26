@@ -18,8 +18,8 @@ theorem problem_12_4_202_forward (bounded : VectorBounded S) :
   obtain ⟨a,covered⟩ := bounded W valid
   obtain ⟨n,large⟩ := exists_nat_gt ‖a‖
   have scale : ‖a‖ ≤ ‖(n : ℝ)+1‖ := by
-    rw [Real.norm_eq_abs,abs_of_pos (by positivity)]
-    linarith
+    rw [Real.norm_of_nonneg (by positivity : 0 ≤ (n : ℝ)+1)]
+    exact large.le.trans (le_add_of_nonneg_right zero_le_one)
   refine ⟨{0},finite_singleton _,n,?_⟩
   intro x member
   obtain ⟨y,short,rfl⟩ := balanced.smul_mono scale (covered member)
@@ -30,8 +30,9 @@ theorem problem_12_4_202_forward (bounded : VectorBounded S) :
       rw [Function.iterate_succ_apply']
       apply expanded.mpr
       refine ⟨_,previous,inside ?_⟩
-      change -((k : ℝ) • y) + (k.succ : ℝ) • y ∈ V
-      simpa [Nat.cast_succ,add_smul] using small short
+      change -((k : ℝ) • y) + (k.succ : ℝ) • y ∈ (V : Set E)
+      rw [Nat.cast_succ,add_smul,one_smul,neg_add_cancel_left]
+      exact small short
   simpa only [Nat.cast_add,Nat.cast_one] using path (n+1)
 abbrev VectorBoundedSubsetsAdmitUniformFiniteChains := @problem_12_4_202_forward -- 297:15-17
 
@@ -44,7 +45,7 @@ theorem problem_12_4_202_reverse [LocallyConvexSpace ℝ E]
     (theorem_12_1_1 (G := Multiplicative E)).1.mem_of_mem (i := V) around
   obtain ⟨centers,finite,n,cover⟩ := chains relation small
   obtain ⟨bound,absorbs⟩ := absorbs_iff_norm.mp
-    ((show Bornology.IsVonNBounded ℝ centers from finite.isVonNBounded) V around)
+    ((show Bornology.IsVonNBounded ℝ centers from finite.isVonNBounded) around)
   let start := |bound|+1
   have positive : 0 < start := by unfold start; positivity
   have first : centers ⊆ start • V := absorbs start (by

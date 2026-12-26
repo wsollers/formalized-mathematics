@@ -62,8 +62,8 @@ theorem problem_14_1_111 :
   let S : Set (Beta ℕ) := {x,y}ᶜ
   have missing : ({x,y} : Set (Beta ℕ)) ⊆ naturalBoundary := by
     rintro _ (rfl | rfl) <;> assumption
-  have dense : Dense S := etaDense.dense.mono (show range eta ⊆ S from fun _ hit forbidden =>
-    missing forbidden hit)
+  have dense : Dense S := Dense.mono (show range eta ⊆ S from fun _ hit forbidden =>
+    missing forbidden hit) etaDense
   have finite : ({x,y} : Set (Beta ℕ)).Finite := (finite_singleton y).insert x
   have opened : IsOpen S := finite.isClosed.isOpen_compl
   haveI : LocallyCompactSpace S := opened.locallyCompactSpace

@@ -20,7 +20,10 @@ theorem problem_12_4_11_a (S : Submodule ℝ E) (gauge : Paranorm p)
   have length : AbsoluteValueFunction radius :=
     p258_l43 ⟨gauge.nonnegative,gauge.zero,gauge.symmetric,gauge.triangle⟩
   have zeroBasis : (𝓝 (0 : E)).HasBasis (fun r : ℝ => 0 < r) (fun r => {x | p x < r}) := by
-    simpa [Metric.ball,distance] using (Metric.nhds_basis_ball (x := (0 : E)))
+    refine (Metric.nhds_basis_ball (x := (0 : E))).congr (fun _ => Iff.rfl) ?_
+    intro r _
+    ext x
+    rw [Metric.mem_ball,distance,sub_zero,mem_setOf_eq]
   obtain ⟨valid,balls⟩ := lemma_12_3_1 (f := projection) length S.isQuotientMap_mkQ zeroBasis
   let h := cosetGauge S p
   have nonnegative (x : E ⧸ S) : 0 ≤ h x := valid.nonneg (.ofAdd x)
@@ -47,7 +50,7 @@ theorem problem_12_4_11_b (S : Submodule ℝ E) (distance : ∀ x y : E, dist x 
     rw [distance,distance,add_sub_add_left_eq_sub]
   apply lemma_12_3_2 (f := S.mkQ.toAddMonoidHom.toMultiplicative) S.isQuotientMap_mkQ
   rw [← example_12_1_7 left]
-  infer_instance
+  exact (inferInstance : CompleteSpace E)
 abbrev CompleteParanormedSpaceHasCompleteVectorQuotients := @problem_12_4_11_b -- 294:24-25
 
 end Wilansky.TopologyForAnalysis.Chapter12

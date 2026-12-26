@@ -13,7 +13,9 @@ open Filter Set Topology Chapter02 Chapter03
 def entire : Submodule ℝ C(ℂ,ℂ) where
   carrier := {f | Differentiable ℂ (⇑f)}
   zero_mem' := differentiable_const _
-  add_mem' := fun _ _ left right => Differentiable.add left right
+  add_mem' := by
+    intro f g left right
+    exact (show Differentiable ℂ (⇑f) from left).add (show Differentiable ℂ (⇑g) from right)
   smul_mem' := by
     intro r f smooth
     change Differentiable ℂ fun z => r • f z
@@ -27,7 +29,9 @@ def onDisk (n : ℕ) : entire →ₗ[ℝ] C(disk n,ℂ) where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem problem_13_2_113_metric : TopologicalSpace.MetrizableSpace entire := inferInstance
+theorem problem_13_2_113_metric : TopologicalSpace.MetrizableSpace entire := by
+  haveI : TopologicalSpace.MetrizableSpace C(ℂ,ℂ) := UniformSpace.metrizableSpace
+  exact TopologicalSpace.MetrizableSpace.subtype (entire : Set C(ℂ,ℂ))
 abbrev EntireFunctionsAreMetrizable := problem_13_2_113_metric -- 308:7-9 | The inherited compact-open topology on entire maps is metrizable.
 theorem problem_13_2_113_max (n : ℕ) (f : entire) :
     IsGreatest (range fun x : disk n => ‖f.val x‖) ‖onDisk n f‖ := by
@@ -44,9 +48,14 @@ def problem_13_2_113_formula (f : entire) := ∑' n, weighted n ‖onDisk n f‖
 abbrev EntireDiskGauge := problem_13_2_113_formula -- 308:7-15 | Combine the sup norms on the positive integral closed disks with compressed geometric weights.
 
 private def diskDistance (n : ℕ) (f g : entire) := ‖onDisk n (f - g)‖
+private lemma diskDistance_eq (n : ℕ) (f g : entire) :
+    diskDistance n f g = dist (onDisk n f) (onDisk n g) :=
+  (congrArg (fun h : C(disk n,ℂ) => ‖h‖) (map_sub (onDisk n) f g)).trans
+    (dist_eq_norm (onDisk n f) (onDisk n g)).symm
+
 private lemma validDisk (n : ℕ) : IsSemimetric (diskDistance n) := by
-  have same : diskDistance n = fun f g => dist (onDisk n f) (onDisk n g) := by
-    ext; simp [diskDistance,dist_eq_norm]
+  have same : diskDistance n = fun f g => dist (onDisk n f) (onDisk n g) :=
+    funext fun f => funext (diskDistance_eq n f)
   rw [same]
   exact ⟨fun _ _ => dist_nonneg,fun _ _ => dist_comm _ _,fun _ => dist_self _,
     fun _ _ _ => dist_triangle _ _ _⟩
@@ -62,9 +71,13 @@ private lemma diskLimit {D : Type*} [Preorder D] [IsDirectedOrder D] [Nonempty D
   have convertDisk (n : ℕ) :
       Tendsto (fun i => ‖onDisk n (family i - f)‖) atTop (𝓝 0) ↔
         TendstoUniformlyOn (fun i => ⇑(family i).val) f.val atTop (disk n) := by
-    simp_rw [map_sub,← tendsto_iff_norm_sub_tendsto_zero,
-      ContinuousMap.tendsto_iff_tendstoUniformly,tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
-    rfl
+    have same : (fun i => ‖onDisk n (family i - f)‖) =
+        fun i => dist (onDisk n (family i)) (onDisk n f) :=
+      funext fun i => diskDistance_eq n (family i) f
+    rw [same,← tendsto_iff_dist_tendsto_zero]
+    exact ContinuousOn.tendsto_restrict_iff_tendstoUniformlyOn
+      (s := disk n) (F := fun i => ⇑(family i).val) f.val.continuous.continuousOn
+      (fun i => (family i).val.continuous.continuousOn)
   constructor
   · intro diskLimits K compact
     obtain ⟨r,bound⟩ := compact.isBounded.subset_closedBall (0 : ℂ)
@@ -75,15 +88,13 @@ private lemma diskLimit {D : Type*} [Preorder D] [IsDirectedOrder D] [Nonempty D
 
 theorem problem_13_2_113_paranorm : Chapter12.Paranorm EntireDiskGauge := by
   have valid := problem_3_5_101_a validDisk
-  refine ⟨fun f => by simpa [CombinedDistance,p064_l26,diskDistance,EntireDiskGauge,
-    problem_13_2_113_formula] using valid.nonnegative f 0,?_,?_,?_,?_⟩
-  · simpa [CombinedDistance,p064_l26,diskDistance,EntireDiskGauge,problem_13_2_113_formula]
-      using valid.diagonal 0
+  change IsSemimetric (fun f g : entire => EntireDiskGauge (f-g)) at valid
+  refine ⟨fun f => by simpa only [sub_zero] using valid.nonnegative f 0,?_,?_,?_,?_⟩
+  · simpa only [sub_zero] using valid.diagonal 0
   · intro f
-    simp [EntireDiskGauge,problem_13_2_113_formula]
+    simpa only [zero_sub,sub_zero] using valid.symmetric 0 f
   · intro f g
-    simpa [CombinedDistance,p064_l26,diskDistance,EntireDiskGauge,problem_13_2_113_formula]
-      using valid.triangle (f+g) g 0
+    simpa only [sub_zero,add_sub_cancel_right] using valid.triangle (f+g) g 0
   · intro a b u f scalar functions
     exact (diskLimit _ _).mpr (scalar.smul ((diskLimit u f).mp functions))
 abbrev EntireGaugeIsParanorm := problem_13_2_113_paranorm -- 308:9-15 | Each disk supplies a translation invariant pseudometric; the combined gauge also respects simultaneous scalar and function limits.

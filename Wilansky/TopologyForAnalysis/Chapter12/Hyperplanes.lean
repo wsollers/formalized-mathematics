@@ -20,11 +20,12 @@ theorem problem_12_4_111_every (S : Submodule ℝ E) :
   constructor
   · intro maximal
     refine ⟨maximal.1,fun x outside => maximal.lt_iff.mp (lt_of_le_not_ge le_sup_left ?_)⟩
-    exact fun reverse => outside (reverse (le_sup_right (Submodule.subset_span (mem_singleton x))))
+    exact fun reverse => outside (reverse (Submodule.mem_sup_right
+      (Submodule.subset_span (mem_singleton x))))
   rintro ⟨proper,spans⟩
   refine ⟨proper,fun T larger => ?_⟩
   obtain ⟨x,member,outside⟩ := Set.not_subset.mp
-    (show ¬ (T : Set E) ⊆ S from not_le.mpr larger)
+    (show ¬ (T : Set E) ⊆ S from larger.not_ge)
   apply top_unique
   rw [← spans x outside]
   exact sup_le larger.le (Submodule.span_le.mpr (singleton_subset_iff.mpr member))
@@ -62,7 +63,8 @@ theorem problem_12_4_111_some (S : Submodule ℝ E) :
   rintro ⟨x,outside,spans⟩
   have nonzero : S.mkQ x ≠ 0 := by simpa [← LinearMap.mem_ker] using outside
   rw [problem_12_4_111_dim,finrank_eq_one_iff_of_nonzero _ nonzero]
-  simpa [Submodule.map_span] using (Submodule.map_mkQ_eq_top.mpr spans)
+  rw [← Submodule.map_mkQ_eq_top,Submodule.map_span,image_singleton] at spans
+  exact spans
 abbrev HyperplaneByOneAdditionalGenerator := @problem_12_4_111_some -- 295:48-49
 
 theorem problem_12_4_111_nonzero (f : E →ₗ[ℝ] ℝ) (nonzero : f ≠ 0) :

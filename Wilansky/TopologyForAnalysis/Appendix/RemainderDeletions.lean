@@ -39,7 +39,8 @@ theorem p386_l34 {S : Set (Beta ℕ)} (small : S.Countable) (large : S.Infinite)
     (outside : S ⊆ (range eta)ᶜ) : ¬ LocallyCompactSpace ↥(Sᶜ) := by
   intro localStructure
   haveI := (example_14_1_1 (X := ℕ)).1
-  have dense : Dense Sᶜ := etaDense.dense.mono fun _ original removed => outside removed original
+  have dense : Dense Sᶜ := Dense.mono (show range eta ⊆ Sᶜ from
+    fun _ original removed => outside removed original) etaDense
   have closed : IsClosed S := isOpen_compl_iff.mp (theorem_5_4_13 dense)
   exact (problem_14_1_107 _ closed.isCompact).elim large (fun numerous => numerous small)
 abbrev InfiniteCountableRemainderDeletionLosesLocalCompactness := @p386_l34

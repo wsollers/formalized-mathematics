@@ -47,7 +47,7 @@ theorem clopenSeparates {U A B : Set X} (both : IsClopen U) (inside : A ⊆ U)
   classical
   refine ⟨⟨Uᶜ.indicator fun _ => 1,both.compl.continuous_indicator continuous_const⟩,
     fun x member => indicator_of_notMem (not_not.mpr (inside member)) _,
-    fun x member => indicator_of_mem (away member) _,fun x => ?_⟩
+    fun x member => indicator_of_mem (away member) (fun _ => (1 : ℝ)),fun x => ?_⟩
   by_cases member : x ∈ Uᶜ <;> simp [member]
 
 theorem problem_14_1_104_a [ExtremallyDisconnected X] : ZeroDimensional X ↔ RegularSpace X := by
@@ -71,12 +71,13 @@ theorem problem_14_1_104_b : ∃ t : TopologicalSpace (Beta ℕ),
     @ExtremallyDisconnected _ t ∧ @T2Space _ t ∧ ¬ @RegularSpace _ t ∧ ¬ @ZeroDimensional _ t := by
   obtain ⟨z,outside⟩ := betaNatOutside
   haveI := (example_14_1_1 (X := ℕ)).1
-  have dense : Dense (AddedNaturalPoint z) := etaDense.dense.mono (subset_insert _ _)
+  have dense : Dense (AddedNaturalPoint z) := Dense.mono (subset_insert z _) (etaDense (X := ℕ))
   have failure := p111_l26 dense (fun opened =>
     problem_8_3_103_c outside opened.locallyCompactSpace)
   have property := problem_6_2_112 dense
   exact ⟨_,property,t2Space_antitone inf_le_left inferInstance,failure,
-    fun basis => failure ((@problem_14_1_104_a _ _ property).mp basis)⟩
+    fun basis => failure ((@problem_14_1_104_a (Beta ℕ)
+      (SimpleExtension inferInstance (AddedNaturalPoint z)) property).mp basis)⟩
 abbrev DenseRefinementNotRegular := problem_14_1_104_b -- 323:28-30 | Declaring a dense nonopen intermediate set open preserves Hausdorffness but destroys regularity.
 
 def problem_14_1_113_def (X : Type*) [TopologicalSpace X] :=

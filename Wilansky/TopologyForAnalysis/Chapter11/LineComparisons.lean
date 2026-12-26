@@ -98,23 +98,20 @@ private theorem closedEscapingRange (x : ℕ → ℝ) (lower : ∀ n : ℕ, (n:�
     not_tendsto_nhds_of_tendsto_atTop (escapes.comp increasing.tendsto_atTop) a
 
 theorem problem_11_4_201 :
-    ∃ u : UniformSpace ℝ, u.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧ @CompleteSpace ℝ u ∧
-      ¬ SemimetrizableUniformity u := by
-  refine ⟨RealUniformity ℝ,example_11_4_4_b (X := ℝ),
+    ∃ u : UniformSpace ℝ, u.toTopologicalSpace = Real.pseudoMetricSpace.toUniformSpace.toTopologicalSpace ∧
+      @CompleteSpace ℝ u ∧ ¬ SemimetrizableUniformity u := by
+  have topology := example_11_4_4_b (X := ℝ)
+  refine ⟨RealUniformity ℝ,topology,
     (example_11_4_5 (X := ℝ)).mpr (theorem_8_6_3 (X := ℝ)),?_⟩
-  let usual : PseudoMetricSpace ℝ := inferInstance
   rintro ⟨d,same⟩
-  letI : PseudoMetricSpace ℝ := usual
-  have compatible : d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) :=
-    (congrArg (fun u : UniformSpace ℝ => u.toTopologicalSpace) same).trans
-      (example_11_4_4_b (X := ℝ))
+  letI : PseudoMetricSpace ℝ := Real.pseudoMetricSpace
+  have compatible := (congrArg (fun u : UniformSpace ℝ => u.toTopologicalSpace) same).trans topology
   let radius := fun n : ℕ => 1 / ((n:ℝ)+1)
   have chooseRight (n : ℕ) : ∃ y : ℝ, (n:ℝ) < y ∧ y < (n:ℝ)+1 ∧
       @dist ℝ d.toDist n y < radius n := by
-    have near : @Metric.ball ℝ d n (radius n) ∈ 𝓝 (n:ℝ) := by
-      rw [← compatible]
-      exact @Metric.ball_mem_nhds ℝ d _ _ (by unfold radius; positivity)
-    obtain ⟨y,⟨left,right⟩,hit⟩ := nonempty_of_mem
+    have near := @Metric.ball_mem_nhds ℝ d n (radius n) (by unfold radius; positivity)
+    rw [compatible] at near
+    obtain ⟨y,⟨left,right⟩,hit⟩ := Filter.nonempty_of_mem
       (inter_mem (Ioo_mem_nhdsGT (show (n:ℝ) < n+1 by linarith)) (mem_nhdsWithin_of_mem_nhds near))
     exact ⟨y,left,right,(@dist_comm ℝ d _ _).trans_lt hit⟩
   choose y left right close using chooseRight
@@ -158,10 +155,12 @@ private theorem compressedUniformity {X : Type*} [d : PseudoMetricSpace X] :
   nlinarith
 
 theorem problem_11_5_201_interval :
+    let usualDist : unitInterval → unitInterval → ℝ := dist
+    let usualUniformity : UniformSpace unitInterval := inferInstance
     ∃ d e : PseudoMetricSpace unitInterval,
-      (∀ x y, @dist _ d.toDist x y = dist x y / (1 + dist x y)) ∧
-      (∀ x y, @dist _ e.toDist x y = min (dist x y) 1) ∧
-      SeparatedCompletion segmentIn ∧
+      (∀ x y, @dist _ d.toDist x y = usualDist x y / (1 + usualDist x y)) ∧
+      (∀ x y, @dist _ e.toDist x y = min (usualDist x y) 1) ∧
+      @SeparatedCompletion _ _ _ usualUniformity segmentIn ∧
       @SeparatedCompletion _ _ (d.toUniformSpace.comap segmentIn) d.toUniformSpace segmentIn ∧
       @SeparatedCompletion _ _ (e.toUniformSpace.comap segmentIn) e.toUniformSpace segmentIn := by
   have segment : SeparatedCompletion segmentIn :=

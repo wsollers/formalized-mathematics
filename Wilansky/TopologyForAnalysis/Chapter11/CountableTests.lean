@@ -128,6 +128,8 @@ abbrev SeparatedUniformSorgenfreyPlaneNotNormal := problem_11_4_121 -- 247:11-12
 theorem problem_11_4_125 [u : UniformSpace X] : ∃ v : UniformSpace X,
     EquivalentUniformities u v ∧ @TotallyBounded X v univ := by
   let quotient := (SeparationQuotient.mk : X → SeparationQuotient X)
+  haveI : T35Space (SeparationQuotient X) :=
+    @T35Space.mk _ _ inferInstance (theorem_11_5_2 (X := SeparationQuotient X))
   have total := example_11_4_2_total (X := SeparationQuotient X)
   have compatible := example_11_4_2_topology (X := SeparationQuotient X)
   let beta := BetaUniformity (SeparationQuotient X)

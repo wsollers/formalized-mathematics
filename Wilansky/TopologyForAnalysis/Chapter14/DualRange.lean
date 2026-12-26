@@ -30,8 +30,11 @@ private theorem coordinateMonic : Mono multiplyCoordinate := by
 
 private def evaluation : curves →L[ℝ] ℝ := ContinuousMap.evalCLM ℝ (0 : unitInterval)
 
+private abbrev coordinatePull : (curves →L[ℝ] ℝ) →L[ℝ] (curves →L[ℝ] ℝ) :=
+  (pullDual multiplyCoordinate).val
+
 private theorem farFromEvaluation (g : curves →L[ℝ] ℝ) :
-    1 / 2 ≤ ‖evaluation - (pullDual multiplyCoordinate).val g‖ := by
+    1 / 2 ≤ ‖evaluation - coordinatePull g‖ := by
   let δ := 1 / (2 * (‖g‖ + 1))
   have positive : 0 < δ := by unfold δ; positivity
   have denominator (t : unitInterval) : 0 < δ + (t : ℝ) :=
@@ -60,7 +63,7 @@ private theorem farFromEvaluation (g : curves →L[ℝ] ℝ) :
     unfold δ
     rw [← mul_div_assoc,div_le_iff₀ (by positivity : 0 < 2 * (‖g‖ + 1))]
     linarith
-  let difference := evaluation - (pullDual multiplyCoordinate).val g
+  let difference := evaluation - coordinatePull g
   have controls : ‖difference peak‖ ≤ ‖difference‖ :=
     (difference.le_opNorm peak).trans (mul_le_of_le_one_right (norm_nonneg _) small)
   change ‖evaluation peak - g (multiplyCoordinate.val peak)‖ ≤ ‖difference‖ at controls
@@ -72,7 +75,7 @@ theorem problem_14_3_201_c_counterexample :
     ∃ (X Y : RealBanach) (f : X ⟶ Y), Mono f ∧ ¬ Epi (pullDual f) := by
   refine ⟨curves,curves,multiplyCoordinate,coordinateMonic,fun epic => ?_⟩
   let dual := pullDual multiplyCoordinate
-  let S := dual.val.range
+  let S := coordinatePull.range
   have outside : evaluation ∉ S.topologicalClosure := by
     intro member
     have lower : closure (S : Set (curves →L[ℝ] ℝ)) ⊆

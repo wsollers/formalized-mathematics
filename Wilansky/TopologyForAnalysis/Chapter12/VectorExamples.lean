@@ -17,10 +17,10 @@ private def boundedTest {X : Type*} [TopologicalSpace X] (f : C(X,unitInterval))
 
 theorem problem_12_4_103 (X : Type*) [TopologicalSpace X] [T35Space X] :
     CompleteSpace (X →ᵇ ℝ) ∧
-      IsEmbedding (fun x : X => (BoundedContinuousFunction.evalCLM ℝ x :
-        WeakDual ℝ (X →ᵇ ℝ))) := by
+      IsEmbedding (Y := WeakDual ℝ (X →ᵇ ℝ)) (fun x : X => BoundedContinuousFunction.evalCLM ℝ x) := by
   let e : X → WeakDual ℝ (X →ᵇ ℝ) := fun x => BoundedContinuousFunction.evalCLM ℝ x
   have regular : Continuous e := WeakDual.continuous_of_continuous_eval fun f => f.continuous
+  change CompleteSpace (X →ᵇ ℝ) ∧ IsEmbedding e
   refine ⟨inferInstance,isInducing_iff_nhds.mpr (fun x => le_antisymm
     (map_le_iff_le_comap.mp (regular.tendsto x)) ?_),?_⟩
   · intro N near
@@ -39,42 +39,38 @@ theorem problem_12_4_103 (X : Type*) [TopologicalSpace X] [T35Space X] :
     (fun g : WeakDual ℝ (X →ᵇ ℝ) => g (boundedTest f)) equal)
 abbrev TychonoffEmbeddingIntoWeakStarBanachDual := @problem_12_4_103 -- 294:53-295:19 BoundedContinuousFunction.evalCLM
 
+private theorem continuousLine {E : Type*} [TopologicalSpace E] [SMul ℝ E] [ContinuousSMul ℝ E]
+    (x : E) : Continuous (fun a : ℝ => a • x) :=
+  continuous_id.smul continuous_const
+
 theorem problem_12_4_107 (s : TopologicalSpace ℝ) (vector : VectorTopology s) :
-    s = (inferInstance : TopologicalSpace ℝ) ∨ s = ⊤ := by
-  let euclidean := (inferInstance : TopologicalSpace ℝ)
-  have smaller : euclidean ≤ s := by
+    s = Real.pseudoMetricSpace.toUniformSpace.toTopologicalSpace ∨ s = ⊤ := by
+  have smaller : Real.pseudoMetricSpace.toUniformSpace.toTopologicalSpace ≤ s := by
     apply continuous_id_iff_le.mp
-    have scale : @Continuous ℝ ℝ euclidean s (fun a : ℝ => a • (1 : ℝ)) :=
-      vector.2.continuous_smul.comp (continuous_id.prodMk continuous_const)
-    simpa [smul_eq_mul] using scale
+    simpa only [smul_eq_mul,mul_one,id_eq] using (@continuousLine ℝ s _ vector.2 1)
   by_cases closed : @IsClosed ℝ s {0}
   · left
     apply le_antisymm _ smaller
     apply continuous_id_iff_le.mp
     exact (@problem_12_4_104 ℝ _ _ s vector.1 vector.2 (LinearMap.id : ℝ →ₗ[ℝ] ℝ)).mpr closed
   right
-  letI := s
+  letI : TopologicalSpace ℝ := s
   haveI := vector.1
-  haveI := vector.2
-  let S := (⊥ : Submodule ℝ ℝ).topologicalClosure
-  have nonzero : S ≠ ⊥ := by
-    intro same
-    apply closed
-    exact closure_eq_iff_isClosed.mp (congrArg (fun T : Submodule ℝ ℝ => (T : Set ℝ)) same)
-  obtain ⟨x,member,different⟩ := S.ne_bot_iff.mp nonzero
-  have dense : Dense ({0} : Set ℝ) := fun y =>
-    show y ∈ S by simpa [smul_eq_mul,different] using S.smul_mem (y/x) member
-  apply le_antisymm le_top
-  intro U opened
-  rcases U.eq_empty_or_nonempty with empty | inhabited
-  · rw [empty]; exact isOpen_empty
-  have full : U = univ := eq_univ_of_forall fun y => by
-    obtain ⟨z,hit,zero⟩ := (dense.preimage (Homeomorph.addLeft (-y)).isOpenMap)
-      .inter_open_nonempty U opened inhabited
-    have same : z = y := by simpa [neg_add_eq_zero] using (show -y+z = 0 from zero)
-    exact same ▸ hit
-  rw [full]
-  exact isOpen_univ
+  obtain ⟨x,member,different⟩ := Set.not_subset.mp (mt isClosed_of_closure_subset closed)
+  have dense : Dense ({0} : Set ℝ) := by
+    intro y
+    have scaled := @problem_12_4_7_a ℝ _ _ s vector.1 vector.2 (y/x) {0}
+    rw [Set.smul_set_singleton,smul_zero] at scaled
+    exact scaled ⟨x,member,div_mul_cancel₀ y (show x ≠ 0 from different)⟩
+  apply indiscreteTopology_iff.mp
+  apply Chapter02.problem_2_5_17.mpr
+  intro y
+  have translated := dense.preimage (Homeomorph.addLeft (-y)).isOpenMap
+  have same : (Homeomorph.addLeft (-y)) ⁻¹' ({0} : Set ℝ) = {y} := by
+    ext z
+    change -y + z = 0 ↔ z = y
+    constructor <;> intro h <;> linarith
+  rwa [same] at translated
 abbrev OnlyEuclideanAndIndiscreteRealVectorTopologies := problem_12_4_107 -- 295:32-33
 
 section DenseSubspaces
@@ -92,7 +88,7 @@ private theorem denseOfApproximation (S : Submodule ℝ E) {r R : ℝ}
     S.isClosed_topologicalClosure (x := x) outside
   obtain ⟨c,larger,inside⟩ := exists_between smaller
   have pos := radius.trans larger
-  have nonzero : f ≠ 0 := fun zero => zero_ne_one (by simpa [zero] using unit)
+  have nonzero : f ≠ 0 := fun zero => (show (0 : ℝ) ≠ 1 from zero_ne_one) (by simpa [zero] using unit)
   have estimate : ‖f‖ ≤ ‖f‖ * r / c := by
     apply ContinuousLinearMap.opNorm_le_of_unit_norm (by positivity)
     intro y size

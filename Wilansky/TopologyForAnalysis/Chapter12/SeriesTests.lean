@@ -89,7 +89,7 @@ theorem problem_12_4_120_corrected (A : ℕ → ℕ → ℝ) (a x : ℕ → ℝ)
         funext k
         simp only [front,rest]
         split <;> simp
-      rw [decompose]
+      conv_lhs => rw [decompose]
       exact (finite.add (converges.summable.of_norm_bounded comparison).hasSum).tsum_eq
     have margin : (2*M+1)*δ = ε/2 := by
       unfold δ
@@ -172,9 +172,10 @@ theorem problem_12_4_122 {E F : Type*} [AddCommGroup E] [Module ℝ E]
       intro y
       obtain ⟨x,rfl⟩ := onto y
       have limit : Tendsto (fun n : ℕ => ((n : ℝ)+1)⁻¹ • x) atTop (𝓝 0) := by
-        simpa using (tendsto_inv_atTop_zero.comp (tendsto_atTop_mono
-          (fun n : ℕ => le_add_of_nonneg_right (show (0 : ℝ) ≤ 1))
-          tendsto_natCast_atTop_atTop)).smul (tendsto_const_nhds (x := x))
+        have grows : Tendsto (fun n : ℕ => (n : ℝ)+1) atTop atTop :=
+          tendsto_atTop_mono (fun _ => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop
+        simpa only [Function.comp_def,zero_smul] using
+          (tendsto_inv_atTop_zero.comp grows).smul_const x
       obtain ⟨n,member⟩ := (limit.eventually_mem nearZero).exists
       refine mem_iUnion.mpr ⟨n,_,subset_closure ⟨_,member,rfl⟩,?_⟩
       change ((n : ℝ)+1) • f (((n : ℝ)+1)⁻¹ • x) = f x

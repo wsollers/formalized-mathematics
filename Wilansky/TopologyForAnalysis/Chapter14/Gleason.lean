@@ -41,7 +41,7 @@ theorem p325_l16 [CompactSpace X] [T2Space X] [DiscreteTopology D] (i : D → X)
   have agrees : u ∘ r = f :=
     etaDense.equalizer (u.continuous.comp r.continuous) f.continuous
       (funext fun d => by simp [f,r,right])
-  exact ⟨F,closed,u,covers,minimal,r,overIdentity minimal
+  exact ⟨F,closed,u,fun x => ⟨sectionMap x,right x⟩,minimal,r,overIdentity minimal
     ⟨r ∘ Subtype.val,r.continuous.comp continuous_subtype_val⟩
       fun x => congrFun agrees x.val⟩
 abbrev MinimalBetaRetract := @p325_l16 -- 325:16-59 | Extend a discretized dense map, minimize its closed support, and extend a section to obtain a retraction.
@@ -80,9 +80,10 @@ theorem problem_14_1_204 :
       by_cases same : z = x
       · rw [same]; rfl
       exact (outside ⟨z,same,rfl⟩).elim
-    obtain ⟨y,hit,miss⟩ := not_subset.mp missing
-    exact Subset.antisymm small (singleton_subset_iff.mpr
-      (show y = u x from small miss) ▸ show y ∈ (u '' {x}ᶜ)ᶜ from miss)
+    obtain ⟨y,_,miss⟩ := not_subset.mp missing
+    have same : y = u x := small miss
+    subst y
+    exact Subset.antisymm small (singleton_subset_iff.mpr miss)
   have clopen : IsClopen ({u x} : Set unitInterval) :=
     ⟨isClosed_singleton,equal ▸ closed.isOpen_compl⟩
   have full := (preconnectedSpace_iff_clopen.mp inferInstance _ clopen).resolve_left
