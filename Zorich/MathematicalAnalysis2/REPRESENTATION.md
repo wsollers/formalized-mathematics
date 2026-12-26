@@ -2514,3 +2514,11 @@ For a nonzero h shorter than the radius, a + th stays in that
 ball and differs from a for 0 < t < 1. Continuity holds on the
 closed segment. The restricted corollary gives an error at most
 ε‖h‖, so (10.31) gives the derivative L at a.
+
+PDF 96:42–45. Use Definition 2 of §10.3 with linear part zero,
+so the assumption includes existence of the derivative everywhere
+on U. Differentiability gives continuity. By uniqueness the
+derivative used in (10.46) is zero on every contained segment.
+Formula (10.26) makes the supremum zero and forces equality
+of the endpoint images. Convexity supplies such a segment for
+any two points. The pairwise statement also covers empty U.
