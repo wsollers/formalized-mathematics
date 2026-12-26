@@ -1720,6 +1720,14 @@ with coefficients Re(iⁿ)/n! and Im(iⁿ)/n!, respectively. Each projection
 commutes with finite sums and passage to the limit by §4.6, so the
 ordered series sum to cos x and sin x.
 
+At degree 2n the power of i equals (−1)ⁿ. At degree 2n+1 it
+equals i(−1)ⁿ. The cosine series therefore has vanishing odd
+terms, and the sine series has vanishing even terms. Merge each
+absolutely convergent series with its missing zero terms. Since
+the resulting series converge at every real x, the radius criterion
+of §4.1 gives infinite radii. Their sums give the expansions at
+zero on every interval (−r,r) with r > 0.
+
 The addition formula and conjugation supply the real
 identities. All-degree coefficients with zeros at the opposite parity
 permit termwise differentiation and recentering.

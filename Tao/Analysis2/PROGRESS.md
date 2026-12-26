@@ -597,6 +597,9 @@ exponential ratios at nonzero x and checks the zero tail at x = 0.
 The sums at all real x (`p103_l12_series`) now use the ordered
 partial sums from this volume. Taking real and imaginary parts
 of the expansion of exp(ix) gives the full coefficient sequences.
+The infinite radii in `p103_l12` now follow from the ratio tests
+by inserting alternating zero coefficients. The expansions about
+zero hold on every interval of positive radius.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The
