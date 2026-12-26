@@ -7,7 +7,7 @@ import Mathlib.Analysis.SpecificLimits.Basic
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter13
 open Set Topology Filter TopologicalSpace UniformSpace Chapter11
-open scoped Uniformity
+open scoped Uniformity UniformConvergence
 
 abbrev Ray := ↥(Ici (0 : ℝ))
 def dilatedRay (n : ℕ) (x : Ray) : ℝ := x.val * (1 + 1 / (n + 1 : ℝ))
@@ -37,11 +37,13 @@ theorem example_13_2_1_bound (n : ℕ) (x : Ray) :
 abbrev CompressedDilationError := example_13_2_1_bound -- 305:21-23 | The compressed discrepancy is explicitly smaller than the reciprocal index.
 theorem example_13_2_1_compressed :
     @TendstoUniformly Ray ℝ ℕ CompressedDistance.toUniformSpace dilatedRay Subtype.val atTop := by
+  have eventuallySmall (ε : ℝ) (positive : 0 < ε) :
+      ∀ᶠ n : ℕ in atTop, 1 / (n+1 : ℝ) < ε :=
+    tendsto_one_div_add_atTop_nhds_zero_nat.eventually (gt_mem_nhds positive)
   letI := CompressedDistance
   apply Metric.tendstoUniformly_iff.mpr
   intro ε positive
-  filter_upwards [(tendsto_one_div_add_atTop_nhds_zero_nat.eventually (gt_mem_nhds positive))]
-    with n small x
+  filter_upwards [eventuallySmall ε positive] with n small x
   exact (example_13_2_1_bound n x).2.trans small
 abbrev DilationsConvergeInCompressedMetric := example_13_2_1_compressed -- 305:21-23 | A dilation sequence converges uniformly in the compressed distance. | Metric.tendstoUniformly_iff
 theorem example_13_2_1_error (n : ℕ) (x : Ray) :
@@ -81,9 +83,11 @@ theorem example_13_2_1_different :
   exact example_13_2_1_euclidean (wholeLimit.mp compressed)
 abbrev SameRealTopologyDifferentUniformLimits := example_13_2_1_different -- 305:3-27 | Equivalent metrics can yield inequivalent whole-space uniform convergence topologies.
 
-theorem rangeTestCollision (u : UniformSpace ℝ) (compatible : u.toTopologicalSpace =
-    (inferInstance : TopologicalSpace ℝ)) :
-    SetOpen (id : (Ray → ℝ) → Ray → ℝ) {univ} ≠ rayTopology u := by
+private abbrev usualRealTopology : TopologicalSpace ℝ := inferInstance
+
+theorem rangeTestCollision (u : UniformSpace ℝ) (compatible : u.toTopologicalSpace = usualRealTopology) :
+    @SetOpen Ray ℝ (Ray → ℝ) usualRealTopology id {univ} ≠ rayTopology u := by
+  letI : TopologicalSpace ℝ := usualRealTopology
   let f : Ray → ℝ := Subtype.val
   let g : Ray → ℝ := fun _ => 0
   have limit : Tendsto (fun _ : Unit => g) (pure ())
@@ -91,21 +95,21 @@ theorem rangeTestCollision (u : UniformSpace ℝ) (compatible : u.toTopologicalS
     apply setOpenLimit.mpr
     rintro _ member G opened maps
     obtain rfl := mem_singleton_iff.mp member
-    exact Eventually.of_forall fun _ _ _ => maps (mem_univ (⟨0,le_rfl⟩ : Ray))
+    exact Eventually.of_forall fun _ _ _ => maps (mem_univ (⟨0,by simp⟩ : Ray))
   intro equal
   rw [equal] at limit
   have value : Tendsto (fun _ : Unit => (0 : ℝ)) (pure ()) (@nhds ℝ u.toTopologicalSpace 1) := by
     letI := u
-    exact (wholeLimit.mp limit).tendsto_at (⟨1,zero_le_one⟩ : Ray)
+    exact (wholeLimit.mp limit).tendsto_at (⟨1,by simp⟩ : Ray)
   rw [compatible] at value
   exact zero_ne_one (tendsto_nhds_unique tendsto_const_nhds value)
 theorem problem_13_2_2_counterexample :
     SetOpen (id : (Ray → ℝ) → Ray → ℝ) {univ} ≠ rayTopology inferInstance :=
-  rangeTestCollision _ rfl
+  rangeTestCollision inferInstance rfl
 abbrev WholeRangeTestsMissEuclideanEvaluation := problem_13_2_2_counterexample -- 306:24-25 | The constant zero specializes to the inclusion for the whole test, unlike uniform convergence.
 theorem problem_13_2_2_b :
     SetOpen (id : (Ray → ℝ) → Ray → ℝ) {univ} ≠ rayTopology CompressedDistance.toUniformSpace :=
-  rangeTestCollision _ example_11_1_2_topology
+  rangeTestCollision CompressedDistance.toUniformSpace example_11_1_2_topology
 abbrev WholeRangeTestsMissCompressedEvaluation := problem_13_2_2_b -- 306:24-25 | Whole-range windows also differ from compressed uniform convergence.
 
 section
@@ -120,7 +124,7 @@ theorem finiteConvergence (read : F → X → Y) :
     TestUniformity read {S | S.Finite} = UniformSpace.comap read inferInstance := by
   have same := (UniformOnFun.isUniformEmbedding_toFun_finite X Y).comap_uniformity
   apply UniformSpace.ext
-  rw [TestUniformity,p303_l53,uniformity_comap,← same,comap_comap]
+  rw [TestUniformity,p303_l53,uniformity_comap,← same,Filter.comap_comap]
   rfl
 theorem example_13_2_2_le :
     TestUniformity (id : (X → Y) → X → Y) {univ} ≤ (inferInstance : UniformSpace (X → Y)) := by
@@ -165,7 +169,9 @@ theorem problem_13_2_106_limit : ¬ TendstoUniformly shrinkingLine (fun _ => 0) 
 abbrev DividedIdentityNotUniformlyNull := problem_13_2_106_limit -- 307:29-31 | Dividing the identity by increasing integers fails to give uniform convergence.
 theorem problem_13_2_106 : ¬ ContinuousSMul ℝ (ℝ →ᵤ ℝ) := by
   intro action
-  have limit := tendsto_one_div_add_atTop_nhds_zero_nat.smul
+  have scalar : Tendsto (fun n : ℕ => 1 / (n+1 : ℝ)) atTop (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have limit := scalar.smul
     (tendsto_const_nhds (x := UniformFun.ofFun (id : ℝ → ℝ)))
   rw [zero_smul] at limit
   apply problem_13_2_106_limit
