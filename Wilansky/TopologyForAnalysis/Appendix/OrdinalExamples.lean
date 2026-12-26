@@ -73,7 +73,9 @@ theorem p383_l46 : ¬ T4Space (W × W₊) := by
     apply Set.disjoint_left.mpr
     intro p onGraph onEdge
     have equality : includeOrdinal p.1 = endpoint := Eq.trans onGraph onEdge
-    exact p.1.property.ne (congrArg Subtype.val equality)
+    have member := mem_range_self (f := includeOrdinal) p.1
+    rw [includeOrdinalRange] at member
+    exact member equality
   obtain ⟨U,V,openU,openV,coversGraph,coversEdge,disjoint⟩ :=
     normal_separation graphClosed edgeClosed apart
   let inclusion := fun p : W × W => (p.1,includeOrdinal p.2)

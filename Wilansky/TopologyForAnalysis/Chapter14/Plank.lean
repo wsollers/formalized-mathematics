@@ -68,8 +68,9 @@ private theorem columnStable (f : C(Plank,ℝ)) (n : ℕ) :
     haveI : (coclosedCompact W).NeBot := by infer_instance
     have far := (compactInitial a).compl_mem_coclosedCompact_of_isClosed isClosed_Iic
     exact tendsto_nhds_unique ((g.continuous.tendsto ∞).comp OnePoint.tendsto_coe_infty)
-      (tendsto_const_nhds.congr (by
+      (tendsto_const_nhds.congr' (by
         filter_upwards [far] with x outside
+        change ¬ x ≤ a at outside
         exact (stable x (not_le.mp outside).le).symm))
   exact ⟨a,fun x above => (stable x above).trans same.symm⟩
 
@@ -88,7 +89,8 @@ theorem p342_l38 : CEmbedded (Subtype.val : Plank → ClosedPlank) := by
   refine ⟨⟨extend,continuous_iff_continuousAt.mpr ?_⟩,funext agrees⟩
   intro point
   by_cases hit : point ∈ Plank
-  · apply p342_l34.1.isOpenEmbedding_subtypeVal.continuousAt_iff.mp (x := ⟨point,hit⟩)
+  · apply (p342_l34.1.isOpenEmbedding_subtypeVal.continuousAt_iff
+      (x := ⟨point,hit⟩) (g := extend)).mp
     rw [show extend ∘ (Subtype.val : Plank → ClosedPlank) = f from funext agrees]
     exact f.continuous.continuousAt
   have pointEq : point = MissingCorner := by_contradiction fun different => hit different
@@ -109,7 +111,8 @@ theorem p342_l38 : CEmbedded (Subtype.val : Plank → ClosedPlank) := by
       exact (stable n cut ((upper (mem_range_self n)).trans (le_max_left _ _))).trans
         (agrees (rim n)).symm
   | coe x =>
-    have above : cut ≤ x := (not_le.mp fun h => outside (mem_image_of_mem _ h)).le
+    have above : cut ≤ x := (lt_of_not_ge fun h =>
+      outside (mem_image_of_mem ((↑) : W → OnePoint W) (mem_Iic.mpr h))).le
     refine Eq.trans ?_ (agrees (atHeight x s)).symm
     induction s using OnePoint.rec with
     | infty => exact (topStable cut (le_max_right _ _)).trans

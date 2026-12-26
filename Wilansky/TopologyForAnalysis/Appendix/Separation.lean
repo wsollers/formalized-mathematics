@@ -40,12 +40,30 @@ theorem p365_l76 [FrechetUrysohnSpace X] (unique : UniqueSequences X) :
   apply closure_subset_iff_isClosed.mp
   intro x adherent
   obtain ⟨sequence,inside,limit⟩ := mem_closure_iff_seq_limit.mp adherent
-  haveI := isCompact_iff_compactSpace.mp compact
-  obtain ⟨y,indices,rising,converges⟩ :=
-    SeqCompactSpace.tendsto_subseq (fun n => (⟨sequence n,inside n⟩ : K))
-  have equal : x = y.val := unique (sequence ∘ indices) x y.val
-    (limit.comp rising.tendsto_atTop) ((continuous_subtype_val.tendsto y).comp converges)
-  exact equal.symm ▸ y.property
+  haveI := problem_4_1_117_b unique
+  obtain ⟨y,member,cluster⟩ := compact.isCountablyCompact.seq_clusterPt sequence (.of_forall inside)
+  by_cases same : x = y
+  · exact same.symm ▸ member
+  -- Fréchet-Urysohn gives a sequence from the punctured range, not necessarily a subsequence.
+  have close : y ∈ closure (range sequence \ {y}) := by
+    apply mem_closure_iff_nhds.mpr
+    intro U near
+    have avoid : ∀ᶠ n in atTop, sequence n ≠ y :=
+      limit (isClosed_singleton.isOpen_compl.mem_nhds (show x ∈ ({y}ᶜ : Set X) from same))
+    obtain ⟨n,hit,different⟩ := ((mapClusterPt_iff_frequently.mp cluster U near).and_eventually avoid).exists
+    exact ⟨sequence n,hit,mem_range_self n,different⟩
+  obtain ⟨terms,hits,second⟩ := mem_closure_iff_seq_limit.mp close
+  have first : Tendsto terms atTop (𝓝 x) := by
+    intro U near
+    obtain ⟨N,later⟩ := eventually_atTop.mp (limit.eventually (eventually_mem_set.mpr near))
+    have finite : ((range sequence \ {y}) \ U).Finite := by
+      apply ((finite_Iio N).image sequence).subset
+      rintro _ ⟨⟨⟨k,rfl⟩,_⟩,miss⟩
+      exact ⟨k,lt_of_not_ge fun h => miss (later k h),rfl⟩
+    have outside : y ∈ ((range sequence \ {y}) \ U)ᶜ := fun h => h.1.2 rfl
+    filter_upwards [second (finite.isClosed.isOpen_compl.mem_nhds outside)] with n away
+    exact by_contradiction fun miss => away ⟨hits n,miss⟩
+  exact (same (unique terms x y first second)).elim
 abbrev FrechetUniqueLimitsCloseCompactSets := @p365_l76
 
 theorem p382_l15 [LocallyCompactSpace X] (closed : CompactSetsClosed X) : T3Space X := by

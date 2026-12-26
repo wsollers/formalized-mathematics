@@ -62,7 +62,8 @@ theorem p340_l51 (f : C(W,ℝ)) : ∃ a, ∀ x ≥ a, f x = f a := by
     obtain ⟨a,inside⟩ := tailSquare (U := U) (opened.mem_nhdsSet.mpr (by
       rintro ⟨x,y⟩ (same : x = y)
       subst y; simp [U]; positivity))
-    exact ⟨a,fun x hx y hy => inside ⟨hx,hy⟩⟩
+    exact ⟨a,fun x hx y hy => inside (show (x,y) ∈ Ici a ×ˢ Ici a from
+      ⟨mem_Ici.mpr hx,mem_Ici.mpr hy⟩)⟩
   choose bound tight using control
   obtain ⟨a,upper,_⟩ := lemma_14_5_1 bound
   refine ⟨a,fun x hx => dist_le_zero.mp ?_⟩
@@ -83,6 +84,7 @@ theorem p341_l06 : CEmbedded ((↑) : W → OnePoint W) := by
     refine continuousAt_infty.mpr fun S near => ⟨Iic a,isClosed_Iic,compactInitial a,?_⟩
     intro x outside
     change f x ∈ S
+    change ¬ x ≤ a at outside
     rw [stable x (not_le.mp outside).le]
     exact mem_of_mem_nhds near
 abbrev CountableOrdinalsRealEmbedded := p341_l06 -- 340:54-341:7 | Extend at infinity by the stable value.
@@ -90,7 +92,7 @@ theorem p341_l07 : EquivalentOver (eta (X := W)) ((↑) : W → OnePoint W) := b
   obtain ⟨h,agrees⟩ := theorem_8_5_2 ⟨p172_l08,inferInstance⟩ (example_8_5_2_a p341_l06)
   exact ⟨h.symm,funext fun x => h.symm_apply_eq.mpr (congrFun agrees x).symm⟩
 abbrev OrdinalBetaIsOnePoint := p341_l07 -- 341:6-7 | This one-point compactification identifies beta over the original space.
-theorem problem_14_5_10 : ∃! u : UniformSpace W, u.toTopologicalSpace = inferInstance :=
+theorem problem_14_5_10 : ∃! u : UniformSpace W, u.toTopologicalSpace = (inferInstance : TopologicalSpace W) :=
   problem_11_5_108 p341_l07
 abbrev UniqueOrdinalUniformity := problem_14_5_10 -- 341:46 | Countable compactness and the beta identification imply uniqueness.
 theorem problem_14_5_11_c : NormalSpace W ∧ SeqCompactSpace (Beta W) := by
@@ -105,7 +107,7 @@ theorem problem_14_5_11_c : NormalSpace W ∧ SeqCompactSpace (Beta W) := by
 abbrev NormalExampleWithSequentiallyCompactBeta := problem_14_5_11_c -- 341:49-50 | Transport sequential compactness along the compactification equivalence.
 
 theorem problem_14_5_201 :
-    (AlphaUniformity W).toTopologicalSpace = inferInstance ∧
+    (AlphaUniformity W).toTopologicalSpace = (inferInstance : TopologicalSpace W) ∧
       𝓤[AlphaUniformity W] = DiagonalFilter W := by
   refine ⟨example_11_4_2_alphaTopology,le_antisymm ?_ ?_⟩
   · letI : UniformSpace (OnePoint W) := uniformSpaceOfCompactR1
@@ -113,6 +115,7 @@ theorem problem_14_5_201 :
     obtain ⟨a,small⟩ := tailSquare near
     let embed := ((↑) : W → OnePoint W)
     let pairs := Prod.map embed embed
+    have embedded : IsOpenEmbedding pairs := isOpenEmbedding_coe.prodMap isOpenEmbedding_coe
     let outside := (embed '' Iic a)ᶜ
     let V := (pairs '' U) ∪ (outside ×ˢ outside)
     have around : V ∈ 𝓤 (OnePoint W) := by
@@ -126,21 +129,17 @@ theorem problem_14_5_201 :
           OnePoint.infty_notMem_image_coe
         exact mem_of_superset (prod_mem_nhds far far) subset_union_right
       | coe x =>
-        obtain ⟨A,left,B,right,rectangle⟩ := mem_nhds_prod_iff.mp
-          (mem_nhdsSet_iff_forall.mp near (x,x) rfl)
-        apply mem_of_superset (prod_mem_nhds
-          (isOpenEmbedding_coe.isOpenMap.image_mem_nhds left)
-          (isOpenEmbedding_coe.isOpenMap.image_mem_nhds right))
-        rintro _ ⟨⟨b,hb,rfl⟩,⟨c,hc,rfl⟩⟩
-        exact Or.inl ⟨(b,c),rectangle ⟨hb,hc⟩,rfl⟩
+        have localNear : U ∈ 𝓝 (x,x) := mem_nhdsSet_iff_forall.mp near (x,x) rfl
+        exact mem_of_superset (embedded.isOpenMap.image_mem_nhds localNear) subset_union_left
+    change U ∈ comap pairs (𝓤 (OnePoint W))
     refine mem_comap.mpr ⟨V,around,?_⟩
     rintro ⟨b,c⟩ (⟨p,hit,same⟩ | far)
-    · have inj : Function.Injective pairs :=
-        Prod.map_injective.mpr ⟨OnePoint.coe_injective,OnePoint.coe_injective⟩
-      exact inj same ▸ hit
-    exact small ⟨(not_le.mp fun h => far.1 (mem_image_of_mem embed h)).le,
-      (not_le.mp fun h => far.2 (mem_image_of_mem embed h)).le⟩
-  have weaker := @nhdsSet_diagonal_le_uniformity W (AlphaUniformity W)
+    · exact embedded.injective same ▸ hit
+    have tail (x : W) (hx : embed x ∈ outside) : x ∈ Ici a :=
+      mem_Ici.mpr (lt_of_not_ge fun h => hx (mem_image_of_mem embed (mem_Iic.mpr h))).le
+    exact small (show (b,c) ∈ Ici a ×ˢ Ici a from ⟨tail b far.1,tail c far.2⟩)
+  have weaker : @DiagonalFilter W (AlphaUniformity W).toTopologicalSpace ≤ 𝓤[AlphaUniformity W] :=
+    @nhdsSet_diagonal_le_uniformity W (AlphaUniformity W)
   rw [example_11_4_2_alphaTopology] at weaker
   exact weaker
 abbrev OrdinalDiagonalUniformity := problem_14_5_201 -- 342:25 | A large square on a tail supplies the missing neighborhood at infinity.

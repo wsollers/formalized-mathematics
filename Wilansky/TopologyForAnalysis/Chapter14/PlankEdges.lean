@@ -39,7 +39,7 @@ theorem problem_14_6_201 : IsClosed longEdge ∧ IsClosed shortEdge ∧ Disjoint
   rintro ⟨U,V,openU,openV,left,right,apart⟩
   have far (n : ℕ) : ∃ a : W, ∀ x > a, atHeight x n ∈ V := by
     have inside := (columnContinuous n).continuousAt.preimage_mem_nhds
-      (openV.mem_nhds (show column n ∞ ∈ V from right rfl))
+      (openV.mem_nhds (right (show column n ∞ ∈ shortEdge from rfl)))
     obtain ⟨K,⟨_,compact⟩,outside⟩ :=
       hasBasis_coclosedCompact.mem_iff.mp (OnePoint.tendsto_coe_infty inside)
     obtain ⟨a,upper⟩ := problem_14_5_105 compact
@@ -47,7 +47,8 @@ theorem problem_14_6_201 : IsClosed longEdge ∧ IsClosed shortEdge ∧ Disjoint
   choose bound large using far
   obtain ⟨a,upper,_⟩ := lemma_14_5_1 bound
   have limit := ((heightContinuous (nextOrdinal a)).tendsto ∞).comp naturalEndpoint
-  obtain ⟨n,hit⟩ := (limit.eventually (openU.mem_nhds (left rfl))).exists
+  obtain ⟨n,hit⟩ := (limit.eventually (openU.mem_nhds
+    (left (show atHeight (nextOrdinal a) ∞ ∈ longEdge from rfl)))).exists
   exact disjoint_left.mp apart hit (large n _ ((upper (mem_range_self n)).trans_lt (belowNext a)))
 abbrev PlankEdgesInseparable := problem_14_6_201 -- 343:23-25 | Bound the countably many column cutoffs, then approach the other edge along one higher level.
 theorem problem_14_6_4 : ¬ NormalSpace Plank :=
@@ -119,7 +120,8 @@ abbrev PlankNotRealcompact := problem_14_6_101_a -- 343:20 | Pseudocompactness w
 theorem problem_14_6_101_b : ¬ Chapter10.RegularParacompact Plank :=
   fun para => problem_14_6_4 (corollary_14_4_1 para).1
 abbrev PlankNotParacompact := problem_14_6_101_b -- 343:20-21 | Paracompactness would imply normality.
-theorem problem_14_6_102 : ∃! u : UniformSpace Plank, u.toTopologicalSpace = inferInstance := by
+theorem problem_14_6_102 : ∃! u : UniformSpace Plank,
+    u.toTopologicalSpace = (inferInstance : TopologicalSpace Plank) := by
   obtain ⟨h,agrees⟩ := p342_l58
   obtain ⟨restore,_,fixed⟩ := p342_l35
   refine Chapter11.uniqueAtOnePoint p342_l57 ⟨h.trans restore.symm,funext fun p => ?_⟩
