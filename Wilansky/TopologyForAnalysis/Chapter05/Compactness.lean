@@ -152,6 +152,7 @@ theorem problem_5_4_4 {fine coarse : TopologicalSpace X} (weaker : fine ≤ coar
   simpa only [Set.image_id] using
     @IsCompact.image X X fine coarse univ id full (continuous_id_of_le weaker)
 abbrev WeakenTopologyPreservesCompactness := @problem_5_4_4
+omit [TopologicalSpace X] in
 theorem problem_5_4_8 {ι : Type*} [Nonempty ι] {C : ι → Set X}
     (finite : FiniteIntersectionProperty C) :
     IsFilterBase (range fun J : Finset ι => ⋂ i ∈ J, C i) := by
