@@ -2415,3 +2415,16 @@ Take M = max(1,C), including when E is empty. Convexity is expressed
 by inclusion of every segment with endpoints in E, using real
 parameters also for complex spaces. Restrict (10.31) to the segment
 and apply the finite-increment estimate from PDF 92 to get (10.55).
+
+PDF 95:3–21. Define ω(δ) by the supremum on pairs in E at
+distance strictly less than δ. Include zero among the values.
+For positive δ and nonempty E the diagonal already contributes
+zero. Otherwise this convention gives zero for an empty family.
+The triangle inequality and compactness bound all the values.
+Uniform continuity of D gives a radius for ε/2, so the supremum
+is less than ε for all sufficiently small positive δ.
+
+Use the corollary on the segment with A = D(x). For 0 < t < 1
+the point x + th belongs to E by convexity and is at distance
+t‖h‖ ≤ ‖h‖ < δ from x. Each difference of derivatives therefore
+has norm bounded by ω(δ), giving (10.56).
