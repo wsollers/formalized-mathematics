@@ -345,6 +345,10 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   indexed families in a normed additive group. For countable selection,
   `proposition_6_1_2` uses a proper target so that bounded sequences
   have convergent subsequences, as in the printed case of ℂ.
+  The p. 150 proof of `proposition_6_1_4` works for indexed families
+  between pseudometric spaces with compact domain. The general
+  uniform-space version remains available as
+  `CompactUniformSpaceEquicontinuity`.
   Compact Ascoli, shrinking peak and phase arguments still use
   `Lebl.BasicAnalysis2.Chapter11`.
   Positive indices use `n+1` or a strictly increasing selection of positive

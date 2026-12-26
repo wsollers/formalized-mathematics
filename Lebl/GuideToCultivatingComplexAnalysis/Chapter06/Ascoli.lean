@@ -18,8 +18,9 @@ theorem exercise_6_1_5 [Finite ι] (x : X) :
   ⟨equicontinuousAt_finite,equicontinuous_finite,uniformEquicontinuous_finite⟩
 abbrev FiniteCommonModuli := @exercise_6_1_5
 
-abbrev proposition_6_1_4 := @CompactSpace.uniformEquicontinuous_of_equicontinuous
-abbrev CompactEquicontinuity := @proposition_6_1_4
+/-- The broader uniform-space statement remains available separately
+from the metric proof of Lebl's proposition. -/
+abbrev CompactUniformSpaceEquicontinuity := @CompactSpace.uniformEquicontinuous_of_equicontinuous
 abbrev exercise_6_1_6 := @BasicAnalysis2.Chapter11.proposition_11_6_7
 abbrev ModulusOfUniformlyConvergentSequence := @exercise_6_1_6
 
