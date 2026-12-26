@@ -115,7 +115,8 @@ theorem p342_l38 : CEmbedded (Subtype.val : Plank → ClosedPlank) := by
       outside (mem_image_of_mem ((↑) : W → OnePoint W) (mem_Iic.mpr h))).le
     refine Eq.trans ?_ (agrees (atHeight x s)).symm
     induction s using OnePoint.rec with
-    | infty => exact (topStable cut (le_max_right _ _)).trans
+    | infty =>
+      exact (topStable cut (le_max_right _ _)).trans
         (topStable x ((le_max_right _ _).trans above)).symm
     | coe n =>
       have large : bound n ≤ cut := (upper (mem_range_self n)).trans (le_max_left _ _)

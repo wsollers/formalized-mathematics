@@ -101,7 +101,7 @@ theorem p332_l35 :
     ∃ f : C(ℕ,({-1,1} : Set ℝ)), ¬ ∃ F : C(OnePoint ℕ,({-1,1} : Set ℝ)),
       ∀ n : ℕ, F n = f n := by
   let f : C(ℕ,({-1,1} : Set ℝ)) :=
-    ⟨fun n => ⟨2 * parityReal n - 1,by simp [parityReal]; split <;> norm_num⟩,
+    ⟨fun n => ⟨2 * parityReal n - 1,by unfold parityReal; split <;> norm_num⟩,
       continuous_of_discreteTopology⟩
   refine ⟨f,?_⟩
   rintro ⟨F,agrees⟩

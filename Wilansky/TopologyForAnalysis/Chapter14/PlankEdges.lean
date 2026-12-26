@@ -85,7 +85,10 @@ theorem problem_14_6_3 : ¬ CStarEmbedded (Subtype.val : shortEdge → Plank) :=
       generalize p.val.val.1 = first
       induction first using OnePoint.rec with
       | infty => simp
-      | coe n => simp [parityReal]; split <;> simp
+      | coe n =>
+        change parityReal n ∈ Icc (0:ℝ) 1
+        unfold parityReal
+        split <;> simp
     exact ⟨bddAbove_Icc.mono inside,bddBelow_Icc.mono inside⟩
   obtain ⟨f,agrees⟩ := extend test bounded
   obtain ⟨g,agreesAgain⟩ := p342_l38 f

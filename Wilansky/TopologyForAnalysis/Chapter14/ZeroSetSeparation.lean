@@ -54,8 +54,8 @@ theorem example_14_7_1_b : T35Space Plank ∧ ∃ z : Beta Plank,
   refine ⟨inferInstance,h.symm MissingCorner,?_,?_⟩
   · rintro ⟨p,hit⟩
     exact p.property ((congrFun agrees p).symm.trans (h.eq_symm_apply.mp hit))
-  refine ((h.symm.continuous.tendsto MissingCorner).comp problem_14_6_1.2).congr ?_
-  exact Eventually.of_forall fun n => h.symm_apply_eq.mpr (congrFun agrees (rim n)).symm
+  refine ((h.symm.continuous.tendsto MissingCorner).comp problem_14_6_1.2).congr fun n => ?_
+  exact h.symm_apply_eq.mpr (congrFun agrees (rim n)).symm
 abbrev PlankSequenceReachesBetaRemainder := example_14_7_1_b -- 344:11-13 | The deleted corner becomes a sequential limit in beta.
 abbrev example_14_7_1_c := @Chapter10.problem_10_2_112
 abbrev TychonoffRemainderCharacterObstruction := @example_14_7_1_c -- 344:12-14 | Remainder points still lack countable neighborhood bases.
