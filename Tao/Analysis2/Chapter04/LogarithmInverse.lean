@@ -1,8 +1,9 @@
 import Tao.Analysis2.Chapter04.PositiveExponentialRange
 import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 
-/-! Theorem 4.5.6(a) (PDF 93). Differentiate the logarithm on the
-positive ray, then integrate its derivative on a closed interval. -/
+/-! Theorem 4.5.6(a–b) (PDF 93). Differentiate the logarithm on the
+positive ray and integrate its derivative on a closed interval.
+For products, use the addition law as suggested in Exercise 4.5.5. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -52,6 +53,14 @@ theorem theorem_4_5_6_a {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     (fun t inside => theorem_4_5_6_a_derivative (positive t inside))
 
 abbrev LogarithmIntegral := @theorem_4_5_6_a
+
+theorem theorem_4_5_6_b {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    seriesLog (x * y) = seriesLog x + seriesLog y := by
+  have product : seriesExp (seriesLog x + seriesLog y) = x * y := by
+    rw [theorem_4_5_2_d, seriesExpLog hx, seriesExpLog hy]
+  rw [← product, seriesLogExp]
+
+abbrev LogarithmOfProduct := @theorem_4_5_6_b
 
 theorem seriesLogBridge {y : ℝ} (hy : 0 < y) : seriesLog y = Real.log y := by
   apply seriesExpStrictMono.injective

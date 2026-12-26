@@ -1,9 +1,9 @@
 import Tao.Analysis2.Chapter04.LogarithmInverse
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
-/-! Theorem 4.5.6(b–d), Exercise 4.5.5 (PDF 93–95).
-The addition and power
-identities for the exponential give the algebraic logarithm laws. -/
+/-! Theorem 4.5.6(c–d), Exercise 4.5.5 (PDF 93–95).
+The reciprocal and power identities for the exponential
+give the corresponding logarithm laws. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -11,14 +11,7 @@ noncomputable section
 
 open Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter11
 
-variable {a b x y : ℝ}
-
-theorem theorem_4_5_6_b (hx : 0 < x) (hy : 0 < y) :
-    seriesLog (x*y) = seriesLog x + seriesLog y := by
-  apply seriesExpStrictMono.injective
-  rw [seriesExpLog (mul_pos hx hy),theorem_4_5_2_d,seriesExpLog hx,seriesExpLog hy]
-
-abbrev LogarithmOfProduct := @theorem_4_5_6_b
+variable {x : ℝ}
 
 theorem theorem_4_5_6_c :
     seriesLog 1 = 0 ∧ ∀ x, 0 < x → seriesLog (1/x) = -seriesLog x := by

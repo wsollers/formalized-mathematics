@@ -1520,6 +1520,11 @@ there. The local fundamental theorem in `areaByPrimitive` gives
 the Riemann area log b − log a from the derivative just proved.
 For a = b this uses the singleton area and the difference is zero.
 
+For x, y > 0, Theorem 4.5.2(d) gives
+exp(log x + log y) = exp(log x) exp(log y) = xy.
+Taking the logarithm and applying the other inverse identity gives
+log(xy) = log x + log y.
+
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
 series on both sides of zero. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without
