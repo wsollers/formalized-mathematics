@@ -32,4 +32,35 @@ theorem p235_l14 : ¬BoundedAboutSomePoint (univ : Set ℝ) ∧
     · exact le_rfl
 abbrev TwoMetricsOnTheLine := @p235_l14 -- 235:14-16
 
+/-- Supplied solution of Exercise A.1.1. When x and y are distinct,
+the first leg already has length one, which bounds every distance.
+No point has to be chosen from X. -/
+theorem exercise_A_1_1 (X : Type*) : MetricConditions (UnitOffDiagonal (X := X)) := by
+  have nonnegative (x y : X) : 0 ≤ UnitOffDiagonal x y := by
+    unfold UnitOffDiagonal p235_l15
+    split
+    · exact le_rfl
+    · exact zero_le_one
+  refine ⟨nonnegative, ?_, ?_, ?_⟩
+  · intro x y
+    simp [UnitOffDiagonal, p235_l15]
+  · intro x y
+    by_cases same : x = y
+    · subst y
+      rfl
+    simp [UnitOffDiagonal, p235_l15, same, Ne.symm same]
+  · intro x y z
+    by_cases same : x = y
+    · subst y
+      simp [UnitOffDiagonal, p235_l15]
+    have first : UnitOffDiagonal x y = 1 := if_neg same
+    have direct : UnitOffDiagonal x z ≤ 1 := by
+      unfold UnitOffDiagonal p235_l15
+      split
+      · exact zero_le_one
+      · exact le_rfl
+    rw [first]
+    exact direct.trans (le_add_of_nonneg_right (nonnegative y z))
+abbrev UnitOffDiagonalIsMetric := @exercise_A_1_1 -- 235:23-24
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
