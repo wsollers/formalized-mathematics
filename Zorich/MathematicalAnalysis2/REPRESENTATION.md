@@ -2501,3 +2501,16 @@ geometric content of Theorem 1 directly. An upper bound M on
 the tangent stretching factors along the open segment bounds
 the length of the image chord by M times the original length,
 including when both endpoints coincide.
+
+PDF 96:37–41. The field D represents derivatives on U with a
+removed. Its limit there uses the transformation norm and makes
+no assumption on D(a). At an interior point of the punctured
+domain the actual approximation error agrees locally with the
+remainder in (10.31). This permits expansion along a segment
+whose endpoint a is outside that domain.
+
+Choose a ball about a inside U where ‖D(y) − L‖ < ε for y ≠ a.
+For a nonzero h shorter than the radius, a + th stays in that
+ball and differs from a for 0 < t < 1. Continuity holds on the
+closed segment. The restricted corollary gives an error at most
+ε‖h‖, so (10.31) gives the derivative L at a.
