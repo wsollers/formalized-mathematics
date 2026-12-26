@@ -138,7 +138,7 @@ theorem problem_9_2_203 :
   have embedded : IsEmbedding j := model.1.2.1.codRestrict _ _
   have dense : DenseRange j := by
     intro y
-    rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, image_range]
+    rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, ← range_comp]
     exact model.1.2.2 y.val
   letI := upgradeIsCompletelyMetrizable (↥S)
   refine ⟨S, inferInstance, j, ⟨inferInstance, embedded, dense⟩,
