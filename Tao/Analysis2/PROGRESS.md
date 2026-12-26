@@ -591,6 +591,9 @@ real series from §4.5 and its harmonic obstruction at two. Scaling
 the terms gives radius ‖a‖ for each center a ≠ 0, regardless of
 the constant coefficient.
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
+On PDF 103 both trigonometric series now have direct ratio tests
+(`p103_l03_absolute`). The proof multiplies two successive
+exponential ratios at nonzero x and checks the zero tail at x = 0.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The

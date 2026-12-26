@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.TrigonometricRealParts
+import Tao.Analysis2.Chapter04.TrigonometricRatios
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! PDF 103. Use coefficients indexed by every degree, including
@@ -55,24 +56,6 @@ theorem p103_l13 : RealAnalyticOn univ Real.cos ∧ RealAnalyticOn univ Real.sin
   exact ⟨h _ _ (fun x => (p103_l12_series x).1),h _ _ (fun x => (p103_l12_series x).2)⟩
 
 abbrev RealTrigonometricAnalytic := p103_l13
-
-theorem p103_l03_absolute (x : ℝ) :
-    Absolute (fun n : ℕ => (-1:ℝ)^n * x^(2*n) / (2*n).factorial) ∧
-    Absolute (fun n : ℕ => (-1:ℝ)^n * x^(2*n+1) / (2*n+1).factorial) := by
-  have ht := (Tao.Analysis1.Chapter08.AbsoluteSummabilityBridge _).mp (exponentialAbsolute |x|)
-  have he := ht.comp_injective (i := fun n => 2*n) (by intro a b h; dsimp at h; omega)
-  have ho := ht.comp_injective (i := fun n => 2*n+1) (by intro a b h; dsimp at h; omega)
-  constructor
-  · refine ⟨_,(he.congr (g := fun n : ℕ =>
-      |(-1:ℝ)^n * x^(2*n) / (2*n).factorial|) ?_).hasSum.tendsto_sum_nat⟩
-    intro n
-    simp [expTerms,abs_div,abs_mul,abs_pow]
-  · refine ⟨_,(ho.congr (g := fun n : ℕ =>
-      |(-1:ℝ)^n * x^(2*n+1) / (2*n+1).factorial|) ?_).hasSum.tendsto_sum_nat⟩
-    intro n
-    simp [expTerms,abs_div,abs_mul,abs_pow]
-
-abbrev AbsoluteRealTrigonometricSeries := p103_l03_absolute
 
 end
 

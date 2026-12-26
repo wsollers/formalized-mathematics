@@ -1708,7 +1708,13 @@ The book leaves the global theory of complex logarithms aside.
 The two complex functions are defined by imaginary exponentials.
 Splitting each series into even and odd terms gives the trigonometric
 series. Their real restrictions are identified with the usual real
-functions. The addition formula and conjugation supply the real
+functions. To apply the ratio test on PDF 103 use degrees 2n and
+2n+1 for cosine and sine respectively. At x ≠ 0 each step advances
+two degrees, so its ratio of magnitudes is a product of consecutive
+ratios from the exponential series. Both factors tend to zero by
+Exercise 4.5.1. At zero all positive-degree terms vanish.
+
+The addition formula and conjugation supply the real
 identities. All-degree coefficients with zeros at the opposite parity
 permit termwise differentiation and recentering.
 
