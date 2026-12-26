@@ -1549,8 +1549,15 @@ For 0 < x < 2 substitute 1−x and negate the sum. Since
 1−x = −(x−1), the coefficient of (x−1)^n is (−1)^(n+1)/n
 for n ≥ 1. The zero constant term means that the sum of terms
 of degrees 0 through N equals the negated sum of the N original
-terms. The index shift therefore preserves the limit log x. The harmonic series precludes a larger
-radius. Abel’s theorem identifies the alternating endpoint sum without
+terms. The index shift therefore preserves the limit log x.
+
+The expansion converges on (0,2), so its radius about 1 is at
+least 1. If it were larger, Theorem 4.1.6(b) would give absolute
+convergence at 2. Dropping the constant term leaves the harmonic
+series, since |(−1)^(n+1) (2−1)^n/n| = 1/n for n ≥ 1.
+The block estimate in Exercise 4.1.2(b) rules this out.
+
+Abel’s theorem identifies the alternating endpoint sum without
 assuming its known value.
 
 For the growth result a unit-step ratio bound is iterated from an

@@ -14,10 +14,12 @@ open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 theorem p094_l23 : SeriesConverges logCoefficients := by
   obtain ⟨p,d,h⟩ := example_7_2_13_terms
   have hc := (proposition_7_2_12 0 p (fun i => d (Nat.le_succ i))).mpr h
-  have he : dropTerms 1 logCoefficients = signed 0 unitFrac := by
+  have he : (fun n => logCoefficients (1+n)) = signed 0 unitFrac := by
     funext n
-    simp [dropTerms,logCoefficients,signed,unitFrac,Nat.add_comm 1 n,pow_succ,div_eq_mul_inv]
-  rwa [← drop_iff _ 1,he]
+    simp [logCoefficients,signed,unitFrac,Nat.add_comm 1 n,pow_succ,div_eq_mul_inv]
+  apply (convergenceAfterConstant logCoefficients).mp
+  rw [he]
+  exact hc
 
 abbrev AlternatingLogConverges := p094_l23
 
