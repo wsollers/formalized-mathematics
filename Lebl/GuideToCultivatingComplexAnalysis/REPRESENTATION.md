@@ -146,6 +146,11 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   Riemann integrals for continuous trace data, ignoring endpoint changes
   separately on each piece. `GaugePieces` instead applies the gauge
   fundamental theorem to every real linear projection on each closed arc.
+  `Gauge.TaggedSum` allows tags at either endpoint. Both ends of each
+  cell must lie strictly within the radius assigned to its tag.
+  `Gauge.HasIntegral` tests every such sum for a positive gauge chosen
+  separately for each tolerance. `Gauge.subdivision` proves existence
+  by extending from the supremum of the reachable endpoints.
   It does not assert Lebesgue integrability of arbitrary derivatives.
 - The real example on p. 74, lines 27–28, uses
   `CosineSeries.wave x = ∑ n ≥ 0, 2⁻ⁿ cos(20ⁿ x π)`.

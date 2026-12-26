@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 256 modules and the book aggregate is
+The build target for all 257 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -94,6 +94,15 @@ chosen to preserve order and fix the endpoints. A finite subdivision
 then gives a regular parametrization of the same traversal. This uses
 analyticity of holomorphic functions and isolation of zeros, developed
 later in the book.
+
+The gauge version of the endpoint formula in the p. 61 footnote
+(`p061_l66`) now has a local proof. Each tag supplies a radius from
+the derivative estimate. The errors for the two ends of a cell add
+to at most the prescribed tolerance times its length. Summing these
+estimates leaves only the endpoint difference. This supplied proof
+also constructs a fine subdivision for any positive gauge and proves
+uniqueness of the integral. Applying the formula to each real linear
+projection recovers the complex formula on each path piece.
 
 Lebl mentions continuous nowhere differentiable functions on p. 74
 without giving a construction. The supplied example `p074_l27` sums

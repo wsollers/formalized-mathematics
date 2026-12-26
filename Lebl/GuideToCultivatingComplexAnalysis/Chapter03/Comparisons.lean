@@ -1,5 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Oscillations
-import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Smoothing
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Gauge
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.CosineSeries
 import Bruckner.ElementaryRealAnalysis.Chapter08.GaugeDerivative
 import Mathlib.Analysis.PSeries
@@ -18,7 +18,7 @@ theorem p061_l64 : ∃ (a b : ℝ) (F f : ℝ → ℝ), a < b ∧
 abbrev GaugeButNotRiemann := p061_l64
 
 theorem p061_l65 : ∃ F : ℝ → ℝ, Differentiable ℝ F ∧
-    HasGaugeIntegral (deriv F) 0 1 (F 1 - F 0) ∧ ¬IntervalIntegrable (deriv F) volume 0 1 := by
+    Gauge.HasIntegral (deriv F) 0 1 (F 1 - F 0) ∧ ¬IntervalIntegrable (deriv F) volume 0 1 := by
   let F := fun x : ℝ => x^2 * sin (π/x^2 + π/2)
   have d : Differentiable ℝ F := by
     intro x
@@ -26,7 +26,7 @@ theorem p061_l65 : ∃ F : ℝ → ℝ, Differentiable ℝ F ∧
     · subst x; exact (sineSqueeze (fun x => π/x^2 + π/2)).differentiableAt
     unfold F
     fun_prop (disch := positivity)
-  refine ⟨F,d,p554_l37 zero_lt_one (fun x _ => (d x).hasDerivAt.hasDerivWithinAt),?_⟩
+  refine ⟨F,d,Gauge.fundamental zero_le_one (fun x _ => (d x).hasDerivAt.hasDerivWithinAt),?_⟩
   intro h
   let a := fun n : ℕ => 1/((n:ℝ)+1)
   let x := fun n => √(a n)
@@ -70,35 +70,6 @@ theorem p061_l65 : ∃ F : ℝ → ℝ, Differentiable ℝ F ∧
   rw [z] at s u
   linarith [intervalIntegral.integral_nonneg_of_forall (μ := volume) (m n).1 (fun t => norm_nonneg (deriv F t))]
 abbrev GaugeButNotLebesgue := p061_l65
-
--- Each closed piece uses its own one-sided endpoint velocities.
-inductive GaugePieces (γ : ℝ → ℂ) (f : ℂ → ℂ) : ℝ → ℝ → ℂ → Prop
-  | arc {a b : ℝ} {z : ℂ} (h : a < b) (v : ℝ → ℂ)
-      (d : ∀ t ∈ Icc a b, HasDerivWithinAt γ (v t) (Icc a b) t)
-      (i : ∀ L : ℂ →L[ℝ] ℝ, HasGaugeIntegral (fun t => L (f (γ t)*v t)) a b (L z)) :
-      GaugePieces γ f a b z
-  | join {a b c : ℝ} {z w : ℂ} : GaugePieces γ f a b z → GaugePieces γ f b c w →
-      GaugePieces γ f a c (z+w)
-
-theorem p061_l66 {a b : ℝ} {γ : ℝ → ℂ} {f F : ℂ → ℂ} {U : Set ℂ}
-    (h : Pieces true γ a b) (m : MapsTo γ (Icc a b) U) (k : Primitive F f U) :
-    GaugePieces γ f a b (F (γ b)-F (γ a)) := by
-  induction h with
-  | arc l v c j D _ =>
-    have d := p052_l25 l c j D
-    refine .arc l v d (fun L => ?_)
-    rw [map_sub]
-    apply p554_l37 l (F := fun t => L (F (γ t)))
-    intro t ht
-    have q := (k _ (m ht)).scomp_hasDerivWithinAt t (d t ht)
-    simpa [Function.comp_def,smul_eq_mul,mul_comm] using
-      L.hasFDerivAt.comp_hasDerivWithinAt t q
-  | @join a b c A B i j =>
-    have u := i (m.mono_left (Icc_subset_Icc le_rfl B.lt.le))
-    have v := j (m.mono_left (Icc_subset_Icc A.lt.le le_rfl))
-    convert GaugePieces.join u v using 1
-    abel
-abbrev GaugeEndpointFormula := @p061_l66
 
 theorem p074_l23 {a b c : ℝ} {g : ℝ → ℝ} (k : ContinuousOn g (Ioo a b))
     (hc : c ∈ Ioo a b) (x : ℝ) (hx : x ∈ Ioo a b) :
