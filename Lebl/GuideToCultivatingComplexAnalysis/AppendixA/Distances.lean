@@ -1,14 +1,12 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Euclidean
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.GreatCircle
 import Lebl.BasicAnalysis1.Chapter07.FunctionMetrics
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
-
-abbrev example_A_1_7 := @example_7_1_9
-abbrev SphericalAngleDistance := @example_A_1_7 -- 234:84-105
 
 abbrev proposition_A_1_8 := @proposition_7_1_10
 abbrev RestrictedDistance := @proposition_A_1_8 -- 235:3-4

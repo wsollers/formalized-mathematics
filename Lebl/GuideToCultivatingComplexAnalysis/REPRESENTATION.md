@@ -719,6 +719,10 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   A.4.16 allows every radius strictly between zero and one. Cauchy
   behavior is distinguished from the topology by comparing two
   real-line distances.
+- In Example A.1.7 the arccosine formula specifies the angle between
+  the two radii. Antipodal vectors have angle π even though they
+  determine the same unoriented line. The metric laws here concern
+  angular distance. The ambient Euclidean space supplies the unit sphere.
 - Continuous real functions on closed intervals carry uniform distance.
   In Example A.1.6, `IntervalFunctions a b` uses the domain `Icc a b`.
   If b < a, this space has one function and the real supremum of
