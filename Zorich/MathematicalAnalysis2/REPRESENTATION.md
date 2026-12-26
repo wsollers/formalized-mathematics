@@ -2643,3 +2643,10 @@ PDF 98:55–99:7. At order one the operator from Definition 1
 agrees with the tangent mapping by uniqueness. Evaluating the
 one-coordinate form of §10.5.1 takes the only entry of the tuple,
 so (10.62) identifies the result with the limit of Definition 2.
+
+PDF 99:8–19. Take the second differential at the point by differentiating
+the first derivative on its domain of existence. The uniqueness in
+(10.60) identifies this operator with the one from Definition 1.
+Separating the two entries by Proposition 4 of §10.2 leaves an operator
+after the first evaluation and a vector in Y after the second. This
+uses the printed order throughout, without any appeal to symmetry.
