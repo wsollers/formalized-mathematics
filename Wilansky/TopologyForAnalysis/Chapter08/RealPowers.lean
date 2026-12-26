@@ -43,7 +43,7 @@ theorem problem_8_6_122 [T35Space X] :
     have embedding : IsEmbedding e := problem_8_6_122_embedding.codRestrict _ _
     have dense : DenseRange e := by
       intro y
-      rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,image_range]
+      rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,← range_comp]
       exact y.property
     have extension : CEmbedded e := by
       intro f
