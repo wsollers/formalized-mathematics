@@ -36,8 +36,10 @@ theorem p364_l19 : ∃ S : Set (ℝ → ℝ), ¬ SeparableSpace S := by
   let includeCube : (ℝ → unitInterval) → (ℝ → ℝ) := fun f i => f i
   have embedding : IsEmbedding includeCube :=
     IsEmbedding.piMap fun _ => IsEmbedding.subtypeVal
-  let restricted := embedding.comp (IsEmbedding.subtypeVal (p := (· ∈ Chapter06.spikes)))
-  refine ⟨range (fun f : Chapter06.spikes => includeCube f.val),fun small => ?_⟩
+  let send : Chapter06.spikes → ℝ → ℝ := includeCube ∘ Subtype.val
+  have restricted : IsEmbedding send :=
+    embedding.comp (IsEmbedding.subtypeVal (p := (· ∈ Chapter06.spikes)))
+  refine ⟨range send,fun small => ?_⟩
   let chart := restricted.toHomeomorph.symm
   exact Chapter06.problem_6_7_201_d (chart.surjective.denseRange.separableSpace chart.continuous)
 abbrev RealPowerNotHereditarilySeparable := p364_l19

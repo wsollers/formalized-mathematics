@@ -53,7 +53,7 @@ theorem p362_l48 (X : Type*) [Uncountable X] : ¬ @FirstCountableTopology X .cof
   intro y _
   by_cases same : y = x
   · exact .inl same
-  obtain ⟨U,member,inside⟩ := basis.2 {y}ᶜ (isOpen_compl_singleton.mem_nhds same.symm)
+  obtain ⟨U,member,inside⟩ := basis.2 {y}ᶜ (isOpen_compl_singleton.mem_nhds (Ne.symm same))
   exact .inr (mem_iUnion₂.mpr ⟨U,member,fun hit => inside hit rfl⟩)
 abbrev UncountableCofiniteFailsFirstCountability := p362_l48
 
