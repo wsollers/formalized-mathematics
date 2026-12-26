@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter04.ExponentialLaws
+import Tao.Analysis2.Chapter04.EulerSeries
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.NumberTheory.Real.Irrational
 
@@ -11,24 +11,14 @@ noncomputable section
 
 open Set Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter08
 
-def definition_4_5_3 := seriesExp 1
-
-abbrev eulerNumber := definition_4_5_3
-
 theorem definition_4_5_3_sum : SumsTo reciprocalFactorial eulerNumber := by
-  have he : expTerms 1 = reciprocalFactorial := by
-    funext n
-    simp [expTerms,reciprocalFactorial]
-  rw [← he]
+  rw [← expTermsAtOne]
   exact exponentialSum 1
 
 abbrev EulerNumberSeries := definition_4_5_3_sum
 
 theorem reciprocalFactorialSummable : Summable reciprocalFactorial := by
-  have he : expTerms 1 = reciprocalFactorial := by
-    funext n
-    simp [expTerms,reciprocalFactorial]
-  rw [← he]
+  rw [← expTermsAtOne]
   exact (AbsoluteSummabilityBridge _).mp (exponentialAbsolute 1)
 
 theorem exercise_4_5_2_hint {n : ℕ} (hn : 3 ≤ n) (k : ℕ) :

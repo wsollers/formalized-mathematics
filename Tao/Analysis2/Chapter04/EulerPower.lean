@@ -10,8 +10,6 @@ noncomputable section
 
 open Filter Topology Tao.Analysis1.Chapter05 Tao.Analysis1.Chapter06
 
-theorem eulerPositive : 0 < eulerNumber := seriesExpPositive 1
-
 theorem p093_l27 : 1 < eulerNumber := exercise_4_5_1_positive zero_lt_one
 
 abbrev EulerNumberGreaterThanOne := p093_l27
