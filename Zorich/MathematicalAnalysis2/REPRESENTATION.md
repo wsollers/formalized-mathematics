@@ -2794,3 +2794,9 @@ is the tuple of identity operators. The chain rule inserts the same
 increment into every coordinate of the product differential. Swapping
 each changed slot with the last shows all terms agree. The resulting
 equality for every increment identifies the continuous linear map.
+
+PDF 102:24–30. Formula (10.69) differentiates the mapping of the
+vector h on all of X. The base point x is fixed. Existence of the
+differential at x provides symmetry by Proposition 1. The linear
+operator on the right has one free slot, including at order one
+where no arguments are fixed.
