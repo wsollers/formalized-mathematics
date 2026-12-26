@@ -1539,7 +1539,11 @@ the geometric series with the ordered sum of
 integrand 1/(1−t). Since 1−t > 0 on [a,b], the chain rule and
 Theorem 4.5.6(a) give the primitive −log(1−t). Uniqueness of the
 Riemann area identifies the sum with −log(1−b) + log(1−a).
-This gives the logarithm series on both sides of zero. The harmonic series precludes a larger
+For 0 ≤ x < 1 take a = 0 and b = x. Since log 1 = 0, the positive
+powers of x divided by their exponents sum to −log(1−x).
+For −1 < x ≤ 0 integrate from x to zero, giving the negatives of
+the desired terms. Negating each finite partial sum and passing to
+the limit gives the same formula. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without
 assuming its known value.
 

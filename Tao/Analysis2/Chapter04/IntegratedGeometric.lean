@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter04.LogarithmLaws
 import Tao.Analysis2.Chapter04.ReciprocalExpansion
 
-/-! Exercise 4.5.5 (PDF 95, lines 13–14). Integrate the geometric series
+/-! Theorem 4.5.6(e) and Exercise 4.5.5 (PDF 94–95). Integrate the geometric series
 on a closed subinterval of (−1,1) and identify the integral by a primitive. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -36,6 +36,17 @@ theorem exercise_4_5_5_integrate {a b : ℝ} (ha : -1 < a) (hab : a ≤ b) (hb :
   simpa only [sub_zero, one_mul, Nat.cast_add, Nat.cast_one] using sum
 
 abbrev IntegratedGeometricDifference := @exercise_4_5_5_integrate
+
+theorem theorem_4_5_6_e {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
+    NumericalSeriesSumsTo (fun n : ℕ => x^(n+1) / ((n : ℝ)+1)) (-seriesLog (1-x)) := by
+  rcases le_total 0 x with right | left
+  · have forward := exercise_4_5_5_integrate (by norm_num) right hx.2
+    simpa [theorem_4_5_6_c.1] using forward
+  · have backward := exercise_4_5_5_integrate hx.1 left zero_lt_one
+    simpa [NumericalSeriesSumsTo, theorem_4_5_6_c.1, neg_div, Finset.sum_neg_distrib]
+      using backward.neg
+
+abbrev LogarithmByGeometricIntegration := @theorem_4_5_6_e
 
 end
 

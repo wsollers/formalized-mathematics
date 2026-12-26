@@ -1,9 +1,8 @@
 import Tao.Analysis2.Chapter04.IntegratedGeometric
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
-/-! Theorem 4.5.6(e) and Exercise 4.5.5 (PDF 94–95). Integrate the
-geometric series on a closed subinterval of (−1,1) using Theorem 4.1.6(e).
-For negative x the interval runs from x to zero. -/
+/-! Theorem 4.5.6(e) and Exercise 4.5.5 (PDF 94–95).
+Recenter the logarithm series at one and determine its radius. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -12,17 +11,6 @@ noncomputable section
 open Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter11
 
 variable {x : ℝ}
-
-theorem theorem_4_5_6_e (hx : x ∈ Ioo (-1:ℝ) 1) :
-    SumsTo (fun n : ℕ => x^(n+1)/((n:ℝ)+1)) (-seriesLog (1-x)) := by
-  rcases le_total 0 x with h|h
-  · have hs := exercise_4_5_5_integrate (by norm_num) h hx.2
-    change NumericalSeriesSumsTo _ _
-    simpa [theorem_4_5_6_c.1] using hs
-  · have hs := proposition_7_2_14_b (exercise_4_5_5_integrate hx.1 h zero_lt_one) (-1)
-    simpa [theorem_4_5_6_c.1,neg_div] using hs
-
-abbrev LogarithmByGeometricIntegration := @theorem_4_5_6_e
 
 def logCoefficients (n : ℕ) : ℝ := (-1:ℝ)^(n+1) / n
 
