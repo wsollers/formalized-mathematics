@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.EulerSeries
-import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.NumberTheory.Real.Irrational
 
 /-! Exercise 4.5.2 (PDF 94). Compare the tail
@@ -8,8 +7,6 @@ of Euler's series with a geometric series, then clear denominators. -/
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
-
-open Tao.Analysis1.Chapter07
 
 theorem exercise_4_5_2_hint {n : ℕ} (hn : 3 ≤ n) (k : ℕ) :
     2^(k+1) * n.factorial < (n+(k+1)).factorial := by
@@ -47,28 +44,33 @@ theorem exercise_4_5_2_tail {n : ℕ} (hn : 3 ≤ n) :
 
 abbrev ReciprocalFactorialTail := @exercise_4_5_2_tail
 
+/-- The finite sum through degree n becomes an integer when multiplied
+by n!, since k! divides n! for each k in this sum. -/
 theorem scaledEulerPrefix (n : ℕ) :
-    ∃ z : ℤ, (n.factorial:ℝ) * Prefix reciprocalFactorial (n+1) = z := by
-  refine ⟨∑ k ∈ Finset.range (n+1), ((n.factorial / k.factorial : ℕ):ℤ),?_⟩
-  rw [Prefix,definition_7_2_2_prefix,Finset.mul_sum,Int.cast_sum]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  have hd := Nat.factorial_dvd_factorial (Nat.le_of_lt_succ (Finset.mem_range.mp hk))
-  rw [Int.cast_natCast,Nat.cast_div hd (by positivity),reciprocalFactorial,mul_one_div]
+    ∃ z : ℤ, (n.factorial:ℝ) * (∑ k ∈ Finset.range (n+1), reciprocalFactorial k) = z := by
+  refine ⟨∑ k ∈ Finset.range (n+1), ((n.factorial / k.factorial : ℕ):ℤ), ?_⟩
+  rw [Finset.mul_sum, Int.cast_sum]
+  refine Finset.sum_congr rfl fun k member => ?_
+  have divides := Nat.factorial_dvd_factorial (Nat.le_of_lt_succ (Finset.mem_range.mp member))
+  rw [Int.cast_natCast, Nat.cast_div divides (by positivity), reciprocalFactorial, mul_one_div]
 
 theorem exercise_4_5_2_noninteger {n : ℕ} (hn : 3 ≤ n) (z : ℤ) :
     (n.factorial:ℝ) * eulerNumber ≠ z := by
-  obtain ⟨u,hu⟩ := scaledEulerPrefix n
-  have he := eulerSeriesSplit (n+1)
-  obtain ⟨hp,hb⟩ := exercise_4_5_2_tail hn
-  have hpos : 0 < (n.factorial:ℝ) := by positivity
-  rw [reciprocalFactorial,lt_div_iff₀ hpos] at hb
-  unfold Prefix definition_7_2_2_prefix at hu
-  intro hz
-  rw [← he,mul_add,hu] at hz
-  have h₁ : (u:ℝ) < z := by linarith [mul_pos hpos hp]
-  have h₂ : (z:ℝ) < u + 1 := by linarith
-  have h₃ : u < z := by exact_mod_cast h₁
-  have h₄ : z < u + 1 := by exact_mod_cast h₂
+  obtain ⟨integerPart, prefixValue⟩ := scaledEulerPrefix n
+  obtain ⟨positiveTail, smallTail⟩ := exercise_4_5_2_tail hn
+  have positive : 0 < (n.factorial:ℝ) := by positivity
+  rw [reciprocalFactorial, lt_div_iff₀ positive, mul_comm] at smallTail
+  intro integral
+  rw [← eulerSeriesSplit (n+1), mul_add, prefixValue] at integral
+  -- The scaled tail puts z strictly between two consecutive integers.
+  have lower : (integerPart:ℝ) < z := by
+    rw [← integral]
+    exact lt_add_of_pos_right _ (mul_pos positive positiveTail)
+  have upper : (z:ℝ) < integerPart + 1 := by
+    rw [← integral]
+    exact add_lt_add_right smallTail _
+  have first : integerPart < z := by exact_mod_cast lower
+  have second : z < integerPart + 1 := by exact_mod_cast upper
   omega
 
 abbrev FactorialMultipleNonintegral := @exercise_4_5_2_noninteger

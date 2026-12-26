@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.LogarithmInverse
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Theorem 4.5.6(a–d), Exercise 4.5.5 (PDF 93–95).
 The inverse theorem gives the derivative. The addition and power

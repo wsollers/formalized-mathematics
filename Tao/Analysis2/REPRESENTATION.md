@@ -1456,7 +1456,10 @@ as well as absolute convergence. By uniqueness of the limit, the
 finite sum over 0 ≤ k < N plus the tail from N equals e.
 For irrationality the reciprocal factorial tail lies strictly between
 zero and the reciprocal of the last included factorial. Multiplication
-by that factorial clears all denominators of the prefix. The same tail
+by n! clears all denominators of the sum through degree n since
+k! divides n! for k ≤ n. If the resulting integer is u, then the
+scaled tail for n ≥ 3 gives u < n!e < u+1, excluding any integer
+value for n!e. The same tail
 estimate with n = 13 checks the rounded decimal in the text and rules
 out its literal interpretation as a prefix. The real exponent identity
 passes through natural, integer and rational exponents before applying
