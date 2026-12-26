@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev exercise_A_1_8 := @exercise_7_1_12
-abbrev FunctionAndDerivativeDistance := @exercise_A_1_8 -- 236:39-42
-
 abbrev p236_l43 := @p263_l12
 abbrev SquareSumCondition := @p236_l43 -- 236:43-46
 

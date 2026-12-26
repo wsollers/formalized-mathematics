@@ -2,6 +2,8 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.TangentCone.Real
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -114,5 +116,46 @@ theorem exercise_A_1_4 (weight : IntervalFunctions 0 1)
     rw [← add_mul]
     exact mul_le_mul_of_nonneg_right (RealLineMetric.2.2.2 (f t) (h t) (g t)) (positive t).le
 abbrev WeightedAreaDistance := @exercise_A_1_4 -- 235:39-51
+
+/-- A continuously differentiable function on a nondegenerate
+closed interval, recorded together with its continuous derivative.
+At either endpoint the derivative is taken within the interval. -/
+abbrev ContinuousDerivativeGraph {a b : ℝ} (ordered : a < b) :=
+  {pair : IntervalFunctions a b × IntervalFunctions a b //
+    ∀ t : Icc a b, HasDerivWithinAt (IccExtend ordered.le pair.1)
+      (pair.2 t) (Icc a b) t.val}
+
+/-- Supplied solution of Exercise A.1.8. The value map determines
+the derivative uniquely, so a graph represents a single function.
+Apply Exercise A.1.3(a) to the uniform metrics of Example A.1.6
+and restrict the sum to the graphs. -/
+theorem exercise_A_1_8 {a b : ℝ} (ordered : a < b) :
+    Function.Injective (fun f : ContinuousDerivativeGraph ordered => f.val.1) ∧
+    MetricConditions (fun f g : ContinuousDerivativeGraph ordered =>
+      ‖f.val.1 - g.val.1‖ + ‖f.val.2 - g.val.2‖) := by
+  constructor
+  · intro f g same
+    apply Subtype.ext
+    refine Prod.ext same ?_
+    apply ContinuousMap.ext
+    intro t
+    have unique := uniqueDiffOn_Icc ordered t.val t.property
+    have first := (f.property t).derivWithin unique
+    have second := (g.property t).derivWithin unique
+    change f.val.1 = g.val.1 at same
+    rw [same] at first
+    exact first.symm.trans second
+  · have uniform (f g : IntervalFunctions a b) : dist f g = ‖f - g‖ :=
+      ((SegmentSupDistance a b).2 f g).2
+    have productMetric := AddFactorDistances (IntervalFunctions a b) (IntervalFunctions a b)
+    simp only [uniform] at productMetric
+    refine ⟨fun f g => productMetric.1 f.val g.val, ?_, ?_, ?_⟩
+    · intro f g
+      exact (productMetric.2.1 f.val g.val).trans Subtype.val_injective.eq_iff
+    · intro f g
+      exact productMetric.2.2.1 f.val g.val
+    · intro f h g
+      exact productMetric.2.2.2 f.val h.val g.val
+abbrev FunctionAndDerivativeDistance := @exercise_A_1_8 -- 236:39-42
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

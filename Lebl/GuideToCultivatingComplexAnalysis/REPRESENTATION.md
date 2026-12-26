@@ -711,6 +711,14 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   the projection onto [0, 1]. The projection is continuous and
   `Set.projIcc_val` shows that it fixes each point of the interval.
   No choice of values off the interval is required from the reader.
+- For Exercise A.1.8, `ContinuousDerivativeGraph` records a continuous
+  function on [a,b] together with its continuous derivative. The
+  derivative is taken within the interval, so the endpoint values
+  are one-sided. The exercise leaves the ordering of the endpoints
+  implicit. We use the book's existing convention `a < b` because a
+  derivative taken within a singleton is not uniquely determined.
+  The proof establishes that equality of the functions implies equality
+  of the recorded derivatives, then restricts the sum metric to the graph.
 - Euclidean coordinates use `EuclideanSpace ℝ (Fin n)` and `WithLp.toLp`.
   Lemma A.1.3 works directly with the coordinate functions `Fin n → ℝ`.
   The finite sums include the case of a zero vector.
