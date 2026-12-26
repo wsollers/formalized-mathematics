@@ -11,23 +11,6 @@ noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter10
 
-theorem p093_l27_limits :
-    Tendsto seriesExp atTop atTop ∧ Tendsto seriesExp atBot (𝓝 0) := by
-  have ht : Tendsto seriesExp atTop atTop := by
-    apply tendsto_atTop.2
-    intro b
-    obtain ⟨n,hn⟩ := ((tendsto_pow_atTop_atTop_of_one_lt p093_l27).eventually
-      (eventually_ge_atTop b)).exists
-    rw [← exercise_4_5_3_natural] at hn
-    filter_upwards [eventually_ge_atTop (n:ℝ)] with x hx
-    exact hn.trans (seriesExpStrictMono.monotone hx)
-  refine ⟨ht,((ht.comp tendsto_neg_atBot_atTop).inv_tendsto_atTop).congr ?_⟩
-  intro x
-  change (seriesExp (-x))⁻¹ = seriesExp x
-  rw [(theorem_4_5_2_e.2 x).2,one_div,inv_inv]
-
-abbrev ExponentialLimits := p093_l27_limits
-
 theorem p093_l28 : BijOn seriesExp univ (Ioi 0) := by
   refine ⟨fun x _ => seriesExpPositive x,seriesExpStrictMono.injective.injOn,?_⟩
   intro y hy

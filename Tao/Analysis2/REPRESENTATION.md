@@ -1482,8 +1482,13 @@ so uniqueness of limits proves Proposition 4.5.4.
 
 ## §4.5 Logarithm, growth estimates and joint continuity
 
-The logarithm uses the inverse of the exponential on its positive range. Integer powers and monotonicity control the range of the
-exponential. Volume I gives the intermediate value theorem, inverse
+For any real bound B, take a natural n > (B − 1)/(e − 1).
+Bernoulli’s inequality gives B < 1 + n(e − 1) ≤ eⁿ. For x ≥ n,
+monotonicity gives exp(x) ≥ exp(n) = eⁿ. As x tends to −∞,
+exp(−x) tends to +∞, so exp(x) = 1/exp(−x) tends to zero.
+
+The logarithm uses the inverse of the exponential on its positive
+range. Volume I gives the intermediate value theorem, inverse
 continuity on bracketing closed segments and inverse differentiation.
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
 series on both sides of zero. The harmonic series precludes a larger
