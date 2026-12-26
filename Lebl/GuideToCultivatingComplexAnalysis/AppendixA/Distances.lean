@@ -1,34 +1,10 @@
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Euclidean
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Lebl.BasicAnalysis1.Chapter07.FunctionMetrics
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
-
-abbrev p232_l27 := @p257_l26
-abbrev RealCoordinates := @p232_l27 -- 232:27-30
-
-abbrev lemma_A_1_3 := @lemma_7_1_4
-abbrev FiniteCauchySchwarz := @lemma_A_1_3 -- 232:31-233:81
-
-theorem p233_l03 {n : ℕ} (x y : Fin n → ℝ) :
-    0 ≤ ∑ j, ∑ k, (x j*y k - x k*y j)^2 ∧
-    (∑ j, ∑ k, (x j*y k - x k*y j)^2) =
-      2 * ((∑ j, x j^2) * (∑ k, y k^2) - (∑ j, x j*y j)^2) := by
-  constructor
-  · exact Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => sq_nonneg _
-  calc
-    _ = ∑ j, ∑ k, (x j^2*y k^2 + y j^2*x k^2 - 2*((x j*y j)*(x k*y k))) := by
-      apply Finset.sum_congr rfl
-      intro j _
-      apply Finset.sum_congr rfl
-      intro k _
-      ring
-    _ = _ := by
-      simp only [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum,
-        ← Finset.sum_mul]
-      ring
-abbrev DoubleSumOfSquaredMinors := @p233_l03 -- 233:3-80
 
 abbrev example_A_1_4 := @example_7_1_5
 abbrev EuclideanDistanceFormula := @example_A_1_4 -- 233:82-150
