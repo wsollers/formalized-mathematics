@@ -8,7 +8,7 @@ import Mathlib.Analysis.Convex.TotallyBounded
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
-open Set Filter Topology TopologicalSpace Chapter03 Chapter04 Chapter05 Chapter08 Chapter10 Chapter14
+open Set Filter Topology TopologicalSpace Chapter02 Chapter03 Chapter04 Chapter05 Chapter08 Chapter10 Chapter14
 variable {X Y : Type*} [topology : TopologicalSpace X] [TopologicalSpace Y]
 
 theorem p355_l88 {basis : Set (Set X)} (generates : topology = generateFrom basis)
@@ -93,7 +93,7 @@ theorem p377_l50 {z : Beta ℕ} (outside : z ∉ range eta) :
       ¬ SecondCountableTopology (AddedNaturalPoint z) := by
   obtain ⟨small, normal, _, failure⟩ := p362_l45 outside
   exact ⟨small, normal, fun _ => ⟨inferInstance, inferInstance⟩, problem_5_3_102,
-    problem_14_1_4 (subset_insert _ _), fun _ => failure inferInstance⟩
+    problem_14_1_4 (subset_insert z _), fun _ => failure inferInstance⟩
 abbrev AddedNaturalPointHereditaryCountabilityWithoutCountableBasis := @p377_l50
 
 theorem p359_l118 (x : RationalCopy) :
@@ -109,17 +109,17 @@ theorem p363_l53 [Countable X] [Infinite X] [T2Space X] [PreconnectedSpace X]
     [FirstCountableTopology X] : ¬ Hemicompact X := by
   intro hemi
   haveI := problem_8_1_129_local hemi example_5_4_4_a (.inl inferInstance)
-  exact p092_l26 inferInstance
+  exact p092_l26 (X := X) inferInstance
 abbrev CountableConnectedFirstCountableHausdorffNotHemicompact := @p363_l53
 
 theorem p367_l80 [Countable X] [Infinite X] [T2Space X] [PreconnectedSpace X] :
-    ¬ LocallyCompactSpace X := fun _ => p092_l26 inferInstance
+    ¬ LocallyCompactSpace X := fun _ => p092_l26 (X := X) inferInstance
 abbrev CountableConnectedHausdorffNotLocallyCompact := @p367_l80
 
 theorem p371_l87 [Countable X] [Infinite X] [T2Space X] [PreconnectedSpace X] :
     ¬ RegularParacompact X := by
   rintro ⟨regular, _⟩
-  exact p092_l26 inferInstance
+  exact p092_l26 (X := X) inferInstance
 abbrev CountableConnectedHausdorffNotParacompact := @p371_l87
 
 theorem p382_l31 [CountablyCompactSpace X] [FirstCountableTopology X] [T2Space X] :

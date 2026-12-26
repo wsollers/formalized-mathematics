@@ -31,7 +31,7 @@ theorem p362_l48_a (X : Type*) [Uncountable X] :
   letI := CocountableTopology X
   intro first
   let x : X := Classical.arbitrary _
-  obtain ⟨adherent,impossible⟩ := problem_3_1_4 (S := {x}ᶜ)
+  obtain ⟨adherent,impossible⟩ := problem_3_1_4 (S := {x}ᶜ) (x := x)
     (by simpa using countable_singleton x) (not_not.mpr rfl)
   exact impossible ((theorem_3_1_1 (first.nhds_generated_countable x)).mp adherent)
 abbrev UncountableCocountableFailsFirstCountability := p362_l48_a
@@ -53,7 +53,7 @@ theorem p362_l48 (X : Type*) [Uncountable X] : ¬ @FirstCountableTopology X .cof
   intro y _
   by_cases same : y = x
   · exact .inl same
-  obtain ⟨U,member,inside⟩ := basis.2 _ (isOpen_compl_singleton.mem_nhds same.symm)
+  obtain ⟨U,member,inside⟩ := basis.2 {y}ᶜ (isOpen_compl_singleton.mem_nhds same.symm)
   exact .inr (mem_iUnion₂.mpr ⟨U,member,fun hit => inside hit rfl⟩)
 abbrev UncountableCofiniteFailsFirstCountability := p362_l48
 
@@ -92,14 +92,14 @@ abbrev ProgressionsGiveCountableConnectedSecondCountableHausdorff := p360_l10
 
 theorem p355_l96 : Pseudocompact ℕ+ ∧ SigmaCompactSpace ℕ+ ∧
     SecondCountableTopology ℕ+ ∧ T2Space ℕ+ ∧ ¬ CompactSpace ℕ+ :=
-  ⟨p372_l07,p376_l07,inferInstance,inferInstance,fun _ => p092_l26 inferInstance⟩
+  ⟨p372_l07,p376_l07,inferInstance,inferInstance,fun _ => p092_l26 (X := ℕ+) inferInstance⟩
 abbrev PseudocompactSecondCountableHausdorffNeedNotBeCompact := p355_l96
 
 theorem p378_l44 : T2Space ℕ+ ∧ SecondCountableTopology ℕ+ ∧ PreconnectedSpace ℕ+ ∧
     (∃ parts : ℕ+ → Set ℕ+, (⋃ n, parts n) = univ ∧
       ∀ n, IsCompact (parts n) ∧ MetrizableSpace (parts n)) ∧ ¬ PseudoMetrizableSpace ℕ+ := by
   refine ⟨inferInstance,inferInstance,inferInstance,⟨fun n => {n},?_,?_⟩,
-    fun _ => p092_l26 inferInstance⟩
+    fun _ => p092_l26 (X := ℕ+) inferInstance⟩
   · exact eq_univ_of_forall fun n => mem_iUnion.mpr ⟨n,rfl⟩
   · intro n
     haveI : Finite ({n} : Set ℕ+) := (finite_singleton n).to_subtype
@@ -108,7 +108,7 @@ abbrev CountableCompactMetricCoverDoesNotGivePseudometrization := p378_l44
 
 theorem p383_l49 : T2Space ℕ+ ∧ PreconnectedSpace ℕ+ ∧ LindelofSpace ℕ+ ∧
     SigmaCompactSpace ℕ+ ∧ ¬ T4Space ℕ+ :=
-  ⟨inferInstance,inferInstance,inferInstance,p376_l07,fun _ => p092_l26 inferInstance⟩
+  ⟨inferInstance,inferInstance,inferInstance,p376_l07,fun _ => p092_l26 (X := ℕ+) inferInstance⟩
 abbrev ConnectedCountableHausdorffLindelofCanFailNormality := p383_l49
 
 end Progressions
