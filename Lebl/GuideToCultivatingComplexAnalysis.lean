@@ -170,6 +170,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.HalfPlane
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Punctures
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Bocher
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Reflection
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.JumpSeries
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Traces
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Corners
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Charts

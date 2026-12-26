@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 260 modules and the book aggregate is
+The build target for all 261 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -438,6 +438,14 @@ remain open, each with a counterexample and a corrected draft. In
 potential is continuous at its poles in the specified order topology.
 With dense atoms it is discontinuous at every finite value; the
 minus-infinity set is dense but has area zero.
+
+Exercise 7.2.10(a) uses nonnegative geometric weights summing to one.
+Each term is nondecreasing, and its weight gives a lower bound for
+the jump at its threshold. The supplied proof of Riemann integrability
+uses the Guide's step functions from Appendix B. On a dyadic subdivision
+the difference of the endpoint sums is the cell width times the total
+rise. This tends to zero. The separate comparison of Riemann area with
+the primitive on initial intervals is recorded at `p176_l47`.
 
 The supplied Perron proof in §7.4 (`p194_l14`) constructs the solution
 before invoking Exercise 7.4.15. On each interior disc take continuous

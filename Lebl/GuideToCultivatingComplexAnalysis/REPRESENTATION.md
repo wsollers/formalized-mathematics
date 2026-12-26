@@ -490,7 +490,12 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   differentiation against the trace. The boundary estimate uses the
   full angular L¹ mean of the oscillation to control the far arc.
 - Jump and log series use index `n : ℕ` for the book’s `n+1`; the
-  first geometric weight is `1/2`. The jump primitive agrees with
+  first geometric weight is `1/2`. For Exercise 7.2.10(a) the threshold
+  sequence is arbitrary. An enumeration of the rationals in [0, 1]
+  therefore has a jump at each rational in (0, 1]. For that enumeration,
+  the steps stay constant to the right of 1. The
+  local Riemann conclusion uses `Chapter01.Riemann.Integrable`.
+  The jump primitive agrees with
   `Lebl.BasicAnalysis1.Chapter05.area` on each initial subinterval.
   Compact convergence and compact escape are quantified over every
   compact subset of the open domain. For Harnack comparison the class

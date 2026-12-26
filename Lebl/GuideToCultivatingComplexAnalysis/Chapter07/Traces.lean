@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Reflection
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.JumpSeries
 import Lebl.BasicAnalysis1.Chapter05.Grids
 import Lebl.BasicAnalysis1.Chapter05.Continuity
 
@@ -75,55 +76,6 @@ theorem exercise_7_1_7_b (h : Harmonic u univ) (d : Holomorphic f {0}ᶜ)
   obtain ⟨Q,_,q⟩ := (exercise_5_2_18 H).1.mp P
   exact ⟨Q,fun z => by rw [← q,← E]⟩
 abbrev PoleForcesPolynomial := @exercise_7_1_7_b
-
-def stepTerm (q : ℕ → ℝ) (x : ℝ) (n : ℕ) :=
-  if q n ≤ x then (1:ℝ)/2/2^n else 0
-
-def p176_l41 (q : ℕ → ℝ) (x : ℝ) := ∑' n, stepTerm q x n
-abbrev JumpSeries := p176_l41
-
-lemma stepSum (q : ℕ → ℝ) (x : ℝ) : Summable (stepTerm q x) := by
-  apply Summable.of_nonneg_of_le _ _ (summable_geometric_two' 1)
-  · intro i; unfold stepTerm; split <;> positivity
-  intro i; unfold stepTerm; split
-  · exact le_rfl
-  positivity
-
-theorem exercise_7_2_10_a (q : ℕ → ℝ) :
-    Monotone (JumpSeries q) ∧ (∀ x, JumpSeries q x ∈ Icc (0:ℝ) 1) ∧
-      Lebl.BasicAnalysis1.Chapter05.RI (JumpSeries q) 0 1 ∧
-      IntervalIntegrable (JumpSeries q) MeasureTheory.volume 0 1 ∧
-      ∀ n, q n ∈ Ioc (0:ℝ) 1 → ¬ContinuousWithinAt (JumpSeries q) (Icc 0 1) (q n) := by
-  have l (x y : ℝ) (h : x ≤ y) (i : ℕ) : stepTerm q x i ≤ stepTerm q y i := by
-    unfold stepTerm
-    by_cases j : q i ≤ x
-    · simp [j,j.trans h]
-    rw [if_neg j]; split <;> positivity
-  have m : Monotone (JumpSeries q) :=
-    fun x y h => (stepSum q x).tsum_le_tsum (l x y h) (stepSum q y)
-  refine ⟨m,fun x => ⟨tsum_nonneg (fun i => by unfold stepTerm; split <;> positivity),?_⟩,
-    Lebl.BasicAnalysis1.Chapter05.exercise_5_2_14_a zero_le_one (m.monotoneOn _),
-    m.intervalIntegrable,fun n hn c => ?_⟩
-  · refine ((stepSum q x).tsum_le_tsum ?_ (summable_geometric_two' 1)).trans_eq
-      (tsum_geometric_two' 1)
-    intro i; unfold stepTerm; split
-    · exact le_rfl
-    positivity
-  let a : ℝ := 1/2/2^n
-  have p : 0 < a := by unfold a; positivity
-  have lft : 𝓝[<] (q n) ≤ 𝓝[Icc 0 1] (q n) := by
-    rw [← nhdsWithin_Ioo_eq_nhdsLT hn.1]
-    exact nhdsWithin_mono _ fun _ hw => ⟨hw.1.le,hw.2.le.trans hn.2⟩
-  obtain ⟨x,hx,j⟩ := ((eventually_mem_set.mpr (Ioo_mem_nhdsLT hn.1)).and
-    ((c.tendsto.mono_left lft).eventually
-      (lt_mem_nhds (sub_lt_self (JumpSeries q (q n)) p)))).exists
-  have b := (stepSum q (q n)).sub (stepSum q x)
-  have y := b.le_tsum n (fun i _ => sub_nonneg.mpr (l x (q n) hx.2.le i))
-  rw [(stepSum q (q n)).tsum_sub (stepSum q x)] at y
-  have k : a ≤ JumpSeries q (q n) - JumpSeries q x := by
-    simpa [stepTerm,hx.2.not_ge,JumpSeries,p176_l41,a] using y
-  linarith
-abbrev GeometricJumpDiscontinuities := exercise_7_2_10_a
 
 lemma phaseDescent (p : Function.Periodic ψ (2*π)) (a b : ℝ)
     (e : circleMap 0 1 a = circleMap 0 1 b) : ψ a = ψ b := by
