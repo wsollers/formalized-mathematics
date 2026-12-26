@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.ExponentialLaws
+import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.NumberTheory.Real.Irrational
 
 /-! Definition 4.5.3 and Exercise 4.5.2 (PDF 93–94). Compare the tail

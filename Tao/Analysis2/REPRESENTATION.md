@@ -1442,8 +1442,11 @@ is at least 1+x. Passing to the limit gives exp(x) ≥ 1+x > 1.
 Now if x < y, multiply exp(y−x) > 1 by the positive exp(x).
 Addition identifies the larger product with exp(y). The resulting
 strict monotonicity on the real line also gives the converse.
-The bridge to `Real.exp` follows afterward by uniqueness of the sum.
-This identifies the function in the earlier flat example.
+
+Exercise 4.5.1 assembles the six statements in order with the same
+ordered sums and Riemann area as the individual proofs. Uniqueness of
+the limit then identifies the sum function with `Real.exp`, which
+also appears in the earlier flat example.
 
 For irrationality the reciprocal factorial tail lies strictly between
 zero and the reciprocal of the last included factorial. Multiplication
