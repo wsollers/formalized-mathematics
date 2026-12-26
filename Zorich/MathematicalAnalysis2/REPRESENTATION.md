@@ -2695,3 +2695,13 @@ increments for every v with ‖v‖ ≤ ‖h₂‖. This includes the collinear
 vectors specified in the text and the segment needed for the corollary.
 The common domain of the two translated functions over V is open.
 Subtracting the two endpoint values of g gives exactly Fₜ.
+
+PDF 100:21–35. Differentiate the auxiliary difference g on its open
+domain from the previous step. A displacement k changes each of the two
+arguments by tk. The two expansions (10.31) give the difference of the
+derivatives multiplied by t, with remainders of smaller order in k.
+This computation also gives continuity at every point of the domain.
+Use the corollary of §10.4 with A equal to t² times the partial evaluation
+of the second differential on h₁. The comparison of suprema is pointwise
+in θ on the open segment. Keep the bound in extended nonnegative reals
+until the uniform estimate gives finiteness.

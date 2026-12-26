@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the auxiliary functions
-(printed pp. 1–83, PDF 18:1–100:20). The next passage begins at PDF 100:21.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the mean-value estimate
+(printed pp. 1–83, PDF 18:1–100:35). The next passage begins at PDF 100:36.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -48,8 +48,8 @@ Unreviewed material is outside the current counts.
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
-| §10.5.3 Symmetry of the higher-order differentials through the auxiliary functions | 99–100 | 1 | 0 | 1 | 2 |
-| Cumulative | 18–100 | 841 | 23 | 41 | 905 |
+| §10.5.3 Symmetry of the higher-order differentials through the mean-value estimate | 99–100 | 2 | 0 | 1 | 3 |
+| Cumulative | 18–100 | 842 | 23 | 41 | 906 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1050,6 +1050,10 @@ of the successive limits and both equalities for every positive order.
 of symmetry in §10.5.3. The mixed-increment identity and the common
 neighborhood for both arguments (`p100_l05`) are proved. The full
 proposition (`proposition_10_5_1`) remains open.
+
+[MixedIncrementEstimate](Chapter10/MixedIncrementEstimate.lean)
+proves the mean-value estimate for the mixed increment in §10.5.3
+(`p100_l21`). The uniform remainder and the symmetry argument remain.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
