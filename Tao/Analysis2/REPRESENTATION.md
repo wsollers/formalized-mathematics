@@ -1745,6 +1745,11 @@ The addition formula and conjugation supply the real
 identities. All-degree coefficients with zeros at the opposite parity
 permit termwise differentiation and recentering.
 
+For Exercise 4.7.2 suppose f(x) = 0 and L = f′(x) ≠ 0. Choose c > 0
+so that the difference quotient at y differs from L by less than |L|
+whenever 0 < |x−y| < c. If f(y) were zero, the quotient would be zero,
+so the difference would have magnitude |L|, a contradiction.
+
 The proof of a positive sine zero integrates the cotangent derivative
 bound. The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s

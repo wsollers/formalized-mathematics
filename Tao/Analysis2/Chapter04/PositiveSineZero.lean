@@ -1,6 +1,6 @@
 import Tao.Analysis2.Chapter04.TrigonometricLaws
 import Tao.Analysis2.Chapter04.ExponentialSeries
-import Mathlib.Analysis.Calculus.Deriv.Slope
+import Tao.Analysis2.Chapter04.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-! Lemma 4.7.3 (PDF 103). In the absence of a positive sine zero
@@ -12,18 +12,6 @@ namespace Tao.Analysis2.Chapter04
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter11
-
-theorem exercise_4_7_2_general {f : ℝ → ℝ} {x L : ℝ} (hd : HasDerivAt f L x)
-    (hx : f x = 0) (hL : L ≠ 0) :
-    ∃ c > 0, ∀ y : ℝ, 0 < |x-y| → |x-y| < c → f y ≠ 0 := by
-  have he := hd.tendsto_slope.eventually (isOpen_ne.mem_nhds hL)
-  obtain ⟨c,hc,h⟩ := Metric.mem_nhdsWithin_iff.mp he
-  refine ⟨c,hc,fun y hy hy' hf => ?_⟩
-  have hn : y ≠ x := (sub_ne_zero.mp (abs_pos.mp hy)).symm
-  have ht : slope f x y ≠ 0 := h ⟨by rwa [Metric.mem_ball,dist_comm,Real.dist_eq],hn⟩
-  exact ht (by rw [slope_def_field,hx,hf,sub_zero,zero_div])
-
-abbrev NonzeroDerivativeIsolatesZero := @exercise_4_7_2_general
 
 theorem exercise_4_7_2 : ∃ c > 0, ∀ y ∈ Ioo (0:ℝ) c, Real.sin y ≠ 0 := by
   obtain ⟨c,hc,h⟩ := exercise_4_7_2_general (theorem_4_7_2_b 0).1 theorem_4_7_2_e.1
