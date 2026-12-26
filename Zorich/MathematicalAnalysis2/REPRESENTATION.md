@@ -2714,3 +2714,14 @@ linear terms differ by the second derivative applied to th₁. After
 cancellation and multiplication by t the two errors have combined norm
 at most δCt². The supremum hence has this same bound. Multiplying by
 ‖h₂‖ gives at most εt², including when either direction is zero.
+
+PDF 100:44, including the unextracted final display on printed
+page 83. The scan gives f″(x)(h₂,h₂) for the limit of Fₜ(h₁,h₂)/t².
+The previous estimate instead gives f″(x)(h₁,h₂) by dividing by t²
+for t nonzero and taking the limit.
+
+To test the printed reading take f(x) = x² and x = 0 on the real
+line. The increment formula gives the derivative as multiplication by
+2x. This depends linearly on x, so the second differential at zero
+on (1,1) equals 2. Taking h₁ = 0 and h₂ = 1 makes every mixed
+increment zero. Uniqueness of the limit rules out the printed value.

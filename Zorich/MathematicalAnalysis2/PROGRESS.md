@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the quadratic error
-(printed pp. 1–83, PDF 18:1–100:43). The next passage begins at PDF 100:44.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the mixed difference quotient
+(printed pp. 1–83, PDF 18:1–100:44). The next passage begins at PDF 101:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -48,8 +48,8 @@ Unreviewed material is outside the current counts.
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
-| §10.5.3 Symmetry of the higher-order differentials through the quadratic error | 99–100 | 3 | 0 | 1 | 4 |
-| Cumulative | 18–100 | 843 | 23 | 41 | 907 |
+| §10.5.3 Symmetry of the higher-order differentials through the mixed difference quotient | 99–100 | 5 | 0 | 2 | 7 |
+| Cumulative | 18–100 | 845 | 23 | 42 | 910 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1058,6 +1058,11 @@ proves the mean-value estimate for the mixed increment in §10.5.3
 [MixedIncrementRemainder](Chapter10/MixedIncrementRemainder.lean)
 proves the quadratic error bound in §10.5.3 (`p100_l36`) by making
 the remainder estimates uniform in the segment parameter.
+
+[MixedDifferenceLimit](Chapter10/MixedDifferenceLimit.lean)
+derives the corrected mixed difference limit in §10.5.3. A proof for
+the real square function shows why the printed repeated index
+(`p100_l44`) must remain open.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
