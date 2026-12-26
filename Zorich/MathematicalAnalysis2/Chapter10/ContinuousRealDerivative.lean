@@ -26,12 +26,12 @@ theorem p093_l29 (A : continuousLinearSubspace ℝ ℝ ℝ) :
 
 -- PDF 93:30–32. Dividing (10.31) by h gives the ordinary numerical
 -- derivative because the remainder divided by h tends to zero.
-theorem p093_l30 (d : differentiableOnOpenSet ℝ U f) (x : U) :
-    HasDerivAt f ((formula_10_51 d x).val 1) x := by
-  obtain ⟨inside, α, equation, small⟩ := derivativeMapping_at d x
+theorem numericalDerivativeOfLinearPart {x : ℝ} {A : continuousLinearSubspace ℝ ℝ ℝ}
+    (differential : definition_10_3_2 U f x A) : HasDerivAt f (A.val 1) x := by
+  obtain ⟨inside, α, equation, small⟩ := differential
   have approaches : Tendsto (fun h : ℝ => h) (𝓝[≠] 0) (𝓝 0) := nhdsWithin_le_nhds
   have admissible : ∀ᶠ h : ℝ in 𝓝[≠] 0, h ∈ admissibleIncrements U x := by
-    have shifted := approaches.const_add (x : ℝ)
+    have shifted := approaches.const_add x
     rw [add_zero] at shifted
     filter_upwards [self_mem_nhdsWithin, shifted.eventually (mem_interior_iff_mem_nhds.mp inside)]
       with h nonzero member
@@ -44,10 +44,14 @@ theorem p093_l30 (d : differentiableOnOpenSet ℝ U f) (x : U) :
   apply ratio.congr'
   filter_upwards [admissible] with h member
   have nonzero := member.1
-  change ‖α h‖ * ‖h‖⁻¹ = dist (h⁻¹ • (f (x + h) - f x)) ((formula_10_51 d x).val 1)
-  rw [equation h member.2, (p093_l29 (formula_10_51 d x)).1 h, smul_eq_mul, mul_add,
+  change ‖α h‖ * ‖h‖⁻¹ = dist (h⁻¹ • (f (x + h) - f x)) (A.val 1)
+  rw [equation h member.2, (p093_l29 A).1 h, smul_eq_mul, mul_add,
     mul_left_comm h⁻¹ _ h, inv_mul_cancel₀ nonzero, mul_one, dist_eq_norm,
     add_sub_cancel_left, norm_mul, norm_inv, mul_comm]
+
+theorem p093_l30 (d : differentiableOnOpenSet ℝ U f) (x : U) :
+    HasDerivAt f ((formula_10_51 d x).val 1) x :=
+  numericalDerivativeOfLinearPart (derivativeMapping_at d x)
 
 -- PDF 93:33–38. Evaluate the difference of derivatives at h.
 theorem formula_10_52 (d : differentiableOnOpenSet ℝ U f) (x y : U) (h : ℝ) :

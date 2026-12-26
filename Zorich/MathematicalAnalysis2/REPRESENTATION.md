@@ -2386,3 +2386,10 @@ input whose components have norm at most one. The upper bound by
 the sum holds also for the empty family. With differentiability
 assumed on U, the two inequalities give the two continuity
 implications by comparison and the limit of a finite sum.
+
+PDF 94:23–26. In the Euclidean product of m real lines, fix all
+the coordinates except i and take the numerical derivative of that
+partial mapping at the ith coordinate. The pointwise calculation
+from Example 1 identifies it with the value of the partial linear
+map at 1. Apply the norm identity of Example 1 to differences and
+use Example 2, retaining its assumption of differentiability on U.

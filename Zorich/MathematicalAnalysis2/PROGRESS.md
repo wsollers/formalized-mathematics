@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1 and §10.4.2a through the criterion of Example 2
-(printed pp. 1–77, PDF 18:1–94:22). The next passage begins at PDF 94:23.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1 and §10.4.2a through Example 2
+(printed pp. 1–77, PDF 18:1–94:26). The next passage begins at PDF 94:27.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -43,8 +43,8 @@ Unreviewed material is outside the current counts.
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 10 | 0 | 0 | 10 |
 | §10.3.5 Problems and exercises | 88–90 | 34 | 0 | 5 | 39 |
 | §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
-| §10.4.2a Continuously differentiable mappings through the criterion of Example 2 | 92–94 | 13 | 2 | 0 | 15 |
-| Cumulative | 18–94 | 801 | 19 | 39 | 859 |
+| §10.4.2a Continuously differentiable mappings through Example 2 | 92–94 | 14 | 2 | 0 | 16 |
+| Cumulative | 18–94 | 802 | 19 | 39 | 860 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -917,6 +917,10 @@ the difference identity (10.52).
 [ContinuousPartialDerivatives](Chapter10/ContinuousPartialDerivatives.lean)
 proves the criterion of Example 2 for finite products from the
 difference identity (10.53) and norm bounds (10.54).
+
+[NumericalPartialDerivatives](Chapter10/NumericalPartialDerivatives.lean)
+specializes Example 2 to a real function on an open subset of ℝᵐ
+by identifying the scalar of each partial differential.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
