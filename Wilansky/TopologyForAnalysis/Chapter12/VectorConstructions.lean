@@ -34,13 +34,13 @@ theorem example_12_4_2 {p : E → ℝ} (valid : Paranorm p) :
   refine ⟨{ continuous_add := ?_,continuous_neg := ?_ },⟨?_⟩⟩
   · apply SeqContinuous.continuous
     rintro sequence ⟨x,y⟩ limit
-    have first : Tendsto (fun n => p ((sequence n).1-x)) atTop (𝓝 0) :=
-      tendsto_iff_dist_tendsto_zero.mp limit.fst
-    have second : Tendsto (fun n => p ((sequence n).2-y)) atTop (𝓝 0) :=
-      tendsto_iff_dist_tendsto_zero.mp limit.snd
+    have first := tendsto_iff_dist_tendsto_zero.mp limit.fst_nhds
+    have second := tendsto_iff_dist_tendsto_zero.mp limit.snd_nhds
+    have upper := first.add second
+    rw [zero_add] at upper
     apply tendsto_iff_dist_tendsto_zero.mpr
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
-      (by simpa using first.add second) (fun _ => dist_nonneg) (fun n => ?_)
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds upper
+      (fun _ => dist_nonneg) (fun n => ?_)
     change p ((sequence n).1+(sequence n).2-(x+y)) ≤ _
     rw [show (sequence n).1+(sequence n).2-(x+y) =
       ((sequence n).1-x)+((sequence n).2-y) by abel]
@@ -52,20 +52,22 @@ theorem example_12_4_2 {p : E → ℝ} (valid : Paranorm p) :
     rw [show -x - -y = -(x-y) by abel,valid.symmetric]
   apply SeqContinuous.continuous
   rintro sequence ⟨a,x⟩ limit
-  exact tendsto_iff_dist_tendsto_zero.mpr
-    (valid.scales limit.fst (tendsto_iff_dist_tendsto_zero.mp limit.snd))
+  have small := tendsto_iff_dist_tendsto_zero.mp limit.snd_nhds
+  apply tendsto_iff_dist_tendsto_zero.mpr
+  exact valid.scales (u := fun n => (sequence n).2) (x := x) limit.fst_nhds small
 abbrev ParanormInducesVectorTopology := @example_12_4_2 -- 288:13-16
 
 theorem p288_l16 [t : TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
     [FirstCountableTopology E] :
     ∃ p : E → ℝ, Paranorm p ∧
       ∀ x : E, (𝓝 x).HasBasis (fun r : ℝ => 0 < r) (fun r => {y | p (y-x) < r}) := by
+  haveI : FirstCountableTopology (Multiplicative E) := inferInstanceAs (FirstCountableTopology E)
+  have original := (theorem_12_1_1 (G := Multiplicative E)).2
   obtain ⟨m,equal,invariant⟩ := theorem_12_2_3 (G := Multiplicative E)
   let d : E → E → ℝ := @dist (Multiplicative E) m.toDist
   let p (x : E) := d x 0
-  have same : m.toUniformSpace.toTopologicalSpace = t :=
-    (congrArg (fun u : UniformSpace (Multiplicative E) => u.toTopologicalSpace) equal).trans
-      (theorem_12_1_1 (G := Multiplicative E)).2
+  have same : (show PseudoMetricSpace E from m).toUniformSpace.toTopologicalSpace = t :=
+    (congrArg (fun u : UniformSpace (Multiplicative E) => u.toTopologicalSpace) equal).trans original
   have difference (x y : E) : p (x-y) = d x y := by
     have shifted : d (-y+x) (-y+y) = d x y := invariant (.ofAdd (-y)) (.ofAdd x) (.ofAdd y)
     simpa [p,neg_add_eq_sub] using shifted
@@ -76,7 +78,8 @@ theorem p288_l16 [t : TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousS
     letI : PseudoMetricSpace E := m
     exact tendsto_iff_dist_tendsto_zero.symm
   have laws := p259_l27 invariant (@distSemimetric (Multiplicative E) m)
-  refine ⟨p,⟨laws.nonneg,laws.unit,laws.inverse,laws.triangle,?_⟩,fun x => ?_⟩
+  refine ⟨p,⟨fun x => laws.nonneg (.ofAdd x),laws.unit,fun x => laws.inverse (.ofAdd x),
+    fun x y => laws.triangle (.ofAdd x) (.ofAdd y),?_⟩,fun x => ?_⟩
   · intro a b u x scalars limit
     exact (conversion _ _).mpr (scalars.smul ((conversion u x).mp limit))
   simp only [difference]
@@ -89,13 +92,13 @@ abbrev CompleteMetricVectorSpace := p288_l20 -- 288:20-21
 abbrev p288_l24 (E : Type*) [AddCommGroup E] [Module ℝ E] := Seminorm ℝ E
 abbrev RealSeminorm := p288_l24 -- 288:22-27 =Seminorm
 theorem example_12_4_3 (p : Seminorm ℝ E) : Paranorm p := by
-  refine ⟨p.nonneg,map_zero p,map_neg_eq_map p,map_add_le_add p,?_⟩
+  refine ⟨apply_nonneg p,map_zero p,map_neg_eq_map p,map_add_le_add p,?_⟩
   intro a b u x scalar small
   have bound := (scalar.abs.mul small).add
     ((scalar.sub (tendsto_const_nhds (x := b))).abs.mul (tendsto_const_nhds (x := p x)))
   simp only [sub_self,abs_zero,mul_zero,zero_mul,add_zero] at bound
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds bound
-    (fun _ => p.nonneg _) (fun n => ?_)
+    (fun _ => apply_nonneg p _) (fun n => ?_)
   rw [equation_12_4_1]
   simpa [map_smul_eq_mul,Real.norm_eq_abs] using
     map_add_le_add p (a n • (u n - x)) ((a n-b) • x)
@@ -194,7 +197,7 @@ theorem problem_12_4_16 (S : Set E) : VectorBounded S ↔
     Bornology.isVonNBounded_of_smul_tendsto_zero
       (show ∀ᶠ n in atTop, a n ≠ 0 from Eventually.of_forall fun n => by unfold a; positivity)
       (fun x hx => test x a hx limit)
-  obtain ⟨M,bound⟩ := absorbs_iff_norm.mp (uniform U near)
+  obtain ⟨M,bound⟩ := absorbs_iff_norm.mp (uniform near)
   exact ⟨|M|+1,bound _ (by rw [Real.norm_eq_abs,abs_of_pos (by positivity)]; linarith [le_abs_self M])⟩
 abbrev SequentialTestForVectorBoundedness := @problem_12_4_16 -- 294:43-45 Bornology.isVonNBounded_of_smul_tendsto_zero
 

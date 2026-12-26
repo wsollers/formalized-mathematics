@@ -75,10 +75,11 @@ abbrev OneEndCompletesToCircle := problem_11_4_5_circle -- 244:43-47
 theorem problem_11_4_5_hint :
     ∃ wrap : Icc (-1:ℝ) 1 → Circle, UniformContinuous wrap ∧ Function.Surjective wrap ∧
       wrap ∘ twoEnds = oneEnd := by
-  have uniform : UniformContinuous[CompressedDistance.toUniformSpace,inferInstance] oneEnd :=
-    uniformContinuous_iff_le_comap.mpr (problem_11_4_5_b.le.trans
-      (uniformContinuous_iff_le_comap.mp (@IsUniformInducing.uniformContinuous ℝ Circle
-        (AlphaUniformity ℝ) _ oneEnd problem_11_4_5_circle.1.2.1.toIsUniformInducing)))
+  obtain ⟨⟨_,⟨induced,_⟩,dense⟩,_⟩ := problem_11_4_5_circle
+  have uniform : UniformContinuous[CompressedDistance.toUniformSpace,inferInstance] oneEnd := by
+    rw [uniformContinuous_iff_le_comap,
+      @IsUniformInducing.comap_uniformSpace ℝ Circle (AlphaUniformity ℝ) _ oneEnd induced]
+    exact problem_11_4_5_b.le
   obtain ⟨wrap,regular,agrees⟩ := @p251_l48 ℝ (Icc (-1:ℝ) 1) Circle
     CompressedDistance.toUniformSpace _ _ twoEnds problem_11_4_5_segment.1 _ oneEnd uniform
   refine ⟨wrap,regular,fun z => ?_,agrees⟩
@@ -86,10 +87,10 @@ theorem problem_11_4_5_hint :
     rw [← agrees]
     exact range_comp_subset_range _ _
   exact (isCompact_range regular.continuous).isClosed.closure_subset
-    (closure_mono included (problem_11_4_5_circle.1.2.2 z))
+    (closure_mono included (dense z))
 abbrev ContinuousWrapIdentifiesEnds := problem_11_4_5_hint -- 244:48-245:12
 
-private theorem closedEscapingRange (x : ℕ → ℝ) (lower : ∀ n, (n:ℝ) ≤ x n) :
+private theorem closedEscapingRange (x : ℕ → ℝ) (lower : ∀ n : ℕ, (n:ℝ) ≤ x n) :
     IsClosed (range x) := by
   have escapes : Tendsto x atTop atTop :=
     tendsto_atTop_mono lower tendsto_natCast_atTop_atTop
@@ -99,10 +100,14 @@ private theorem closedEscapingRange (x : ℕ → ℝ) (lower : ∀ n, (n:ℝ) �
 theorem problem_11_4_201 :
     ∃ u : UniformSpace ℝ, u.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧ @CompleteSpace ℝ u ∧
       ¬ SemimetrizableUniformity u := by
-  refine ⟨RealUniformity ℝ,example_11_4_4_b,example_11_4_5.mpr theorem_8_6_3,?_⟩
+  refine ⟨RealUniformity ℝ,example_11_4_4_b (X := ℝ),
+    (example_11_4_5 (X := ℝ)).mpr (theorem_8_6_3 (X := ℝ)),?_⟩
+  let usual : PseudoMetricSpace ℝ := inferInstance
   rintro ⟨d,same⟩
+  letI : PseudoMetricSpace ℝ := usual
   have compatible : d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) :=
-    (congrArg (fun u : UniformSpace ℝ => u.toTopologicalSpace) same).trans example_11_4_4_b
+    (congrArg (fun u : UniformSpace ℝ => u.toTopologicalSpace) same).trans
+      (example_11_4_4_b (X := ℝ))
   let radius := fun n : ℕ => 1 / ((n:ℝ)+1)
   have chooseRight (n : ℕ) : ∃ y : ℝ, (n:ℝ) < y ∧ y < (n:ℝ)+1 ∧
       @dist ℝ d.toDist n y < radius n := by
@@ -138,14 +143,17 @@ private theorem compressedUniformity {X : Type*} [d : PseudoMetricSpace X] :
     (Chapter02.asSpace (Chapter02.problem_2_3_102_a (Chapter02.distSemimetric (X := X))).1).toUniformSpace =
       d.toUniformSpace := by
   let e := Chapter02.asSpace (Chapter02.problem_2_3_102_a (Chapter02.distSemimetric (X := X))).1
+  letI : PseudoMetricSpace X := d
   refine le_antisymm ?_ (problem_11_1_9 d e fun x y =>
-    div_le_self dist_nonneg (le_add_of_nonneg_right dist_nonneg))
+    div_le_self (dist_nonneg (x := x) (y := y)) (le_add_of_nonneg_right dist_nonneg))
   apply UniformSpace.le_def.mpr
-  apply Metric.uniformity_basis_dist.ge_iff.mpr
+  apply (@Metric.uniformity_basis_dist X d).ge_iff.mpr
   intro r positive
   apply mem_of_superset ((@Metric.uniformity_basis_dist X e).mem_of_mem
     (show 0 < r/(1+r) by positivity))
-  rintro ⟨x,y⟩ (small : dist x y / (1 + dist x y) < r/(1+r))
+  rintro ⟨x,y⟩ small
+  change dist x y / (1 + dist x y) < r/(1+r) at small
+  change dist x y < r
   rw [div_lt_div_iff₀ (by positivity) (by positivity)] at small
   nlinarith
 
@@ -156,17 +164,16 @@ theorem problem_11_5_201_interval :
       SeparatedCompletion segmentIn ∧
       @SeparatedCompletion _ _ (d.toUniformSpace.comap segmentIn) d.toUniformSpace segmentIn ∧
       @SeparatedCompletion _ _ (e.toUniformSpace.comap segmentIn) e.toUniformSpace segmentIn := by
-  let d := Chapter02.asSpace (Chapter02.problem_2_3_102_a
-    (Chapter02.distSemimetric (X := unitInterval))).1
-  let e := Chapter02.asSpace (Chapter02.problem_2_3_102_b
-    (Chapter02.distSemimetric (X := unitInterval))).1
   have segment : SeparatedCompletion segmentIn :=
-    ⟨p251_l45 Chapter09.example_9_2_2_interval,inferInstance⟩
-  have induced := segment.1.2.1.isUniformInducing.comap_uniformSpace
-  refine ⟨d,e,fun _ _ => rfl,fun _ _ => rfl,segment,?_,?_⟩
-  · rw [show d.toUniformSpace = inferInstance from compressedUniformity,induced]
+    ⟨p251_l45 (e := segmentIn) Chapter09.example_9_2_2_interval,inferInstance⟩
+  have induced := segment.1.2.1.toIsUniformInducing.comap_uniformSpace
+  have base := Chapter02.distSemimetric (X := unitInterval)
+  refine ⟨Chapter02.asSpace (Chapter02.problem_2_3_102_a base).1,
+    Chapter02.asSpace (Chapter02.problem_2_3_102_b base).1,
+    fun _ _ => rfl,fun _ _ => rfl,segment,?_,?_⟩
+  · rw [compressedUniformity,induced]
     exact segment
-  · rw [show e.toUniformSpace = inferInstance from problem_11_2_101,induced]
+  · rw [problem_11_2_101,induced]
     exact segment
 abbrev ThreeClosedIntervalCompletionModels := problem_11_5_201_interval -- 256:3-5
 end Wilansky.TopologyForAnalysis.Chapter11

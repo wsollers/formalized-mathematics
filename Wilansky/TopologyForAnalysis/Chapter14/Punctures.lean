@@ -28,8 +28,9 @@ theorem finitePuncture {F : Set X} (finite : F.Finite) : IsCountablyCompact Fᶜ
     have inF : y ∈ F := by
       by_contra outside
       exact missing y outside (accumulates.of_comp grows.tendsto_atTop)
+    have visited : V ∈ map (u ∘ indices) atTop := mem_map.mpr (Eventually.of_forall inside)
     have inV : y ∈ V := closed.closure_subset
-      (clusterPt_iff_forall_mem_closure.mp accumulates V (Eventually.of_forall inside))
+      (clusterPt_iff_forall_mem_closure.mp accumulates V visited)
     exact by_contradiction fun different => small inV ⟨inF,different⟩
   obtain ⟨n,equal,outside⟩ := ((theorem_14_1_5_a _ _ limit).and
     (grows.tendsto_atTop.eventually avoids)).exists

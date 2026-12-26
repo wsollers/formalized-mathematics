@@ -80,9 +80,11 @@ theorem problem_12_1_206 :
   have near : point ∈ closure (rationals.range : Set G) := by
     rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image]
     have regular : Continuous (fun a : ℝ => a • u) := continuous_id.smul continuous_const
-    apply closure_mono _ (regular.closure_subset_preimage_closure_image (Rat.denseRange_cast r))
-    rintro _ ⟨_,⟨q,rfl⟩,rfl⟩
-    exact ⟨rationals q,⟨q,rfl⟩,rfl⟩
+    have lifts : MapsTo (fun a : ℝ => a • u) (range ((↑) : ℚ → ℝ))
+        (Subtype.val '' (rationals.range : Set G)) := by
+      rintro _ ⟨q,rfl⟩
+      exact ⟨rationals q,⟨q,rfl⟩,rfl⟩
+    exact lifts.closure regular (Rat.denseRange_cast r)
   rw [closed.closure_eq] at near
   obtain ⟨q,equal⟩ := near
   have same : f ((q : ℝ) • u) = f (r • u) := congrArg (fun x : G => f x) equal

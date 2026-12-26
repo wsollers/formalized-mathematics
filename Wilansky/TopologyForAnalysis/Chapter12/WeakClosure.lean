@@ -16,7 +16,9 @@ theorem problem_12_4_14_b (S : Set E) (nonempty : S.Nonempty) :
   letI : TopologicalSpace (ContinuousRealDual E) := RestrictedWeakStar S nonempty
   constructor
   · intro separated
-    have injective : Function.Injective restriction := (IsInducing.induced restriction).injective
+    haveI : T2Space (ContinuousRealDual E) := separated
+    have inducing : IsInducing restriction := ⟨rfl⟩
+    have injective := inducing.injective
     intro x
     by_contra absent
     let T := (Submodule.span ℝ S).topologicalClosure

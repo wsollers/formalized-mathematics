@@ -50,12 +50,12 @@ theorem problem_14_3_201_a {f g : X ⟶ Y} (same : pullDual f = pullDual g) : f 
   intro x
   obtain ⟨test,_,attains⟩ := exists_dual_vector'' ℝ (f.val x - g.val x)
   have agrees : test (f.val x) = test (g.val x) :=
-    congrArg (fun h : dualSpace Y ⟶ dualSpace X => h.val test x) same
+    congrArg (fun h : dualSpace Y ⟶ dualSpace X => (show X →L[ℝ] ℝ from h.val test) x) same
   rw [map_sub,agrees,sub_self] at attains
   exact sub_eq_zero.mp (norm_eq_zero.mp attains.symm)
 abbrev DualOperationFaithful := @problem_14_3_201_a -- 335:46-47 | A norming functional detects disagreement at any vector. | exists_dual_vector''
 
-def scalarObject : RealBanach := ⟨ℝ⟩
+abbrev scalarObject : RealBanach := ⟨ℝ⟩
 def problem_14_3_201_hom : RealBanachᵒᵖ ⥤ Type := example_14_3_9 scalarObject
 abbrev ContractiveScalarTests := problem_14_3_201_hom -- 335:45-47 | Hom into the real line consists of the closed unit ball of each norm dual, viewed as a set.
 def ballPull (f : X ⟶ Y) : (Y ⟶ scalarObject) → (X ⟶ scalarObject) :=
@@ -124,7 +124,7 @@ theorem problem_14_3_201_b (f : X ⟶ Y) : Mono (pullDual f) ↔ Epi f := by
   apply ContinuousLinearMap.ext
   intro z
   apply dualTestsCancel f
-  exact fun x => congrArg (fun k : Z ⟶ dualSpace X => k.val z x) agree
+  exact fun x => congrArg (fun k : Z ⟶ dualSpace X => (show X →L[ℝ] ℝ from k.val z) x) agree
 abbrev DualMonicExactlyOriginalEpic := @problem_14_3_201_b -- 335:47-48 | Rescale two scalar tests together before applying epic cancellation.
 theorem problem_14_3_201_c_forward (f : X ⟶ Y) [Epi (pullDual f)] : Mono f := by
   constructor
@@ -169,6 +169,7 @@ private theorem isoOfTestLift (f : X ⟶ Y) [Epi f] (ontoTests : Function.Surjec
       have agrees : probe.val (f.val x) = test x :=
         congrArg (fun k : X ⟶ scalarObject => k.val x) agreement
       have estimate : ‖probe.val (f.val x)‖ ≤ ‖f.val x‖ := contractiveBound probe (f.val x)
+      change test x = ‖x‖ at attains
       rw [agrees,attains,Real.norm_of_nonneg (norm_nonneg _)] at estimate
       exact le_antisymm (contractiveBound f x) estimate
     let embedding : X →ₗᵢ[ℝ] Y := ⟨f.val.toLinearMap,preserves⟩

@@ -118,9 +118,10 @@ theorem problem_12_2_205 :
   have near : (f,g) ∈ closure (range asMap ×ˢ range asMap) := by
     rw [closure_prod_eq]
     exact ⟨nearF,nearG⟩
-  apply closure_mono _ (regular.closure_subset_preimage_closure_image near)
-  rintro _ ⟨⟨_,_⟩,⟨⟨a,rfl⟩,⟨b,rfl⟩⟩,rfl⟩
-  exact ⟨b*a,rfl⟩
+  have closedUnder : MapsTo reverse (range asMap ×ˢ range asMap) (range asMap) := by
+    rintro ⟨_,_⟩ ⟨⟨a,rfl⟩,⟨b,rfl⟩⟩
+    exact ⟨b*a,rfl⟩
+  exact closedUnder.closure regular near
 abbrev FullIntervalGroupLeftCompletionByInverseMaps := problem_12_2_205 -- 281:35-36 ContinuousMap.continuous_comp'
 
 end Wilansky.TopologyForAnalysis.Chapter12

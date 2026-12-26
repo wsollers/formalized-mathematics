@@ -91,8 +91,10 @@ private def truncateForm (a : ℕ → ℝ) (m : ℕ) : StrongDual ℝ RealNullSe
         simp only [mul_left_comm (a _) c,Finset.mul_sum] }
     (∑ k ∈ Finset.range m, |a k|) (by
       intro x
+      change ‖∑ k ∈ Finset.range m, a k * x k‖ ≤ _
       rw [Finset.sum_mul]
-      exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun k _ => productBound a x k))
+      exact (norm_sum_le (Finset.range m) (fun k => a k * x k)).trans
+        (Finset.sum_le_sum fun k _ => productBound a x k))
 
 theorem example_12_4_7 (a : ℕ → ℝ)
     (converges : ∀ x : ℕ → ℝ, Tendsto x atTop (𝓝 0) →
@@ -106,8 +108,10 @@ theorem example_12_4_7 (a : ℕ → ℝ)
   apply summable_of_sum_range_le (fun k => abs_nonneg _) (c := M)
   intro m
   rw [← signedSum]
-  exact (le_abs_self _).trans (by
-    simpa using ((truncateForm a m).le_of_opNorm_le_of_le (bound m) (cutoffBound a m)))
+  change truncateForm a m (signedCutoff a m) ≤ M
+  have estimate := (truncateForm a m).le_of_opNorm_le_of_le (bound m) (cutoffBound a m)
+  rw [mul_one,Real.norm_eq_abs] at estimate
+  exact (le_abs_self _).trans estimate
 abbrev ConvergenceOnAllNullSequencesForcesAbsoluteSummability := example_12_4_7 -- 293:25-33
 
 theorem p293_l28 (a : ℕ → ℝ)

@@ -31,12 +31,13 @@ theorem problem_11_4_115 [TopologicalSpace X] [T35Space X] {U : SetRel X X}
   have pullback (i : I) : ∃ W ∈ 𝓤 ℝ, Prod.map (i.val : X → ℝ) i.val ⁻¹' W ⊆ V i :=
     mem_comap.mp (known i)
   choose W entourage inside using pullback
-  let diagonal := ⋂ i, Prod.map (fun z : I → ℝ => z i) (fun z => z i) ⁻¹' W i
+  let diagonal := ⋂ i : I, Prod.map (fun z : I → ℝ => z i) (fun z : I → ℝ => z i) ⁻¹' W i
   have large : diagonal ∈ 𝓤 (I → ℝ) :=
     iInter_mem.mpr fun i => (problem_11_2_5 _).mp
       (Pi.uniformContinuous_proj (fun _ : I => ℝ) i) _ (entourage i)
   obtain ⟨root,valid,symmetric,short⟩ := comp_symm_of_uniformity large
-  obtain ⟨D,countable,covered⟩ := countable_cover_nhds (fun y => ball_mem_nhds y valid)
+  obtain ⟨D,countable,covered⟩ := TopologicalSpace.countable_cover_nhds
+    (f := fun y => ball y root) (fun y => ball_mem_nhds y valid)
   refine ⟨(fun y => evaluate ⁻¹' ball y root) '' D,countable.image _,eq_univ_of_forall ?_,?_⟩
   · intro x
     obtain ⟨y,center,close⟩ := mem_iUnion₂.mp (show evaluate x ∈ ⋃ y ∈ D, ball y root by
@@ -80,10 +81,11 @@ theorem problem_11_4_116_b [t : TopologicalSpace X] [DiscreteTopology X] [Uncoun
     ((p247_l43 _).mp ⟨d,same⟩)
   have topology : metric.toUniformSpace.toTopologicalSpace = t :=
     (congrArg (fun u : UniformSpace X => u.toTopologicalSpace) equal).trans example_11_4_4_b
-  haveI : @DiscreteTopology X metric.toUniformSpace.toTopologicalSpace :=
-    ⟨topology.trans DiscreteTopology.eq_bot⟩
-  apply @problem_11_4_116_a X metric _ _
-  rw [topology,equal]
+  have discrete : @DiscreteTopology X metric.toUniformSpace.toTopologicalSpace := by
+    rw [topology]; infer_instance
+  apply @problem_11_4_116_a X metric discrete _
+  rw [topology]
+  exact equal.ge
 abbrev UncountableDiscreteRealTestsNotSemimetrizable := @problem_11_4_116_b -- 246:52-55
 
 theorem problem_11_4_117_a [TopologicalSpace X] [DiscreteTopology X] :
@@ -96,7 +98,7 @@ theorem problem_11_4_117_a [TopologicalSpace X] [DiscreteTopology X] :
       rw [same]
       change IsCountablyGenerated (𝓟 (diagonal X))
       infer_instance
-    exact problem_11_4_116_b ((p247_l43 _).mpr countable)
+    exact problem_11_4_116_b ((@p247_l43 X (RealUniformity X) (RealUniformity X)).mpr countable)
   · intro countable
     obtain ⟨label,injective⟩ := Countable.exists_injective_nat X
     let f : C(X,ℝ) := ⟨fun x => label x,continuous_of_discreteTopology⟩
@@ -126,13 +128,15 @@ abbrev SeparatedUniformSorgenfreyPlaneNotNormal := problem_11_4_121 -- 247:11-12
 theorem problem_11_4_125 [u : UniformSpace X] : ∃ v : UniformSpace X,
     EquivalentUniformities u v ∧ @TotallyBounded X v univ := by
   let quotient := (SeparationQuotient.mk : X → SeparationQuotient X)
-  let v := UniformSpace.comap quotient (BetaUniformity (SeparationQuotient X))
-  have induced := @IsUniformInducing.mk X (SeparationQuotient X) v
-    (BetaUniformity (SeparationQuotient X)) quotient rfl
-  refine ⟨v,?_,@totallyBounded_preimage X (SeparationQuotient X) v
-    (BetaUniformity (SeparationQuotient X)) quotient univ induced example_11_4_2_total⟩
-  unfold EquivalentUniformities p223_l47 v
-  rw [UniformSpace.toTopologicalSpace_comap,example_11_4_2_topology]
+  have total := example_11_4_2_total (X := SeparationQuotient X)
+  have compatible := example_11_4_2_topology (X := SeparationQuotient X)
+  let beta := BetaUniformity (SeparationQuotient X)
+  have induced := @IsUniformInducing.mk X (SeparationQuotient X) (beta.comap quotient)
+    beta quotient rfl
+  refine ⟨beta.comap quotient,?_,@totallyBounded_preimage X (SeparationQuotient X)
+    (beta.comap quotient) beta quotient univ induced total⟩
+  unfold EquivalentUniformities p223_l47 beta
+  rw [UniformSpace.toTopologicalSpace_comap,compatible]
   exact SeparationQuotient.isInducing_mk.eq_induced
 abbrev CompatiblePrecompactUniformityViaSeparatedQuotient := @problem_11_4_125 -- 247:25-26
 

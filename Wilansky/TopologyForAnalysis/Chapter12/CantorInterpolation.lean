@@ -136,10 +136,11 @@ theorem interpolate {K : Type*} [TopologicalSpace K] [CompactSpace K]
       unfold mix
       fun_prop⟩
     map_add' f g := ContinuousMap.ext fun t => by
-      simp only [mix,Function.comp_apply,ContinuousMap.add_apply]
+      simp only [ContinuousMap.coe_mk,mix,Function.comp_apply,ContinuousMap.add_apply]
       ring
     map_smul' a f := ContinuousMap.ext fun t => by
-      simp only [mix,Function.comp_apply,ContinuousMap.smul_apply,smul_eq_mul,RingHom.id_apply]
+      simp only [ContinuousMap.coe_mk,mix,Function.comp_apply,ContinuousMap.smul_apply,
+        smul_eq_mul,RingHom.id_apply]
       ring }
   refine ⟨⟨extend,fun f => le_antisymm ?_ ?_⟩⟩
   · apply (ContinuousMap.norm_le _ (norm_nonneg _)).mpr
