@@ -1733,6 +1733,14 @@ contain x in the interior of their common interval. Exercise
 4.2.8(f) gives new expansions about x of radius r−|x| = 1,
 so both functions are real analytic everywhere.
 
+To differentiate, the factor n+1 cancels from (n+1)! in each
+series. Multiplying iⁿ by i sends its components (u,v) to
+(−v,u). Thus the differentiated sine coefficients equal the
+cosine coefficients, and the differentiated cosine coefficients
+are the negatives of the sine coefficients. Negating the finite
+partial sums and passing to their limit gives −sin x. The
+infinite radii justify termwise differentiation at every x.
+
 The addition formula and conjugation supply the real
 identities. All-degree coefficients with zeros at the opposite parity
 permit termwise differentiation and recentering.

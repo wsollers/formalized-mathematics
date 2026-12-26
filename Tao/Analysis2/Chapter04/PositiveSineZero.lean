@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.TrigonometricLaws
+import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.Deriv.Inv
 

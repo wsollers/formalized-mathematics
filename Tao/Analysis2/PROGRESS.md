@@ -602,8 +602,10 @@ by inserting alternating zero coefficients. The expansions about
 zero hold on every interval of positive radius.
 For real analyticity on ℝ (`p103_l13`), Exercise 4.2.8 now
 recenters both expansions at each x in the interval of radius
-|x|+1. The later derivative calculation still uses a legacy
-series identity.
+|x|+1. Theorem 4.7.2(b) (`theorem_4_7_2_b`) now uses
+the termwise differentiation theorem and negation of ordered
+partial sums within this volume. The proof of Lemma 4.7.3
+still requires earlier material from outside this volume.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The
