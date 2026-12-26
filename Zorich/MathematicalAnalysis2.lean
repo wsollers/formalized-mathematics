@@ -221,3 +221,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.ContinuousRealDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.ContinuousPartialDerivatives
 import Zorich.MathematicalAnalysis2.Chapter10.NumericalPartialDerivatives
 import Zorich.MathematicalAnalysis2.Chapter10.TangentComparison
+import Zorich.MathematicalAnalysis2.Chapter10.CompactLipschitz

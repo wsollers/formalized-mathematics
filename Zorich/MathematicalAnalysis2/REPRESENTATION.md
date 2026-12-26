@@ -2400,3 +2400,18 @@ the same displacement at y. Apply the differential at y there and
 translate the result from f(y) to f(x). Subtracting the differential
 at x now takes place in a single tangent space and agrees with
 attaching the ordinary operator difference at x and f(x).
+
+PDF 94:30–49. Write E for the compact set and K for the scalar field.
+The definition on PDF 93 gives C¹ on an open set. For the present
+compact set use (10.31) with increments staying in E and a continuous
+choice D of the linear parts, as in the restriction on PDF 92.
+The lemma ofOpenRestriction verifies these conditions for the
+restriction of a C¹ mapping on any open neighborhood of E.
+Continuity of f on E follows by bounding the remainder and using
+continuity of the linear part at zero.
+
+Compactness bounds the continuous norm of D from above by C.
+Take M = max(1,C), including when E is empty. Convexity is expressed
+by inclusion of every segment with endpoints in E, using real
+parameters also for complex spaces. Restrict (10.31) to the segment
+and apply the finite-increment estimate from PDF 92 to get (10.55).
