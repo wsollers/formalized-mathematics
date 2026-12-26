@@ -1,4 +1,6 @@
 import Mathlib.Topology.EMetricSpace.Diam
+import Mathlib.Data.Rat.Denumerable
+import Mathlib.Algebra.Order.Archimedean.Basic
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 
 noncomputable section
@@ -206,5 +208,35 @@ theorem exercise_A_1_7_b :
   · exact zero_le_one
   · exact le_rfl
 abbrev BoundedNaturals := @exercise_A_1_7_b -- 236:36-36
+
+/-- Supplied solution of Exercise A.1.7(c). Assign a different
+rational to each positive integer, using all the rationals. Their
+ordinary distances make every point a limit of other points. -/
+theorem exercise_A_1_7_c :
+    ∃ d : ℕ → ℕ → ℝ, MetricConditions d ∧
+      ∀ n : ℕ, ∀ ε : ℝ, 0 < ε → ∃ m : ℕ, m ≠ n ∧ d n m < ε := by
+  let enumeration : ℕ ≃ ℚ := (Denumerable.eqv ℚ).symm
+  let value (n : ℕ) : ℝ := enumeration n
+  have injective : Function.Injective value :=
+    (Rat.cast_injective (α := ℝ)).comp enumeration.injective
+  refine ⟨fun n m => |value n - value m|, ?_, ?_⟩
+  · refine ⟨fun n m => RealLineMetric.1 (value n) (value m), ?_, ?_, ?_⟩
+    · intro n m
+      exact (RealLineMetric.2.1 (value n) (value m)).trans injective.eq_iff
+    · intro n m
+      exact RealLineMetric.2.2.1 (value n) (value m)
+    · intro n m k
+      exact RealLineMetric.2.2.2 (value n) (value m) (value k)
+  · intro n ε positive
+    obtain ⟨q, above, below⟩ := exists_rat_btwn (lt_add_of_pos_right (value n) positive)
+    obtain ⟨m, index⟩ := enumeration.surjective q
+    have atIndex : value m = (q : ℝ) := congrArg (fun r : ℚ => (r : ℝ)) index
+    refine ⟨m, ?_, ?_⟩
+    · intro same
+      exact above.ne ((congrArg value same.symm).trans atIndex)
+    · change |value n - value m| < ε
+      rw [atIndex, abs_sub_comm, abs_of_pos (sub_pos.mpr above)]
+      exact sub_lt_iff_lt_add.mpr (below.trans_eq (add_comm _ _))
+abbrev NaturalsWithoutIsolatedPoints := @exercise_A_1_7_c -- 236:37-38
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

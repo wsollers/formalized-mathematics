@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 69 | 218 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 70 | 217 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1808 | 469 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1809 | 468 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -700,6 +700,13 @@ A.1.1. Index zero represents the positive integer one. Choosing it
 as center gives distance zero to itself and one to every other
 point, so one is a bound.
 
+For Exercise A.1.7(c), enumerate all the rationals without
+repetition. Measure distance by the absolute difference of the
+assigned real values. Given an index and a positive radius, choose
+a rational strictly between its assigned value and that value plus
+the radius. The index of this rational is distinct and lies within
+the required distance.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
@@ -729,7 +736,7 @@ sequence limit draft relates positive indices to the shift used in
 Appendix A. There are no exercises or open records in this appendix.
 
 **Book coverage:** All 607 source exercise headings match the manifest.
-Their 771 exercise records comprise 591 implemented, 167 referenced
+Their 771 exercise records comprise 592 implemented, 166 referenced
 and 13 open. Those 13 affect distinct headings, leaving 594 headings
 with no open exercise part. The remaining 24 open records concern other items,
 including the boundary and covering results and the global inverse
