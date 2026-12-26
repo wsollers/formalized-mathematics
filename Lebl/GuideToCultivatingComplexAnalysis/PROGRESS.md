@@ -295,6 +295,14 @@ to select a finite ball cover as on p. 151. The union of their finite
 sets of centers is countable. Every neighborhood of a point contains
 a center once the radius is sufficiently small.
 
+Theorem 6.1.6 now uses the two finite covers from pp. 151–152.
+The first gives a uniform bound one greater than a common bound at
+the centers. For the second, use centers in the countable dense set
+of Proposition 6.1.5. The diagonal subsequence from Proposition 6.1.2
+converges there. A single cutoff then bounds the middle term in the
+triangle inequality by ε/3 at every center. Uniform equicontinuity
+bounds both outer terms by ε/3, so completeness of ℂ gives the limit.
+
 Remark 6.3.2 (`remark_6_3_2`) mentions the Schwarz–Christoffel formula
 without a proof. The supplied argument starts with the normalized
 Riemann map. Connectedness of the polygonal boundary gives simple

@@ -1,5 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Montel
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter05.Inverses
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Topology.Order.IsLUB
 
 noncomputable section

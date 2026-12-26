@@ -3,6 +3,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Equicontinuity
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Convergence
 import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.MetricSpace.HausdorffDistance
+import Mathlib.Topology.UniformSpace.Ascoli
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter06
@@ -34,12 +35,62 @@ theorem exercise_6_1_7 {f d : ι → ℝ → ℝ}
   exact_mod_cast (show ‖d i x‖ ≤ (1:ℝ) by simpa using b i x hx)
 abbrev UnitSlopeModulus := @exercise_6_1_7
 
+/-- Lebl's compact Arzelà–Ascoli theorem, pp. 151–152.
+First use a finite ball cover at tolerance one to bound the whole family.
+After diagonal selection, take the centers of a second cover in the dense
+set so that one Cauchy cutoff works at every center. -/
 theorem theorem_6_1_6 [CompactSpace X] {f : ℕ → X → ℂ}
     (b : PointBound f) (e : Equicontinuous f) :
     JointBound f ∧ ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ g : X → ℂ, TendstoUniformly (f ∘ σ) g atTop := by
-  let G (n : ℕ) : C(X,ℂ) := ⟨f n,e.continuous n⟩
-  obtain ⟨a,g,σ,s,t⟩ := BasicAnalysis2.Chapter11.theorem_11_6_9 G b (proposition_6_1_4 e)
-  exact ⟨a,σ,s,g,t⟩
+  have modulus := Metric.uniformEquicontinuous_iff.mp (proposition_6_1_4 e)
+  constructor
+  · obtain ⟨δ, positive, control⟩ := modulus 1 zero_lt_one
+    obtain ⟨centers, cover⟩ := isCompact_univ.elim_finite_subcover (fun y : X => ball y δ)
+      (fun _ => isOpen_ball) (fun x _ => mem_iUnion.mpr ⟨x, mem_ball_self positive⟩)
+    choose bound pointwise using b
+    obtain ⟨M, common⟩ := (centers.finite_toSet.image bound).bddAbove
+    refine ⟨1 + M, fun n x => ?_⟩
+    obtain ⟨y, hy, near⟩ := mem_iUnion₂.mp (cover (mem_univ x))
+    have small := control x y (mem_ball.mp near) n
+    rw [dist_eq_norm] at small
+    exact (norm_le_norm_sub_add (f n x) (f n y)).trans
+      (add_le_add small.le ((pointwise y n).trans (common (mem_image_of_mem bound hy))))
+  obtain ⟨D, countable, dense⟩ := proposition_6_1_5 X
+  obtain ⟨σ, increasing, converges⟩ := p149_l05 b countable
+  refine ⟨σ, increasing, ?_⟩
+  let g := f ∘ σ
+  have uniform : UniformCauchySeqOn g atTop univ := by
+    apply Metric.uniformCauchySeqOn_iff.mpr
+    intro ε positive
+    have third : 0 < ε / 3 := by positivity
+    obtain ⟨δ, radius, control⟩ := modulus (ε / 3) third
+    have balls : (univ : Set X) ⊆ ⋃ y : D, ball (y : X) δ := by
+      intro x _
+      obtain ⟨y, hy, near⟩ := Metric.mem_closure_iff.mp (dense x) δ radius
+      exact mem_iUnion.mpr ⟨⟨y, hy⟩, mem_ball.mpr near⟩
+    obtain ⟨centers, cover⟩ := isCompact_univ.elim_finite_subcover
+      (fun y : D => ball (y : X) δ) (fun _ => isOpen_ball) balls
+    have cutoff : ∀ᶠ N : ℕ in atTop, ∀ y ∈ centers,
+        ∀ m ≥ N, ∀ n ≥ N, dist (g m y) (g n y) < ε / 3 := by
+      apply (eventually_all_finset centers).mpr
+      intro y _
+      obtain ⟨_, tends⟩ := converges y y.property
+      obtain ⟨k, close⟩ := Metric.cauchySeq_iff.mp tends.cauchySeq (ε / 3) third
+      exact (eventually_ge_atTop k).mono fun _ large m hm n hn =>
+        close m (large.trans hm) n (large.trans hn)
+    obtain ⟨N, atCenters⟩ := cutoff.exists
+    refine ⟨N, fun m hm n hn x _ => ?_⟩
+    obtain ⟨y, hy, near⟩ := mem_iUnion₂.mp (cover (mem_univ x))
+    have left : dist (g m x) (g m y) < ε / 3 := control x y (mem_ball.mp near) (σ m)
+    have middle := atCenters y hy m hm n hn
+    have right : dist (g n y) (g n x) < ε / 3 := by
+      rw [dist_comm]
+      exact control x y (mem_ball.mp near) (σ n)
+    apply lt_of_le_of_lt (dist_triangle4 (g m x) (g m y) (g n y) (g n x))
+    linarith
+  choose limit tends using fun x => cauchySeq_tendsto_of_complete (uniform.cauchySeq (mem_univ x))
+  exact ⟨limit, tendstoUniformlyOn_univ.mp
+    (uniform.tendstoUniformlyOn_of_tendsto fun x _ => tends x)⟩
 abbrev CompactAscoli := @theorem_6_1_6
 
 variable {U : Set ℂ}

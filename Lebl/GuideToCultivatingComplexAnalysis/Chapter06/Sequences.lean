@@ -1,5 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Selection
-import Lebl.BasicAnalysis2.Chapter11.Ascoli
+import Mathlib.Topology.ContinuousMap.Basic
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.UrysohnsLemma
 

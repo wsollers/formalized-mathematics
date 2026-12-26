@@ -349,7 +349,10 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   between pseudometric spaces with compact domain. The general
   uniform-space version remains available as
   `CompactUniformSpaceEquicontinuity`.
-  Compact Ascoli, shrinking peak and phase arguments still use
+  For the compact theorem, `p149_l05` restricts the diagonal selection
+  to an arbitrary countable subset. The proof uses
+  `UniformCauchySeqOn` on the whole space to recover uniform convergence.
+  The shrinking peak and phase arguments still use
   `Lebl.BasicAnalysis2.Chapter11`.
   Positive indices use `n+1` or a strictly increasing selection of positive
   frequencies; the sine obstruction even permits an initial zero frequency.
