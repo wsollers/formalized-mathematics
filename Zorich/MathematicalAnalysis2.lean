@@ -229,3 +229,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SufficientDifferentiability
 import Zorich.MathematicalAnalysis2.Chapter10.ContinuousPartialsCriterion
 import Zorich.MathematicalAnalysis2.Chapter10.CurveIncrementComparison
 import Zorich.MathematicalAnalysis2.Chapter10.SmoothPathLength
+import Zorich.MathematicalAnalysis2.Chapter10.MaximumSpeed

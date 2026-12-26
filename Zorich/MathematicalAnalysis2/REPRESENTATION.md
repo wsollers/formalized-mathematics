@@ -2482,3 +2482,10 @@ of the operators gives continuity of the velocity on the whole
 interval. Its norm is integrable. The integral is nonnegative
 and independent of endpoint derivative values. It is a real
 integral, so Y need not be complete.
+
+PDF 96:34–35. A linear mapping A from the real parameter line
+sends h to h times A(1). Every unit input gives the length ‖A(1)‖
+in (10.26). For the tangent mapping this is the speed, interpreted
+at the endpoints by the continuous velocity field. Its maximum
+exists by compactness. Integrating this constant over [0,1] gives
+the length bound.
