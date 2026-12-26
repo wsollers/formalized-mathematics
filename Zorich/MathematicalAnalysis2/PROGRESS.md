@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1, §10.4.2 and §10.4.3 through Problem 1
-(printed pp. 1–79, PDF 18:1–96:30). The next passage begins at PDF 96:31.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1, §10.4.2 and §10.4.3 through Problem 2(a)
+(printed pp. 1–79, PDF 18:1–96:33). The next passage begins at PDF 96:34.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -45,8 +45,8 @@ Unreviewed material is outside the current counts.
 | §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
 | §10.4.2a Continuously differentiable mappings | 92–95 | 19 | 4 | 0 | 23 |
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
-| §10.4.3 Problems and exercises through Problem 1 | 96 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–96 | 814 | 21 | 39 | 874 |
+| §10.4.3 Problems and exercises through Problem 2(a) | 96 | 2 | 0 | 0 | 2 |
+| Cumulative | 18–96 | 815 | 21 | 39 | 875 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -949,6 +949,10 @@ completes §10.4.2.
 [CurveIncrementComparison](Chapter10/CurveIncrementComparison.lean)
 solves Problem 1 by applying the bisection argument to increments
 of a real comparison function.
+
+[SmoothPathLength](Chapter10/SmoothPathLength.lean) defines
+the length of a smooth path by integrating speed and proves the
+continuous velocity formula in Problem 2(a).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

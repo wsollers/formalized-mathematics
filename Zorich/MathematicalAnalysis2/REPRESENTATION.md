@@ -2473,3 +2473,12 @@ intervals would eventually have both endpoints near the common
 limiting point. The slope bound on each side of that point then
 contradicts failure. Finally let ε decrease to zero and use
 continuity at both endpoints.
+
+PDF 96:31–33. Use the arc length convention from PDF 90.
+On the closed interval specify a continuous differential field
+as in Proposition 1. Evaluating it on one gives the velocity
+on the open interval by (10.31). The bound (10.28) on differences
+of the operators gives continuity of the velocity on the whole
+interval. Its norm is integrable. The integral is nonnegative
+and independent of endpoint derivative values. It is a real
+integral, so Y need not be complete.
