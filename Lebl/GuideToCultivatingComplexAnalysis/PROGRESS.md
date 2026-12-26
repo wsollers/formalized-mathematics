@@ -319,6 +319,13 @@ the continuous function t ↦ exp(2πit) on [0, 1] and the constant
 phase exp(in). The second factor has norm one. It preserves distances,
 so the radius for the first factor works for all n.
 
+For the Kronecker density hint in Exercise 6.1.13, use the irrationality
+of 1/(2π) to show that the integer multiples of one radian are dense
+modulo 2π. In the compact angle group every point of that closure is
+a cluster point of the forward sequence. Select a subsequence, drop
+its first term to ensure positive indices and map to the unit circle.
+Every point of the circle occurs as a limit by taking its argument.
+
 Remark 6.3.2 (`remark_6_3_2`) mentions the Schwarz–Christoffel formula
 without a proof. The supplied argument starts with the normalized
 Riemann map. Connectedness of the polygonal boundary gives simple

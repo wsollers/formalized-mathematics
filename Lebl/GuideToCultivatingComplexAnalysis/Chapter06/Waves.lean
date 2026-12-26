@@ -175,27 +175,6 @@ theorem exercise_6_1_12 {X E : Type*} [MetricSpace X] [CompactSpace X] [MetricSp
 abbrev EquicontinuousUpgrade := @exercise_6_1_12
 
 open BasicAnalysis2.Chapter11
-private lemma selectAngle (δ : ℝ) :
-    ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ n, 0 < s n) ∧
-      Tendsto (fun i => phase (s i)) atTop (𝓝 (phase δ)) := by
-  obtain ⟨s,h,t⟩ := p177_l62 δ
-  exact ⟨fun n => s (n+1),fun _ _ e => h (Nat.succ_lt_succ e),
-    fun n => lt_of_lt_of_le (Nat.succ_pos n) (h.id_le _),t.comp (tendsto_add_atTop_nat 1)⟩
-
-theorem exercise_6_1_13_hint :
-    closure ((fun n : ℕ => phase (n:ℝ)) '' {n : ℕ | 0 < n}) = sphere (0:ℂ) 1 ∧
-    ∀ δ : ℝ, ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ n, 0 < s n) ∧
-      Tendsto (fun i => phase (s i)) atTop (𝓝 (phase δ)) := by
-  refine ⟨Subset.antisymm (closure_minimal ?_ isClosed_sphere) ?_,selectAngle⟩
-  · rintro _ ⟨n,_,rfl⟩
-    simpa [mem_sphere] using phaseNorm (n:ℝ)
-  intro z hz
-  obtain ⟨δ,_,rfl⟩ := proposition_11_4_2_xiii.surjOn
-    (show ‖z‖ = 1 by simpa [mem_sphere] using hz)
-  obtain ⟨s,_,h,l⟩ := selectAngle δ
-  exact mem_closure_of_tendsto l (Eventually.of_forall fun i => ⟨s i,h i,rfl⟩)
-abbrev IntegerAngleSelection := exercise_6_1_13_hint
-
 theorem exercise_6_1_13_b (δ : ℝ) :
     ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ i, 0 < s i) ∧
       TendstoUniformly (fun i => rotating (s i)) (rotating δ) atTop := by
@@ -203,7 +182,7 @@ theorem exercise_6_1_13_b (δ : ℝ) :
   refine ⟨s,h,p,Metric.tendstoUniformly_iff.mpr fun ε e => ?_⟩
   filter_upwards [Metric.tendsto_nhds.mp t ε e] with i hi x
   rw [dist_comm]
-  simpa [rotating,phaseAdd,← mul_sub,norm_mul,phaseNorm,dist_eq_norm] using hi
+  simpa [rotating,phaseAdd,← mul_sub,norm_mul,phaseNorm,dist_eq_norm] using! hi
 abbrev PrescribedRotation := exercise_6_1_13_b
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter06
