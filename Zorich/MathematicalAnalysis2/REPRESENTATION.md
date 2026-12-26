@@ -2630,3 +2630,11 @@ PDF 98:41–46. Take the three directional values from Definition 2.
 Formula (10.62) guarantees existence and identifies each value by
 uniqueness. The tangent map at the point distributes over addition
 and commutes with multiplication by each real coefficient.
+
+PDF 98:47–54. Use the identification of Y with its vectors based
+at f(x) to attach the limit of the difference quotient to that point.
+Read the composition on the right of (10.64) as (L ∘ Dₕf)(x) since
+Dₕf(x) is a vector. The directional mapping is defined on the set of
+points where its limit exists. At each such point, continuity carries
+the quotient limit through L and linearity gives the quotient of L ∘ f.
+This does not require differentiability of f in any other direction.

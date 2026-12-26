@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through (10.63)
-(printed pp. 1–81, PDF 18:1–98:46). The next passage begins at PDF 98:47.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through (10.64)
+(printed pp. 1–81, PDF 18:1–98:54). The next passage begins at PDF 98:55.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -47,8 +47,8 @@ Unreviewed material is outside the current counts.
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
-| §10.5.2 Derivative with respect to a vector through (10.63) | 98 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–98 | 833 | 23 | 40 | 896 |
+| §10.5.2 Derivative with respect to a vector through (10.64) | 98 | 5 | 0 | 0 | 5 |
+| Cumulative | 18–98 | 834 | 23 | 40 | 897 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1016,6 +1016,10 @@ formula on a line through the point.
 
 [LinearityInDirection](Chapter10/LinearityInDirection.lean)
 proves (10.63) in §10.5.2 from (10.62) and linearity of the tangent map.
+
+[DirectionalPostcomposition](Chapter10/DirectionalPostcomposition.lean)
+proves the tangent-vector interpretation and postcomposition rule
+(10.64) in §10.5.2 directly from Definition 2.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

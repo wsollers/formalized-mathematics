@@ -245,3 +245,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DerivativeWithRespectToVector
 import Zorich.MathematicalAnalysis2.Chapter10.ScaledVectorDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.VectorDerivativeFromDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.LinearityInDirection
+import Zorich.MathematicalAnalysis2.Chapter10.DirectionalPostcomposition
