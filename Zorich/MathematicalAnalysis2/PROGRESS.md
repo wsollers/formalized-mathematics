@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through second-order symmetry
-(printed pp. 1–84, PDF 18:1–101:6). The next passage begins at PDF 101:7.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the symmetry proposition
+(printed pp. 1–84, PDF 18:1–101:10). The next passage begins at PDF 101:11.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -48,8 +48,8 @@ Unreviewed material is outside the current counts.
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
-| §10.5.3 Symmetry of the higher-order differentials through second-order symmetry | 99–101 | 6 | 0 | 2 | 8 |
-| Cumulative | 18–101 | 846 | 23 | 42 | 911 |
+| §10.5.3 Symmetry of the higher-order differentials through the symmetry proposition | 99–101 | 7 | 0 | 1 | 8 |
+| Cumulative | 18–101 | 847 | 23 | 41 | 911 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1048,12 +1048,11 @@ of the successive limits and both equalities for every positive order.
 
 [MixedIncrements](Chapter10/MixedIncrements.lean) begins the proof
 of symmetry in §10.5.3. The mixed-increment identity and the common
-neighborhood for both arguments (`p100_l05`) are proved. The full
-proposition (`proposition_10_5_1`) remains open.
+neighborhood for both arguments (`p100_l05`) are proved.
 
 [MixedIncrementEstimate](Chapter10/MixedIncrementEstimate.lean)
 proves the mean-value estimate for the mixed increment in §10.5.3
-(`p100_l21`). The uniform remainder and the symmetry argument remain.
+(`p100_l21`).
 
 [MixedIncrementRemainder](Chapter10/MixedIncrementRemainder.lean)
 proves the quadratic error bound in §10.5.3 (`p100_l36`) by making
@@ -1067,6 +1066,12 @@ the real square function shows why the printed repeated index
 [SecondDifferentialSymmetry](Chapter10/SecondDifferentialSymmetry.lean)
 completes the case of two arguments in §10.5.3 (`p101_l03`) by
 uniqueness of the mixed difference quotient limit.
+
+[HigherDifferentialSymmetry](Chapter10/HigherDifferentialSymmetry.lean)
+completes the previously open symmetry proposition in §10.5.3
+(`proposition_10_5_1`). The supplied induction uses second-order
+symmetry and derivatives of lower-order symmetry identities. The error
+in the limit display on printed page 83 remains separately recorded.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

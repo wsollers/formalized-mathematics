@@ -257,3 +257,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.MixedIncrementEstimate
 import Zorich.MathematicalAnalysis2.Chapter10.MixedIncrementRemainder
 import Zorich.MathematicalAnalysis2.Chapter10.MixedDifferenceLimit
 import Zorich.MathematicalAnalysis2.Chapter10.SecondDifferentialSymmetry
+import Zorich.MathematicalAnalysis2.Chapter10.HigherDifferentialSymmetry

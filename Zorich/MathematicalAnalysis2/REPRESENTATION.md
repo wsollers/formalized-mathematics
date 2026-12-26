@@ -2731,3 +2731,21 @@ term of the mixed increment is unchanged and the two subtracted
 terms exchange places. Apply uniqueness to the two corrected limits
 from the preceding page. This proves symmetry of the operator after
 evaluation on the pair, hence also of its bilinear form.
+
+PDF 99:49–55 and PDF 101:7–10. To supply the indicated induction,
+apply the proved second-order case to the derivative two orders below
+the given order. This interchanges the first two arguments, leaving
+all other inputs fixed. Next fix a tuple for the preceding order and
+exchange any two of its vectors. The induction hypothesis identifies
+the resulting evaluations at every point of the preceding domain.
+The two evaluations are continuous linear maps. Postcompose the
+increment expansion with each and use uniqueness of the linear part.
+Their values on the new differential agree for the newly inserted
+first vector. This interchanges any two later arguments.
+
+An exchange of the first and a later argument follows by moving the
+later argument to the second position, exchanging the first two and
+undoing the move. The split of a tuple in (10.67) uses grouping over
+either scalar field. Factoring out that step transfers the result to
+the multilinear form over both real and complex normed spaces. Only
+existence of the specified order at the point is needed.

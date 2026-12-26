@@ -61,13 +61,17 @@ theorem successiveDirectionLimit (n : ℕ) (h : Fin (n + 1) → X)
 
 open ArgumentSplit
 
+section
+variable {K : Type*} [RCLike K] {X Y : Type u}
+  [NormedAddCommGroup X] [NormedSpace K X] [NormedAddCommGroup Y] [NormedSpace K Y]
+
 -- Proposition 4 uses the length 1 + k for its two groups. The
 -- tuple is indexed by k + 1, so record the change of index explicitly.
 private theorem groupingValue {k r : ℕ} (length : r = 1 + k)
-    (B : p074_l22 ℝ (fun _ : Fin 1 => X) (p074_l22 ℝ (fun _ : Fin k => X) Y))
+    (B : p074_l22 K (fun _ : Fin 1 => X) (p074_l22 K (fun _ : Fin k => X) Y))
     (h : Fin r → X) :
-    let group : p074_l22 ℝ (fun _ : Fin 1 => X) (p074_l22 ℝ (fun _ : Fin k => X) Y) ≃ₗᵢ[ℝ]
-        p074_l22 ℝ (fun _ : Fin r => X) Y := by
+    let group : p074_l22 K (fun _ : Fin 1 => X) (p074_l22 K (fun _ : Fin k => X) Y) ≃ₗᵢ[K]
+        p074_l22 K (fun _ : Fin r => X) Y := by
       rw [length]
       exact proposition_10_2_4 (m := 1) (k := k) (fun _ => X)
     (group B).val h =
@@ -75,6 +79,26 @@ private theorem groupingValue {k r : ℕ} (length : r = 1 + k)
         (fun j => h (Fin.cast length.symm (j.natAdd 1))) := by
   subst r
   rfl
+
+-- The split of the tuple uses only the transformation spaces.
+-- It therefore applies over both scalar fields in the symmetry proof.
+theorem differentialArgumentsStep (n : ℕ) (h : Fin (n + 2) → X)
+    (A : (derivativeRange K X Y (n + 2)).carrier) :
+    (differentialArguments K X Y (n + 1) A).val h =
+      (differentialArguments K X Y n (A.val (h 0))).val (Fin.tail h) := by
+  let B := firstDifferentialInput K X _
+    (transportDifferentialRange X (differentialArguments K X Y n) A)
+  have split := groupingValue (Nat.add_comm (n + 1) 1) B h
+  have remaining : (fun j : Fin (n + 1) =>
+      h (Fin.cast (Nat.add_comm (n + 1) 1).symm (j.natAdd 1))) = Fin.tail h := by
+    funext j
+    apply congrArg h
+    apply Fin.ext
+    simp
+  rw [remaining] at split
+  exact split
+
+end
 
 -- The multilinear form of §10.5.1 takes exactly the nested
 -- operator value on these vectors, in this order.
@@ -84,16 +108,7 @@ theorem differentialArgumentsValue (n : ℕ) (h : Fin (n + 1) → X)
   induction n with
   | zero => rfl
   | succ n previous =>
-    let B := firstDifferentialInput ℝ X _
-      (transportDifferentialRange X (differentialArguments ℝ X Y n) A)
-    have split := groupingValue (Nat.add_comm (n + 1) 1) B h
-    have remaining : (fun j : Fin (n + 1) =>
-        h (Fin.cast (Nat.add_comm (n + 1) 1).symm (j.natAdd 1))) = Fin.tail h := by
-      funext j
-      apply congrArg h
-      apply Fin.ext
-      simp
-    rw [remaining] at split
+    have split := differentialArgumentsStep (K := ℝ) (Y := Y) n h A
     exact split.trans (previous (Fin.tail h) (A.val (h 0)))
 
 -- Formula (10.67) identifies the multilinear value with both
