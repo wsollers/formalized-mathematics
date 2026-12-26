@@ -1493,7 +1493,13 @@ gives connectedness of [a,b], so by Corollary 2.4.7 there exists
 c ∈ [a,b] with exp(c) = y. Strict increase also gives uniqueness.
 The exponential is positive, so its range is precisely (0,∞).
 
-The logarithm uses the inverse of the exponential on this range.
+In Definition 4.5.5, `seriesLog` uses `Function.invFun` to
+select a preimage under the exponential. Each y > 0 has such
+a preimage, so exp(log y) = y. Substitution of y = exp(x) gives
+exp(log(exp x)) = exp(x). Injectivity now gives log(exp x) = x.
+Lean uses a total function, and neither identity requires any value
+of the logarithm at a nonpositive argument.
+
 Volume I gives inverse continuity on bracketing closed segments
 and inverse differentiation.
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm

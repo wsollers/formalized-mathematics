@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter02.ConnectedImages
 import Tao.Analysis2.Chapter04.EulerPower
 
-/-! The positive range of the exponential (PDF 93, lines 28–31).
+/-! The exponential bijection and Definition 4.5.5 (PDF 93, lines 28–34).
 Bracket each positive value, then apply the intermediate value
 theorem of §2.4 on the interval between the two arguments. -/
 
@@ -33,6 +33,29 @@ theorem p093_l28 : BijOn seriesExp univ (Ioi 0) := by
   exact ⟨c, mem_univ _, value⟩
 
 abbrev ExponentialBijection := p093_l28
+
+/-- The natural logarithm on the positive ray. Its values elsewhere
+do not enter the inverse identities. -/
+def definition_4_5_5 : ℝ → ℝ := Function.invFun seriesExp
+
+abbrev seriesLog := definition_4_5_5
+
+theorem definition_4_5_5_inverse : InvOn seriesLog seriesExp univ (Ioi 0) := by
+  have rightInverse (y : ℝ) (positive : 0 < y) : seriesExp (seriesLog y) = y := by
+    obtain ⟨x, _, value⟩ := p093_l28.surjOn positive
+    exact Function.invFun_eq ⟨x, value⟩
+  refine ⟨?_, fun y positive => rightInverse y positive⟩
+  intro x _
+  apply seriesExpStrictMono.injective
+  exact rightInverse (seriesExp x) (seriesExpPositive x)
+
+abbrev LogarithmInverseLaws := definition_4_5_5_inverse
+
+theorem seriesLogExp (x : ℝ) : seriesLog (seriesExp x) = x :=
+  definition_4_5_5_inverse.1 (mem_univ _)
+
+theorem seriesExpLog {y : ℝ} (hy : 0 < y) : seriesExp (seriesLog y) = y :=
+  definition_4_5_5_inverse.2 hy
 
 end
 

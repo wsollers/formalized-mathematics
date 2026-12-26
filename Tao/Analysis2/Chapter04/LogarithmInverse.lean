@@ -1,32 +1,14 @@
 import Tao.Analysis2.Chapter04.PositiveExponentialRange
 import Tao.Analysis1.Chapter10.Inverse
 
-/-! Definition 4.5.5 (PDF 93). The inverse on the positive ray,
-its monotonicity, continuity and derivative. -/
+/-! The logarithm on the positive ray (PDF 93).
+Monotonicity, continuity and the inverse function derivative. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter10
-
-def definition_4_5_5 := Function.invFun seriesExp
-
-abbrev seriesLog := definition_4_5_5
-
-theorem definition_4_5_5_inverse : InvOn seriesLog seriesExp univ (Ioi 0) := by
-  refine ⟨fun x _ => Function.leftInverse_invFun seriesExpStrictMono.injective x,?_⟩
-  intro y hy
-  obtain ⟨x,_,hx⟩ := p093_l28.surjOn hy
-  exact Function.invFun_eq ⟨x,hx⟩
-
-abbrev LogarithmInverseLaws := definition_4_5_5_inverse
-
-theorem seriesLogExp (x : ℝ) : seriesLog (seriesExp x) = x :=
-  definition_4_5_5_inverse.1 (mem_univ _)
-
-theorem seriesExpLog {y : ℝ} (hy : 0 < y) : seriesExp (seriesLog y) = y :=
-  definition_4_5_5_inverse.2 hy
 
 theorem p093_l35 :
     ContinuousOn seriesLog (Ioi 0) ∧ StrictMonoOn seriesLog (Ioi 0) := by
