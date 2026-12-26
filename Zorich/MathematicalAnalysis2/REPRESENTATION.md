@@ -2625,3 +2625,8 @@ the admissible increments when t approaches zero through nonzero reals.
 In (10.31), divide by t. The linear term gives the differential applied
 to h and the norm of the error tends to zero by the ratio criterion of
 §10.3. For h = 0 the difference quotient and the linear term are zero.
+
+PDF 98:41–46. Take the three directional values from Definition 2.
+Formula (10.62) guarantees existence and identifies each value by
+uniqueness. The tangent map at the point distributes over addition
+and commutes with multiplication by each real coefficient.
