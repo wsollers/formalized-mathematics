@@ -2705,3 +2705,12 @@ Use the corollary of §10.4 with A equal to t² times the partial evaluation
 of the second differential on h₁. The comparison of suprema is pointwise
 in θ on the open segment. Keep the bound in extended nonnegative reals
 until the uniform estimate gives finiteness.
+
+PDF 100:36–43. Use the expansion of the derivative at the base point
+for both increments. Put C = 2(‖h₁‖ + ‖h₂‖). Given ε > 0, use the
+remainder estimate with coefficient δ = ε/(C‖h₂‖ + 1). Both estimates
+hold for the same sufficiently small t, uniformly on the segment. Their
+linear terms differ by the second derivative applied to th₁. After
+cancellation and multiplication by t the two errors have combined norm
+at most δCt². The supremum hence has this same bound. Multiplying by
+‖h₂‖ gives at most εt², including when either direction is zero.
