@@ -13,17 +13,21 @@ private def spectrum (B : Type u) [BooleanAlgebra B] : Set (B → Bool) :=
 private theorem closedSpectrum : IsClosed (spectrum B) := by
   have complement (a : B) : Continuous (fun v : B → Bool => !(v a)) :=
     (show Continuous Bool.not from continuous_of_discreteTopology).comp (continuous_apply a)
-  have join (a b : B) : Continuous (fun v : B → Bool => v a || v b) :=
-    (show Continuous (fun t : Bool × Bool => t.1 || t.2) from continuous_of_discreteTopology).comp
-      ((continuous_apply a).prodMk (continuous_apply b))
+  have join (a b : B) : Continuous (fun v : B → Bool => v a || v b) := by
+    have pair : Continuous (fun v : B → Bool => (v a,v b)) :=
+      (continuous_apply a).prodMk (continuous_apply b)
+    exact (show Continuous (fun t : Bool × Bool => t.1 || t.2) from
+      continuous_of_discreteTopology).comp pair
   simp only [spectrum,setOf_and,setOf_forall]
   exact (isClosed_eq (continuous_apply _) continuous_const).inter
     ((isClosed_iInter fun a => isClosed_eq (continuous_apply _) (complement a)).inter
       (isClosed_iInter fun a => isClosed_iInter fun b => isClosed_eq (continuous_apply _) (join a b)))
 
-private def cylinder (a : B) : Clopens (spectrum B) :=
-  ⟨{v | v.val a = true},isClosed_eq ((continuous_apply a).comp continuous_subtype_val) continuous_const,
-    (isOpen_discrete ({true} : Set Bool)).preimage ((continuous_apply a).comp continuous_subtype_val)⟩
+private def cylinder (a : B) : Clopens (spectrum B) := by
+  have coordinate : Continuous (fun v : spectrum B => v.val a) :=
+    (continuous_apply a).comp continuous_subtype_val
+  exact ⟨{v | v.val a = true},isClosed_eq coordinate continuous_const,
+    (isOpen_discrete ({true} : Set Bool)).preimage coordinate⟩
 
 private theorem complementCylinder (a : B) (v : spectrum B) :
     v ∈ cylinder aᶜ ↔ v ∉ cylinder a := by
@@ -77,8 +81,8 @@ private theorem distinguishingCylinder {v w : spectrum B} (different : v ≠ w) 
 
 private theorem coverByCylinder [CompactSpace (spectrum B)] {K : Set (spectrum B)}
     (compact : IsCompact K) (U : Set (spectrum B))
-    (localCover : ∀ v ∈ K, ∃ a, v ∈ cylinder a ∧ (cylinder a : Set (spectrum B)) ⊆ U) :
-    ∃ a, K ⊆ cylinder a ∧ (cylinder a : Set (spectrum B)) ⊆ U := by
+    (localCover : ∀ v ∈ K, ∃ a : B, v ∈ cylinder a ∧ (cylinder a : Set (spectrum B)) ⊆ U) :
+    ∃ a : B, K ⊆ (cylinder a : Set (spectrum B)) ∧ (cylinder a : Set (spectrum B)) ⊆ U := by
   let choices := {a : B // (cylinder a : Set (spectrum B)) ⊆ U}
   haveI : Nonempty choices := ⟨⟨⊥,fun v hit => False.elim
     ((by decide : false ≠ true) (v.property.1.symm.trans hit))⟩⟩

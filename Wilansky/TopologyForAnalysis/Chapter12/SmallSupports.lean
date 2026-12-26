@@ -79,18 +79,23 @@ private theorem small_of_bound {f : boundedMaps} {r : ℝ}
   change volume (large r f) ≤ _
   simp [empty]
 
-private theorem absorbing : ∀ U ∈ windows, Absorbent ℝ U := by
-  rintro _ ⟨r,positive,rfl⟩
-  refine absorbent_iff_eventually_nhdsNE_zero.mpr fun f => ?_
+private theorem small_scalars {r : ℝ} (positive : 0 < r) (f : boundedMaps) :
+    ∀ᶠ c : ℝ in 𝓝 0, c • f ∈ small r := by
   obtain ⟨M,bound⟩ := f.property
-  suffices ∀ᶠ c : ℝ in 𝓝 0, c • f ∈ small r from this.filter_mono nhdsWithin_le_nhds
-  have continuous : Continuous (fun c : ℝ => |c| * M) := continuous_id.abs.mul continuous_const
-  have near : ∀ᶠ c : ℝ in 𝓝 0, |c| * M < r :=
-    (continuous.tendsto 0).eventually (gt_mem_nhds (show |(0 : ℝ)| * M < r by simpa using positive))
-  refine near.mono fun c short => small_of_bound fun x => ?_
+  have nonneg : 0 ≤ M := (abs_nonneg _).trans (bound 0)
+  have pos : 0 < M + 1 := by positivity
+  filter_upwards [Metric.ball_mem_nhds (0 : ℝ) (div_pos positive pos)] with c near
+  have short : |c| < r / (M + 1) := by simpa [Metric.mem_ball,Real.dist_eq] using near
+  refine small_of_bound fun x => ?_
   change |c * f.val x| ≤ r
   rw [abs_mul]
-  exact (mul_le_mul_of_nonneg_left (bound x) (abs_nonneg c)).trans short.le
+  exact (mul_le_mul_of_nonneg_left ((bound x).trans (le_add_of_nonneg_right zero_le_one))
+    (abs_nonneg c)).trans ((lt_div_iff₀ pos).mp short).le
+
+private theorem absorbing : ∀ U ∈ windows, Absorbent ℝ U := by
+  rintro _ ⟨r,positive,rfl⟩
+  rw [absorbent_iff_eventually_nhdsNE_zero]
+  exact fun f => (small_scalars positive f).filter_mono nhdsWithin_le_nhds
 
 def step (a t : ℝ) : boundedMaps :=
   ⟨fun x => if x ∈ Ico 0 t then a else 0,|a|,fun x => by

@@ -7,7 +7,7 @@ import Wilansky.TopologyForAnalysis.Chapter10.Sums
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
-open Set Topology TopologicalSpace Chapter04 Chapter06 Chapter10
+open Set Filter Topology TopologicalSpace Chapter04 Chapter06 Chapter10
 universe u
 variable {X : Type u} [original : TopologicalSpace X] {S : Set X}
 
@@ -19,23 +19,28 @@ private theorem splitTransfer (property : (Y : Type u) → [TopologicalSpace Y] 
       (∀ i, property (pieces i)) → property Y) :
     @property X (SimpleExtension original S) := by
   have both : @IsClopen X (SimpleExtension original S) S :=
-    ⟨closed.preimage (show Continuous[SimpleExtension original S,original] id from
-      continuous_id_of_le inf_le_left),extraOpen _ _⟩
+    ⟨closed.mono (show SimpleExtension original S ≤ original from inf_le_left),extraOpen _ _⟩
   let pieces : Bool → Set X := fun i => if i then S else Sᶜ
   refine @glue X (SimpleExtension original S) pieces ?_ ?_ ?_ ?_
-  · rintro (_ | _)
+  · letI := SimpleExtension original S
+    rintro (_ | _)
     · exact both.compl
     · exact both
   · exact iUnion_eq_univ_iff.mpr fun x => (em (x ∈ S)).elim
       (fun inside => ⟨true,inside⟩) (fun outside => ⟨false,outside⟩)
   · intro i j different
-    cases i <;> cases j <;> simp_all [pieces]
+    cases i <;> cases j
+    · exact (different rfl).elim
+    · exact disjoint_compl_left
+    · exact disjoint_compl_right
+    · exact (different rfl).elim
   · rintro (_ | _)
     · change @property ↥(Sᶜ) (induced Subtype.val (SimpleExtension original S))
       have trace : induced (Subtype.val : ↥(Sᶜ) → X) (SimpleExtension original S) =
           induced Subtype.val original := by
         simp [SimpleExtension,example_6_2_2,induced_inf,induced_generateFrom_eq,
           show (Subtype.val : ↥(Sᶜ) → X) ⁻¹' S = ∅ by ext; simp]
+        exact le_generateFrom fun _ member => (mem_singleton_iff.mp member).symm ▸ isOpen_empty
       rw [trace]
       exact right
     · change @property S (induced Subtype.val (SimpleExtension original S))

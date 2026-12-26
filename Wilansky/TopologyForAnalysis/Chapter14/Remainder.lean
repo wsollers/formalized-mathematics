@@ -19,12 +19,11 @@ local instance : TotallyDisconnectedSpace (Beta ℕ) := problem_8_3_109_total
 
 private def patch (S : Set ℕ) : Set (Beta ℕ) := closure (eta '' S)
 private theorem openPatch (S : Set ℕ) : IsOpen (patch S) :=
-  ExtremallyDisconnected.open_closure _ ((etaOpen (X := ℕ)).isOpenMap _ (isOpen_discrete _))
+  ExtremallyDisconnected.open_closure _ (etaOpen S (isOpen_discrete _))
 private theorem apartPatches {S T : Set ℕ} (apart : Disjoint S T) :
     Disjoint (patch S) (patch T) :=
   theorem_14_1_1.mp inferInstance _ _
-    ((etaOpen (X := ℕ)).isOpenMap _ (isOpen_discrete _))
-    ((etaOpen (X := ℕ)).isOpenMap _ (isOpen_discrete _))
+    (etaOpen S (isOpen_discrete _)) (etaOpen T (isOpen_discrete _))
     (disjoint_image_of_injective etaEmbedding.injective apart)
 private theorem patchHitsBoundary {S : Set ℕ} (many : S.Infinite) :
     ∃ z ∈ naturalBoundary, z ∈ patch S := by
@@ -87,7 +86,11 @@ theorem problem_14_1_111 :
     obtain ⟨w,rfl⟩ := onto z
     induction w using OnePoint.rec with
     | infty => rfl
-    | coe w => exact False.elim (miss ((congrFun agrees w).symm ▸ w.property))
+    | coe w =>
+      exfalso
+      apply miss
+      rw [show H ↑w = w.val from congrFun agrees w]
+      exact w.property
   exact different ((only x (by simp [S])).symm.trans (only y (by simp [S])))
 abbrev TwoUniformitiesOnCountablyCompactPuncture := problem_14_1_111 -- 323:49-52 | Extending the inclusion from the one-point completion cannot restore two different endpoints. | AbstractCompletion.extend_coe
 
@@ -176,7 +179,7 @@ private theorem completeTestsForceOpenClosures {X : Type*} [TopologicalSpace X] 
       exact (member.2 hit).le.trans (bounds y).1
     exact (show 0 < join x from positive).not_ge ((least dominates x).trans (zero rfl).le)
   rw [Subset.antisymm (show closure G ⊆ {x | 0 < join x} from
-    fun _ hit => zero_lt_one.trans_le (high hit)) support]
+    fun x hit => (zero_lt_one : (0:ℝ) < 1).trans_le (show 1 ≤ join x from high hit)) support]
   exact isOpen_lt continuous_const join.continuous
 
 theorem problem_14_1_203_e :

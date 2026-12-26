@@ -31,7 +31,7 @@ theorem p338_l03 [u : UniformSpace X] (fine : 𝓤 X = DiagonalFilter X) :
   refine ⟨?_,fun complete => p337_l55⟩
   rintro ⟨v,same,complete⟩
   refine corollary_11_3_1_a ?_ same
-  change 𝓤 X ≤ 𝓤[v]
+  change 𝓤[u] ≤ 𝓤[v]
   rw [fine,← same]
   exact @nhdsSet_diagonal_le_uniformity X v
 abbrev FineCompletenessCriterion := @p338_l03 -- 338:3-4 | Completeness transfers upwards to the compatible diagonal structure.
@@ -55,8 +55,10 @@ theorem p336_l12 : ∃ U : ℕ → Set (ℝ × ℝ), (∀ n, U n ∈ DiagonalFil
   apply not_isOpen_singleton (0:ℝ)
   apply isOpen_iff_mem_nhds.mpr
   rintro _ rfl
-  apply mem_of_superset ((line.tendsto 0) atZero)
+  have along : (fun y : ℝ => ((0:ℝ),y)) ⁻¹' (⋂ n, U n) ∈ 𝓝 0 := (line.tendsto 0) atZero
+  apply mem_of_superset along
   intro y member
+  change ((0:ℝ),y) ∈ ⋂ n, U n at member
   have zero : dist (0:ℝ) y ≤ 0 := ge_of_tendsto tendsto_one_div_add_atTop_nhds_zero_nat
     (Eventually.of_forall fun n => le_of_lt (mem_iInter.mp member n))
   exact (dist_eq_zero.mp (le_antisymm zero dist_nonneg)).symm

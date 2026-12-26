@@ -33,7 +33,9 @@ theorem p386_l58 : @RegularSpace ℝ IntervalPartitionTopology ∧
   have follows : (1 / 2 : ℝ) ⤳ 0 := by
     apply specializes_iff_forall_open.mpr
     intro U opened contains
-    obtain ⟨x,member,inside⟩ := mem_closure_iff.mp limit U (isOpen_sup.mp opened).1 contains
+    obtain ⟨x,member,inside⟩ := (@mem_closure_iff ℝ usual _ _).mp limit U
+      (isOpen_sup.mp opened).1 contains
+    letI : TopologicalSpace Prop := ⊥
     obtain ⟨V,_,description⟩ := isOpen_induced_iff.mp (isOpen_sup.mp opened).2
     rw [← description] at member ⊢
     change (x ∈ interval) ∈ V at member
@@ -57,7 +59,9 @@ theorem p385_l46 {ι : Type*} (spaces : ι → Type*) [∀ i, TopologicalSpace (
   · simpa [patch,hi] using both i hi
   · simpa [patch,hi] using contains i hi
   · apply small i hi
-    simpa [patch,hi] using mem_iInter₂.mp hit i hi
+    have member : y i ∈ patch i := mem_iInter₂.mp hit i hi
+    rw [show patch i = piece i hi from dif_pos (show i ∈ indices from hi)] at member
+    exact member
 abbrev ProductsOfClopenBasisSpaces := @p385_l46
 
 variable {X : Type*} [TopologicalSpace X] [LocallyCompactSpace X]

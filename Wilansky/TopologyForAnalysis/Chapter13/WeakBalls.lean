@@ -116,10 +116,13 @@ private lemma boundedWeakEquivalence {S : Set (WeakSpace ℝ E)}
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr positive),
       inv_mul_le_iff₀ positive,mul_one]
     exact (bound _ x.property).trans (le_max_left _ _)⟩
-  haveI : ContinuousConstSMul ℝ (WeakSpace ℝ E) :=
-    ⟨fun b => (WeakSpace.map (b • ContinuousLinearMap.id ℝ E)).continuous⟩
+  have dilation (b : ℝ) : Continuous (fun x : WeakSpace ℝ E => b • x) :=
+    (WeakSpace.map (b • ContinuousLinearMap.id ℝ E)).continuous
+  have embedding : IsEmbedding (fun x : WeakSpace ℝ E => a⁻¹ • x) :=
+    IsEmbedding.of_leftInverse (f := fun x : WeakSpace ℝ E => a • x)
+      (fun x => smul_inv_smul₀ positive.ne' x) (dilation a) (dilation a⁻¹)
   have original : IsEmbedding (fun x : S => a⁻¹ • x.val) :=
-    (Homeomorph.smulOfNeZero a⁻¹ (inv_ne_zero positive.ne')).isEmbedding.comp IsEmbedding.subtypeVal
+    embedding.comp IsEmbedding.subtypeVal
   have embedded : IsEmbedding scale := by
     exact ⟨IsInducing.subtypeVal.of_comp_iff.mp original.isInducing,
       fun x y same => original.injective (congrArg Subtype.val same)⟩
