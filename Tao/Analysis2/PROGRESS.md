@@ -616,6 +616,10 @@ For the first step of Lemma 4.7.3 (`p103_l33`), the sine addition
 formula rules out positive cosine zeros under the contradiction
 hypothesis. The intermediate value theorem of §2.4 then gives
 positive cosine throughout the positive half-line.
+The increase of sine near zero (`p103_l36`) now has an explicit
+proof on an open interval. Continuity of cosine keeps the
+derivative positive there, so the mean value theorem gives
+strict increase and hence positivity immediately to the right.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The

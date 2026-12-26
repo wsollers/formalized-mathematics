@@ -41,4 +41,30 @@ theorem p103_l33 (noSineZero : ∀ t : ℝ, 0 < t → Real.sin t ≠ 0) (x : ℝ
 
 abbrev PositiveCosineWithoutSineZeros := p103_l33
 
+/-- On PDF 103 the increase near zero uses continuity of the derivative
+cosine. The mean value theorem then gives increase on a whole interval. -/
+lemma sineIncreasingNearZero : ∃ c > 0, StrictMonoOn Real.sin (Ioo (-c) c) := by
+  have initial : 0 < Real.cos 0 := by rw [theorem_4_7_2_e.2]; exact zero_lt_one
+  obtain ⟨c, positive, nearby⟩ := Metric.mem_nhds_iff.mp
+    (p103_l16.2.1.continuousAt.eventually (lt_mem_nhds initial))
+  refine ⟨c, positive, ?_⟩
+  intro a left b right ordered
+  obtain ⟨t, between, ratio⟩ := exists_hasDerivAt_eq_slope Real.sin Real.cos ordered
+    p103_l16.1.continuousOn (fun y _ => (theorem_4_7_2_b y).1)
+  have close : t ∈ Metric.ball (0 : ℝ) c := by
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_lt]
+    exact ⟨left.1.trans between.1, between.2.trans right.2⟩
+  have slopePositive : 0 < Real.cos t := nearby close
+  rwa [ratio, lt_div_iff₀ (sub_pos.mpr ordered), zero_mul, sub_pos] at slopePositive
+
+theorem p103_l36 : ∃ c > 0, ∀ y ∈ Ioo (0 : ℝ) c, 0 < Real.sin y := by
+  obtain ⟨c, positive, increasing⟩ := sineIncreasingNearZero
+  have origin : (0 : ℝ) ∈ Ioo (-c) c := ⟨neg_lt_zero.mpr positive, positive⟩
+  refine ⟨c, positive, fun y inside => ?_⟩
+  have rises := increasing origin (show y ∈ Ioo (-c) c from
+    ⟨origin.1.trans inside.1, inside.2⟩) inside.1
+  rwa [theorem_4_7_2_e.1] at rises
+
+abbrev SinePositiveNearZero := p103_l36
+
 end Tao.Analysis2.Chapter04

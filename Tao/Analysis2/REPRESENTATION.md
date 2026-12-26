@@ -1759,6 +1759,14 @@ formula. Since cos(0) = 1, any nonpositive value at x > 0 would
 yield a cosine zero in (0,x] by the intermediate value theorem
 of §2.4. Thus cosine stays positive for all x > 0.
 
+The increase of sine near zero also follows independently of the
+contradiction hypothesis. Its derivative is cosine, which equals
+one at zero and stays positive on some interval (−c,c) by continuity.
+For any a < b there, the mean value theorem identifies the difference
+quotient of sine with cos(t) at some a < t < b. This gives strict
+increase on (−c,c). Comparing with sin(0) = 0 gives positivity on
+(0,c).
+
 The proof of a positive sine zero integrates the cotangent derivative
 bound. The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s

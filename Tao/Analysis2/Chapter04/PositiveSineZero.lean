@@ -4,25 +4,13 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-! Lemma 4.7.3 (PDF 103). In the absence of a positive sine zero
 both functions would stay positive. Integrate the cotangent derivative
-bound to contradict this. Exercise 4.7.2 uses the same slope argument. -/
+bound to contradict this. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter11
-
-theorem p103_l36 : ∃ c > 0, ∀ y ∈ Ioo (0:ℝ) c, 0 < Real.sin y := by
-  have hd := (theorem_4_7_2_b 0).1
-  rw [theorem_4_7_2_e.2] at hd
-  obtain ⟨c,hc,h⟩ := Metric.mem_nhdsWithin_iff.mp
-    (hd.tendsto_slope.eventually (lt_mem_nhds zero_lt_one))
-  refine ⟨c,hc,fun y hy => ?_⟩
-  have ht : 0 < slope Real.sin 0 y := h
-    ⟨by rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_of_pos hy.1]; exact hy.2,hy.1.ne'⟩
-  rwa [slope_def_field,theorem_4_7_2_e.1,sub_zero,sub_zero,lt_div_iff₀ hy.1,zero_mul] at ht
-
-abbrev SinePositiveNearZero := p103_l36
 
 theorem p103_l37 {x : ℝ} (hx : 0 < x) (hn : ∀ t ∈ Ioc (0:ℝ) x, Real.sin t ≠ 0) :
     0 < Real.sin x := by
