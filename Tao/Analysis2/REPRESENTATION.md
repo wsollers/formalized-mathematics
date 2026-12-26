@@ -1543,7 +1543,13 @@ For 0 ≤ x < 1 take a = 0 and b = x. Since log 1 = 0, the positive
 powers of x divided by their exponents sum to −log(1−x).
 For −1 < x ≤ 0 integrate from x to zero, giving the negatives of
 the desired terms. Negating each finite partial sum and passing to
-the limit gives the same formula. The harmonic series precludes a larger
+the limit gives the same formula.
+
+For 0 < x < 2 substitute 1−x and negate the sum. Since
+1−x = −(x−1), the coefficient of (x−1)^n is (−1)^(n+1)/n
+for n ≥ 1. The zero constant term means that the sum of terms
+of degrees 0 through N equals the negated sum of the N original
+terms. The index shift therefore preserves the limit log x. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without
 assuming its known value.
 

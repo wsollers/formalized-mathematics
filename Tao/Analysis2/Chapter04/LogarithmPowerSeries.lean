@@ -2,36 +2,13 @@ import Tao.Analysis2.Chapter04.IntegratedGeometric
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Theorem 4.5.6(e) and Exercise 4.5.5 (PDF 94–95).
-Recenter the logarithm series at one and determine its radius. -/
+Determine the radius of the logarithm series centered at one. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
 open Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter11
-
-variable {x : ℝ}
-
-def logCoefficients (n : ℕ) : ℝ := (-1:ℝ)^(n+1) / n
-
-theorem logZeroPrefix (a x : ℝ) : Prefix (terms a logCoefficients x) 1 = 0 := by
-  simp [Prefix,definition_7_2_2_prefix,terms,PowerTerm,definition_4_1_1,logCoefficients]
-
-theorem theorem_4_5_6_e_series (hx : x ∈ Ioo (0:ℝ) 2) :
-    SumsTo (terms 1 logCoefficients x) (seriesLog x) := by
-  have hm : 1-x ∈ Ioo (-1:ℝ) 1 := ⟨by linarith [hx.2],by linarith [hx.1]⟩
-  have hs := proposition_7_2_14_b (theorem_4_5_6_e hm) (-1)
-  rw [sub_sub_cancel,neg_mul,one_mul,neg_neg] at hs
-  rw [DropPrefixLimit _ 1 _,logZeroPrefix,sub_zero]
-  have he : (fun i => terms 1 logCoefficients x (1+i)) =
-      fun i : ℕ => -1 * ((1-x)^(i+1)/((i:ℝ)+1)) := by
-    funext i
-    rw [terms,PowerTerm,definition_4_1_1,logCoefficients,Nat.add_comm 1 i,
-      Nat.cast_add,Nat.cast_one,show 1-x = -1*(x-1) by ring,mul_pow,pow_succ _ (i+1)]
-    ring
-  rwa [he]
-
-abbrev LogarithmExpansionAtOne := @theorem_4_5_6_e_series
 
 theorem theorem_4_5_6_e_radius :
     Expansion (Ioi 0) seriesLog 1 1 logCoefficients ∧ Radius logCoefficients = 1 := by

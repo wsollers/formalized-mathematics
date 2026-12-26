@@ -8,7 +8,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set
+open Set Filter
 
 theorem exercise_4_5_5_integrate {a b : ℝ} (ha : -1 < a) (hab : a ≤ b) (hb : b < 1) :
     NumericalSeriesSumsTo (fun n : ℕ => (b^(n+1) - a^(n+1)) / ((n : ℝ) + 1))
@@ -47,6 +47,31 @@ theorem theorem_4_5_6_e {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
       using backward.neg
 
 abbrev LogarithmByGeometricIntegration := @theorem_4_5_6_e
+
+/-- The printed series starts at n = 1. The zero constant coefficient
+lets us express it in the same notation as the other power series. -/
+def logCoefficients (n : ℕ) : ℝ := (-1 : ℝ)^(n+1) / n
+
+theorem logZeroPrefix (a x : ℝ) : ∑ i ∈ Finset.range 1, terms a logCoefficients x i = 0 := by
+  simp [terms, PowerTerm, definition_4_1_1, logCoefficients]
+
+theorem theorem_4_5_6_e_series {x : ℝ} (hx : x ∈ Ioo (0 : ℝ) 2) :
+    NumericalSeriesSumsTo (terms 1 logCoefficients x) (seriesLog x) := by
+  have inside : 1 - x ∈ Ioo (-1 : ℝ) 1 := ⟨by linarith [hx.2], by linarith [hx.1]⟩
+  have limit := (theorem_4_5_6_e inside).neg
+  rw [sub_sub_cancel, neg_neg] at limit
+  apply (tendsto_add_atTop_iff_nat 1).mp
+  apply limit.congr'
+  filter_upwards with n
+  rw [Nat.add_comm n 1, Finset.sum_range_add, logZeroPrefix, zero_add,
+    ← Finset.sum_neg_distrib]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [terms, PowerTerm, definition_4_1_1, logCoefficients, Nat.add_comm 1 i,
+    Nat.cast_add, Nat.cast_one, show 1 - x = -1 * (x - 1) by ring, mul_pow, pow_succ _ (i+1)]
+  ring
+
+abbrev LogarithmExpansionAtOne := @theorem_4_5_6_e_series
 
 end
 
