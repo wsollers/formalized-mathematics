@@ -49,7 +49,7 @@ private theorem peakWeight : PointWeight peak ≤ 𝔠 := by
   have opened : ∀ U ∈ range slice, IsOpen U := by
     rintro _ ⟨x,rfl⟩
     exact (isOpen_discrete ({true} : Set Bool)).preimage
-      ((continuous_apply ({x} : Set ℝ)).comp continuous_subtype_val)
+      ((continuous_apply (A := fun _ : Set ℝ => Bool) {x}).comp continuous_subtype_val)
   have cut : ⋂₀ range slice = {peak} := by
     ext p
     constructor
@@ -65,8 +65,9 @@ private theorem peakWeight : PointWeight peak ≤ 𝔠 := by
       exact (show p.val {x} ≠ false by rw [active]; decide)
     · rintro rfl
       exact mem_sInter.mpr (by rintro _ ⟨x,rfl⟩; rfl)
-  exact (csInf_le (OrderBot.bddBelow _) ⟨_,opened,cut,rfl⟩).trans
-    (mk_range_le.trans_eq mk_real)
+  have bound : PointWeight peak ≤ #(range slice) :=
+    csInf_le (OrderBot.bddBelow _) ⟨range slice,opened,cut,rfl⟩
+  exact bound.trans (mk_range_le.trans_eq mk_real)
 
 private theorem largeCharacter : 𝔠 < PointCharacter summit := by
   classical
@@ -78,11 +79,12 @@ private theorem largeCharacter : 𝔠 < PointCharacter summit := by
   rw [← size]
   by_contra! bound
   choose support finite forces using fun U : B => p119_l36 (basis.1 _ U.property)
-  have covers : (⋃ U, support U) = univ := by
+  have covers : (⋃ U, support U) = Set.univ := by
     apply eq_univ_of_forall
     intro i
     obtain ⟨V,member,inside⟩ := basis.2 _
-      (((isOpen_discrete ({true} : Set Bool)).preimage (continuous_apply i)).mem_nhds
+      (((isOpen_discrete ({true} : Set Bool)).preimage
+        (continuous_apply (A := fun _ : Set ℝ => Bool) i)).mem_nhds (x := summit)
         (show summit i = true from rfl))
     let U : B := ⟨V,member⟩
     refine mem_iUnion.mpr ⟨U,?_⟩
@@ -95,7 +97,7 @@ private theorem largeCharacter : 𝔠 < PointCharacter summit := by
     calc
       _ ≤ 𝔠 * ℵ₀ := by
         have few : (⨆ U, #(support U)) ≤ ℵ₀ :=
-          iSup_le fun U => le_aleph0_iff_set_countable.mpr (finite U).countable
+          ciSup_le' fun U => le_aleph0_iff_set_countable.mpr (finite U).countable
         gcongr
       _ = 𝔠 := mul_aleph0_eq aleph0_le_continuum)
   rw [covers,mk_univ,mk_set,mk_real] at estimate
@@ -108,7 +110,7 @@ theorem problem_8_6_201_weight :
     rw [peaked,← singleton_union]
     exact isCountablyCompact_singleton.union sparseSequential.isCountablyCompact
   haveI : CountablyCompactSpace peaked := isCountablyCompact_iff_countablyCompactSpace.mp compact
-  have full : Upsilon (↥peaked) = univ := problem_8_6_1.mpr problem_7_1_114
+  have full : Upsilon (↥peaked) = Set.univ := problem_8_6_1.mpr problem_7_1_114
   haveI : CompactSpace (↥(Upsilon (↥peaked))) :=
     isCompact_iff_compactSpace.mp (by rw [full]; exact isCompact_univ)
   let bottom : peaked := ⟨fun _ => false,Or.inr (by simp [sparse])⟩

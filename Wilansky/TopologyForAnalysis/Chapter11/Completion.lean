@@ -25,15 +25,15 @@ theorem p251_l48 {e : X → Y} (completion : UniformCompletion e) [CompleteSpace
     {f : X → Z} (uniform : UniformContinuous f) :
     ∃ F : Y → Z, UniformContinuous F ∧ F ∘ e = f := by
   let onto := UniformEquiv.ofIsUniformEmbedding e completion.2.1
-  obtain ⟨F,extends,agrees⟩ := theorem_11_3_4 (show Dense (range e) from completion.2.2)
+  obtain ⟨F,regular,agrees⟩ := theorem_11_3_4 (show Dense (range e) from completion.2.2)
     (uniform.comp onto.uniformContinuous_symm)
-  refine ⟨F,extends,funext fun x => ?_⟩
+  refine ⟨F,regular,funext fun x => ?_⟩
   exact (agrees (onto x)).trans (congrArg f (onto.symm_apply_apply x))
 abbrev UniformCompletionExtension := @p251_l48 -- 251:48-53 UniformEquiv.ofIsUniformEmbedding
 abbrev definition_11_5_1 (X : Type*) [UniformSpace X] [T0Space X] := Completion X
 abbrev Gamma := definition_11_5_1 -- 253:33-37 =UniformSpace.Completion
 theorem theorem_11_5_6_a [T0Space X] : SeparatedCompletion ((↑) : X → Completion X) :=
-  ⟨⟨inferInstance,Completion.isUniformEmbedding_coe,Completion.denseRange_coe⟩,inferInstance⟩
+  ⟨⟨inferInstance,Completion.isUniformEmbedding_coe X,Completion.denseRange_coe⟩,inferInstance⟩
 abbrev SeparatedCompletionExists := @theorem_11_5_6_a -- 253:19-20 UniformSpace.Completion.isUniformEmbedding_coe
 def completionPackage {e : X → Y} (completion : SeparatedCompletion e) : AbstractCompletion X :=
   ⟨Y,e,inferInstance,completion.1.1,completion.2,completion.1.2.1.toIsUniformInducing,completion.1.2.2⟩
@@ -113,6 +113,7 @@ theorem p252_l03 [UniformSpace X] :
       intro d
       change UniformSpace.comap (Chapter09.ConstantWord ∘ (fun x : X => gaugeDiagonal x d)) _ = _
       rw [UniformSpace.comap_comap,(each d).2.1.toIsUniformInducing.comap_uniformSpace]
+      rfl
     · intro x y equal
       apply theorem_11_5_3.injective
       exact funext fun d => (each d).2.1.injective (congrFun equal d)
@@ -155,14 +156,15 @@ theorem problem_11_5_2 [UniformSpace Y] [UniformSpace Z] {u v : UniformSpace X}
     (left : @UniformCompletion X Y u _ e) (right : @UniformCompletion X Z v _ f) :
     u ≤ v ↔ ∃ g : Y → Z, UniformContinuous g ∧ g ∘ e = f := by
   haveI := right.1
+  have pull := right.2.1.toIsUniformInducing.comap_uniformSpace
+  letI := u
   constructor
   · intro finer
-    exact p251_l48 left (right.2.1.uniformContinuous.comp ((theorem_11_2_1_a u v).mp finer))
+    exact p251_l48 left (f := f) (uniformContinuous_iff_le_comap.mpr (finer.trans_eq pull.symm))
   · rintro ⟨g,uniform,agrees⟩
-    apply (theorem_11_2_1_a u v).mpr
-    apply right.2.1.toIsUniformInducing.uniformContinuous_iff.mpr
-    rw [Function.comp_id,← agrees]
-    exact uniform.comp left.2.1.uniformContinuous
+    have composite := uniform.comp left.2.1.uniformContinuous
+    rw [agrees] at composite
+    exact (uniformContinuous_iff_le_comap.mp composite).trans_eq pull
 abbrev UniformOrderByCompletionMaps := @problem_11_5_2 -- 254:37-41 IsUniformInducing.uniformContinuous_iff
 theorem problem_11_5_201_general [UniformSpace Y] [UniformSpace Z] {d d' : MetricSpace X}
     (same : d.toUniformSpace = d'.toUniformSpace) {e : X → Y} {f : X → Z}

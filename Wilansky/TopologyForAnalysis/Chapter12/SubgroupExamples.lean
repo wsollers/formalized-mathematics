@@ -99,7 +99,8 @@ theorem problem_12_3_108_corrected {G : Type*} [CommGroup G] [TopologicalSpace G
     refine ⟨centers.sup bound,?_⟩
     rintro _ ⟨z,rfl⟩
     obtain ⟨a,chosen,hit⟩ := mem_iUnion₂.mp (finiteCover (mem_univ z))
-    have short : (a⁻¹*z)^(n+1) = 1 := interior_subset hit
+    have short : a⁻¹*z ∈ roots n := interior_subset (show a⁻¹*z ∈ interior (roots n) from hit)
+    change (a⁻¹*z)^(n+1) = 1 at short
     have power : z^(n+1) = a^(n+1) := by
       rw [mul_pow,inv_pow,inv_mul_eq_one] at short
       exact short.symm

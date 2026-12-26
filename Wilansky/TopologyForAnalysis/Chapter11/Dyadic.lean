@@ -87,7 +87,7 @@ abbrev ThreeStepDyadicEstimate := @equation_11_5_3 -- 249:6-14
 theorem equation_11_5_5 (costs : List ℝ) (positive : 0 < costs.sum) :
     ∃ m < costs.length, IsGreatest {k | (costs.take k).sum ≤ costs.sum / 2} m := by
   let before := {k | (costs.take k).sum ≤ costs.sum / 2}
-  have initial : 0 ∈ before := by simp [before,positive.le]
+  have initial : 0 ∈ before := by simpa [before] using (half_pos positive).le
   have bounded : ∀ k ∈ before, k < costs.length := by
     intro k small
     by_contra! past

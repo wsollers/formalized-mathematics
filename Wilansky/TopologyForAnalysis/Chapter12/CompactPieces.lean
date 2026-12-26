@@ -8,9 +8,11 @@ noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter12
 open Set Filter Topology TopologicalSpace
 open scoped Pointwise
+universe u
 
-private theorem refineCountableCover {X : Type*} [TopologicalSpace X] [RegularSpace X]
+private theorem refineCountableCover {X : Type u} [TopologicalSpace X] [RegularSpace X]
     [LindelofSpace X] [Nonempty X] : ParacompactSpace X := by
+  classical
   constructor
   intro ι U opened cover
   choose index inside using iUnion_eq_univ_iff.mp cover
@@ -26,15 +28,16 @@ private theorem refineCountableCover {X : Type*} [TopologicalSpace X] [RegularSp
     obtain ⟨n,rfl⟩ := included member
     exact ⟨n,within⟩
   let pieces (n : ℕ) := U (index (list n)) \ ⋃ m < n, K (list m)
-  refine ⟨ℕ,pieces,fun n => (opened _).sdiff
-    ((finite_Iio n).isClosed_biUnion fun m _ => closed _),iUnion_eq_univ_iff.mpr ?_,?_,
-    fun n => ⟨index (list n),sdiff_subset⟩⟩
+  refine ⟨ULift.{u} ℕ,pieces ∘ ULift.down,fun n => (opened _).sdiff
+    ((finite_Iio n.down).isClosed_biUnion fun m _ => closed _),iUnion_eq_univ_iff.mpr ?_,?_,
+    fun n => ⟨index (list n.down),sdiff_subset⟩⟩
   · intro x
     have someClosed : ∃ n, x ∈ K (list n) := (hit x).imp fun _ h => interior_subset h
-    refine ⟨Nat.find someClosed,fits _ (Nat.find_spec someClosed),?_⟩
+    refine ⟨ULift.up (Nat.find someClosed),fits _ (Nat.find_spec someClosed),?_⟩
     intro earlier
     obtain ⟨m,less,member⟩ := mem_iUnion₂.mp earlier
     exact Nat.find_min someClosed less member
+  refine LocallyFinite.comp_injective (f := pieces) ?_ ULift.down_injective
   intro x
   obtain ⟨n,member⟩ := hit x
   refine ⟨_,isOpen_interior.mem_nhds member,(finite_Iic n).subset ?_⟩
@@ -120,45 +123,54 @@ abbrev SeparableOrConnectedLocallyCompactGroupsHemicompact := @problem_12_1_121_
 
 private abbrev usualRealTopology : TopologicalSpace ℝ := inferInstance
 
+private theorem separableCoarserLine {t : TopologicalSpace ℝ} (coarser : usualRealTopology ≤ t) :
+    @SeparableSpace ℝ t :=
+  @DenseRange.separableSpace ℝ ℝ usualRealTopology inferInstance t id
+    Function.surjective_id.denseRange (continuous_id_of_le coarser)
+
 theorem problem_12_2_121_line (t : TopologicalSpace ℝ) (law : @IsTopologicalAddGroup ℝ t _)
     (coarser : usualRealTopology ≤ t) (compact : @LocallyCompactSpace ℝ t)
     (separated : @T2Space ℝ t) : usualRealTopology = t := by
-  have sep : @SeparableSpace ℝ t :=
-    Function.surjective_id.denseRange.separableSpace (continuous_id_of_le coarser)
   exact problem_12_2_121 (G := Multiplicative ℝ) (s := usualRealTopology) (t := t)
     (by infer_instance) (by letI := t; infer_instance) coarser inferInstance compact inferInstance
-    separated inferInstance sep
+    separated inferInstance (separableCoarserLine coarser)
 abbrev LocallyCompactHausdorffRealGroupCannotBeCoarsened := problem_12_2_121_line -- 280:21-23
 
 theorem problem_12_2_123_line (t : TopologicalSpace ℝ) (law : @IsTopologicalAddGroup ℝ t _)
     (coarser : usualRealTopology ≤ t)
     (complete : @TopologicalSpace.IsCompletelyMetrizableSpace ℝ t) :
     usualRealTopology = t := by
-  have separable : @SeparableSpace ℝ t :=
-    Function.surjective_id.denseRange.separableSpace (continuous_id_of_le coarser)
   exact problem_12_2_123_complete (X := Multiplicative ℝ)
     (s := usualRealTopology) (t := t)
     (by infer_instance) (by letI := t; infer_instance) coarser inferInstance inferInstance
-    complete separable
+    complete (separableCoarserLine coarser)
 abbrev CompletelyMetrizableRealGroupCannotBeCoarsened := problem_12_2_123_line -- 280:37-38
+
+private theorem compactPullback {X Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [T2Space Y]
+    {e : X → Y} (bijective : Function.Bijective e) :
+    @CompactSpace X (induced e inferInstance) ∧ @T2Space X (induced e inferInstance) := by
+  letI := induced e (inferInstance : TopologicalSpace Y)
+  have closed : IsClosedEmbedding e :=
+    ⟨bijective.1.isEmbedding_induced,by rw [bijective.2.range_eq]; exact isClosed_univ⟩
+  exact ⟨closed.compactSpace,closed.isEmbedding.t2Space⟩
 
 theorem problem_12_1_201 :
     ¬ @IsTopologicalAddGroup ℝ
       (TopologicalSpace.induced (Chapter08.restore (0 : ℝ)) inferInstance) _ := by
-  let e := Chapter08.restore (0 : ℝ)
+  haveI : LocallyCompactSpace (↥({(0 : ℝ)}ᶜ : Set ℝ)) :=
+    isOpen_compl_singleton.isOpenEmbedding_subtypeVal.locallyCompactSpace
   have bijective := (Chapter08.problem_8_1_121_puncture (0 : ℝ)).2
-  have regular : Continuous e := Chapter08.problem_8_1_121_corrected (fun _ compact => compact.isClosed) _
+  have regular := Chapter08.problem_8_1_121_corrected (fun _ compact => compact.isClosed) (0 : ℝ)
+  obtain ⟨compact,separated⟩ := compactPullback bijective
+  have noncompact : ¬ CompactSpace ℝ := not_compactSpace_iff.mpr inferInstance
   intro law
-  let t := TopologicalSpace.induced e inferInstance
-  have compact : @CompactSpace ℝ t := by
-    letI := t
-    exact isCompact_univ_iff.mp (bijective.1.isEmbedding_induced.isCompact_iff.mpr
-      (by rw [image_univ,bijective.2.range_eq]; exact isCompact_univ))
-  have separated : @T2Space ℝ t := bijective.1.isEmbedding_induced.t2Space
+  let t := TopologicalSpace.induced (Chapter08.restore (0 : ℝ)) inferInstance
   have localCompact : @LocallyCompactSpace ℝ t := by letI := t; infer_instance
   have equal := problem_12_2_121_line t law (continuous_iff_le_induced.mp regular) localCompact separated
-  rw [← equal] at compact
-  exact not_compactSpace_iff.mpr (inferInstance : NoncompactSpace ℝ) compact
+  apply noncompact
+  change @CompactSpace ℝ usualRealTopology
+  rw [equal]
+  exact compact
 abbrev RealNoPointCompactificationNotAdditive := problem_12_1_201 -- 271:11-12
 
 end Wilansky.TopologyForAnalysis.Chapter12

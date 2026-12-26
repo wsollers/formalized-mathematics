@@ -62,7 +62,7 @@ private theorem swapNear {U : SetRel X X} (near : U ∈ DiagonalFilter X) :
   exact continuous_swap.continuousAt.preimage_mem_nhds (mem_nhdsSet_iff_forall.mp near (x,x) rfl)
 
 theorem problem_14_4_1 {C : Set (Set X)} (even : EvenCover C) :
-    ∃ U ∈ DiagonalFilter X, U.IsSymm ∧ ∀ x : X, ∃ A ∈ C, ball x U ⊆ A := by
+    ∃ U ∈ DiagonalFilter X, SetRel.IsSymm U ∧ ∀ x : X, ∃ A ∈ C, ball x U ⊆ A := by
   obtain ⟨V,near,refines⟩ := even
   refine ⟨_,inter_mem near (swapNear near),⟨fun _ _ pair => ⟨pair.2,pair.1⟩⟩,fun x => ?_⟩
   obtain ⟨A,member,inside⟩ := refines x

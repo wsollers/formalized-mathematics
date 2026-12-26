@@ -92,7 +92,7 @@ theorem problem_13_2_110_construction [CompactlyCoherentSpace X] (closed : IsClo
     IsQuotientMap (restrictReal S).rangeRestrict ∧ ¬ CompleteSpace (restrictReal S).range := by
   refine ⟨problem_13_2_201,isClosed_eq (problem_13_2_107 S) continuous_const,
     (problem_13_2_108 closed).isQuotientMap ((problem_13_2_107 S).subtype_mk _)
-      (restrictReal S).rangeRestrict_surjective,fun complete => ?_⟩
+      (by rintro ⟨_,f,rfl⟩; exact ⟨f,rfl⟩),fun complete => ?_⟩
   have isClosedRange : IsClosed (range (restrictReal S)) :=
     (completeSpace_coe_iff_isComplete.mp complete).isClosed
   apply obstruction
@@ -107,19 +107,20 @@ theorem problem_13_2_110 :
       (_ : IsUniformAddGroup E) (_ : IsUniformAddGroup F) (_ : ContinuousSMul ℝ E)
       (_ : ContinuousSMul ℝ F) (q : E →ₗ[ℝ] F), CompleteSpace E ∧
         IsClosed (q.ker : Set E) ∧ IsQuotientMap q ∧ ¬ CompleteSpace F := by
-  letI : TopologicalSpace ℝ := Chapter02.RightHalfOpenTopology
-  letI := Chapter05.example_5_3_1_a
-  letI := Chapter06.example_6_7_3_a.1
-  obtain ⟨S,closed,obstruction⟩ : ∃ S : Set (ℝ × ℝ),
-      IsClosed S ∧ ¬ CEmbedded (Subtype.val : S → ℝ × ℝ) := by
+  obtain ⟨A,t,regular,coherent,notNormal⟩ : ∃ (A : Type) (_ : TopologicalSpace A)
+      (_ : T35Space A) (_ : CompactlyCoherentSpace A), ¬ NormalSpace A := by
+    letI : TopologicalSpace ℝ := Chapter02.RightHalfOpenTopology
+    letI := Chapter05.example_5_3_1_a
+    letI := Chapter06.example_6_7_3_a.1
+    exact ⟨ℝ × ℝ,Chapter06.lowerPlane,inferInstance,inferInstance,Chapter06.example_6_7_3_c⟩
+  obtain ⟨S,closed,obstruction⟩ : ∃ S : Set A, IsClosed S ∧ ¬ CEmbedded (Subtype.val : S → A) := by
     by_contra! extension
-    exact Chapter06.example_6_7_3_c (problem_8_5_102 extension)
+    exact notNormal (problem_8_5_102 extension)
   have witness := problem_13_2_110_construction closed obstruction
   let q := (restrictReal S).rangeRestrict
-  refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,q,witness.1,?_,witness.2.2⟩
-  convert witness.2.1 using 1
-  ext f
-  exact Subtype.ext_iff
+  exact ⟨C(A,ℝ),↥(restrictReal S).range,inferInstance,inferInstance,inferInstance,inferInstance,
+    inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
+    q,witness.1,isClosed_eq witness.2.2.1.continuous continuous_const,witness.2.2⟩
 abbrev CompleteVectorSpaceIncompleteQuotient := problem_13_2_110 -- 307:57-64 | The nonnormal first-countable Sorgenfrey square supplies a closed nonextension set and hence an incomplete quotient.
 
 end Wilansky.TopologyForAnalysis.Chapter13

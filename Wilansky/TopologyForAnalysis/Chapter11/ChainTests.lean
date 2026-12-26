@@ -191,6 +191,7 @@ theorem problem_11_3_207_reverse [u : UniformSpace X] {S : Set X}
   have escape (F : Set X) (finite : F.Finite) (n : ℕ) : ∃ x ∈ S, x ∉ (Expansion V)^[n+1] F :=
     not_subset.mp fun covered => failure ⟨F,finite,n,covered.trans (grow _ _)⟩
   obtain ⟨f,uniform,unbounded⟩ := @escapeTest X d r positive S escape
-  exact unbounded (bounded f (uniform.comp (le_iff_uniformContinuous_id.mp coarse)))
+  exact unbounded (bounded f (uniformContinuous_iff_le_comap.mpr
+    (coarse.trans (uniformContinuous_iff_le_comap.mp uniform))))
 abbrev UniformRealTestsDetectChainBoundedness := @problem_11_3_207_reverse -- 239:31-32 Metric.le_infDist exists_seq_of_forall_finset_exists
 end Wilansky.TopologyForAnalysis.Chapter11

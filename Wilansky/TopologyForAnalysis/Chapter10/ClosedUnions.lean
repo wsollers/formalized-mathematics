@@ -180,9 +180,11 @@ theorem problem_10_3_202 [Finite ι] (pieces : ι → Set X) (closed : ∀ i, Is
           exact (show point = ⟨x,member⟩ from Subtype.ext same) ▸ belongs
         rintro _ ⟨y,belongs,rfl⟩
         apply inside
-        exact mem_ball.mpr (by linarith [mem_ball.mp (within belongs),mem_ball.mp (within atPoint),
-          dist_triangle y center (⟨x,member⟩ : pieces i),dist_comm center (⟨x,member⟩ : pieces i),
-          reciprocalDecreases.antitone later])
+        have short := (reciprocalDecreases.antitone later).trans_lt tiny
+        apply mem_ball.mpr
+        apply (dist_triangle_right y (⟨x,member⟩ : pieces i) center).trans_lt
+        exact (add_lt_add ((mem_ball.mp (within belongs)).trans short)
+          ((mem_ball.mp (within atPoint)).trans short)).trans_eq (add_halves radius)
       · exact .of_forall fun _ _ incident => False.elim (member (by
           obtain ⟨point,_,same⟩ := incident; exact same ▸ point.property))
     obtain ⟨n,smallAtPoint⟩ := (eventually_all.mpr eventual).exists

@@ -170,7 +170,7 @@ theorem problem_10_2_116 [CompletelyRegularSpace X] : Pseudocompact X ↔
       (fun _ => isOpen_lt continuous_const test.continuous) (fun n => large n)
     obtain ⟨n,above⟩ := exists_nat_gt (test x)
     exact above.not_ge (closure_minimal (show U n ⊆ {x | (n : ℝ) ≤ test x} from
-      fun _ hit => le_of_lt hit) (isClosed_le continuous_const test.continuous)
+      fun y hit => (show (n : ℝ) < test y from hit).le) (isClosed_le continuous_const test.continuous)
       (mem_iInter.mp member n))
 abbrev PseudocompactViaNestedOpenSets := @problem_10_2_116
 

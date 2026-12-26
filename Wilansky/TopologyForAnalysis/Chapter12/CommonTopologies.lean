@@ -101,8 +101,8 @@ private theorem openSlices {D : Type*} [TopologicalSpace D] [DiscreteTopology D]
 theorem problem_12_3_203 :
     ∃ s t : TopologicalSpace (ℝ × ℝ),
       @IsTopologicalAddGroup (ℝ × ℝ) s _ ∧ @IsTopologicalAddGroup (ℝ × ℝ) t _ ∧
-      s ≤ (inferInstance : TopologicalSpace (ℝ × ℝ)) ∧
-      t ≤ (inferInstance : TopologicalSpace (ℝ × ℝ)) ∧
+      s ≤ @instTopologicalSpaceProd ℝ ℝ inferInstance inferInstance ∧
+      t ≤ @instTopologicalSpaceProd ℝ ℝ inferInstance inferInstance ∧
       ¬ @IsTopologicalAddGroup (ℝ × ℝ) (s ⊔ t) _ := by
   let s : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (DiscreteLine × ℝ))
   let t : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (ℝ × DiscreteLine))

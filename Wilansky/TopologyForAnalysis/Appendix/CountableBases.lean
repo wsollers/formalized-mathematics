@@ -76,7 +76,7 @@ theorem p377_l15 [SecondCountableTopology X] {f : X → Y} (proper : IsProperMap
   let candidates := {U ∈ B | U ⊆ f ⁻¹' W}
   have covers : f ⁻¹' {y} ⊆ ⋃ U ∈ candidates, U := by
     intro x member
-    have inside : x ∈ f ⁻¹' W := (show f x = y from member).symm ▸ hit
+    have inside : f x ∈ W := (show f x = y from member).symm ▸ hit
     obtain ⟨U,listed,contains,smaller⟩ :=
       basis.mem_nhds_iff.mp ((opened.preimage proper.continuous).mem_nhds inside)
     exact mem_iUnion₂.mpr ⟨U,⟨listed,smaller⟩,contains⟩

@@ -7,32 +7,35 @@ open Set Topology TopologicalSpace Filter Chapter02
 theorem problem_12_2_125 {G H : Type*}
     [Group G] [m : MetricSpace G] [IsTopologicalGroup G] [SeparableSpace G] [LocallyCompactSpace G]
     [Group H] [n : MetricSpace H] [IsTopologicalGroup H] [SeparableSpace H] [LocallyCompactSpace H]
-    (e : G ≃* H) (different : m.toTopologicalSpace ≠ induced e n.toTopologicalSpace) :
-    ¬ @IsTopologicalGroup G (m.toTopologicalSpace ⊔ induced e n.toTopologicalSpace) _ := by
+    (e : G ≃* H) (different : m.toUniformSpace.toTopologicalSpace ≠
+      induced e n.toUniformSpace.toTopologicalSpace) :
+    ¬ @IsTopologicalGroup G (m.toUniformSpace.toTopologicalSpace ⊔
+      induced e n.toUniformSpace.toTopologicalSpace) _ := by
   intro law
-  let join := m.toTopologicalSpace ⊔ induced e n.toTopologicalSpace
-  have closedUnit : @IsClosed G join {1} := by
-    constructor
-    apply isOpen_sup.mpr
-    refine ⟨isOpen_compl_singleton,?_⟩
-    have same : ({1} : Set G)ᶜ = e ⁻¹' ({e 1} : Set H)ᶜ := by ext; simp
-    rw [same]
-    exact isOpen_compl_singleton.preimage continuous_induced_dom
-  have separated : @T2Space G join := by
-    letI := join
-    exact IsTopologicalGroup.t2Space_iff_one_closed.mpr closedUnit
-  have first : @Continuous G G m.toTopologicalSpace join id := continuous_id_of_le le_sup_left
-  have pull : @Continuous H G n.toTopologicalSpace (induced e n.toTopologicalSpace) e.symm := by
-    apply continuous_induced_rng.mpr
-    simpa [Function.comp_def] using (continuous_id : Continuous (id : H → H))
-  have second : @Continuous H G n.toTopologicalSpace join e.symm :=
-    (continuous_id_of_le (show induced e n.toTopologicalSpace ≤ join from le_sup_right)).comp pull
   have closed : Chapter06.ClosedGraph e := by
+    let join := m.toUniformSpace.toTopologicalSpace ⊔ induced e n.toUniformSpace.toTopologicalSpace
+    letI := m.toUniformSpace.toTopologicalSpace
+    have closedUnit : @IsClosed G join {1} := by
+      constructor
+      apply isOpen_sup.mpr
+      refine ⟨isOpen_compl_singleton,?_⟩
+      have same : ({1} : Set G)ᶜ = e ⁻¹' ({e 1} : Set H)ᶜ := by ext; simp
+      exact isOpen_induced_iff.mpr ⟨_,isOpen_compl_singleton,same.symm⟩
+    have separated : @T2Space G join := by
+      letI := join
+      exact IsTopologicalGroup.t2Space_iff_one_closed.mpr closedUnit
+    have first : @Continuous (G × H) G _ join Prod.fst :=
+      continuous_le_rng le_sup_left continuous_fst
+    have second : @Continuous (G × H) G _ join (e.symm ∘ Prod.snd) := by
+      apply continuous_le_rng le_sup_right
+      apply continuous_induced_rng.mpr
+      simpa [Function.comp_def] using (continuous_snd : Continuous (Prod.snd : G × H → H))
     have description : Chapter06.Graph e = {p : G × H | p.1 = e.symm p.2} := by
       ext p
-      exact show p.2 = e p.1 ↔ p.1 = e.symm p.2 by simp [eq_comm]
+      change p.2 = e p.1 ↔ p.1 = e.symm p.2
+      exact ⟨fun h => by rw [h,e.symm_apply_apply],fun h => by rw [h,e.apply_symm_apply]⟩
     rw [Chapter06.ClosedGraph,Chapter06.p135_l45,description]
-    exact isClosed_eq (first.comp continuous_fst) (second.comp continuous_snd)
+    exact @isClosed_eq G (G × H) join _ separated _ _ first second
   have regular := problem_12_2_122 e.toMonoidHom closed
   have openE := problem_12_2_117_a (f := e.toMonoidHom) regular e.surjective
   exact different (show IsEmbedding e from
@@ -48,14 +51,11 @@ theorem problem_12_2_126 :
   obtain ⟨f,_,discontinuous⟩ := p273_l21
   let e : Multiplicative ℝ ≃* Multiplicative ℝ := f.toMultiplicative
   let s := (inferInstance : TopologicalSpace (Multiplicative ℝ))
-  let t := induced e s
-  have distinct : s ≠ t := fun equal => discontinuous (continuous_iff_le_induced.mpr equal.le)
-  refine ⟨s,t,inferInstance,topologicalGroup_induced e.toMonoidHom,inferInstance,?_,
+  have distinct : s ≠ induced e s := fun equal => discontinuous (continuous_iff_le_induced.mpr equal.le)
+  refine ⟨s,induced e s,inferInstance,topologicalGroup_induced e.toMonoidHom,inferInstance,?_,
     problem_12_2_125 e distinct⟩
-  let metric := MetricSpace.induced e e.injective inferInstance
-  have isometry : @Isometry (Multiplicative ℝ) (Multiplicative ℝ) metric.toPseudoEMetricSpace _ e :=
-    fun _ _ => rfl
-  exact ⟨⟨metric,rfl,(isometry.isUniformInducing.completeSpace_congr e.surjective).mpr inferInstance⟩⟩
+  exact @IsClosedEmbedding.IsCompletelyMetrizableSpace _ _ (induced e s) s inferInstance e
+    ⟨e.injective.isEmbedding_induced,by rw [e.surjective.range_eq]; exact isClosed_univ⟩
 abbrev IntersectionFailureEvenForCompleteCommutativeGroups := problem_12_2_126 -- 280:47-50
 
 def graphLength (f : ℝ →+ ℝ) (x : Multiplicative ℝ) := |x.toAdd| + |f x.toAdd|
@@ -82,9 +82,10 @@ private theorem graphDistance (f : ℝ →+ ℝ) (x y : ℝ) :
   rw [neg_add_eq_sub,map_sub]
 
 theorem problem_12_2_129_graph (f : ℝ →+ ℝ) :
-    @IsEmbedding (Multiplicative ℝ) (ℝ × ℝ) (graphMetric f).toTopologicalSpace _
+    @IsEmbedding (Multiplicative ℝ) (ℝ × ℝ) (graphMetric f).toUniformSpace.toTopologicalSpace _
       (fun x => (x.toAdd,f x.toAdd)) := by
   letI := graphMetric f
+  letI := (graphMetric f).toUniformSpace.toTopologicalSpace
   let e := fun x : Multiplicative ℝ => (x.toAdd,f x.toAdd)
   refine ⟨isInducing_iff_nhds.mpr fun x => ?_,fun x y equal => congrArg Prod.fst equal⟩
   refine Metric.nhds_basis_ball.ext (Metric.nhds_basis_ball.comap e) ?_ ?_
@@ -102,9 +103,10 @@ theorem problem_12_2_129_graph (f : ℝ →+ ℝ) :
 abbrev GraphLengthTopologyIsInducedFromPlane := problem_12_2_129_graph -- 280:62-64
 
 theorem problem_12_2_129 (f : ℝ →+ ℝ) (fixed : f 1 = 1) :
-    @closure (Multiplicative ℝ) (graphMetric f).toTopologicalSpace
+    @closure (Multiplicative ℝ) (graphMetric f).toUniformSpace.toTopologicalSpace
       (range fun r : ℚ => Multiplicative.ofAdd (r : ℝ)) =
       {x | f x.toAdd = x.toAdd} := by
+  letI := (graphMetric f).toUniformSpace.toTopologicalSpace
   let rational (r : ℚ) := Multiplicative.ofAdd (r : ℝ)
   let e := fun x : Multiplicative ℝ => (x.toAdd,f x.toAdd)
   have agrees (r : ℚ) : f r = (r : ℝ) := by simpa [fixed] using p272_l52 f r 1
@@ -123,11 +125,11 @@ theorem problem_12_2_129 (f : ℝ →+ ℝ) (fixed : f 1 = 1) :
 abbrev GraphMetricRationalClosureIsFixedLocus := problem_12_2_129 -- 280:62-64
 
 theorem problem_12_2_129_note (f : ℝ →+ ℝ) (fixed : f 1 = 1) (irregular : ¬ Continuous f) :
-    @SeparableSpace (Multiplicative ℝ) (graphMetric f).toTopologicalSpace ∧
-    ¬ @Dense (Multiplicative ℝ) (graphMetric f).toTopologicalSpace
+    @SeparableSpace (Multiplicative ℝ) (graphMetric f).toUniformSpace.toTopologicalSpace ∧
+    ¬ @Dense (Multiplicative ℝ) (graphMetric f).toUniformSpace.toTopologicalSpace
       (range fun r : ℚ => Multiplicative.ofAdd (r : ℝ)) := by
-  haveI := (problem_12_2_129_graph f).secondCountableTopology
-  refine ⟨by letI := graphMetric f; infer_instance,fun dense => irregular ((p273_l07 f).mpr ?_)⟩
+  letI := (graphMetric f).toUniformSpace.toTopologicalSpace
+  refine ⟨(problem_12_2_129_graph f).separableSpace,fun dense => irregular ((p273_l07 f).mpr ?_)⟩
   intro x
   have member := dense (Multiplicative.ofAdd x)
   rw [problem_12_2_129 f fixed] at member

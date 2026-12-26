@@ -63,10 +63,12 @@ theorem p386_l19 : Homogeneous ↥(range reciprocal) := by
   haveI : DiscreteTopology ↥(range reciprocal) := by
     apply discreteTopology_iff_isOpen_singleton.mpr
     rintro ⟨_,⟨n,rfl⟩⟩
-    convert (p091_l31 n).2.preimage regular using 1
-    ext y
-    exact ⟨fun equal => congrArg includeTerms (show y = _ from equal),
-      fun equal => Subtype.ext (congrArg Subtype.val (show includeTerms y = term n from equal))⟩
+    have same : ({⟨reciprocal n,mem_range_self n⟩} : Set ↥(range reciprocal)) =
+        includeTerms ⁻¹' {term n} := by
+      ext y
+      rw [mem_singleton_iff,mem_preimage,mem_singleton_iff,Subtype.ext_iff,Subtype.ext_iff]
+    rw [same]
+    exact (p091_l31 n).2.preimage regular
   intro x y
   exact ⟨⟨Equiv.swap x y,continuous_of_discreteTopology,continuous_of_discreteTopology⟩,
     Equiv.swap_apply_left _ _⟩

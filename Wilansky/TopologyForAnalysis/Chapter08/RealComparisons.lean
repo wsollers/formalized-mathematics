@@ -30,6 +30,7 @@ theorem problem_8_6_201_sigma_converse :
     letI : TopologicalSpace ℝ := ⊥
     FSigmaSet (range (upsilonMap (X := ℝ))) ∧ ¬ SigmaCompactSpace ℝ := by
   letI : TopologicalSpace ℝ := ⊥
+  haveI : DiscreteTopology ℝ := ⟨rfl⟩
   have real : Realcompact ℝ := problem_8_6_111 Cardinal.mk_real.le
   rw [(realOnto real).range_eq]
   exact ⟨⟨{univ},countable_singleton _,by rintro _ rfl; exact isClosed_univ,
@@ -64,7 +65,7 @@ private theorem punctureRealModel {z : Beta ℕ} (outside : z ∉ range eta) :
       rw [← same,mem_preimage,change.apply_symm_apply]; exact member
     apply problem_8_3_112 outside
     rw [← preimage,zeros]
-    exact (IsGδ.singleton (0 : ℝ)).preimage (f.continuous.comp change.continuous)
+    exact ((IsGδ.singleton (0 : ℝ)).preimage f.continuous).preimage change.continuous
   have full : Upsilon (↥D) = univ := problem_8_6_1.mpr bounded
   let includeAll := (Homeomorph.setCongr full).trans (Homeomorph.Set.univ _)
   refine ⟨change.trans includeAll.symm,funext fun x => ?_⟩
@@ -117,7 +118,7 @@ theorem problem_8_6_201_comparison :
     (upsilonDense.equalizer g.continuous h.continuous (also.trans agrees.symm)))⟩
   have dense : DenseRange (h ∘ upsilonMap) := by
     rw [agrees]; exact upsilonDense.prodMap upsilonDense
-  exact fun z => closure_mono (range_comp_subset_range h upsilonMap) (dense z)
+  exact fun z => closure_mono (range_comp_subset_range upsilonMap h) (dense z)
 abbrev CanonicalRealProductComparisonHasDenseRange := @problem_8_6_201_comparison
 
 theorem problem_8_6_201_slice (real : Realcompact X ∨ Realcompact Y)
@@ -190,13 +191,13 @@ theorem problem_8_6_201_strict {z : Beta ℕ} (outside : z ∉ range eta) :
   have along : ∀ y : A, G (y.val,y) = 1 := by
     intro y
     have dense : DenseRange (naturalIn z) := liftDense (subset_insert z _) etaDense
-    apply dense.induction_on y
+    apply dense.induction_on y (p := fun t => G (t.val,t) = 1)
       (isClosed_eq (G.continuous.comp (continuous_subtype_val.prodMk continuous_id)) continuous_const)
     intro n
     let x : D := ⟨eta n,fun same => outside ⟨n,same⟩⟩
     change G (x.val,naturalIn z n) = 1
     rw [original]
-    exact indicator_of_mem (show (x,naturalIn z n) ∈ diagonal from rfl) _
+    exact indicator_of_mem (show (x,naturalIn z n) ∈ diagonal from rfl) (fun _ => (1 : ℝ))
   have across : G (z,added z) = 0 := by
     apply (etaDense (X := ℕ)).induction_on z (p := fun t => G (t,added z) = 0)
       (isClosed_eq (G.continuous.comp (continuous_id.prodMk continuous_const)) continuous_const)
@@ -204,7 +205,7 @@ theorem problem_8_6_201_strict {z : Beta ℕ} (outside : z ∉ range eta) :
     let x : D := ⟨eta n,fun same => outside ⟨n,same⟩⟩
     change G (x.val,added z) = 0
     rw [original]
-    exact indicator_of_notMem (show (x,added z) ∉ diagonal from x.property) _
+    exact indicator_of_notMem (show (x,added z) ∉ diagonal from x.property) (fun _ => (1 : ℝ))
   exact zero_ne_one (across.symm.trans (along (added z)))
 abbrev RealProductComparisonNeedNotBeEquivalence := @problem_8_6_201_strict
 

@@ -18,12 +18,13 @@ theorem problem_8_3_123 :
     ∃ u v : ℕ → ℚ, Tendsto (fun n => (u n : ℝ)) atTop (𝓝 (Real.sqrt 2)) ∧
       Tendsto (fun n => (v n : ℝ)) atTop (𝓝 (Real.sqrt 2)) ∧
       ∃ z, MapClusterPt z atTop (eta ∘ u) ∧ ¬ MapClusterPt z atTop (eta ∘ v) := by
-  obtain ⟨u,left,below⟩ := approachFrom (Iio (Real.sqrt 2)) isOpen_Iio (by rw [closure_Iio]; exact le_rfl)
-  obtain ⟨v,right,above⟩ := approachFrom (Ioi (Real.sqrt 2)) isOpen_Ioi (by rw [closure_Ioi]; exact le_rfl)
+  obtain ⟨u,left,below⟩ := approachFrom (Iio (Real.sqrt 2)) isOpen_Iio (by simp [closure_Iio])
+  obtain ⟨v,right,above⟩ := approachFrom (Ioi (Real.sqrt 2)) isOpen_Ioi (by simp [closure_Ioi])
   let lower := {q : ℚ | (q : ℝ) < Real.sqrt 2}
   have clopen : IsClopen lower := by
     have equality : lower = ((↑) : ℚ → ℝ) ⁻¹' Iic (Real.sqrt 2) := by
       ext q
+      change (q : ℝ) < Real.sqrt 2 ↔ (q : ℝ) ≤ Real.sqrt 2
       exact ⟨le_of_lt,fun bound => lt_of_le_of_ne bound (irrational_sqrt_two.ne_rat q).symm⟩
     exact ⟨by rw [equality]; exact isClosed_Iic.preimage Rat.continuous_coe_real,
       isOpen_Iio.preimage Rat.continuous_coe_real⟩
@@ -34,12 +35,13 @@ theorem problem_8_3_123 :
   have first : F z = 1 := (isClosed_singleton.preimage F.continuous).mem_of_mapClusterPt
     (show MapClusterPt z atTop (eta ∘ u) from cluster) (.of_forall fun n => by
       change F (eta (u n)) = 1
-      exact (congrFun agrees _).trans (indicator_of_mem (below n : u n ∈ lower) _))
+      have inside : u n ∈ lower := below n
+      exact (congrFun agrees (u n)).trans (indicator_of_mem inside (fun _ => (1 : Fin 2))))
   have second : F z = 0 := (isClosed_singleton.preimage F.continuous).mem_of_mapClusterPt
     other (.of_forall fun n => by
       change F (eta (v n)) = 0
-      have outside : v n ∉ lower := not_lt.mpr (le_of_lt (above n))
-      exact (congrFun agrees _).trans (indicator_of_notMem outside _))
+      have outside : v n ∉ lower := (show Real.sqrt 2 < (v n : ℝ) from above n).not_gt
+      exact (congrFun agrees (v n)).trans (indicator_of_notMem outside (fun _ => (1 : Fin 2))))
   exact one_ne_zero (first.symm.trans second)
 abbrev OppositeRationalApproachesHaveDifferentBetaClusters := problem_8_3_123
 
