@@ -21,8 +21,6 @@ abbrev FiniteCommonModuli := @exercise_6_1_5
 /-- The broader uniform-space statement remains available separately
 from the metric proof of Lebl's proposition. -/
 abbrev CompactUniformSpaceEquicontinuity := @CompactSpace.uniformEquicontinuous_of_equicontinuous
-abbrev exercise_6_1_6 := @BasicAnalysis2.Chapter11.proposition_11_6_7
-abbrev ModulusOfUniformlyConvergentSequence := @exercise_6_1_6
 
 theorem exercise_6_1_7 {f d : ι → ℝ → ℝ}
     (h : ∀ i x, x ∈ Icc (0:ℝ) 1 → HasDerivWithinAt (f i) (d i x) (Icc 0 1) x)

@@ -1,4 +1,6 @@
 import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.Topology.ContinuousMap.Basic
+import Mathlib.Topology.UniformSpace.UniformApproximation
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Topology.MetricSpace.Equicontinuity
 
@@ -59,5 +61,36 @@ theorem proposition_6_1_4 {Y Z : Type*} [PseudoMetricSpace Y] [PseudoMetricSpace
     ((add_lt_add left right).trans_eq (add_halves ε))
 
 abbrev CompactEquicontinuity := @proposition_6_1_4
+
+
+/-- Exercise 6.1.6. Use the finite-family result for the initial
+segment and compare the remaining terms to the continuous limit at
+both endpoints. Then apply Proposition 6.1.4. -/
+theorem exercise_6_1_6 {Y E : Type*} [NormedAddCommGroup E] [MetricSpace Y] [CompactSpace Y]
+    {G : ℕ → C(Y, E)} {g : Y → E} (h : TendstoUniformly (fun n => ⇑(G n)) g atTop) :
+    UniformEquicontinuous (fun n => ⇑(G n)) := by
+  have continuous : Continuous g :=
+    h.continuous (Eventually.of_forall fun n => (G n).continuous).frequently
+  apply proposition_6_1_4
+  intro x
+  refine Metric.equicontinuousAt_iff.mpr fun ε pos => ?_
+  have third : 0 < ε / 3 := by positivity
+  obtain ⟨N, tail⟩ := eventually_atTop.mp (Metric.tendstoUniformly_iff.mp h _ third)
+  have first : EquicontinuousAt (fun i : Fin N => ⇑(G i)) x :=
+    equicontinuousAt_finite.mpr fun i => (G i).continuous.continuousAt
+  obtain ⟨r, radius, initial⟩ := Metric.equicontinuousAt_iff.mp first ε pos
+  obtain ⟨s, small, close⟩ := Metric.continuousAt_iff.mp (continuous.continuousAt (x := x)) _ third
+  refine ⟨min r s, lt_min radius small, fun y near n => ?_⟩
+  obtain ⟨left, right⟩ := lt_min_iff.mp near
+  rcases lt_or_ge n N with early | late
+  · exact initial y left ⟨n, early⟩
+  · have atX := tail n late x
+    have atY := tail n late y
+    have middle := close right
+    rw [dist_comm] at atX middle
+    exact (dist_triangle4 _ (g x) (g y) _).trans_lt
+      ((add_lt_add (add_lt_add atX middle) atY).trans_eq (by ring))
+
+abbrev ModulusOfUniformlyConvergentSequence := @exercise_6_1_6
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter06
