@@ -530,6 +530,9 @@ The exponential at zero and at −log x gives the logarithms of
 one and of 1/x for x > 0 (`theorem_4_5_6_c`). Writing x as
 e raised to log x and multiplying exponents yields the law for
 the logarithm of x^y for every real y (`theorem_4_5_6_d`).
+For Exercise 4.5.5, termwise Riemann integration of the geometric
+series on [a,b] ⊂ (−1,1) and the primitive −log(1−t) give the
+ordered sum of the integrated terms (`exercise_4_5_5_integrate`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

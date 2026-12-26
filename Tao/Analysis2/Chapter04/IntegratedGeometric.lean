@@ -1,0 +1,42 @@
+import Tao.Analysis2.Chapter04.LogarithmLaws
+import Tao.Analysis2.Chapter04.ReciprocalExpansion
+
+/-! Exercise 4.5.5 (PDF 95, lines 13–14). Integrate the geometric series
+on a closed subinterval of (−1,1) and identify the integral by a primitive. -/
+
+namespace Tao.Analysis2.Chapter04
+
+noncomputable section
+
+open Set
+
+theorem exercise_4_5_5_integrate {a b : ℝ} (ha : -1 < a) (hab : a ≤ b) (hb : b < 1) :
+    NumericalSeriesSumsTo (fun n : ℕ => (b^(n+1) - a^(n+1)) / ((n : ℝ) + 1))
+      (-seriesLog (1-b) - -seriesLog (1-a)) := by
+  have inside : Icc a b ⊆ centered 0 1 := fun t ht =>
+    ⟨by linarith [ht.1], by linarith [ht.2]⟩
+  have geometric := example_4_2_2.1
+  obtain ⟨area, integral, sum⟩ := theorem_4_1_6_e hab (fun _ hx => geometric.inside (inside hx))
+  have values : EqOn (PowerSeriesSum 0 (fun _ => 1)) reciprocal (Icc a b) :=
+    fun t ht => sumOfConvergentTerms (geometric.2.2.2 t (inside ht))
+  have positive (t : ℝ) (ht : t ∈ Icc a b) : 0 < 1-t := sub_pos.mpr (ht.2.trans_lt hb)
+  have continuous : ContinuousOn reciprocal (Icc a b) :=
+    continuousOn_const.div (continuousOn_const.sub continuousOn_id)
+      (fun t ht => (positive t ht).ne')
+  have derivative (t : ℝ) (ht : t ∈ Icc a b) :
+      HasDerivAt (fun z => -seriesLog (1-z)) (reciprocal t) t := by
+    have inner : HasDerivAt (fun z : ℝ => 1-z) (-1) t := (hasDerivAt_id' t).const_sub 1
+    have slope := ((theorem_4_5_6_a_derivative (positive t ht)).comp t inner).neg
+    simpa only [Function.comp_def, Pi.neg_def, mul_neg_one, neg_neg, reciprocal] using slope
+  have primitive : Chapter03.RiemannArea (PowerSeriesSum 0 (fun _ => 1)) a b
+      (-seriesLog (1-b) - -seriesLog (1-a)) :=
+    areaByPrimitive (F := fun z => -seriesLog (1-z)) hab (continuous.congr values)
+      fun t ht => (derivative t ht).congr_deriv (values ht).symm
+  rw [integral.lower.unique primitive.lower] at sum
+  simpa only [sub_zero, one_mul, Nat.cast_add, Nat.cast_one] using sum
+
+abbrev IntegratedGeometricDifference := @exercise_4_5_5_integrate
+
+end
+
+end Tao.Analysis2.Chapter04

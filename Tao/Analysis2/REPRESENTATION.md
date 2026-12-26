@@ -1533,8 +1533,13 @@ by Proposition 4.5.4. Since e > 0, the real exponent law gives
 x^y = (e^(log x))^y = e^(y log x) = exp(y log x).
 Another application of the inverse identity gives log(x^y) = y log x.
 
-Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
-series on both sides of zero. The harmonic series precludes a larger
+For −1 < a ≤ b < 1, Theorem 4.1.6(e) identifies the Riemann area of
+the geometric series with the ordered sum of
+(b^(n+1) − a^(n+1))/(n+1) for n ≥ 0. Example 4.2.2 gives the
+integrand 1/(1−t). Since 1−t > 0 on [a,b], the chain rule and
+Theorem 4.5.6(a) give the primitive −log(1−t). Uniqueness of the
+Riemann area identifies the sum with −log(1−b) + log(1−a).
+This gives the logarithm series on both sides of zero. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without
 assuming its known value.
 
