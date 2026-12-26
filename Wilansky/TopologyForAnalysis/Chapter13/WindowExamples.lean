@@ -102,9 +102,10 @@ theorem problem_13_1_105_pair :
   have same : PointTopology read = Chapter06.lowerPlane := by
     refine le_antisymm ?_ (Continuous.le_induced (show Continuous read by
       apply continuous_pi; intro i; cases i; exact continuous_snd; exact continuous_fst))
-    have evaluate : Continuous[PointTopology read, _] read := continuous_induced_dom
+    letI : TopologicalSpace (ℝ × ℝ) := PointTopology read
+    have evaluate : Continuous read := continuous_induced_dom
+    apply continuous_id_iff_le.mp
     exact ((continuous_apply true).comp evaluate).prodMk ((continuous_apply false).comp evaluate)
-      |>.le_induced.trans_eq induced_id
   exact same ▸ normal
 abbrev TwoArgumentsGiveSorgenfreyPlane := problem_13_1_105_pair -- 302:37-38 | Two discrete arguments recover the nonnormal square of a normal line.
 theorem problem_13_1_106 :
