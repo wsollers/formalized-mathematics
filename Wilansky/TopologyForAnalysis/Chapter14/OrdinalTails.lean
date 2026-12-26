@@ -17,8 +17,15 @@ theorem compactInitial (x : W) : IsCompact (Iic x) := by
   rw [Subtype.isCompact_iff]
   have eq : Subtype.val '' Iic x = Iic x.val := by
     ext a
-    exact ⟨by rintro ⟨b,below,rfl⟩; exact below,
-      fun below => ⟨⟨a,lt_of_le_of_lt below x.property⟩,below,rfl⟩⟩
+    constructor
+    · rintro ⟨b,below,rfl⟩
+      change b.val ≤ x.val at below
+      exact mem_Iic.mpr below
+    intro below
+    have small := (mem_Iic.mp below).trans_lt (mem_Iio.mp x.property)
+    refine ⟨⟨a,mem_Iio.mpr small⟩,?_,rfl⟩
+    change a ≤ x.val
+    exact mem_Iic.mp below
   rw [eq]
   exact compactOrdinalSegment _
 
@@ -90,7 +97,7 @@ theorem problem_14_5_11_c : NormalSpace W ∧ SeqCompactSpace (Beta W) := by
   obtain ⟨h,_⟩ := p341_l07
   let change := h.trans OrdinalCompactification
   letI := problem_14_5_11_b
-  refine ⟨p340_l26,isSeqCompact_iff_seqCompactSpace.mp ?_⟩
+  refine ⟨p340_l26,isSeqCompact_univ_iff.mp ?_⟩
   intro terms _
   obtain ⟨limit,indices,rises,converges⟩ := SeqCompactSpace.tendsto_subseq (change ∘ terms)
   exact ⟨change.symm limit,mem_univ _,indices,rises,by
@@ -107,7 +114,7 @@ theorem problem_14_5_201 :
     let embed := ((↑) : W → OnePoint W)
     let pairs := Prod.map embed embed
     let outside := (embed '' Iic a)ᶜ
-    let V := pairs '' U ∪ outside ×ˢ outside
+    let V := (pairs '' U) ∪ (outside ×ˢ outside)
     have around : V ∈ 𝓤 (OnePoint W) := by
       rw [← nhdsSet_diagonal_eq_uniformity]
       apply mem_nhdsSet_iff_forall.mpr

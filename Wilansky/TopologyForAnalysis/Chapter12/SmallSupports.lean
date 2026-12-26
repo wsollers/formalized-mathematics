@@ -94,8 +94,8 @@ private theorem small_scalars {r : ℝ} (positive : 0 < r) (f : boundedMaps) :
 
 private theorem absorbing : ∀ U ∈ windows, Absorbent ℝ U := by
   rintro _ ⟨r,positive,rfl⟩
-  rw [absorbent_iff_eventually_nhdsNE_zero]
-  exact fun f => (small_scalars positive f).filter_mono nhdsWithin_le_nhds
+  exact (absorbent_iff_eventually_nhdsNE_zero (𝕜 := ℝ) (E := ↥boundedMaps) (s := small r)).mpr
+    fun f => (small_scalars positive f).filter_mono nhdsWithin_le_nhds
 
 def step (a t : ℝ) : boundedMaps :=
   ⟨fun x => if x ∈ Ico 0 t then a else 0,|a|,fun x => by

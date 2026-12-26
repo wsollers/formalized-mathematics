@@ -32,14 +32,8 @@ def slopeSpace (X : Type u) [MetricSpace X] : Submodule ℝ (Sample X →ᵇ ℝ
 def pointForm (x : X) : StrongDual ℝ (slopeSpace X) :=
   (BoundedContinuousFunction.evalCLM ℝ (point x)).comp (slopeSpace X).subtypeL
 
-private lemma pointFormContinuous : Continuous (pointForm (X := X)) := by
-  apply Metric.continuous_iff.mpr
-  intro x ε positive
-  refine ⟨ε,positive,fun y near => ?_⟩
-  rw [dist_eq_norm]
-  apply lt_of_le_of_lt _ near
-  apply ContinuousLinearMap.opNorm_le_bound _ dist_nonneg
-  intro f
+private lemma pointFormBound (x y : X) (f : slopeSpace X) :
+    ‖pointForm y f - pointForm x f‖ ≤ dist y x * ‖f‖ := by
   change ‖f.val (point y) - f.val (point x)‖ ≤ dist y x * ‖f.val‖
   rw [f.property y x,norm_mul,Real.norm_of_nonneg dist_nonneg,mul_comm]
   exact mul_le_mul_of_nonneg_left (f.val.norm_coe_le_norm _) dist_nonneg
@@ -77,13 +71,25 @@ private def distanceTest (x : X) : slopeSpace X := by
   · simp [equal]
   · rw [div_mul_cancel₀ _ (dist_pos.mpr equal).ne']
 
-theorem problem_13_4_202 (X : Type u) [MetricSpace X] :
-    IsEmbedding (fun x : X => toWeakSpace ℝ (StrongDual ℝ (slopeSpace X)) (pointForm x)) := by
-  let code := fun x : X => toWeakSpace ℝ (StrongDual ℝ (slopeSpace X)) (pointForm x)
+abbrev weakOnStrongDual (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :=
+  toWeakSpace ℝ (StrongDual ℝ E)
+
+private lemma weakFormEmbedding {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (forms : X → StrongDual ℝ E) (tests : X → E)
+    (bound : ∀ x y f, ‖forms y f - forms x f‖ ≤ dist y x * ‖f‖)
+    (sample : ∀ x y, forms y (tests x) = min 1 (dist y x)) :
+    IsEmbedding (fun x => weakOnStrongDual E (forms x)) := by
+  have continuous : Continuous forms := by
+    apply Metric.continuous_iff.mpr
+    intro x ε positive
+    refine ⟨ε,positive,fun y near => ?_⟩
+    rw [dist_eq_norm]
+    exact lt_of_le_of_lt ((forms y - forms x).opNorm_le_bound dist_nonneg (bound x y)) near
+  let code := fun x => weakOnStrongDual E (forms x)
   have regular : Continuous code :=
-    (toWeakSpaceCLM ℝ _).continuous.comp pointFormContinuous
-  let observe := fun x : X => NormedSpace.inclusionInDoubleDual ℝ (slopeSpace X) (distanceTest x)
-  have value (x y : X) : observe x (underlying (code y)) = min 1 (dist y x) := rfl
+    (toWeakSpaceCLM ℝ (StrongDual ℝ E)).continuous.comp continuous
+  let observe := fun x => NormedSpace.inclusionInDoubleDual ℝ E (tests x)
+  have value (x y : X) : observe x (underlying (code y)) = min 1 (dist y x) := sample x y
   refine ⟨isInducing_iff_nhds.mpr (fun x => le_antisymm
     (map_le_iff_le_comap.mp (regular.tendsto x)) ?_),?_⟩
   · intro U near
@@ -91,7 +97,10 @@ theorem problem_13_4_202 (X : Type u) [MetricSpace X] :
     have hit : observe x (underlying (code x)) < min 1 r := by
       rw [value,dist_self,min_eq_right zero_le_one]
       exact lt_min zero_lt_one positive
-    refine ⟨_,((weakCoordinate (observe x)).continuousAt (gt_mem_nhds hit)),fun y small => ?_⟩
+    have window : {v : WeakSpace ℝ (StrongDual ℝ E) | observe x (underlying v) < min 1 r}
+        ∈ 𝓝 (code x) :=
+      (weakCoordinate (observe x)).continuousAt.preimage_mem_nhds (gt_mem_nhds hit)
+    refine ⟨_,window,fun y small => ?_⟩
     change observe x (underlying (code y)) < min 1 r at small
     rw [value] at small
     exact inside ((min_lt_iff.mp small).resolve_left (not_lt.mpr (min_le_left _ _)) |>.trans_le
@@ -101,6 +110,10 @@ theorem problem_13_4_202 (X : Type u) [MetricSpace X] :
     rw [value,value,dist_self,min_eq_right zero_le_one] at equal
     by_contra different
     exact (lt_min zero_lt_one (dist_pos.mpr (Ne.symm different))).ne equal
+
+theorem problem_13_4_202 (X : Type u) [MetricSpace X] :
+    IsEmbedding (fun x : X => weakOnStrongDual (slopeSpace X) (pointForm x)) :=
+  weakFormEmbedding (E := ↥(slopeSpace X)) pointForm distanceTest pointFormBound (fun _ _ => rfl)
 abbrev MetricSpaceEmbedsInWeakDualOfSlopeSpace := @problem_13_4_202 -- 318:59-62 | Bounded vertex and slope data make point evaluations norm continuous; truncated distance tests recover the metric topology even for weak dual convergence. | BoundedContinuousFunction.evalCLM,NormedSpace.inclusionInDoubleDual
 
 end Wilansky.TopologyForAnalysis.Chapter13

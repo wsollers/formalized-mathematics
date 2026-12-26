@@ -19,23 +19,33 @@ abbrev ClosedOrdinalInterval := p339_l32 -- 339:32-35 | The order interval inclu
 
 local notation "W" => CountableOrdinals
 local notation "W₊" => ClosedOrdinalInterval
-def endpoint : W₊ := ⟨ω₁,le_rfl⟩
-def includeOrdinal (x : W) : W₊ := ⟨x.val,x.property.le⟩
+def endpoint : W₊ := ⟨ω₁,mem_Iic.mpr le_rfl⟩
+def includeOrdinal (x : W) : W₊ := ⟨x.val,mem_Iic.mpr (mem_Iio.mp x.property).le⟩
 def ordinalZero : W := ⟨0,(Cardinal.isSuccLimit_omega 1).pos⟩
 def nextOrdinal (x : W) : W := ⟨succ x.val,(Cardinal.isSuccLimit_omega 1).succ_lt x.property⟩
-theorem belowNext (x : W) : x < nextOrdinal x := lt_succ _
-theorem p339_l34 (x : W) : IsLeast (Ioi (includeOrdinal x)) (includeOrdinal (nextOrdinal x)) :=
-  ⟨belowNext x,fun y greater => succ_le_of_lt (show x.val < y.val from greater)⟩
+theorem belowNext (x : W) : x < nextOrdinal x := by
+  change x.val < succ x.val
+  exact lt_succ _
+theorem p339_l34 (x : W) : IsLeast (Ioi (includeOrdinal x)) (includeOrdinal (nextOrdinal x)) := by
+  constructor
+  · change x.val < succ x.val
+    exact lt_succ _
+  intro y greater
+  change x.val < y.val at greater
+  change succ x.val ≤ y.val
+  exact succ_le_of_lt greater
 abbrev OrdinalNextIsFirstLarger := p339_l34 -- 339:34-35 | The ordinal successor is the first point above a countable ordinal.
 theorem includeOrdinalEmbedding : IsEmbedding includeOrdinal :=
-  IsEmbedding.subtypeVal.codRestrict _ (fun x => x.property.le)
+  (IsEmbedding.subtypeVal (p := fun a => a ∈ Iio (ω₁ : Ordinal.{0}))).codRestrict (Iic ω₁)
+    (fun x : W => mem_Iic.mpr (mem_Iio.mp x.property).le)
 theorem includeOrdinalRange : range includeOrdinal = {endpoint}ᶜ := by
   ext y
   constructor
   · rintro ⟨x,rfl⟩ same
-    exact x.property.ne (congrArg Subtype.val (show includeOrdinal x = endpoint from same))
+    exact (mem_Iio.mp x.property).ne (congrArg Subtype.val (show includeOrdinal x = endpoint from same))
   intro miss
-  exact ⟨⟨y.val,lt_of_le_of_ne y.property fun eq => miss (Subtype.ext eq)⟩,Subtype.ext rfl⟩
+  have below : y.val < ω₁ := lt_of_le_of_ne (mem_Iic.mp y.property) fun eq => miss (Subtype.ext eq)
+  exact ⟨⟨y.val,mem_Iio.mpr below⟩,Subtype.ext rfl⟩
 
 theorem compactOrdinalSegment (a : Ordinal.{0}) : IsCompact (Iic a) := by
   have bounded : Iic a = Icc ⊥ a := by
@@ -57,7 +67,11 @@ theorem problem_14_5_105 {K : Set W} (compact : IsCompact K) : ∃ a, K ⊆ Iic 
   exact ⟨a,greatest⟩
 abbrev CompactOrdinalSetsBounded := @problem_14_5_105 -- 342:18-20 | Use the maximum of a nonempty compact ordered subset. | IsCompact.exists_isGreatest
 theorem p339_l50 : LocallyCompactSpace W ∧ T2Space W ∧ ¬ CompactSpace W := by
-  refine ⟨isOpen_Iio.locallyCompactSpace,inferInstance,fun compact => ?_⟩
+  have opened : IsOpen (range includeOrdinal) := by
+    rw [includeOrdinalRange]
+    exact isOpen_compl_singleton
+  refine ⟨includeOrdinalEmbedding.toHomeomorph.locallyCompactSpace_iff.mpr
+    opened.locallyCompactSpace,inferInstance,fun compact => ?_⟩
   obtain ⟨a,upper⟩ := problem_14_5_105 (isCompact_univ (X := W))
   exact (belowNext a).not_ge (upper (mem_univ _))
 abbrev OpenOrdinalLocallyCompactNotCompact := p339_l50 -- 339:50-340:4 | The open initial interval has no maximum and is locally compact.
@@ -91,7 +105,8 @@ abbrev IncreasingCountableOrdinalsConverge := problem_14_5_8_a -- 341:43-44 | In
 theorem problem_14_5_8_b (terms : ℕ → W₊) (increasing : Monotone terms) :
     ∃ a, Tendsto terms atTop (𝓝 a) := by
   let values := fun n => (terms n).val
-  refine ⟨⟨⨆ n, values n,ciSup_le fun n => (terms n).property⟩,tendsto_atTop_isLUB increasing ⟨?_,?_⟩⟩
+  have upperBound : (⨆ n, values n) ≤ ω₁ := ciSup_le fun n => mem_Iic.mp (terms n).property
+  refine ⟨⟨⨆ n, values n,mem_Iic.mpr upperBound⟩,tendsto_atTop_isLUB increasing ⟨?_,?_⟩⟩
   · rintro _ ⟨n,rfl⟩
     exact le_ciSup (Ordinal.bddAbove_range values) n
   intro upper bounds
@@ -114,7 +129,7 @@ abbrev NontrivialOrdinalSequenceLimits := problem_14_5_8_c -- 341:43-44 | The fi
 private theorem sequentialWellOrder {A : Type*} [LinearOrder A] [WellFoundedLT A]
     [TopologicalSpace A] (limits : ∀ terms : ℕ → A, Monotone terms → ∃ a, Tendsto terms atTop (𝓝 a)) :
     SeqCompactSpace A := by
-  apply isSeqCompact_iff_seqCompactSpace.mp
+  apply isSeqCompact_univ_iff.mp
   intro terms _
   obtain ⟨indices,increasing⟩ := wellQuasiOrdered_le.exists_monotone_subseq terms
   obtain ⟨a,limit⟩ := limits (terms ∘ indices) (fun i j le => increasing i j le)
@@ -177,8 +192,11 @@ theorem problem_14_5_5 : ¬ FirstCountableTopology W₊ := by
   choose values agrees using hits
   obtain ⟨a,upper,_⟩ := lemma_14_5_1 values
   have bound : endpoint ≤ includeOrdinal a := le_of_tendsto limit (Eventually.of_forall fun n => by
-    rw [← agrees n]; exact upper (mem_range_self n))
-  exact a.property.not_ge bound
+    rw [← agrees n]
+    change values n ≤ a
+    exact upper (mem_range_self n))
+  change ω₁ ≤ a.val at bound
+  exact (mem_Iio.mp a.property).not_ge bound
 abbrev EndpointObstructsFirstCountability := problem_14_5_5 -- 341:37 | No sequence from below can approach the endpoint.
 
 theorem problem_14_5_6 : FirstCountableTopology W := by
@@ -188,7 +206,7 @@ theorem problem_14_5_6 : FirstCountableTopology W := by
     rw [Cardinal.countable_iff_lt_aleph_one,Cardinal.mk_Iio_ordinal,Cardinal.lift_lt_aleph_one]
     exact Cardinal.lt_omega_iff_card_lt.mp (nextOrdinal x).property
   letI := countable.to_subtype
-  let y : Iio (succ x.val) := ⟨x.val,lt_succ _⟩
+  let y : Iio (succ x.val) := ⟨x.val,mem_Iio.mpr (lt_succ x.val)⟩
   have neighborhood : (𝓝 x.val).IsCountablyGenerated := by
     have eq := isOpen_Iio.isOpenEmbedding_subtypeVal.map_nhds_eq y
     change map Subtype.val (𝓝 y) = 𝓝 x.val at eq

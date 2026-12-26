@@ -54,7 +54,7 @@ abbrev MetrizableFineUniformityForcesCompactness := @problem_14_4_102 -- 338:47-
 
 theorem problem_14_4_103 : 𝓤 ℕ = DiagonalFilter ℕ ∧ ¬ CompactSpace ℕ := by
   refine ⟨le_antisymm ?_ nhdsSet_diagonal_le_uniformity,fun compact =>
-    infinite_univ isCompact_univ.finite_of_discrete⟩
+    infinite_univ (isCompact_univ (X := ℕ)).finite_of_discrete⟩
   intro U near
   have diagonalNear : diagonal ℕ ∈ 𝓤 ℕ := Chapter13.problem_13_2_101_b.2.1
   exact mem_of_superset diagonalNear (subset_of_mem_nhdsSet near)
@@ -75,7 +75,7 @@ theorem problem_14_4_108 [TopologicalSpace X] [UniformSpace Y] (read : F → X �
   apply problem_13_2_102
   intro f S test G near
   obtain ⟨U,opened,inside,smaller⟩ := mem_nhdsSet_iff_exists.mp near
-  refine ⟨(read f '' S ×ˢ Uᶜ)ᶜ,?_,?_⟩
+  refine ⟨((read f '' S) ×ˢ Uᶜ)ᶜ,?_,?_⟩
   · rw [fine]
     apply ((closedMaps f S (closedTests S test)).prod opened.isClosed_compl).isOpen_compl.mem_nhdsSet.mpr
     rintro ⟨a,b⟩ (same : a = b) pair

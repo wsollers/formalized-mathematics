@@ -15,10 +15,10 @@ def p341_l12 (A : Type) [LinearOrder A] [WellFoundedLT A] [Uncountable A]
   have large : (ω₁ : Ordinal.{0}) ≤ Ordinal.type r := by
     rw [← not_lt,Cardinal.lt_omega_iff_card_lt,card_type]
     exact not_lt.mpr (Cardinal.aleph_one_le_iff.mpr Cardinal.aleph0_lt_mk)
-  let rank : A → W := fun x => ⟨typein r x,bounded x⟩
+  let rank : A → W := fun x => ⟨typein r x,mem_Iio.mpr (bounded x)⟩
   have onto : Function.Surjective rank := by
     intro a
-    obtain ⟨x,hit⟩ := typein_surj r (a.property.trans_le large)
+    obtain ⟨x,hit⟩ := typein_surj r ((mem_Iio.mp a.property).trans_le large)
     exact ⟨x,Subtype.ext hit⟩
   refine ⟨Equiv.ofBijective rank ⟨fun x y same => typein_injective r
     (congrArg Subtype.val same),onto⟩,?_⟩
@@ -103,10 +103,15 @@ theorem problem_14_5_102 {a b : W₊} (least : IsLUB (Iio a) b) :
   rcases below.eq_or_lt with same | strict
   · exact Or.inl same
   right
-  have bound : succ b.val ≤ a.val := succ_le_of_lt strict
+  have bound : succ b.val ≤ a.val := succ_le_of_lt (show b.val < a.val from strict)
   refine bound.eq_or_lt.resolve_right fun gap => ?_
-  let c : W₊ := ⟨succ b.val,bound.trans a.property⟩
-  exact (show b < c from lt_succ _).not_ge (least.1 (show c ∈ Iio a from gap))
+  let c : W₊ := ⟨succ b.val,mem_Iic.mpr (bound.trans (mem_Iic.mp a.property))⟩
+  have between : c ∈ Iio a := by
+    change succ b.val < a.val
+    exact gap
+  have impossible := least.1 between
+  change succ b.val ≤ b.val at impossible
+  exact (lt_succ b.val).not_ge impossible
 abbrev PredecessorSupremumDichotomy := @problem_14_5_102 -- 342:6-9 | A gap after the supremum can only be a single successor step.
 theorem problem_14_5_103_counterexample :
     ∃ a : W₊, IsOpen ({a} : Set W₊) ∧ ¬ ∃ b : W₊, succ b.val = a.val := by
@@ -129,7 +134,7 @@ theorem problem_14_5_103_corrected (a : W₊) :
     rcases ambient with first | successor
     · exact Or.inl (first bot_le |>.antisymm bot_le)
     obtain ⟨b,_,eq⟩ := not_isSuccPrelimit_iff_succ_eq.mp successor
-    exact Or.inr ⟨⟨b,((le_succ b).trans eq.le).trans a.property⟩,eq⟩
+    exact Or.inr ⟨⟨b,mem_Iic.mpr (((le_succ b).trans eq.le).trans (mem_Iic.mp a.property))⟩,eq⟩
   intro cases
   have opened : IsOpen ({a.val} : Set Ordinal) := by
     apply Ordinal.isOpen_singleton_iff.mpr
