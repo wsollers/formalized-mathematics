@@ -68,7 +68,8 @@ theorem theorem_7_3_4 {f : X → Y} (onto : Function.Surjective f) (ultra : Ultr
   ext S
   constructor
   · rintro ⟨A, member, rfl⟩
-    exact mem_of_superset (show A ∈ (ultra : Filter X) from member) (subset_preimage_image _ _)
+    change f ⁻¹' (f '' A) ∈ (ultra : Filter X)
+    exact mem_of_superset member (subset_preimage_image f A)
   · exact fun member => ⟨f ⁻¹' S, member, image_preimage_eq S onto⟩
 abbrev OntoDirectImagesAreUltrafilter := @theorem_7_3_4
 
@@ -79,7 +80,7 @@ abbrev UltrafilterClusterIsLimit := @theorem_7_3_5
 
 theorem theorem_7_3_6 [TopologicalSpace X] :
     CompactSpace X ↔ ∀ ultra : Ultrafilter X, ∃ x, (ultra : Filter X) ≤ 𝓝 x := by
-  rw [← isCompact_univ_iff, isCompact_iff_ultrafilter_le_nhds']
+  rw [← isCompact_univ_iff, isCompact_iff_ultrafilter_le_nhds]
   simp
 abbrev CompactByUltrafilters := @theorem_7_3_6
 
