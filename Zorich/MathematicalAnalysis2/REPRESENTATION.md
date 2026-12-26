@@ -2800,3 +2800,15 @@ vector h on all of X. The base point x is fixed. Existence of the
 differential at x provides symmetry by Proposition 1. The linear
 operator on the right has one free slot, including at order one
 where no arguments are fixed.
+
+PDF 102:31–39. A list records the indices in their printed order,
+with repetitions allowed. The empty list gives the mapping (10.58).
+Each index prepended to the list differentiates the previous mapping
+along the indicated factor. The resulting linear map takes an argument
+from that factor and returns a value in the preceding operator space.
+This keeps the different factors of a product distinct.
+
+The domain at each stage is where the selected slice has a derivative.
+Its base point belongs to the previous domain because the slice passes
+through it. The representative outside the domain has no role in the
+definition of the next partial.

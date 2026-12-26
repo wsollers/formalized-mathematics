@@ -264,3 +264,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.HigherPartialCoordinates
 import Zorich.MathematicalAnalysis2.Chapter10.RepeatedDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.SymmetricMultilinearPower
 import Zorich.MathematicalAnalysis2.Chapter10.DerivativeOfRepeatedDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.HigherProductPartials
