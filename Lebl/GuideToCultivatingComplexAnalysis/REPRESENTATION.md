@@ -356,7 +356,9 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   endpoint derivatives. The limit is a continuous map on that subtype.
   The local function `rationalPeak` takes the natural index and a point
   of [−1, 1]. Exercise 6.1.10 uses its values at positive indices.
-  The phase arguments still use
+  For Exercise 6.1.13(a), `rotatingWave` takes a real phase
+  and an argument in [0, 1]. The sequence uses the positive integers
+  as phases. The hint and part (b) still use
   `Lebl.BasicAnalysis2.Chapter11`.
   Positive indices use `n+1` or a strictly increasing selection of positive
   frequencies; the sine obstruction even permits an initial zero frequency.

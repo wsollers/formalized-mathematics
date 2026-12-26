@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Ascoli
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Rotations
 import Lebl.BasicAnalysis2.Chapter11.FourierExercises
 import Mathlib.Analysis.Fourier.RiemannLebesgueLemma
 
@@ -194,12 +195,6 @@ theorem exercise_6_1_13_hint :
   obtain ⟨s,_,h,l⟩ := selectAngle δ
   exact mem_closure_of_tendsto l (Eventually.of_forall fun i => ⟨s i,h i,rfl⟩)
 abbrev IntegerAngleSelection := exercise_6_1_13_hint
-
-theorem exercise_6_1_13_a : UniformEquicontinuous (fun n : ℕ => rotating (n+1:ℕ)) ∧
-    JointBound (fun n : ℕ => rotating (n+1:ℕ)) := by
-  obtain ⟨e,⟨M,m⟩,_⟩ := exercise_11_6_10 0
-  exact ⟨e.comp fun n => n+1,M,fun n => m (n+1)⟩
-abbrev RotatingWaveBounds := exercise_6_1_13_a
 
 theorem exercise_6_1_13_b (δ : ℝ) :
     ∃ s : ℕ → ℕ, StrictMono s ∧ (∀ i, 0 < s i) ∧

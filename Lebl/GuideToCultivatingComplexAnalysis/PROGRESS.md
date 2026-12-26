@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 259 modules and the book aggregate is
+The build target for all 260 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -313,6 +313,11 @@ of t/(1 + t²) by 1/2 using (|t| − 1)² ≥ 0. At fixed x ≠ 0, divide
 the numerator and denominator by (n + 1)² to get the pointwise limit.
 The value at 0 is always 0. At 1/(n + 1) the value stays at 1/2,
 excluding uniform convergence and equicontinuity at 0.
+
+The supplied solution of Exercise 6.1.13(a) factors the wave into
+the continuous function t ↦ exp(2πit) on [0, 1] and the constant
+phase exp(in). The second factor has norm one. It preserves distances,
+so the radius for the first factor works for all n.
 
 Remark 6.3.2 (`remark_6_3_2`) mentions the Schwarz–Christoffel formula
 without a proof. The supplied argument starts with the normalized
