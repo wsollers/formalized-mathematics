@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.TrigonometricRealParts
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! PDF 103. Use coefficients indexed by every degree, including
 zero coefficients of the opposite parity, in order to apply Chapter 4

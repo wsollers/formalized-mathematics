@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.ComplexExponential
+import Tao.Analysis2.Chapter04.ExponentialSeries
 import Tao.Analysis2.Chapter04.LogarithmPowerSeries
 
 /-! PDF 101. For a nonzero center a the standard logarithm series has

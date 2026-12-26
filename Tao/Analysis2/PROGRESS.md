@@ -575,6 +575,11 @@ both components to this series yields the ordered complex sum
 (`p100_l53_inside`). Beyond the radius, convergence would bound
 the terms. A geometric comparison at an intermediate distance
 then contradicts Theorem 4.1.6(a) (`p100_l53_outside`).
+For Exercise 4.6.12, an upper ratio limit below one yields a
+geometric bound on a tail. A lower ratio limit above one gives
+a positive lower bound on all later moduli, ruling out convergence
+of both the complex series and the series of moduli
+(`exercise_4_6_12_ratio`).
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann

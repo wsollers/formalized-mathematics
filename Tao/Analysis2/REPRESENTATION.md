@@ -1661,8 +1661,19 @@ the real series with coefficients ‖cₙ‖ has terms
 ‖cₙ‖ rⁿ = ‖cₙ‖ dⁿ (r/d)ⁿ ≤ M (r/d)ⁿ. Since 0 ≤ r/d < 1,
 geometric comparison gives convergence, contradicting Theorem 4.1.6(a).
 
-The complex ratio test uses the strict upper and lower
-ratio criteria from Volume I applied to the moduli.
+For the ratio test assume each uₙ is nonzero. The modulus of
+uₙ₊₁/uₙ is ‖uₙ₊₁‖/‖uₙ‖. Take the upper and lower limits of
+these ratios using suprema and infima on closed tails, allowing
+infinite values. If the upper limit is below one, choose q
+strictly between it and one. On a tail starting at N the ratios
+are below q, so induction gives ‖uₙ₊ₖ‖ ≤ ‖uₙ‖ qᵏ for n = N.
+Geometric comparison gives absolute convergence, and summing
+the real and imaginary parts gives ordered convergence.
+
+If the lower limit exceeds one, all sufficiently late ratios
+exceed one. The moduli increase from a positive value on that
+tail. They cannot approach zero, as either kind of convergence
+would require.
 
 After absolute convergence has been proved, a diagonal product of sums
 and the complex binomial identity yield the exponential addition law.

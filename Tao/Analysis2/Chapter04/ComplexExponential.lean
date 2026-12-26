@@ -12,7 +12,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Complex Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Complex Filter Topology
 open scoped ComplexConjugate ENNReal
 
 def complexExpTerm (z : ℂ) (n : ℕ) := z^n / (n.factorial : ℂ)
@@ -33,7 +33,7 @@ theorem exercise_4_6_12_absolute (z : ℂ) : Summable (fun n => ‖complexExpTer
   have ht : complexRatios (complexExpTerm z) = absoluteRatios (expTerms ‖z‖) := by
     funext n
     simp only [complexRatios, norm_div, absoluteRatios, ← complexExpNorm, abs_norm]
-  have hu := ((EqualEnvelopes ..).mp (exercise_4_5_1_ratio (p099_l17 hz).1.ne')).1
+  have hu := rootUpperLimitOfTendsto (exercise_4_5_1_ratio (p099_l17 hz).1.ne')
   have hn (n : ℕ) : complexExpTerm z n ≠ 0 :=
     div_ne_zero (pow_ne_zero _ hz) (by exact_mod_cast (Nat.factorial_pos n).ne')
   exact ((exercise_4_6_12_ratio hn).1 (by rw [ht,hu]; norm_num)).1
