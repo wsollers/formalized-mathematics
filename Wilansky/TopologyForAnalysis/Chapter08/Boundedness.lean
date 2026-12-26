@@ -48,7 +48,7 @@ theorem problem_8_3_115 [T35Space X] : Pseudocompact X ↔
     by_contra outside
     obtain ⟨F,root,nowhere⟩ := remainderZero outside
     let f : C(X,ℝ) := ⟨F ∘ eta,F.continuous.comp etaContinuous⟩
-    have sub : range f ⊆ range F := range_comp_subset_range _ _
+    have sub : range f ⊆ range F := range_comp_subset_range eta F
     exact noNewZeros f ⟨(compactBounds F).1.mono sub,(compactBounds F).2.mono sub⟩
       nowhere F rfl z root
 abbrev PseudocompactIffNoNewZeros := @problem_8_3_115

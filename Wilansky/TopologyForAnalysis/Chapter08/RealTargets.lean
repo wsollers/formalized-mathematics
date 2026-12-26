@@ -9,7 +9,7 @@ variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {e 
 def p182_l21 (e : X → Y) :=
   ∀ (K : Type w) [TopologicalSpace K] [T35Space K], Realcompact K →
     ∀ f : C(X,K), ∃ F : C(Y,K), F ∘ e = f
-abbrev RKEmbedded := @p182_l21
+abbrev RKEmbedded := @p182_l21.{u,v,w}
 
 theorem p182_l23 (targets : RKEmbedded.{u,v,0} e) : CEmbedded e :=
   targets ℝ problem_8_6_2

@@ -16,7 +16,7 @@ def p175_l16 (e : S → X) := ∀ f : C(S,ℝ), ∃ F : C(X,ℝ), F ∘ e = f
 abbrev CEmbedded := @p175_l16
 def p175_l44 (e : S → X) := ∀ (K : Type w) [TopologicalSpace K] [CompactSpace K] [T2Space K]
   (f : C(S,K)), ∃ F : C(X,K), F ∘ e = f
-abbrev KEmbedded := @p175_l44
+abbrev KEmbedded := @p175_l44.{u,v,w}
 
 theorem example_8_5_2_a (real : CEmbedded e) : CStarEmbedded e := fun f _ => real f
 abbrev RealExtensionImpliesBoundedExtension := @example_8_5_2_a
@@ -65,8 +65,9 @@ theorem theorem_8_5_1 [T35Space X] (embedding : IsEmbedding e)
   have regular : Continuous assemble := continuous_pi fun test => (extend test).continuous
   have equality (s : S) : assemble (e s) = Evaluate (f s) :=
     funext fun test => congrFun (agrees test) s
+  have closed : IsClosed (EvaluationImage K) := (isCompact_range evaluationContinuous).isClosed
   have inside (x : X) : assemble x ∈ EvaluationImage K :=
-    dense.induction_on x ((isCompact_range evaluationContinuous).isClosed.preimage regular)
+    dense.induction_on x (closed.preimage regular)
       (fun s => ⟨f s,(equality s).symm⟩)
   let change := (theorem_8_2_1 (X := K)).toHomeomorph
   refine ⟨⟨fun x => change.symm ⟨assemble x,inside x⟩,
@@ -98,7 +99,7 @@ theorem intermediateExtension [T35Space S] {D : Set (Beta S)} (inside : range et
     CStarEmbedded (Subtype.val : D → Beta S) := by
   intro f bounded
   let g : C(S,ℝ) := ⟨f ∘ liftTo inside,f.continuous.comp (etaContinuous.subtype_mk _)⟩
-  have sub : range g ⊆ range f := range_comp_subset_range _ _
+  have sub : range g ⊆ range f := range_comp_subset_range (liftTo inside) f
   obtain ⟨F,agrees⟩ := problem_8_3_1 g ⟨bounded.1.mono sub,bounded.2.mono sub⟩
   exact ⟨F,(liftDense inside etaDense).equalizer (F.continuous.comp continuous_subtype_val)
     f.continuous agrees⟩

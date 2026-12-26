@@ -82,7 +82,7 @@ theorem problem_8_1_121_counterexample [T1Space X] [Infinite X] [CompactSpace X]
   obtain ⟨one,_,embedding,dense⟩ := cofiniteExtensionFacts (X := X)
   letI : TopologicalSpace (Option X) := cofiniteExtension X
   let P := ({none}ᶜ : Set (Option X))
-  have equality : range (some : X → Option X) = P := by
+  have equality : range (Option.some : X → Option X) = P := by
     ext z; cases z <;> simp [P]
   haveI : CompactSpace P := isCompact_iff_compactSpace.mp
     (equality ▸ isCompact_range embedding.continuous)
@@ -137,15 +137,16 @@ abbrev CompactOpenSingletonInConnectedExtension := problem_8_1_127_counterexampl
 theorem problem_8_1_130_counterexample :
     letI : TopologicalSpace ℕ := commonPoint
     Hemicompact ℕ ∧ ¬ IsCompact (closure ({0} : Set ℕ)) ∧
-      ¬ ∃ u : ℕ → ↥({0} : Set ℕ), Tendsto (fun n => (↑(u n) : OnePoint _)) atTop (𝓝 ∞) := by
+      ¬ ∃ u : ℕ → ↥({0} : Set ℕ), Tendsto (fun n => OnePoint.some (u n)) atTop (𝓝 ∞) := by
   letI : TopologicalSpace ℕ := commonPoint
   obtain ⟨noncompact,hemi,dense⟩ := commonPointFacts
   refine ⟨hemi,by rw [dense.closure_eq,isCompact_univ_iff]; exact not_compactSpace_iff.mpr noncompact,?_⟩
   rintro ⟨u,limit⟩
   have opened := (theorem_8_1_1 (X := ↥({0} : Set ℕ))).2.2.1
     (isCompact_iff_compactSpace.mp isCompact_singleton)
-  obtain ⟨n,equal⟩ := (limit.eventually (opened.mem_nhds rfl)).exists
-  exact coe_ne_infty _ equal
+  obtain ⟨n,equal⟩ := (limit.eventually (eventually_mem_set.2
+    (opened.mem_nhds (x := ∞) rfl))).exists
+  exact coe_ne_infty (u n) equal
 abbrev AmbientEscapeCanFailInsideSubspace := problem_8_1_130_counterexample
 
 end Wilansky.TopologyForAnalysis.Chapter08

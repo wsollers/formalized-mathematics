@@ -93,9 +93,12 @@ private def barrier (U : Set X) (x : X) : ℝ :=
 
 private theorem barrierContinuous (U : Set X) : Continuous (barrier U) := by
   classical
+  change Continuous (fun x => barrier U x)
   by_cases inhabited : Uᶜ.Nonempty
-  · simpa [barrier, inhabited] using Metric.continuous_infDist_pt Uᶜ
-  · simp [barrier, inhabited, continuous_const]
+  · simp only [barrier, dif_pos inhabited]
+    exact Metric.continuous_infDist_pt Uᶜ
+  · simp only [barrier, dif_neg inhabited]
+    exact continuous_const
 
 private theorem barrierTest {U : Set X} (opened : IsOpen U) (x : X) : barrier U x ≠ 0 ↔ x ∈ U := by
   classical

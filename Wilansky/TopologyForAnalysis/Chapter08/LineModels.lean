@@ -45,8 +45,8 @@ def segmentIn : interiorSegment → unitInterval := inclusion Ioo_subset_Icc_sel
 def circleIn := wrap ∘ segmentIn
 
 theorem example_8_4_1_interval : HausdorffCompactification segmentIn :=
-  ⟨⟨inferInstance,IsEmbedding.inclusion _,
-    (denseRange_inclusion_iff _).mpr (closure_Ioo zero_ne_one).ge⟩,inferInstance⟩
+  ⟨⟨inferInstance,IsEmbedding.inclusion Ioo_subset_Icc_self,
+    (denseRange_inclusion_iff Ioo_subset_Icc_self).mpr (closure_Ioo zero_ne_one).ge⟩,inferInstance⟩
 abbrev ClosedSegmentCompactifiesInterior := example_8_4_1_interval
 
 theorem example_8_4_1_circle : HausdorffCompactification circleIn ∧

@@ -9,8 +9,9 @@ abbrev closedDisk := closedBall (0 : ℂ) 1
 def diskInclusion : openDisk → closedDisk := Set.inclusion ball_subset_closedBall
 
 theorem problem_8_4_2_disk : HausdorffCompactification diskInclusion := by
+  have inside : openDisk ⊆ closedDisk := ball_subset_closedBall
   refine ⟨⟨isCompact_iff_compactSpace.mp (isCompact_closedBall _ _),
-    IsEmbedding.subtypeVal.codRestrict _ _,(denseRange_inclusion_iff _).mpr ?_⟩,inferInstance⟩
+    IsEmbedding.inclusion inside,(denseRange_inclusion_iff inside).mpr ?_⟩,inferInstance⟩
   exact (closure_ball _ one_ne_zero).ge
 abbrev OpenDiskDenseInClosedDisk := problem_8_4_2_disk
 
@@ -23,7 +24,9 @@ theorem problem_8_4_2 :
   have boundary (p : closedDisk) (unit : ‖p.val‖ = 1) : p ∉ range diskInclusion := by
     rintro ⟨x,rfl⟩
     change ‖x.val‖ = 1 at unit
-    exact (show ‖x.val‖ < 1 by simpa [openDisk] using x.property).ne unit
+    have inside : dist x.val 0 < 1 := x.property
+    rw [dist_zero_right] at inside
+    exact inside.ne unit
   have missing := boundary east (by simp [east])
   haveI : NoncompactSpace (↥openDisk) := not_compactSpace_iff.mp fun compact =>
     missing ((isCompact_range problem_8_4_2_disk.1.2.1.continuous).isClosed.closure_subset

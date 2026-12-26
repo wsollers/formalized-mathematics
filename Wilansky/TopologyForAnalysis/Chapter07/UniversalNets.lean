@@ -63,7 +63,7 @@ theorem problem_7_3_210 (net : D → X) :
       (subnet : I → X), Subnet net subnet ∧ UniversalNet subnet := by
   let ultra := Ultrafilter.of (map net atTop)
   obtain ⟨I, order, directed, inhabited, subnet, sub, same⟩ :=
-    problem_7_3_209 (F := ultra) (Ultrafilter.of_le (map net atTop))
+    problem_7_3_209 (net := net) (F := (ultra : Filter X)) (Ultrafilter.of_le (map net atTop))
   exact ⟨I, order, directed, inhabited, subnet, sub, problem_7_3_206.2 ⟨ultra, same.symm⟩⟩
 abbrev UniversalSubnetExists := @problem_7_3_210
 

@@ -176,9 +176,10 @@ theorem problem_13_2_106 : ¬ ContinuousSMul ℝ (ℝ →ᵤ ℝ) := by
   rw [zero_smul] at limit
   apply problem_13_2_106_limit
   convert UniformFun.tendsto_iff_tendstoUniformly.mp limit using 1
-  funext n x
-  change x / _ = (1 / _) * x
-  ring
+  · funext n x
+    change x / _ = (1 / _) * x
+    ring
+  · rfl
 abbrev UniformTopologyFailsVectorScaling := problem_13_2_106 -- 307:29-31 | The whole function space does not have continuous real scalar multiplication in the uniform topology.
 
 end Wilansky.TopologyForAnalysis.Chapter13

@@ -28,8 +28,8 @@ theorem problem_8_5_4 :
     ¬ CStarEmbedded (Set.inclusion (Ioc_subset_Icc_self : Ioc (0 : ℝ) 1 ⊆ Icc 0 1)) := by
   let e := Set.inclusion (Ioc_subset_Icc_self : Ioc (0 : ℝ) 1 ⊆ Icc 0 1)
   have compactification : HausdorffCompactification e :=
-    ⟨⟨inferInstance,IsEmbedding.subtypeVal.codRestrict _ _,
-      (denseRange_inclusion_iff _).mpr (closure_Ioc zero_ne_one).ge⟩,inferInstance⟩
+    ⟨⟨inferInstance,IsEmbedding.inclusion Ioc_subset_Icc_self,
+      (denseRange_inclusion_iff Ioc_subset_Icc_self).mpr (closure_Ioc zero_ne_one).ge⟩,inferInstance⟩
   intro bounded
   obtain ⟨h,agrees⟩ := theorem_8_5_2 compactification bounded
   have outside : h 0 ∉ range eta := by
