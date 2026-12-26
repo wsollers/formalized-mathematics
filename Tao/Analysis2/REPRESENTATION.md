@@ -1581,8 +1581,16 @@ second gives a continuous function (x,y) ↦ y log x on the product.
 By Theorem 4.5.2(c) the exponential is continuous, so composing
 gives joint continuity of x^y = exp(y log x).
 
-The optional proof uses the two fixed-variable continuity statements
-and squeezing.
+The optional proof avoids logarithms. For c > 1 choose a natural n > 0
+so c^n exceeds both a and 1/a. For |nt| ≤ 1, monotonicity in the
+exponent bounds (a^t)^n by max(a,1/a), so a^t < c. Applying the same
+estimate to −t yields the lower bound and proves a^t → 1 as t → 0.
+
+Now let (x,y) tend to (a,b), where a > 0, and choose an integer
+m > |b|. Eventually x > 0 and |y| < m. The factor (x/a)^y lies
+between (x/a)^m and its reciprocal, both tending to 1. The other
+factor a^(y−b) tends to 1 by the preceding estimate. Multiplication
+by a^b gives x^y → a^b.
 
 ## §4.6 Complex pairs and limits
 

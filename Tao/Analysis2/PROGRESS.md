@@ -549,6 +549,9 @@ log 2. Removing the zero constant term yields the ordered series
 1 − 1/2 + 1/3 − ⋯ (`example_4_5_7`).
 The first proof of Exercise 4.5.10 composes the continuous product
 y log x on the full product domain with exp (`exercise_4_5_10`).
+The optional proof uses only exponent laws and estimates by integer
+powers. At (a,b) it controls (x/a)^y and a^(y−b) separately
+(`exercise_4_5_10_challenge`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.
