@@ -2650,3 +2650,10 @@ the first derivative on its domain of existence. The uniqueness in
 Separating the two entries by Proposition 4 of §10.2 leaves an operator
 after the first evaluation and a vector in Y after the second. This
 uses the printed order throughout, without any appeal to symmetry.
+
+PDF 99:20–29. Existence of the second differential puts the point
+in the interior of the domain of the first derivative. Restricting
+to that open set preserves the expansion and the remainder estimate,
+so uniqueness gives the same tangent operator. Apply (10.62) there
+to obtain the operator-valued limit along the first direction.
+Formula (10.65) evaluates this operator on the second vector.

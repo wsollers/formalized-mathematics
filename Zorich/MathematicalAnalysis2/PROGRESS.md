@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through (10.65)
-(printed pp. 1–82, PDF 18:1–99:19). The next passage begins at PDF 99:20.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through (10.66)
+(printed pp. 1–82, PDF 18:1–99:29). The next passage begins at PDF 99:30.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -47,8 +47,8 @@ Unreviewed material is outside the current counts.
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
-| §10.5.2 Derivative with respect to a vector through (10.65) | 98–99 | 7 | 0 | 0 | 7 |
-| Cumulative | 18–99 | 836 | 23 | 40 | 899 |
+| §10.5.2 Derivative with respect to a vector through (10.66) | 98–99 | 8 | 0 | 0 | 8 |
+| Cumulative | 18–99 | 837 | 23 | 40 | 900 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1028,6 +1028,10 @@ starts the computation of higher differential values in §10.5.2
 [SecondDifferentialValue](Chapter10/SecondDifferentialValue.lean)
 checks the two-vector evaluation (10.65) in §10.5.2 against the
 multilinear form constructed in §10.5.1.
+
+[DirectionalFirstDifferential](Chapter10/DirectionalFirstDifferential.lean)
+derives (10.66) in §10.5.2 from the directional limit of the
+operator-valued first derivative.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
