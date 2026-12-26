@@ -101,6 +101,7 @@ abbrev forwardUniformity := UniformSpace.comap asMap inferInstance
 abbrev reverseUniformity := UniformSpace.comap (fun g : IntervalGroup => asMap g⁻¹) inferInstance
 
 theorem example_12_2_3_right : ¬ @CompleteSpace IntervalGroup forwardUniformity := by
+  letI : UniformSpace IntervalGroup := forwardUniformity
   have induced : @IsUniformInducing IntervalGroup IntervalMaps forwardUniformity _ asMap := ⟨rfl⟩
   intro complete
   have closed := ((completeSpace_iff_isComplete_range induced).mp complete).isClosed
@@ -123,13 +124,15 @@ theorem problem_12_2_4_converse :
   refine ⟨example_12_2_3_both,fun complete => example_12_2_3_right ?_⟩
   have inducing : @IsUniformInducing IntervalGroup IntervalGroup
       forwardUniformity reverseUniformity Inv.inv := by
-    constructor
+    refine @IsUniformInducing.mk IntervalGroup IntervalGroup forwardUniformity reverseUniformity
+      Inv.inv ?_
     change comap (Prod.map Inv.inv Inv.inv)
       (comap (Prod.map (fun g : IntervalGroup => asMap g⁻¹) (fun g => asMap g⁻¹))
         (uniformity IntervalMaps)) = _
     rw [comap_comap]
     simp [Function.comp_def,Prod.map,forwardUniformity,uniformity_comap]
-  exact (inducing.completeSpace_congr inv_surjective).mpr complete
+  exact (@IsUniformInducing.completeSpace_congr IntervalGroup IntervalGroup
+    forwardUniformity reverseUniformity Inv.inv inducing inv_surjective).mpr complete
 abbrev BilateralCompletenessNeedNotImplyLeftCompleteness := problem_12_2_4_converse -- 278:24-25
 theorem problem_12_2_6 :
     ¬ ∀ F : Filter IntervalGroup,
@@ -140,7 +143,8 @@ theorem problem_12_2_6 :
   intro F small
   have both : @Cauchy IntervalGroup (reverseUniformity ⊓ forwardUniformity) F :=
     cauchy_inf_uniformSpace.mpr ⟨small,(same F).mp small⟩
-  obtain ⟨g,limit⟩ := example_12_2_3_both.complete both
+  obtain ⟨g,limit⟩ := @CompleteSpace.complete IntervalGroup (reverseUniformity ⊓ forwardUniformity)
+    example_12_2_3_both F both
   refine ⟨g,limit.trans ?_⟩
   exact nhds_mono (show (reverseUniformity ⊓ forwardUniformity).toTopologicalSpace ≤
       reverseUniformity.toTopologicalSpace from UniformSpace.toTopologicalSpace_mono inf_le_left)
@@ -208,6 +212,7 @@ theorem problem_12_2_101 (sequence : ℕ → IntervalGroup)
     ¬ @Cauchy IntervalGroup reverseUniformity (map sequence atTop) := by
   intro small
   let inverse (g : IntervalGroup) := asMap g⁻¹
+  letI : UniformSpace IntervalGroup := reverseUniformity
   have induced : @IsUniformInducing IntervalGroup IntervalMaps reverseUniformity _ inverse := ⟨rfl⟩
   have cauchy := induced.cauchy_map_iff.mpr small
   rw [map_map] at cauchy
@@ -263,15 +268,16 @@ abbrev IntervalGroupSidedUniformitiesByEvaluation := p275_l24 -- 275:21-24
 
 theorem example_12_2_4 :
     ¬ ∃ m : MetricSpace IntervalGroup,
-      m.toTopologicalSpace = forwardMetric.toTopologicalSpace ∧ BiInvariant (@dist _ m.toDist) := by
+      m.toUniformSpace.toTopologicalSpace = forwardMetric.toUniformSpace.toTopologicalSpace ∧
+        BiInvariant (@dist _ m.toDist) := by
   rintro ⟨m,same,both⟩
-  have compatible : @IsTopologicalGroup IntervalGroup m.toTopologicalSpace _ := by
+  have compatible : @IsTopologicalGroup IntervalGroup m.toUniformSpace.toTopologicalSpace _ := by
     rw [same]; exact intervalLaw
   have equal := (@example_12_1_7 IntervalGroup _ m.toPseudoMetricSpace compatible both.1).symm.trans
     (@p264_l04 IntervalGroup _ m.toPseudoMetricSpace compatible both.2)
-  have invariant : ∀ law : @IsTopologicalGroup IntervalGroup forwardMetric.toTopologicalSpace _,
-      @LeftStructure IntervalGroup _ forwardMetric.toTopologicalSpace law =
-        @RightStructure IntervalGroup _ forwardMetric.toTopologicalSpace law := by
+  have invariant : ∀ law : @IsTopologicalGroup IntervalGroup forwardMetric.toUniformSpace.toTopologicalSpace _,
+      @LeftStructure IntervalGroup _ forwardMetric.toUniformSpace.toTopologicalSpace law =
+        @RightStructure IntervalGroup _ forwardMetric.toUniformSpace.toTopologicalSpace law := by
     rw [← same]
     exact fun _ => equal
   apply example_12_2_3
@@ -301,9 +307,9 @@ theorem problem_12_2_209 :
   haveI : (uniformity IntervalGroup).IsCountablyGenerated := by
     change IsCountablyGenerated
       (comap (fun p : IntervalGroup × IntervalGroup => p.1⁻¹*p.2)
-        (@nhds _ forwardMetric.toTopologicalSpace 1) ⊓
+        (@nhds _ forwardMetric.toUniformSpace.toTopologicalSpace 1) ⊓
        comap (fun p : IntervalGroup × IntervalGroup => p.2*p.1⁻¹)
-        (@nhds _ forwardMetric.toTopologicalSpace 1))
+        (@nhds _ forwardMetric.toUniformSpace.toTopologicalSpace 1))
     infer_instance
   infer_instance
 abbrev IntervalGroupTopologicallyCompleteButNotLeftComplete := problem_12_2_209 -- 281:53

@@ -29,7 +29,7 @@ theorem p288_l13 {p : E → ℝ} (valid : Paranorm p) :
   simpa using valid.triangle (x-y) (y-z)
 abbrev ParanormInvariantDistance := @p288_l13 -- 288:13-14
 theorem example_12_4_2 {p : E → ℝ} (valid : Paranorm p) :
-    VectorTopology (asSpace (p288_l13 valid)).toTopologicalSpace := by
+    VectorTopology (asSpace (p288_l13 valid)).toUniformSpace.toTopologicalSpace := by
   letI := asSpace (p288_l13 valid)
   refine ⟨{ continuous_add := ?_,continuous_neg := ?_ },⟨?_⟩⟩
   · apply SeqContinuous.continuous
@@ -63,7 +63,9 @@ theorem p288_l16 [t : TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousS
   obtain ⟨m,equal,invariant⟩ := theorem_12_2_3 (G := Multiplicative E)
   let d : E → E → ℝ := @dist (Multiplicative E) m.toDist
   let p (x : E) := d x 0
-  have same : m.toTopologicalSpace = t := congrArg UniformSpace.toTopologicalSpace equal
+  have same : m.toUniformSpace.toTopologicalSpace = t :=
+    (congrArg (fun u : UniformSpace (Multiplicative E) => u.toTopologicalSpace) equal).trans
+      (theorem_12_1_1 (G := Multiplicative E)).2
   have difference (x y : E) : p (x-y) = d x y := by
     have shifted : d (-y+x) (-y+y) = d x y := invariant (.ofAdd (-y)) (.ofAdd x) (.ofAdd y)
     simpa [p,neg_add_eq_sub] using shifted

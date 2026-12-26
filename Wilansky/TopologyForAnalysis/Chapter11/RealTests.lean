@@ -41,6 +41,7 @@ theorem problem_11_4_111 [T35Space X] (f : C(X,ℝ)) :
   letI := BetaUniformity X
   constructor
   · intro uniform
+    change BddAbove (range f) ∧ BddBelow (range f)
     simpa only [image_univ] using problem_11_3_9_b example_11_4_2_total uniform
   · intro bounded
     obtain ⟨F,agrees⟩ := problem_8_3_1 f bounded
@@ -222,9 +223,10 @@ theorem problem_11_5_111 :
   refine ⟨BetaUniformity ℕ,by rw [example_11_4_2_topology]; infer_instance,
     example_11_4_3_sequential,?_,mt example_11_4_2_complete.mp failure⟩
   intro neumann
-  have compact := isCompact_univ_iff.mp (neumann univ isClosed_univ example_11_4_2_total)
+  have compact := neumann univ (@isClosed_univ ℕ (BetaUniformity ℕ).toTopologicalSpace)
+    example_11_4_2_total
   rw [example_11_4_2_topology] at compact
-  exact failure compact
+  exact failure (isCompact_univ_iff.mp compact)
 abbrev FirstCountableSequentialCompletenessNotNeumann := problem_11_5_111 -- 255:52-53
 end
 

@@ -13,9 +13,9 @@ theorem problem_12_4_14_b (S : Set E) (nonempty : S.Nonempty) :
     @T2Space (ContinuousRealDual E) (RestrictedWeakStar S nonempty) ↔
       Dense (Submodule.span ℝ S : Set E) := by
   let restriction := fun f : ContinuousRealDual E => fun x : S => f x
+  letI : TopologicalSpace (ContinuousRealDual E) := RestrictedWeakStar S nonempty
   constructor
   · intro separated
-    letI : TopologicalSpace (ContinuousRealDual E) := RestrictedWeakStar S nonempty
     have injective : Function.Injective restriction := (IsInducing.induced restriction).injective
     intro x
     by_contra absent

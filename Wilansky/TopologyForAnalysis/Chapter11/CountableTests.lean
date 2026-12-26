@@ -15,7 +15,8 @@ theorem problem_11_4_107 :
   apply problem_8_5_116_counterexample.2.2
   apply problem_8_5_116_bounded
   intro f bounded
-  exact ((problem_11_4_111 f).mpr bounded).comp (le_iff_uniformContinuous_id.mp finer)
+  exact @UniformContinuous.comp ℝ ℝ ℝ _ (BetaUniformity ℝ) _ f id
+    ((problem_11_4_111 f).mpr bounded) (le_iff_uniformContinuous_id.mp finer)
 abbrev EuclideanAndBetaIncomparable := problem_11_4_107 -- 245:63-246:15
 
 theorem problem_11_4_115 [TopologicalSpace X] [T35Space X] {U : SetRel X X}
@@ -77,9 +78,10 @@ theorem problem_11_4_116_b [t : TopologicalSpace X] [DiscreteTopology X] [Uncoun
     rw [example_11_4_4_b]; infer_instance
   obtain ⟨metric,equal⟩ := (@p239_l45 X (RealUniformity X) _).mpr
     ((p247_l43 _).mp ⟨d,same⟩)
-  have topology : metric.toTopologicalSpace = t :=
-    (congrArg UniformSpace.toTopologicalSpace equal).trans example_11_4_4_b
-  haveI : @DiscreteTopology X metric.toTopologicalSpace := ⟨topology.trans DiscreteTopology.eq_bot⟩
+  have topology : metric.toUniformSpace.toTopologicalSpace = t :=
+    (congrArg (fun u : UniformSpace X => u.toTopologicalSpace) equal).trans example_11_4_4_b
+  haveI : @DiscreteTopology X metric.toUniformSpace.toTopologicalSpace :=
+    ⟨topology.trans DiscreteTopology.eq_bot⟩
   apply @problem_11_4_116_a X metric _ _
   rw [topology,equal]
 abbrev UncountableDiscreteRealTestsNotSemimetrizable := @problem_11_4_116_b -- 246:52-55
@@ -99,7 +101,7 @@ theorem problem_11_4_117_a [TopologicalSpace X] [DiscreteTopology X] :
     obtain ⟨label,injective⟩ := Countable.exists_injective_nat X
     let f : C(X,ℝ) := ⟨fun x => label x,continuous_of_discreteTopology⟩
     apply uniformSpace_eq_bot.mpr
-    apply mem_of_superset ((problem_11_2_5 _).mp (realTestUniform f) _
+    apply mem_of_superset ((@problem_11_2_5 X ℝ (RealUniformity X) _ f).mp (realTestUniform f) _
       (Metric.uniformity_basis_dist.mem_of_mem one_pos))
     rintro ⟨x,y⟩ close
     change x = y
@@ -125,9 +127,10 @@ theorem problem_11_4_125 [u : UniformSpace X] : ∃ v : UniformSpace X,
     EquivalentUniformities u v ∧ @TotallyBounded X v univ := by
   let quotient := (SeparationQuotient.mk : X → SeparationQuotient X)
   let v := UniformSpace.comap quotient (BetaUniformity (SeparationQuotient X))
-  have induced : @IsUniformInducing X (SeparationQuotient X) v
-      (BetaUniformity (SeparationQuotient X)) quotient := ⟨rfl⟩
-  refine ⟨v,?_,totallyBounded_preimage induced example_11_4_2_total⟩
+  have induced := @IsUniformInducing.mk X (SeparationQuotient X) v
+    (BetaUniformity (SeparationQuotient X)) quotient rfl
+  refine ⟨v,?_,@totallyBounded_preimage X (SeparationQuotient X) v
+    (BetaUniformity (SeparationQuotient X)) quotient univ induced example_11_4_2_total⟩
   unfold EquivalentUniformities p223_l47 v
   rw [UniformSpace.toTopologicalSpace_comap,example_11_4_2_topology]
   exact SeparationQuotient.isInducing_mk.eq_induced
@@ -143,7 +146,8 @@ theorem problem_11_4_202 [u : UniformSpace X] {Y Z : Type*} [w : UniformSpace Z]
       (UniformContinuous[FinalUniformity q,w] g ↔ UniformContinuous (g ∘ q)) := by
   have projection : UniformContinuous[u,FinalUniformity q] q :=
     uniformContinuous_iInf_rng.mpr fun v => v.property
-  refine ⟨projection,fun uniform => uniform.comp projection,fun composite => ?_⟩
+  refine ⟨projection,fun uniform =>
+    @UniformContinuous.comp X Y Z u (FinalUniformity q) w g q uniform projection,fun composite => ?_⟩
   exact uniformContinuous_iff_le_comap.mpr
     (iInf_le (fun v : {v : UniformSpace Y // UniformContinuous[u,v] q} => v.val)
       ⟨w.comap g,uniformContinuous_comap' composite⟩)

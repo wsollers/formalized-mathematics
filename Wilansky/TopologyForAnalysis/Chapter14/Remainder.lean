@@ -56,8 +56,8 @@ private theorem twoBoundaryPoints : ∃ x ∈ naturalBoundary, ∃ y ∈ natural
 
 theorem problem_14_1_111 :
     ∃ S : Set (Beta ℕ), IsCountablyCompact S ∧
-      ∃ u v : UniformSpace S, u.toTopologicalSpace = inferInstance ∧
-        v.toTopologicalSpace = inferInstance ∧ u ≠ v := by
+      ∃ u v : UniformSpace S, u.toTopologicalSpace = (inferInstance : TopologicalSpace S) ∧
+        v.toTopologicalSpace = (inferInstance : TopologicalSpace S) ∧ u ≠ v := by
   obtain ⟨x,hx,y,hy,different⟩ := twoBoundaryPoints
   let S : Set (Beta ℕ) := {x,y}ᶜ
   have missing : ({x,y} : Set (Beta ℕ)) ⊆ naturalBoundary := by

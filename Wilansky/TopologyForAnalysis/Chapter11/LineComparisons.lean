@@ -51,7 +51,9 @@ theorem problem_11_4_5_segment :
     isUniformEmbedding_comap LineToOpenInterval.injective
   have dense : DenseRange (inclusion (Ioo_subset_Icc_self : Ioo (-1:ℝ) 1 ⊆ Icc (-1:ℝ) 1)) :=
     (denseRange_inclusion_iff _).mpr (closure_Ioo (by norm_num : (-1:ℝ) ≠ 1)).ge
-  exact ⟨⟨inferInstance,(isUniformEmbedding_set_inclusion _).comp chart,
+  exact ⟨⟨inferInstance,@IsUniformEmbedding.comp ℝ (Ioo (-1:ℝ) 1) (Icc (-1:ℝ) 1)
+    CompressedDistance.toUniformSpace _ _ _ (isUniformEmbedding_set_inclusion Ioo_subset_Icc_self)
+    LineToOpenInterval chart,
     dense.comp LineToOpenInterval.surjective.denseRange (continuous_inclusion _)⟩,inferInstance⟩
 abbrev TwoEndsCompleteToClosedSegment := problem_11_4_5_segment -- 244:43-47
 
@@ -65,7 +67,8 @@ theorem problem_11_4_5_circle : @SeparatedCompletion _ _ (AlphaUniformity ℝ) _
   have embedded := model.toEquiv.isUniformEmbedding
     (CompactSpace.uniformContinuous_of_continuous model.continuous)
     (CompactSpace.uniformContinuous_of_continuous model.symm.continuous)
-  exact ⟨⟨inferInstance,embedded.comp (isUniformEmbedding_comap (OnePoint.coe_injective (X := ℝ))),
+  exact ⟨⟨inferInstance,@IsUniformEmbedding.comp ℝ (OnePoint ℝ) Circle (AlphaUniformity ℝ) _ _
+    model embedded (↑) (isUniformEmbedding_comap (OnePoint.coe_injective (X := ℝ))),
     example_8_4_3_one.1.1.2.2⟩,inferInstance⟩
 abbrev OneEndCompletesToCircle := problem_11_4_5_circle -- 244:43-47
 
@@ -73,9 +76,11 @@ theorem problem_11_4_5_hint :
     ∃ wrap : Icc (-1:ℝ) 1 → Circle, UniformContinuous wrap ∧ Function.Surjective wrap ∧
       wrap ∘ twoEnds = oneEnd := by
   have uniform : UniformContinuous[CompressedDistance.toUniformSpace,inferInstance] oneEnd :=
-    problem_11_4_5_circle.1.2.1.uniformContinuous.comp
-      (le_iff_uniformContinuous_id.mp problem_11_4_5_b.le)
-  obtain ⟨wrap,regular,agrees⟩ := p251_l48 problem_11_4_5_segment.1 uniform
+    uniformContinuous_iff_le_comap.mpr (problem_11_4_5_b.le.trans
+      (uniformContinuous_iff_le_comap.mp (@IsUniformInducing.uniformContinuous ℝ Circle
+        (AlphaUniformity ℝ) _ oneEnd problem_11_4_5_circle.1.2.1.toIsUniformInducing)))
+  obtain ⟨wrap,regular,agrees⟩ := @p251_l48 ℝ (Icc (-1:ℝ) 1) Circle
+    CompressedDistance.toUniformSpace _ _ twoEnds problem_11_4_5_segment.1 _ oneEnd uniform
   refine ⟨wrap,regular,fun z => ?_,agrees⟩
   have included : range oneEnd ⊆ range wrap := by
     rw [← agrees]
@@ -92,12 +97,12 @@ private theorem closedEscapingRange (x : ℕ → ℝ) (lower : ∀ n, (n:ℝ) �
     not_tendsto_nhds_of_tendsto_atTop (escapes.comp increasing.tendsto_atTop) a
 
 theorem problem_11_4_201 :
-    ∃ u : UniformSpace ℝ, u.toTopologicalSpace = inferInstance ∧ @CompleteSpace ℝ u ∧
+    ∃ u : UniformSpace ℝ, u.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧ @CompleteSpace ℝ u ∧
       ¬ SemimetrizableUniformity u := by
   refine ⟨RealUniformity ℝ,example_11_4_4_b,example_11_4_5.mpr theorem_8_6_3,?_⟩
   rintro ⟨d,same⟩
-  have compatible : d.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) :=
-    (congrArg UniformSpace.toTopologicalSpace same).trans example_11_4_4_b
+  have compatible : d.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) :=
+    (congrArg (fun u : UniformSpace ℝ => u.toTopologicalSpace) same).trans example_11_4_4_b
   let radius := fun n : ℕ => 1 / ((n:ℝ)+1)
   have chooseRight (n : ℕ) : ∃ y : ℝ, (n:ℝ) < y ∧ y < (n:ℝ)+1 ∧
       @dist ℝ d.toDist n y < radius n := by

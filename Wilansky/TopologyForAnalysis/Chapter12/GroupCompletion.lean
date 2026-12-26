@@ -43,7 +43,8 @@ private theorem recoverUniformity {Y : Type v} {u₁ u₂ : UniformSpace Y} {e :
     (dense : @DenseRange Y u₁.toTopologicalSpace G e)
     (compatible : u₁.toTopologicalSpace = u₂.toTopologicalSpace)
     (same : u₁.comap e = u₂.comap e) : u₁ = u₂ := by
-  apply Chapter11.problem_11_5_203_b (D := range e) dense compatible
+  refine Chapter11.problem_11_5_203_b (u := u₁) (v := u₂) (D := range e)
+    (fun y => dense y) compatible ?_
   choose sectionMap identifies using fun y : range e => y.property
   have factor : (Subtype.val : range e → Y) = e ∘ sectionMap :=
     funext fun y => (identifies y).symm

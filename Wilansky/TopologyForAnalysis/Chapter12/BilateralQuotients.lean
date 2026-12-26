@@ -103,10 +103,7 @@ theorem problem_12_3_204 {G : Type*} [Group G] [t : TopologicalSpace G]
     intro y
     obtain ⟨x,equal⟩ := covers y
     exact ⟨q x,equal⟩
-  have uniform : @IsUniformInducing (G ⧸ N) H
-      (BilateralStructure (G ⧸ N)) (BilateralStructure H) e :=
-    isUniformInducing_iff_uniformSpace.mpr (p276_l30 (f := e) induced)
-  exact (uniform.completeSpace_congr onto).mpr completeH
+  exact (bilateralComplete_iff_of_surjective (f := e) induced onto).mpr completeH
 abbrev BilateralCompletenessDescendsToNormalQuotients := @problem_12_3_204 -- 287:9
 
 end Wilansky.TopologyForAnalysis.Chapter12

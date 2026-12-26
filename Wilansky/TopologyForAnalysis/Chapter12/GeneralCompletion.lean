@@ -34,6 +34,15 @@ private theorem denseExtensionCountable [FirstCountableTopology G]
   haveI := localBase.isCountablyGenerated
   exact ⟨fun x => by rw [← map_mul_left_nhds_one x]; infer_instance⟩
 
+theorem bilateralComplete_iff_of_surjective
+    {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
+    {f : G →* H} (induced : IsInducing f) (onto : Function.Surjective f) :
+    @CompleteSpace G (BilateralStructure G) ↔ @CompleteSpace H (BilateralStructure H) := by
+  have uniform := (@isUniformInducing_iff_uniformSpace G H (BilateralStructure G)
+    (BilateralStructure H) f).mpr (p276_l30 (f := f) induced)
+  exact @IsUniformInducing.completeSpace_congr G H (BilateralStructure G)
+    (BilateralStructure H) f uniform onto
+
 private theorem separatedComplete [T2Space G] [IsCompletelyPseudoMetrizableSpace G] :
     @CompleteSpace G (BilateralStructure G) := by
   letI := upgradeIsCompletelyPseudoMetrizable G
@@ -49,22 +58,21 @@ private theorem separatedComplete [T2Space G] [IsCompletelyPseudoMetrizableSpace
         (comap (fun p : H × H => p.1⁻¹*p.2) (@nhds H topologyH 1) ⊓
           comap (fun p : H × H => p.2*p.1⁻¹) (@nhds H topologyH 1))
       infer_instance
-    haveI : IsCompletelyPseudoMetrizableSpace H := inferInstance
+    haveI : @IsCompletelyPseudoMetrizableSpace H (BilateralStructure H).toTopologicalSpace :=
+      @IsCompletelyPseudoMetrizableSpace.of_completeSpace_pseudometrizable H
+        (BilateralStructure H) complete inferInstance
     infer_instance
   have delta := Chapter09.completeImageDelta embedding (by rw [dense.closure_range]; exact isOpen_univ.isGδ)
   have full := problem_12_1_116 e.range dense delta
-  have uniform : @IsUniformInducing G H (BilateralStructure G) (BilateralStructure H) e :=
-    isUniformInducing_iff_uniformSpace.mpr (p276_l30 embedding.isInducing)
-  exact (uniform.completeSpace_congr (MonoidHom.range_eq_top.mp full)).mpr complete
+  exact (bilateralComplete_iff_of_surjective (f := e) embedding.isInducing
+    (MonoidHom.range_eq_top.mp full)).mpr complete
 
 theorem problem_12_2_208 [IsCompletelyPseudoMetrizableSpace G] :
     @CompleteSpace G (BilateralStructure G) := by
   letI := upgradeIsCompletelyPseudoMetrizable G
   let q : G →* SeparationQuotient G := SeparationQuotient.mkMonoidHom
-  have uniform : @IsUniformInducing G (SeparationQuotient G)
-      (BilateralStructure G) (BilateralStructure (SeparationQuotient G)) q :=
-    isUniformInducing_iff_uniformSpace.mpr (p276_l30 (f := q) SeparationQuotient.isInducing_mk)
-  exact (uniform.completeSpace_congr SeparationQuotient.surjective_mk).mpr separatedComplete
+  exact (bilateralComplete_iff_of_surjective (f := q) SeparationQuotient.isInducing_mk
+    SeparationQuotient.surjective_mk).mpr separatedComplete
 abbrev CompleteCompatibleSemimetricForcesBilateralCompleteness := @problem_12_2_208 -- 281:47-50
 
 private theorem generalCompletion :
@@ -87,12 +95,9 @@ private theorem generalCompletion :
   haveI : IsTopologicalGroup (H × G) := topologicalGroup_induced projection
   have first : IsInducing projection := ⟨rfl⟩
   let diagonal := inclusion.prod (MonoidHom.id G)
-  have uniform : @IsUniformInducing (H × G) H
-      (BilateralStructure (H × G)) (BilateralStructure H) projection :=
-    isUniformInducing_iff_uniformSpace.mpr (p276_l30 first)
   refine ⟨H × G,inferInstance,inferInstance,inferInstance,diagonal,
-    (uniform.completeSpace_congr (fun y => ⟨(y,1),rfl⟩)).mpr complete,
-    ⟨first.of_comp_iff.mp induced,fun x y equal => congrArg Prod.snd equal⟩,?_,?_⟩
+    (bilateralComplete_iff_of_surjective (f := projection) first (fun y => ⟨(y,1),rfl⟩)).mpr complete,
+    ⟨(first.of_comp_iff (f := diagonal)).mp induced,fun x y equal => congrArg Prod.snd equal⟩,?_,?_⟩
   · apply first.dense_iff.mpr
     intro p
     rw [← range_comp]
@@ -112,9 +117,11 @@ theorem problem_12_2_210 {A : Type u} [CommGroup A] [TopologicalSpace A] [IsTopo
 abbrev CommutativeGroupCompletionWithoutSeparation := @problem_12_2_210 -- 281:54-56
 
 private theorem bilateralMetric [FirstCountableTopology G] :
-    ∃ m : PseudoMetricSpace G, m.toTopologicalSpace = t ∧ BilateralSemimetric (@dist G m.toDist) := by
+    ∃ m : PseudoMetricSpace G, m.toUniformSpace.toTopologicalSpace = t ∧
+      BilateralSemimetric (@dist G m.toDist) := by
   obtain ⟨m,compatible,left⟩ := theorem_12_2_3 (G := G)
-  have same : m.toTopologicalSpace = t := congrArg UniformSpace.toTopologicalSpace compatible
+  have same : m.toUniformSpace.toTopologicalSpace = t :=
+    (congrArg (fun u : UniformSpace G => u.toTopologicalSpace) compatible).trans theorem_12_1_1.2
   let d := @dist G m.toDist
   have law := @distSemimetric G m
   let D (x y : G) := d x y + d x⁻¹ y⁻¹
@@ -145,7 +152,7 @@ private theorem bilateralMetric [FirstCountableTopology G] :
 
 theorem problem_12_2_202 [FirstCountableTopology G] :
     ∃ (Y : Type u) (_ : Group Y) (m : PseudoMetricSpace Y)
-      (_ : @IsTopologicalGroup Y m.toTopologicalSpace _) (e : G →* Y),
+      (_ : @IsTopologicalGroup Y m.toUniformSpace.toTopologicalSpace _) (e : G →* Y),
       BilateralSemimetric (@dist Y m.toDist) ∧ @CompleteSpace Y m.toUniformSpace ∧
         IsEmbedding e ∧ DenseRange e := by
   obtain ⟨Y,groupY,topologyY,lawY,e,complete,embedding,dense,_⟩ := generalCompletion (G := G)
@@ -157,7 +164,8 @@ theorem problem_12_2_202 [FirstCountableTopology G] :
 abbrev SemimetricGroupsHaveBilateralSemimetricCompletions := @problem_12_2_202 -- 281:21-28
 
 theorem p273_l33 [IsCountablyGenerated (𝓝 (1 : G))] :
-    ∃ m : PseudoMetricSpace G, m.toTopologicalSpace = t ∧ BilateralSemimetric (@dist G m.toDist) := by
+    ∃ m : PseudoMetricSpace G, m.toUniformSpace.toTopologicalSpace = t ∧
+      BilateralSemimetric (@dist G m.toDist) := by
   haveI : FirstCountableTopology G := ⟨fun x => by
     rw [← map_mul_left_nhds_one x]
     infer_instance⟩
@@ -216,13 +224,17 @@ theorem problem_12_2_204 [FirstCountableTopology G] :
   intro stable
   obtain ⟨Y,groupY,spaceY,lawY,e,complete,embedding,dense,_⟩ := generalCompletion (G := G)
   refine ⟨Y,groupY,spaceY,lawY,e,?_,embedding,dense⟩
-  apply completeSpace_extension (inducedLeft (f := e) embedding.isInducing) dense
+  apply @completeSpace_extension Y G (LeftStructure Y) (LeftStructure G) e
+    (inducedLeft (f := e) embedding.isInducing) dense
   intro F small
   have both : @Cauchy G (BilateralStructure G) F :=
     cauchy_inf_uniformSpace.mpr ⟨small,rightFromConjugation stable small⟩
-  have comparison : @IsUniformInducing G Y (BilateralStructure G) (BilateralStructure Y) e :=
-    isUniformInducing_iff_uniformSpace.mpr (p276_l30 embedding.isInducing)
-  obtain ⟨y,limit⟩ := complete.complete (comparison.cauchy_map_iff.mpr both)
+  have same := p276_l30 (f := e) embedding.isInducing
+  letI := BilateralStructure G
+  letI := BilateralStructure Y
+  have comparison : IsUniformInducing e := isUniformInducing_iff_uniformSpace.mpr same
+  obtain ⟨y,limit⟩ := @CompleteSpace.complete Y (BilateralStructure Y) complete _
+    (comparison.cauchy_map_iff.mpr both)
   rw [p262_l55] at limit
   exact ⟨y,limit⟩
 abbrev LeftCompletionExactlyUnderMovingConjugationTest := @problem_12_2_204 -- 281:33-34 completeSpace_extension

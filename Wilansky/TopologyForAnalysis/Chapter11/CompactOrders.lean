@@ -15,22 +15,24 @@ variable [u : UniformSpace X]
 
 theorem problem_11_5_104 [T0Space X] (small : TotallyBounded (univ : Set X)) :
     BetaUniformity X ≤ u := by
-  haveI := (problem_11_5_1 theorem_11_5_6_a.1).mpr small
+  haveI : CompactSpace (Completion X) := (problem_11_5_1 (theorem_11_5_6_a (X := X)).1).mpr small
   obtain ⟨extension,agrees⟩ := lemma_8_3_2
-    (⟨(↑),Completion.uniformContinuous_coe.continuous⟩ : C(X,Completion X))
+    (⟨(↑),Completion.continuous_coe X⟩ : C(X,Completion X))
+  change extension ∘ eta = ((↑) : X → Completion X) at agrees
   apply le_iff_uniformContinuous_id.mpr
-  apply Completion.isUniformInducing_coe.uniformContinuous_iff.mpr
+  apply (@IsUniformInducing.uniformContinuous_iff X X (Completion X) (BetaUniformity X) u _
+    id (↑) (Completion.isUniformInducing_coe X)).mpr
   rw [Function.comp_id,← agrees]
-  exact (CompactSpace.uniformContinuous_of_continuous extension.continuous).comp
-    betaInducing.uniformContinuous
+  exact @UniformContinuous.comp X (Beta X) (Completion X) (BetaUniformity X) _ _ extension eta
+    (CompactSpace.uniformContinuous_of_continuous extension.continuous) uniformContinuous_comap
 abbrev BetaFinestCompatiblePrecompact := @problem_11_5_104 -- 255:17-23
 
 theorem problem_11_4_106 (failure : ¬ TotallyBounded (univ : Set X)) :
     ¬ BetaUniformity X ≤ u := by
   intro finer
   apply failure
-  simpa only [image_id] using example_11_4_2_total.image
-    (le_iff_uniformContinuous_id.mp finer)
+  simpa only [image_id] using @TotallyBounded.image X X (BetaUniformity X) u id univ
+    example_11_4_2_total (le_iff_uniformContinuous_id.mp finer)
 abbrev BetaDoesNotDominateNonprecompactStructures := @problem_11_4_106 -- 245:62
 
 theorem problem_11_4_103_hint [T0Space X] [CompactSpace X] (S : Set X) :
@@ -73,6 +75,7 @@ theorem example_11_4_2_alphaTopology : (AlphaUniformity X).toTopologicalSpace = 
 abbrev AlphaCompatible := @example_11_4_2_alphaTopology -- 242:50-51
 theorem example_11_4_2_alphaTotal : @TotallyBounded X (AlphaUniformity X) univ := by
   letI : UniformSpace (OnePoint X) := uniformSpaceOfCompactR1
+  letI := AlphaUniformity X
   have induced : @IsUniformInducing X (OnePoint X) (AlphaUniformity X) _ (↑) := ⟨rfl⟩
   exact totallyBounded_preimage induced isCompact_univ.totallyBounded
 abbrev AlphaPrecompact := @example_11_4_2_alphaTotal -- 242:42-46
@@ -105,7 +108,8 @@ theorem uniqueAtOnePoint [T2Space X] (bounded : Chapter04.Pseudocompact X)
       ext x
       exact h.symm_apply_eq.mpr (congrFun agrees x).symm
     rw [← composition]
-    exact (CompactSpace.uniformContinuous_of_continuous h.symm.continuous).comp uniformContinuous_comap
+    exact @UniformContinuous.comp X (OnePoint X) (Beta X) (AlphaUniformity X) _ _ h.symm (↑)
+      (CompactSpace.uniformContinuous_of_continuous h.symm.continuous) uniformContinuous_comap
   refine ⟨AlphaUniformity X,example_11_4_2_alphaTopology,fun v compatible => ?_⟩
   apply le_antisymm (problem_11_5_106_b _ compatible)
   apply reverse.trans
@@ -130,7 +134,7 @@ abbrev BetaDoesNotDominateUnboundedRealSubspace := @problem_11_4_105 -- 245:60-6
 
 theorem problem_11_4_104 : (inferInstance : UniformSpace ℕ) < BetaUniformity ℕ := by
   have noncompact : ¬ CompactSpace ℕ :=
-    fun _ => infinite_univ (isCompact_iff_finite.mp isCompact_univ)
+    fun _ => (Set.infinite_univ (α := ℕ)) isCompact_univ.finite_of_discrete
   refine lt_of_le_of_ne bot_le fun same => ?_
   exact example_11_4_3_nonmetric noncompact ⟨inferInstance,same⟩
 abbrev NaturalUniformityStrictlyFinerThanBeta := problem_11_4_104 -- 245:58-59
@@ -147,8 +151,8 @@ abbrev TwoNaturalUniformitiesPassBoundedTests := problem_11_4_108 -- 246:16-18
 theorem problem_11_4_109 [t : TopologicalSpace X] [T35Space X] (failure : ¬ CompactSpace X) :
     ¬ SemimetrizableUniformity (BetaUniformity X) := by
   rintro ⟨d,same⟩
-  have topology : d.toTopologicalSpace = t :=
-    (congrArg UniformSpace.toTopologicalSpace same).trans example_11_4_2_topology
+  have topology : d.toUniformSpace.toTopologicalSpace = t :=
+    (congrArg (fun u : UniformSpace X => u.toTopologicalSpace) same).trans example_11_4_2_topology
   have boundedTests : ∀ f : @ContinuousMap X ℝ t inferInstance,
       f ∈ Chapter04.BoundedContinuousFunctions X → UniformContinuous[d.toUniformSpace,inferInstance] f :=
     fun f bounded => by rw [same]; exact (problem_11_4_111 f).mpr bounded

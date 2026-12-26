@@ -5,12 +5,13 @@ import Mathlib.Analysis.LocallyConvex.Basic
 import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.Normed.Module.WeakDual
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import Mathlib.Topology.ContinuousMap.Bounded.Basic
 import Mathlib.Analysis.Convex.PathConnected
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter12
 open Set Topology Filter TopologicalSpace
-open scoped Pointwise Uniformity
+open scoped Pointwise Uniformity BoundedContinuousFunction
 
 variable {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
 abbrev p287_l19 (E : Type*) [AddCommGroup E] := Module ℝ E
@@ -28,8 +29,8 @@ abbrev ScalarImage := @p287_l39 -- 287:37-39 =Set.smulSet
 def p287_l40 (t : TopologicalSpace E) :=
   @IsTopologicalAddGroup E t _ ∧ @ContinuousSMul ℝ E _ _ t
 abbrev VectorTopology := @p287_l40 -- 287:40-48
-abbrev p287_l48 (E : Type*) [AddCommGroup E] [Module ℝ E] [PseudoMetricSpace E] :=
-  VectorTopology (E := E) ‹TopologicalSpace E›
+abbrev p287_l48 (E : Type*) [AddCommGroup E] [Module ℝ E] [m : PseudoMetricSpace E] :=
+  VectorTopology m.toUniformSpace.toTopologicalSpace
 abbrev SemimetricVectorSpace := p287_l48 -- 287:48-50
 abbrev p288_l40 := E →ₗ[ℝ] F
 abbrev RealLinearMap := @p288_l40 -- 288:40-42 =LinearMap
@@ -81,6 +82,7 @@ theorem theorem_12_4_3 {B : Set (Set E)} (base : Chapter03.IsFilterBase B)
       refine ⟨V,valid,?_⟩
       rintro _ ⟨x,hx,rfl⟩
       have hit := fits (show (2 : ℝ)^n • x ∈ ((2 : ℝ)^n) • V from ⟨x,hx,rfl⟩)
+      change ((2 : ℝ)^(n+1)) • x ∈ U
       rw [pow_succ',mul_smul,two_smul]
       exact small ⟨_,hit,_,hit,rfl⟩
   let additive := addGroupFilterBasisOfComm B base.inhabited
@@ -169,6 +171,7 @@ abbrev p288_l55 (E : Type*) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
 abbrev WeakStarDual := p288_l55 -- 288:55-56 =WeakDual
 theorem problem_12_4_14_a {S : Set E} (inhabited : S.Nonempty) (dense : Dense S) :
     @T2Space (ContinuousRealDual E) (RestrictedWeakStar S inhabited) := by
+  letI : TopologicalSpace (ContinuousRealDual E) := RestrictedWeakStar S inhabited
   suffices injective : Function.Injective (fun f : ContinuousRealDual E => fun x : S => f x) from
     injective.isEmbedding_induced.t2Space
   intro f g equal
@@ -194,8 +197,8 @@ theorem problem_12_4_1_a : CompletelyRegularSpace E := by
 abbrev VectorSpacesCompletelyRegular := @problem_12_4_1_a -- 293:36-37
 theorem problem_12_4_1_b : T35Space E ↔ IsClosed ({0} : Set E) := by
   rw [← IsTopologicalAddGroup.t2Space_iff_zero_closed]
-  haveI := problem_12_4_1_a (E := E)
-  exact ⟨fun separated => by infer_instance,fun separated => by infer_instance⟩
+  exact ⟨fun separated => by infer_instance,
+    fun separated => @T35Space.mk E t inferInstance problem_12_4_1_a⟩
 abbrev VectorTychonoffTest := @problem_12_4_1_b -- 293:36-37
 theorem problem_12_4_6 {a : ℝ} (nonzero : a ≠ 0) :
     IsHomeomorph (fun x : E => a • x) :=

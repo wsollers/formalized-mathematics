@@ -103,7 +103,8 @@ theorem problem_12_2_205 :
       g.comp f ∈ closure (range asMap)) ∧
     ∀ f g, includeInverse (f*g) = (includeInverse g).comp (includeInverse f) := by
   intro includeInverse
-  refine ⟨⟨rfl⟩, ?_, ?_, isClosed_closure.isComplete, ?_, fun _ _ => rfl⟩
+  refine ⟨@IsUniformInducing.mk IntervalGroup IntervalMaps reverseUniformity _ includeInverse rfl,
+    ?_, ?_, isClosed_closure.isComplete, ?_, fun _ _ => rfl⟩
   · intro f g equal
     exact inv_injective (Homeomorph.ext fun x => DFunLike.congr_fun equal x)
   · have same : range includeInverse = range asMap := by

@@ -87,7 +87,7 @@ theorem problem_11_5_102 :
   haveI : Countable A := (problem_8_3_103_count z).to_subtype
   let v := RealUniformity A
   let u := v.comap (naturalIn z)
-  have induced : @IsUniformInducing ℕ A u v (naturalIn z) := ⟨rfl⟩
+  have induced := @IsUniformInducing.mk ℕ A u v (naturalIn z) rfl
   have dense : DenseRange (naturalIn z) := liftDense (subset_insert z _) etaDense
   have embedded : IsEmbedding (naturalIn z) := IsEmbedding.subtypeVal.of_comp_iff.mp etaEmbedding
   have topology : v.toTopologicalSpace = (inferInstance : TopologicalSpace A) := example_11_4_4_b
@@ -97,7 +97,8 @@ theorem problem_11_5_102 :
     exact embedded.eq_induced.symm
   have sequential : @SequentialCompleteness ℕ u := by
     intro x small
-    have mapped := Cauchy.map small induced.uniformContinuous
+    have mapped := @Cauchy.map ℕ A u v (map x atTop) (naturalIn z) small
+      (@IsUniformInducing.uniformContinuous ℕ A u v (naturalIn z) induced)
     obtain ⟨a,limit⟩ := @CompleteSpace.complete A v
       (example_11_4_5.mpr theorem_8_6_3) _ mapped
     rw [topology,map_map] at limit
@@ -107,13 +108,17 @@ theorem problem_11_5_102 :
     rw [discrete,embedded.toIsInducing.nhds_eq_comap]
     exact tendsto_comap_iff.mpr limit
   refine ⟨u,z,discrete.trans DiscreteTopology.eq_bot,?_,
-    ⟨⟨example_11_4_5.mpr theorem_8_6_3,⟨induced,embedded.injective⟩,by rw [topology]; exact dense⟩,
+    ⟨⟨example_11_4_5.mpr theorem_8_6_3,
+      @IsUniformEmbedding.mk ℕ A u v (naturalIn z) induced embedded.injective,
+      by rw [topology]; exact dense⟩,
       by rw [topology]; infer_instance⟩,?_⟩
   · rintro ⟨d,same⟩
     have complete : @CompleteSpace ℕ u := by
       rw [← same] at sequential ⊢
       exact (@problem_11_3_1_b ℕ d).mpr sequential
-    have closed := ((completeSpace_iff_isComplete_range induced).mp complete).isClosed
+    have separated : @T0Space A v.toTopologicalSpace := by rw [topology]; infer_instance
+    have closed := @IsComplete.isClosed A v separated _
+      ((@completeSpace_iff_isComplete_range ℕ A u v (naturalIn z) induced).mp complete)
     rw [topology] at closed
     exact (problem_8_3_103_seq outside).2 closed
   · ext p

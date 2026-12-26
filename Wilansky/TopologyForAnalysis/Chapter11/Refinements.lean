@@ -10,9 +10,9 @@ variable {X : Type*}
 
 theorem example_11_4_1 [d : MetricSpace X] :
     let u := d.toUniformSpace ⊓ RealUniformity X
-    u.toTopologicalSpace = d.toTopologicalSpace ∧ @CompleteSpace X u := by
+    u.toTopologicalSpace = d.toUniformSpace.toTopologicalSpace ∧ @CompleteSpace X u := by
   intro u
-  have same : u.toTopologicalSpace = d.toTopologicalSpace := by
+  have same : u.toTopologicalSpace = d.toUniformSpace.toTopologicalSpace := by
     unfold u
     rw [UniformSpace.toTopologicalSpace_inf,example_11_4_4_b,inf_idem]
   refine ⟨same,⟨fun {F} small => ?_⟩⟩
@@ -20,14 +20,15 @@ theorem example_11_4_1 [d : MetricSpace X] :
   have real : @Cauchy X (RealUniformity X) F := small.mono_uniformSpace inf_le_right
   haveI := ordinary.1
   let embed := ((↑) : X → Completion X)
-  obtain ⟨z,limit⟩ := CompleteSpace.complete (ordinary.map Completion.uniformContinuous_coe)
+  obtain ⟨z,limit⟩ := CompleteSpace.complete (ordinary.map (Completion.uniformContinuous_coe X))
   have inside : z ∈ range embed := by
     by_contra outside
     have positive (x : X) : dist (embed x) z ≠ 0 :=
       dist_ne_zero.mpr (fun equal => outside ⟨x,equal⟩)
     let test : C(X,ℝ) := ⟨fun x => (dist (embed x) z)⁻¹,
-      (Completion.uniformContinuous_coe.continuous.dist continuous_const).inv₀ positive⟩
-    obtain ⟨b,finite⟩ := CompleteSpace.complete (real.map (realTestUniform test))
+      ((Completion.continuous_coe X).dist continuous_const).inv₀ positive⟩
+    obtain ⟨b,finite⟩ := CompleteSpace.complete
+      (@Cauchy.map X ℝ (RealUniformity X) _ F test real (realTestUniform test))
     have zero : Tendsto (fun x => dist (embed x) z) F (𝓝 0) := by
       simpa only [dist_self] using
         (show Tendsto embed F (𝓝 z) from limit).dist (tendsto_const_nhds (x := z))
@@ -57,6 +58,7 @@ theorem p242_l31 [t : TopologicalSpace X]
     (show u.toTopologicalSpace = v.toTopologicalSpace from same).symm)] at small
   intro f
   have uniform := (problem_11_4_9_b f).mp (only _ ((problem_11_4_9_a f).mpr f.continuous))
+  change BddAbove (range f) ∧ BddBelow (range f)
   simpa only [image_univ] using problem_11_3_9_b small uniform
 abbrev UniqueUniformityForcesPseudocompactness := @p242_l31 -- 242:31-32
 
