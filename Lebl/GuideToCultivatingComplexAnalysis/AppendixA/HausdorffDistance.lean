@@ -64,4 +64,32 @@ theorem p236_l03 (A B : NonemptyBoundedSet X) :
       · exact fun x hx => (belowSup B A x hx).trans (le_max_right _ _)
 abbrev DirectedAndSymmetricDistances := @p236_l03 -- 236:3-19
 
+/-- The extension in the note on p. 236 uses the extended nonnegative
+reals. Lebl asks for arbitrary nonempty subsets. The complete lattice
+also gives a value to the formula for empty sets. -/
+def p236_l20 (A B : Set X) : ENNReal := hausdorffEDist A B
+abbrev UnboundedHausdorffDistance := @p236_l20 -- 236:20-20
+
+/-- The directed suprema of infima use the same point distances as
+the real formula, now included in the extended nonnegative reals. -/
+theorem extendedHausdorffFormula (A B : Set X) :
+    UnboundedHausdorffDistance A B =
+      max (⨆ a : A, ⨅ b : B, ENNReal.ofReal (dist a.val b.val))
+        (⨆ b : B, ⨅ a : A, ENNReal.ofReal (dist b.val a.val)) := by
+  have directed (S T : Set X) :
+      (⨆ x ∈ S, infEDist x T) =
+        ⨆ x : S, ⨅ y : T, ENNReal.ofReal (dist x.val y.val) := by
+    rw [iSup_subtype (p := fun x => x ∈ S)]
+    exact iSup_congr fun x => iSup_congr fun _ => by
+      rw [iInf_subtype]
+      exact iInf_congr fun y => iInf_congr fun _ => edist_dist x y
+  exact (hausdorffEDist_def A B).trans (congrArg₂ max (directed A B) (directed B A))
+
+/-- On the original domain the extended value is exactly the image
+of the real distance, since the extended value is finite. -/
+theorem extendedHausdorffAgrees (A B : NonemptyBoundedSet X) :
+    ENNReal.ofReal (symmetricDistance A B) = UnboundedHausdorffDistance A.val B.val := by
+  rw [(DirectedAndSymmetricDistances A B).2]
+  exact ENNReal.ofReal_toReal (finiteHausdorffDistance A B)
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

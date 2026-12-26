@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev p236_l20 := @p262_l49
-abbrev UnboundedHausdorffDistance := @p236_l20 -- 236:20-20
-
 abbrev exercise_A_1_5_a := @exercise_7_1_8_a
 abbrev HausdorffPseudometricLaws := @exercise_A_1_5_a -- 236:21-26
 
