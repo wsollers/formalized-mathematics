@@ -2835,3 +2835,22 @@ differentiate these sums successively. At intermediate stages local
 representatives agree with the iterated differential by uniqueness
 of the tangent. Only the last differentiation takes place solely
 at x.
+
+PDF 102:46–58. Both sides concern mappings on all of the open
+set U. Each derivative named in the criterion must exist throughout
+that set. The empty index list represents f.
+
+For the first step use Example 2 of §10.4 and Theorem 2 via their
+corollary. For the supplied induction, restricting the total
+differential to one axis gives the corresponding partial derivative.
+Conversely, compose the partials with the coordinate projections and
+sum to recover the total differential. These fixed linear operations
+are continuous by the composition estimate. The differentiation
+rules of §10.3 pass each subsequent derivative through them. Stopping
+at a lower order gives the equivalence in parentheses.
+
+For a nonempty list, separate the first input and group the remaining
+ones by Proposition 4 of §10.2. This gives an isometry onto the
+multilinear space with factors in the listed order. Its inverse
+preserves continuity as well. No interchange of differentiation
+indices is required.

@@ -268,3 +268,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.HigherProductPartials
 import Zorich.MathematicalAnalysis2.Chapter10.LocallyBoundedPartials
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentiableByStages
 import Zorich.MathematicalAnalysis2.Chapter10.PartialsAtOnePoint
+import Zorich.MathematicalAnalysis2.Chapter10.ContinuousDifferentialsByOrder
+import Zorich.MathematicalAnalysis2.Chapter10.ContinuousStagesOnAxes
+import Zorich.MathematicalAnalysis2.Chapter10.PartialArgumentNorm
+import Zorich.MathematicalAnalysis2.Chapter10.ContinuousHigherPartials

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2, §10.5.3 and §10.5.4 through the pointwise differentiability criterion
-(printed pp. 1–85, PDF 18:1–102:45). The next passage begins at PDF 102:46.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2, §10.5.3 and §10.5.4 through continuity of the higher partials
+(printed pp. 1–85, PDF 18:1–102:58). The next passage begins at PDF 102:59.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -49,8 +49,8 @@ Unreviewed material is outside the current counts.
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
 | §10.5.3 Symmetry of the higher-order differentials | 99–101 | 13 | 0 | 2 | 15 |
-| §10.5.4 Some remarks through the pointwise differentiability criterion | 101–102 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–102 | 857 | 23 | 42 | 922 |
+| §10.5.4 Some remarks through continuity of the higher partials | 101–102 | 5 | 0 | 0 | 5 |
+| Cumulative | 18–102 | 858 | 23 | 42 | 923 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1110,6 +1110,15 @@ induction indicated in the text. [LocallyBoundedPartials](Chapter10/LocallyBound
 uses (10.57) to obtain continuity of lower partials nearby.
 [DifferentiableByStages](Chapter10/DifferentiableByStages.lean)
 justifies taking successive differentials of the sums in Theorem 2.
+
+[ContinuousHigherPartials](Chapter10/ContinuousHigherPartials.lean)
+proves both continuity equivalences in §10.5.4 (p102_l46).
+[ContinuousDifferentialsByOrder](Chapter10/ContinuousDifferentialsByOrder.lean)
+relates the highest continuous differential to successive tangents.
+[ContinuousStagesOnAxes](Chapter10/ContinuousStagesOnAxes.lean)
+iterates the criterion from §10.4.
+[PartialArgumentNorm](Chapter10/PartialArgumentNorm.lean)
+identifies the nested and multilinear partials isometrically.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
