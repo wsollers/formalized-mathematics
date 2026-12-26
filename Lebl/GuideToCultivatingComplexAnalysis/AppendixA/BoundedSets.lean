@@ -1,3 +1,4 @@
+import Mathlib.Topology.EMetricSpace.Diam
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 
 noncomputable section
@@ -85,5 +86,22 @@ theorem p235_l16_corrected {X : Type*} [MetricSpace X] [Nonempty X]
     exact zero_le_one
   · exact (discrete center x same).le
 abbrev NonemptyDiscreteBound := @p235_l16_corrected -- 235:16-17
+
+/-- The diameter on p. 235 takes values in the extended nonnegative
+reals. In particular an unbounded set may have diameter infinity. -/
+abbrev p235_l20 {X : Type*} [PseudoEMetricSpace X] (S : Set X) := Metric.ediam S
+abbrev DiameterBySupremum := @p235_l20 -- 235:20-22
+
+/-- Verify the supremum formula of p. 235. The nested suprema range
+over precisely the pairs of points of S, even when S is empty. -/
+theorem diameterIsLeastUpperBound {X : Type*} [PseudoEMetricSpace X] (S : Set X) :
+    IsLUB {d | ∃ x ∈ S, ∃ y ∈ S, d = edist x y} (DiameterBySupremum S) := by
+  unfold DiameterBySupremum p235_l20 Metric.ediam
+  constructor
+  · rintro _ ⟨x, hx, y, hy, rfl⟩
+    exact le_iSup_of_le x (le_iSup_of_le hx (le_iSup_of_le y (le_iSup_of_le hy le_rfl)))
+  · intro bound upper
+    exact iSup_le fun x => iSup_le fun hx => iSup_le fun y => iSup_le fun hy =>
+      upper ⟨x, hx, y, hy, rfl⟩
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
