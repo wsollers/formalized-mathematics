@@ -123,19 +123,6 @@ theorem p149_l03 :
       ⟨g,fun x _ => t x⟩⟩
 abbrev SineObstruction := p149_l03
 
-open BasicAnalysis2.Chapter11 in
-theorem exercise_6_1_10 :
-    JointBound (fun i => pinch (i+1)) ∧ (∀ x, Tendsto (fun n => pinch (n+1) x) atTop (𝓝 0)) ∧
-    ¬ TendstoUniformly (fun n => pinch (n+1)) 0 atTop ∧
-    ¬ Equicontinuous (fun n => pinch (n+1)) := by
-  obtain ⟨⟨M,b⟩,t,_,s⟩ := exercise_11_6_1
-  have u := s (fun n => n+1) (strictMono_nat_of_lt_succ fun _ => by omega)
-  refine ⟨⟨M,fun i => b (i+1)⟩,fun x => (t x).comp (tendsto_add_atTop_nat 1),
-    fun h => u ⟨_,h⟩,fun h => ?_⟩
-  exact u ⟨0,exercise_11_6_7 (proposition_6_1_4 h) (fun x =>
-    (t x).comp (tendsto_add_atTop_nat 1))⟩
-abbrev ShrinkingPeakFailure := exercise_6_1_10
-
 def integralFamily (F : ℕ → ℂ → ℂ) (g : ℂ × ℂ → ℂ)
     (n : ℕ) (z : closedBall (0:ℂ) 1) := ∮ w in C(0,1), F n w * g (z,w)
 

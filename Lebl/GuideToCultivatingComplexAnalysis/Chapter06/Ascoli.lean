@@ -117,6 +117,64 @@ theorem exercise_6_1_9 (f d : ℕ → ℝ → ℂ)
   exact ⟨⟨g, continuous⟩, σ, increasing, uniform⟩
 abbrev BoundedDerivativeSelection := @exercise_6_1_9
 
+/-- Lebl's rational peaks on the symmetric unit interval.
+The exercise uses the positive indices, represented below by `n + 1`. -/
+def rationalPeak (n : ℕ) (x : Icc (-1 : ℝ) 1) : ℝ :=
+  n * x.val / (1 + (n * x.val) ^ 2)
+
+/-- Supplied solution of Exercise 6.1.10, p. 153. The value at the
+moving point 1/(n+1) stays equal to one half, while the values at
+zero vanish. The same pair rules out equicontinuity at zero. -/
+theorem exercise_6_1_10 :
+    JointBound (fun n => rationalPeak (n+1)) ∧
+    (∀ x, Tendsto (fun n => rationalPeak (n+1) x) atTop (𝓝 0)) ∧
+    ¬ TendstoUniformly (fun n => rationalPeak (n+1)) 0 atTop ∧
+    ¬ Equicontinuous (fun n => rationalPeak (n+1)) := by
+  have decays := tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+  let center (n : ℕ) : Icc (-1 : ℝ) 1 := ⟨1 / ((n : ℝ) + 1),
+    le_trans (by norm_num : (-1 : ℝ) ≤ 0) (by positivity),
+    (div_le_one (by positivity)).mpr (by simp)⟩
+  have height (n : ℕ) : rationalPeak (n+1) (center n) = 1 / 2 := by
+    have pos : 0 < (n : ℝ) + 1 := by positivity
+    simp only [rationalPeak, center, Nat.cast_add, Nat.cast_one, one_div, mul_inv_cancel₀ pos.ne']
+    norm_num
+  refine ⟨⟨1 / 2, ?_⟩, ?_, ?_, ?_⟩
+  · intro n x
+    let t : ℝ := ((n+1 : ℕ) : ℝ) * x.val
+    change ‖t / (1 + t ^ 2)‖ ≤ (1 : ℝ) / 2
+    have pos : 0 < 1 + t ^ 2 := by positivity
+    rw [Real.norm_eq_abs, abs_div, abs_of_pos pos, div_le_iff₀ pos]
+    nlinarith [sq_nonneg (|t| - 1), sq_abs t]
+  · intro x
+    by_cases zero : x.val = 0
+    · simp [rationalPeak, zero]
+    have denom : (0 : ℝ) ^ 2 + x.val ^ 2 ≠ 0 := by simpa using pow_ne_zero 2 zero
+    have tends := (decays.mul_const x.val).div ((decays.pow 2).add_const (x.val ^ 2)) denom
+    simp only [zero_mul, zero_div] at tends
+    apply tends.congr'
+    refine Eventually.of_forall fun n => ?_
+    simp only [Pi.div_apply, rationalPeak, Nat.cast_add, Nat.cast_one]
+    have pos : 0 < (n : ℝ) + 1 := by positivity
+    field_simp
+  · intro uniform
+    obtain ⟨n, small⟩ := (Metric.tendstoUniformly_iff.mp uniform (1/2) (by norm_num)).exists
+    have h := small (center n)
+    rw [height] at h
+    norm_num [Real.dist_eq] at h
+  · intro equi
+    let origin : Icc (-1 : ℝ) 1 := ⟨0, by norm_num⟩
+    obtain ⟨δ, positive, control⟩ :=
+      Metric.equicontinuousAt_iff.mp (equi origin) (1/2) (by norm_num)
+    obtain ⟨n, near⟩ := (decays.eventually (gt_mem_nhds positive)).exists
+    have close : dist (center n) origin < δ := by
+      change dist (1 / ((n : ℝ) + 1)) 0 < δ
+      rw [Real.dist_eq, sub_zero, abs_of_pos (by positivity)]
+      exact near
+    have h := control (center n) close n
+    rw [height] at h
+    norm_num [rationalPeak, origin, Real.dist_eq] at h
+abbrev ShrinkingPeakFailure := exercise_6_1_10
+
 variable {U : Set ℂ}
 
 def layer (U : Set ℂ) (n : ℕ) :=

@@ -308,6 +308,12 @@ for complex-valued functions on the real interval. The common derivative
 bound gives a common Lipschitz constant, hence equicontinuity. Apply
 Theorem 6.1.6 to the restrictions to [0, 1]. The uniform limit is continuous.
 
+For Exercise 6.1.10, the supplied solution bounds the absolute value
+of t/(1 + t²) by 1/2 using (|t| − 1)² ≥ 0. At fixed x ≠ 0, divide
+the numerator and denominator by (n + 1)² to get the pointwise limit.
+The value at 0 is always 0. At 1/(n + 1) the value stays at 1/2,
+excluding uniform convergence and equicontinuity at 0.
+
 Remark 6.3.2 (`remark_6_3_2`) mentions the Schwarz–Christoffel formula
 without a proof. The supplied argument starts with the normalized
 Riemann map. Connectedness of the polygonal boundary gives simple
