@@ -35,19 +35,6 @@ theorem p103_l37 {x : ℝ} (hx : 0 < x) (hn : ∀ t ∈ Ioc (0:ℝ) x, Real.sin 
 
 abbrev PositiveBeforeFirstSineZero := @p103_l37
 
-theorem p103_l33 (hn : ∀ t : ℝ, 0 < t → Real.sin t ≠ 0) (x : ℝ) (hx : 0 < x) :
-    0 < Real.cos x := by
-  by_contra! hneg
-  obtain ⟨z,hz,he⟩ := theorem_9_7_1 hx p103_l16.2.1.continuousOn
-    (.inr ⟨hneg,by rw [theorem_4_7_2_e.2]; norm_num⟩)
-  have hp : 0 < z := hz.1.lt_of_ne (fun heq => by
-    rw [← heq,theorem_4_7_2_e.2] at he
-    exact one_ne_zero he)
-  apply hn (z+z) (add_pos hp hp)
-  rw [(theorem_4_7_2_d z z).2,he,mul_zero,zero_mul,zero_add]
-
-abbrev PositiveCosineWithoutSineZeros := p103_l33
-
 def cotangent (x : ℝ) := Real.cos x / Real.sin x
 
 theorem p103_l41 {x : ℝ} (hn : Real.sin x ≠ 0) :

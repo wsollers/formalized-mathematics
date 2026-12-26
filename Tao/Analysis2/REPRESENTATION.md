@@ -1753,6 +1753,12 @@ At the origin sine vanishes and its derivative equals cos(0) = 1.
 For positive y the distance |0−y| equals y, so the same c gives
 the required interval (0,c) containing no sine zero.
 
+In Lemma 4.7.3 suppose that sine has no positive zero. A zero
+of cosine at t > 0 would make sin(t+t) vanish by the addition
+formula. Since cos(0) = 1, any nonpositive value at x > 0 would
+yield a cosine zero in (0,x] by the intermediate value theorem
+of §2.4. Thus cosine stays positive for all x > 0.
+
 The proof of a positive sine zero integrates the cotangent derivative
 bound. The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s

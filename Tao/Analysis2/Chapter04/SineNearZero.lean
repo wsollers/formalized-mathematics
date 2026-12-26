@@ -1,8 +1,10 @@
 import Tao.Analysis2.Chapter04.TrigonometricLaws
 import Tao.Analysis2.Chapter04.IsolatedZeros
+import Tao.Analysis2.Chapter04.PositiveExponentialRange
 
-/-! Exercise 4.7.2, PDF 104. The simple zero at the origin
-separates all positive zeros of sine from zero. -/
+/-! Lemma 4.7.3 and Exercise 4.7.2, PDF 103–104. Isolate the
+simple zero at the origin and use the addition formula to study
+the signs of the trigonometric functions. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -18,5 +20,25 @@ theorem exercise_4_7_2 : ∃ c > 0, ∀ y ∈ Ioo (0 : ℝ) c, Real.sin y ≠ 0 
   exact isolated y (distance.symm ▸ inside.1) (distance.symm ▸ inside.2)
 
 abbrev FirstSineZeroSeparated := exercise_4_7_2
+
+/-- If cosine vanished at t > 0 then sine would vanish at 2t.
+Since cosine starts at one, the intermediate value theorem now
+precludes every nonpositive value on the positive half-line. -/
+theorem p103_l33 (noSineZero : ∀ t : ℝ, 0 < t → Real.sin t ≠ 0) (x : ℝ) (positive : 0 < x) :
+    0 < Real.cos x := by
+  have noCosineZero (t : ℝ) (aboveZero : 0 < t) : Real.cos t ≠ 0 := by
+    intro root
+    apply noSineZero (t+t) (add_pos aboveZero aboveZero)
+    rw [(theorem_4_7_2_d t t).2, root, mul_zero, zero_mul, zero_add]
+  by_contra! nonpositive
+  have initial : Real.cos 0 = 1 := theorem_4_7_2_e.2
+  obtain ⟨t, inside, root⟩ := intermediateValueOnSegment positive.le p103_l16.2.1
+    (.inr ⟨nonpositive, by rw [initial]; exact zero_le_one⟩)
+  have aboveZero : 0 < t := inside.1.lt_of_ne (fun atZero => by
+    rw [← atZero, initial] at root
+    exact one_ne_zero root)
+  exact noCosineZero t aboveZero root
+
+abbrev PositiveCosineWithoutSineZeros := p103_l33
 
 end Tao.Analysis2.Chapter04

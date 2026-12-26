@@ -612,6 +612,10 @@ with tolerance |f′(x)|. The application to sine
 (`exercise_4_7_2`) uses Theorem 4.7.2(b,e) to show its zero
 at the origin has derivative one, excluding all other zeros
 in a small interval to the right.
+For the first step of Lemma 4.7.3 (`p103_l33`), the sine addition
+formula rules out positive cosine zeros under the contradiction
+hypothesis. The intermediate value theorem of §2.4 then gives
+positive cosine throughout the positive half-line.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The
