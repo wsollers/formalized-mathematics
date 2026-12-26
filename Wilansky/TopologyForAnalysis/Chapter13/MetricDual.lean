@@ -3,6 +3,7 @@ import Wilansky.TopologyForAnalysis.Chapter13.WeakBalls
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter13
 open Set Topology Filter
+open scoped BoundedContinuousFunction
 universe u
 
 inductive Sample (X : Type u)

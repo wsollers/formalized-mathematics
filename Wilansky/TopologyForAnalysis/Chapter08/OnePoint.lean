@@ -76,7 +76,7 @@ private theorem localOfLocalExtension [LocallyCompactSpace (OnePoint X)] :
   isOpenEmbedding_coe.isEmbedding.toHomeomorph.locallyCompactSpace_iff.mpr
     (theorem_5_4_12 isOpen_range_coe)
 
-theorem theorem_8_1_2_regular [NoncompactSpace X] [RegularSpace X] :
+theorem theorem_8_1_2_regular [RegularSpace X] :
     RegularSpace (OnePoint X) ↔ LocallyCompactSpace X := by
   constructor
   · intro regular

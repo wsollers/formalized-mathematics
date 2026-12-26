@@ -128,7 +128,7 @@ private theorem bilateralMetric [FirstCountableTopology G] :
   have valid : IsSemimetric D := by
     refine ⟨fun x y => add_nonneg (law.nonnegative x y) (law.nonnegative _ _),
       fun x y => congrArg₂ (· + ·) (law.symmetric x y) (law.symmetric _ _),
-      fun x => by simp [D,law.diagonal],fun x y z => ?_⟩
+      fun x => by simp only [D,d,law.diagonal,add_zero],fun x y z => ?_⟩
     unfold D
     linarith [law.triangle x y z,law.triangle x⁻¹ y⁻¹ z⁻¹]
   refine ⟨asSpace valid,?_,d,law,left,fun _ _ => rfl⟩
@@ -179,7 +179,9 @@ private def stableConjugation (G : Type u) [Group G] [TopologicalSpace G] [IsTop
 private theorem rightFromConjugation [FirstCountableTopology G] (stable : stableConjugation G)
     {F : Filter G} (small : @Cauchy G (LeftStructure G) F) :
     @Cauchy G (RightStructure G) F := by
-  refine problem_12_1_18_a.cauchy_iff.mpr ⟨small.1,?_⟩
+  refine (@Filter.HasBasis.cauchy_iff G (RightStructure G) _ _ _
+    problem_12_1_18_a F).mpr ⟨small.1,?_⟩
+  letI := LeftStructure G
   intro U near
   by_contra failure
   push_neg at failure
@@ -205,6 +207,7 @@ private theorem rightFromConjugation [FirstCountableTopology G] (stable : stable
   have null : Tendsto (fun n => (u n)⁻¹ * v n) atTop (𝓝 1) := by
     intro W around
     obtain ⟨i,_,inside⟩ := basis.toHasBasis.mem_iff.mp around
+    change ∀ᶠ n in atTop, (u n)⁻¹ * v n ∈ W
     filter_upwards [eventually_ge_atTop i] with n large
     exact inside (close i _ (hitU n i large) _ (hitV n i large))
   obtain ⟨n,conflict⟩ := ((stable _ _ cauchy null).eventually_mem near).exists

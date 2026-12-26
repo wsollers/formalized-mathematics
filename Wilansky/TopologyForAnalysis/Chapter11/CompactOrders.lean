@@ -10,11 +10,16 @@ open Set Filter Topology TopologicalSpace UniformSpace Chapter08
 open scoped Uniformity OnePoint
 variable {X : Type*}
 
+local instance regularOnePoint [TopologicalSpace X] [LocallyCompactSpace X] [RegularSpace X] :
+    RegularSpace (OnePoint X) :=
+  theorem_8_1_2_regular.mpr inferInstance
+
 section
 variable [u : UniformSpace X]
 
 theorem problem_11_5_104 [T0Space X] (small : TotallyBounded (univ : Set X)) :
     BetaUniformity X ≤ u := by
+  haveI : T35Space X := @T35Space.mk X _ inferInstance theorem_11_5_2
   haveI : CompactSpace (Completion X) := (problem_11_5_1 (theorem_11_5_6_a (X := X)).1).mpr small
   obtain ⟨extension,agrees⟩ := lemma_8_3_2
     (⟨(↑),Completion.continuous_coe X⟩ : C(X,Completion X))
@@ -24,7 +29,8 @@ theorem problem_11_5_104 [T0Space X] (small : TotallyBounded (univ : Set X)) :
     id (↑) (Completion.isUniformInducing_coe X)).mpr
   rw [Function.comp_id,← agrees]
   exact @UniformContinuous.comp X (Beta X) (Completion X) (BetaUniformity X) _ _ extension eta
-    (CompactSpace.uniformContinuous_of_continuous extension.continuous) uniformContinuous_comap
+    (CompactSpace.uniformContinuous_of_continuous extension.continuous)
+    (@uniformContinuous_comap X (Beta X) eta _)
 abbrev BetaFinestCompatiblePrecompact := @problem_11_5_104 -- 255:17-23
 
 theorem problem_11_4_106 (failure : ¬ TotallyBounded (univ : Set X)) :
@@ -83,15 +89,17 @@ abbrev AlphaPrecompact := @example_11_4_2_alphaTotal -- 242:42-46
 theorem problem_11_5_106_b (u : UniformSpace X) (same : u.toTopologicalSpace = t) :
     u ≤ AlphaUniformity X := by
   subst t
-  exact uniformContinuous_iff_le_comap.mp onePointUniform
+  letI := u
+  exact uniformContinuous_iff_le_comap.mp (onePointUniform (X := X))
 abbrev AlphaCoarsestEvenWithoutPrecompactness := @problem_11_5_106_b -- 255:30-31
 theorem problem_11_5_105 (u : UniformSpace X) (same : u.toTopologicalSpace = t)
     (_small : @TotallyBounded X u univ) : u ≤ AlphaUniformity X :=
   problem_11_5_106_b u same
 abbrev AlphaCoarsestCompatiblePrecompact := @problem_11_5_105 -- 255:24-28
 
-theorem example_11_4_2_order [T2Space X] : BetaUniformity X ≤ AlphaUniformity X :=
-  problem_11_5_106_b _ example_11_4_2_topology
+theorem example_11_4_2_order [T2Space X] : BetaUniformity X ≤ AlphaUniformity X := by
+  haveI : T35Space X := @T35Space.mk X t inferInstance p157_l11.2
+  exact problem_11_5_106_b _ example_11_4_2_topology
 abbrev BetaDominatesAlpha := @example_11_4_2_order -- 242:46-49
 theorem example_11_4_2_compact [T2Space X] [CompactSpace X] : BetaUniformity X = AlphaUniformity X :=
   (theorem_11_4_6 (X := X)).unique example_11_4_2_topology example_11_4_2_alphaTopology
@@ -103,17 +111,19 @@ theorem uniqueAtOnePoint [T2Space X] (bounded : Chapter04.Pseudocompact X)
   obtain ⟨h,agrees⟩ := same
   letI : UniformSpace (OnePoint X) := uniformSpaceOfCompactR1
   have reverse : AlphaUniformity X ≤ BetaUniformity X := by
-    apply uniformContinuous_iff_le_comap.mp
+    apply (@uniformContinuous_iff_le_comap X (Beta X) (AlphaUniformity X) _ eta).mp
     have composition : h.symm ∘ ((↑) : X → OnePoint X) = eta := by
-      ext x
+      funext x
       exact h.symm_apply_eq.mpr (congrFun agrees x).symm
     rw [← composition]
     exact @UniformContinuous.comp X (OnePoint X) (Beta X) (AlphaUniformity X) _ _ h.symm (↑)
-      (CompactSpace.uniformContinuous_of_continuous h.symm.continuous) uniformContinuous_comap
+      (CompactSpace.uniformContinuous_of_continuous h.symm.continuous)
+      (@uniformContinuous_comap X (OnePoint X) (↑) _)
   refine ⟨AlphaUniformity X,example_11_4_2_alphaTopology,fun v compatible => ?_⟩
   apply le_antisymm (problem_11_5_106_b _ compatible)
   apply reverse.trans
   subst t
+  letI := v
   exact problem_11_5_104 (problem_11_3_22_a bounded)
 
 theorem problem_11_5_108 [T2Space X] [CountablyCompactSpace X] [NoncompactSpace X]

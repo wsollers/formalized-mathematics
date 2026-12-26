@@ -7,6 +7,7 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter13
 open Set Topology Filter Chapter12
+open scoped BoundedContinuousFunction
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 def underlying (x : WeakSpace ℝ E) := (toWeakSpace ℝ E).symm x

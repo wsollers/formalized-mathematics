@@ -7,6 +7,7 @@ import Mathlib.Topology.Algebra.Module.Basic
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Topology TopologicalSpace Chapter08 Chapter12
+open scoped BoundedContinuousFunction
 
 variable {X : Type*} [TopologicalSpace X] [T35Space X]
 

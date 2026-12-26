@@ -8,22 +8,23 @@ open scoped Uniformity
 variable {X : Type*}
 
 theorem p225_l36 [UniformSpace X] : T0Space X ↔ T35Space X :=
-  ⟨fun separated => ⟨separated,theorem_11_5_2⟩,fun separated => separated.toT0Space⟩
+  ⟨fun separated => @T35Space.mk X _ separated theorem_11_5_2,fun separated => separated.toT0Space⟩
 abbrev UniformSeparationEquivalentToTychonoff := @p225_l36 -- 225:35-37
+
+private theorem transferSequentialCompleteness {A B : Type*} [UniformSpace A] [UniformSpace B]
+    (h : A ≃ᵤ B) (complete : SequentialCompleteness B) : SequentialCompleteness A := by
+  intro x small
+  obtain ⟨b,limit⟩ := complete (h ∘ x) (by
+    unfold CauchySeq
+    rw [← Filter.map_map]
+    exact Cauchy.map small h.uniformContinuous)
+  refine ⟨h.symm b,?_⟩
+  simpa [Function.comp_def] using (h.symm.continuous.tendsto b).comp limit
 
 theorem p233_l33 [UniformSpace X] {Y : Type*} [UniformSpace Y] (e : X ≃ᵤ Y) :
     (CompleteSpace X ↔ CompleteSpace Y) ∧
-      (SequentialCompleteness X ↔ SequentialCompleteness Y) := by
-  have transfer {A B : Type*} [UniformSpace A] [UniformSpace B] (h : A ≃ᵤ B)
-      (complete : SequentialCompleteness B) : SequentialCompleteness A := by
-    intro x small
-    obtain ⟨b,limit⟩ := complete (h ∘ x) (by
-      unfold CauchySeq
-      rw [← Filter.map_map]
-      exact Cauchy.map small h.uniformContinuous)
-    refine ⟨h.symm b,?_⟩
-    simpa [Function.comp_def] using (h.symm.continuous.tendsto b).comp limit
-  exact ⟨e.completeSpace_iff,transfer e.symm,transfer e⟩
+      (SequentialCompleteness X ↔ SequentialCompleteness Y) :=
+  ⟨e.completeSpace_iff,transferSequentialCompleteness e.symm,transferSequentialCompleteness e⟩
 abbrev BothCompletenessPropertiesUniformlyInvariant := @p233_l33 -- 233:31-34 UniformEquiv.completeSpace_iff
 
 theorem problem_11_3_22_c [t : TopologicalSpace X] (bounded : Chapter04.Pseudocompact X)
@@ -45,8 +46,9 @@ theorem p247_l48_a :
   refine ⟨⊥,?_,fun second => ?_⟩
   · change IsCountablyGenerated (𝓟 (diagonal ℝ))
     infer_instance
-  · haveI : DiscreteTopology ℝ := ⟨rfl⟩
-    exact not_countable (separableSpace_iff_countable.mp inferInstance)
+  · letI : TopologicalSpace ℝ := ⊥
+    haveI : DiscreteTopology ℝ := ⟨rfl⟩
+    exact (Chapter05.p095_l48 (X := ℝ)).2 second
 abbrev CountableUniformBaseWithoutSecondCountability := p247_l48_a -- 247:47-48
 
 theorem p247_l48_b :

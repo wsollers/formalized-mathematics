@@ -84,9 +84,12 @@ theorem problem_12_2_1 : plateau ∈ closure (range asMap) \ range asMap := by
   constructor
   · apply closure_mono (image_subset_range asMap ascending)
     rw [problem_12_2_102_closure]
-    refine ⟨⟨?_,?_⟩,fun x y ordered => min_le_min (by
-      exact mul_le_mul_of_nonneg_left ordered (by norm_num)) le_rfl⟩
-    all_goals apply Subtype.ext; norm_num [plateau]
+    refine ⟨⟨?_,?_⟩,?_⟩
+    · apply Subtype.ext; norm_num [plateau]
+    · apply Subtype.ext; norm_num [plateau]
+    intro x y ordered
+    change min (2*x.val) 1 ≤ min (2*y.val) 1
+    exact min_le_min (mul_le_mul_of_nonneg_left (show x.val ≤ y.val from ordered) zero_le_two) le_rfl
   rintro ⟨g,equal⟩
   let half : unitInterval := ⟨1/2,by norm_num,by norm_num⟩
   have collapsed : asMap g half = asMap g 1 := by
@@ -124,13 +127,11 @@ theorem problem_12_2_4_converse :
   refine ⟨example_12_2_3_both,fun complete => example_12_2_3_right ?_⟩
   have inducing : @IsUniformInducing IntervalGroup IntervalGroup
       forwardUniformity reverseUniformity Inv.inv := by
-    refine @IsUniformInducing.mk IntervalGroup IntervalGroup forwardUniformity reverseUniformity
-      Inv.inv ?_
-    change comap (Prod.map Inv.inv Inv.inv)
-      (comap (Prod.map (fun g : IntervalGroup => asMap g⁻¹) (fun g => asMap g⁻¹))
-        (uniformity IntervalMaps)) = _
-    rw [comap_comap]
-    simp [Function.comp_def,Prod.map,forwardUniformity,uniformity_comap]
+    apply (@isUniformInducing_iff_uniformSpace IntervalGroup IntervalGroup
+      forwardUniformity reverseUniformity Inv.inv).mpr
+    have cancel : (fun g : IntervalGroup => asMap g⁻¹) ∘ Inv.inv = asMap :=
+      funext fun g => congrArg asMap (inv_inv g)
+    rw [reverseUniformity,forwardUniformity,← UniformSpace.comap_comap,cancel]
   exact (@IsUniformInducing.completeSpace_congr IntervalGroup IntervalGroup
     forwardUniformity reverseUniformity Inv.inv inducing inv_surjective).mpr complete
 abbrev BilateralCompletenessNeedNotImplyLeftCompleteness := problem_12_2_4_converse -- 278:24-25
@@ -139,8 +140,7 @@ theorem problem_12_2_6 :
       @Cauchy IntervalGroup reverseUniformity F ↔ @Cauchy IntervalGroup forwardUniformity F := by
   intro same
   apply problem_12_2_4_converse.2
-  constructor
-  intro F small
+  refine @CompleteSpace.mk IntervalGroup reverseUniformity (fun {F} small => ?_)
   have both : @Cauchy IntervalGroup (reverseUniformity ⊓ forwardUniformity) F :=
     cauchy_inf_uniformSpace.mpr ⟨small,(same F).mp small⟩
   obtain ⟨g,limit⟩ := @CompleteSpace.complete IntervalGroup (reverseUniformity ⊓ forwardUniformity)
@@ -203,8 +203,10 @@ theorem problem_12_2_1_hint :
   rw [value,perturbed,Real.dist_eq,sub_right_comm,sub_self,zero_sub,abs_neg,
     abs_of_nonneg (mul_nonneg (reciprocalPositive n).le
       (mul_nonneg x.property.1 (sub_nonneg.mpr x.property.2)))]
-  exact (mul_le_of_le_one_right (reciprocalPositive n).le
-    (by nlinarith [x.property.2])).trans_lt ((reciprocalDecreases.antitone large).trans_lt small)
+  have bound : x.val * (1-x.val) ≤ 1 :=
+    (mul_le_of_le_one_right x.property.1 (sub_le_self _ x.property.1)).trans x.property.2
+  exact (mul_le_of_le_one_right (reciprocalPositive n).le bound).trans_lt
+    ((reciprocalDecreases.antitone large).trans_lt small)
 abbrev PolynomialPerturbationsApproximatePlateau := problem_12_2_1_hint -- 277:65-278:18
 
 theorem problem_12_2_101 (sequence : ℕ → IntervalGroup)
@@ -257,13 +259,17 @@ theorem p275_l24 :
   have right : RightStructure IntervalGroup = forwardUniformity :=
     (p264_l04 (problem_12_1_7_a example_12_1_3.toLengthLaws).2).symm.trans
       isometry.isUniformInducing.comap_uniformSpace.symm
-  let swap : @UniformEquiv IntervalGroup IntervalGroup
-      (LeftStructure IntervalGroup) (RightStructure IntervalGroup) :=
-    ⟨⟨Inv.inv,Inv.inv,inv_inv,inv_inv⟩,problem_12_2_105_b,problem_12_2_105_a⟩
-  refine ⟨right,swap.isUniformInducing.comap_uniformSpace.symm.trans ?_⟩
-  change UniformSpace.comap Inv.inv (RightStructure IntervalGroup) = _
-  rw [right,forwardUniformity,← UniformSpace.comap_comap]
-  rfl
+  have swap : @IsUniformInducing IntervalGroup IntervalGroup
+      (LeftStructure IntervalGroup) (RightStructure IntervalGroup) Inv.inv := by
+    refine @IsUniformInducing.of_comp IntervalGroup IntervalGroup IntervalGroup
+      (LeftStructure IntervalGroup) (RightStructure IntervalGroup) (LeftStructure IntervalGroup)
+      Inv.inv Inv.inv problem_12_2_105_b problem_12_2_105_a ?_
+    rw [show (Inv.inv : IntervalGroup → IntervalGroup) ∘ Inv.inv = id from funext inv_inv]
+    exact @IsUniformInducing.id IntervalGroup (LeftStructure IntervalGroup)
+  refine ⟨right,(@IsUniformInducing.comap_uniformSpace IntervalGroup IntervalGroup
+    (LeftStructure IntervalGroup) (RightStructure IntervalGroup) Inv.inv swap).symm.trans ?_⟩
+  rw [right,forwardUniformity]
+  exact (UniformSpace.comap_comap (f := (Inv.inv : IntervalGroup → IntervalGroup)) (g := asMap)).symm
 abbrev IntervalGroupSidedUniformitiesByEvaluation := p275_l24 -- 275:21-24
 
 theorem example_12_2_4 :

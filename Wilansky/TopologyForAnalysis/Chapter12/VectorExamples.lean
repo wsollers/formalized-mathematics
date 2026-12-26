@@ -5,7 +5,7 @@ import Mathlib.Topology.ContinuousMap.Bounded.Normed
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter12
 open Set Filter Topology TopologicalSpace Metric
-open scoped Pointwise
+open scoped Pointwise BoundedContinuousFunction
 
 private def boundedTest {X : Type*} [TopologicalSpace X] (f : C(X,unitInterval)) : X →ᵇ ℝ :=
   BoundedContinuousFunction.mkOfBound

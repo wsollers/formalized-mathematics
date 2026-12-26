@@ -75,8 +75,8 @@ theorem problem_12_4_13 (S : Submodule ℝ E) (closed : IsClosed (S : Set E))
 abbrev NormalizedSubspaceSeparator := @problem_12_4_13 -- 294:27-32 geometric_hahn_banach_closed_point
 theorem problem_12_4_15 (S : Submodule ℝ E) :
     IsClosed (S : Set E) ↔ IsClosed (toWeakSpace ℝ E '' (S : Set E)) := by
-  rw [← closure_eq_iff_isClosed,← closure_eq_iff_isClosed,
-    ← S.convex.toWeakSpace_closure ℝ,(Set.image_injective (toWeakSpace ℝ E).injective).eq_iff]
+  rw [← closure_eq_iff_isClosed,← closure_eq_iff_isClosed,← S.convex.toWeakSpace_closure ℝ]
+  exact (toWeakSpace ℝ E).injective.image_injective.eq_iff.symm
 abbrev WeakAndStrongClosedSubspacesAgree := @problem_12_4_15 -- 294:36-41 Convex.toWeakSpace_closure
 
 def p291_l16 (E : Type*) [SeminormedAddCommGroup E] [NormedSpace ℝ E] :
@@ -131,13 +131,17 @@ theorem problem_12_4_201_a [CompleteSpace E] : Chapter08.Hemicompact (WeakDual �
   obtain ⟨M,upper⟩ := (isBounded_iff_subset_closedBall (0 : StrongDual ℝ E)).mp
     (WeakDual.isBounded_toWeakDual_preimage_iff_isBounded.mpr bound)
   obtain ⟨n,large⟩ := exists_nat_ge M
-  exact ⟨_,mem_range_self n,fun f member => closedBall_subset_closedBall large
-    (upper (show f.toStrongDual ∈ StrongDual.toWeakDual ⁻¹' K by simpa))⟩
+  refine ⟨dualBall E n,mem_range_self n,?_⟩
+  intro f member
+  change f.toStrongDual ∈ closedBall (0 : StrongDual ℝ E) (n : ℝ)
+  exact closedBall_subset_closedBall large
+    (upper (show f.toStrongDual ∈ StrongDual.toWeakDual ⁻¹' K by simpa using member))
 abbrev BanachWeakDualHemicompact := @problem_12_4_201_a -- 297:12-13 WeakDual.isBounded_iff_isVonNBounded
 end Seminormed
 
 section Normed
-variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+universe u
+variable {E : Type u} {F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 theorem corollary_12_4_2 : T2Space (WeakSpace ℝ E) := inferInstance
 abbrev WeakNormedSpaceSeparated := @corollary_12_4_2 -- 290:35-40
@@ -173,9 +177,9 @@ def corollary_12_4_5 (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] :
   simpa [attained] using lower
 abbrev IsometryIntoContinuousFunctionsOnDualDisc := corollary_12_4_5 -- 292:3-17 exists_dual_vector''
 theorem problem_12_4_117 [SeparableSpace E] :
-    ∃ (K : Type _) (_ : TopologicalSpace K) (_ : CompactSpace K),
+    ∃ (K : Type u) (_ : TopologicalSpace K) (_ : CompactSpace K),
       MetrizableSpace K ∧ Nonempty (E →ₗᵢ[ℝ] C(K,ℝ)) :=
-  ⟨DualUnitDisc E,inferInstance,problem_12_4_116_b.1,problem_12_4_116_b.2,⟨corollary_12_4_5 E⟩⟩
+  ⟨↥(DualUnitDisc E),inferInstance,problem_12_4_116_b.1,problem_12_4_116_b.2,⟨corollary_12_4_5 E⟩⟩
 abbrev SeparableSpaceCongruenceIntoCompactMetricFunctions := @problem_12_4_117 -- 296:24-25
 
 variable [CompleteSpace E]
