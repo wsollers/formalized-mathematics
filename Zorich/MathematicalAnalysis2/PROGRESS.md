@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2, §10.5.3, §10.5.4 and §10.5.5 through Exercise 1
-(printed pp. 1–86, PDF 18:1–103:9). The next passage begins at PDF 103:10.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2, §10.5.3, §10.5.4 and §10.5.5 through Exercise 2
+(printed pp. 1–86, PDF 18:1–103:11). The next passage begins at PDF 103:12.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -50,8 +50,8 @@ Unreviewed material is outside the current counts.
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
 | §10.5.3 Symmetry of the higher-order differentials | 99–101 | 13 | 0 | 2 | 15 |
 | §10.5.4 Some remarks | 101–103 | 8 | 0 | 1 | 9 |
-| §10.5.5 Problems and exercises through Exercise 1 | 103 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–103 | 862 | 23 | 43 | 928 |
+| §10.5.5 Problems and exercises through Exercise 2 | 103 | 2 | 0 | 0 | 2 |
+| Cumulative | 18–103 | 863 | 23 | 43 | 929 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1136,6 +1136,10 @@ formula holds when the two counts agree.
 supplies the detailed proof of (10.64) requested in §10.5.5,
 Exercise 1. The norm estimate gives the limit directly and uniqueness
 identifies both the ordinary and attached derivative values.
+
+[DifferentialPermutations](Chapter10/DifferentialPermutations.lean)
+gives the induction requested in §10.5.5, Exercise 2. It proves
+invariance under an arbitrary permutation at every positive order.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

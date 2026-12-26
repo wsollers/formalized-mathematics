@@ -2883,3 +2883,18 @@ belong to U. Given ε, require the original quotient error to be
 less than ε divided by 1 + ‖L‖. Formula (10.28) then bounds the
 new error even when L is zero. The equality of attached vectors
 uses the parallel translation of §10.3.
+
+PDF 103:10–11. Exercise 2 asks for the induction omitted at
+PDF 101:7–10. The earlier proof treats one transposition. The
+exercise uses the same fixed evaluations and supplies an induction
+for all permutations without assuming the symmetry conclusion.
+
+The preceding differential exists on a neighborhood of the point.
+Permuting its arguments gives equal functions there by induction.
+Apply the linear postcomposition rule to each fixed evaluation.
+Uniqueness of the tangent gives equality after differentiation
+in the first argument. To change that first argument, bring the
+desired one to second place, apply symmetry to the second
+differential of the mapping two orders lower and reverse the
+preliminary move. Every permutation consists of such a choice
+of first argument followed by a permutation of the tail.
