@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter04.TrigonometricRealParts
+import Tao.Analysis2.Chapter04.TrigonometricCoefficients
 import Tao.Analysis2.Chapter04.TrigonometricRatios
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
@@ -12,33 +12,6 @@ noncomputable section
 
 open Complex Set Tao.Analysis1.Chapter07
 open scoped ENNReal
-
-def cosineCoefficient (n : ℕ) := (I^n).re / (n.factorial:ℝ)
-
-def sineCoefficient (n : ℕ) := (I^n).im / (n.factorial:ℝ)
-
-theorem trigTerm (x : ℝ) (n : ℕ) :
-    (complexExpTerm (I*x) n).re = terms 0 cosineCoefficient x n ∧
-    (complexExpTerm (I*x) n).im = terms 0 sineCoefficient x n := by
-  have he : complexExpTerm (I*x) n = I^n * ((expTerms x n:ℝ):ℂ) := by
-    simp only [complexExpTerm,expTerms,mul_pow,ofReal_div,ofReal_pow,ofReal_natCast]
-    ring
-  rw [he]
-  simp only [mul_re,mul_im,ofReal_re,ofReal_im,mul_zero,zero_add,sub_zero,terms,PowerTerm,
-    definition_4_1_1,cosineCoefficient,sineCoefficient,expTerms]
-  constructor <;> ring
-
-theorem p103_l12_series (x : ℝ) :
-    SumsTo (terms 0 cosineCoefficient x) (Real.cos x) ∧
-    SumsTo (terms 0 sineCoefficient x) (Real.sin x) := by
-  change NumericalSeriesSumsTo (terms 0 cosineCoefficient x) (Real.cos x) ∧
-    NumericalSeriesSumsTo (terms 0 sineCoefficient x) (Real.sin x)
-  have h := (p100_l53 _ _).mp (p100_l67 (I*x))
-  rw [(theorem_4_7_2_f_parts x).1,(theorem_4_7_2_f_parts x).2]
-  exact ⟨by simpa only [(trigTerm x _).1] using h.1,
-    by simpa only [(trigTerm x _).2] using h.2⟩
-
-abbrev RealTrigonometricExpansion := p103_l12_series
 
 theorem p103_l12 : Radius cosineCoefficient = ∞ ∧ Radius sineCoefficient = ∞ := by
   exact ⟨p081_l15 0 _ _ (fun x _ => ⟨_,(p103_l12_series x).1⟩) (fun _ h => (not_top_lt h).elim),

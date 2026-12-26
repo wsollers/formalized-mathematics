@@ -1714,6 +1714,12 @@ two degrees, so its ratio of magnitudes is a product of consecutive
 ratios from the exponential series. Both factors tend to zero by
 Exercise 4.5.1. At zero all positive-degree terms vanish.
 
+To include every degree for the real expansions, factor iⁿ out of
+the nth term of exp(ix). Its real and imaginary parts are the terms
+with coefficients Re(iⁿ)/n! and Im(iⁿ)/n!, respectively. Each projection
+commutes with finite sums and passage to the limit by §4.6, so the
+ordered series sum to cos x and sin x.
+
 The addition formula and conjugation supply the real
 identities. All-degree coefficients with zeros at the opposite parity
 permit termwise differentiation and recentering.

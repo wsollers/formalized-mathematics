@@ -594,6 +594,9 @@ All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 On PDF 103 both trigonometric series now have direct ratio tests
 (`p103_l03_absolute`). The proof multiplies two successive
 exponential ratios at nonzero x and checks the zero tail at x = 0.
+The sums at all real x (`p103_l12_series`) now use the ordered
+partial sums from this volume. Taking real and imaginary parts
+of the expansion of exp(ix) gives the full coefficient sequences.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The
