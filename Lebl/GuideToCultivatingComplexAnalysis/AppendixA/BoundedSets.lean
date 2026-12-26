@@ -194,4 +194,17 @@ theorem exercise_A_1_7_a :
     exact beyond.not_ge ((le_abs_self _).trans estimate)
 abbrev UnboundedNaturals := @exercise_A_1_7_a -- 236:34-35
 
+/-- Supplied solution of Exercise A.1.7(b). Index zero is the
+first positive integer in Lebl's enumeration. Use it as center
+and bound both possible discrete distances by one. -/
+theorem exercise_A_1_7_b :
+    ∃ d : ℕ → ℕ → ℝ, MetricConditions d ∧ ∃ n : ℕ, ∃ B : ℝ, ∀ m : ℕ, d n m ≤ B := by
+  refine ⟨UnitOffDiagonal, UnitOffDiagonalIsMetric ℕ, 0, 1, ?_⟩
+  intro m
+  unfold UnitOffDiagonal p235_l15
+  split
+  · exact zero_le_one
+  · exact le_rfl
+abbrev BoundedNaturals := @exercise_A_1_7_b -- 236:36-36
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
