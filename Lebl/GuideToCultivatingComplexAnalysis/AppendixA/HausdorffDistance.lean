@@ -135,4 +135,41 @@ theorem exercise_A_1_5_a (A B C : NonemptyBoundedSet X) :
     exact oneWay C B A
 abbrev HausdorffPseudometricLaws := @exercise_A_1_5_a -- 236:21-26
 
+/-- Supplied example for Exercise A.1.5(b). The singleton {0}
+lies in [0,1], whereas 1 has distance one from the singleton. -/
+theorem exercise_A_1_5_b :
+    ∃ A B : NonemptyBoundedSet ℝ, directedDistance A.val B.val ≠ directedDistance B.val A.val := by
+  have unitBound (x : ℝ) (hx : x ∈ Icc (0 : ℝ) 1) : dist x 0 ≤ 1 := by
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg hx.1]
+    exact hx.2
+  have singletonBound : BoundedAboutSomePoint ({0} : Set ℝ) := by
+    refine ⟨0, 0, ?_⟩
+    simp
+  have intervalBound : BoundedAboutSomePoint (Icc (0 : ℝ) 1) := by
+    refine ⟨0, 1, fun x hx => ?_⟩
+    rw [dist_comm]
+    exact unitBound x hx
+  refine ⟨⟨{0}, singleton_nonempty _, singletonBound⟩,
+    ⟨Icc 0 1, ⟨0, le_rfl, zero_le_one⟩, intervalBound⟩, ?_⟩
+  have forward : directedDistance {0} (Icc (0 : ℝ) 1) = 0 := by
+    refine le_antisymm (Real.iSup_le ?_ le_rfl) (Real.iSup_nonneg fun _ => infDist_nonneg)
+    intro x
+    apply (infDist_zero_of_mem _).le
+    rw [mem_singleton_iff.mp x.property]
+    exact ⟨le_rfl, zero_le_one⟩
+  have bound (x : Icc (0 : ℝ) 1) : infDist x.val {0} ≤ 1 := by
+    rw [infDist_singleton]
+    exact unitBound x.val x.property
+  have reverse : directedDistance (Icc (0 : ℝ) 1) {0} = 1 := by
+    refine le_antisymm (Real.iSup_le bound zero_le_one) ?_
+    have bounded : BddAbove (range (fun x : Icc (0 : ℝ) 1 => infDist x.val {0})) := by
+      refine ⟨1, ?_⟩
+      rintro _ ⟨x, rfl⟩
+      exact bound x
+    have endpoint := le_ciSup bounded ⟨1, zero_le_one, le_rfl⟩
+    simpa only [directedDistance, infDist_singleton, Real.dist_eq, sub_zero, abs_one]
+      using endpoint
+  exact forward.trans_ne (zero_ne_one.trans_eq reverse.symm)
+abbrev DirectedDistancesCanDiffer := @exercise_A_1_5_b -- 236:27-27
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

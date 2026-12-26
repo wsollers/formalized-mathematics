@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev exercise_A_1_5_b := @exercise_7_1_8_b
-abbrev DirectedDistancesCanDiffer := @exercise_A_1_5_b -- 236:27-27
-
 abbrev exercise_A_1_5_c := @exercise_7_1_8_c
 abbrev DistinctSetsAtZeroDistance := @exercise_A_1_5_c -- 236:28-29
 
