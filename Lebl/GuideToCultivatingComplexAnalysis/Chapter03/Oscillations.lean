@@ -1,48 +1,64 @@
-import Lebl.BasicAnalysis1.Chapter04.Oscillation
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.Calculus.Deriv.Slope
+import Mathlib.Tactic
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
-open Real Filter Set Lebl.BasicAnalysis1.Chapter03 Lebl.BasicAnalysis1.Chapter04
+open Real Filter Set
 open scoped Topology ContDiff
 
+/-- At zero, the difference quotient is bounded by |x| independently
+of the phase. No regularity is required of the oscillating factor. -/
 lemma sineSqueeze (u : ℝ → ℝ) :
     HasDerivAt (fun x => x^2 * sin (u x)) 0 0 := by
-  have d : HasDerivAt (fun x : ℝ => x^2) 0 0 := by
-    simpa using (hasDerivAt_id' (0 : ℝ)).fun_pow 2
-  apply hasDerivWithinAt_univ.mp
-  refine exercise_4_1_12 (g := fun x => x^2) (h := fun x => -(x^2))
-    (mem_univ _) (by simp) (by simp) d.hasDerivWithinAt
-    (by simpa using! d.neg.hasDerivWithinAt (s := univ)) ?_
-  intro x _
-  apply abs_le.mp
-  rw [abs_mul,abs_of_nonneg (sq_nonneg x)]
-  exact mul_le_of_le_one_right (sq_nonneg _) (abs_sin_le_one _)
+  rw [hasDerivAt_iff_tendsto_slope, tendsto_zero_iff_norm_tendsto_zero]
+  have small : Tendsto (fun x : ℝ => |x|) (𝓝[≠] 0) (𝓝 0) := by
+    simpa using (show Tendsto (fun x : ℝ => x) (𝓝[≠] 0) (𝓝 0) from nhdsWithin_le_nhds).abs
+  refine squeeze_zero' (Eventually.of_forall fun x => norm_nonneg _) ?_ small
+  filter_upwards [self_mem_nhdsWithin] with x hx
+  have ne : x ≠ 0 := hx
+  rw [slope_def_field, Real.norm_eq_abs]
+  simp only [zero_pow (by decide : 2 ≠ 0), zero_mul, sub_zero]
+  rw [show x ^ 2 * sin (u x) / x = x * sin (u x) by field_simp, abs_mul]
+  exact mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)
+
+private lemma reciprocalSineDerivative {x : ℝ} (hx : x ≠ 0) :
+    HasDerivAt (fun y : ℝ => sin (1/y)) (cos (1/x) * (-(1/x^2))) x := by
+  simpa [neg_div] using (((hasDerivAt_const x (1:ℝ)).div (hasDerivAt_id' x) hx).sin)
+
+private def phaseSample (θ : ℝ) (n : ℕ) : ℝ := (θ + n * (2 * π))⁻¹
+
+private lemma phaseSample_limit (θ : ℝ) : Tendsto (phaseSample θ) atTop (𝓝 0) := by
+  have growing : Tendsto (fun n : ℕ => (n : ℝ) * (2 * π)) atTop atTop :=
+    tendsto_natCast_atTop_atTop.atTop_mul_const (by positivity)
+  exact (tendsto_atTop_add_const_left atTop θ growing).inv_tendsto_atTop
 
 def firstWave (x : ℝ) := x^2 * sin (1/x)
 def fasterWave (x : ℝ) := x^2 * sin (1/x^2)
 
+/-- The derivative vanishes at zero. At the positive points where the
+phase is 2π(n+1), its value is constantly −1. -/
 theorem exercise_3_3_8_a :
     Differentiable ℝ firstWave ∧ ¬ContinuousAt (deriv firstWave) 0 := by
   have z : HasDerivAt firstWave 0 0 := sineSqueeze (fun x => 1/x)
   have d (x : ℝ) (hx : x ≠ 0) : HasDerivAt firstWave
       (2*x*sin (1/x) - cos (1/x)) x := by
-    apply (((hasDerivAt_id' x).fun_pow 2).fun_mul (waveDerivative hx)).congr_deriv
-    simp [wave]; field_simp; ring
+    apply (((hasDerivAt_id' x).fun_pow 2).fun_mul (reciprocalSineDerivative hx)).congr_deriv
+    simp; field_simp; ring
   constructor
   · intro x
     by_cases h : x = 0
     · exact h.symm ▸ z.differentiableAt
     exact (d x h).differentiableAt
   intro C
-  have l := C.tendsto.comp (sampleZero (2*π))
-  have e : deriv firstWave ∘ sample (2*π) = fun _ => -1 := by
+  have limit := C.tendsto.comp (phaseSample_limit (2*π))
+  have values : deriv firstWave ∘ phaseSample (2*π) = fun _ => -1 := by
     funext n
-    have p : 0 < sample (2*π) n := by unfold sample; positivity
+    have p : 0 < phaseSample (2*π) n := by unfold phaseSample; positivity
     rw [Function.comp_apply,(d _ p.ne').deriv]
-    simp [sample,one_div,sin_add_nat_mul_two_pi,cos_add_nat_mul_two_pi]
-  rw [z.deriv,e] at l
-  have k : (-1 : ℝ) = 0 := tendsto_nhds_unique tendsto_const_nhds l
+    simp [phaseSample, sin_add_nat_mul_two_pi,cos_add_nat_mul_two_pi]
+  rw [z.deriv, values] at limit
+  have k : (-1 : ℝ) = 0 := tendsto_nhds_unique tendsto_const_nhds limit
   norm_num at k
 abbrev DiscontinuousDerivative := exercise_3_3_8_a
 
@@ -51,8 +67,8 @@ theorem exercise_3_3_8_b :
   have d (x : ℝ) (hx : x ≠ 0) :
       HasDerivAt fasterWave (2*x*sin (1/x^2) - 2/x*cos (1/x^2)) x := by
     have D := (hasDerivAt_id' x).fun_pow 2
-    apply (D.fun_mul ((waveDerivative (pow_ne_zero 2 hx)).comp (h := fun y : ℝ => y^2) x D)).congr_deriv
-    simp [wave]; field_simp; ring
+    apply (D.fun_mul ((reciprocalSineDerivative (pow_ne_zero 2 hx)).comp (h := fun y : ℝ => y^2) x D)).congr_deriv
+    simp; field_simp; ring
   constructor
   · intro x
     by_cases h : x = 0
@@ -60,18 +76,18 @@ theorem exercise_3_3_8_b :
       exact (sineSqueeze (fun y => 1/y^2)).differentiableAt
     exact (d _ h).differentiableAt
   intro M
-  have t := (sampleZero (2*π)).sqrt
+  have t := (phaseSample_limit (2*π)).sqrt
   rw [Real.sqrt_zero] at t
   obtain ⟨n,hn⟩ := (t.eventually (gt_mem_nhds (show 0 < 1/(|M|+1) by positivity))).exists
-  let x := √(sample (2*π) n)
-  have p : 0 < sample (2*π) n := by unfold sample; positivity
+  let x := √(phaseSample (2*π) n)
+  have p : 0 < phaseSample (2*π) n := by unfold phaseSample; positivity
   have q : 0 < x := sqrt_pos.mpr p
-  have e : x^2 = sample (2*π) n := sq_sqrt p.le
+  have e : x^2 = phaseSample (2*π) n := sq_sqrt p.le
   have v := (lt_div_iff₀ (by positivity : 0 < |M|+1)).mp (show x < 1/(|M|+1) from hn)
   refine ⟨x,?_⟩
   rw [(d x q.ne').deriv,e]
-  have s : sin (1/sample (2*π) n) = 0 := by simp [sample,one_div,sin_add_nat_mul_two_pi]
-  have c : cos (1/sample (2*π) n) = 1 := by simp [sample,one_div,cos_add_nat_mul_two_pi]
+  have s : sin (1/phaseSample (2*π) n) = 0 := by simp [phaseSample, sin_add_nat_mul_two_pi]
+  have c : cos (1/phaseSample (2*π) n) = 1 := by simp [phaseSample, cos_add_nat_mul_two_pi]
   rw [s,c,mul_zero,mul_one,zero_sub,abs_neg,abs_of_pos (by positivity : 0 < 2/x),
     lt_div_iff₀ q]
   nlinarith [mul_le_mul_of_nonneg_right (le_abs_self M) q.le]

@@ -104,6 +104,12 @@ The mth term dominates the earlier terms, so the absolute slope is
 at least 10ᵐ. A derivative at any point would bound these slopes on
 the shrinking grid intervals containing it.
 
+Exercise 3.3.8(a) now uses a local difference-quotient proof.
+For any real phase u, the absolute value of the quotient at zero for
+x² sin(u(x)) is bounded by |x|. For the phase 1/x, the derivative at
+1/(2π(n + 1)) equals −1, whereas the derivative at zero vanishes.
+Part (b) uses the same bound at zero and the same phase samples.
+
 Chapter 4 covers §§4.1–4.7, including homotopy, Green's theorem and
 piecewise regular boundaries. The sections have 9, 6, 10, 9, 6, 5 and 7
 exercise headings, represented by 10, 8, 12, 12, 7, 5 and 7 exercise
