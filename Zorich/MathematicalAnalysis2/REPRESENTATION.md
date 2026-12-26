@@ -2776,3 +2776,10 @@ in the previous expansion. Under the real scalar convention for
 directional derivatives, (10.67) identifies each coefficient with
 the successive derivative along this tuple. Repeated basis indices
 are allowed.
+
+PDF 101:33–42. The exponent on the vector in (10.68) counts
+the slots occupied by that vector. Substituting the constant tuple
+in the expansion over a finite basis gives the diagonal formula
+over either scalar field. For the real directional derivatives of
+§10.5.2 the coefficients are the indexed partials from the
+corrected reading of PDF 101:25–32.
