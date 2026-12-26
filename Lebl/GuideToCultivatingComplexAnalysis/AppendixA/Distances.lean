@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev exercise_A_1_4 := @exercise_7_1_7
-abbrev WeightedAreaDistance := @exercise_A_1_4 -- 235:39-51
-
 abbrev p236_l03 := @p262_l32
 abbrev DirectedAndSymmetricDistances := @p236_l03 -- 236:3-19
 

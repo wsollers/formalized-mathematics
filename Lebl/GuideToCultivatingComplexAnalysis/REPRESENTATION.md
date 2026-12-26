@@ -697,6 +697,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   `interior` and `frontier`. A bound needs an actual center in the
   ambient type. Diameters use `Metric.ediam`; Hausdorff separation
   is asserted for **nonempty compact** sets, not arbitrary bounded sets.
+- Exercise A.1.4 uses `IntervalFunctions 0 1` for the weight and
+  the two functions, with strict positivity of the weight at every
+  point. Mathlib's interval integral takes an integrand on ℝ.
+  In `weightedDifference` we therefore evaluate all three functions at
+  the projection onto [0, 1]. The projection is continuous and
+  `Set.projIcc_val` shows that it fixes each point of the interval.
+  No choice of values off the interval is required from the reader.
 - Euclidean coordinates use `EuclideanSpace ℝ (Fin n)` and `WithLp.toLp`.
   Lemma A.1.3 works directly with the coordinate functions `Fin n → ℝ`.
   The finite sums include the case of a zero vector.
