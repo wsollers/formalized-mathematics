@@ -1,6 +1,5 @@
-import Tao.Analysis2.Chapter04.TrigonometricLaws
+import Tao.Analysis2.Chapter04.SineNearZero
 import Tao.Analysis2.Chapter04.ExponentialSeries
-import Tao.Analysis2.Chapter04.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-! Lemma 4.7.3 (PDF 103). In the absence of a positive sine zero
@@ -12,14 +11,6 @@ namespace Tao.Analysis2.Chapter04
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter11
-
-theorem exercise_4_7_2 : ∃ c > 0, ∀ y ∈ Ioo (0:ℝ) c, Real.sin y ≠ 0 := by
-  obtain ⟨c,hc,h⟩ := exercise_4_7_2_general (theorem_4_7_2_b 0).1 theorem_4_7_2_e.1
-    (by rw [theorem_4_7_2_e.2]; norm_num)
-  exact ⟨c,hc,fun y hy => h y (by simpa [abs_of_pos hy.1] using hy.1)
-    (by simpa [abs_of_pos hy.1] using hy.2)⟩
-
-abbrev FirstSineZeroSeparated := exercise_4_7_2
 
 theorem p103_l36 : ∃ c > 0, ∀ y ∈ Ioo (0:ℝ) c, 0 < Real.sin y := by
   have hd := (theorem_4_7_2_b 0).1

@@ -608,7 +608,10 @@ partial sums within this volume. The proof of Lemma 4.7.3
 still requires earlier material from outside this volume.
 The first part of Exercise 4.7.2 (`exercise_4_7_2_general`) now
 isolates a simple zero directly by the derivative error bound
-with tolerance |f′(x)|.
+with tolerance |f′(x)|. The application to sine
+(`exercise_4_7_2`) uses Theorem 4.7.2(b,e) to show its zero
+at the origin has derivative one, excluding all other zeros
+in a small interval to the right.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The
