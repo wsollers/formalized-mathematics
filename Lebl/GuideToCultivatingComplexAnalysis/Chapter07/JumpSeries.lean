@@ -1,27 +1,15 @@
-import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.RealIntegral
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.PiecewiseIntegral
 import Mathlib.Analysis.SpecificLimits.Basic
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07
-open Set Filter Topology AppendixB
-
-/-- A change at the ends of the interval leaves the step area unchanged. -/
-private lemma sameStepArea {f g : ℝ → ℝ} {a b v : ℝ}
-    (step : Step f a b v) (same : EqOn g f (Ioo a b)) : Step g a b v := by
-  induction step with
-  | flat ordered constant =>
-    exact .flat ordered (fun x hx => (same hx).trans (constant x hx))
-  | join left right first last =>
-    exact .join (first fun _ hx => same ⟨hx.1, hx.2.trans_le right.ordered⟩)
-      (last fun _ hx => same ⟨left.ordered.trans_lt hx.1, hx.2⟩)
+open Set Filter Topology
 
 /-- On a dyadic subdivision, the endpoint bounds for an increasing
 function have area gap equal to one cell width times the total rise. -/
 private lemma monotoneStepBounds {f : ℝ → ℝ} (increasing : Monotone f)
     (n : ℕ) {a b : ℝ} (ordered : a ≤ b) :
-    ∃ l u x y, Step l a b x ∧ Step u a b y ∧
-      (∀ t ∈ Icc a b, l t ≤ f t ∧ f t ≤ u t) ∧
-      y - x = (1/2 : ℝ)^n * (b-a) * (f b - f a) := by
+    Chapter01.Riemann.Enclosure f a b ((1/2 : ℝ)^n * (b-a) * (f b - f a)) := by
   induction n generalizing a b with
   | zero =>
     refine ⟨fun _ => f a, fun _ => f b, _, _, .flat ordered (fun _ _ => rfl),
@@ -31,22 +19,10 @@ private lemma monotoneStepBounds {f : ℝ → ℝ} (increasing : Monotone f)
     let c := (a + b) / 2
     have left : a ≤ c := by unfold c; linarith
     have right : c ≤ b := by unfold c; linarith
-    obtain ⟨l₁, u₁, x₁, y₁, low₁, high₁, bounds₁, gap₁⟩ := previous left
-    obtain ⟨l₂, u₂, x₂, y₂, low₂, high₂, bounds₂, gap₂⟩ := previous right
-    refine ⟨fun t => if t < c then l₁ t else l₂ t, fun t => if t < c then u₁ t else u₂ t,
-      x₁ + x₂, y₁ + y₂, .join (sameStepArea low₁ ?_) (sameStepArea low₂ ?_),
-      .join (sameStepArea high₁ ?_) (sameStepArea high₂ ?_), ?_, ?_⟩
-    · exact fun _ ht => if_pos ht.2
-    · exact fun _ ht => if_neg ht.1.not_gt
-    · exact fun _ ht => if_pos ht.2
-    · exact fun _ ht => if_neg ht.1.not_gt
-    · intro t ht
-      by_cases before : t < c
-      · simpa only [if_pos before] using bounds₁ t ⟨ht.1, before.le⟩
-      · simpa only [if_neg before] using bounds₂ t ⟨le_of_not_gt before, ht.2⟩
-    · rw [add_sub_add_comm, gap₁, gap₂, pow_succ]
-      unfold c
-      ring
+    have combined := Chapter01.Riemann.Enclosure.join (previous left) (previous right)
+    convert combined using 1
+    unfold c
+    ring
 
 /-- Apply the Guide's step-function criterion to a monotone function. -/
 lemma monotoneRiemannIntegrable {f : ℝ → ℝ} (increasing : Monotone f)

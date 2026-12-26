@@ -1,7 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Reflection
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.JumpSeries
-import Lebl.BasicAnalysis1.Chapter05.Grids
-import Lebl.BasicAnalysis1.Chapter05.Continuity
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07

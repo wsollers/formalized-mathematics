@@ -10,11 +10,14 @@ open scoped Topology
 def p176_l45 (q : ℕ → ℝ) (x : ℝ) := ∫ t in (0:ℝ)..x, JumpSeries q t
 abbrev JumpPrimitive := p176_l45
 
+/-- The primitive in Exercise 7.2.10(b) agrees on every initial
+interval with the Guide's Riemann area. Compare the two integrals
+between the same lower and upper step functions. -/
 theorem p176_l47 (q : ℕ → ℝ) {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) :
-    Lebl.BasicAnalysis1.Chapter05.area (JumpSeries q) 0 x = JumpPrimitive q x := by
-  have h := (exercise_7_2_10_a q).1
-  exact Lebl.BasicAnalysis1.Chapter05.p185_l60
-    (Lebl.BasicAnalysis1.Chapter05.exercise_5_2_14_a hx.1 (h.monotoneOn _)) h.intervalIntegrable
+    Chapter01.Riemann.area (JumpSeries q) 0 x = JumpPrimitive q x := by
+  have increasing := (exercise_7_2_10_a q).1
+  have riemann := monotoneRiemannIntegrable increasing hx.1
+  exact Chapter01.Riemann.area_eq_intervalIntegral riemann increasing.intervalIntegrable
 abbrev RiemannJumpPrimitive := @p176_l47
 
 private lemma gap (q : ℕ → ℝ) (n : ℕ) {x : ℝ} (h : x < q n) :

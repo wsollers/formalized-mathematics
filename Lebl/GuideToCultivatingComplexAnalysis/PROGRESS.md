@@ -444,8 +444,13 @@ Each term is nondecreasing, and its weight gives a lower bound for
 the jump at its threshold. The supplied proof of Riemann integrability
 uses the Guide's step functions from Appendix B. On a dyadic subdivision
 the difference of the endpoint sums is the cell width times the total
-rise. This tends to zero. The separate comparison of Riemann area with
-the primitive on initial intervals is recorded at `p176_l47`.
+rise. This tends to zero.
+
+For the primitive in part (b), `p176_l47` applies the same bounds to
+each initial interval [0, x], including x = 0. The Guide's comparison
+in Chapter 3 traps both Riemann area and the interval integral between
+the same step areas, proving equality. The dyadic construction now
+uses that chapter's lemma for joining two pairs of step bounds.
 
 The supplied Perron proof in §7.4 (`p194_l14`) constructs the solution
 before invoking Exercise 7.4.15. On each interior disc take continuous

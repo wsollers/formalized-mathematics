@@ -495,8 +495,8 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   therefore has a jump at each rational in (0, 1]. For that enumeration,
   the steps stay constant to the right of 1. The
   local Riemann conclusion uses `Chapter01.Riemann.Integrable`.
-  The jump primitive agrees with
-  `Lebl.BasicAnalysis1.Chapter05.area` on each initial subinterval.
+  The jump primitive agrees with `Chapter01.Riemann.area` on each
+  initial subinterval by `Chapter01.Riemann.area_eq_intervalIntegral`.
   Compact convergence and compact escape are quantified over every
   compact subset of the open domain. For Harnack comparison the class
   is nonnegative, whereas `Martin` requires strict interior positivity.
