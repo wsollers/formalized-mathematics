@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the basis expansion
-(printed pp. 1–84, PDF 18:1–101:24). The next passage begins at PDF 101:25.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the indexed partial derivatives
+(printed pp. 1–84, PDF 18:1–101:32). The next passage begins at PDF 101:33.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -48,8 +48,8 @@ Unreviewed material is outside the current counts.
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
-| §10.5.3 Symmetry of the higher-order differentials through the basis expansion | 99–101 | 9 | 0 | 1 | 10 |
-| Cumulative | 18–101 | 849 | 23 | 41 | 913 |
+| §10.5.3 Symmetry of the higher-order differentials through the indexed partial derivatives | 99–101 | 11 | 0 | 2 | 13 |
+| Cumulative | 18–101 | 851 | 23 | 42 | 916 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1080,6 +1080,11 @@ and verifies the symmetry and evaluation formula for the attached form.
 [DifferentialInBasis](Chapter10/DifferentialInBasis.lean)
 proves the finite basis expansion of an arbitrary positive-order
 differential in §10.5.3 (`p101_l18`).
+
+[HigherPartialCoordinates](Chapter10/HigherPartialCoordinates.lean)
+proves the coordinate sum with indexed partial derivatives in §10.5.3.
+The printed fixed directions (`p101_l25`) remain open with a
+counterexample using the second-coordinate projection.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

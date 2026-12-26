@@ -2764,3 +2764,15 @@ the sums by multilinearity and move the scalar factors outside the
 differential. Index the resulting sum by all functions from the input
 positions to the k basis positions. This makes the repeated indices
 explicit and keeps the basis vectors in their given order.
+
+PDF 101:25–32. The scan writes the first n basis directions after
+the notation for a partial indexed by i₁,…,iₙ. At order one that
+would give the derivative along the first vector for every coefficient.
+Projection on the second coordinate of the real plane gives zero for
+this sum and one for the true derivative on the second vector.
+
+Keep the displayed sum with each direction chosen by its index as
+in the previous expansion. Under the real scalar convention for
+directional derivatives, (10.67) identifies each coefficient with
+the successive derivative along this tuple. Repeated basis indices
+are allowed.
