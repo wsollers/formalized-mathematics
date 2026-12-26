@@ -2657,3 +2657,9 @@ to that open set preserves the expansion and the remainder estimate,
 so uniqueness gives the same tangent operator. Apply (10.62) there
 to obtain the operator-valued limit along the first direction.
 Formula (10.65) evaluates this operator on the second vector.
+
+PDF 99:30–32. The operator space carries pointwise linear operations,
+so evaluation at a fixed vector h is linear. Supply the continuity
+needed to apply (10.64) by using (10.28) with that vector. The bound
+has constant ‖h‖. With the operator fixed instead, continuity and
+linearity in h are part of its definition.

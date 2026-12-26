@@ -249,3 +249,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DirectionalPostcomposition
 import Zorich.MathematicalAnalysis2.Chapter10.FirstDifferentialValue
 import Zorich.MathematicalAnalysis2.Chapter10.SecondDifferentialValue
 import Zorich.MathematicalAnalysis2.Chapter10.DirectionalFirstDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.EvaluationAtVector
