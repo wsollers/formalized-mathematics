@@ -633,6 +633,13 @@ the subset is nonempty. Lebl notes that diameter is usually defined
 only for nonempty sets. For the empty subset we use extended diameter
 zero and a center in the nonempty ambient space with bound zero.
 
+Exercise A.1.2 uses the Guide's metric conditions directly. The
+assumptions on the transforming function give nonnegativity and
+separation, and symmetry follows from the original distance.
+Monotonicity carries the triangle inequality through the function.
+Subadditivity then bounds the result by the sum of the transformed
+distances.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The

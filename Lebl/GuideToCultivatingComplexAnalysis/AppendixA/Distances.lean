@@ -9,16 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-open scoped NNReal in
-theorem exercise_A_1_2 {X : Type*} [MetricSpace X] {φ : ℝ≥0 → ℝ} (m : Monotone φ)
-    (p : ∀ t, 0 ≤ φ t) (z : ∀ t, φ t = 0 ↔ t = 0)
-    (s : ∀ a b, φ (a+b) ≤ φ a + φ b) :
-    definition_7_1_1 (fun x y : X => φ (nndist x y)) :=
-  ⟨fun _ _ => p _, fun x y => (z _).trans nndist_eq_zero,
-    fun x y => congrArg φ (nndist_comm x y), fun x y w =>
-      (m (nndist_triangle x y w)).trans (s _ _)⟩
-abbrev TransformDistance := @exercise_A_1_2 -- 235:25-29
-
 abbrev exercise_A_1_3_a := @exercise_7_1_6_a
 abbrev AddFactorDistances := @exercise_A_1_3_a -- 235:30-34
 
