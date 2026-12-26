@@ -2749,3 +2749,11 @@ undoing the move. The split of a tuple in (10.67) uses grouping over
 either scalar field. Factoring out that step transfers the result to
 the multilinear form over both real and complex normed spaces. Only
 existence of the specified order at the point is needed.
+
+PDF 101:11–17. Detach each input at x and attach the output at f(x).
+These operations give a linear isometry between the two transformation
+spaces. Indeed, they biject the tuples with every entry nonzero while
+preserving the numerator and denominator of each norm quotient.
+The identification respects each exchange of arguments. In the real
+setting of Definition 2, formula (10.67) computes the attached value by
+successive directional differentiation and attachment at the end.
