@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2
-(printed pp. 1–82, PDF 18:1–99:48). The next passage begins at PDF 99:49.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3 through the auxiliary functions
+(printed pp. 1–83, PDF 18:1–100:20). The next passage begins at PDF 100:21.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -48,7 +48,8 @@ Unreviewed material is outside the current counts.
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
-| Cumulative | 18–99 | 840 | 23 | 40 | 903 |
+| §10.5.3 Symmetry of the higher-order differentials through the auxiliary functions | 99–100 | 1 | 0 | 1 | 2 |
+| Cumulative | 18–100 | 841 | 23 | 41 | 905 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1044,6 +1045,11 @@ evaluation through the outer directional derivative.
 [SuccessiveDirectionsAllOrders](Chapter10/SuccessiveDirectionsAllOrders.lean)
 finishes §10.5.2 with the induction for (10.67), proving existence
 of the successive limits and both equalities for every positive order.
+
+[MixedIncrements](Chapter10/MixedIncrements.lean) begins the proof
+of symmetry in §10.5.3. The mixed-increment identity and the common
+neighborhood for both arguments (`p100_l05`) are proved. The full
+proposition (`proposition_10_5_1`) remains open.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

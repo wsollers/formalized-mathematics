@@ -2686,3 +2686,12 @@ establishes the limit at every positive order before identifying selected
 values. To check the equality with the multilinear transformation of
 §10.5.1, split off one input by Proposition 4 of §10.2, reindex the
 remaining tuple by its tail and apply induction.
+
+PDF 99:49–100:20. For the symmetry proposition retain the pointwise
+hypothesis that the nth differential exists. In the second-order case
+take V to be the interior of the domain of the first derivative.
+Definition 1 places x in V. The bound |t|(‖h₁‖ + ‖h₂‖) controls both
+increments for every v with ‖v‖ ≤ ‖h₂‖. This includes the collinear
+vectors specified in the text and the segment needed for the corollary.
+The common domain of the two translated functions over V is open.
+Subtracting the two endpoint values of g gives exactly Fₜ.

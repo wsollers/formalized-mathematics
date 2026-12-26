@@ -39,7 +39,8 @@
     {"id":"exercise_10_3_4_e","pdf":[89,89],"lines":[12,13],"issue":"The field is unspecified after a complex part (d). The assertion holds over ℝ. Over ℂ the matrix with diagonal πi, lower-left entry −1 and upper-right entry 0 exponentiates to the displayed matrix.","counterexample":"exercise_10_3_4_e_obstruction","correction":"exercise_10_3_4_e_corrected"},
     {"id":"exercise_10_3_5_e","pdf":[89,89],"lines":[51,52],"issue":"For r = Ox in the spatial frame of Example 8 the matrix O⁻¹Ȯ acts on body coordinates. Start with axes e₃,e₁,e₂ and rotate about e₃. The first moving axis is stationary, yet (O⁻¹Ȯ)r at zero is −e₂. The correct relations are ṙ = (ȮO⁻¹)r and O⁻¹ṙ = (O⁻¹Ȯ)x.","counterexample":"exercise_10_3_5_e_obstruction","correction":"exercise_10_3_5_e_corrected"},
     {"id":"exercise_10_3_6_c","pdf":[90,90],"lines":[17,30],"issue":"The assertion of a frame at each point requires nonzero curvature. On a unit-speed straight line the tangent is constant and the prescribed normal cannot be formed. The second display also leaves a blank between the e₁ and e₃ terms. Differentiation of orthogonality with the third equation determines the missing plus sign.","counterexample":"exercise_10_3_6_c_obstruction","correction":"exercise_10_3_6_c_corrected"},
-    {"id":"p097_l29","pdf":[97,97],"lines":[29,33],"issue":"The earlier definition Y₁ = L(X,Y) makes the printed range one step too large. For scalar functions of two real variables, the space of first differentials has dimension two and L(X,Y₁) has dimension four. The proved recurrence puts the differential of positive order n in Yₙ = L(X,Yₙ₋₁), starting from Y₀ = Y.","counterexample":"p097_l29_obstruction","correction":"p097_l29_corrected"}
+    {"id":"p097_l29","pdf":[97,97],"lines":[29,33],"issue":"The earlier definition Y₁ = L(X,Y) makes the printed range one step too large. For scalar functions of two real variables, the space of first differentials has dimension two and L(X,Y₁) has dimension four. The proved recurrence puts the differential of positive order n in Yₙ = L(X,Yₙ₋₁), starting from Y₀ = Y.","counterexample":"p097_l29_obstruction","correction":"p097_l29_corrected"},
+    {"id":"proposition_10_5_1","pdf":[99,99],"lines":[49,55],"issue":"The auxiliary functions and the uniform neighborhood of differentiability are established. To finish the second-order argument one must bound the mixed difference by the finite-increment corollary and pass to the limit. Then extend symmetry to arbitrary order by induction.","partial":"p100_l05"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -195,6 +196,7 @@
     {"id":"p097_l01","pdf":[97,97],"printed":["80","80"],"lines":[1,2],"reason":"Running head."},
     {"id":"p098_l01","pdf":[98,98],"printed":["81","81"],"lines":[1,2],"reason":"Running head."},
     {"id":"p098_l14","pdf":[98,98],"printed":["81","81"],"lines":[14,19],"reason":"Heading and motivation for computing higher differentials by derivatives with respect to vectors, recalling the real-valued case."},
-    {"id":"p099_l01","pdf":[99,99],"printed":["82","82"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p099_l01","pdf":[99,99],"printed":["82","82"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p100_l01","pdf":[100,100],"printed":["83","83"],"lines":[1,2],"reason":"Running head."}
   ]
 }
