@@ -104,4 +104,24 @@ theorem diameterIsLeastUpperBound {X : Type*} [PseudoEMetricSpace X] (S : Set X)
     exact iSup_le fun x => iSup_le fun hx => iSup_le fun y => iSup_le fun hy =>
       upper ⟨x, hx, y, hy, rfl⟩
 
+/-- Supplied solution of Exercise A.1.6(a). Recenter using the
+triangle inequality. Taking the absolute value and adding one
+ensures positivity even for an empty subset with a negative bound. -/
+theorem exercise_A_1_6_a {X : Type*} [MetricSpace X] [Nonempty X] (S : Set X) :
+    BoundedAboutSomePoint S ↔ ∀ p : X, ∃ B : ℝ, 0 < B ∧ ∀ x ∈ S, dist p x ≤ B := by
+  constructor
+  · rintro ⟨center, B, bound⟩ p
+    refine ⟨|dist p center + B| + 1, add_pos_of_nonneg_of_pos (abs_nonneg _) zero_lt_one, ?_⟩
+    intro x hx
+    calc
+      dist p x ≤ dist p center + dist center x := dist_triangle _ _ _
+      _ ≤ dist p center + B := add_le_add le_rfl (bound x hx)
+      _ ≤ |dist p center + B| := le_abs_self _
+      _ ≤ |dist p center + B| + 1 := (lt_add_one _).le
+  · intro everyCenter
+    obtain ⟨center⟩ := ‹Nonempty X›
+    obtain ⟨B, _, bound⟩ := everyCenter center
+    exact ⟨center, B, bound⟩
+abbrev RecenterBound := @exercise_A_1_6_a -- 236:30-32
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

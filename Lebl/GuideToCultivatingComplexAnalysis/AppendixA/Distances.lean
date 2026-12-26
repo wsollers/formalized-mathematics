@@ -46,9 +46,6 @@ abbrev DirectedDistancesCanDiffer := @exercise_A_1_5_b -- 236:27-27
 abbrev exercise_A_1_5_c := @exercise_7_1_8_c
 abbrev DistinctSetsAtZeroDistance := @exercise_A_1_5_c -- 236:28-29
 
-abbrev exercise_A_1_6_a := @exercise_7_1_9_a
-abbrev RecenterBound := @exercise_A_1_6_a -- 236:30-32
-
 abbrev exercise_A_1_6_b := @exercise_7_1_9_b
 abbrev BoundedByDiameter := @exercise_A_1_6_b -- 236:33-33
 

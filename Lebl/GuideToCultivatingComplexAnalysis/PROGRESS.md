@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 56 | 231 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 57 | 230 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1795 | 482 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1796 | 481 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -614,6 +614,12 @@ formula for diameter by showing that each pair distance lies below
 the nested suprema and that every upper bound for the pair distances
 bounds those suprema. Working in the extended nonnegative reals
 gives the empty set diameter zero and allows infinite diameter.
+
+The supplied proof of Exercise A.1.6(a) moves a bound `B` about
+`c` to any center `p` by the triangle inequality. The new bound
+`|d(p,c) + B| + 1` is positive even when the subset is empty and
+`B` is negative. Conversely, nonemptiness of the ambient space
+supplies a center to which the given condition applies.
 
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
