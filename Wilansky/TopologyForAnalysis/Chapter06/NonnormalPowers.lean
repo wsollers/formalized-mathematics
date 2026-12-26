@@ -44,7 +44,7 @@ private theorem countableControl {U : Set (ℝ → ℕ)} (opened : IsOpen U) :
   haveI : Finite T := finiteT.to_subtype
   let W (i : T) : Set (ℝ → ℕ) := {f | f i.val = a i.val}
   have cylinder : IsOpen (⋂ i, W i) := isOpen_iInter_of_finite fun i =>
-    (isOpen_discrete {a i.val}).preimage (continuous_apply i.val)
+    (isOpen_discrete {a i.val}).preimage (continuous_apply (A := fun _ : ℝ => ℕ) i.val)
   obtain ⟨n,inU,matchT⟩ := dense.exists_mem_open (opened.inter cylinder)
     ⟨a,member,mem_iInter.mpr fun _ => rfl⟩
   let z (i : ℝ) := if i ∈ T then b i else d n i
@@ -70,7 +70,8 @@ private theorem markedClosed (e : Labels ≃ ℝ) (c : ℕ) : IsClosed (marked e
   push Not at absent
   obtain ⟨i,j,distinct,equal,different⟩ := absent
   have fixed (x : ℝ) : ∀ᶠ g : ℝ → ℕ in 𝓝 f, g x = f x :=
-    ((isOpen_discrete {f x}).preimage (continuous_apply x)).mem_nhds rfl
+    ((isOpen_discrete {f x}).preimage
+      (continuous_apply (A := fun _ : ℝ => ℕ) x)).mem_nhds (x := f) rfl
   filter_upwards [fixed (e (.inl i)),fixed (e (.inl j)),fixed (e (.inr (i,j)))]
     with g left right edge
   intro satisfies
