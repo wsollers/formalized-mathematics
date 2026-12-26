@@ -152,7 +152,8 @@ theorem problem_7_1_107 (closed : ClosedGraph f) {K : Set Y} (compact : IsCompac
     change (point,y) ∈ Graph f
     exact IsClosed.mem_of_tendsto closed (pointLimit.prodMk_nhds imageLimit)
       (Eventually.of_forall fun _ => rfl)
-  exact same ▸ member
+  change f point ∈ K
+  rwa [← same]
 abbrev ClosedGraphCompactPreimage := @problem_7_1_107
 
 theorem problem_7_1_108 [CompactSpace Y] (closed : ClosedGraph f) : Continuous f :=
