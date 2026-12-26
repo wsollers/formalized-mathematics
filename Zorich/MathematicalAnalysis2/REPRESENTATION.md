@@ -2757,3 +2757,10 @@ preserving the numerator and denominator of each norm quotient.
 The identification respects each exchange of arguments. In the real
 setting of Definition 2, formula (10.67) computes the attached value by
 successive directional differentiation and attachment at the end.
+
+PDF 101:18–24. A supplied basis with k entries expresses finite
+dimension. Replace each input by its expansion in this basis. Distribute
+the sums by multilinearity and move the scalar factors outside the
+differential. Index the resulting sum by all functions from the input
+positions to the k basis positions. This makes the repeated indices
+explicit and keeps the basis vectors in their given order.

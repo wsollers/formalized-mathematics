@@ -43,7 +43,7 @@ The scan and its extracts stay outside Git.
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 78–79 |
 | §10.5.1 Definition of the nth differential | 97–98 | 80–81 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 81–82 |
-| §10.5.3 Symmetry of the higher-order differentials through the tangent-space interpretation | 99–101 | 82–84 |
+| §10.5.3 Symmetry of the higher-order differentials through the basis expansion | 99–101 | 82–84 |
 | §10.4.3 Problems and exercises | 96 | 79 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
