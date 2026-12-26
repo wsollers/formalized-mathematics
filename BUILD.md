@@ -36,6 +36,31 @@ For a single book, pass its target to `lake build`.
 | [Lebl, Tasty Bits of Several Complex Variables](Lebl/TastyBitsOfSeveralComplexVariables/PROGRESS.md) | `Lebl.TastyBitsOfSeveralComplexVariables` |
 | [Trench, Introduction to Real Analysis](Trench/IntroductionToRealAnalysis/PROGRESS.md) | `Trench.IntroductionToRealAnalysis` |
 
+## Books awaiting formalization
+
+These targets build empty book modules. Each book directory also has
+`build.ps1` and `build.sh` entry points.
+
+| Book and progress notes | Lake target |
+|---|---|
+| [Ana Agore, A First Course in Category Theory](Agore/AFirstCourseInCategoryTheory/PROGRESS.md) | `Agore.AFirstCourseInCategoryTheory` |
+| [Ludmila Bourchtein and Andrei Bourchtein, Theory of Infinite Sequences and Series](Bourchtein/TheoryOfInfiniteSequencesAndSeries/PROGRESS.md) | `Bourchtein.TheoryOfInfiniteSequencesAndSeries` |
+| [Nicolas Bourbaki, Algebra I](Bourbaki/Algebra1/PROGRESS.md) | `Bourbaki.Algebra1` |
+| [Nicolas Bourbaki, Theory of Sets](Bourbaki/TheoryOfSets/PROGRESS.md) | `Bourbaki.TheoryOfSets` |
+| [George Grätzer, Lattice Theory: Foundation](Gratzer/LatticeTheoryFoundation/PROGRESS.md) | `Gratzer.LatticeTheoryFoundation` |
+| [Paul R. Halmos, Measure Theory](Halmos/MeasureTheory/PROGRESS.md) | `Halmos.MeasureTheory` |
+| [Serge Lang, Algebra](Lang/Algebra/PROGRESS.md) | `Lang.Algebra` |
+| [Saunders Mac Lane, Categories for the Working Mathematician](MacLane/CategoriesForTheWorkingMathematician/PROGRESS.md) | `MacLane.CategoriesForTheWorkingMathematician` |
+| [David Marker, Model Theory: An Introduction](Marker/ModelTheory/PROGRESS.md) | `Marker.ModelTheory` |
+| [J. Michael Steele, The Cauchy–Schwarz Master Class](Steele/TheCauchySchwarzMasterClass/PROGRESS.md) | `Steele.TheCauchySchwarzMasterClass` |
+
+Future work on [Bernd Schröder, Ordered Sets](Schroder/OrderedSets/PROGRESS.md)
+continues in the existing `Schroder.OrderedSets` project. Its
+[source record](Schroder/OrderedSets/SOURCE.md) matches the requested
+426-page second edition.
+
+## Build checks
+
 The [Lean workflow](.github/workflows/lean.yml) first runs
 `python scripts/check_build.py` (Python 3.11 or newer). It reports missing
 author modules and checks that each author's imports reach every Lean module

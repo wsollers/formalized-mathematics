@@ -1,2 +1,3 @@
+import Lang.Algebra
 import Lang.IntroductionToDifferentiableManifolds
 import Lang.UndergraduateAlgebra
