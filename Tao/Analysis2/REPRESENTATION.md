@@ -1626,8 +1626,15 @@ imaginary component is Im(f(x)). Applying the reconstruction
 identity of PDF 98 at every x gives f = Re f + i Im f by function
 extensionality. This uses no topology on X.
 
-Pointwise convergence, uniform convergence and ordered sums have
-componentwise characterizations. For power series the norm coefficients
+For each x, Lemma 4.6.13 characterizes convergence of Fₙ(x) to f(x)
+by convergence of the real and imaginary parts. Remark 1.1.15
+identifies these real limits with limits for the real metric.
+Quantifying over x gives precisely Definition 3.2.1 in both
+directions. The index at which the error becomes small may depend
+on x.
+
+Uniform convergence and ordered sums also have componentwise
+characterizations. For power series the norm coefficients
 give the radius. A geometric comparison proves the exterior divergence
 criterion. The complex ratio test uses the strict upper and lower
 ratio criteria from Volume I applied to the moduli.

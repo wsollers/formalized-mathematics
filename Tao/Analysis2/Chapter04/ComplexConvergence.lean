@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter04.ComplexFunctionLimits
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
-/-! PDF 100. Pointwise and uniform convergence of complex-valued
+/-! PDF 100. Uniform convergence of complex-valued
 functions, and ordered series, reduce to the real and imaginary parts. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -11,14 +11,6 @@ noncomputable section
 open Chapter01 Chapter03 Complex Filter Topology Tao.Analysis1.Chapter07
 
 variable {X : Type*} {u : ℕ → ℂ} {z : ℂ}
-
-theorem p100_l52_pointwise (F : ℕ → X → ℂ) (f : X → ℂ) :
-    PointwiseIn complexDistance F f ↔
-    PointwiseIn RealDistance (fun n x => (F n x).re) (fun x => (f x).re) ∧
-    PointwiseIn RealDistance (fun n x => (F n x).im) (fun x => (f x).im) := by
-  simp only [PointwiseIn,definition_3_2_1,lemma_4_6_13,remark_1_1_15,forall_and]
-
-abbrev PointwiseByComplexComponents := @p100_l52_pointwise
 
 theorem p100_l52_uniform (F : ℕ → X → ℂ) (f : X → ℂ) :
     UniformLimitIn complexDistance F f ↔
