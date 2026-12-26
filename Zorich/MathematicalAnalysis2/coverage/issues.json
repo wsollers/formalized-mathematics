@@ -40,7 +40,7 @@
     {"id":"exercise_10_3_5_e","pdf":[89,89],"lines":[51,52],"issue":"For r = Ox in the spatial frame of Example 8 the matrix O⁻¹Ȯ acts on body coordinates. Start with axes e₃,e₁,e₂ and rotate about e₃. The first moving axis is stationary, yet (O⁻¹Ȯ)r at zero is −e₂. The correct relations are ṙ = (ȮO⁻¹)r and O⁻¹ṙ = (O⁻¹Ȯ)x.","counterexample":"exercise_10_3_5_e_obstruction","correction":"exercise_10_3_5_e_corrected"},
     {"id":"exercise_10_3_6_c","pdf":[90,90],"lines":[17,30],"issue":"The assertion of a frame at each point requires nonzero curvature. On a unit-speed straight line the tangent is constant and the prescribed normal cannot be formed. The second display also leaves a blank between the e₁ and e₃ terms. Differentiation of orthogonality with the third equation determines the missing plus sign.","counterexample":"exercise_10_3_6_c_obstruction","correction":"exercise_10_3_6_c_corrected"},
     {"id":"p097_l29","pdf":[97,97],"lines":[29,33],"issue":"The earlier definition Y₁ = L(X,Y) makes the printed range one step too large. For scalar functions of two real variables, the space of first differentials has dimension two and L(X,Y₁) has dimension four. The proved recurrence puts the differential of positive order n in Yₙ = L(X,Yₙ₋₁), starting from Y₀ = Y.","counterexample":"p097_l29_obstruction","correction":"p097_l29_corrected"},
-    {"id":"proposition_10_5_1","pdf":[99,99],"lines":[49,55],"issue":"The mixed difference quotient converges to the second differential on the given ordered pair, with the corrected indices. Symmetry still requires comparing the reversed pair and carrying the argument to arbitrary order by induction.","partial":"p100_l44_corrected"},
+    {"id":"proposition_10_5_1","pdf":[99,99],"lines":[49,55],"issue":"The mixed difference proof establishes second-order symmetry. It remains to carry the argument to arbitrary order and every exchange of two inputs by induction.","partial":"p101_l03"},
     {"id":"p100_l44","pdf":[100,100],"lines":[44,44],"issue":"The final display repeats the second direction on the left. For the real square function at zero and directions zero and one, the mixed increment vanishes identically but the repeated-direction value is two. Dividing the preceding estimate by the squared parameter gives the mixed value on the original two directions.","counterexample":"p100_l44_obstruction","correction":"p100_l44_corrected"}
   ],
   "exclusions": [
@@ -198,6 +198,7 @@
     {"id":"p098_l01","pdf":[98,98],"printed":["81","81"],"lines":[1,2],"reason":"Running head."},
     {"id":"p098_l14","pdf":[98,98],"printed":["81","81"],"lines":[14,19],"reason":"Heading and motivation for computing higher differentials by derivatives with respect to vectors, recalling the real-valued case."},
     {"id":"p099_l01","pdf":[99,99],"printed":["82","82"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p100_l01","pdf":[100,100],"printed":["83","83"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p100_l01","pdf":[100,100],"printed":["83","83"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p101_l01","pdf":[101,101],"printed":["84","84"],"lines":[1,2],"reason":"Running head."}
   ]
 }

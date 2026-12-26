@@ -2725,3 +2725,9 @@ line. The increment formula gives the derivative as multiplication by
 2x. This depends linearly on x, so the second differential at zero
 on (1,1) equals 2. Taking h₁ = 0 and h₂ = 1 makes every mixed
 increment zero. Uniqueness of the limit rules out the printed value.
+
+PDF 101:3–6. Exchange the two directions. The sum in the first
+term of the mixed increment is unchanged and the two subtracted
+terms exchange places. Apply uniqueness to the two corrected limits
+from the preceding page. This proves symmetry of the operator after
+evaluation on the pair, hence also of its bilinear form.
