@@ -238,3 +238,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.VerticalSections
 import Zorich.MathematicalAnalysis2.Chapter10.SlitPlane
 import Zorich.MathematicalAnalysis2.Chapter10.SecondDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.HigherDifferentials
+import Zorich.MathematicalAnalysis2.Chapter10.DifferentialRangeIndex

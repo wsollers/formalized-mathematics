@@ -2575,3 +2575,14 @@ such point is interior to the preceding domain, hence belongs to U.
 Thus the total representative used to express increments is needed
 only on its own domain. Uniqueness of the tangent there identifies
 the next derivative without assuming differentiability everywhere.
+
+PDF 97:29–33. The display after (10.60) writes L(X,Yₙ) for the
+range of the nth derivative. With Y₁ = L(X,Y) on line 14 this would
+already make the first derivative take the type of the second.
+The supplied dimension check uses scalar functions of two variables.
+Every linear map on a finite-dimensional normed space is continuous,
+so the dimensions at the first two steps are two and four.
+
+Keep this original reading open. For the corrected formula, apply
+(10.60) at order n + 1. Its tangent maps X into Yₙ. Unfolding the
+range recursively from Y₀ = Y gives exactly n + 1 operator layers.
