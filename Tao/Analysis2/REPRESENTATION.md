@@ -1603,8 +1603,19 @@ quotient require explicit nonzero hypotheses and are identified with
 the corresponding field operations on that domain.
 
 The coordinate bijection preserves the Euclidean metric of Chapter 1.
-The real component limits use this identification and the arithmetic
-limits of Volume I. The sign argument keeps all four proposed axioms.
+In Lemma 4.6.14 apply Lemma 4.6.13 to both sequences. Add and
+subtract the corresponding components. For multiplication take
+the limits in ac − bd and ad + bc for pairs (a,b) and (c,d).
+A constant first factor gives scalar multiplication. Conjugating
+preserves the real part and negates the imaginary part.
+
+For nonzero denominators converging to a nonzero limit, the sum of
+the squares of their components converges to a positive number.
+Take real reciprocals of these sums and multiply by the conjugate
+sequence, as in Definition 4.6.12. This gives convergence of the
+reciprocals and hence of the quotients.
+
+The sign argument keeps all four proposed axioms.
 Trichotomy, negation and multiplicativity already force the
 contradiction.
 

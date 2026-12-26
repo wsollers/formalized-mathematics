@@ -557,6 +557,10 @@ proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.
 Both facts are proved.
 
+Lemma 4.6.14 and Exercise 4.6.10 use the real and imaginary parts
+from Lemma 4.6.13. For the quotient, the squared moduli have a
+positive limit. Multiply the conjugate by the reciprocal of the
+squared modulus to obtain the reciprocal limit (`lemma_4_6_14`).
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
