@@ -583,6 +583,9 @@ of both the complex series and the series of moduli
 For the optional positive-base construction on PDF 100, take
 a^z = exp(z log a). Since log e = 1, this agrees with Tao’s
 notation e^z = exp(z) (`p100_l65`, `complexPowerAtEulerNumber`).
+The real-exponent case (`p100_l65_real`) now follows within this
+volume by embedding the real exponential partial sums into ℂ and
+using the real power identity from §4.5.
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann

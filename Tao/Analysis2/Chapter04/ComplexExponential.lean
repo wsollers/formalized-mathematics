@@ -82,8 +82,15 @@ theorem complexExpBridge : complexExp = Complex.exp := by
   rw [Complex.exp_eq_exp_ℂ]
   exact tendsto_nhds_unique (p100_l67 z) (NormedSpace.expSeries_div_hasSum_exp z).tendsto_sum_nat
 
+/-- At a real argument the complex partial sums are the images of the
+real partial sums under the continuous inclusion into ℂ. -/
 theorem complexExpReal (x : ℝ) : complexExp x = seriesExp x := by
-  rw [complexExpBridge,seriesExpBridge,Complex.ofReal_exp]
+  apply tendsto_nhds_unique (p100_l67 x)
+  have realLimit := (Complex.continuous_ofReal.tendsto _).comp (exponentialSum x)
+  apply realLimit.congr
+  intro k
+  change ((∑ i ∈ Finset.range k, expTerms x i : ℝ) : ℂ) = _
+  simp [expTerms, complexExpTerm]
 
 theorem p101_l05 : Radius (fun n => ‖(reciprocalFactorial n:ℂ)‖) = ∞ := by
   have he : (fun n => ‖(reciprocalFactorial n:ℂ)‖) = reciprocalFactorial := by

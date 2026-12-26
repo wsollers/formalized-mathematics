@@ -1686,6 +1686,12 @@ and its inclusion into ℂ. No choice of complex logarithm is involved.
 Since e = exp(1) in the real theory, the inverse identity gives
 log e = 1, and substituting this base gives exp(z).
 
+For a real exponent x, the product x log a is real. Each partial sum
+of its complex exponential series is the image of the corresponding
+real sum. Continuity of the inclusion and uniqueness of limits give
+the same relation for the two exponentials. The formula used to
+prove Theorem 4.5.6(d) identifies the real value with a^x.
+
 At any nonzero center the usual logarithm
 coefficients give a finite radius independent of the constant term.
 The book leaves the global theory of complex logarithms aside.

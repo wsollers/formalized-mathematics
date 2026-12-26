@@ -20,6 +20,18 @@ theorem complexPowerAtEulerNumber (z : ℂ) :
   have logarithm : seriesLog eulerNumber = 1 := seriesLogExp 1
   rw [PositiveBaseComplexPower, p100_l65, logarithm, Complex.ofReal_one, mul_one]
 
+/-- The construction on PDF 100 extends the real power function of §4.5. -/
+theorem p100_l65_real {a : ℝ} (ha : 0 < a) (x : ℝ) :
+    PositiveBaseComplexPower a ha x = ((a ^ x : ℝ) : ℂ) := by
+  calc
+    PositiveBaseComplexPower a ha x = complexExp ((x * seriesLog a : ℝ) : ℂ) := by
+      rw [Complex.ofReal_mul]
+      rfl
+    _ = (seriesExp (x * seriesLog a) : ℂ) := complexExpReal _
+    _ = ((a ^ x : ℝ) : ℂ) := by rw [powerAsExponential ha]
+
+abbrev ComplexPowerExtendsReal := @p100_l65_real
+
 end
 
 end Tao.Analysis2.Chapter04

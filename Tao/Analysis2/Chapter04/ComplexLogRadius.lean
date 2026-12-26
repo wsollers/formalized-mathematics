@@ -12,12 +12,6 @@ noncomputable section
 
 open Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
-theorem p100_l65_real {a : ℝ} (ha : 0 < a) (x : ℝ) :
-    PositiveBaseComplexPower a ha x = ((a^x:ℝ):ℂ) := by
-  rw [PositiveBaseComplexPower,p100_l65,← Complex.ofReal_mul,complexExpReal,powerAsExponential ha]
-
-abbrev ComplexPowerExtendsReal := @p100_l65_real
-
 def complexLogCoefficients (a b : ℂ) (n : ℕ) :=
   if n = 0 then b else (logCoefficients n : ℂ) / a^n
 
