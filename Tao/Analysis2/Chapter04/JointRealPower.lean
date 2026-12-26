@@ -1,24 +1,13 @@
 import Tao.Analysis2.Chapter04.LogarithmLaws
 import Tao.Analysis1.Chapter09.Powers
 
-/-! Exercise 4.5.10, including the optional second proof (PDF 95). -/
+/-! Exercise 4.5.10, the optional proof without logarithms (PDF 95). -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09
-
-theorem exercise_4_5_10 :
-    ContinuousOn (fun z : ℝ × ℝ => z.1^z.2) (Ioi 0 ×ˢ univ) := by
-  have hlog : ContinuousOn (fun z : ℝ × ℝ => seriesLog z.1) (Ioi 0 ×ˢ univ) :=
-    p093_l35.1.comp continuous_fst.continuousOn (fun _ h => h.1)
-  apply (theorem_4_5_2_c.1.comp_continuousOn
-    (continuous_snd.continuousOn.mul hlog)).congr
-  intro z hz
-  exact powerAsExponential hz.1 z.2
-
-abbrev RealPowerJointContinuity := exercise_4_5_10
 
 /-- Divide the varying base by its limit. Bound the varying exponent
 between two fixed nearby exponents and use the fixed-base and

@@ -1573,8 +1573,15 @@ terms of 1 − 1/2 + 1/3 − ⋯ since the constant coefficient is zero.
 
 For the growth result a unit-step ratio bound is iterated from an
 entire unit interval. This controls every sufficiently large real
-argument. The last exercise includes both the logarithm argument and
-a separate proof using the two fixed-variable continuity statements
+argument.
+
+In Exercise 4.5.10 both projections are continuous on (0,∞) × ℝ.
+Composing the first with the logarithm and multiplying by the
+second gives a continuous function (x,y) ↦ y log x on the product.
+By Theorem 4.5.2(c) the exponential is continuous, so composing
+gives joint continuity of x^y = exp(y log x).
+
+The optional proof uses the two fixed-variable continuity statements
 and squeezing.
 
 ## §4.6 Complex pairs and limits
