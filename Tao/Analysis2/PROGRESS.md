@@ -487,7 +487,9 @@ by evaluating the scaled product at t = 1 (`theorem_4_5_2_d`).
 Using opposite arguments and the half-argument square gives
 strict positivity and the reciprocal identity (`theorem_4_5_2_e`).
 At x > 0 the lower bound 1+x passes from the ordered partial sums
-to their limit (`exercise_4_5_1_positive`).
+to their limit (`exercise_4_5_1_positive`). Applying this at the
+difference y−x proves strict monotonicity and the converse order
+implication (`theorem_4_5_2_f`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

@@ -1439,6 +1439,9 @@ this positive value gives the formula for exp(−x).
 For x > 0, split each partial sum of length at least two after
 its linear term. The tail is nonnegative, so the partial sum
 is at least 1+x. Passing to the limit gives exp(x) ≥ 1+x > 1.
+Now if x < y, multiply exp(y−x) > 1 by the positive exp(x).
+Addition identifies the larger product with exp(y). The resulting
+strict monotonicity on the real line also gives the converse.
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.
 This identifies the function in the earlier flat example.
 

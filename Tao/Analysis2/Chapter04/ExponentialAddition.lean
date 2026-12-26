@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter04.ExponentialTerms
 import Tao.Analysis2.Chapter04.ProductPowerSeries
 
-/-! Theorem 4.5.2(d–e), Exercise 4.5.1 (PDF 92–94). Multiply the
+/-! Theorem 4.5.2(d–f), Exercise 4.5.1 (PDF 92–94). Multiply the
 series for exp(xt) and exp(yt) on an interval containing t = 1. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -86,6 +86,21 @@ theorem exercise_4_5_1_positive {x : ℝ} (hx : 0 < x) : 1 < seriesExp x := by
   positivity
 
 abbrev PositiveArgumentExceedsOne := @exercise_4_5_1_positive
+
+/-- Exercise 4.5.1(f). For x < y the positive quantity exp(x)
+is increased by multiplication by exp(y−x). -/
+theorem seriesExpStrictMono : StrictMono seriesExp := by
+  intro x y less
+  have factor := exercise_4_5_1_positive (sub_pos.mpr less)
+  calc
+    seriesExp x = seriesExp x * 1 := (mul_one _).symm
+    _ < seriesExp x * seriesExp (y-x) := mul_lt_mul_of_pos_left factor (seriesExpPositive x)
+    _ = seriesExp y := by rw [← theorem_4_5_2_d, show x + (y-x) = y by ring]
+
+theorem theorem_4_5_2_f (x y : ℝ) : seriesExp x < seriesExp y ↔ x < y :=
+  seriesExpStrictMono.lt_iff_lt
+
+abbrev ExponentialOrderEquivalence := theorem_4_5_2_f
 
 end
 
