@@ -22,7 +22,8 @@ theorem example_13_4_2_bounded {S : Set (WeakSpace ℝ E)} (compact : IsCountabl
     obtain ⟨M,bound⟩ := (compact.image (weakCoordinate g).norm).isCompact.bddAbove
     exact ⟨M,fun x => bound (mem_image_of_mem _ x.property)⟩
   obtain ⟨M,bound⟩ := banach_steinhaus bounds
-  exact ⟨M,fun x hit => by simpa [evaluations] using bound ⟨x,hit⟩⟩
+  exact ⟨M,fun x hit => ((NormedSpace.inclusionInDoubleDualLi (E := E) ℝ).norm_map
+    (underlying x)).symm.trans_le (bound ⟨x,hit⟩)⟩
 abbrev WeakCountableCompactnessBoundsNorm := @example_13_4_2_bounded -- 317:16-18 | Point evaluations on the Banach dual are pointwise bounded; uniform boundedness therefore bounds the original norms. | banach_steinhaus,NormedSpace.inclusionInDoubleDualLi
 abbrev example_13_4_2_disc := @Chapter12.theorem_12_4_2
 abbrev WeakStarBallCompactHausdorff := @example_13_4_2_disc -- 317:18-20 | The weak-star dual unit ball is compact Hausdorff. | =WeakStarCompactUnitDisc
@@ -59,10 +60,13 @@ lemma probeEmbedding : IsEmbedding (probe (E := E)) := by
     intro g
     obtain ⟨h,r,equal⟩ := scales g
     simp only [Function.comp_apply,id_eq,equal]
-    exact tendsto_const_nhds.mul ((continuous_apply h).continuousAt.tendsto.comp tendsto_comap)
+    have tests : Tendsto probe (comap probe (𝓝 (probe x))) (𝓝 (probe x)) := tendsto_comap
+    exact tendsto_const_nhds.mul (tendsto_pi_nhds.mp tests h)
   · intro x y equal
     apply (NormedSpace.isEmbedding_inclusionInDoubleDualWeak ℝ E).injective
-    ext g
+    apply WeakDual.toStrongDual.injective
+    apply ContinuousLinearMap.ext
+    intro g
     obtain ⟨h,r,formula⟩ := scales g
     exact (formula x).trans ((congrArg (r * ·) (congrFun equal h)).trans (formula y).symm)
 
@@ -112,6 +116,8 @@ private lemma boundedWeakEquivalence {S : Set (WeakSpace ℝ E)}
     rw [norm_smul,Real.norm_eq_abs,abs_of_pos (inv_pos.mpr positive),
       inv_mul_le_iff₀ positive,mul_one]
     exact (bound _ x.property).trans (le_max_left _ _)⟩
+  haveI : ContinuousConstSMul ℝ (WeakSpace ℝ E) :=
+    ⟨fun b => (WeakSpace.map (b • ContinuousLinearMap.id ℝ E)).continuous⟩
   have original : IsEmbedding (fun x : S => a⁻¹ • x.val) :=
     (Homeomorph.smulOfNeZero a⁻¹ (inv_ne_zero positive.ne')).isEmbedding.comp IsEmbedding.subtypeVal
   have embedded : IsEmbedding scale := by

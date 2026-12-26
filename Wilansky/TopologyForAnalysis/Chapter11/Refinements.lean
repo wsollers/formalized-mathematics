@@ -15,7 +15,8 @@ theorem example_11_4_1 [d : MetricSpace X] :
       d.toUniformSpace.toTopologicalSpace := by
     change d.toUniformSpace.toTopologicalSpace ⊓ (RealUniformity X).toTopologicalSpace = _
     rw [example_11_4_4_b,inf_idem]
-  refine ⟨same,⟨fun {F} small => ?_⟩⟩
+  refine ⟨same,@CompleteSpace.mk X (d.toUniformSpace ⊓ RealUniformity X) ?_⟩
+  intro F small
   obtain ⟨ordinary,real⟩ :=
     (cauchy_inf_uniformSpace (u := d.toUniformSpace) (v := RealUniformity X)).mp small
   haveI := ordinary.1

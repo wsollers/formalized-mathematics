@@ -69,19 +69,20 @@ theorem p322_l49 [T2Space X] [CompactSpace X] [TotallyDisconnectedSpace X] : Zer
   clopenLocalTest.mpr fun _ _ member opened => compact_exists_isClopen_in_isOpen opened member
 abbrev CompactTotallyDisconnectedClopenBasis := @p322_l49 -- 322:49-50 | Totally disconnected compact Hausdorff spaces have a clopen basis. | compact_exists_isClopen_in_isOpen
 
+private theorem transferJoins {B C : Type*} [Lattice B] [Lattice C] (e : B ≃o C)
+    (complete : ConditionalJoins B) : ConditionalJoins C := by
+  rintro S ⟨x,hit⟩ ⟨y,bound⟩
+  obtain ⟨a,upper,least⟩ := complete (e.symm '' S)
+    ⟨_,mem_image_of_mem _ hit⟩ ⟨e.symm y,by rintro _ ⟨z,hz,rfl⟩; exact e.symm.monotone (bound hz)⟩
+  refine ⟨e a,fun z hz => by simpa using e.monotone (upper (mem_image_of_mem _ hz)),?_⟩
+  intro c high
+  have le : a ≤ e.symm c := least (by rintro _ ⟨z,hz,rfl⟩; exact e.symm.monotone (high hz))
+  simpa using e.monotone le
+
 theorem p322_l51 [T2Space X] [CompactSpace X] [TotallyDisconnectedSpace X]
     {A : Type*} [BooleanAlgebra A] (repr : A ≃o Clopens X) :
-    ConditionalJoins A ↔ ExtremallyDisconnected X := by
-  have transfer {B C : Type*} [Lattice B] [Lattice C] (e : B ≃o C) (complete : ConditionalJoins B) :
-      ConditionalJoins C := by
-    rintro S ⟨x,hit⟩ ⟨y,bound⟩
-    obtain ⟨a,upper,least⟩ := complete (e.symm '' S)
-      ⟨_,mem_image_of_mem _ hit⟩ ⟨e.symm y,by rintro _ ⟨z,hz,rfl⟩; exact e.symm.monotone (bound hz)⟩
-    refine ⟨e a,fun z hz => by simpa using e.monotone (upper (mem_image_of_mem _ hz)),?_⟩
-    intro c high
-    have le : a ≤ e.symm c := least (by rintro _ ⟨z,hz,rfl⟩; exact e.symm.monotone (high hz))
-    simpa using e.monotone le
-  exact Iff.trans ⟨transfer repr,transfer repr.symm⟩ (example_14_1_3 p322_l49)
+    ConditionalJoins A ↔ ExtremallyDisconnected X :=
+  Iff.trans ⟨transferJoins repr,transferJoins repr.symm⟩ (example_14_1_3 p322_l49)
 abbrev CompletenessThroughStoneRepresentation := @p322_l51 -- 322:50-51 | An order representation transports the criterion to its Boolean algebra.
 
 private theorem infiniteLowerSplit {B : Type*} [BooleanAlgebra B] {b : B}
@@ -125,7 +126,7 @@ theorem problem_14_1_202 (B : Type*) [CompleteBooleanAlgebra B] [Countable B] : 
       have equality : a m = a (m+1) := by
         calc
           a m = (a m ⊓ a (m+1)) ⊔ piece m := by simp [piece,← inf_sup_left]
-          _ = a (m+1) := by rw [empty,sup_bot,inf_eq_right.mpr (falls (Nat.lt_succ_self m)).le]
+          _ = a (m+1) := by rw [empty,sup_eq_left.mpr bot_le,inf_eq_right.mpr (falls (Nat.lt_succ_self m)).le]
       exact (falls (Nat.lt_succ_self m)).ne equality.symm
     intro notApart
     by_contra miss
@@ -137,7 +138,8 @@ theorem problem_14_1_202 (B : Type*) [CompleteBooleanAlgebra B] [Countable B] : 
     intro S T same
     ext n
     rw [decode,decode,same]
-  exact not_countable (Function.Injective.countable injective)
+  obtain ⟨label,distinct⟩ := Countable.exists_injective_nat B
+  exact Function.cantor_injective (label ∘ code) (distinct.comp injective)
 abbrev CountableCompleteBooleanAlgebraFinite := problem_14_1_202 -- 324:12-15 | Successive differences of a decreasing chain encode the full power set of the naturals. | disjoint_iSup_iff
 
 end Wilansky.TopologyForAnalysis.Chapter14

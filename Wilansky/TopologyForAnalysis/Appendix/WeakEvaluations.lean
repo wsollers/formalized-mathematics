@@ -28,7 +28,7 @@ theorem p386_l47 :
   let evaluate : X → WeakDual ℝ (X →ᵇ ℝ) := fun x => BoundedContinuousFunction.evalCLM ℝ x
   have bounded (x : X) : evaluate x ∈ DualUnitDisc (X →ᵇ ℝ) := by
     change dist (evaluate x).toStrongDual 0 ≤ 1
-    rw [dist_zero_right]
+    refine (dist_zero_right (evaluate x).toStrongDual).trans_le ?_
     apply ContinuousLinearMap.opNorm_le_bound _ zero_le_one
     intro f
     rw [one_mul]

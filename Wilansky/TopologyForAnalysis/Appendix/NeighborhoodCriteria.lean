@@ -18,7 +18,7 @@ theorem p370_l94 [NormalSpace Y] {f : X → Y} (initial : IsInducing f)
     apply disjoint_left.mpr
     intro y left right
     obtain ⟨x,rfl⟩ := onto y
-    exact disjoint_left.mp disjoint (a := x) left right
+    exact disjoint_left.mp disjoint (show x ∈ f ⁻¹' C from left) right
   obtain ⟨U,V,openU,openV,containsC,containsD,separated⟩ :=
     normal_separation closedC closedD apart
   exact ⟨_,_,openU.preimage initial.continuous,openV.preimage initial.continuous,
@@ -103,7 +103,7 @@ theorem p381_l82 (localBasis : ∀ x : X, ∃ S ∈ 𝓝 x, IsClosed S ∧ T2Spa
     obtain ⟨B,nearB,traceB⟩ := (mem_nhds_subtype S right V).mp nearV
     refine ⟨A ∩ S,inter_mem nearA around,B,nearB,disjoint_left.mpr ?_⟩
     intro z hit inB
-    exact disjoint_left.mp apart (a := ⟨z,hit.2⟩) (traceA hit.1) (traceB inB)
+    exact disjoint_left.mp apart (show (⟨z,hit.2⟩ : S) ∈ U from traceA hit.1) (traceB inB)
   · exact ⟨S,around,Sᶜ,closed.isOpen_compl.mem_nhds member,disjoint_compl_right⟩
 abbrev ClosedHausdorffNeighborhoodsGiveHausdorff := @p381_l82
 
@@ -112,7 +112,7 @@ theorem p382_l57 (localBasis : ∀ x : X, ∃ S ∈ 𝓝 x, IsClosed S ∧ T3Spa
   haveI : T2Space X := p381_l82 fun x => by
     obtain ⟨S,near,closed,regular⟩ := localBasis x
     exact ⟨S,near,closed,inferInstance⟩
-  refine ⟨inferInstance,p375_l51 fun x => ?_⟩
+  refine @T3Space.mk X _ inferInstance (p375_l51 fun x => ?_)
   obtain ⟨S,near,closed,regular⟩ := localBasis x
   exact ⟨S,near,closed,inferInstance⟩
 abbrev ClosedTThreeNeighborhoodsGiveTThree := @p382_l57

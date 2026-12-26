@@ -73,9 +73,11 @@ def betaArrows (X : TychonoffObjects.{u}) (Y : CompHaus.{u}) :
     exact etaDense.equalizer (extendCompact _).continuous f.hom.hom.continuous
       (funext fun x => extendCompact_eta _ x)
   right_inv f := by
+    have agrees := @extendCompact_eta X.obj Y _ _ (inferInstanceAs (CompactSpace Y))
+      (inferInstanceAs (T2Space Y)) f.hom.hom
     apply ObjectProperty.hom_ext
     ext x
-    exact extendCompact_eta (Y := Y) f.hom.hom x
+    exact agrees x
 
 def p332_l30 : TychonoffObjects.{u} ⥤ CompHaus.{u} :=
   Adjunction.leftAdjointOfEquiv (G := forgetCompact) betaArrows (fun _ _ _ _ _ => rfl)

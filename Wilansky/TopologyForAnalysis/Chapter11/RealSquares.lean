@@ -93,13 +93,13 @@ private theorem productExtensions (single : Pseudocompact X) (square : Pseudocom
     rintro ⟨_,x,rfl⟩
     exact ⟨x,rfl⟩
   haveI := problem_8_6_115_b (problem_8_6_116 _) (problem_4_2_104 single record.continuous all)
-  obtain ⟨F,extends⟩ := lemma_8_3_2 record
+  obtain ⟨F,agreesOnRows⟩ := lemma_8_3_2 record
   let evaluation := fun p : Beta X × Beta X => (F p.1).val p.2
   have continuous : Continuous evaluation :=
     (continuous_subtype_val.comp (F.continuous.comp continuous_fst)).eval continuous_snd
   refine ⟨⟨evaluation,continuous⟩,funext fun p => ?_⟩
   change (F (eta p.1)).val (eta p.2) = f p
-  rw [show F (eta p.1) = record p.1 from congrFun extends p.1]
+  rw [show F (eta p.1) = record p.1 from congrFun agreesOnRows p.1]
   exact congrFun (agrees p.1) p.2
 
 private def allFinite (bounded : Pseudocompact X) : ↥(Upsilon X) ≃ₜ Beta X :=

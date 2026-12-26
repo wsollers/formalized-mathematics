@@ -73,23 +73,24 @@ private theorem balanced : ∀ U ∈ windows, Balanced ℝ U := by
   rw [abs_mul] at hit
   exact hit.trans_le (mul_le_of_le_one_left (abs_nonneg _) (by simpa [Real.norm_eq_abs] using bound))
 
+private theorem small_of_bound {f : boundedMaps} {r : ℝ}
+    (bound : ∀ x, |f.val x| ≤ r) : f ∈ small r := by
+  have empty : large r f = ∅ := eq_empty_of_forall_notMem fun x => (bound x).not_gt
+  change volume (large r f) ≤ _
+  simp [empty]
+
 private theorem absorbing : ∀ U ∈ windows, Absorbent ℝ U := by
   rintro _ ⟨r,positive,rfl⟩
-  apply absorbent_iff_eventually_nhdsNE_zero.mpr
-  intro f
+  refine absorbent_iff_eventually_nhdsNE_zero.mpr fun f => ?_
   obtain ⟨M,bound⟩ := f.property
-  have continuous : Continuous (fun c : ℝ => |c| * M) := by fun_prop
+  suffices ∀ᶠ c : ℝ in 𝓝 0, c • f ∈ small r from this.filter_mono nhdsWithin_le_nhds
+  have continuous : Continuous (fun c : ℝ => |c| * M) := continuous_id.abs.mul continuous_const
   have near : ∀ᶠ c : ℝ in 𝓝 0, |c| * M < r :=
-    (continuous.tendsto 0).eventually (gt_mem_nhds (by simpa using positive))
-  filter_upwards [near.filter_mono nhdsWithin_le_nhds] with c short
-  have empty : large r (c • f) = ∅ := by
-    apply eq_empty_of_forall_notMem
-    intro x hit
-    change r < |c * f.val x| at hit
-    rw [abs_mul] at hit
-    exact not_lt_of_ge (mul_le_mul_of_nonneg_left (bound x) (abs_nonneg _)) (short.trans hit)
-  change volume (large r (c • f)) ≤ _
-  simp [empty]
+    (continuous.tendsto 0).eventually (gt_mem_nhds (show |(0 : ℝ)| * M < r by simpa using positive))
+  refine near.mono fun c short => small_of_bound fun x => ?_
+  change |c * f.val x| ≤ r
+  rw [abs_mul]
+  exact (mul_le_mul_of_nonneg_left (bound x) (abs_nonneg c)).trans short.le
 
 def step (a t : ℝ) : boundedMaps :=
   ⟨fun x => if x ∈ Ico 0 t then a else 0,|a|,fun x => by
