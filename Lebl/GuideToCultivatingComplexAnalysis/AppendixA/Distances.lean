@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev p235_l18 := @p261_l25
-abbrev BoundednessCriteria := @p235_l18 -- 235:18-22
-
 open scoped NNReal in
 theorem exercise_A_1_2 {X : Type*} [MetricSpace X] {φ : ℝ≥0 → ℝ} (m : Monotone φ)
     (p : ∀ t, 0 ≤ φ t) (z : ∀ t, φ t = 0 ↔ t = 0)

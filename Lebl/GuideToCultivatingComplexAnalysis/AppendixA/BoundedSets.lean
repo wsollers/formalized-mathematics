@@ -147,4 +147,25 @@ theorem exercise_A_1_6_b {X : Type*} [MetricSpace X] {S : Set X} (inhabited : S.
     exact ENNReal.toReal_mono finite.ne (supremum.1 ⟨center, member, x, hx, rfl⟩)
 abbrev BoundedByDiameter := @exercise_A_1_6_b -- 236:33-33
 
+/-- Boundedness criteria on p. 235, lines 18–22. Lebl directs the
+reader to Exercise A.1.6. He notes that diameter is usually defined
+only for nonempty sets. For the extra empty case we use the bottom
+element zero of the extended nonnegative reals as the empty supremum. -/
+theorem p235_l18 {X : Type*} [MetricSpace X] [Nonempty X] (S : Set X) :
+    (BoundedAboutSomePoint S ↔ ∀ p : X, ∃ B : ℝ, 0 < B ∧ ∀ x ∈ S, dist p x ≤ B) ∧
+    (BoundedAboutSomePoint S ↔ DiameterBySupremum S < ⊤) := by
+  refine ⟨RecenterBound S, ?_⟩
+  rcases Set.eq_empty_or_nonempty S with empty | inhabited
+  · subst S
+    constructor
+    · intro _
+      change Metric.ediam (∅ : Set X) < ⊤
+      rw [Metric.ediam_empty]
+      exact ENNReal.zero_lt_top
+    · intro _
+      obtain ⟨center⟩ := ‹Nonempty X›
+      exact ⟨center, 0, fun x hx => (Set.notMem_empty x hx).elim⟩
+  · exact BoundedByDiameter inhabited
+abbrev BoundednessCriteria := @p235_l18 -- 235:18-22
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
