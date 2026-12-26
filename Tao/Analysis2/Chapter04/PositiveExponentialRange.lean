@@ -1,7 +1,7 @@
 import Tao.Analysis2.Chapter02.ConnectedImages
 import Tao.Analysis2.Chapter04.EulerPower
 
-/-! The exponential bijection and Definition 4.5.5 (PDF 93, lines 28–34).
+/-! The exponential bijection and its increasing continuous inverse (PDF 93, lines 28–36).
 Bracket each positive value, then apply the intermediate value
 theorem of §2.4 on the interval between the two arguments. -/
 
@@ -56,6 +56,32 @@ theorem seriesLogExp (x : ℝ) : seriesLog (seriesExp x) = x :=
 
 theorem seriesExpLog {y : ℝ} (hy : 0 < y) : seriesExp (seriesLog y) = y :=
   definition_4_5_5_inverse.2 hy
+
+/-- Transfer strict inequalities through the inverse. For each positive y,
+exponentiating the endpoints of an interval around log y produces a
+neighborhood of y on which the logarithm stays in that interval. -/
+theorem p093_l35 :
+    ContinuousOn seriesLog (Ioi 0) ∧ StrictMonoOn seriesLog (Ioi 0) := by
+  have increasing : StrictMonoOn seriesLog (Ioi 0) := by
+    intro x positiveX y positiveY less
+    apply (theorem_4_5_2_f _ _).mp
+    rwa [seriesExpLog positiveX, seriesExpLog positiveY]
+  refine ⟨?_, increasing⟩
+  intro y positive
+  apply ContinuousAt.continuousWithinAt
+  refine tendsto_order.2 ⟨fun a lower => ?_, fun b upper => ?_⟩
+  · have below := seriesExpStrictMono lower
+    rw [seriesExpLog positive] at below
+    filter_upwards [lt_mem_nhds below] with z above
+    have positiveZ := (seriesExpPositive a).trans above
+    simpa only [seriesLogExp] using increasing (seriesExpPositive a) positiveZ above
+  · have above := seriesExpStrictMono upper
+    rw [seriesExpLog positive] at above
+    filter_upwards [Ioi_mem_nhds (show 0 < y from positive), gt_mem_nhds above]
+      with z positiveZ below
+    simpa only [seriesLogExp] using increasing positiveZ (seriesExpPositive b) below
+
+abbrev LogarithmContinuousIncreasing := p093_l35
 
 end
 

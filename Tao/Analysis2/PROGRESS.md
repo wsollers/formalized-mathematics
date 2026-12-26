@@ -517,6 +517,9 @@ and strict monotonicity gives injectivity (`p093_l28`).
 Definition 4.5.5 takes the inverse on the positive ray. Existence
 of a preimage gives exp(log y) = y for y > 0. Injectivity then
 gives log(exp x) = x for every real x (`definition_4_5_5_inverse`).
+Strict increase transfers to the inverse, and exponentiating each
+side of a bracket around log y proves continuity for y > 0
+(`p093_l35`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

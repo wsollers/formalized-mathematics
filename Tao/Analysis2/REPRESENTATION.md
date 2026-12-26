@@ -1500,8 +1500,14 @@ exp(log(exp x)) = exp(x). Injectivity now gives log(exp x) = x.
 Lean uses a total function, and neither identity requires any value
 of the logarithm at a nonpositive argument.
 
-Volume I gives inverse continuity on bracketing closed segments
-and inverse differentiation.
+The inverse preserves strict order on the positive ray because the
+exponential preserves and reflects it. To prove continuity at y > 0,
+take a < log y < b. Then exp(a) < y < exp(b). Every z in this
+open interval is positive and satisfies a < log z < b by strict
+increase and the inverse identities. This proves the two neighborhood
+bounds required for continuity.
+
+Volume I gives inverse differentiation.
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
 series on both sides of zero. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without
