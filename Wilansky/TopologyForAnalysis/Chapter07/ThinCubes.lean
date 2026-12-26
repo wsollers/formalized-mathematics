@@ -215,8 +215,9 @@ theorem p154_l10_regular : RegularSpace (enlargedCube × sparsePoint) ∧
       exact False.elim (Bool.false_ne_true ((next.trans color).symm.trans impossible))
     · exact (retains (chain (indices k)) i (current.trans color)).symm
   have lifted : Tendsto (fun k => liftSparse (chain (indices k+1))) atTop (𝓝 (liftSparse z)) := by
+    have projected := tendsto_subtype_rng.1 shifted
     apply tendsto_subtype_rng.2
-    exact tendsto_subtype_rng.1 shifted
+    exact projected
   have joint := lifted.prodMk_nhds limit
   obtain ⟨k, inside⟩ := (joint.eventually (eventually_mem_set.2
     (openV.mem_nhds (diagonalInside (show (liftSparse z,z) ∈ diag from rfl))))).exists

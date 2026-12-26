@@ -47,8 +47,8 @@ theorem finiteExtension {D : Set (Beta X)} (inside : range eta ⊆ D) (f : C(X,�
         ((ExtendedRealTest f).continuous.comp continuous_subtype_val)
         (continuous_coe.comp F.continuous)
       exact funext fun x => (testAtOriginal f x).trans (congrArg _ (congrFun agrees x).symm)
-    intro z member
-    exact (congrFun equality ⟨z,member⟩).symm ▸ coe_ne_infty (F ⟨z,member⟩)
+    intro z member escapes
+    exact coe_ne_infty (F ⟨z,member⟩) ((congrFun equality ⟨z,member⟩).symm.trans escapes)
   · intro finite
     let restriction : C(D,OnePoint ℝ) := ⟨fun z => ExtendedRealTest f z.val,
       (ExtendedRealTest f).continuous.comp continuous_subtype_val⟩
@@ -143,7 +143,8 @@ theorem problem_8_6_1 [T35Space X] : Upsilon X = univ ↔ Pseudocompact X := by
   constructor
   · intro full f
     obtain ⟨F,agrees⟩ := upsilonExtends f
-    exact ⟨⟨fun z => F ⟨z,by rw [full]; trivial⟩,F.continuous.comp (continuous_id.subtype_mk _)⟩,agrees⟩
+    have belongs (z : Beta X) : z ∈ Upsilon X := by rw [full]; exact mem_univ _
+    exact ⟨⟨fun z => F ⟨z,belongs z⟩,F.continuous.comp (continuous_id.subtype_mk belongs)⟩,agrees⟩
   · intro real
     apply eq_univ_of_forall
     intro z f

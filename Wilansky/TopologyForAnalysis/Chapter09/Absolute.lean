@@ -5,11 +5,11 @@ import Wilansky.TopologyForAnalysis.Chapter08.Remainders
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter09
 open Set Filter Topology TopologicalSpace Chapter02 Chapter08
-universe v
+universe v u
 
 def problem_9_1_206_def (X : Type*) [TopologicalSpace X] :=
   ∀ {M : Type v} [MetricSpace M] (f : X → M), IsEmbedding f → IsGδ (range f)
-abbrev AbsoluteGDelta := problem_9_1_206_def
+abbrev AbsoluteGDelta := @problem_9_1_206_def.{v,u}
 
 theorem completeImageDelta {X Y : Type*} [PseudoMetricSpace X] [CompleteSpace X]
     [TopologicalSpace Y] [T2Space Y] {f : X → Y} (embedding : IsEmbedding f)
@@ -35,7 +35,7 @@ theorem completeImageDelta {X Y : Type*} [PseudoMetricSpace X] [CompleteSpace X]
     · rintro y ⟨adherent, small⟩
       let F := comap f (𝓝 y)
       have proper : F.NeBot := by
-        apply forall_mem_nonempty_iff_neBot.mpr
+        apply forall_mem_nonempty_iff_neBot.mp
         rintro _ ⟨U, near, inside⟩
         obtain ⟨_, belongs, x, rfl⟩ := mem_closure_iff_nhds.mp adherent _ near
         exact ⟨x, inside belongs⟩

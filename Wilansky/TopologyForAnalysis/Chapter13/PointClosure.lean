@@ -51,8 +51,8 @@ lemma finiteApproximation {A : Set (X → Y)} {f : X → Y} (adherent : f ∈ cl
     {K : Set X} (finite : K.Finite) {ε : ℝ} (positive : 0 < ε) :
     ∃ g ∈ A, ∀ x ∈ K, dist (g x) (f x) < ε := by
   have near : ∀ᶠ g in 𝓝 f, ∀ x ∈ K, dist (g x) (f x) < ε :=
-    (eventually_all_finite finite).mpr fun x _ => (continuous_apply x).continuousAt
-      (Metric.ball_mem_nhds _ positive)
+    (eventually_all_finite finite).mpr fun x _ =>
+      Metric.tendsto_nhds.mp ((continuous_apply x).tendsto f) ε positive
   obtain ⟨g,close,member⟩ := mem_closure_iff_nhds.mp adherent _ near
   exact ⟨g,member,close⟩
 

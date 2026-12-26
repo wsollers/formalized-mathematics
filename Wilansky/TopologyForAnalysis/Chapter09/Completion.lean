@@ -132,7 +132,7 @@ theorem problem_9_1_208_corrected :
       includePoint x = y ↔ e x = z := by
     let F := comap graph (𝓝 (y,z))
     haveI : F.NeBot := by
-      apply forall_mem_nonempty_iff_neBot.mpr
+      apply forall_mem_nonempty_iff_neBot.mp
       rintro _ ⟨U, near, inside⟩
       obtain ⟨_, member, point, rfl⟩ := mem_closure_iff_nhds.mp adherent U near
       exact ⟨point, inside member⟩

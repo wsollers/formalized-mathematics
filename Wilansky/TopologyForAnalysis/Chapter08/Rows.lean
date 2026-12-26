@@ -22,8 +22,10 @@ private theorem openRows (U : Set Rows) :
     have openV : IsOpen V := by
       refine (p158_l09 _).mpr ⟨isOpen_discrete _,fun member => ?_⟩
       obtain ⟨N,tail⟩ := tails i member
-      exact ((finite_Iio N).subset (fun n missing => lt_of_not_ge fun large =>
-        missing (tail n large))).isCompact
+      apply Set.Finite.isCompact
+      apply (finite_Iio N).subset
+      intro n missing
+      exact mem_Iio.mpr (lt_of_not_ge fun large => missing (tail n large))
     refine ⟨{i} ×ˢ V,?_,(isOpen_discrete _).prod openV,rfl,hit⟩
     rintro ⟨j,q⟩ ⟨equal,inside⟩
     change j = i at equal
@@ -151,8 +153,11 @@ theorem problem_8_1_208 :
     have isolated : IsOpen ({(0,↑(0 : ℕ))} : Set Rows) :=
       (openRows _).mpr fun i hit => by simp at hit
     have preimage : h ⁻¹' {(0,↑(0 : ℕ))} = {(0,∞)} := by rw [← equal]; ext; simp
-    obtain ⟨N,tail⟩ := (openRows _).mp (preimage ▸ isolated.preimage h.continuous) 0 rfl
-    exact coe_ne_infty N (congrArg Prod.snd (show (0,↑N) = (0,∞) from tail N le_rfl))
+    have openLimit : IsOpen ({(0,∞)} : Set Rows) := by
+      rw [← preimage]
+      exact isolated.preimage h.continuous
+    obtain ⟨N,tail⟩ := (openRows _).mp openLimit 0 rfl
+    exact coe_ne_infty N (congrArg Prod.snd (mem_singleton_iff.mp (tail N le_rfl)))
   · obtain ⟨left⟩ := puncturedRows p
     obtain ⟨right⟩ := puncturedRows q
     exact ⟨(left.symm.trans right).onePointCongr⟩
@@ -192,7 +197,7 @@ theorem problem_8_4_104 :
     ext z
     induction z using OnePoint.rec with
     | infty => simp [inc]
-    | coe x => rw [coe_injective.mem_set_image]; simp
+    | coe x => simp [inc,coe_injective.mem_set_image]
 abbrev RealSubspaceWithSameAmbientOneAndTwoPointModels := problem_8_4_104
 
 end Wilansky.TopologyForAnalysis.Chapter08

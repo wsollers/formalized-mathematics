@@ -22,7 +22,8 @@ theorem example_8_3_1_sequence {a : ℝ} (allowed : a ∈ Icc (-1 : ℝ) 1) :
     inv_lt_one_of_one_lt₀ (past n)⟩,
     tendsto_inv_atTop_zero.comp (grows.comp (tendsto_add_atTop_nat k)),fun n => ?_⟩
   change Real.sin ((phase (n+k))⁻¹)⁻¹ = a
-  rw [inv_inv,phase,Real.sin_add_nat_mul_two_pi,Real.sin_arcsin' allowed]
+  rw [inv_inv]
+  exact (Real.sin_add_nat_mul_two_pi (Real.arcsin a) (n+k)).trans (Real.sin_arcsin' allowed)
 abbrev PrescribedSineValuesArbitrarilyNearZero := @example_8_3_1_sequence
 
 private theorem verticalEdge {a : ℝ} (allowed : a ∈ Icc (-1 : ℝ) 1) :
@@ -38,17 +39,17 @@ theorem example_8_3_1 (F : C(Beta (↥(Ioc (0 : ℝ) 1)),ℝ))
   let coord : C(D,unitInterval) := ⟨inclusion Ioc_subset_Icc_self,continuous_subtype_val.subtype_mk _⟩
   let graph : C(Beta D,ℝ × ℝ) := ⟨fun z => ((extendCompact coord z).val,F z),
     (continuous_subtype_val.comp (extendCompact coord).continuous).prodMk F.continuous⟩
-  have matches (x : D) : graph (eta x) = (x.val,Real.sin x.val⁻¹) :=
+  have graphAt (x : D) : graph (eta x) = (x.val,Real.sin x.val⁻¹) :=
     Prod.ext (congrArg Subtype.val (extendCompact_eta coord x)) (agrees x)
   have contains : range waveGraph ⊆ range graph := by
     rintro _ ⟨x,rfl⟩
-    exact ⟨eta (inclusion Ioo_subset_Ioc_self x),matches _⟩
+    exact ⟨eta (inclusion Ioo_subset_Ioc_self x),graphAt (inclusion Ioo_subset_Ioc_self x)⟩
   intro a allowed
   obtain ⟨z,hit⟩ := closure_minimal contains (isCompact_range graph.continuous).isClosed
     (verticalEdge allowed)
   refine ⟨z,?_,congrArg Prod.snd hit⟩
   rintro ⟨x,rfl⟩
-  exact x.property.1.ne' (congrArg Prod.fst ((matches x).symm.trans hit))
+  exact x.property.1.ne' (congrArg Prod.fst ((graphAt x).symm.trans hit))
 abbrev SineExtensionAttainsIntervalInRemainder := @example_8_3_1
 
 theorem problem_8_3_201_nonuniform :
@@ -91,7 +92,7 @@ theorem problem_8_4_101_hint :
     ¬ Nonempty (ℝ ≃ₜ range graph) := by
   intro graph
   have regular : Continuous graph := continuous_subtype_val.prodMk
-    (continuous_subtype_val.inv₀ (fun x : Ioc (0 : ℝ) 1 => x.property.1.ne')).sin
+    (Real.continuous_sin.comp (continuous_subtype_val.inv₀ (fun x : Ioc (0 : ℝ) 1 => x.property.1.ne')))
   have embedding : IsEmbedding graph :=
     IsEmbedding.of_comp regular continuous_fst IsEmbedding.subtypeVal
   rintro ⟨h⟩
@@ -108,7 +109,7 @@ theorem problem_8_4_101 :
   have compact : IsCompact K := (isCompact_Icc.prod isCompact_Icc).of_isClosed_subset
     isClosed_closure (closure_minimal bounds (isClosed_Icc.prod isClosed_Icc))
   have regular : Continuous waveGraph := continuous_subtype_val.prodMk
-    (continuous_subtype_val.inv₀ (fun x : interiorSegment => x.property.1.ne')).sin
+    (Real.continuous_sin.comp (continuous_subtype_val.inv₀ (fun x : interiorSegment => x.property.1.ne')))
   have embedded : IsEmbedding waveGraph :=
     IsEmbedding.of_comp regular continuous_fst IsEmbedding.subtypeVal
   let lift : interiorSegment → K := fun x => ⟨waveGraph x,subset_closure (mem_range_self x)⟩

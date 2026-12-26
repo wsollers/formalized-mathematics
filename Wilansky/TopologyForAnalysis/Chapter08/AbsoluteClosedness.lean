@@ -30,12 +30,15 @@ theorem problem_8_3_206_cb [T2Space X] (test : closedInOneMorePoint X) :
     (fun _ _ => inter_mem) (fun _ _ inside near => mem_of_superset near inside)
   have embedding : IsEmbedding (some : X → Option X) := specialEmbedding _ _ _ _
   have lift (U : Set X) (regular : IsOpen U) : IsOpen (some '' U) :=
-    ⟨by simpa using regular,by simp⟩
+    ⟨by rwa [preimage_image_eq U (Option.some_injective X)],by simp⟩
   have separate (x : X) : ∃ U V : Set (Option X), IsOpen U ∧ IsOpen V ∧
       none ∈ U ∧ some x ∈ V ∧ Disjoint U V := by
     obtain ⟨S,member,away⟩ := fails x
+    have trace : some ⁻¹' insert none (some '' S) = S := by
+      ext y
+      simp
     refine ⟨insert none (some '' S),some '' (closure S)ᶜ,
-      ⟨by simpa using opened S member,fun _ => ⟨S,member,by simp⟩⟩,
+      ⟨by rw [trace]; exact opened S member,fun _ => ⟨S,member,trace.ge⟩⟩,
       lift _ isClosed_closure.isOpen_compl,mem_insert _ _,mem_image_of_mem _ away,?_⟩
     apply disjoint_left.mpr
     rintro _ hit ⟨y,missing,rfl⟩
@@ -51,7 +54,7 @@ theorem problem_8_3_206_cb [T2Space X] (test : closedInOneMorePoint X) :
     · obtain ⟨U,V,first,second,left,right,apart⟩ :=
         t2_separation (show x ≠ y from fun same => different (congrArg some same))
       exact ⟨_,_,lift U first,lift V second,mem_image_of_mem _ left,mem_image_of_mem _ right,
-        disjoint_image_of_injective Option.some.inj apart⟩
+        disjoint_image_of_injective (Option.some_injective X) apart⟩
   have closed := test _ _ embedding none (by ext y; cases y <;> simp)
   obtain ⟨S,member,inside⟩ := closed.isOpen_compl.2 (by simp)
   obtain ⟨x,hit⟩ := base.nonempty _ member
@@ -84,12 +87,12 @@ theorem problem_8_3_207_absolute [CompactSpace X] [T2Space X] {S : Set X}
     (dense : Dense S) : @AbsolutelyClosed.{u,v} X (SimpleExtension original S) := by
   have separated : @T2Space X (SimpleExtension original S) :=
     t2Space_antitone inf_le_left inferInstance
-  apply @problem_8_3_206_ba _ _ separated
+  apply @problem_8_3_206_ba.{u,v} X (SimpleExtension original S) separated
   intro B base opened
   haveI := baseProper base
   obtain ⟨x,cluster⟩ := exists_clusterPt_of_compactSpace (BaseFilter base)
   refine ⟨x,fun U member => ?_⟩
-  have contained : U ⊆ @closure X (SimpleExtension original S) U := @subset_closure _ _ _
+  have contained := @subset_closure X (SimpleExtension original S) U
   rw [denseOpenClosure dense (opened U member)] at contained ⊢
   exact closure_minimal contained isClosed_closure
     (cluster.mem_closure_of_mem (show U ∈ BaseFilter base from ⟨U,member,Subset.rfl⟩))
@@ -112,7 +115,7 @@ abbrev DenseCodenseSimpleExtensionNoncompact := @problem_8_3_207_noncompact
 theorem problem_8_3_207_counterexample :
     Dense (∅ : Set Empty) ∧ Dense (∅ : Set Empty)ᶜ ∧
       @CompactSpace Empty (SimpleExtension inferInstance ∅) := by
-  refine ⟨fun x => nomatch x,fun x => nomatch x,?_⟩
+  refine ⟨fun x => isEmptyElim x,fun x => isEmptyElim x,?_⟩
   letI : TopologicalSpace Empty := SimpleExtension inferInstance ∅
   infer_instance
 abbrev EmptySimpleExtensionRemainsCompact := problem_8_3_207_counterexample

@@ -45,8 +45,8 @@ theorem p311_l15 (closed : IsClosed S) (common : Equicontinuous (fun f : S => �
   let lift (g : closure A) : C(X,Y) := ⟨g.val,extended.continuous g⟩
   have continuous : Continuous lift := by
     apply continuous_iff_le_induced.mpr
-    rw [← compactInduced lift,← (theorem_13_3_2 extended).1]
-    exact le_rfl
+    rw [← compactInduced lift]
+    exact (theorem_13_3_2 extended).1.le
   haveI := isCompact_iff_compactSpace.mp compactClosure
   refine (isCompact_range continuous).of_isClosed_subset closed (fun f member => ?_)
   exact ⟨⟨f,subset_closure (mem_image_of_mem _ member)⟩,rfl⟩
