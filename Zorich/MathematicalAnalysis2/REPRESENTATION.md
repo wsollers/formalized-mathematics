@@ -2663,3 +2663,11 @@ so evaluation at a fixed vector h is linear. Supply the continuity
 needed to apply (10.64) by using (10.28) with that vector. The bound
 has constant ‖h‖. With the operator fixed instead, continuity and
 linearity in h are part of its definition.
+
+PDF 99:33–41. For the ordered pair (h₁,h₂), use (10.64) with evaluation
+at h₂ and the derivative of the operator mapping along h₁. In the
+interior of the first derivative domain the evaluated mapping equals
+the directional derivative along h₂ by (10.62). This determines the
+outer derivative independently of the representative outside that
+neighborhood. Formula (10.66) identifies its value with the second
+differential on the given pair.
