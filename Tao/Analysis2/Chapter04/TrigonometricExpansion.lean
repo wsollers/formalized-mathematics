@@ -29,6 +29,8 @@ theorem trigTerm (x : ℝ) (n : ℕ) :
 theorem p103_l12_series (x : ℝ) :
     SumsTo (terms 0 cosineCoefficient x) (Real.cos x) ∧
     SumsTo (terms 0 sineCoefficient x) (Real.sin x) := by
+  change NumericalSeriesSumsTo (terms 0 cosineCoefficient x) (Real.cos x) ∧
+    NumericalSeriesSumsTo (terms 0 sineCoefficient x) (Real.sin x)
   have h := (p100_l53 _ _).mp (p100_l67 (I*x))
   rw [(theorem_4_7_2_f_parts x).1,(theorem_4_7_2_f_parts x).2]
   exact ⟨by simpa only [(trigTerm x _).1] using h.1,

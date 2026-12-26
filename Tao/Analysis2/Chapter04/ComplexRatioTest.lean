@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.ComplexConvergence
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Exercise 4.6.12, first part (PDF 101). Use both strict ratio
 conditions of Volume I. Convergence means convergence of ordered

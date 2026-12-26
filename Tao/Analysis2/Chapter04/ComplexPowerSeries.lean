@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.ComplexConvergence
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! PDF 100. The modulus of each power term is the corresponding
 nonnegative real term. Convergence at any point supplies a geometric

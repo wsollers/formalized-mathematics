@@ -1640,7 +1640,14 @@ real and imaginary parts on the whole domain. After max(N,M) the
 complex error is at most the sum of those errors and is below ε
 for every x.
 
-Ordered sums also have a componentwise characterization. For power series the norm coefficients
+For a complex series consider the partial sums with indices
+0 ≤ n < N. Their real and imaginary parts are the corresponding
+partial sums of the two real series. Apply Lemma 4.6.13 to the
+sequence of partial sums to characterize convergence to z by
+convergence to Re z and Im z. This argument imposes no absolute
+convergence requirement.
+
+For power series the norm coefficients
 give the radius. A geometric comparison proves the exterior divergence
 criterion. The complex ratio test uses the strict upper and lower
 ratio criteria from Volume I applied to the moduli.
