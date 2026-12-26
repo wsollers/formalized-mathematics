@@ -6,9 +6,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev p233_l89 := @p258_l90
-abbrev EuclideanLine := @p233_l89 -- 233:89-90
-
 theorem example_A_1_5 :
     definition_7_1_1 (dist (α := ℂ)) ∧
     ∀ z w : ℂ, dist z w = Real.sqrt ((z.re - w.re)^2 + (z.im - w.im)^2) :=

@@ -104,4 +104,10 @@ theorem example_A_1_4 (n : ℕ) :
       Real.sqrt_sq (add_nonneg (distanceNonnegative x y) (distanceNonnegative y z))] at bound
 abbrev EuclideanDistanceFormula := @example_A_1_4 -- 233:82-150
 
+/-- At n = 1 the sum contains one square, recovering the
+absolute difference in Example A.1.2. -/
+theorem p233_l89 (x y : RealCoordinates 1) : dist x y = |x 0 - y 0| := by
+  rw [(example_A_1_4 1).2 x y, Fin.sum_univ_one, Real.sqrt_sq_eq_abs]
+abbrev EuclideanLine := @p233_l89 -- 233:89-90
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
