@@ -115,7 +115,7 @@ theorem problem_8_4_101 :
   let e := lift ∘ openSegmentLine.symm
   have dense : DenseRange lift := by
     intro z
-    rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,image_range]
+    rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,← range_comp]
     exact z.property
   refine ⟨K,e,⟨⟨isCompact_iff_compactSpace.mp compact,
     (embedded.codRestrict _ _).comp openSegmentLine.symm.isEmbedding,
