@@ -2865,3 +2865,13 @@ The supplied membership criterion uses the uniqueness of the
 successive tangents on U and continuity of each mapping that
 has a derivative there. It also verifies the order-one convention
 against the class on PDF 93:15–19.
+
+PDF 103:3–7. The opening line gives X₁ through Xₙ as the product,
+while the display ranges each of the n indices through m. For m > n
+the range includes n + 1, which names no factor. The case m = n is
+proved as printed.
+
+Use the product of m factors on PDF 102:31–39 in the general criterion.
+The n indices in the display form a tuple whose entries can repeat.
+Converting it to a list preserves the order. Every length-n list is
+obtained this way, so the two forms of the continuity test agree.
