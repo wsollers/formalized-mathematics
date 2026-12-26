@@ -1557,8 +1557,11 @@ convergence at 2. Dropping the constant term leaves the harmonic
 series, since |(−1)^(n+1) (2−1)^n/n| = 1/n for n ≥ 1.
 The block estimate in Exercise 4.1.2(b) rules this out.
 
-Abel’s theorem identifies the alternating endpoint sum without
-assuming its known value.
+At x = 2 the signs alternate and the positive-degree magnitudes
+1/n decrease to zero. The test from Exercise 4.1.2(b) starts with
+a negative term. Negating each partial sum gives the signs of the
+logarithm coefficients, and restoring the constant term preserves
+convergence. Abel’s theorem then identifies the endpoint sum.
 
 For the growth result a unit-step ratio bound is iterated from an
 entire unit interval. This controls every sufficiently large real

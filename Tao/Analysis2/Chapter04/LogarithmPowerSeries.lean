@@ -2,13 +2,14 @@ import Tao.Analysis2.Chapter04.IntegratedGeometric
 import Tao.Analysis2.Chapter04.HarmonicEndpoints
 
 /-! Theorem 4.5.6(e) and Exercise 4.5.5 (PDF 94–95).
-Determine the radius of the logarithm series centered at one. -/
+Determine the radius of the logarithm series centered at one.
+For Example 4.5.7 test the alternating series at the right endpoint. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set
+open Set Filter Topology
 
 theorem theorem_4_5_6_e_radius :
     Expansion (Ioi 0) seriesLog 1 1 logCoefficients ∧ Radius logCoefficients = 1 := by
@@ -37,6 +38,27 @@ abbrev exercise_4_5_5 :=
       (And.intro (@theorem_4_5_6_d) (And.intro (@theorem_4_5_6_e) theorem_4_5_6_e_radius)))))
 
 abbrev VerifyLogarithmProperties := exercise_4_5_5
+
+/-- At the endpoint 2 the term of degree n ≥ 1 is (−1)^(n+1)/n.
+The alternating test from Exercise 4.1.2(b) starts with a negative
+term, so reverse all the signs before restoring the constant term. -/
+theorem p094_l23 : Chapter03.NumericalSeriesConverges logCoefficients := by
+  have vanishes : Tendsto harmonicTerm atTop (𝓝 0) := by
+    unfold harmonicTerm
+    simpa [one_div] using (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
+  obtain ⟨L, limit⟩ := alternatingConvergence (fun i => (harmonicTermPositive i).le)
+    harmonicTermDecreases vanishes
+  have tail : (fun n => logCoefficients (1+n)) =
+      fun n => -(harmonicTerm n * (-1)^(n+1)) := by
+    funext n
+    rw [logCoefficients, Nat.add_comm 1 n, pow_succ _ (n+1), harmonicTerm, div_eq_mul_inv]
+    ring
+  apply (convergenceAfterConstant logCoefficients).mp
+  rw [tail]
+  refine ⟨-L, ?_⟩
+  simpa only [Finset.sum_neg_distrib] using limit.neg
+
+abbrev AlternatingLogConverges := p094_l23
 
 end
 

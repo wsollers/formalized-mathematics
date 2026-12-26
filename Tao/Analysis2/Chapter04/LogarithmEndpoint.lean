@@ -11,18 +11,6 @@ noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
-theorem p094_l23 : SeriesConverges logCoefficients := by
-  obtain ⟨p,d,h⟩ := example_7_2_13_terms
-  have hc := (proposition_7_2_12 0 p (fun i => d (Nat.le_succ i))).mpr h
-  have he : (fun n => logCoefficients (1+n)) = signed 0 unitFrac := by
-    funext n
-    simp [logCoefficients,signed,unitFrac,Nat.add_comm 1 n,pow_succ,div_eq_mul_inv]
-  apply (convergenceAfterConstant logCoefficients).mp
-  rw [he]
-  exact hc
-
-abbrev AlternatingLogConverges := p094_l23
-
 theorem p094_l28 {L : ℝ} (h : SumsTo logCoefficients L) :
     Tendsto seriesLog (𝓝[Ioo (0:ℝ) 2] 2) (𝓝 L) := by
   have hc : SumsTo (fun n => logCoefficients n * (1:ℝ)^n) L := by simpa using h
