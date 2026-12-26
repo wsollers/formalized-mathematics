@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 265 modules and the book aggregate is
+The build target for all 266 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 50 | 237 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 52 | 235 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1789 | 488 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1791 | 486 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -587,6 +587,12 @@ For Proposition A.1.8, restrict each metric law to points of the
 subset. The inclusion is injective, which gives separation. The
 proof also covers the empty subset. Definition A.1.9 uses the
 metric induced by the inclusion.
+
+The two distances on the real line in `p235_l14` use the local
+center bound from Definition A.1.10 and the discrete distance
+from `p235_l15`. For the usual distance, given a center p and a
+bound B, the point p − (B + 1) is at distance |B + 1| > B.
+For the discrete distance, center zero and radius one suffice.
 
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

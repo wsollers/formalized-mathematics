@@ -2,24 +2,12 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Euclidean
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.GreatCircle
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.BoundedSets
 import Lebl.BasicAnalysis1.Chapter07.FunctionMetrics
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
-
-abbrev definition_A_1_10 := @definition_7_1_12
-abbrev BoundedAboutSomePoint := @definition_A_1_10 -- 235:9-13
-
-theorem p235_l14 : ¬definition_7_1_12 (univ : Set ℝ) ∧
-    ∃ c : ℝ, ∀ x : ℝ, example_7_1_7 c x ≤ 1 := by
-  refine ⟨p261_l19.1, 0, fun x => ?_⟩
-  unfold example_7_1_7
-  split <;> norm_num
-abbrev TwoMetricsOnTheLine := @p235_l14 -- 235:14-16
-
-abbrev p235_l15 := @example_7_1_7
-abbrev UnitOffDiagonal := @p235_l15 -- 235:15-16
 
 abbrev p235_l16_counterexample := @p261_l24_counterexample
 abbrev EmptySpaceHasNoCenter := @p235_l16_counterexample -- 235:16-17
