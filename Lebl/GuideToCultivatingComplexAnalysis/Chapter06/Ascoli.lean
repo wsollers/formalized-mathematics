@@ -34,11 +34,6 @@ theorem exercise_6_1_7 {f d : ι → ℝ → ℝ}
   exact_mod_cast (show ‖d i x‖ ≤ (1:ℝ) by simpa using b i x hx)
 abbrev UnitSlopeModulus := @exercise_6_1_7
 
-abbrev proposition_6_1_5 := @BasicAnalysis2.Chapter11.proposition_11_6_8
-abbrev CountableDenseSet := proposition_6_1_5
-abbrev p151_l11 := @Metric.ball
-abbrev MetricBall := @p151_l11
-
 theorem theorem_6_1_6 [CompactSpace X] {f : ℕ → X → ℂ}
     (b : PointBound f) (e : Equicontinuous f) :
     JointBound f ∧ ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∃ g : X → ℂ, TendstoUniformly (f ∘ σ) g atTop := by

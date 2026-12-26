@@ -68,4 +68,28 @@ theorem proposition_6_1_2 [Countable X] [ProperSpace E] {F : ℕ → X → E} (h
 
 abbrev CountableSelection := @proposition_6_1_2
 
+abbrev p151_l11 := @Metric.ball
+abbrev MetricBall := @p151_l11
+
+/-- Lebl takes one finite cover by balls at each scale and collects
+all their centers. The index n starts at zero, so the first radius is 1. -/
+theorem proposition_6_1_5 (X : Type*) [MetricSpace X] [CompactSpace X] :
+    ∃ D : Set X, D.Countable ∧ Dense D := by
+  have cover (n : ℕ) : ∃ centers : Finset X,
+      (univ : Set X) ⊆ ⋃ x ∈ centers, ball x (1 / ((n : ℝ) + 1)) := by
+    apply isCompact_univ.elim_finite_subcover (fun x : X => ball x (1 / ((n : ℝ) + 1)))
+      (fun _ => isOpen_ball)
+    intro x _
+    exact mem_iUnion.mpr ⟨x, mem_ball_self (by positivity)⟩
+  choose centers covers using cover
+  refine ⟨⋃ n, (centers n : Set X), countable_iUnion (fun n =>
+    (centers n).countable_toSet), ?_⟩
+  intro x
+  refine Metric.mem_closure_iff.mpr fun ε pos => ?_
+  obtain ⟨n, small⟩ := exists_nat_one_div_lt pos
+  obtain ⟨y, member, close⟩ := mem_iUnion₂.mp (covers n (mem_univ x))
+  exact ⟨y, mem_iUnion.mpr ⟨n, member⟩, (mem_ball.mp close).trans small⟩
+
+abbrev CountableDenseSet := proposition_6_1_5
+
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter06
