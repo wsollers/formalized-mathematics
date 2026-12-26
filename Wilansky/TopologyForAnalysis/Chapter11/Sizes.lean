@@ -22,7 +22,7 @@ theorem p220_l20 [PseudoMetricSpace X] {F : Filter X} [F.NeBot] :
   constructor
   · intro small r positive
     obtain ⟨A,member,close⟩ := small.2 r positive
-    obtain ⟨x,inside⟩ := nonempty_of_mem member
+    obtain ⟨x,inside⟩ := Filter.nonempty_of_mem member
     exact ⟨x,mem_of_superset member fun y hit => close y hit x inside⟩
   · refine fun cells => ⟨inferInstance,fun r positive => ?_⟩
     obtain ⟨x,member⟩ := cells (r/2) (half_pos positive)

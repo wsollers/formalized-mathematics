@@ -22,7 +22,8 @@ abbrev CoverRefinesCobase := @problem_10_2_120_cobase
 
 theorem problem_10_2_120 : ∃ fine coarse : Set (Set Bool), RefinesCover fine coarse ∧
     IsTopologicalBasis coarse ∧ ¬ IsTopologicalBasis fine := by
-  refine ⟨{univ},univ,⟨by simp,by simp,fun U _ => ⟨U,trivial,Subset.rfl⟩⟩,
+  refine ⟨{univ},univ,⟨sUnion_singleton _,eq_univ_of_forall fun x =>
+    mem_sUnion.mpr ⟨univ,trivial,mem_univ x⟩,fun U _ => ⟨U,trivial,Subset.rfl⟩⟩,
     isTopologicalBasis_of_isOpen_of_nhds (fun _ _ => isOpen_discrete _)
       (fun _ U hit _ => ⟨U,trivial,hit,Subset.rfl⟩),?_⟩
   intro generates
@@ -40,9 +41,9 @@ theorem problem_10_2_120_hint :
   · intro x
     exact mem_sUnion.mpr ⟨_,mem_range_self (x-1/2),by constructor <;> linarith⟩
   · intro x
-    exact mem_sUnion.mpr ⟨univ,isOpen_univ,mem_univ x⟩
+    exact mem_sUnion.mpr ⟨univ,show IsOpen (univ : Set ℝ) from isOpen_univ,mem_univ x⟩
   · rintro _ ⟨a,rfl⟩
-    exact ⟨_,isOpen_Ioo,Subset.rfl⟩
+    exact ⟨Ioo a (a+1),show IsOpen (Ioo a (a+1)) from isOpen_Ioo,Subset.rfl⟩
   · intro generates
     obtain ⟨_,⟨a,rfl⟩,_,within⟩ := generates.exists_subset_of_mem_open
       (show (0 : ℝ) ∈ Ioo (-1/4) (1/4) by norm_num) isOpen_Ioo

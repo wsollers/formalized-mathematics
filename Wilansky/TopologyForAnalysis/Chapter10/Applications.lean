@@ -11,7 +11,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 private def lowerSets : TopologicalSpace ℕ where
   IsOpen U := ∀ m n : ℕ, m ≤ n → n ∈ U → m ∈ U
   isOpen_univ _ _ _ _ := trivial
-  isOpen_inter _ _ left right m n le hit := ⟨left m n le hit,right m n le hit⟩
+  isOpen_inter _ _ left right m n le hit := ⟨left m n le hit.1,right m n le hit.2⟩
   isOpen_sUnion _ opened m n le hit := by
     obtain ⟨U,member,inside⟩ := mem_sUnion.mp hit
     exact mem_sUnion.mpr ⟨U,member,opened U member m n le inside⟩
@@ -162,8 +162,11 @@ theorem problem_10_2_116 [CompletelyRegularSpace X] : Pseudocompact X ↔
     by_contra failure
     obtain ⟨test,large⟩ := p212_l45 failure
     let U (n : ℕ) := {x | (n : ℝ) < test x}
-    obtain ⟨x,member⟩ := meets U
-      (fun _ _ earlier _ hit => lt_of_le_of_lt (Nat.cast_le.mpr earlier) hit)
+    have shrinking : Antitone U := by
+      intro m n earlier x hit
+      change (m : ℝ) < test x
+      exact lt_of_le_of_lt (Nat.cast_le.mpr earlier) (show (n : ℝ) < test x from hit)
+    obtain ⟨x,member⟩ := meets U shrinking
       (fun _ => isOpen_lt continuous_const test.continuous) (fun n => large n)
     obtain ⟨n,above⟩ := exists_nat_gt (test x)
     exact above.not_ge (closure_minimal (show U n ⊆ {x | (n : ℝ) ≤ test x} from
@@ -189,7 +192,7 @@ theorem problem_10_2_117 [CompactSpace Y] [T2Space Y] {e : X → Y}
     rw [one_div]; exact upper (mem_range_self x)
   have atAdded : 1 ≤ bound * |F y| := closure_minimal inside closed (dense y)
   have root : F y = 0 := (Set.ext_iff.mp zeros _).mp rfl
-  simp [root] at atAdded
+  norm_num [root] at atAdded
 abbrev PseudocompactHausdorffRemainderNotFirstCountable := @problem_10_2_117
 
 theorem problem_10_2_118 [LocallyCompactSpace X] [SigmaCompactSpace X] [T2Space X]
@@ -212,7 +215,8 @@ theorem problem_10_2_201 {U : ℕ → Set X} (finite : LocallyFinite U) (_opened
       (∑ i ∈ Finset.range (n+1), (f i y : ℝ)) =
         subsum ⟨Finset.range (n+1) ∩ few.toFinset,
           Finset.mem_powerset.mpr Finset.inter_subset_right⟩ y := by
-    symmetry
+    symm
+    dsimp only [subsum]
     apply Finset.sum_subset Finset.inter_subset_left
     intro i member missing
     have outside : y ∉ U i := fun hit => missing

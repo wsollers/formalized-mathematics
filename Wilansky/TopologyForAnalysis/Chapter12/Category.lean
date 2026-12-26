@@ -98,7 +98,8 @@ theorem problem_12_1_118 {ι : Type*} (A : ι → Type*) [∀ i, Group (A i)]
       isOpen_generateFrom_of_mem ⟨_,fun _ => isOpen_interior,rfl⟩).mem_nhds
         (fun i _ => mem_interior_iff_mem_nhds.mpr (around i))
   exact mem_nhds_prod_iff.mpr ⟨_,near x U left,_,near y V right,fun p hit i _ =>
-    small i ⟨interior_subset (hit.1 i trivial),interior_subset (hit.2 i trivial)⟩⟩
+    small i (show (p.1 i,p.2 i) ∈ U i ×ˢ V i from
+      ⟨interior_subset (hit.1 i trivial),interior_subset (hit.2 i trivial)⟩)⟩
 abbrev BoxProductsPreserveGroupOperations := @problem_12_1_118 -- 270:45-46
 
 theorem problem_12_1_203 {A : Type*} [Group A] [TopologicalSpace A] [DiscreteTopology A]
@@ -125,7 +126,7 @@ theorem problem_12_1_115 [TopologicalSpace G] [IsTopologicalGroup G] :
   apply locallyMeagre
   intro x
   let shift := Homeomorph.mulLeft (x*u⁻¹)
-  exact ⟨shift '' U,shift.isOpenMap _ opened,⟨u,member,mul_inv_cancel_right _ _⟩,
+  exact ⟨shift '' U,shift.isOpenMap _ opened,⟨u,member,inv_mul_cancel_right x u⟩,
     shift.isInducing.isMeagre_image small⟩
 abbrev BaireGroupsByCategoryOfWholeSpace := @problem_12_1_115 -- 270:31-35
 
@@ -136,7 +137,7 @@ theorem problem_12_2_118 {s t : TopologicalSpace G} (first : @IsTopologicalGroup
     (large : ¬ @IsMeagre G t univ) : s = t := by
   have baire := (@problem_12_1_115 G _ t second).mpr large
   have opened : @IsOpenMap G G s t id :=
-    @problem_12_2_117_a G G _ _ s first t second (MonoidHom.id G) firstLC firstSep secondT2
+    @problem_12_2_117_a G G _ _ t second s first (MonoidHom.id G) firstLC firstSep secondT2
       baire (continuous_id_of_le fine) Function.surjective_id
   exact le_antisymm fine (fun U openU => by simpa using opened U openU)
 abbrev ComparableLocallyCompactAndBaireTopologies := @problem_12_2_118 -- 279:62-65

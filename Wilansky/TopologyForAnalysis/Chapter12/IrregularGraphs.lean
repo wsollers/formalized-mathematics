@@ -83,7 +83,7 @@ theorem problem_12_2_124_separable :
     @IsCompletelyMetrizableSpace ℝ ⊥ ∧ @Continuous ℝ ℝ ⊥ inferInstance id ∧
     ¬ @IsHomeomorph ℝ ℝ ⊥ inferInstance id :=
   ⟨(discreteDomain ℝ).2.2,problem_12_2_119_separable.2.2.1,
-    fun ⟨_,opened,_⟩ => problem_12_2_119_separable.2.2.2 opened⟩
+    mt (@IsHomeomorph.isOpenMap ℝ ℝ ⊥ inferInstance id) problem_12_2_119_separable.2.2.2⟩
 abbrev CompleteDiscreteRealDomainDefeatsInverseMapping := problem_12_2_124_separable -- 280:39-40
 theorem problem_12_2_119_separated :
     @IsTopologicalAddGroup ℝ ⊤ _ ∧ @BaireSpace ℝ ⊤ ∧
@@ -101,7 +101,7 @@ theorem problem_12_2_124_separated :
     @BaireSpace ℝ ⊤ ∧ @Continuous ℝ ℝ inferInstance ⊤ id ∧
     ¬ @IsHomeomorph ℝ ℝ inferInstance ⊤ id :=
   ⟨problem_12_2_119_separated.2.1,problem_12_2_119_separated.2.2.1,
-    fun ⟨_,opened,_⟩ => problem_12_2_119_separated.2.2.2 opened⟩
+    mt (@IsHomeomorph.isOpenMap ℝ ℝ inferInstance ⊤ id) problem_12_2_119_separated.2.2.2⟩
 abbrev IndiscreteBaireTargetDefeatsInverseMapping := problem_12_2_124_separated -- 280:39-40
 theorem problem_12_2_119_baire :
     @LocallyCompactSpace ℚ ⊥ ∧ @SeparableSpace ℚ ⊥ ∧ @IsTopologicalAddGroup ℚ ⊥ _ ∧
@@ -114,7 +114,7 @@ theorem problem_12_2_124_baire :
     @IsCompletelyMetrizableSpace ℚ ⊥ ∧ @SeparableSpace ℚ ⊥ ∧
     @Continuous ℚ ℚ ⊥ inferInstance id ∧ ¬ @IsHomeomorph ℚ ℚ ⊥ inferInstance id :=
   ⟨(discreteDomain ℚ).2.2,problem_12_2_119_baire.2.1,problem_12_2_119_baire.2.2.2.1,
-    fun ⟨_,opened,_⟩ => problem_12_2_119_baire.2.2.2.2 opened⟩
+    mt (@IsHomeomorph.isOpenMap ℚ ℚ ⊥ inferInstance id) problem_12_2_119_baire.2.2.2.2⟩
 abbrev RationalTargetDefeatsInverseMapping := problem_12_2_124_baire -- 280:39-40
 
 theorem problem_12_4_105 :

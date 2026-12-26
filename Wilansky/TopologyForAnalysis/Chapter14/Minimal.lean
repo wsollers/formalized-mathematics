@@ -65,7 +65,7 @@ theorem theorem_14_2_1 [CompactSpace X] [T1Space Y] (continuous : Continuous u) 
   have bound : ∀ C ⊆ candidates, IsChain (· ⊆ ·) C → ∃ S ∈ candidates, ∀ T ∈ C, S ⊆ T := by
     intro C inside chain
     refine ⟨⋂ T : C, T.val,⟨isClosed_iInter (fun T => (inside T.property).1),?_⟩,
-      fun T member => iInter_subset _ ⟨T,member⟩⟩
+      fun T member => iInter_subset (fun S : C => S.val) ⟨T,member⟩⟩
     rintro _ ⟨x,rfl⟩
     by_cases inhabited : Nonempty C
     · let fiber (T : C) := T.val ∩ u ⁻¹' {u x}
@@ -153,7 +153,7 @@ theorem lemma_14_2_2 [ExtremallyDisconnected Y] (minimal : MinimalMap u)
     exact either.resolve_left (disjoint_left.mp (lemma_14_2_1 minimal opened.isClosed_compl
       opened disjoint_compl_left) hit)
   exact interior_eq_iff_isOpen.mp (Subset.antisymm interior_subset
-    (minimal.1.image_closure_subset_closure_image.trans (closure_minimal small
+    ((image_closure_subset_closure_image (s := G) minimal.1).trans (closure_minimal small
       (problem_14_1_1.mp inferInstance _ (closed _ isClosed_closure)))))
 abbrev ClosedMinimalImagesOfOpenClosures := @lemma_14_2_2 -- 326:37-53 | Closed minimal surjections onto spaces with open closures send open closures to opens.
 

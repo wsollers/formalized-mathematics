@@ -183,9 +183,10 @@ theorem problem_10_1_106_note : ¬ @NormalSpace Half boundaryTopology ∧
       induced (Subtype.val : ↥(edgeᶜ) → Half) (inferInstance : TopologicalSpace Half) := by
   refine ⟨problem_5_3_201_d, problem_5_3_201_c.2, le_antisymm (induced_mono finer) ?_⟩
   rintro S ⟨U, opened, rfl⟩
-  exact ⟨interior U, isOpen_interior, Set.ext fun p =>
-    ⟨fun hit => interior_subset hit, fun hit => mem_interior_iff_mem_nhds.mpr
-      (opened.1 p.val hit (lt_of_le_of_ne p.val.property (Ne.symm p.property)))⟩⟩
+  refine ⟨interior U, isOpen_interior, Set.ext fun p => ?_⟩
+  change p.val ∈ interior U ↔ p.val ∈ U
+  exact ⟨fun hit => interior_subset hit,fun hit => mem_interior_iff_mem_nhds.mpr
+    (opened.1 p.val hit (lt_of_le_of_ne p.val.property (Ne.symm p.property)))⟩
 abbrev TangentPlaneDiscreteEdgeEuclideanInterior := problem_10_1_106_note
 
 theorem problem_10_1_108_a [Countable X] [FirstCountableTopology X] [RegularSpace X] :

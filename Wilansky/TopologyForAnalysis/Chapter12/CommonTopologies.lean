@@ -108,9 +108,11 @@ theorem problem_12_3_203 :
   let t : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (ℝ × DiscreteLine))
   have discrete : ⊥ ≤ (inferInstance : TopologicalSpace ℝ) := bot_le
   have usual := le_refl (inferInstance : TopologicalSpace ℝ)
+  have firstLe := TopologicalSpace.prod_mono discrete usual
+  have secondLe := TopologicalSpace.prod_mono usual discrete
   refine ⟨s,t,inferInstanceAs (IsTopologicalAddGroup (DiscreteLine × ℝ)),
     inferInstanceAs (IsTopologicalAddGroup (ℝ × DiscreteLine)),
-    TopologicalSpace.prod_mono discrete usual,TopologicalSpace.prod_mono usual discrete,fun law => ?_⟩
+    firstLe,secondLe,fun law => ?_⟩
   let U := {p : ℝ × ℝ | p.1 ≠ p.2 ∨ p.1 = 0}
   have separate : @IsOpen (ℝ × ℝ) (s ⊔ t) U := isOpen_sup.mpr (openSlices ordinary)
   have zero : Continuous (fun _ : ℝ => (0 : DiscreteLine)) := continuous_const

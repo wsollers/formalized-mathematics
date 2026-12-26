@@ -65,9 +65,9 @@ theorem problem_10_1_113_b [LocallyCompactSpace X] [T2Space X] :
       isOpen_compl_singleton.isOpenEmbedding_subtypeVal.locallyCompactSpace
     have bijective := (problem_8_1_121_puncture x).2
     have facts := pullCompact _ bijective (problem_8_1_121_corrected (fun _ h => h.isClosed) x)
-    let s := induced (restore x) inferInstance
-    exact ⟨s,facts.1,facts.2,@IsEmbedding.t2Space X (NoPointExtension x) s
-      inferInstance inferInstance (restore x) bijective.1.isEmbedding_induced⟩
+    exact ⟨_,facts.1,facts.2,@IsEmbedding.t2Space X (NoPointExtension x)
+      (induced (restore x) inferInstance) inferInstance inferInstance (restore x)
+      bijective.1.isEmbedding_induced⟩
 abbrev LocallyCompactHausdorffCoarserCompactHausdorff := @problem_10_1_113_b
 
 theorem problem_10_1_113_a [LocallyCompactSpace X] [SeparableSpace X] [MetrizableSpace X] :
@@ -84,9 +84,9 @@ theorem problem_10_1_113_a [LocallyCompactSpace X] [SeparableSpace X] [Metrizabl
       problem_10_1_112.mpr ⟨inferInstance,inferInstance,inferInstance⟩
     have bijective := (problem_8_1_121_puncture x).2
     have facts := pullCompact _ bijective (problem_8_1_121_corrected (fun _ h => h.isClosed) x)
-    let s := induced (restore x) inferInstance
-    exact ⟨s,facts.1,facts.2,@IsEmbedding.metrizableSpace X (NoPointExtension x) s
-      inferInstance inferInstance (restore x) bijective.1.isEmbedding_induced⟩
+    exact ⟨_,facts.1,facts.2,@IsEmbedding.metrizableSpace X (NoPointExtension x)
+      (induced (restore x) inferInstance) inferInstance inferInstance (restore x)
+      bijective.1.isEmbedding_induced⟩
 abbrev LocallyCompactSeparableMetricCoarserCompactMetric := @problem_10_1_113_a
 
 theorem problem_10_1_113_c [LocallyCompactSpace X] [RegularSpace X] :
@@ -105,10 +105,13 @@ theorem problem_10_1_114 (S : Set (ℝ × ℝ)) (vertical : ∀ x : ℝ, ∃! y,
     rintro ⟨⟨x,y⟩,left⟩ ⟨⟨z,w⟩,right⟩ (same : x = z)
     subst z
     exact Subtype.ext (Prod.ext rfl ((vertical x).unique left right))
+  let source : TopologicalSpace S := inferInstance
+  have regular : Continuous project := continuous_fst.comp continuous_subtype_val
+  have fine := continuous_iff_le_induced.mp regular
   obtain ⟨s, weaker, compact, metric⟩ := problem_10_1_113_a (X := ℝ)
-  have continuous : Continuous[inferInstance,s] project :=
-    (continuous_id_of_le weaker).comp (continuous_fst.comp continuous_subtype_val)
-  have facts := @pullCompact S inferInstance ℝ s compact project bijective continuous
+  have continuous : Continuous[source,s] project :=
+    continuous_iff_le_induced.mpr (fine.trans (induced_mono weaker))
+  have facts := @pullCompact S source ℝ s compact project bijective continuous
   refine ⟨induced project s,facts.1,facts.2,?_⟩
   letI := s
   exact @IsEmbedding.metrizableSpace S ℝ (induced project s) s metric project

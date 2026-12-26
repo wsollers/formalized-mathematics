@@ -19,7 +19,7 @@ theorem problem_8_6_122_embedding [T35Space X] : IsEmbedding (RealEvaluation (X 
     continuous_pi fun test => continuous_projIcc.comp (continuous_apply (realTest test))
   have agrees : clip ∘ RealEvaluation = Evaluate (X := X) := by
     funext x test
-    exact projIcc_of_mem _ (test x).property
+    exact projIcc_of_mem zero_le_one (test x).property
   have composite : IsEmbedding (clip ∘ RealEvaluation) := agrees.symm ▸ theorem_8_2_1
   exact ⟨IsInducing.of_comp regular continuousClip composite.isInducing,
     fun _ _ equal => composite.injective (congrArg clip equal)⟩

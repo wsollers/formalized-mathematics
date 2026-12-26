@@ -15,7 +15,7 @@ variable (F : Filter X) [F.NeBot]
 theorem problem_11_3_105_a : IsFilterBase (ExpandedFamily F) := by
   refine ⟨⟨_,univ,univ_mem,univ,univ_mem,rfl⟩,?_,?_⟩
   · rintro _ ⟨U,member,A,large,rfl⟩
-    obtain ⟨x,hit⟩ := nonempty_of_mem large
+    obtain ⟨x,hit⟩ := Filter.nonempty_of_mem large
     exact ⟨x,expanded.mpr ⟨x,hit,refl_mem_uniformity member⟩⟩
   · rintro _ ⟨U,first,A,left,rfl⟩ _ ⟨V,second,B,right,rfl⟩
     refine ⟨_,⟨U ∩ V,inter_mem first second,A ∩ B,inter_mem left right,rfl⟩,?_⟩
@@ -58,7 +58,7 @@ theorem problem_11_3_201_a (small : Cauchy F) :
   refine ⟨(problem_11_3_105_c F).mpr small,fun G cauchy coarser => le_antisymm ?_ coarser⟩
   rintro _ ⟨_,⟨U,member,A,large,rfl⟩,inside⟩
   obtain ⟨B,frequent,close⟩ := (cauchy_iff.mp cauchy).2 U member
-  obtain ⟨a,here,also⟩ := nonempty_of_mem (inter_mem large (belowRounded F (coarser frequent)))
+  obtain ⟨a,here,also⟩ := Filter.nonempty_of_mem (inter_mem large (belowRounded F (coarser frequent)))
   exact mem_of_superset frequent fun b hit => inside (expanded.mpr ⟨a,here,close ⟨also,hit⟩⟩)
 abbrev RoundingGivesMinimalCauchyFilter := @problem_11_3_201_a -- 239:16-18
 

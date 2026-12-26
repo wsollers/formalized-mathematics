@@ -140,6 +140,7 @@ theorem problem_10_2_4_b : LocallyFinite
   rintro n ⟨y,member,near⟩
   change x.val / 2 < y.val at near
   change y.val ∈ Ioo _ _ at member
+  change n < N
   exact lt_of_not_ge fun later => by linarith [member.2,reciprocalDecreases.antitone later]
 abbrev ShrinkingIntervalsLocallyFiniteOnPositiveRay := problem_10_2_4_b
 

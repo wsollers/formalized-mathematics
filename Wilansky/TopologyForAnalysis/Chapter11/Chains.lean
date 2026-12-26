@@ -23,8 +23,9 @@ theorem problem_11_3_203_a [PseudoMetricSpace X] {S : Set X} (bounded : ChainBou
       rw [Function.iterate_succ_apply'] at reached
       obtain ⟨y,access,close⟩ := expanded.mp reached
       obtain ⟨a,center,short⟩ := previous access
-      exact ⟨a,center,by push_cast; exact (dist_triangle a y x).trans
-        (add_le_add short (show dist y x < 1 from close).le)⟩
+      refine ⟨a,center,?_⟩
+      rw [Nat.cast_succ]
+      exact (dist_triangle a y x).trans (add_le_add short (show dist y x < 1 from close).le)
   obtain ⟨diameter,bound⟩ := Metric.isBounded_iff.mp finite.isBounded
   refine Metric.isBounded_iff.mpr ⟨diameter + 2*((n+1 : ℕ):ℝ),fun x hx y hy => ?_⟩
   obtain ⟨a,ha,first⟩ := step (n+1) (covered hx)
@@ -35,12 +36,15 @@ abbrev ChainBoundedImpliesMetricBounded := @problem_11_3_203_a -- 239:26-27
 theorem problem_11_3_203_b :
     ∃ d : PseudoMetricSpace ℝ, letI := d
       Bornology.IsBounded (univ : Set ℝ) ∧ ¬ ChainBounded (univ : Set ℝ) := by
+  have same := problem_11_2_101 (X := ℝ)
+  have unbounded : ¬ ChainBounded (univ : Set ℝ) :=
+    mt problem_11_3_203_a Chapter09.problem_9_1_103_note_counterexample.2.2.2
   let capped := Chapter02.asSpace (Chapter02.problem_2_3_102_b
     (Chapter02.distSemimetric (X := ℝ))).1
   refine ⟨capped,Metric.isBounded_iff.mpr ⟨1,fun _ _ _ _ => min_le_right _ _⟩,?_⟩
   change ¬ @ChainBounded ℝ capped.toUniformSpace univ
-  rw [show capped.toUniformSpace = inferInstance from problem_11_2_101]
-  exact mt problem_11_3_203_a Chapter09.problem_9_1_103_note_counterexample.2.2.2
+  rw [same]
+  exact unbounded
 abbrev CappedLineNotChainBounded := problem_11_3_203_b -- 239:27
 
 section
@@ -127,12 +131,12 @@ theorem problem_11_3_205_b :
       have short : dist (tip j) (tip i) < 1 := close
       rw [dist_eq_norm] at short
       have contradiction := estimate.trans_lt short
-      simp [tip,spoke,lp.single_apply_ne _ _ _ equal,lp.single_apply_self] at contradiction
+      simp [tip,spoke,Pi.single_eq_of_ne equal] at contradiction
     have injective : Function.Injective tip := by
       intro i j same
       by_contra unequal
       have conflict := congrArg (fun x : Chapter10.SummableSpace ℕ => x i) same
-      simp [tip,spoke,lp.single_apply_self,lp.single_apply_ne _ _ _ unequal] at conflict
+      simp [tip,spoke,Pi.single_eq_of_ne unequal] at conflict
     exact (infinite_range_of_injective injective) (finite.subset (range_subset_iff.mpr all))
 abbrev SummableSpokesChainBoundedNotPrecompact := problem_11_3_205_b -- 239:29
 end Wilansky.TopologyForAnalysis.Chapter11

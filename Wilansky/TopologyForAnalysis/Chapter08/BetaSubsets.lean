@@ -41,6 +41,7 @@ theorem problem_8_3_109_zero [Countable X] : ZeroDimensional (Beta X) := by
   have both : IsClopen V := by
     have equality : V = (f ∘ eta) ⁻¹' Iic a := by
       ext x
+      change f (eta x) < a ↔ f (eta x) ≤ a
       exact ⟨fun below => le_of_lt below,fun le => lt_of_le_of_ne le
         (fun equal => miss ⟨x,equal⟩)⟩
     exact ⟨equality.symm ▸ isClosed_Iic.preimage (f.continuous.comp etaContinuous),
@@ -56,14 +57,18 @@ theorem problem_8_3_109_zero [Countable X] : ZeroDimensional (Beta X) := by
     by_cases hit : x ∈ V <;> simp [code,hit]
   have upper : W ⊆ f ⁻¹' Iic a := by
     intro p hit
-    exact etaDense.induction_on p (clopen.2.isClosed_compl.union
-      (isClosed_Iic.preimage f.continuous)) (fun x => or_iff_not_imp_left.mpr
-        (fun present => ((detects x).mp (not_not.mp present)).le)) |>.resolve_left (not_not.mpr hit)
+    have alternative : p ∉ W ∨ f p ≤ a :=
+      etaDense.induction_on p (clopen.2.isClosed_compl.union
+        (isClosed_Iic.preimage f.continuous)) (fun x => or_iff_not_imp_left.mpr
+          (fun present => ((detects x).mp (not_not.mp present)).le))
+    exact alternative.resolve_left (not_not.mpr hit)
   have lower : Wᶜ ⊆ f ⁻¹' Ici a := by
     intro p hit
-    exact etaDense.induction_on p (clopen.1.union (isClosed_Ici.preimage f.continuous))
-      (fun x => or_iff_not_imp_left.mpr (fun absent =>
-        le_of_not_gt fun below => absent ((detects x).mpr below))) |>.resolve_left hit
+    have alternative : p ∈ W ∨ a ≤ f p :=
+      etaDense.induction_on p (clopen.1.union (isClosed_Ici.preimage f.continuous))
+        (fun x => or_iff_not_imp_left.mpr (fun absent =>
+          le_of_not_gt fun below => absent ((detects x).mpr below)))
+    exact alternative.resolve_left hit
   refine ⟨W,clopen,?_,?_⟩
   · by_contra absent
     exact inside.1.not_ge ((show a ≤ f z from lower absent).trans_eq (zero rfl))
@@ -80,8 +85,8 @@ theorem problem_8_3_110 (x : RationalCopy) :
     ∃ u : ℕ → Beta RationalCopy, (∀ n, u n ∉ range eta) ∧ Tendsto u atTop (𝓝 (eta x)) := by
   apply (theorem_3_1_1 (S := (range eta)ᶜ) (problem_8_3_117 inferInstance)).mp
   by_contra missing
-  have near : range eta ∈ 𝓝 (eta x) := mem_interior_iff_mem_nhds.mp (by
-    rw [← compl_closure_compl]; exact missing)
+  rw [closure_compl] at missing
+  have near : range eta ∈ 𝓝 (eta x) := mem_interior_iff_mem_nhds.mp (not_not.mp missing)
   obtain ⟨K,around,inside,small⟩ := local_compact_nhds near
   have compact : IsCompact (eta ⁻¹' K) := etaEmbedding.isCompact_iff.mpr
     (by rw [image_preimage_eq_of_subset inside]; exact small)

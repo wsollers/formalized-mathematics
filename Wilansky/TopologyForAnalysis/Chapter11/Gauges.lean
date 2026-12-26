@@ -55,9 +55,7 @@ theorem p239_l44 [t : TopologicalSpace X] :
     obtain ⟨u,same⟩ := theorem_11_4_5 (X := X)
     exact ⟨u,same,same.symm ▸ (inferInstance : T0Space X)⟩
   · rintro ⟨u,same,separated⟩
-    haveI : CompletelyRegularSpace X := p250_l43.mpr ⟨u,same⟩
-    haveI : T0Space X := same ▸ separated
-    infer_instance
+    exact @T35Space.mk X t (same ▸ separated) ((@p250_l43 X t).mpr ⟨u,same⟩)
 abbrev SeparatedUniformizabilityCriterion := @p239_l44 -- 239:44-46
 variable [u : UniformSpace X]
 theorem theorem_11_5_2 : CompletelyRegularSpace X := inferInstance
@@ -70,8 +68,7 @@ abbrev CountableUniformitySemimetrizable := @theorem_11_5_1 -- 248:37-250:16 =Un
 theorem p247_l43 (v : UniformSpace X) : SemimetrizableUniformity v ↔ CountableUniformBase v := by
   constructor
   · rintro ⟨d,rfl⟩
-    letI := d
-    exact inferInstanceAs (IsCountablyGenerated (𝓤 X))
+    exact (@Metric.uniformity_basis_dist_inv_nat_succ X d).isCountablyGenerated
   · intro countable
     exact @theorem_11_5_1 X v countable
 abbrev CountableBasisExactlySemimetrizable := @p247_l43 -- 247:42-46
@@ -118,7 +115,7 @@ private theorem countableReduction {U : SetRel X X} (member : U ∈ 𝓤 X) :
     { sets := range sets
       nonempty := ⟨sets 0,mem_range_self _⟩
       inter_sets := by
-        rintro _ ⟨i,rfl⟩ _ ⟨j,rfl⟩
+        rintro _ _ ⟨i,rfl⟩ ⟨j,rfl⟩
         exact ⟨sets (max i j),mem_range_self _,subset_inter (nested (le_max_left _ _))
           (nested (le_max_right _ _))⟩ }
   let v := UniformSpace.ofCore (UniformSpace.Core.mkOfBasis base
@@ -126,7 +123,7 @@ private theorem countableReduction {U : SetRel X X} (member : U ∈ 𝓤 X) :
     (by
       rintro _ ⟨n,rfl⟩
       haveI : (sets n).IsSymm := (levels n).property.2
-      exact ⟨sets n,mem_range_self _,fun _ hit => SetRel.symm _ hit⟩)
+      exact ⟨sets n,mem_range_self _,fun _ hit => SetRel.symm (sets n) hit⟩)
     (by rintro _ ⟨n,rfl⟩; exact ⟨sets (n+1),mem_range_self _,shrinks n⟩))
   have basis : (𝓤[v]).HasBasis (fun _ : ℕ => True) sets := by
     constructor
@@ -136,8 +133,7 @@ private theorem countableReduction {U : SetRel X X} (member : U ∈ 𝓤 X) :
     exact ⟨fun ⟨_,⟨n,rfl⟩,small⟩ => ⟨n,trivial,small⟩,
       fun ⟨n,_,small⟩ => ⟨sets n,mem_range_self _,small⟩⟩
   refine ⟨v,?_,basis.mem_iff.mpr ⟨0,trivial,inside⟩,basis.isCountablyGenerated⟩
-  show 𝓤 X ≤ 𝓤[v]
-  exact basis.ge_iff.mpr fun n _ => (levels n).property.1
+  exact UniformSpace.le_def.mpr (basis.ge_iff.mpr fun n _ => (levels n).property.1)
 
 theorem lemma_11_5_2 {U : SetRel X X} (member : U ∈ 𝓤 X) :
     ∃ d : PseudoMetricSpace X, u ≤ d.toUniformSpace ∧ U ∈ 𝓤[d.toUniformSpace] := by
@@ -210,6 +206,7 @@ theorem theorem_11_5_5 [T0Space X] : IsUniformEmbedding (metricCoordinates (X :=
   intro d
   change UniformSpace.comap (SeparationQuotient.mk ∘ (fun x : X => gaugeDiagonal x d)) _ = _
   rw [UniformSpace.comap_comap,SeparationQuotient.isUniformInducing_mk.comap_uniformSpace]
+  rfl
 abbrev MetricProductEmbedding := @theorem_11_5_5 -- 252:10-253:15 SeparationQuotient.isUniformInducing_mk
 theorem equation_11_5_8 [T0Space X] {V : SetRel X X} (member : V ∈ 𝓤 X) :
     ∃ U ∈ 𝓤 (∀ d : Gauge u, SeparationQuotient (GaugeCopy d)),

@@ -62,12 +62,14 @@ theorem problem_8_5_102 (extension : ∀ D : Set X, IsClosed D →
   · intro x hit
     let p : D := ⟨x,.inl hit⟩
     have missing : p ∉ U := disjoint_left.mp apart hit
-    have zero : F x = 0 := (congrFun agrees p).trans (indicator_of_notMem missing _)
+    have zero : F x = 0 := (congrFun agrees p).trans
+      (indicator_of_notMem missing (fun _ => (1 : ℝ)))
     change F x < 1/2; rw [zero]; norm_num
   · intro x hit
     let p : D := ⟨x,.inr hit⟩
     have member : p ∈ U := hit
-    have one : F x = 1 := (congrFun agrees p).trans (indicator_of_mem member _)
+    have one : F x = 1 := (congrFun agrees p).trans
+      (indicator_of_mem member (fun _ => (1 : ℝ)))
     change 1/2 < F x; rw [one]; norm_num
 abbrev TietzeConverse := @problem_8_5_102
 

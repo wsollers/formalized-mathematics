@@ -21,7 +21,7 @@ private theorem signJump {S : Set ℝ} (both : ∀ r : ℝ, 0 < r → r < 1 → 
   have close : dist (⟨r,right⟩ : S) ⟨-r,left⟩ < δ := by
     change dist r (-r) < δ
     rw [Real.dist_eq,abs_lt]
-    unfold r
+    unfold r at small ⊢
     constructor <;> linarith [min_le_left δ 1]
   have jump : dist (puncturedSign r) (puncturedSign (-r)) < 1 := bound close
   norm_num [puncturedSign,small,not_lt.mpr (neg_nonpos.mpr small.le),small.ne',Real.dist_eq] at jump
@@ -47,6 +47,7 @@ theorem problem_11_2_3 :
       filter_upwards [continuous_subtype_val.continuousAt.eventually (lt_mem_nhds positive)]
         with y larger using (by simp [puncturedSign,larger])
   · intro x
+    change |puncturedSign x.val| ≤ 1
     unfold puncturedSign
     split_ifs <;> norm_num
   · intro r positive small
@@ -142,7 +143,7 @@ theorem problem_11_2_201 : ∃ f : ℝ → ℝ, ¬ BddAbove (range f) ∧
     intro x lower
     have positiveX : 0 < x := zero_lt_one.trans_le lower
     have logPos := Real.log_nonneg lower
-    have estimate := Real.pow_div_factorial_le_exp logPos (n-1)
+    have estimate := Real.pow_div_factorial_le_exp (Real.log x) logPos (n-1)
     rw [Real.exp_log positiveX,div_le_iff₀ (by positivity)] at estimate
     unfold slope C
     rw [Real.norm_eq_abs,abs_of_nonneg (by positivity),← div_eq_mul_inv,div_le_iff₀ positiveX]
@@ -153,8 +154,8 @@ theorem problem_11_2_201 : ∃ f : ℝ → ℝ, ¬ BddAbove (range f) ∧
   obtain ⟨δ,valid,control⟩ := Metric.uniformContinuous_iff.mp uniform (ε/C) (by positivity)
   refine ⟨δ,valid,fun {x y} close => ?_⟩
   have step := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le derivative bounded
-    (convex_Ici (1:ℝ)) (show clip y ∈ Ici (1:ℝ) from le_max_right _ _)
-    (show clip x ∈ Ici (1:ℝ) from le_max_right _ _)
+    (convex_Ici (1:ℝ)) (show clip y ∈ Ici (1:ℝ) from le_max_right y 1)
+    (show clip x ∈ Ici (1:ℝ) from le_max_right x 1)
   rw [dist_eq_norm]
   apply step.trans_lt
   rw [← dist_eq_norm,mul_comm]

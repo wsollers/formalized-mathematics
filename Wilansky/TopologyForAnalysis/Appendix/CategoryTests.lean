@@ -10,22 +10,25 @@ open Set Filter Topology TopologicalSpace Chapter02 Chapter04 Chapter09
 private theorem intervalInRightOpen {U : Set ℝ} (opened : IsOpen[RightHalfOpenTopology] U)
     (inhabited : U.Nonempty) : (interior U).Nonempty := by
   obtain ⟨x,member⟩ := inhabited
-  obtain ⟨b,greater,inside⟩ := (rightNeighborhood x U).mp (opened.mem_nhds member)
+  obtain ⟨b,greater,inside⟩ := (rightNeighborhood x U).mp
+    (@IsOpen.mem_nhds ℝ RightHalfOpenTopology x U opened member)
   exact (nonempty_Ioo.mpr greater).mono
     (interior_maximal (Ioo_subset_Ico_self.trans inside) isOpen_Ioo)
 
 theorem p353_l88 : @BaireSpace ℝ RightHalfOpenTopology := by
-  constructor
+  refine @BaireSpace.mk ℝ RightHalfOpenTopology ?_
   intro G opened dense
   have large (n : ℕ) : Dense (interior (G n)) := by
     apply dense_iff_inter_open.mpr
     intro U openU inhabited
     have rightOpen := p044_l13.le _ openU
-    have hit := dense_iff_inter_open.mp (dense n) _ rightOpen inhabited
-    obtain ⟨x,member⟩ := intervalInRightOpen (rightOpen.inter (opened n)) hit
+    have hit := (@dense_iff_inter_open ℝ RightHalfOpenTopology (G n)).mp
+      (dense n) U rightOpen inhabited
+    obtain ⟨x,member⟩ := intervalInRightOpen
+      (@IsOpen.inter ℝ RightHalfOpenTopology U (G n) rightOpen (opened n)) hit
     exact ⟨x,(interior_subset member).1,interior_mono inter_subset_right member⟩
   have many := dense_iInter_of_isOpen (fun n => isOpen_interior (s := G n)) large
-  apply dense_iff_inter_open.mpr
+  apply (@dense_iff_inter_open ℝ RightHalfOpenTopology _).mpr
   intro U openU inhabited
   obtain ⟨x,inside,hit⟩ := dense_iff_inter_open.mp many _ isOpen_interior
     (intervalInRightOpen openU inhabited)
@@ -40,7 +43,8 @@ theorem p354_l20 :
     simpa only [image_univ] using
       (IsOpenEmbedding.inl (Y := Unit)).isInducing.isMeagre_image rationalSmall
   exact ⟨problem_9_3_103.2.1,isClosed_range_inl,⟨_,mem_range_self 0⟩,
-    (problem_9_3_7 IsOpenEmbedding.inl.isOpen_range univ).mpr (by simpa using negligible)⟩
+    (problem_9_3_7 IsOpenEmbedding.inl.isOpen_range univ).mpr
+      (negligible.mono (by rintro _ ⟨x,_,rfl⟩; exact x.property))⟩
 abbrev ClosedRationalSummandCanBeMeagre := p354_l20
 
 variable {X : Type*} [TopologicalSpace X]
@@ -76,7 +80,7 @@ theorem p387_l65 [T35Space X] (notCompact : ¬ CompactSpace X) (n : ℕ) :
     simpa [changed,kept] using (conditions K U member).2.2 hit
   have erased : mask x = 0 := zero (mem_singleton x)
   have bound := (le_abs_self (changed x)).trans (accepted x)
-  simpa [changed,erased] using bound
+  norm_num [changed,erased] at bound
 abbrev CompactOpenUniformBoundLayersNowhereDense := @p387_l65
 
 theorem p387_l65_a (bounded : Pseudocompact X) : (⋃ n, boundedLayer X n) = univ := by
