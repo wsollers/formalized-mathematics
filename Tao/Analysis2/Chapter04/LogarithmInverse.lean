@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.PositiveExponentialRange
-import Tao.Analysis1.Chapter10.Inverse
 
 /-! The derivative of the logarithm on the positive ray (PDF 93). -/
 
@@ -7,18 +6,38 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter10
+open Set Filter Topology
+
+/-- The inverse derivative rule used here. For z near y, z ≠ y implies
+g z ≠ g y. The slopes of f between g y and g z are therefore evaluated
+along a punctured limit, and their reciprocals are the slopes of g. -/
+lemma derivativeOfContinuousInverse {f g : ℝ → ℝ} {y d : ℝ}
+    (inverse : ∀ᶠ z in 𝓝 y, f (g z) = z) (continuous : ContinuousAt g y)
+    (derivative : HasDerivAt f d (g y)) (nonzero : d ≠ 0) :
+    HasDerivAt g (1 / d) y := by
+  have value := inverse.self_of_nhds
+  have nearby := inverse.filter_mono (nhdsWithin_le_nhds (s := {y}ᶜ))
+  have punctured : Tendsto g (𝓝[≠] y) (𝓝[≠] (g y)) := by
+    refine tendsto_nhdsWithin_iff.mpr ⟨continuous.continuousWithinAt, ?_⟩
+    filter_upwards [nearby, self_mem_nhdsWithin] with z identity distinct
+    change g z ≠ g y
+    intro equal
+    exact distinct (identity.symm.trans ((congrArg f equal).trans value))
+  have slopes := (hasDerivAt_iff_tendsto_slope.mp derivative).comp punctured
+  rw [one_div, hasDerivAt_iff_tendsto_slope]
+  apply (slopes.inv₀ nonzero).congr'
+  filter_upwards [nearby] with z identity
+  change (slope f (g y) (g z))⁻¹ = slope g y z
+  rw [slope_def_field, slope_def_field, identity, value, inv_div]
 
 theorem theorem_4_5_6_a_derivative {y : ℝ} (hy : 0 < y) :
-    HasDerivAt seriesLog (1/y) y := by
-  have hd : HasSlope univ seriesExp (seriesLog y) y := by
-    refine definition_10_1_1_iff.mpr ⟨mem_univ _,punctureAdheres _,?_⟩
-    have h := theorem_4_5_2_b (seriesLog y)
-    rw [seriesExpLog hy] at h
-    exact h.hasDerivWithinAt
-  have h := theorem_10_4_2 p093_l28.mapsTo (fun _ _ => mem_univ _)
-    definition_4_5_5_inverse (seriesExpLog hy) hd (p093_l35.1 _ hy) hy.ne'
-  exact (definition_10_1_1_iff.mp h).2.2.hasDerivAt (Ioi_mem_nhds hy)
+    HasDerivAt seriesLog (1 / y) y := by
+  have derivative := theorem_4_5_2_b (seriesLog y)
+  rw [seriesExpLog hy] at derivative
+  refine derivativeOfContinuousInverse (f := seriesExp) ?_
+    (p093_l35.1.continuousAt (Ioi_mem_nhds hy)) derivative hy.ne'
+  filter_upwards [Ioi_mem_nhds hy] with z positive
+  exact seriesExpLog positive
 
 abbrev LogarithmDerivative := @theorem_4_5_6_a_derivative
 

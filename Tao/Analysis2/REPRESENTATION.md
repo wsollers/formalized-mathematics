@@ -1507,7 +1507,14 @@ open interval is positive and satisfies a < log z < b by strict
 increase and the inverse identities. This proves the two neighborhood
 bounds required for continuity.
 
-Volume I gives inverse differentiation.
+To apply the inverse derivative rule, first prove it locally.
+Suppose f(g(z)) = z near y and g is continuous at y. As z tends
+to y with z ≠ y, g(z) tends to g(y) and stays distinct from g(y).
+The slope of f from g(y) to g(z) thus tends to f′(g(y)). When
+this limit is nonzero, taking reciprocals gives the limit of the
+slopes of g from y to z. For the exponential, the derivative at
+log y equals exp(log y) = y > 0. Hence log′(y) = 1/y.
+
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
 series on both sides of zero. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without
