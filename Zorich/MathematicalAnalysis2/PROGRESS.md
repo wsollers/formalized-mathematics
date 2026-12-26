@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4 and §10.5.1 through the range of the nth differential
-(printed pp. 1–80, PDF 18:1–97:33). The next passage begins at PDF 97:34.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4 and §10.5.1 through the multilinear interpretation
+(printed pp. 1–80, PDF 18:1–97:42). The next passage begins at PDF 97:43.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -46,8 +46,8 @@ Unreviewed material is outside the current counts.
 | §10.4.2a Continuously differentiable mappings | 92–95 | 19 | 4 | 0 | 23 |
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
-| §10.5.1 Definition of the nth differential through the range of the nth differential | 97 | 5 | 2 | 1 | 8 |
-| Cumulative | 18–97 | 827 | 23 | 40 | 890 |
+| §10.5.1 Definition of the nth differential through the multilinear interpretation | 97 | 6 | 2 | 1 | 9 |
+| Cumulative | 18–97 | 828 | 23 | 40 | 891 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -991,6 +991,10 @@ proves the recurrence (10.60) by uniqueness.
 [DifferentialRangeIndex](Chapter10/DifferentialRangeIndex.lean)
 supplies the dimension obstruction and the corrected operator range
 in §10.5.1. The printed index (`p097_l29`) remains open.
+
+[DifferentialAsMultilinearMap](Chapter10/DifferentialAsMultilinearMap.lean)
+proves the multilinear interpretation in §10.5.1 (`p097_l34`) and
+preservation of the norm under this identification.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

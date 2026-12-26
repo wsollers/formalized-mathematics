@@ -2586,3 +2586,12 @@ so the dimensions at the first two steps are two and four.
 Keep this original reading open. For the corrected formula, apply
 (10.60) at order n + 1. Its tangent maps X into Yₙ. Unfolding the
 range recursively from Y₀ = Y gives exactly n + 1 operator layers.
+
+PDF 97:34–42. Use Proposition 4 of §10.2 as indicated, with one
+input in the first group. At order one the one-coordinate description
+of a linear mapping preserves its norm by definition. For the induction
+step, transform the operator on the remaining inputs by the preceding
+linear isometry. This preserves each quotient in (10.26). Joining the
+first vector to the remaining tuple now yields a multilinear map.
+The inverse grouping returns the same derivative and the two norms
+agree.
