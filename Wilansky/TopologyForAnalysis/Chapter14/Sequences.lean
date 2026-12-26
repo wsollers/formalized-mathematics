@@ -61,7 +61,7 @@ theorem theorem_14_1_5_a [T2Space X] [ExtremallyDisconnected X] : TrivialConverg
   classical
   intro u x limit
   by_contra failure
-  have misses : ∃ᶠ n in atTop, u n ≠ x := by simpa [Frequently] using failure
+  have misses : ∃ᶠ n in atTop, u n ≠ x := not_eventually.mp failure
   obtain ⟨indices,avoid,ordered⟩ := exists_seq_of_forall_finset_exists
     (fun n => u n ≠ x) (fun m n => m < n ∧ u m ≠ u n) (by
       intro past previous

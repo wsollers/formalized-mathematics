@@ -63,22 +63,22 @@ private theorem rationalModel {X : Type*} [TopologicalSpace X] [Nonempty X]
     [SeparableSpace X] [T1Space X] [TopologicallyComplete X]
     (crowded : ∀ x : X, ¬ IsOpen {x}) :
     ∃ d : MetricSpace X, d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace X› ∧ (letI := d; ∃ f : ℚ → X, HCompletion f) := by
+      ‹TopologicalSpace X› ∧ (letI := d.toPseudoMetricSpace; ∃ f : ℚ → X, HCompletion f) := by
   haveI := IsCompletelyMetrizableSpace_of_isCompletelyPseudoMetrizableSpace (X := X)
-  letI := upgradeIsCompletelyMetrizable X
+  letI := completelyMetrizableMetric X
   obtain ⟨D, small, dense⟩ := exists_countable_dense X
   haveI := small.to_subtype
   haveI := dense.nonempty.to_subtype
   obtain ⟨change⟩ := problem_6_6_206_corrected (fun q : ℚ => not_isOpen_singleton q)
     (denseCrowded dense crowded)
-  exact ⟨inferInstance, rfl, Subtype.val ∘ change, inferInstance,
+  exact ⟨completelyMetrizableMetric X, rfl, Subtype.val ∘ change, complete_completelyMetrizableMetric X,
     IsEmbedding.subtypeVal.comp change.isEmbedding, (denseRange_subtype_val.mpr dense).comp
       change.surjective.denseRange continuous_subtype_val⟩
 
 theorem problem_9_2_202_open :
     ∃ d : MetricSpace (↥interiorSegment), d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace (↥interiorSegment)› ∧
-      (letI := d; ∃ f : ℚ → interiorSegment, HCompletion f) := by
+      TopologicalSpace.induced Subtype.val inferInstance ∧
+      (letI := d.toPseudoMetricSpace; ∃ f : ℚ → interiorSegment, HCompletion f) := by
   haveI : TopologicallyComplete (↥interiorSegment) := problem_9_1_203 isOpen_Ioo
   haveI := (nonempty_Ioo.mpr (zero_lt_one : (0:ℝ) < 1)).to_subtype
   apply rationalModel
@@ -88,8 +88,8 @@ abbrev OpenIntervalHCompletesRationals := problem_9_2_202_open
 
 theorem problem_9_2_202_half :
     ∃ d : MetricSpace (↥(Ico (0:ℝ) 1)), d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace (↥(Ico (0:ℝ) 1))› ∧
-      (letI := d; ∃ f : ℚ → Ico (0:ℝ) 1, HCompletion f) := by
+      TopologicalSpace.induced Subtype.val inferInstance ∧
+      (letI := d.toPseudoMetricSpace; ∃ f : ℚ → Ico (0:ℝ) 1, HCompletion f) := by
   haveI : TopologicallyComplete (↥(Ico (0:ℝ) 1)) := problem_9_1_204
     (by rw [← Ici_inter_Iio]; exact isClosed_Ici.isGδ.inter isOpen_Iio.isGδ)
   haveI := (nonempty_Ico.mpr (zero_lt_one : (0:ℝ) < 1)).to_subtype
@@ -108,7 +108,8 @@ abbrev HalfOpenIntervalHCompletesRationals := problem_9_2_202_half
 
 theorem problem_9_2_202_irrational :
     ∃ d : MetricSpace (↥Jpart), d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace (↥Jpart)› ∧ (letI := d; ∃ f : ℚ → Jpart, HCompletion f) := by
+      TopologicalSpace.induced Subtype.val inferInstance ∧
+      (letI := d.toPseudoMetricSpace; ∃ f : ℚ → Jpart, HCompletion f) := by
   haveI := problem_9_1_205
   have dense : Dense Jpart := dense_irrational
   haveI := dense.nonempty.to_subtype
@@ -154,7 +155,7 @@ theorem problem_9_2_103 : MetricCompletion quadrantMap ∧ ¬ CompleteSpace (Sid
   refine ⟨⟨inferInstance, ⟨preserves.injective, preserves⟩, dense⟩, ?_,
     ⟨(Real.expOrderIso.toHomeomorph.symm.prodCongr (Homeomorph.refl Ray)).trans foldPlane⟩⟩
   intro complete
-  let origin : Ray := ⟨0, le_rfl⟩
+  let origin : Ray := ⟨0, mem_Ici.mpr le_rfl⟩
   obtain ⟨p, same⟩ := preserves.isClosedEmbedding.isClosed_range.closure_subset
     (dense (origin, origin))
   exact p.1.property.ne' (congrArg (fun q : Ray × Ray => q.1.val) same)

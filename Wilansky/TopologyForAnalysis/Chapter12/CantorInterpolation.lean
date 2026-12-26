@@ -62,8 +62,8 @@ private theorem pointOnto : Function.Surjective point := by
     change (1-(t.val-a)/(b-a))*a + (t.val-a)/(b-a)*b = t.val
     field_simp
     ring
-  obtain ⟨r,matches⟩ := weight
-  refine ⟨⟨(⟨a,memberA⟩,⟨b,memberB⟩,r),left.trans right,?_⟩,Subtype.ext matches⟩
+  obtain ⟨r,interpolates⟩ := weight
+  refine ⟨⟨(⟨a,memberA⟩,⟨b,memberB⟩,r),left.trans right,?_⟩,Subtype.ext interpolates⟩
   intro c
   exact (le_total c.val t.val).imp (fun h => greatest ⟨c.property,h⟩)
     (fun h => least ⟨c.property,h⟩)

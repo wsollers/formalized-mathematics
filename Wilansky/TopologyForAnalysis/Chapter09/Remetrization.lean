@@ -75,14 +75,16 @@ private theorem adjustedComplete [CompleteSpace X] (f : X → ℝ) (regular : Co
   exact ⟨N, fun i hi j hj => recover (close i hi j hj)⟩
 end
 
-theorem problem_9_1_103_busemann {M : Type*} [MetricSpace M] [LocallyCompactSpace M] :
+theorem problem_9_1_103_busemann {M : Type*} [source : MetricSpace M] [LocallyCompactSpace M] :
     ∃ d : MetricSpace M, d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace M› ∧ (letI := d
+      source.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace ∧ (letI := d.toPseudoMetricSpace.toUniformSpace
+        letI := d.toPseudoMetricSpace.toBornology
         ∀ S : Set M, IsComplete S ↔ IsClosed S ∧ Bornology.IsBounded S) := by
   haveI := problem_9_2_101_compact (M := M)
-  letI := upgradeIsCompletelyMetrizable M
+  letI := completelyMetrizableMetric M
+  haveI := complete_completelyMetrizableMetric M
   let f : M → ℝ := fun _ => 0
-  have complete := adjustedComplete f continuous_const
+  haveI := adjustedComplete f continuous_const
   refine ⟨withCoordinate f continuous_const, rfl, ?_⟩
   letI := withCoordinate f continuous_const
   intro S
@@ -98,13 +100,15 @@ private def origin : pointedRay := ⟨0, .inl rfl⟩
 
 theorem problem_9_1_209 :
     ∃ d : MetricSpace (↥pointedRay), d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace (↥pointedRay)› ∧ (letI := d
+      TopologicalSpace.induced Subtype.val inferInstance ∧ (letI := d.toPseudoMetricSpace.toUniformSpace
+        letI := d.toPseudoMetricSpace.toDist
         CompleteSpace (↥pointedRay) ∧ ∀ x : pointedRay, 1 < x.val →
           ∃ y : pointedRay, 1 < y.val ∧ dist origin y < dist origin x) := by
   haveI : TopologicallyComplete (↥pointedRay) := problem_9_1_204
     (isClosed_singleton.isGδ.union isOpen_Ioi.isGδ)
   haveI := IsCompletelyMetrizableSpace_of_isCompletelyPseudoMetrizableSpace (X := ↥pointedRay)
-  letI := upgradeIsCompletelyMetrizable (↥pointedRay)
+  letI := completelyMetrizableMetric (↥pointedRay)
+  haveI := complete_completelyMetrizableMetric (↥pointedRay)
   let f := (Subtype.val : pointedRay → ℝ)
   have radial (x : pointedRay) (above : 1 < x.val) : adjusted f origin x = x.val := by
     have distance : dist (f origin) (f x) = x.val := by
@@ -140,8 +144,8 @@ theorem problem_9_2_203 :
     intro y
     rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, ← range_comp]
     exact model.1.2.2 y.val
-  letI := upgradeIsCompletelyMetrizable (↥S)
-  refine ⟨S, inferInstance, j, ⟨inferInstance, embedded, dense⟩,
+  refine ⟨S, completelyMetrizableMetric (↥S), j,
+    ⟨complete_completelyMetrizableMetric (↥S), embedded, dense⟩,
     ⟨a, .inr (by simp)⟩, ⟨b, .inr (by simp)⟩, ⟨c, .inr (by simp)⟩,
     fun same => different (congrArg Subtype.val same.symm),
     fun same => apart (.inl (congrArg Subtype.val same.symm)),

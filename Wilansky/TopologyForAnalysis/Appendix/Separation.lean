@@ -57,18 +57,18 @@ theorem p382_l27 [LocallyCompactSpace X] [T2Space X] : T3Space X := inferInstanc
 abbrev LocallyCompactHausdorffIsTThree := @p382_l27
 
 theorem p382_l77 [CompletelyRegularSpace X] [T0Space X] : T35Space X :=
-  ⟨inferInstance,inferInstance⟩
+  @T35Space.mk X _ inferInstance inferInstance
 abbrev CompletelyRegularKolmogorovTychonoff := @p382_l77
 
 theorem p382_l87 [LocallyCompactSpace X] [T2Space X] : T35Space X :=
-  ⟨inferInstance,p157_l11.2⟩
+  @T35Space.mk X _ inferInstance p157_l11.2
 abbrev LocallyCompactHausdorffTychonoff := @p382_l87
 
 theorem p383_l16 [NormalSpace X] [T1Space X] : T4Space X :=
-  ⟨inferInstance,inferInstance⟩
+  inferInstance
 abbrev NormalClosedPointsTFour := @p383_l16
 
-theorem p383_l32 : T4Space CountableOrdinals := ⟨inferInstance,p340_l26⟩
+theorem p383_l32 : T4Space CountableOrdinals := @T4Space.mk CountableOrdinals _ inferInstance p340_l26
 abbrev CountableOrdinalsTFour := p383_l32
 
 theorem p385_l12 : @T1Space ℕ .cofinite ∧ @CompactSpace ℕ .cofinite ∧

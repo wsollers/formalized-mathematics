@@ -141,7 +141,7 @@ theorem problem_8_6_117_filter : ¬ Chapter03.IsProperFilter (ZeroFamily (upsilo
   obtain ⟨f,_,fiber⟩ := proper.2.2.2 _ root (Iio 1)
     (singleton_subset_iff.mpr (show (0 : ℝ) < 1 from zero_lt_one))
   have closed : IsClosed (Iio (1 : ℝ)) := fiber.symm ▸ isClosed_eq f.continuous continuous_const
-  have member : (1 : ℝ) ∈ closure (Iio (1 : ℝ)) := by rw [closure_Iio]; exact le_rfl
+  have member : (1 : ℝ) ∈ closure (Iio (1 : ℝ)) := by rw [closure_Iio]; exact mem_Iic.mpr le_rfl
   exact lt_irrefl (1 : ℝ) (closed.closure_subset member)
 abbrev ZeroFamilyNeedNotBeUpwardClosed := problem_8_6_117_filter
 
@@ -159,11 +159,12 @@ theorem problem_8_6_117 {z : Upsilon X} {n : ℕ} (f : Fin n → C(X,ℝ)) (h : 
   change |H (upsilonMap x)| + ∑ i, |F i (upsilonMap x) - F i z| = 0 at hit
   have nonnegative : 0 ≤ ∑ i, |F i (upsilonMap x) - F i z| := by positivity
   have vanishes : H (upsilonMap x) = 0 := abs_eq_zero.mp (by linarith [abs_nonneg (H (upsilonMap x))])
+  rw [vanishes,abs_zero,zero_add] at hit
   obtain ⟨i,sign⟩ := cover x ((congrFun agrees x).symm.trans vanishes)
   have bound := Finset.single_le_sum (f := fun j => |F j (upsilonMap x) - F j z|)
     (fun j _ => abs_nonneg _) (Finset.mem_univ i)
   have equality : F i (upsilonMap x) = F i z :=
-    sub_eq_zero.mp (abs_eq_zero.mp (by linarith [abs_nonneg (F i (upsilonMap x) - F i z)]))
+    sub_eq_zero.mp (abs_eq_zero.mp (le_antisymm (bound.trans hit.le) (abs_nonneg _)))
   exact ⟨i,(extensionValue _ _ (extendsF i) z).trans
     (congrArg _ (equality.symm.trans ((congrFun (extendsF i) x).trans sign)))⟩
 abbrev FiniteZeroCoverSelectsVanishingTest := @problem_8_6_117

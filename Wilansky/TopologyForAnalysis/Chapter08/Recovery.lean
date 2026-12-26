@@ -31,12 +31,12 @@ theorem p168_l28 [T35Space X] {z : Beta X} (outside : z ∉ range eta) :
     exact outside ⟨x,show eta x ∈ ({z} : Set (Beta X)) by rw [zeros]; exact zero⟩
   let test : C(X,D) := ⟨fun x => ⟨_,inside x⟩,(F.continuous.comp etaContinuous).subtype_mk _⟩
   let G := extendCompact (⟨eta ∘ test,etaContinuous.comp test.continuous⟩ : C(X,Beta D))
-  have matches (x : X) : G (eta x) = eta (test x) := extendCompact_eta _ _
+  have agrees (x : X) : G (eta x) = eta (test x) := extendCompact_eta _ _
   obtain ⟨u,original,limit⟩ := (theorem_3_1_1 countable).mp (etaDense z)
   choose a values using original
   have projected : Tendsto (eta ∘ (test ∘ a)) atTop (𝓝 (G z)) :=
     ((G.continuous.tendsto z).comp limit).congr' (.of_forall fun n =>
-      (congrArg G (values n).symm).trans (matches _))
+      (congrArg G (values n).symm).trans (agrees _))
   have old : G z ∈ range eta := by
     by_contra missing
     exact theorem_8_3_2_b missing (test ∘ a) projected

@@ -178,14 +178,14 @@ abbrev DenseGDeltaSubgroupOfBaireGroupIsWhole := @problem_12_1_116 -- 270:36-39
 theorem problem_12_2_127 [LocallyCompactSpace G] : @CompleteSpace G (LeftStructure G) := by
   apply problem_12_2_3.mpr
   letI := RightStructure G
-  haveI : IsRightUniformGroup G := ⟨inferInstance,rfl⟩
+  haveI : IsRightUniformGroup G := { uniformity_eq := rfl }
   exact IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
 abbrev LocallyCompactImpliesLeftComplete := @problem_12_2_127 -- 280:51-53 IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
 theorem problem_12_2_128 [T2Space G] (S : Subgroup G) [LocallyCompactSpace S] :
     IsClosed (S : Set G) := by
   letI := RightStructure G
   haveI : IsRightUniformGroup S := by
-    refine ⟨inferInstance,?_⟩
+    refine { uniformity_eq := ?_ }
     change comap (Prod.map S.subtype S.subtype) (comap (fun p : G × G => p.2*p.1⁻¹) (𝓝 1)) =
       comap (fun p : S × S => p.2*p.1⁻¹) (𝓝 1)
     rw [IsEmbedding.subtypeVal.isInducing.nhds_eq_comap (1 : S),comap_comap,comap_comap] <;> rfl

@@ -39,7 +39,7 @@ theorem problem_8_6_119 (z : Upsilon (∀ i, A i)) (outside : z ∉ range upsilo
       C((∀ i, A i),↥(Upsilon (A i))))
   let P (t : Upsilon (∀ i, A i)) := fun i => projection i t
   have regular : Continuous P := continuous_pi fun i => (projection i).continuous
-  have matches (y : ∀ i, A i) : P (upsilonMap y) = point y :=
+  have agreesOnOriginal (y : ∀ i, A i) : P (upsilonMap y) = point y :=
     funext fun i => congrFun (agrees i) y
   have equal : P z = point x := by
     funext i
@@ -59,10 +59,10 @@ theorem problem_8_6_119 (z : Upsilon (∀ i, A i)) (outside : z ∉ range upsilo
     have equality : (range upsilonMap).restrict P = point ∘ upsilonEmbedding.toHomeomorph.symm := by
       funext t
       obtain ⟨y,rfl⟩ := upsilonEmbedding.toHomeomorph.surjective t
-      rw [Function.comp_apply,Homeomorph.symm_apply_apply]; exact matches y
+      rw [Function.comp_apply,Homeomorph.symm_apply_apply]; exact agreesOnOriginal y
     rw [equality]; exact embedding.comp (Homeomorph.isEmbedding _)
   exact disjoint_left.mp (lemma_4_3_1 upsilonDense regular restricted)
-    (mem_image_of_mem P outside) ⟨upsilonMap x,mem_range_self x,(matches x).trans equal.symm⟩
+    (mem_image_of_mem P outside) ⟨upsilonMap x,mem_range_self x,(agreesOnOriginal x).trans equal.symm⟩
 abbrev NewProductPointMissesSomeCoordinateIntersection := @problem_8_6_119
 
 theorem problem_8_6_120 [∀ i, LindelofSpace (A i)] : Realcompact (∀ i, A i) := by

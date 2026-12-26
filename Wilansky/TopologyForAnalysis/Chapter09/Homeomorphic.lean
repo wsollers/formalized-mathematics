@@ -13,18 +13,18 @@ def problem_9_2_104_def {X Y : Type*} [TopologicalSpace X] [PseudoMetricSpace Y]
     (f : X → Y) := CompleteSpace Y ∧ IsEmbedding f ∧ DenseRange f
 abbrev HCompletion := @problem_9_2_104_def
 
-theorem problem_9_2_104 {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y]
+theorem problem_9_2_104 {X Y : Type*} [source : PseudoMetricSpace X] [PseudoMetricSpace Y]
     {f : X → Y} (model : HCompletion f) :
-    ∃ d : PseudoMetricSpace X, d.toUniformSpace.toTopologicalSpace = ‹TopologicalSpace X› ∧
+    ∃ d : PseudoMetricSpace X, d.toUniformSpace.toTopologicalSpace = source.toUniformSpace.toTopologicalSpace ∧
       (letI := d; Completes f) :=
-  ⟨model.2.1.comapPseudoMetricSpace, rfl, model.1,
-    ⟨model.2.1.injective, model.2.1.to_isometry⟩, model.2.2⟩
+  ⟨model.2.1.isInducing.comapPseudoMetricSpace, rfl, model.1,
+    ⟨model.2.1.injective, fun _ _ => rfl⟩, model.2.2⟩
 abbrev HCompletionByChangingDistance := @problem_9_2_104
 
 private theorem metricModel {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
     {f : X → Y} (model : HCompletion f) :
     ∃ d : MetricSpace X, d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace X› ∧ (letI := d; MetricCompletion f) :=
+      ‹TopologicalSpace X› ∧ (letI := d.toPseudoMetricSpace; MetricCompletion f) :=
   ⟨model.2.1.comapMetricSpace f, rfl, model.1, ⟨model.2.1.injective, fun _ _ => rfl⟩,
     model.2.2⟩
 
@@ -43,7 +43,7 @@ private theorem rayModel : HCompletion rayIn := by
     Real.expOrderIso.surjective.denseRange (continuous_inclusion _)
 
 private theorem notCompactRay : ¬ CompactSpace (Ici (0:ℝ)) :=
-  fun compact => not_bddAbove_Ici (isCompact_iff_compactSpace.mpr compact).bddAbove
+  fun compact => not_bddAbove_Ici 0 (isCompact_iff_compactSpace.mpr compact).bddAbove
 
 private theorem circleModel :
     HCompletion (⇑example_8_1_3_interval ∘ ((↑) : interiorSegment → OnePoint interiorSegment)) := by
@@ -56,7 +56,7 @@ private theorem circleModel :
 
 theorem example_9_2_2_circle :
     ∃ d : MetricSpace (↥interiorSegment), d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace (↥interiorSegment)› ∧ (letI := d
+      TopologicalSpace.induced Subtype.val inferInstance ∧ (letI := d.toPseudoMetricSpace
         ∃ f : interiorSegment → RoundSphere 1, MetricCompletion f) := by
   obtain ⟨d, unchanged, complete⟩ := metricModel circleModel
   exact ⟨d, unchanged, _, complete⟩
@@ -64,7 +64,7 @@ abbrev CompatibleDistanceWithCircularCompletion := example_9_2_2_circle
 
 theorem example_9_2_2_ray :
     ∃ d : MetricSpace (↥interiorSegment), d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace (↥interiorSegment)› ∧ (letI := d
+      TopologicalSpace.induced Subtype.val inferInstance ∧ (letI := d.toPseudoMetricSpace
         ∃ f : interiorSegment → Ici (0:ℝ), MetricCompletion f) := by
   obtain ⟨d, unchanged, complete⟩ := metricModel
     (show HCompletion (rayIn ∘ openSegmentLine) from
@@ -87,7 +87,7 @@ theorem example_9_2_2_self : IsCompletelyMetrizableSpace (↥interiorSegment) :=
 abbrev OpenSegmentAdmitsCompleteDistance := example_9_2_2_self
 
 theorem problem_9_2_105 :
-    HCompletion rayIn ∧ (range rayIn)ᶜ = {⟨0, le_rfl⟩} ∧
+    HCompletion rayIn ∧ (range rayIn)ᶜ = {⟨0, mem_Ici.mpr le_rfl⟩} ∧
     HCompletion (circleIn ∘ openSegmentLine.symm) ∧
     (range (circleIn ∘ openSegmentLine.symm))ᶜ = {Chapter06.wrap 0} ∧
     ¬ Nonempty (Circle ≃ₜ ↥(Ici (0:ℝ))) := by
@@ -96,6 +96,7 @@ theorem problem_9_2_105 :
       (change.surjective.compactSpace change.continuous)⟩
   ext point
   rw [mem_compl_iff, mem_singleton_iff, Subtype.ext_iff]
+  change point ∉ range rayIn ↔ point.val = 0
   constructor
   · intro absent
     exact le_antisymm (le_of_not_gt fun positive => absent
@@ -113,22 +114,26 @@ abbrev MetricSeparabilityByCountableDenseSet := @problem_9_2_106_a
 
 def boundedModel (M : Type*) [TopologicalSpace M] :=
   ∃ d : MetricSpace M, d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-    ‹TopologicalSpace M› ∧ (letI := d; TotallyBounded (univ : Set M))
+    ‹TopologicalSpace M› ∧ (letI := d.toPseudoMetricSpace.toUniformSpace; TotallyBounded (univ : Set M))
+
+private theorem boundedPullback {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
+    [CompactSpace Y] {f : X → Y} (embedding : IsEmbedding f) : boundedModel X := by
+  letI := embedding.comapMetricSpace f
+  have preserves : Isometry f := fun _ _ => rfl
+  exact ⟨embedding.comapMetricSpace f, rfl, (totallyBounded_image_iff
+    preserves.isUniformInducing).mp (isCompact_univ.totallyBounded.subset (subset_univ _))⟩
 
 theorem problem_9_2_106_b : boundedModel M ↔ SeparableSpace M := by
   constructor
   · rintro ⟨d, same, covers⟩
-    change @SeparableSpace M _
     rw [← same]
     letI := d
+    letI := d.toPseudoMetricSpace.toUniformSpace
     exact isSeparable_univ_iff.mp covers.isSeparable
   · intro separable
     obtain ⟨f, embedding⟩ := Chapter06.problem_6_6_203 (X := M)
     letI := metrizableSpaceMetric (ℕ → unitInterval)
-    refine ⟨embedding.comapMetricSpace f, rfl, ?_⟩
-    letI := embedding.comapMetricSpace f
-    exact (totallyBounded_image_iff (show Isometry f from fun _ _ => rfl).isUniformInducing).mp
-      (isCompact_univ.totallyBounded.subset (subset_univ _))
+    exact boundedPullback embedding
 abbrev SeparableExactlyPrecompactRemetrizable := @problem_9_2_106_b
 
 theorem problem_9_2_106_c :
@@ -197,7 +202,7 @@ theorem problem_9_2_204_half :
     (by rw [← Ici_inter_Iio]; exact isClosed_Ici.isGδ.inter isOpen_Iio.isGδ)
   exact ⟨IsCompletelyMetrizableSpace_of_isCompletelyPseudoMetrizableSpace,
     (IsEmbedding.inclusion _).comp openSegmentLine.symm.isEmbedding, halfDense,
-    ⟨⟨Chapter06.wrapHalf, Chapter06.wrapContinuous.comp (continuous_inclusion _)⟩,
+    ⟨⟨Chapter06.wrapHalf, Chapter06.wrapContinuous.comp (continuous_inclusion Ico_subset_Icc_self)⟩,
       Chapter06.wrapHalfBijective.2, rfl⟩, fun ⟨map, onto, _⟩ =>
         halfNoncompact (onto.compactSpace map.continuous)⟩
 abbrev HalfOpenSegmentStrictlyAboveCircle := problem_9_2_204_half
@@ -207,8 +212,8 @@ theorem problem_9_2_204_segment_half :
     ¬ Dominates halfIn (segmentIn ∘ openSegmentLine.symm) := by
   refine ⟨fun ⟨map, onto, _⟩ => halfNoncompact (onto.compactSpace map.continuous), ?_⟩
   rintro ⟨map, onto, agrees⟩
-  have unique : ⇑map = inclusion (Ico_subset_Icc_self (a := (0:ℝ)) (b := 1)) :=
-    halfDense.equalizer map.continuous (continuous_inclusion _) agrees
+  have unique : ⇑map = inclusion (show Ico (0:ℝ) 1 ⊆ Icc 0 1 from Ico_subset_Icc_self) :=
+    halfDense.equalizer map.continuous (continuous_inclusion Ico_subset_Icc_self) agrees
   obtain ⟨point, hit⟩ := onto 1
   rw [unique] at hit
   exact point.property.2.ne (congrArg Subtype.val hit)
@@ -240,8 +245,9 @@ theorem problem_9_2_204_identity :
     obtain ⟨x, hit⟩ := onto ⟨0, le_rfl, zero_lt_one⟩
     exact (openSegmentLine.symm x).property.1.ne' (congrArg Subtype.val hit)
   · intro onto
-    have missing := example_8_4_3_two.2
-    simp [onto.range_eq] at missing
+    have missing : (0 : unitInterval) ∈ (range (segmentIn ∘ openSegmentLine.symm))ᶜ := by
+      rw [example_8_4_3_two.2]; exact Or.inl rfl
+    exact missing (onto 0)
   · intro onto
     have missing := example_8_4_3_one.2
     simp [onto.range_eq] at missing

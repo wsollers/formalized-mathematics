@@ -40,14 +40,14 @@ abbrev CauchyWords := p196_l35
 def wordTerms (word : CauchyWords X) : ℕ → X := Subtype.val word
 
 theorem wordConverges (word : CauchyWords X) :
-    ∃ point : Completion X, Tendsto (fun n => (wordTerms word n : Completion X)) atTop (𝓝 point) :=
+    ∃ point : Completion X, Tendsto (((↑) : X → Completion X) ∘ wordTerms word) atTop (𝓝 point) :=
   cauchySeq_tendsto_of_complete
     (Completion.coe_isometry.uniformContinuous.comp_cauchySeq (Subtype.property word))
 
 def anchor (word : CauchyWords X) := (wordConverges word).choose
 
 theorem anchorLimit (word : CauchyWords X) :
-    Tendsto (fun n => (wordTerms word n : Completion X)) atTop (𝓝 (anchor word)) :=
+    Tendsto (((↑) : X → Completion X) ∘ wordTerms word) atTop (𝓝 (anchor word)) :=
   (wordConverges word).choose_spec
 
 instance wordSpace : PseudoMetricSpace (CauchyWords X) :=
@@ -55,7 +55,7 @@ instance wordSpace : PseudoMetricSpace (CauchyWords X) :=
 
 theorem p196_l43 (left right : CauchyWords X) :
     Tendsto (fun n => dist (wordTerms left n) (wordTerms right n)) atTop (𝓝 (dist left right)) := by
-  simpa only [Completion.dist_eq] using (anchorLimit left).dist (anchorLimit right)
+  simpa only [Function.comp_apply,Completion.dist_eq] using (anchorLimit left).dist (anchorLimit right)
 abbrev SequenceDistanceIsLimitOfDistances := @p196_l43
 
 theorem p196_l39 (left right : CauchyWords X) :
@@ -99,8 +99,8 @@ theorem p197_l04 (word : CauchyWords X) :
     Tendsto (p196_l52 ∘ wordTerms word) atTop (𝓝 word) := by
   obtain ⟨limits, inner, outer⟩ := lemma_9_2_2 (terms := wordTerms word) (Subtype.property word)
   apply tendsto_iff_dist_tendsto_zero.mpr
-  exact outer.congr (Eventually.of_forall fun k =>
-    tendsto_nhds_unique (inner k) (p196_l43 (p196_l52 (wordTerms word k)) word))
+  exact outer.congr fun k =>
+    tendsto_nhds_unique (inner k) (p196_l43 (p196_l52 (wordTerms word k)) word)
 abbrev ConstantWordApproximationsConverge := @p197_l04
 
 theorem p196_l56 : DenseRange (p196_l52 : X → CauchyWords X) :=
@@ -117,8 +117,7 @@ theorem theorem_9_2_2 (X : Type u) [PseudoMetricSpace X] :
     apply p196_l54.2.isUniformInducing.cauchy_map_iff.mp
     rw [map_map, show p196_l52 ∘ terms = words from funext agrees]
     exact small
-  exact ⟨⟨terms, cauchy⟩, (p197_l04 (X := X) ⟨terms, cauchy⟩).congr
-    (Eventually.of_forall agrees)⟩
+  exact ⟨⟨terms, cauchy⟩, (p197_l04 (X := X) ⟨terms, cauchy⟩).congr agrees⟩
 abbrev InternalSemimetricCompletion := theorem_9_2_2
 
 theorem theorem_9_2_3 (M : Type u) [MetricSpace M] :
@@ -136,14 +135,15 @@ theorem problem_9_2_1 [Nontrivial X] :
   obtain ⟨x,y,different⟩ := exists_pair_ne X
   let terms (n : ℕ) := if n = 0 then y else x
   have limit : Tendsto terms atTop (𝓝 x) := by
-    apply tendsto_const_nhds.congr
+    apply tendsto_const_nhds.congr'
     filter_upwards [eventually_gt_atTop 0] with n later
     simp [terms, later.ne']
   let altered : CauchyWords X := ⟨terms, limit.cauchySeq⟩
   refine ⟨p196_l52 x, altered, fun equal => different
     (congrArg (fun word => wordTerms word 0) equal), ?_⟩
-  exact tendsto_nhds_unique (p196_l43 _ _) (by
-    simpa only [dist_self] using (tendsto_const_nhds (x := x)).dist limit)
+  apply tendsto_nhds_unique (p196_l43 (p196_l52 x) altered)
+  change Tendsto (fun n => dist x (terms n)) atTop (𝓝 0)
+  simpa only [dist_self] using (tendsto_const_nhds (x := x)).dist limit
 abbrev DistinctWordsAtZeroDistance := @problem_9_2_1
 
 end Wilansky.TopologyForAnalysis.Chapter09

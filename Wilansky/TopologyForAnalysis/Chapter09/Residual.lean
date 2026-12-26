@@ -45,7 +45,7 @@ abbrev CechCompleteSpacesBaire := @problem_9_3_120
 
 theorem problem_9_3_122 [LocallyCompactSpace X] [T2Space X] :
     ResidualSet (range (eta (X := X))) ∧ IsNowhereDense (range (eta (X := X)))ᶜ := by
-  haveI : T35Space X := ⟨inferInstance,p157_l11.2⟩
+  haveI : T35Space X := @T35Space.mk X _ inferInstance p157_l11.2
   have opened := theorem_8_4_1 (p172_l10 (X := X))
   exact ⟨residual_of_dense_open opened etaDense,
     (isClosed_isNowhereDense_iff_compl.mpr (by rw [compl_compl]; exact ⟨opened, etaDense⟩)).2⟩
@@ -122,7 +122,7 @@ theorem problem_9_3_115 : ¬ @IsSigmaCompact ℝ RightHalfOpenTopology univ := b
     intro x inside
     exact (eq_empty_iff_forall_notMem.mp (problem_5_4_205_b (compact n)) x)
       (@interior_maximal ℝ RightHalfOpenTopology _ _
-        (show interior (K n) ⊆ K n from interior_subset) (p044_l13.le _ isOpen_interior) inside)
+        (show interior (K n) ⊆ K n from interior_subset) (p044_l13.le _ isOpen_interior) x inside)
   have negligible := isMeagre_iUnion fun n => (small n).isMeagre
   rw [cover] at negligible
   exact not_isMeagre_of_isOpen isOpen_univ univ_nonempty negligible

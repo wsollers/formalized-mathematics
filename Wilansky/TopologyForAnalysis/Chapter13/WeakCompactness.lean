@@ -55,7 +55,7 @@ theorem problem_13_4_104 [SeparableSpace X] (compact : IsCountablyCompact S)
   let observe := fun g : X → Y => fun x : B => g x
   have regular : Continuous observe := continuous_pi fun _ => continuous_apply _
   obtain ⟨u,inside,limit⟩ := mem_closure_iff_seq_limit.mp
-    (regular.mem_closure_image adherent)
+    (mem_closure_image regular.continuousAt adherent)
   choose g chosen equal using inside
   have control : ∀ x ∈ B, Tendsto (fun n => g n x) atTop (𝓝 (f x)) := by
     intro x hit
@@ -77,9 +77,10 @@ theorem p316_l09 (members : A ⊆ PointwiseMaps X Y) (countable : A.Countable) :
     @CompactSpace X (weakBy A) ∧ @SecondCountableTopology X (weakBy A) ∧
       @PseudoMetrizableSpace X (weakBy A) := by
   letI := countable.to_subtype
-  have induce : @IsInducing X (A → Y) (weakBy A) _ (fun x g => g.val x) := ⟨rfl⟩
-  exact ⟨Function.surjective_id.compactSpace (continuous_id_of_le (weakBy_le members)),
-    induce.secondCountableTopology,induce.pseudoMetrizableSpace⟩
+  refine ⟨Chapter05.problem_5_4_4 (weakBy_le members) inferInstance,?_⟩
+  letI := weakBy A
+  have induce : IsInducing (fun (x : X) (g : A) => g.val x) := IsInducing.induced _
+  exact ⟨induce.secondCountableTopology,induce.pseudoMetrizableSpace⟩
 abbrev CountableWeakSourceCompactPseudometrizable := @p316_l09 -- 316:6-10 | A countable family induces a coarser compact second-countable pseudometrizable source topology.
 
 lemma compactWitnesses (compact : IsCompact S) (members : S ⊆ PointwiseMaps X Y) :
@@ -88,7 +89,9 @@ lemma compactWitnesses (compact : IsCompact S) (members : S ⊆ PointwiseMaps X 
   let inclusion := (Subtype.val : PointwiseMaps X Y → X → Y)
   have inClosure : (⟨f,members target⟩ : PointwiseMaps X Y) ∈ closure (inclusion ⁻¹' A) := by
     rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image]
-    exact closure_mono (fun g hit => ⟨⟨g,members (sub hit)⟩,hit,rfl⟩) adherent
+    have lift : A ⊆ inclusion '' (inclusion ⁻¹' A) :=
+      fun g hit => ⟨⟨g,members (sub hit)⟩,hit,rfl⟩
+    exact closure_mono lift adherent
   obtain ⟨T,subset,small,support⟩ := theorem_13_4_1 _ _ inClosure
   rw [IsInducing.subtypeVal.closure_eq_preimage_closure_image] at support
   let B := inclusion '' T

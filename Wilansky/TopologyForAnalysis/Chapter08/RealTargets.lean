@@ -23,14 +23,14 @@ theorem theorem_8_6_4 [T35Space Y] (embedding : IsEmbedding e)
   have inside (y : Y) : F y ∈ range eta := by
     rw [← show Upsilon K = range eta from finite]
     intro test
-    obtain ⟨H,matches⟩ := real (test.comp f)
+    obtain ⟨H,extendsTest⟩ := real (test.comp f)
     have equality : ExtendedRealTest test ∘ F = ((↑) : ℝ → OnePoint ℝ) ∘ H := by
       apply dense.equalizer ((ExtendedRealTest test).continuous.comp F.continuous)
         (continuous_coe.comp H.continuous)
       funext x
       have hit : F (e x) = eta (f x) := congrFun agrees x
       simp only [Function.comp_apply,hit,testAtOriginal]
-      exact congrArg _ (congrFun matches x).symm
+      exact congrArg _ (congrFun extendsTest x).symm
     exact fun infinity => coe_ne_infty _ ((congrFun equality y).symm.trans infinity)
   obtain ⟨G,values⟩ := liftThrough etaEmbedding F inside
   exact ⟨G,funext fun x => etaEmbedding.injective ((values _).trans (congrFun agrees x))⟩
