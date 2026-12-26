@@ -1,6 +1,8 @@
 import Tao.Analysis2.Chapter04.PositiveExponentialRange
+import Tao.Analysis2.Chapter04.PowerSeriesIntegral
 
-/-! The derivative of the logarithm on the positive ray (PDF 93). -/
+/-! Theorem 4.5.6(a) (PDF 93). Differentiate the logarithm on the
+positive ray, then integrate its derivative on a closed interval. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -40,6 +42,16 @@ theorem theorem_4_5_6_a_derivative {y : ℝ} (hy : 0 < y) :
   exact seriesExpLog positive
 
 abbrev LogarithmDerivative := @theorem_4_5_6_a_derivative
+
+theorem theorem_4_5_6_a {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
+    Chapter03.RiemannArea (fun t => 1 / t) a b (seriesLog b - seriesLog a) := by
+  have positive (t : ℝ) (inside : t ∈ Icc a b) : 0 < t := ha.trans_le inside.1
+  have continuous : ContinuousOn (fun t : ℝ => 1 / t) (Icc a b) :=
+    continuousOn_const.div continuousOn_id (fun t inside => (positive t inside).ne')
+  exact areaByPrimitive hab continuous
+    (fun t inside => theorem_4_5_6_a_derivative (positive t inside))
+
+abbrev LogarithmIntegral := @theorem_4_5_6_a
 
 theorem seriesLogBridge {y : ℝ} (hy : 0 < y) : seriesLog y = Real.log y := by
   apply seriesExpStrictMono.injective

@@ -521,7 +521,9 @@ Strict increase transfers to the inverse, and exponentiating each
 side of a bracket around log y proves continuity for y > 0
 (`p093_l35`). The inverse derivative rule is proved by taking
 reciprocals of difference quotients. At y > 0 it gives
-log′(y) = 1/y (`theorem_4_5_6_a_derivative`).
+log′(y) = 1/y (`theorem_4_5_6_a_derivative`). The fundamental theorem
+now gives the Riemann integral of 1/t on [a,b] for 0 < a ≤ b,
+including the case a = b (`theorem_4_5_6_a`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.
