@@ -70,7 +70,7 @@ theorem problem_14_3_102_counterexample :
   have avoids (p : labels) (y : ℝ) (positive : 0 ≤ y) : scatter p ≠ .inl y := by
     cases p with
     | inl q => exact fun eq => q.property.not_ge (positive.trans (Sum.inl.inj eq).ge)
-    | inr n => exact fun eq => Sum.noConfusion eq
+    | inr n => intro eq; cases eq
   have one : Function.Injective fold := by
     rintro (x | m) (y | n) eq
     · exact congrArg Sum.inl (Real.exp_injective (Sum.inl.inj eq))
