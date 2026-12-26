@@ -19,16 +19,19 @@ theorem p091_l28 {a b c : ℝ}
     _ ≤ C * (c - b) + C * (b - a) := add_le_add right left
     _ = _ := by rw [← mul_add, sub_add_sub_cancel]
 
--- PDF 91:37–40. Keep a failing half at every bisection. The
+-- Keep a failing half at every bisection. The only property needed
+-- of the bound is that estimates on adjacent pieces combine. The
 -- supremum of the increasing left endpoints lies in every interval.
-theorem p091_l37 {a b : ℝ} (ordered : a ≤ b)
-    (failure : C * (b - a) < ‖g b - g a‖) :
+theorem bisectFailingIncrements (B : ℝ → ℝ → ℝ)
+    (join : ∀ l m r, ‖g m - g l‖ ≤ B l m → ‖g r - g m‖ ≤ B m r → ‖g r - g l‖ ≤ B l r)
+    {a b : ℝ} (ordered : a ≤ b)
+    (failure : B a b < ‖g b - g a‖) :
     ∃ (u v : ℕ → ℝ) (z : ℝ), z ∈ Icc a b ∧
       u 0 = a ∧ v 0 = b ∧ Monotone u ∧ Antitone v ∧
       (∀ n, v n - u n = (b - a) * (1/2 : ℝ) ^ n) ∧
       Tendsto u atTop (𝓝 z) ∧ Tendsto v atTop (𝓝 z) ∧
-      ∀ n, u n ≤ z ∧ z ≤ v n ∧ C * (v n - u n) < ‖g (v n) - g (u n)‖ := by
-  let Bad := {p : ℝ × ℝ // p.1 ≤ p.2 ∧ C * (p.2 - p.1) < ‖g p.2 - g p.1‖}
+      ∀ n, u n ≤ z ∧ z ≤ v n ∧ B (u n) (v n) < ‖g (v n) - g (u n)‖ := by
+  let Bad := {p : ℝ × ℝ // p.1 ≤ p.2 ∧ B p.1 p.2 < ‖g p.2 - g p.1‖}
   have bisect (p : Bad) : ∃ q : Bad, p.val.1 ≤ q.val.1 ∧ q.val.2 ≤ p.val.2 ∧
       q.val.2 - q.val.1 = (p.val.2 - p.val.1) * (1/2) := by
     obtain ⟨⟨l,r⟩, order, fails⟩ := p
@@ -40,13 +43,13 @@ theorem p091_l37 {a b : ℝ} (ordered : a ≤ b)
     have mr : m ≤ r := by
       unfold m
       linarith
-    by_cases left : C * (m - l) < ‖g m - g l‖
+    by_cases left : B l m < ‖g m - g l‖
     · refine ⟨⟨(l,m), lm, left⟩, le_rfl, mr, ?_⟩
       change m - l = _
       unfold m
       ring
-    · have right : C * (r - m) < ‖g r - g m‖ :=
-        lt_of_not_ge fun bound => fails.not_ge (p091_l28 g C (le_of_not_gt left) bound)
+    · have right : B m r < ‖g r - g m‖ :=
+        lt_of_not_ge fun bound => fails.not_ge (join l m r (le_of_not_gt left) bound)
       refine ⟨⟨(m,r), mr, right⟩, lm, le_rfl, ?_⟩
       change r - m = _
       unfold m
@@ -86,6 +89,18 @@ theorem p091_l37 {a b : ℝ} (ordered : a ≤ b)
   exact ⟨u, v, z, ⟨lower 0, upper 0⟩, rfl, rfl, increasing, decreasing, lengths,
     leftLimit, rightLimit,
     fun n => ⟨lower n, upper n, (intervals n).property.2⟩⟩
+
+-- PDF 91:37–40. Keep a failing half at every bisection. The
+-- supremum of the increasing left endpoints lies in every interval.
+theorem p091_l37 {a b : ℝ} (ordered : a ≤ b)
+    (failure : C * (b - a) < ‖g b - g a‖) :
+    ∃ (u v : ℕ → ℝ) (z : ℝ), z ∈ Icc a b ∧
+      u 0 = a ∧ v 0 = b ∧ Monotone u ∧ Antitone v ∧
+      (∀ n, v n - u n = (b - a) * (1/2 : ℝ) ^ n) ∧
+      Tendsto u atTop (𝓝 z) ∧ Tendsto v atTop (𝓝 z) ∧
+      ∀ n, u n ≤ z ∧ z ≤ v n ∧ C * (v n - u n) < ‖g (v n) - g (u n)‖ := by
+  exact bisectFailingIncrements g (fun l r => C * (r - l))
+    (fun _ _ _ => p091_l28 g C) ordered failure
 
 -- PDF 91:40–45. Split each interval at z. At least one endpoint
 -- still violates the estimate with z as the other endpoint.

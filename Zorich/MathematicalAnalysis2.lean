@@ -227,3 +227,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SuccessiveIncrements
 import Zorich.MathematicalAnalysis2.Chapter10.PartialRemainder
 import Zorich.MathematicalAnalysis2.Chapter10.SufficientDifferentiability
 import Zorich.MathematicalAnalysis2.Chapter10.ContinuousPartialsCriterion
+import Zorich.MathematicalAnalysis2.Chapter10.CurveIncrementComparison

@@ -2459,3 +2459,17 @@ Conversely, apply Theorem 2 at every point of the open set.
 Uniqueness on each partial mapping identifies the given fields
 with the partial derivative mappings of Example 2. That example
 then gives continuity of the total derivative.
+
+PDF 96:25–30. Supplied proof. Use the velocity vector for the
+derivative of a curve in a normed space. The bisection argument
+of PDF 91:37–40 only requires bounds on adjacent intervals to
+combine. Factor out that step and recover the original result
+with the constant multiple of the parameter difference.
+
+For this exercise use the increment of g(t) + εt on [ε,1−ε].
+At each point the strict comparison of derivatives gives a
+comparison of nearby slopes. A sequence of nested failing
+intervals would eventually have both endpoints near the common
+limiting point. The slope bound on each side of that point then
+contradicts failure. Finally let ε decrease to zero and use
+continuity at both endpoints.
