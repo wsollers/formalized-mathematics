@@ -64,4 +64,26 @@ theorem exercise_A_1_2 {X : Type*} [MetricSpace X] {φ : ℝ≥0 → ℝ}
       _ ≤ φ (nndist x y) + φ (nndist y z) := subadditive _ _
 abbrev TransformDistance := @exercise_A_1_2 -- 235:25-29
 
+/-- Supplied solution of Exercise A.1.3(a). Nonnegativity forces
+both summands to vanish if their sum does. For the triangle law,
+add the factor inequalities and regroup by the two legs. -/
+theorem exercise_A_1_3_a (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
+    MetricConditions (fun p q : X × Y => dist p.1 q.1 + dist p.2 q.2) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro p q
+    exact add_nonneg dist_nonneg dist_nonneg
+  · intro p q
+    rw [add_eq_zero_iff_of_nonneg dist_nonneg dist_nonneg, dist_eq_zero, dist_eq_zero,
+      Prod.ext_iff]
+  · intro p q
+    exact congrArg₂ (· + ·) (dist_comm p.1 q.1) (dist_comm p.2 q.2)
+  · intro p q r
+    calc
+      dist p.1 r.1 + dist p.2 r.2
+          ≤ (dist p.1 q.1 + dist q.1 r.1) + (dist p.2 q.2 + dist q.2 r.2) :=
+        add_le_add (dist_triangle _ _ _) (dist_triangle _ _ _)
+      _ = (dist p.1 q.1 + dist p.2 q.2) + (dist q.1 r.1 + dist q.2 r.2) :=
+        add_add_add_comm _ _ _ _
+abbrev AddFactorDistances := @exercise_A_1_3_a -- 235:30-34
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
