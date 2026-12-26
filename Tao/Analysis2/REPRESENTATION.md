@@ -1767,6 +1767,12 @@ quotient of sine with cos(t) at some a < t < b. This gives strict
 increase on (−c,c). Comparing with sin(0) = 0 gives positivity on
 (0,c).
 
+Now suppose x > 0 and sine has no zero in (0,x]. Choose y
+between zero and min(c,x). Then sin(y) > 0, so sin(x) ≤ 0
+would give a zero in [y,x] by the intermediate value theorem.
+Thus sin(x) > 0. This argument also applies below the first
+positive sine zero once its existence has been established.
+
 The proof of a positive sine zero integrates the cotangent derivative
 bound. The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s

@@ -67,4 +67,19 @@ theorem p103_l36 : ∃ c > 0, ∀ y ∈ Ioo (0 : ℝ) c, 0 < Real.sin y := by
 
 abbrev SinePositiveNearZero := p103_l36
 
+/-- Apply the intermediate value theorem between a small positive y
+and x. Only the interval (0,x] must be free of sine zeros. -/
+theorem p103_l37 {x : ℝ} (positive : 0 < x) (noRoot : ∀ t ∈ Ioc (0 : ℝ) x, Real.sin t ≠ 0) :
+    0 < Real.sin x := by
+  obtain ⟨c, radiusPositive, positiveNearZero⟩ := p103_l36
+  obtain ⟨y, aboveZero, small⟩ := exists_between (lt_min radiusPositive positive)
+  obtain ⟨belowRadius, belowX⟩ := lt_min_iff.mp small
+  have leftPositive := positiveNearZero y ⟨aboveZero, belowRadius⟩
+  by_contra! nonpositive
+  obtain ⟨t, between, root⟩ := intermediateValueOnSegment belowX.le p103_l16.1
+    (.inr ⟨nonpositive, leftPositive.le⟩)
+  exact noRoot t ⟨aboveZero.trans_le between.1, between.2⟩ root
+
+abbrev PositiveBeforeFirstSineZero := @p103_l37
+
 end Tao.Analysis2.Chapter04

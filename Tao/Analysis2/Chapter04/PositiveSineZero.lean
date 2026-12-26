@@ -12,17 +12,6 @@ noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter11
 
-theorem p103_l37 {x : ℝ} (hx : 0 < x) (hn : ∀ t ∈ Ioc (0:ℝ) x, Real.sin t ≠ 0) :
-    0 < Real.sin x := by
-  obtain ⟨c,hc,h⟩ := p103_l36
-  obtain ⟨y,hy,hy'⟩ := exists_between (lt_min hc hx)
-  by_contra! hneg
-  obtain ⟨z,hz,he⟩ := theorem_9_7_1 (lt_min_iff.mp hy').2 p103_l16.1.continuousOn
-    (.inr ⟨hneg,(h y ⟨hy,(lt_min_iff.mp hy').1⟩).le⟩)
-  exact hn z ⟨hy.trans_le hz.1,hz.2⟩ he
-
-abbrev PositiveBeforeFirstSineZero := @p103_l37
-
 def cotangent (x : ℝ) := Real.cos x / Real.sin x
 
 theorem p103_l41 {x : ℝ} (hn : Real.sin x ≠ 0) :

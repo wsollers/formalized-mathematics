@@ -620,6 +620,9 @@ The increase of sine near zero (`p103_l36`) now has an explicit
 proof on an open interval. Continuity of cosine keeps the
 derivative positive there, so the mean value theorem gives
 strict increase and hence positivity immediately to the right.
+To extend positivity up to any x with no sine zero in (0,x],
+`p103_l37` now applies the intermediate value theorem of §2.4
+between a sufficiently small positive argument and x.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The
