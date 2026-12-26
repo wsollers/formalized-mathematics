@@ -542,7 +542,9 @@ imply absolute convergence at x = 2, contradicting the harmonic
 block estimate in Exercise 4.1.2(b) (`theorem_4_5_6_e_radius`).
 At x = 2 the coefficients alternate, and their positive-degree
 magnitudes decrease to zero. The alternating test gives convergence
-before Abel’s theorem is applied (`p094_l23`).
+before Abel’s theorem is applied (`p094_l23`). Abel’s theorem at
+center 1 with radius 1 then gives the left limit of the logarithm
+at 2 as the endpoint sum (`p094_l28`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

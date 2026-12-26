@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.LogarithmPowerSeries
-import Tao.Analysis2.Chapter04.AbelTheorem
 import Tao.Analysis1.Chapter07.Alternating
 
 /-! Example 4.5.7, Exercise 4.5.6 (PDF 94–95). Use Abel's theorem
@@ -10,17 +9,6 @@ namespace Tao.Analysis2.Chapter04
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
-
-theorem p094_l28 {L : ℝ} (h : SumsTo logCoefficients L) :
-    Tendsto seriesLog (𝓝[Ioo (0:ℝ) 2] 2) (𝓝 L) := by
-  have hc : SumsTo (fun n => logCoefficients n * (1:ℝ)^n) L := by simpa using h
-  have ht := theorem_4_3_1_right (a := 1) zero_lt_one hc
-  rw [show centered 1 1 = Ioo (0:ℝ) 2 by norm_num [centered],show (1:ℝ)+1=2 by norm_num] at ht
-  apply ht.congr'
-  filter_upwards [self_mem_nhdsWithin] with x hx
-  exact sumOfConvergentTerms (theorem_4_5_6_e_series hx)
-
-abbrev AlternatingAbelLimit := @p094_l28
 
 theorem example_4_5_7 : SumsTo (fun n : ℕ => (-1:ℝ)^n / ((n:ℝ)+1)) (seriesLog 2) := by
   obtain ⟨L,hL⟩ := p094_l23

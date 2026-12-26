@@ -1,9 +1,11 @@
 import Tao.Analysis2.Chapter04.IntegratedGeometric
 import Tao.Analysis2.Chapter04.HarmonicEndpoints
+import Tao.Analysis2.Chapter04.AbelLimit
 
 /-! Theorem 4.5.6(e) and Exercise 4.5.5 (PDF 94–95).
 Determine the radius of the logarithm series centered at one.
-For Example 4.5.7 test the alternating series at the right endpoint. -/
+For Example 4.5.7 test the alternating series at the right endpoint
+and apply the right endpoint form of Abel’s theorem. -/
 
 namespace Tao.Analysis2.Chapter04
 
@@ -59,6 +61,24 @@ theorem p094_l23 : Chapter03.NumericalSeriesConverges logCoefficients := by
   simpa only [Finset.sum_neg_distrib] using limit.neg
 
 abbrev AlternatingLogConverges := p094_l23
+
+/-- At x = 2 the distance from the center is 1. Approach the endpoint
+through the open interval where the series represents the logarithm. -/
+theorem p094_l28 {L : ℝ} (sum : NumericalSeriesSumsTo logCoefficients L) :
+    Tendsto seriesLog (𝓝[Ioo (0 : ℝ) 2] 2) (𝓝 L) := by
+  have endpoint : NumericalSeriesSumsTo (fun n => logCoefficients n * (1 : ℝ)^n) L := by
+    simpa using sum
+  have limit := theorem_4_3_1_right (a := 1) zero_lt_one endpoint
+  have interval : centered 1 1 = Ioo (0 : ℝ) 2 := by norm_num [centered]
+  rw [interval, show (1 : ℝ) + 1 = 2 by norm_num] at limit
+  have expansion : EqOn (PowerSeriesSum 1 logCoefficients) seriesLog (Ioo 0 2) := by
+    intro x inside
+    exact sumOfConvergentTerms (theorem_4_5_6_e_series inside)
+  apply limit.congr'
+  filter_upwards [self_mem_nhdsWithin] with x inside
+  exact expansion inside
+
+abbrev AlternatingAbelLimit := @p094_l28
 
 end
 

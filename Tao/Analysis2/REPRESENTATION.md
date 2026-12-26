@@ -1561,7 +1561,12 @@ At x = 2 the signs alternate and the positive-degree magnitudes
 1/n decrease to zero. The test from Exercise 4.1.2(b) starts with
 a negative term. Negating each partial sum gives the signs of the
 logarithm coefficients, and restoring the constant term preserves
-convergence. Abel’s theorem then identifies the endpoint sum.
+convergence. Write L for the sum of the coefficients.
+Multiplying each coefficient by 1^n preserves this sum. The right
+endpoint form of Abel’s theorem with center 1 and radius 1 gives
+the limit L of the power series as x approaches 2 from (0,2).
+On this interval the power series equals log x, so the left limit
+of the logarithm at 2 is also L.
 
 For the growth result a unit-step ratio bound is iterated from an
 entire unit interval. This controls every sufficiently large real
