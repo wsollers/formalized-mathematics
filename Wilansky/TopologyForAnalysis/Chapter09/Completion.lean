@@ -62,10 +62,16 @@ theorem p194_l46 {f : M → N} {g : M → P} (first : MetricCompletion f)
     (agreesLeft.trans agreesRight.symm)) y
 abbrev MetricComparisonUnique := @p194_l46
 
+abbrev axisMetric := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+
 theorem example_9_2_1_axis :
-    letI := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+    letI := axisMetric
+    letI := axisMetric.toUniformSpace.toTopologicalSpace
     Completes (fun x : ℝ => (x, (0:ℝ))) ∧ ¬ T2Space (ℝ × ℝ) := by
-  letI := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+  letI := axisMetric
+  letI := axisMetric.toPseudoEMetricSpace
+  letI := axisMetric.toUniformSpace
+  letI := axisMetric.toUniformSpace.toTopologicalSpace
   have projection : Isometry (Prod.fst : ℝ × ℝ → ℝ) := fun _ _ => rfl
   have complete := projection.isUniformInducing.completeSpace_congr
     (show Function.Surjective (Prod.fst : ℝ × ℝ → ℝ) from fun x => ⟨(x,0), rfl⟩)
@@ -84,9 +90,11 @@ theorem example_9_2_1_identity [CompleteSpace X] : Completes (id : X → X) :=
 abbrev IdentityCompletesCompleteSpace := @example_9_2_1_identity
 
 theorem example_9_2_1_distinct :
-    letI := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+    letI := axisMetric.toUniformSpace.toTopologicalSpace
+    letI := axisMetric.toPseudoEMetricSpace
     ¬ Nonempty (ℝ × ℝ ≃ₜ ℝ) ∧ ¬ Nonempty (ℝ × ℝ ≃ᵢ ℝ) := by
-  letI := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+  letI := axisMetric.toUniformSpace.toTopologicalSpace
+  letI := axisMetric.toPseudoEMetricSpace
   have impossible (change : ℝ × ℝ ≃ₜ ℝ) := example_9_2_1_axis.2 change.isEmbedding.t2Space
   exact ⟨fun ⟨change⟩ => impossible change, fun ⟨change⟩ => impossible change.toHomeomorph⟩
 abbrev SemimetricCompletionsNeedNotBeHomeomorphic := example_9_2_1_distinct
@@ -121,8 +129,8 @@ theorem problem_9_1_208_corrected :
     TopologicalSpace.IsCompletelyMetrizableSpace M ↔ Chapter08.CechComplete M := by
   constructor
   · intro complete
-    letI := TopologicalSpace.upgradeIsCompletelyMetrizable M
-    exact problem_9_1_208_forward
+    exact @problem_9_1_208_forward M (TopologicalSpace.completelyMetrizableMetric M)
+      (TopologicalSpace.complete_completelyMetrizableMetric M)
   rintro ⟨K, top, compact, separated, e, embedded, delta⟩
   let includePoint : M → Completion M := (↑)
   have faithful : IsEmbedding includePoint := Completion.coe_isometry.isEmbedding
@@ -185,7 +193,8 @@ abbrev CompatibleCompleteMetricExactlyCechComplete := @problem_9_1_208_corrected
 
 theorem problem_9_2_101_local (locality : LocallyComplete M) :
     TopologicalSpace.IsCompletelyMetrizableSpace M := by
-  have opened := problem_9_1_116 Completion.denseRange_coe
+  have opened := problem_9_1_116
+    (show Dense (range ((↑) : M → Completion M)) from Completion.denseRange_coe)
     (localIsometricImage Completion.coe_isometry Completion.coe_isometry.injective locality)
   haveI := problem_9_1_203 opened
   haveI : TopologicallyComplete M :=
@@ -208,7 +217,10 @@ theorem problem_9_2_102_open {f : X → Y} (completion : Completes f)
   intro x U near
   obtain ⟨V, around, smaller, completeV⟩ := localRange (change x) _
     (change.toHomeomorph.isOpenMap.image_mem_nhds near)
-  refine ⟨_, change.symm.toHomeomorph.isOpenMap.image_mem_nhds around, ?_,
+  have nearImage : change.symm '' V ∈ 𝓝 (change.symm (change x)) :=
+    change.symm.toHomeomorph.isOpenMap.image_mem_nhds around
+  rw [change.symm_apply_apply] at nearImage
+  refine ⟨_, nearImage, ?_,
     (isComplete_image_iff change.symm.isometry.isUniformInducing).mpr completeV⟩
   rintro _ ⟨v, member, rfl⟩
   obtain ⟨u, belongs, rfl⟩ := smaller member
@@ -223,10 +235,12 @@ theorem problem_9_2_102_metric {f : M → N} (completion : MetricCompletion f) :
 abbrev LocallyCompleteExactlyOpenInMetricCompletion := @problem_9_2_102_metric
 
 theorem problem_9_2_102_counterexample :
-    letI := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+    letI := axisMetric
+    letI := axisMetric.toUniformSpace.toTopologicalSpace
     LocallyComplete ℝ ∧ Completes (fun x : ℝ => (x, (0:ℝ))) ∧
       ¬ IsOpen (range (fun x : ℝ => (x, (0:ℝ)))) := by
-  letI := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+  letI := axisMetric
+  letI := axisMetric.toUniformSpace.toTopologicalSpace
   refine ⟨problem_9_1_115_complete, example_9_2_1_axis.1, fun opened => ?_⟩
   obtain ⟨r, positive, inside⟩ := Metric.isOpen_iff.mp opened _ (mem_range_self 0)
   obtain ⟨_, equal⟩ := inside (show ((0,1) : ℝ × ℝ) ∈ Metric.ball (0,0) r from

@@ -64,9 +64,11 @@ theorem lemma_8_6_1 (z : Upsilon X) :
   intro J small
   rcases J.eq_empty_or_nonempty with empty | inhabited
   · have original := etaDense z.val
-    obtain ⟨_,_,x,rfl⟩ := mem_closure_iff_nhds.mp original univ univ_mem
+    obtain ⟨_,_,x,rfl⟩ := mem_closure_iff_nhds.mp original univ Filter.univ_mem
     exact ⟨x,by simp [empty]⟩
-  obtain ⟨list,onto⟩ := inhabited.countable_iff_exists_surjective.mp small
+  haveI : Countable ↥J := small.to_subtype
+  haveI : Nonempty ↥J := inhabited.to_subtype
+  obtain ⟨list,onto⟩ := exists_surjective_nat ↥J
   choose f test fiber using fun n => (list n).val.property
   choose F agrees using fun n => upsilonExtends (f n)
   have zero (n : ℕ) : F n z = 0 :=
@@ -136,7 +138,8 @@ theorem problem_8_6_117_filter : ¬ Chapter03.IsProperFilter (ZeroFamily (upsilo
   intro proper
   have root : ({0} : Set ℝ) ∈ ZeroFamily (upsilonMap (0 : ℝ)) :=
     ⟨ContinuousMap.id ℝ,testAtOriginal _ _,rfl⟩
-  obtain ⟨f,_,fiber⟩ := proper.2.2.2 _ root (Iio 1) (singleton_subset_iff.mpr zero_lt_one)
+  obtain ⟨f,_,fiber⟩ := proper.2.2.2 _ root (Iio 1)
+    (singleton_subset_iff.mpr (show (0 : ℝ) < 1 from zero_lt_one))
   have closed : IsClosed (Iio (1 : ℝ)) := fiber.symm ▸ isClosed_eq f.continuous continuous_const
   have member : (1 : ℝ) ∈ closure (Iio (1 : ℝ)) := by rw [closure_Iio]; exact le_rfl
   exact lt_irrefl (1 : ℝ) (closed.closure_subset member)
@@ -146,7 +149,7 @@ theorem problem_8_6_117 {z : Upsilon X} {n : ℕ} (f : Fin n → C(X,ℝ)) (h : 
     (zero : h ∈ VanishingTests z) (cover : ∀ x, h x = 0 → ∃ i, f i x = 0) :
     ∃ i, f i ∈ VanishingTests z := by
   obtain ⟨H,agrees⟩ := upsilonExtends h
-  choose F matches using fun i => upsilonExtends (f i)
+  choose F extendsF using fun i => upsilonExtends (f i)
   let detector : C(↥(Upsilon X),ℝ) :=
     ⟨fun y => |H y| + ∑ i, |F i y - F i z|,
       H.continuous.abs.add (continuous_finsetSum _ fun i _ => ((F i).continuous.sub continuous_const).abs)⟩
@@ -161,8 +164,8 @@ theorem problem_8_6_117 {z : Upsilon X} {n : ℕ} (f : Fin n → C(X,ℝ)) (h : 
     (fun j _ => abs_nonneg _) (Finset.mem_univ i)
   have equality : F i (upsilonMap x) = F i z :=
     sub_eq_zero.mp (abs_eq_zero.mp (by linarith [abs_nonneg (F i (upsilonMap x) - F i z)]))
-  exact ⟨i,(extensionValue _ _ (matches i) z).trans
-    (congrArg _ (equality.symm.trans ((congrFun (matches i) x).trans sign)))⟩
+  exact ⟨i,(extensionValue _ _ (extendsF i) z).trans
+    (congrArg _ (equality.symm.trans ((congrFun (extendsF i) x).trans sign)))⟩
 abbrev FiniteZeroCoverSelectsVanishingTest := @problem_8_6_117
 
 end Wilansky.TopologyForAnalysis.Chapter08

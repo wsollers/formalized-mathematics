@@ -43,7 +43,8 @@ def sparseGroup : AddSubgroup RowCube where
   neg_mem' := by
     intro f small
     change {i | f i ≠ 0}.Countable at small
-    exact small.mono fun i changed zero => changed (by simp [zero])
+    change {i | (-f) i ≠ 0}.Countable
+    simpa only [Pi.neg_apply,ne_eq,neg_eq_zero] using small
 
 def boundedRows : AddSubgroup RowCube where
   carrier := {f | ∃ cutoff : ℕ, ∀ n ≥ cutoff, {r | f (n,r) ≠ 0}.Countable}
@@ -59,13 +60,15 @@ def boundedRows : AddSubgroup RowCube where
     exact changed (by simp [absent.1,absent.2])
   neg_mem' := by
     rintro f ⟨cutoff,small⟩
-    exact ⟨cutoff,fun n late => (small n late).mono fun r changed zero =>
-      changed (by simp [zero])⟩
+    refine ⟨cutoff,fun n late => ?_⟩
+    simpa only [Pi.neg_apply,ne_eq,neg_eq_zero] using small n late
 
 private theorem sparseIncluded : sparseGroup ≤ boundedRows := by
   intro f small
   change {i | f i ≠ 0}.Countable at small
-  exact ⟨0,fun n _ => (small.image Prod.snd).mono fun r hit => ⟨(n,r),hit,rfl⟩⟩
+  refine ⟨0,fun n _ => ?_⟩
+  apply (small.image Prod.snd).mono
+  exact fun r hit => ⟨(n,r),hit,rfl⟩
 
 private theorem sparseDense : Dense (sparseGroup : Set RowCube) := by
   classical

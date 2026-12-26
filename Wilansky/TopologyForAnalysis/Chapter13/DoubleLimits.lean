@@ -30,7 +30,7 @@ variable [TopologicalSpace X] [TopologicalSpace Y] [T2Space Y]
 theorem p315_l25 {family : ℕ → X → Y} {g : X → Y} {x : X} {b : Y}
     (cluster : MapClusterPt g atTop family)
     (limit : Tendsto (fun n => family n x) atTop (𝓝 b)) : g x = b :=
-  uniqueCluster (cluster.tendsto_comp (continuous_apply x).continuousAt) limit
+  uniqueCluster (cluster.tendsto_comp ((continuous_apply x).tendsto g)) limit
 abbrev ColumnLimitAtFunctionCluster := @p315_l25 -- 315:19-30 | A cluster function has the prescribed column values wherever the column limits exist.
 theorem p315_l34 {x : ℕ → X} {z : X} {f : X → Y} {b : Y}
     (cluster : MapClusterPt z atTop x) (regular : Continuous f)
@@ -81,7 +81,7 @@ private lemma diagonalChoice (adherent : h ∈ closure A) {x : X} {U : Set Y}
       have regular : Continuous g.val := (continuous_apply g).comp
         (show Continuous (fun z => fun k : A => k.val z) from continuous_induced_dom)
       exact regular.continuousAt (Metric.ball_mem_nhds _ positive)
-    have often : ∃ᶠ z in 𝓝 x, h z ∉ U := by simpa [Frequently] using failure
+    have often : ∃ᶠ z in 𝓝 x, h z ∉ U := not_eventually.mp failure
     obtain ⟨y,outside,controlled⟩ := (often.and_eventually common).exists
     exact ⟨(⟨f,member⟩,y),outside,close x (Or.inl rfl),
       fun z hz => close z (Or.inr hz),controlled⟩
@@ -124,6 +124,7 @@ abbrev DiagonalFailureProducesTwoLimits := @p314_l52 -- 314:21-315:13 | Alternat
 variable [CompactSpace Y]
 lemma weakContinuity (interchange : Commutes A) (adherent : h ∈ closure A) :
     Continuous[weakBy A,_] h := by
+  letI := weakBy A
   apply continuous_def.mpr
   intro U opened
   apply isOpen_iff_mem_nhds.mpr
@@ -145,8 +146,8 @@ theorem lemma_13_4_4 [CompactSpace X] (compact : IsCountablyCompact S)
 abbrev PointClosureContinuousForWeakSource := @lemma_13_4_4 -- 314:17-315:58 | Every pointwise closure member is continuous for the topology induced by the original subfamily. | =WeakContinuityWithCountablyCompactSource
 theorem problem_13_4_111 (members : A ⊆ PointwiseMaps X Y) (interchange : Commutes A) :
     closure A ⊆ PointwiseMaps X Y :=
-  fun _ adherent => (weakContinuity interchange adherent).comp
-    (continuous_id_of_le (weakBy_le members))
+  fun h adherent => @Continuous.comp X X Y _ (weakBy A) _ id h
+    (weakContinuity interchange adherent) (continuous_id_of_le (weakBy_le members))
 abbrev InterchangeEnsuresContinuousClosure := @problem_13_4_111 -- 318:36-40 | Commuting iterated limits force the pointwise closure to consist of continuous functions.
 
 def relativeHull (A : Set (X → Y)) := closure A ∩ PointwiseMaps X Y

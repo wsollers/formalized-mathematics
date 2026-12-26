@@ -34,7 +34,8 @@ private theorem countableDependence (test : C(puncture,unitInterval)) (x : punct
     obtain ⟨V,around,inside⟩ := near
     obtain ⟨S,few,forces⟩ := p119_l36 around
     refine ⟨S,few,fun i outside => inside (forces (mark i x).val fun j member => ?_)⟩
-    exact if_neg (fun same => outside (same ▸ member))
+    have different : j ≠ i := fun same => outside (same ▸ member)
+    exact if_neg different
   choose used finite stable using support
   haveI := small.to_subtype
   refine ⟨⋃ U, used U,countable_iUnion (fun U => (finite U).countable),fun i outside => ?_⟩

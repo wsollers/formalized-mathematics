@@ -61,20 +61,21 @@ theorem example_13_3_3_point : Tendsto tent atTop (𝓝 (fun _ => 0)) := by
   rcases le_or_gt x 0 with nonpositive | positive
   · exact Eventually.of_forall fun n => by
       have bound := mul_nonpos_of_nonneg_of_nonpos (show 0 ≤ (n+1 : ℝ) by positivity) nonpositive
-      unfold tent
-      rw [abs_of_nonpos (by linarith),max_eq_left (by linarith)]
+      change (0 : ℝ) = tent n x
+      rw [tent,abs_of_nonpos (by linarith),max_eq_left (by linarith)]
   filter_upwards [(tendsto_natCast_atTop_atTop (R := ℝ)).eventually
     (eventually_ge_atTop (2 / x))] with n large
   have bound := (div_le_iff₀ positive).mp large
-  unfold tent
-  rw [abs_of_nonneg (by linarith),max_eq_left (by linarith)]
+  change (0 : ℝ) = tent n x
+  rw [tent,abs_of_nonneg (by linarith),max_eq_left (by linarith)]
 abbrev NarrowTentPointLimit := example_13_3_3_point -- 309:45 | Fixed arguments eventually avoid the shrinking supports or stay at the zero endpoint.
 theorem example_13_3_3_moving :
     ∃ u : ℕ → ℝ, Tendsto u atTop (𝓝 0) ∧ ¬ Tendsto (fun n => tent n (u n)) atTop (𝓝 0) := by
   refine ⟨_,tendsto_one_div_add_atTop_nhds_zero_nat,fun limit => ?_⟩
   have one : ∀ n : ℕ, tent n (1 / (n+1 : ℝ)) = 1 := by
     intro n
-    simp [tent,mul_one_div_cancel (by positivity : (n:ℝ)+1 ≠ 0)]
+    rw [tent,mul_one_div_cancel (by positivity : (n:ℝ)+1 ≠ 0)]
+    simp
   exact one_ne_zero (tendsto_nhds_unique (tendsto_const_nhds.congr
     (fun n => (one n).symm)) limit)
 abbrev NarrowTentMovingFailure := example_13_3_3_moving -- 309:45-46 | Following the peak preserves height one while the argument tends to zero.
@@ -93,7 +94,7 @@ abbrev NarrowTentsNotEquicontinuous := example_13_3_3_failure -- 309:45-46 | The
 theorem example_13_3_4_point : Tendsto shrinkingLine atTop (𝓝 (fun _ => 0)) := by
   apply tendsto_pi_nhds.mpr
   intro x
-  simpa [shrinkingLine,mul_one_div] using (tendsto_const_nhds (x := x)).mul
+  simpa [shrinkingLine,div_eq_mul_inv] using (tendsto_const_nhds (x := x)).mul
     tendsto_one_div_add_atTop_nhds_zero_nat
 abbrev ShrinkingLinesPointLimit := example_13_3_4_point -- 310:3-5 | The divided identity tends pointwise to zero.
 theorem example_13_3_4_compact {K : Set ℝ} (compact : IsCompact K) :
@@ -143,6 +144,7 @@ theorem problem_13_3_5_corrected {X Y F : Type*} [TopologicalSpace X] [UniformSp
     obtain ⟨W,small,square⟩ := comp_mem_uniformity_sets entourage
     have control := theorem_13_2_1.mp (show Tendsto id (𝓝 f)
       (@nhds _ (TestTopology read tests) f) from tendsto_id) S member W small
+    rw [mem_map]
     filter_upwards [prod_mem_nhds control (inter_mem nearS
       ((members f).continuousAt (x := x) (UniformSpace.ball_mem_nhds _ small)))] with p hit
     exact inside (square ⟨read f p.2,hit.2.2,hit.1 p.2 hit.2.1⟩)

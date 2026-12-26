@@ -14,13 +14,13 @@ theorem problem_13_4_103 (compact : IsCountablyCompact S) (members : S ⊆ Point
   intro x adherent U near
   by_contra failure
   obtain ⟨indices,increasing,outside⟩ := extraction_of_frequently_atTop
-    (show ∃ᶠ n in atTop, family n x ∉ U by simpa [Frequently] using failure)
+    (show ∃ᶠ n in atTop, family n x ∉ U from not_eventually.mp failure)
   obtain ⟨g,member,cluster⟩ := compact.seq_clusterPt (family ∘ indices)
     (Eventually.of_forall fun n => inside _)
   have agree : EqOn g f B := fun y hy =>
     p315_l25 cluster ((converges y hy).comp increasing.tendsto_atTop)
   have same := agree.closure (members member) (members target) adherent
-  have often := (cluster.tendsto_comp (continuous_apply x).continuousAt).frequently
+  have often := (cluster.tendsto_comp ((continuous_apply x).tendsto g)).frequently
     (show ∀ᶠ y in 𝓝 (g x), y ∈ U from same.symm ▸ near)
   obtain ⟨n,hit⟩ := often.exists
   exact outside n hit

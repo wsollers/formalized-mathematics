@@ -123,10 +123,12 @@ theorem p252_l03 [UniformSpace X] :
 abbrev CompletionByClosedProductImage := @p252_l03 -- 252:3-7 denseRange_inclusion_iff
 
 theorem p253_l18 :
-    letI := PseudoMetricSpace.induced (Prod.fst : ℝ × ℝ → ℝ) inferInstance
+    letI := Chapter09.axisMetric.toUniformSpace
+    letI := Chapter09.axisMetric.toUniformSpace.toTopologicalSpace
     UniformCompletion (fun x : ℝ => (x,(0:ℝ))) ∧ UniformCompletion (id : ℝ → ℝ) ∧
       ¬ Nonempty (ℝ × ℝ ≃ₜ ℝ) :=
-  ⟨p251_l45 Chapter09.example_9_2_1_axis.1,p251_l45 Chapter09.example_9_2_1_identity,
+  ⟨@p251_l45 ℝ (ℝ × ℝ) inferInstance Chapter09.axisMetric _ Chapter09.example_9_2_1_axis.1,
+    p251_l45 Chapter09.example_9_2_1_identity,
     Chapter09.example_9_2_1_distinct.1⟩
 abbrev NonseparatedCompletionsCanDiffer := p253_l18 -- 253:16-18
 

@@ -95,7 +95,7 @@ theorem problem_8_3_207_absolute [CompactSpace X] [T2Space X] {S : Set X}
   have contained := @subset_closure X (SimpleExtension original S) U
   rw [denseOpenClosure dense (opened U member)] at contained ⊢
   exact closure_minimal contained isClosed_closure
-    (cluster.mem_closure_of_mem (show U ∈ BaseFilter base from ⟨U,member,Subset.rfl⟩))
+    (cluster.mem_closure_of_mem U ⟨U,member,Subset.rfl⟩)
 abbrev DenseSimpleExtensionAbsolutelyClosed := @problem_8_3_207_absolute
 
 theorem problem_8_3_207_noncompact [Nonempty X] [T2Space X] {S : Set X}

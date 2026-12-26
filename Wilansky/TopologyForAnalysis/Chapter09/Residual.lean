@@ -45,6 +45,7 @@ abbrev CechCompleteSpacesBaire := @problem_9_3_120
 
 theorem problem_9_3_122 [LocallyCompactSpace X] [T2Space X] :
     ResidualSet (range (eta (X := X))) ∧ IsNowhereDense (range (eta (X := X)))ᶜ := by
+  haveI : T35Space X := ⟨inferInstance,p157_l11.2⟩
   have opened := theorem_8_4_1 (p172_l10 (X := X))
   exact ⟨residual_of_dense_open opened etaDense,
     (isClosed_isNowhereDense_iff_compl.mpr (by rw [compl_compl]; exact ⟨opened, etaDense⟩)).2⟩
@@ -54,9 +55,9 @@ theorem problem_9_3_123_irrationals :
     ResidualSet (range (eta (X := ↥((range ((↑) : ℚ → ℝ))ᶜ : Set ℝ)))) := by
   let J := (range ((↑) : ℚ → ℝ))ᶜ
   haveI : TopologicallyComplete J := problem_9_1_205
-  letI := upgradeIsCompletelyPseudoMetrizable (↥J)
   apply problem_9_3_10 etaDense
-  apply completeImageDelta etaEmbedding
+  apply @completeImageDelta ↥J (Beta ↥J) (completelyPseudoMetrizableMetric ↥J)
+    (complete_completelyPseudoMetrizableMetric ↥J) _ _ eta etaEmbedding
   rw [etaDense.closure_range]
   exact isOpen_univ.isGδ
 abbrev IrrationalsResidualInBeta := problem_9_3_123_irrationals
@@ -113,12 +114,15 @@ theorem problem_9_3_115 : ¬ @IsSigmaCompact ℝ RightHalfOpenTopology univ := b
   rintro ⟨K, compact, cover⟩
   have small (n : ℕ) : IsNowhereDense (K n) := by
     have ordinary : IsCompact (K n) := by
-      simpa using (compact n).image (continuous_id_of_le p044_l13.le)
+      simpa only [Set.image_id] using
+        @IsCompact.image ℝ ℝ RightHalfOpenTopology inferInstance (K n) id (compact n)
+          (continuous_id_of_le p044_l13.le)
     rw [ordinary.isClosed.isNowhereDense_iff]
     apply eq_empty_iff_forall_notMem.mpr
     intro x inside
     exact (eq_empty_iff_forall_notMem.mp (problem_5_4_205_b (compact n)) x)
-      (interior_maximal interior_subset (p044_l13.le _ isOpen_interior) inside)
+      (@interior_maximal ℝ RightHalfOpenTopology _ _
+        (show interior (K n) ⊆ K n from interior_subset) (p044_l13.le _ isOpen_interior) inside)
   have negligible := isMeagre_iUnion fun n => (small n).isMeagre
   rw [cover] at negligible
   exact not_isMeagre_of_isOpen isOpen_univ univ_nonempty negligible

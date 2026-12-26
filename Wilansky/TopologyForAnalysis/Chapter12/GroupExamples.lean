@@ -95,11 +95,12 @@ abbrev CompactConnectedRealAdditiveTopologyWithoutSeparation := problem_12_1_207
 section Inversion
 variable {G : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G] [T2Space G]
 theorem problem_12_1_106 : Chapter06.ClosedGraph (Inv.inv : G → G) := by
-  have closed := isClosed_eq (continuous_fst.mul continuous_snd :
-    Continuous (fun p : G × G => p.1*p.2)) (continuous_const (y := (1 : G)))
-  convert closed using 1
-  ext p
-  exact eq_inv_iff_mul_eq_one.trans mul_eq_one_comm
+  have graph : Chapter06.Graph (Inv.inv : G → G) = {p : G × G | p.1*p.2 = 1} := by
+    ext p
+    change p.2 = p.1⁻¹ ↔ p.1*p.2 = 1
+    exact eq_inv_iff_mul_eq_one.trans mul_eq_one_comm
+  rw [Chapter06.ClosedGraph,Chapter06.p135_l45,graph]
+  exact isClosed_eq (continuous_fst.mul continuous_snd) continuous_const
 abbrev InverseGraphClosedWithoutContinuousInversion := @problem_12_1_106 -- 269:63-65
 theorem problem_12_1_109 [CompactSpace G] : IsTopologicalGroup G :=
   { continuous_inv := Chapter07.problem_7_1_108 problem_12_1_106 }
@@ -133,11 +134,8 @@ theorem problem_12_1_107_b :
   have impossible : 0 ≤ -(b/2) := (inside ⟨by linarith,by linarith⟩).1
   linarith
 abbrev RightHalfOpenNegationHasOnlyClosedGraph := problem_12_1_107_b -- 269:66-68
-theorem problem_12_1_108 : ¬ @IsCompact ℝ RightHalfOpenTopology (Ico 0 1) := by
-  intro compact
-  have empty := Chapter05.problem_5_4_205_b compact
-  rw [(p044_l09 0 1).2.interior_eq] at empty
-  exact (nonempty_Ico.mpr zero_lt_one).ne_empty empty
+theorem problem_12_1_108 : ¬ @IsCompact ℝ RightHalfOpenTopology (Ico 0 1) :=
+  (Chapter05.problem_5_4_205_hint zero_lt_one).2
 abbrev RightHalfOpenUnitIntervalNotCompact := problem_12_1_108 -- 269:69-72
 theorem problem_12_1_110 (G : Type*) [Group G] :
     @IsTopologicalGroup G .cofinite _ ↔ Finite G := by
@@ -180,11 +178,17 @@ abbrev DenseGDeltaSubgroupOfBaireGroupIsWhole := @problem_12_1_116 -- 270:36-39
 theorem problem_12_2_127 [LocallyCompactSpace G] : @CompleteSpace G (LeftStructure G) := by
   apply problem_12_2_3.mpr
   letI := RightStructure G
+  haveI : IsRightUniformGroup G := ⟨inferInstance,rfl⟩
   exact IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
 abbrev LocallyCompactImpliesLeftComplete := @problem_12_2_127 -- 280:51-53 IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
 theorem problem_12_2_128 [T2Space G] (S : Subgroup G) [LocallyCompactSpace S] :
     IsClosed (S : Set G) := by
   letI := RightStructure G
+  haveI : IsRightUniformGroup S := by
+    refine ⟨inferInstance,?_⟩
+    change comap (Prod.map S.subtype S.subtype) (comap (fun p : G × G => p.2*p.1⁻¹) (𝓝 1)) =
+      comap (fun p : S × S => p.2*p.1⁻¹) (𝓝 1)
+    rw [IsEmbedding.subtypeVal.isInducing.nhds_eq_comap (1 : S),comap_comap,comap_comap] <;> rfl
   haveI : CompleteSpace S := IsRightUniformGroup.completeSpace_of_weaklyLocallyCompactSpace
   exact (completeSpace_coe_iff_isComplete.mp ‹CompleteSpace S›).isClosed
 abbrev LocallyCompactSubgroupClosed := @problem_12_2_128 -- 280:54-55
@@ -201,7 +205,9 @@ theorem problem_12_1_117 {G : Type*} [Group G] [PseudoMetricSpace G] [CompleteSp
     rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image]
     exact closure_mono (show (S : Set G) ⊆ Subtype.val '' (restricted : Set C) from
       fun y member => ⟨⟨y,S.le_topologicalClosure member⟩,member,rfl⟩) x.property
-  have same := problem_12_1_116 restricted dense (delta.preimage continuous_subtype_val)
+  have trace : IsGδ ((Subtype.val : C → G) ⁻¹' (S : Set G)) :=
+    delta.preimage (continuous_subtype_val (p := fun x => x ∈ C))
+  have same := problem_12_1_116 restricted dense trace
   exact closure_eq_iff_isClosed.mp (Subset.antisymm (fun x member =>
     show (⟨x,member⟩ : C) ∈ restricted by rw [same]; trivial) subset_closure)
 abbrev CompleteSemimetricGDeltaSubgroupClosed := @problem_12_1_117 -- 270:40-44
@@ -239,7 +245,8 @@ theorem problem_12_1_124 (f : ℚ →+ ℤ) : f = 0 := by
   by_contra different
   have lower := Int.natAbs_le_of_dvd_ne_zero (show (n : ℤ) ∣ f x from ⟨_,equality.symm⟩)
     (show f x ≠ 0 from different)
-  simp [n] at lower
+  rw [Int.natAbs_natCast] at lower
+  exact (Nat.lt_succ_self (f x).natAbs).not_ge lower
 abbrev RationalToIntegerMapsVanish := problem_12_1_124 -- 271:9-10
 
 end Wilansky.TopologyForAnalysis.Chapter12

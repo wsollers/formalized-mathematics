@@ -155,7 +155,7 @@ private theorem noExceptionalPoints (pointwise : ∀ x, ∃ n, D n x = 0) :
       have enlarged : IsPreconnected (insert p C) := joined.subset_closure
         (subset_insert ..) (insert_subset adherent subset_closure)
       exact outside (enlarged.subset_connectedComponentIn (mem_insert_of_mem _ here)
-        (insert_subset ⟨localPoint, bounded⟩ within) (mem_insert ..))
+        (insert_subset (show p ∈ V from ⟨localPoint, bounded⟩) within) (mem_insert ..))
     exact lowerOrder smooth openC joined adherent (flat ⟨localPoint, exceptional⟩) uniform here
   · exact flat ⟨member, good⟩
 
