@@ -4,6 +4,7 @@ import Mathlib.Topology.ContinuousMap.Bounded.Normed
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter08
 open Set Topology Chapter04
+open scoped BoundedContinuousFunction
 universe u v
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 

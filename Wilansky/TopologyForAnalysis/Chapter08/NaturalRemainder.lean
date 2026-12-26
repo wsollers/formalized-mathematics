@@ -145,6 +145,7 @@ theorem problem_8_3_124 :
     · intro compact
       have finite : A.Finite := by
         letI : TopologicalSpace (↥(AddedNaturalPoint z)) := ⊥
+        haveI : DiscreteTopology (↥(AddedNaturalPoint z)) := ⟨rfl⟩
         exact compact.finite_of_discrete
       exact finite.isCompact
 abbrev DistinctTopologiesWithSameCompactSets := problem_8_3_124
@@ -160,12 +161,14 @@ theorem problem_8_3_124_connected :
     have finite : A.Finite := by
       have discreteCompact := (same A).mp compact
       letI : TopologicalSpace (↥D) := ⊥
+      haveI : DiscreteTopology (↥D) := ⟨rfl⟩
       exact discreteCompact.finite_of_discrete
     have single := connected.isDiscrete_iff_subsingleton.mp finite.isDiscrete
     exact ⟨(same A).mp compact,@Set.Subsingleton.isPreconnected _ ⊥ _ single⟩
   · rintro ⟨compact,connected⟩
     have single : A.Subsingleton := by
       letI : TopologicalSpace (↥D) := ⊥
+      haveI : DiscreteTopology (↥D) := ⟨rfl⟩
       exact connected.subsingleton
     exact ⟨(same A).mpr compact,single.isPreconnected⟩
 abbrev DistinctTopologiesWithSameCompactConnectedSets := problem_8_3_124_connected

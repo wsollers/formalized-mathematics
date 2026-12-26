@@ -193,7 +193,8 @@ theorem problem_9_3_202_counterexample :
   refine ⟨Ioi 0, isOpen_Ioi, fun bounded => not_bddAbove_Ioi (0:ℝ) bounded.bddAbove, ?_⟩
   intro n nowhere
   have inside : Iio (0:ℝ) ⊆ {x : ℝ | ∀ k : ℕ, k > n → (k:ℝ)*x ∉ Ioi 0} :=
-    fun x negative k _ => not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (by positivity) negative.le)
+    fun x negative k _ => not_lt_of_ge
+      (mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg (α := ℝ) k) (mem_Iio.mp negative).le)
   have hit := interior_maximal (inside.trans subset_closure) isOpen_Iio
     (show (-1:ℝ) ∈ Iio 0 by norm_num)
   unfold IsNowhereDense at nowhere

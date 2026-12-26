@@ -97,10 +97,8 @@ theorem problem_12_2_207_a {s t : TopologicalSpace G} (first : @IsTopologicalGro
     change (@interior G a S).Nonempty
     rw [nonempty_iff_ne_empty]
     intro empty
-    rw [interior_eq_empty_iff_dense_compl] at empty
-    apply large.ne_empty
-    rw [interior_eq_empty_iff_dense_compl]
-    exact (agree Sᶜ).mp empty
+    exact large.ne_empty ((@interior_eq_empty_iff_dense_compl G b S).mpr
+      ((agree Sᶜ).mp ((@interior_eq_empty_iff_dense_compl G a S).mp empty)))
   exact le_antisymm (finer s t first second same)
     (finer t s second first (fun S => (same S).symm))
 abbrev DenseFamiliesDetermineGroupTopology := @problem_12_2_207_a -- 281:39-44

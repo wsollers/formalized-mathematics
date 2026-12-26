@@ -79,7 +79,12 @@ abbrev OpenDisjointRepresentativesDiscrete := @p213_l05
 theorem p213_l13_singletons : CountablyCompactSpace X ↔
     ∀ S : Set X, LocallyFinite (fun x : S => ({x.val} : Set X)) → S.Finite := by
   simp only [theorem_7_1_2_iii,p210_l26,example_10_2_2,Set.Infinite]
-  exact forall_congr' fun _ => by tauto
+  refine forall_congr' fun S => ⟨fun accumulates none => ?_, fun finite infinite => ?_⟩
+  · by_contra infinite
+    obtain ⟨x,hit⟩ := accumulates infinite
+    exact none x hit
+  · by_contra missing
+    exact infinite (finite fun x hit => missing ⟨x,hit⟩)
 abbrev CountablyCompactBySingletonFamilies := @p213_l13_singletons
 
 def finiteFamilyTest (condition : Set X → Prop) :=
@@ -92,7 +97,7 @@ theorem theorem_10_2_5_a : CountablyCompactSpace X ↔ finiteFamilyTest (fun _ :
   · intro compact collection _ finite apart
     by_contra infinite
     let nonempty := collection \ {∅}
-    have many : nonempty.Infinite := infinite.diff (finite_singleton _)
+    have many : nonempty.Infinite := Set.Infinite.sdiff infinite (finite_singleton _)
     choose point hit using fun U : nonempty => nonempty_iff_ne_empty.mpr
       (show U.val ≠ ∅ from U.property.2)
     have distinct : Function.Injective point := by
@@ -101,7 +106,8 @@ theorem theorem_10_2_5_a : CountablyCompactSpace X ↔ finiteFamilyTest (fun _ :
         disjoint_left.mp (apart U.property.1 V.property.1 different) (hit U) (same.symm ▸ hit V))
     haveI := many.to_subtype
     have localized := finite.comp_injective (g := fun U : nonempty =>
-      (⟨U.val,U.property.1⟩ : collection)) (fun _ _ equal => Subtype.ext (congrArg Subtype.val equal))
+      (⟨U.val,U.property.1⟩ : collection))
+      (fun _ _ equal => Subtype.ext (congrArg (fun V : collection => V.val) equal))
     have singles : LocallyFinite (fun U : nonempty => ({point U} : Set X)) :=
       localized.subset fun U => singleton_subset_iff.mpr (hit U)
     obtain ⟨x,accumulates⟩ := theorem_7_1_2_iii.mp compact _ (infinite_range_of_injective distinct)
@@ -206,10 +212,11 @@ theorem theorem_10_2_5_b [CompletelyRegularSpace X] :
     Pseudocompact X ↔ finiteFamilyTest (@IsOpen X _) := by
   refine ⟨fun bounded collection opened finite _ => ?_,p213_l15⟩
   by_contra infinite
-  let select := (infinite.diff (finite_singleton (∅ : Set X))).natEmbedding
+  have many := Set.Infinite.sdiff infinite (finite_singleton (∅ : Set X))
+  let select := Set.Infinite.natEmbedding _ many
   let sample := fun n => (⟨(select n).val,(select n).property.1⟩ : collection)
   have distinct : Function.Injective sample :=
-    fun _ _ same => select.injective (Subtype.ext (congrArg Subtype.val same))
+    fun _ _ same => select.injective (Subtype.ext (congrArg (fun V : collection => V.val) same))
   exact finiteOpenSequence bounded (finite.comp_injective distinct)
     (fun n => opened _ (sample n).property)
     (fun n => nonempty_iff_ne_empty.mpr (select n).property.2)

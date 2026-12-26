@@ -108,9 +108,11 @@ theorem problem_9_3_207_fan :
       rintro _ ⟨k, rfl⟩; exact interior_subset (all n le_rfl k))
     haveI : DiscreteTopology (↥(range (row n))) := by
       apply discreteTopology_iff_isOpen_singleton.mpr
-      rintro ⟨_, k, rfl⟩
-      simpa [Set.preimage, Subtype.ext_iff] using
-        (rowOpen n k).preimage (continuous_subtype_val (p := fun z => z ∈ range (row n)))
+      intro y
+      apply isOpenSingletonInSubspace y
+      obtain ⟨k,eq⟩ := y.property
+      rw [← eq]
+      exact rowOpen n k
     haveI := isCompact_iff_compactSpace.mp compactRow
     haveI : Finite (↥(range (row n))) := finite_univ_iff.mp
       (isCompact_iff_finite.mp isCompact_univ)

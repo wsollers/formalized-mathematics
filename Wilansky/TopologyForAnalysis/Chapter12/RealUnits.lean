@@ -14,7 +14,9 @@ abbrev NonzeroRealsHaveOneGroupUniformity := example_12_3_1 -- 283:28-38
 
 def p283_l32 : Subgroup ℝˣ where
   carrier := {x | 0 < x.val}
-  one_mem' := zero_lt_one
+  one_mem' := by
+    change (0 : ℝ) < (1 : ℝˣ).val
+    exact zero_lt_one
   mul_mem' := fun {x y} first second =>
     show 0 < x.val * y.val from mul_pos first second
   inv_mem' := fun {x} pos => by

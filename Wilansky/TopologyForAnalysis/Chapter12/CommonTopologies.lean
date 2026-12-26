@@ -23,7 +23,7 @@ theorem problem_12_3_201_universal
   · simpa [Function.comp_def] using quotient.continuous.comp
       ((continuous_const (y := (1 : G))).prodMk continuous_id)
   obtain ⟨⟨coinduced_eq⟩,_⟩ := quotient
-  rw [coinduced_eq]
+  refine coinduced_eq.le.trans ?_
   apply continuous_iff_coinduced_le.mp
   letI := t
   exact (regularFirst.comp continuous_fst).mul (regularSecond.comp continuous_snd)
@@ -106,25 +106,26 @@ theorem problem_12_3_203 :
       ¬ @IsTopologicalAddGroup (ℝ × ℝ) (s ⊔ t) _ := by
   let s : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (DiscreteLine × ℝ))
   let t : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (ℝ × DiscreteLine))
-  have regular : Continuous ordinary := continuous_of_discreteTopology
-  have usual : Continuous (id : ℝ → ℝ) := continuous_id
-  have left := regular.prodMap usual
-  have right := usual.prodMap regular
+  have discrete : (⊥ : TopologicalSpace ℝ) ≤ inferInstance := bot_le
+  have usual := le_refl (inferInstance : TopologicalSpace ℝ)
   refine ⟨s,t,inferInstanceAs (IsTopologicalAddGroup (DiscreteLine × ℝ)),
     inferInstanceAs (IsTopologicalAddGroup (ℝ × DiscreteLine)),
-    continuous_id_iff_le.mp left,continuous_id_iff_le.mp right,fun law => ?_⟩
+    TopologicalSpace.prod_mono discrete usual,TopologicalSpace.prod_mono usual discrete,fun law => ?_⟩
   let U := {p : ℝ × ℝ | p.1 ≠ p.2 ∨ p.1 = 0}
   have separate : @IsOpen (ℝ × ℝ) (s ⊔ t) U := isOpen_sup.mpr (openSlices ordinary)
-  have vertical : @Continuous ℝ (ℝ × ℝ) _ s (fun x => (0,x)) :=
-    (continuous_const (y := (0 : DiscreteLine))).prodMk usual
-  have horizontal : @Continuous ℝ (ℝ × ℝ) _ t (fun x => (x,0)) :=
-    usual.prodMk (continuous_const (y := (0 : DiscreteLine)))
+  have zero : Continuous (fun _ : ℝ => (0 : DiscreteLine)) := continuous_const
+  have v := zero.prodMk (continuous_id (X := ℝ))
+  have h := (continuous_id (X := ℝ)).prodMk zero
+  have vertical : @Continuous ℝ (ℝ × ℝ) _ s (fun x => (0,x)) := v
+  have horizontal : @Continuous ℝ (ℝ × ℝ) _ t (fun x => (x,0)) := h
   letI : TopologicalSpace (ℝ × ℝ) := s ⊔ t
   haveI : IsTopologicalAddGroup (ℝ × ℝ) := law
   have diagonal : @Continuous ℝ (ℝ × ℝ) _ (s ⊔ t) (fun x => (x,x)) := by
     have up := continuous_le_rng (show s ≤ s ⊔ t from le_sup_left) vertical
     have across := continuous_le_rng (show t ≤ s ⊔ t from le_sup_right) horizontal
-    simpa [Prod.mk_add_mk] using up.add across
+    have sum := up.add across
+    change @Continuous ℝ (ℝ × ℝ) _ (s ⊔ t) (fun x => (0,x) + (x,0)) at sum
+    simpa [Prod.mk_add_mk] using sum
   have singleton : IsOpen ({0} : Set ℝ) := by
     simpa [U,Set.preimage] using separate.preimage diagonal
   exact not_isOpen_singleton 0 singleton

@@ -15,7 +15,7 @@ abbrev AdditiveLineAndPlaneAreIsomorphic := problem_12_2_206_algebra -- 281:37-3
 
 theorem problem_12_2_206_topology : ¬ Nonempty (ℝ ≃ₜ ℝ × ℝ) := by
   rintro ⟨change⟩
-  let planeChart := (PiLp.homeomorph 2 (fun _ : Fin 2 => ℝ)).trans (Homeomorph.finTwoArrow ℝ)
+  let planeChart := (PiLp.homeomorph 2 (fun _ : Fin 2 => ℝ)).trans Homeomorph.finTwoArrow
   exact Chapter05.problem_5_2_8 ⟨change.trans planeChart.symm⟩
 abbrev NoTopologicalIsomorphismBetweenLineAndPlane := problem_12_2_206_topology -- 281:37-38
 

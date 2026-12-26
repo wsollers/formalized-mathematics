@@ -20,8 +20,9 @@ theorem problem_8_5_104 : ¬ CStarEmbedded (productMap (X := ℕ) (Y := ℕ)) :=
     obtain ⟨m,n,different,same,other⟩ := problem_8_3_122 outside
       (V := F ⁻¹' N) (F.continuous.continuousAt near)
     have hit (i j : ℕ) : F (eta i,eta j) = (if i = j then 1 else 0) := congrFun agrees (i,j)
-    exact ⟨by simpa only [mem_preimage,hit,if_pos rfl] using same,
-      by simpa only [mem_preimage,hit,if_neg different] using other⟩
+    rw [mem_preimage,hit,if_pos rfl] at same
+    rw [mem_preimage,hit,if_neg different] at other
+    exact ⟨same,other⟩
   by_cases zero : F (z,z) = 0
   · exact (traces _ (isOpen_compl_singleton.mem_nhds
       (show F (z,z) ∉ ({1} : Set ℝ) by simp [zero]))).1 rfl

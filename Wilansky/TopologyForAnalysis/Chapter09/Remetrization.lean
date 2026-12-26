@@ -154,13 +154,17 @@ theorem problem_9_2_203 :
   have equivalent : y ∈ range j ↔ y.val ∈ range e :=
     ⟨fun ⟨x, hit⟩ => ⟨x, congrArg Subtype.val hit⟩, fun ⟨x, hit⟩ => ⟨x, Subtype.ext hit⟩⟩
   rw [mem_compl_iff, equivalent]
-  simp only [mem_insert_iff, mem_singleton_iff, Subtype.ext_iff]
+  simp only [mem_insert_iff, mem_singleton_iff]
   constructor
-  · exact fun absent => y.property.resolve_left absent
-  · rintro (equal | equal | equal) member
-    · exact outsideA (equal ▸ member)
-    · exact outsideB (equal ▸ member)
-    · exact outsideC (equal ▸ member)
+  · intro absent
+    rcases y.property.resolve_left absent with ha | hb | hc
+    · exact .inl (Subtype.ext ha)
+    · exact .inr (.inl (Subtype.ext hb))
+    · exact .inr (.inr (Subtype.ext hc))
+  · rintro (rfl | rfl | rfl)
+    · exact outsideA
+    · exact outsideB
+    · exact outsideC
 abbrev LineAdmitsThreePointMetricHCompletion := problem_9_2_203
 
 end Wilansky.TopologyForAnalysis.Chapter09

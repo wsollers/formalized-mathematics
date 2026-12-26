@@ -12,15 +12,15 @@ theorem problem_8_6_202_two [CompactSpace K] [T2Space K] (j : ℝ → K)
       extendCompact (⟨j ∘ f,embedding.continuous.comp f.continuous⟩ : C(X,K)) z ∈ range j := by
   let D := insert z (range eta)
   have inside : range (eta (X := X)) ⊆ D := subset_insert _ _
-  let extend (f : C(X,ℝ)) := extendCompact
-    (⟨j ∘ f,embedding.continuous.comp f.continuous⟩ : C(X,K))
+  let test (f : C(X,ℝ)) : C(X,K) := ⟨j ∘ f,embedding.continuous.comp f.continuous⟩
+  let extend (f : C(X,ℝ)) := extendCompact (test f)
   constructor
   · intro finite f
     obtain ⟨F,agrees⟩ := (p180_l36 z f).mpr (finite f)
     have equality : extend f ∘ (Subtype.val : D → Beta X) = j ∘ F :=
       (liftDense inside etaDense).equalizer ((extend f).continuous.comp continuous_subtype_val)
         (embedding.continuous.comp F.continuous)
-        (funext fun x => (extendCompact_eta _ _).trans (congrArg j (congrFun agrees x).symm))
+        (funext fun x => (extendCompact_eta (test f) x).trans (congrArg j (congrFun agrees x).symm))
     exact ⟨F ⟨z,mem_insert _ _⟩,(congrFun equality ⟨z,mem_insert _ _⟩).symm⟩
   · intro allTests f
     apply (p180_l36 z f).mp
@@ -30,9 +30,10 @@ theorem problem_8_6_202_two [CompactSpace K] [T2Space K] (j : ℝ → K)
       rcases t with ⟨t,hit⟩
       rcases hit with rfl | ⟨x,rfl⟩
       · exact allTests f
-      · exact ⟨f x,(extendCompact_eta _ x).symm⟩
+      · exact ⟨f x,(extendCompact_eta (test f) x).symm⟩
     obtain ⟨F,agrees⟩ := liftThrough embedding restricted finite
-    exact ⟨F,funext fun x => embedding.injective ((agrees _).trans (extendCompact_eta _ x))⟩
+    exact ⟨F,funext fun x => embedding.injective
+      ((agrees ⟨eta x,inside (mem_range_self x)⟩).trans (extendCompact_eta (test f) x))⟩
 abbrev CompactRealTargetIndependentFiniteLocus := @problem_8_6_202_two
 
 theorem problem_8_6_202_extended (z : Beta X) :

@@ -24,21 +24,23 @@ theorem problem_9_3_106 :
   exact infty_notMem_range_coe ((show _ = (∞ : OnePoint ℕ) from same) ▸ member)
 abbrev CountableRegularRowsHaveInfinitelyManyPointsOfBothKinds := problem_9_3_106
 
-variable {X : Type*} [TopologicalSpace X] [T2Space X] [Countable X] {x : X}
+variable {X : Type*} [TopologicalSpace X]
 
-private theorem isolatedIn {U : Set X} (y : U) (opened : IsOpen {y.val}) : IsOpen {y} := by
+theorem isOpenSingletonInSubspace {U : Set X} (y : U) (opened : IsOpen {y.val}) : IsOpen {y} := by
   have trace : (Subtype.val : U → X) ⁻¹' {y.val} = {y} := by
     ext z
     exact Subtype.ext_iff.symm
   rw [← trace]
   exact opened.preimage continuous_subtype_val
 
+variable [T2Space X] [Countable X] {x : X}
+
 private theorem isolatedPart (others : ∀ y, y ≠ x → IsOpen {y}) {U : Set X} (away : x ∉ U) :
     DiscreteTopology U := by
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro y
   have different : y.val ≠ x := fun same => away (same ▸ y.property)
-  exact isolatedIn y (others _ different)
+  exact isOpenSingletonInSubspace y (others _ different)
 
 theorem problem_9_3_107 [CompactSpace X] (limit : ¬ IsOpen {x})
     (others : ∀ y, y ≠ x → IsOpen {y}) : Nonempty (X ≃ₜ OnePoint ℕ) := by
@@ -78,7 +80,7 @@ theorem problem_9_3_108 [LocallyCompactSpace X] (noncompact : ¬ CompactSpace X)
     simpa [p] using opened.isOpenMap_subtype_val _ isolated)
   have othersK (y : K) (different : y ≠ p) : IsOpen {y} := by
     have apart : y.val ≠ x := fun same => different (Subtype.ext same)
-    exact isolatedIn y (others _ apart)
+    exact isOpenSingletonInSubspace y (others _ apart)
   obtain ⟨seq⟩ := problem_9_3_107 limitK othersK
   haveI : DiscreteTopology (↥Kᶜ) := isolatedPart others (not_not.mpr member)
   have infinite : Kᶜ.Infinite := fun finite => noncompact (isCompact_univ_iff.mp (by

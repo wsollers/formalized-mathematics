@@ -7,7 +7,7 @@ import Wilansky.TopologyForAnalysis.Chapter06.SorgenfreyPlane
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter08
 open Set Topology TopologicalSpace Chapter02 Chapter04 Chapter05 Chapter06 Cardinal
-open scoped Cardinal
+open scoped Cardinal BoundedContinuousFunction
 universe u
 variable {X : Type u} [TopologicalSpace X]
 
@@ -46,8 +46,14 @@ theorem problem_8_5_7 [T1Space X] :
     have one : F y = 1 := by
       simpa [test,different.symm] using congrFun agrees (⟨y,by simp [D]⟩ : D)
     refine ⟨g,?_,?_,fun z => ⟨le_max_left _ _,max_le zero_le_one (min_le_left _ _)⟩⟩
-    · rintro _ rfl; change max 0 (min 1 (F x)) = 0; simp [zero]
-    · rintro _ rfl; change max 0 (min 1 (F y)) = 1; simp [one]
+    · intro z hz
+      rw [show z = x from hz]
+      change max 0 (min 1 (F x)) = 0
+      simp [zero]
+    · intro z hz
+      rw [show z = y from hz]
+      change max 0 (min 1 (F y)) = 1
+      simp [one]
   · intro separate D finite f
     letI := finite.fintype
     choose basis one zero using p175_l27 finite separate
@@ -64,7 +70,7 @@ theorem problem_8_5_115 : CompactSpace Circle ∧ ConnectedSpace Circle ∧
   have regular : Continuous boundaryPoint :=
     (show Continuous fun z : Circle => (z : ℂ) from continuous_subtype_val).subtype_mk _
   obtain ⟨r,fixes⟩ := absolute Disk boundaryPoint (regular.isClosedEmbedding
-    (fun _ _ equal => Subtype.ext (congrArg Subtype.val equal)))
+    (fun _ _ equal => Subtype.ext (congrArg (fun p : Disk => p.val) equal)))
   exact problem_6_5_210_a ⟨r,r.continuous,fixes⟩
 abbrev CircleIsNotAbsoluteRetract := problem_8_5_115
 
@@ -132,7 +138,7 @@ theorem problem_8_5_116_corrected {M : Type*} {Y : Type u} [PseudoMetricSpace M]
   obtain ⟨_,⟨x,first,rfl⟩,_,⟨y,second,rfl⟩,near⟩ :=
     problem_4_2_112_a (uniform (path.comp g)) close (dist a b) (dist_pos.mpr different)
   change dist (path (g x)) (path (g y)) < dist a b at near
-  rw [zero first,one second,start,finish] at near
+  rw [show g x = 0 from zero first,show g y = 1 from one second,start,finish] at near
   exact lt_irrefl _ near
 abbrev NontrivialMetricAbsoluteRetractsTestUniformity := @problem_8_5_116_corrected
 
@@ -167,7 +173,7 @@ theorem problem_8_6_111 {D : Type} [TopologicalSpace D] [DiscreteTopology D]
   letI : TopologicalSpace ℝ := RightHalfOpenTopology
   haveI : T4Space ℝ := example_6_7_3_a.1
   have plane : Realcompact (ℝ × ℝ) := by
-    let change := Homeomorph.finTwoArrow ℝ
+    let change : (Fin 2 → ℝ) ≃ₜ ℝ × ℝ := Homeomorph.finTwoArrow
     exact lemma_8_6_3 (theorem_8_6_5 (fun _ : Fin 2 => problem_8_6_7))
       ⟨change.symm,change.symm.continuous⟩ ⟨change,change.continuous⟩ change.apply_symm_apply
   let e (x : D) := (label x,-label x)

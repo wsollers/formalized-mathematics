@@ -1,6 +1,7 @@
 import Wilansky.TopologyForAnalysis.Chapter09.Homeomorphic
 import Wilansky.TopologyForAnalysis.Chapter09.AlmostOpen
 import Wilansky.TopologyForAnalysis.Chapter09.Countable
+import Mathlib.Topology.Metrizable.Uniformity
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter09
@@ -15,7 +16,6 @@ theorem problem_9_1_119 :
     letI := metrizableSpaceMetric SplitLine
     Function.Injective join ∧ Continuous join ∧ Chapter04.AlmostOpen join ∧
       ¬ IsEmbedding join ∧ ¬ CompleteSpace SplitLine := by
-  letI := metrizableSpaceMetric SplitLine
   have one : Function.Injective join := by
     rintro (x | x) (y | y) equation
     · exact congrArg Sum.inl (Subtype.ext equation)
@@ -46,8 +46,8 @@ theorem problem_9_1_119 :
     cases impossible
   refine ⟨one, regular, almost, failure, ?_⟩
   intro complete
-  haveI := complete
-  exact failure (problem_9_1_118 one regular almost)
+  exact failure (@problem_9_1_118 SplitLine ℝ (UniformSpace.metricSpace SplitLine)
+    complete _ _ join one regular almost)
 abbrev IncompleteAlmostOpenInjectionFailsEmbedding := problem_9_1_119
 
 private theorem denseCrowded {X : Type*} [TopologicalSpace X] [T1Space X] {D : Set X}
@@ -125,8 +125,10 @@ private def quadrantMap : Side × Ray → Ray × Ray :=
   Prod.map (inclusion Ioi_subset_Ici_self) id
 
 private def foldPlane : ℝ × Ray ≃ₜ Ray × Ray where
-  toFun p := (⟨max p.1 0 + p.2.val, add_nonneg (le_max_right _ _) p.2.property⟩,
-    ⟨max (-p.1) 0 + p.2.val, add_nonneg (le_max_right _ _) p.2.property⟩)
+  toFun p := (⟨max p.1 0 + p.2.val,
+    mem_Ici.mpr (add_nonneg (le_max_right _ _) (mem_Ici.mp p.2.property))⟩,
+    ⟨max (-p.1) 0 + p.2.val,
+      mem_Ici.mpr (add_nonneg (le_max_right _ _) (mem_Ici.mp p.2.property))⟩)
   invFun p := (p.1.val - p.2.val, ⟨min p.1.val p.2.val,
     mem_Ici.mpr (le_min (mem_Ici.mp p.1.property) (mem_Ici.mp p.2.property))⟩)
   left_inv p := by
