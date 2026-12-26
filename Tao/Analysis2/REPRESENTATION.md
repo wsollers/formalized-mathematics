@@ -1678,7 +1678,15 @@ would require.
 After absolute convergence has been proved, a diagonal product of sums
 and the complex binomial identity yield the exponential addition law.
 Conjugation acts on the partial sums. The bridge to `Complex.exp`
-comes after these arguments. At any nonzero center the usual logarithm
+comes after these arguments.
+
+On PDF 100 Tao mentions that one can define a^z for a positive real a.
+We supply the construction exp(z log a) using the real logarithm
+and its inclusion into ℂ. No choice of complex logarithm is involved.
+Since e = exp(1) in the real theory, the inverse identity gives
+log e = 1, and substituting this base gives exp(z).
+
+At any nonzero center the usual logarithm
 coefficients give a finite radius independent of the constant term.
 The book leaves the global theory of complex logarithms aside.
 

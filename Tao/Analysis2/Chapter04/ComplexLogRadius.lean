@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter04.ComplexExponential
+import Tao.Analysis2.Chapter04.PositiveBasePowers
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Tao.Analysis2.Chapter04.LogarithmPowerSeries
 
@@ -11,10 +11,6 @@ namespace Tao.Analysis2.Chapter04
 noncomputable section
 
 open Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
-
-def p100_l65 (a : ℝ) (_ha : 0 < a) (z : ℂ) := complexExp (z * seriesLog a)
-
-abbrev PositiveBaseComplexPower := p100_l65
 
 theorem p100_l65_real {a : ℝ} (ha : 0 < a) (x : ℝ) :
     PositiveBaseComplexPower a ha x = ((a^x:ℝ):ℂ) := by

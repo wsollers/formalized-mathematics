@@ -580,6 +580,9 @@ geometric bound on a tail. A lower ratio limit above one gives
 a positive lower bound on all later moduli, ruling out convergence
 of both the complex series and the series of moduli
 (`exercise_4_6_12_ratio`).
+For the optional positive-base construction on PDF 100, take
+a^z = exp(z log a). Since log e = 1, this agrees with Tao’s
+notation e^z = exp(z) (`p100_l65`, `complexPowerAtEulerNumber`).
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
