@@ -340,9 +340,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
 
 ## Chapter 6
 
-- `PointBound` and `JointBound` reuse the orbit and family predicates in
-  `Lebl.BasicAnalysis2.Chapter11`. The countable selection, compact
-  Ascoli, shrinking peak and phase arguments also use that chapter.
+- `PointBound` allows the norm bound to depend on the argument, while
+  `JointBound` puts one bound before both quantifiers. Both apply to
+  indexed families in a normed additive group. For countable selection,
+  `proposition_6_1_2` uses a proper target so that bounded sequences
+  have convergent subsequences, as in the printed case of ℂ.
+  Compact Ascoli, shrinking peak and phase arguments still use
+  `Lebl.BasicAnalysis2.Chapter11`.
   Positive indices use `n+1` or a strictly increasing selection of positive
   frequencies; the sine obstruction even permits an initial zero frequency.
   `layer U n` uses radius `n+1` and boundary clearance `1/(n+1)`. The

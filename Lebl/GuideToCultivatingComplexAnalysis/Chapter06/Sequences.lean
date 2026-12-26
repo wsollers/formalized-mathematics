@@ -1,3 +1,4 @@
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter06.Selection
 import Lebl.BasicAnalysis2.Chapter11.Ascoli
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Topology.UrysohnsLemma
@@ -15,11 +16,6 @@ theorem p148_l10 {s : ℕ → ℂ} (h : IsBounded (range s)) :
     fun n => subset_closure (mem_range_self n)
   exact ⟨a,σ,k,t⟩
 abbrev ComplexBolzanoWeierstrass := @p148_l10
-
-abbrev definition_6_1_1 (F : ι → X → E) := BasicAnalysis2.Chapter11.BoundedAtEachPoint F
-abbrev PointBound := @definition_6_1_1
-abbrev p148_l21 (F : ι → X → E) := BasicAnalysis2.Chapter11.CommonBound F
-abbrev JointBound := @p148_l21
 
 theorem p148_l24 {F : ℕ → X → E} {f : X → E}
     (h : ∀ x, Tendsto (fun n => F n x) atTop (𝓝 (f x))) : PointBound F := by
@@ -55,9 +51,6 @@ theorem p149_l07 :
         (if_neg (ne_of_lt hx)).symm)
     exact one_ne_zero (tendsto_nhds_unique u v)
 abbrev EndpointJumpOfPowers := p149_l07
-
-abbrev proposition_6_1_2 := @BasicAnalysis2.Chapter11.proposition_11_6_5
-abbrev CountableSelection := @proposition_6_1_2
 
 theorem p149_l05 {F : ℕ → X → ℂ} (b : PointBound F) {A : Set X} (h : A.Countable) :
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ x ∈ A, ∃ z, Tendsto (fun n => F (σ n) x) atTop (𝓝 z) := by
