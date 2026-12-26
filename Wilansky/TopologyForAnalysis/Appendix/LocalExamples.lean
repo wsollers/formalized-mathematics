@@ -46,9 +46,10 @@ theorem p359_l90 : CompactSpace (Beta ℕ) ∧ IsSeqClosed (range (eta (X := ℕ
 abbrev NaturalCopySequentiallyClosedNotCountablyCompact := p359_l90
 
 theorem p359_l98 : @CountablyCompactSpace ℕ .cofinite ∧
-    (inferInstance : TopologicalSpace ℕ) ≤ .cofinite ∧ ¬ CountablyCompactSpace ℕ :=
-  ⟨isCountablyCompact_univ_iff.mp (problem_5_4_14 _).isCountablyCompact,
-    Chapter04.problem_4_1_5,problem_5_4_13⟩
+    (inferInstance : TopologicalSpace ℕ) ≤ .cofinite ∧ ¬ CountablyCompactSpace ℕ := by
+  refine ⟨?_,Chapter04.problem_4_1_5,problem_5_4_13⟩
+  letI : TopologicalSpace ℕ := .cofinite
+  exact isCountablyCompact_univ_iff.mp (problem_5_4_14 univ).isCountablyCompact
 abbrev DiscretizingCofiniteNaturalsLosesCountableCompactness := p359_l98
 
 theorem p379_l52 {ι X : Type*} [Countable ι] [TopologicalSpace X] (pieces : ι → Set X)
@@ -98,10 +99,11 @@ abbrev BetaNaturalsNotHomogeneous := p364_l41
 private theorem isolatedZero : IsOpen ({ordinalZero} : Set W) := by
   have equality : ({ordinalZero} : Set W) = Subtype.val ⁻¹' Iic (0 : Ordinal.{0}) := by
     ext x
+    change x = ordinalZero ↔ x.val ≤ 0
     constructor
     · rintro rfl
       exact le_rfl
-    · exact fun below => Subtype.ext (le_antisymm below (zero_le _))
+    · exact fun below => Subtype.ext (le_antisymm below bot_le)
   rw [equality]
   exact (p387_l70 0).2.preimage continuous_subtype_val
 
@@ -134,7 +136,7 @@ private theorem localOrdinalMetrics (x : W) :
   haveI := p339_l50.1
   haveI := opened.locallyCompactSpace
   haveI : PseudoMetrizableSpace U := problem_10_1_109_a
-  exact ⟨U,opened,lt_succ _,inferInstance⟩
+  exact ⟨U,opened,mem_Iio.mpr (lt_succ x.val),inferInstance⟩
 
 theorem p366_l77 : LocallyCompactSpace W ∧ T4Space W ∧ CountablyCompactSpace W ∧
     SeqCompactSpace W ∧ FirstCountableTopology W ∧

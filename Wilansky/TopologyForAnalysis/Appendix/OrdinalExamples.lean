@@ -33,8 +33,9 @@ theorem p379_l111 : ¬ SeparableSpace W := by
   intro small
   obtain ⟨points,dense⟩ := exists_dense_seq W
   obtain ⟨bound,upper,_⟩ := lemma_14_5_1 points
-  have bounded : range points ⊆ Iic bound := fun _ hit => upper hit
-  exact (belowNext bound).not_ge (closure_minimal bounded isClosed_Iic (dense (nextOrdinal bound)))
+  have bounded : range points ⊆ Iic bound := fun _ hit => mem_Iic.mpr (upper hit)
+  exact (belowNext bound).not_ge
+    (mem_Iic.mp (closure_minimal bounded isClosed_Iic (dense (nextOrdinal bound))))
 abbrev CountableOrdinalIntervalNonseparable := p379_l111
 
 theorem p379_l111_a : ¬ SeparableSpace W₊ := by
@@ -99,9 +100,11 @@ theorem p383_l46 : ¬ T4Space (W × W₊) := by
   let y := nextOrdinal (max a b)
   have above : max a b < y := belowNext _
   have inU : (a,includeOrdinal y) ∈ U :=
-    square (show (a,y) ∈ Ici a ×ˢ Ici a from ⟨le_rfl,(le_max_left _ _).trans above.le⟩)
+    square (show (a,y) ∈ Ici a ×ˢ Ici a from
+      ⟨mem_Ici.mpr le_rfl,mem_Ici.mpr ((le_max_left _ _).trans above.le)⟩)
   exact (lt_of_le_of_lt (le_max_right _ _) above).not_ge
-    (upper (show y ∈ includeOrdinal ⁻¹' (slice ⁻¹' V)ᶜ from Set.disjoint_left.mp disjoint inU))
+    (mem_Iic.mp (upper (show y ∈ includeOrdinal ⁻¹' (slice ⁻¹' V)ᶜ from
+      Set.disjoint_left.mp disjoint inU)))
 abbrev OrdinalProductFailsNormalSeparation := p383_l46
 
 theorem p383_l86 :
@@ -118,8 +121,8 @@ abbrev OrdinalInitialSegmentsClopen := p387_l70
 private theorem disconnectedOrdinals (S : Set Ordinal.{0}) : IsTotallyDisconnected S := by
   intro A _ connected a first b second
   exact le_antisymm
-    (connected.subset_isClopen (p387_l70 b) ⟨b,second,le_rfl⟩ first)
-    (connected.subset_isClopen (p387_l70 a) ⟨a,first,le_rfl⟩ second)
+    (mem_Iic.mp (connected.subset_isClopen (p387_l70 b) ⟨b,second,mem_Iic.mpr le_rfl⟩ first))
+    (mem_Iic.mp (connected.subset_isClopen (p387_l70 a) ⟨a,first,mem_Iic.mpr le_rfl⟩ second))
 
 theorem p384_l73 : TotallyDisconnectedSpace W :=
   totallyDisconnectedSpace_subtype_iff.mpr (disconnectedOrdinals _)

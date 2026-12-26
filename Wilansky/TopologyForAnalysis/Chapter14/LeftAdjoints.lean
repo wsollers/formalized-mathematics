@@ -38,7 +38,9 @@ theorem problem_14_3_117 : ¬ ∃ G, Nonempty (G ⊣ discreteFunctor.{0}) := by
   intro x
   have opened : IsOpen ({x} : Set (TopCat.discrete.obj (ℕ → Bool))) := isOpen_discrete _
   have equal : b.hom ⁻¹' {x} = ({x} : Set (ℕ → Bool)) := by
-    ext y; change b.hom y = x ↔ y = x; rw [same y]
+    ext y
+    change b.hom y = x ↔ y = x
+    exact ⟨fun h => (same y).symm.trans h,fun h => (same y).trans h⟩
   rw [← equal]
   exact opened.preimage b.hom.hom.continuous
 abbrev DiscreteHasNoLeftAdjoint := problem_14_3_117 -- 335:33-34 | Preserving the countable Boolean product would isolate every point of the Cantor cube.
@@ -91,7 +93,13 @@ theorem problem_14_3_118 : ¬ ∃ G, Nonempty (G ⊣ BetaFunctor.{0}) := by
     inv := project
     hom_inv_id := by
       apply ConcreteCategory.coe_ext
-      exact funext fun x => Prod.ext (CategoryTheory.congr_fun lp x) (CategoryTheory.congr_fun lq x)
+      funext x
+      have first := CategoryTheory.congr_fun lp x
+      have second := CategoryTheory.congr_fun lq x
+      change (p (lift x) : Beta ℕ) = (x : Beta ℕ × Beta ℕ).1 at first
+      change (q (lift x) : Beta ℕ) = (x : Beta ℕ × Beta ℕ).2 at second
+      change ((p (lift x),q (lift x)) : Beta ℕ × Beta ℕ) = x
+      exact Prod.ext first second
     inv_hom_id := unique P _ _ (by rw [Category.assoc,lp,Category.id_comp]; rfl)
       (by rw [Category.assoc,lq,Category.id_comp]; rfl) }
   exact problem_14_1_106_b ⟨CompHausLike.homeoOfIso inverse⟩

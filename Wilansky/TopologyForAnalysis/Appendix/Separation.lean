@@ -61,7 +61,9 @@ theorem p365_l76 [FrechetUrysohnSpace X] (unique : UniqueSequences X) :
       rintro _ ⟨⟨⟨k,rfl⟩,_⟩,miss⟩
       exact ⟨k,lt_of_not_ge fun h => miss (later k h),rfl⟩
     have outside : y ∈ ((range sequence \ {y}) \ U)ᶜ := fun h => h.1.2 rfl
-    filter_upwards [second (finite.isClosed.isOpen_compl.mem_nhds outside)] with n away
+    change ∀ᶠ n in atTop, terms n ∈ U
+    filter_upwards [second.eventually (eventually_mem_set.mpr
+      (finite.isClosed.isOpen_compl.mem_nhds outside))] with n away
     exact by_contradiction fun miss => away ⟨hits n,miss⟩
   exact (same (unique terms x y first second)).elim
 abbrev FrechetUniqueLimitsCloseCompactSets := @p365_l76
@@ -91,7 +93,7 @@ abbrev CountableOrdinalsTFour := p383_l32
 
 theorem p385_l12 : @T1Space ℕ .cofinite ∧ @CompactSpace ℕ .cofinite ∧
     @SecondCountableTopology ℕ .cofinite ∧ ¬ @UniqueSequences ℕ .cofinite :=
-  ⟨p067_l08 ℕ,isCompact_univ_iff.mp (problem_5_4_14 univ),
+  ⟨p067_l08 ℕ,(@isCompact_univ_iff ℕ .cofinite).mp (problem_5_4_14 univ),
     problem_5_3_3_c ℕ,problem_4_1_117_c.2⟩
 abbrev CountableCompactCofiniteNonunique := p385_l12
 
