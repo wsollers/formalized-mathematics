@@ -1621,6 +1621,11 @@ contradiction.
 
 ## §4.6 Complex power series
 
+For f : X → ℂ the real component at x is Re(f(x)), and the
+imaginary component is Im(f(x)). Applying the reconstruction
+identity of PDF 98 at every x gives f = Re f + i Im f by function
+extensionality. This uses no topology on X.
+
 Pointwise convergence, uniform convergence and ordered sums have
 componentwise characterizations. For power series the norm coefficients
 give the radius. A geometric comparison proves the exterior divergence

@@ -561,6 +561,8 @@ Lemma 4.6.14 and Exercise 4.6.10 use the real and imaginary parts
 from Lemma 4.6.13. For the quotient, the squared moduli have a
 positive limit. Multiply the conjugate by the reciprocal of the
 squared modulus to obtain the reciprocal limit (`lemma_4_6_14`).
+Pointwise reconstruction gives f = Re f + i Im f on an arbitrary
+domain, with no assumptions on f (`p100_l49`).
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann

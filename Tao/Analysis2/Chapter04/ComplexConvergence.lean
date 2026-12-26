@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter04.ComplexLimits
+import Tao.Analysis2.Chapter04.ComplexFunctionLimits
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! PDF 100. Pointwise and uniform convergence of complex-valued
@@ -11,11 +11,6 @@ noncomputable section
 open Chapter01 Chapter03 Complex Filter Topology Tao.Analysis1.Chapter07
 
 variable {X : Type*} {u : ℕ → ℂ} {z : ℂ}
-
-theorem p100_l49 (f : X → ℂ) : f = fun x => (f x).re + I*(f x).im :=
-  funext fun x => (p098_l21 (f x)).2.2
-
-abbrev ComplexFunctionComponents := @p100_l49
 
 theorem p100_l52_pointwise (F : ℕ → X → ℂ) (f : X → ℂ) :
     PointwiseIn complexDistance F f ↔
