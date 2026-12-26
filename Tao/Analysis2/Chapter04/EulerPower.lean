@@ -15,16 +15,6 @@ theorem p093_l27 : 1 < eulerNumber := exercise_4_5_1_positive zero_lt_one
 
 abbrev EulerNumberGreaterThanOne := p093_l27
 
-theorem exercise_4_5_3_integer (z : ℤ) : seriesExp z = eulerNumber ^ z := by
-  cases z with
-  | ofNat n =>
-    simpa only [Int.ofNat_eq_natCast,Int.cast_natCast,zpow_natCast] using exercise_4_5_3_natural n
-  | negSucc n =>
-    rw [Int.cast_negSucc,(theorem_4_5_2_e.2 _).2,one_div,zpow_negSucc,
-      exercise_4_5_3_natural]
-
-abbrev EulerIntegerExponents := exercise_4_5_3_integer
-
 theorem exercise_4_5_3_rational (q : ℚ) :
     seriesExp q = RationalPower eulerNumber eulerPositive q := by
   apply (pow_left_inj₀ (seriesExpPositive _).le

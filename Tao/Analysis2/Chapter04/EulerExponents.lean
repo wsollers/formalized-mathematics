@@ -21,4 +21,20 @@ theorem exercise_4_5_3_natural (n : ℕ) : seriesExp n = eulerNumber ^ n := by
 
 abbrev EulerNaturalExponents := exercise_4_5_3_natural
 
+/-- The negative integer −(n+1) is covered by the reciprocal identity
+applied to the positive natural exponent n+1. -/
+theorem exercise_4_5_3_integer (z : ℤ) : seriesExp z = eulerNumber ^ z := by
+  cases z with
+  | ofNat n =>
+    simpa only [Int.ofNat_eq_natCast, Int.cast_natCast, zpow_natCast] using
+      exercise_4_5_3_natural n
+  | negSucc n =>
+    rw [Int.cast_negSucc, zpow_negSucc]
+    calc
+      seriesExp (-((n+1 : ℕ) : ℝ)) = 1 / seriesExp ((n+1 : ℕ) : ℝ) :=
+        (theorem_4_5_2_e.2 _).2
+      _ = (eulerNumber ^ (n+1))⁻¹ := by rw [exercise_4_5_3_natural, one_div]
+
+abbrev EulerIntegerExponents := exercise_4_5_3_integer
+
 end Tao.Analysis2.Chapter04

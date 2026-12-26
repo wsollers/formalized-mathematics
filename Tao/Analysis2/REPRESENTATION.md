@@ -1466,9 +1466,10 @@ out its literal interpretation as a prefix.
 To prove the exponent identity, first fix x and induct on n.
 At n = 0 both sides equal 1. The step from xn to xn+x multiplies
 the value by exp(x) by the addition formula. Thus exp(xn) = exp(x)ⁿ,
-which at x = 1 gives exp(n) = eⁿ. The argument then proceeds
-through integer and rational exponents before applying the rational
-approximation construction of Volume I.
+which at x = 1 gives exp(n) = eⁿ. For a negative integer −(n+1),
+the reciprocal formula gives exp(−(n+1)) = 1/exp(n+1) = e⁻⁽ⁿ⁺¹⁾.
+The argument then proceeds through rational exponents before applying
+the rational approximation construction of Volume I.
 
 ## §4.5 Logarithm, growth estimates and joint continuity
 
