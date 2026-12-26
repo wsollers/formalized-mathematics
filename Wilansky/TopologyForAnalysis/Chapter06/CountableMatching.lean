@@ -232,7 +232,7 @@ abbrev NonemptyCountableCrowdedMetricSpacesHomeomorphic := @problem_6_6_206_corr
 
 theorem problem_6_6_206_counterexample :
     (∀ x : Empty, ¬ IsOpen {x}) ∧ (∀ y : ℚ, ¬ IsOpen {y}) ∧ ¬ Nonempty (Empty ≃ₜ ℚ) :=
-  ⟨fun x => isEmptyElim x,not_isOpen_singleton,fun ⟨e⟩ => isEmptyElim (e.symm 0)⟩
+  ⟨fun x => isEmptyElim x,fun y => not_isOpen_singleton y,fun ⟨e⟩ => isEmptyElim (e.symm 0)⟩
 abbrev EmptyAndRationalsHaveNoIsolatedPoints := problem_6_6_206_counterexample
 
 theorem problem_6_6_207_a : Nonempty (ℚ ≃ₜ ℚ × ℚ) ∧ Composite ℚ := by
