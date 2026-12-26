@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.LogarithmLaws
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Theorem 4.5.6(e) and Exercise 4.5.5 (PDF 94–95). Integrate the
 geometric series on a closed subinterval of (−1,1) using Theorem 4.1.6(e).

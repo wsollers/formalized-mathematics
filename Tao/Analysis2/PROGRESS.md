@@ -527,7 +527,9 @@ including the case a = b (`theorem_4_5_6_a`). For positive factors
 the exponential addition formula gives the logarithm of a product
 (`theorem_4_5_6_b`), following the hint in Exercise 4.5.5.
 The exponential at zero and at −log x gives the logarithms of
-one and of 1/x for x > 0 (`theorem_4_5_6_c`).
+one and of 1/x for x > 0 (`theorem_4_5_6_c`). Writing x as
+e raised to log x and multiplying exponents yields the law for
+the logarithm of x^y for every real y (`theorem_4_5_6_d`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

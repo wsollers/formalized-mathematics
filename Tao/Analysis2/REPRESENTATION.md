@@ -1528,6 +1528,11 @@ identity gives log 1 = 0. For x > 0 the reciprocal formula in
 Theorem 4.5.2(e) gives exp(−log x) = 1/exp(log x) = 1/x.
 Taking logarithms now gives log(1/x) = −log x.
 
+For a positive x and any real y, write x = exp(log x) = e^(log x)
+by Proposition 4.5.4. Since e > 0, the real exponent law gives
+x^y = (e^(log x))^y = e^(y log x) = exp(y log x).
+Another application of the inverse identity gives log(x^y) = y log x.
+
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
 series on both sides of zero. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without
