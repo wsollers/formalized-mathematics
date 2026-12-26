@@ -1,27 +1,22 @@
 import Tao.Analysis2.Chapter04.TrigonometricCoefficients
-import Tao.Analysis2.Chapter04.ExponentialSeries
 
-/-! PDF 103. Use coefficients indexed by every degree, including
-zero coefficients of the opposite parity, in order to apply Chapter 4
-radius, recentering and termwise differentiation theorems. -/
+/-! PDF 103. Apply Exercise 4.2.8 to the two expansions at zero.
+For each new center x the interval of radius |x| + 1 contains x. -/
 
 namespace Tao.Analysis2.Chapter04
 
-noncomputable section
-
-open Complex Set Tao.Analysis1.Chapter07
+open Set
 
 theorem p103_l13 : RealAnalyticOn univ Real.cos ∧ RealAnalyticOn univ Real.sin := by
-  have h (f : ℝ → ℝ) (c : ℕ → ℝ) (hs : ∀ x, SumsTo (terms 0 c x) (f x)) :
-      RealAnalyticOn univ f := by
-    refine ⟨isOpen_univ,fun x _ => ?_⟩
-    have ht : Expansion univ f 0 (|x|+1) c :=
-      expansionOfSums (by positivity) (subset_univ _) (fun t _ => hs t)
-    exact exercise_4_2_8_f ht (memCentered.mpr (by simp))
-  exact ⟨h _ _ (fun x => (p103_l12_series x).1),h _ _ (fun x => (p103_l12_series x).2)⟩
+  have analyticAt (x : ℝ) :
+      RealAnalyticAt univ Real.cos x ∧ RealAnalyticAt univ Real.sin x := by
+    have positive : 0 < |x| + 1 := by positivity
+    have inside : x ∈ centered 0 (|x| + 1) := memCentered.mpr (by simp)
+    obtain ⟨cosine, sine⟩ := trigonometricExpansionsAtZero positive
+    exact ⟨exercise_4_2_8_f cosine inside, exercise_4_2_8_f sine inside⟩
+  exact ⟨⟨isOpen_univ, fun x _ => (analyticAt x).1⟩,
+    ⟨isOpen_univ, fun x _ => (analyticAt x).2⟩⟩
 
 abbrev RealTrigonometricAnalytic := p103_l13
-
-end
 
 end Tao.Analysis2.Chapter04

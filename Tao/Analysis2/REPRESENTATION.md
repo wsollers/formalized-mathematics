@@ -1728,6 +1728,11 @@ the resulting series converge at every real x, the radius criterion
 of §4.1 gives infinite radii. Their sums give the expansions at
 zero on every interval (−r,r) with r > 0.
 
+For any real x choose r = |x|+1. Both expansions about zero
+contain x in the interior of their common interval. Exercise
+4.2.8(f) gives new expansions about x of radius r−|x| = 1,
+so both functions are real analytic everywhere.
+
 The addition formula and conjugation supply the real
 identities. All-degree coefficients with zeros at the opposite parity
 permit termwise differentiation and recentering.

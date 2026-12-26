@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.TrigonometricExpansion
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Theorem 4.7.2 and Exercise 4.7.1 (PDF 103–104). Use the exponential
 addition formula and conjugation, and differentiate the two series. -/
