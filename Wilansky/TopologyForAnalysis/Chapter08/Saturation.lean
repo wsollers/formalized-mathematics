@@ -102,7 +102,8 @@ private theorem characterBound {x : X} {y : Y}
   · exact ⟨_,(𝓝 x).sets,⟨fun _ member => member,fun U near => ⟨U,near,Subset.rfl⟩⟩,rfl⟩
   · rintro _ ⟨B,basis,rfl⟩
     obtain ⟨D,valid,bound⟩ := transfer B basis
-    exact (csInf_le (OrderBot.bddBelow _) ⟨D,valid,rfl⟩).trans bound
+    have estimate : PointCharacter y ≤ #D := csInf_le (OrderBot.bddBelow _) ⟨D,valid,rfl⟩
+    exact estimate.trans bound
 
 theorem denseCharacter [RegularSpace Y] {e : X → Y} (embedding : IsEmbedding e)
     (dense : DenseRange e) (x : X) : PointCharacter x = PointCharacter (e x) := by
@@ -124,9 +125,9 @@ abbrev BetaPreservesCharacter := @problem_8_3_209
 theorem problem_8_3_209_weight {z : Beta ℕ} (outside : z ∉ range eta) :
     PointWeight (added z) ≠ PointWeight (eta (added z)) := by
   obtain ⟨⟨family,opened,small,cut⟩,fails⟩ := problem_8_3_118 outside
-  have bound : PointWeight (added z) ≤ ℵ₀ :=
-    (csInf_le (OrderBot.bddBelow _) ⟨family,opened,cut.symm,rfl⟩).trans
-      (le_aleph0_iff_set_countable.mpr small)
+  have estimate : PointWeight (added z) ≤ #family :=
+    csInf_le (OrderBot.bddBelow _) ⟨family,opened,cut.symm,rfl⟩
+  have bound : PointWeight (added z) ≤ ℵ₀ := estimate.trans (le_aleph0_iff_set_countable.mpr small)
   intro equal
   rw [equal] at bound
   let p := eta (added z)

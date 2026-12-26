@@ -60,7 +60,7 @@ theorem example_14_7_3_normal_counterexample :
   have finite : LocallyFinite stars := by
     intro s
     have lower : IsOpen (Iic s) := fun _ _ below member => below.trans member
-    refine ⟨Iic s,lower.mem_nhds le_rfl,s.val.finite_toSet.subset ?_⟩
+    refine ⟨Iic s,lower.mem_nhds (mem_Iic.mpr le_rfl),s.val.finite_toSet.subset ?_⟩
     rintro n ⟨_,rfl,inside⟩
     exact inside (Finset.mem_singleton_self n)
   intro test

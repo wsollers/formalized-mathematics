@@ -23,7 +23,7 @@ private instance fanTopology : TopologicalSpace Fan where
     exact mem_of_superset (opened U member e inside)
       (preimage_mono (subset_sUnion_of_mem member))
 
-private theorem leafInjective : Function.Injective leaf := Sum.inl.inj
+private theorem leafInjective : Function.Injective leaf := fun _ _ same => Sum.inl.inj same
 
 private theorem fanBasic (e : Ends) {A : Set ℕ} (near : A ∈ endsFilter e) :
     insert (endPoint e) (leaf '' A) ∈ 𝓝 (endPoint e) := by
@@ -78,7 +78,9 @@ private theorem eventuallyFixed {u : ℕ → Fan} {x : Fan} (different : x ≠ e
         (fanBasic e (show eta ⁻¹' U ∈ endsFilter e from preimage_mem_comap near))
       filter_upwards [tail] with n hit
       obtain ⟨m,member,same⟩ := (mem_insert_iff.mp hit).resolve_left (values n).1
-      exact leafInjective (same.trans (equal n).symm) ▸ member
+      change sequence n ∈ eta ⁻¹' U
+      rw [← leafInjective (same.trans (equal n).symm)]
+      exact member
 
 private theorem uniqueFan : UniqueSequences Fan := by
   haveI := fanSeparated
@@ -145,8 +147,9 @@ theorem problem_8_1_207 : UniqueSequences Fan ∧ ¬ UniqueSequences (OnePoint F
       rw [← compl_image_coe] at inside
       have avoids : (leaf ⁻¹' K)ᶜ ∈ (atTop : Filter ℕ) := by
         rw [← Nat.cofinite_eq_atTop,mem_cofinite,compl_compl]; exact finiteTrace closed compact
-      exact mem_of_superset avoids fun n outside => inside (fun hit =>
-        outside (coe_injective.mem_set_image.mp hit))
+      refine mem_of_superset avoids fun n outside => inside fun hit => outside ?_
+      change leaf n ∈ K
+      exact coe_injective.mem_set_image.mp hit
     exact ⟨uniqueFan,fun unique => coe_ne_infty _
       (unique _ _ _ (continuous_coe.continuousAt.tendsto.comp ordinary) escapes)⟩
 abbrev UniqueSequentialLimitsCanFailAfterOnePointExtension := problem_8_1_207

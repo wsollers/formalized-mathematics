@@ -52,8 +52,7 @@ theorem p219_l03 {layer : Set (Set X)} (finite : LocallyFinite (Subtype.val : la
     (V : Set X) : closure (core layer V) ⊆ V := by
   have restricted := finite.comp_injective
     (Subtype.val_injective (p := fun W : layer => closure W.val ⊆ V))
-  rw [core, restricted.closure_iUnion]
-  exact iUnion_subset fun W => W.property
+  exact restricted.closure_iUnion.le.trans (iUnion_subset fun W => W.property)
 abbrev LayerCoreClosureInside := @p219_l03
 
 theorem coreCover [RegularSpace X] {layers : ℕ → Set (Set X)}
@@ -154,8 +153,9 @@ theorem problem_10_2_111 (X : Type*) [PseudoMetricSpace X] :
       simp only [layers, Equiv.symm_apply_apply]; exact mem_range_self x⟩,contains,?_⟩
     intro y member
     apply inside
-    exact mem_ball.mpr (by linarith [mem_ball.mp member.1,mem_ball.mp contains.1,
-      dist_triangle y x z,dist_comm x z,reciprocalPositive n])
+    apply mem_ball.mpr
+    linarith [mem_ball.mp member.1,mem_ball.mp contains.1,dist_triangle y x z,
+      dist_comm x z,reciprocalPositive n]
 abbrev StoneSigmaDiscreteBasis := problem_10_2_111
 
 theorem theorem_10_2_6 (X : Type*) [PseudoMetricSpace X] :

@@ -6,7 +6,6 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter12
 open Set Filter Topology TopologicalSpace Real
-open scoped Uniformity
 
 theorem p273_l21 : ∃ f : ℝ ≃+ ℝ, (∀ r : ℚ, f r = r) ∧ ¬ Continuous f := by
   obtain ⟨coordinate,_,unit⟩ := (0 : (⊥ : Submodule ℚ ℝ) →ₗ[ℚ] ℚ).exists_extend_of_notMem
@@ -63,31 +62,28 @@ theorem problem_12_2_124_complete :
       ¬ IsHomeomorph (realProjection f.toAddMonoidHom) := by
   obtain ⟨f,separable,regular,bijective,notOpen⟩ := problem_12_2_120
   refine ⟨f,separable,fun complete => notOpen ?_,regular,bijective,fun homeo => notOpen homeo.isOpenMap⟩
+  haveI : SeparableSpace (Multiplicative ↥f.toAddMonoidHom.graph) := separable
+  haveI : CompleteSpace (Multiplicative ↥f.toAddMonoidHom.graph) := complete
   exact (problem_12_2_123 (realProjection f.toAddMonoidHom).toMultiplicative regular bijective).isOpenMap
 abbrev InverseMappingCanFailForIncompleteGraph := problem_12_2_124_complete -- 280:39-40
 
-private theorem discreteComplete (G : Type*) [Group G] :
-    @IsCompletelyMetrizableSpace G ⊥ := by
+private theorem discreteDomain (G : Type*) [AddGroup G] :
+    @LocallyCompactSpace G ⊥ ∧ @IsTopologicalAddGroup G ⊥ _ ∧ @IsCompletelyMetrizableSpace G ⊥ := by
   letI : TopologicalSpace G := ⊥
-  letI := LeftStructure G
-  haveI : IsCountablyGenerated (𝓤 G) := by
-    change IsCountablyGenerated (comap (fun p : G × G => p.1⁻¹*p.2) (@nhds G ⊥ 1))
-    infer_instance
-  haveI : CompleteSpace G := @problem_12_2_127 G _ ⊥ _ _
-  infer_instance
+  haveI : DiscreteTopology G := ⟨rfl⟩
+  exact ⟨inferInstance,inferInstance,inferInstance⟩
 
 theorem problem_12_2_119_separable :
     @LocallyCompactSpace ℝ ⊥ ∧ @IsTopologicalAddGroup ℝ ⊥ _ ∧
     @Continuous ℝ ℝ ⊥ inferInstance id ∧ ¬ @IsOpenMap ℝ ℝ ⊥ inferInstance id := by
-  refine ⟨by letI : TopologicalSpace ℝ := ⊥; infer_instance,
-    by letI : TopologicalSpace ℝ := ⊥; infer_instance,continuous_id_of_le bot_le,fun opened => ?_⟩
+  refine ⟨(discreteDomain ℝ).1,(discreteDomain ℝ).2.1,continuous_id_of_le bot_le,fun opened => ?_⟩
   exact not_isOpen_singleton (0 : ℝ) (by simpa using opened {0} trivial)
 abbrev DiscreteRealDomainDefeatsOpenMapping := problem_12_2_119_separable -- 279:66-280:10
 theorem problem_12_2_124_separable :
     @IsCompletelyMetrizableSpace ℝ ⊥ ∧ @Continuous ℝ ℝ ⊥ inferInstance id ∧
     ¬ @IsHomeomorph ℝ ℝ ⊥ inferInstance id :=
-  ⟨discreteComplete (Multiplicative ℝ),problem_12_2_119_separable.2.2.1,
-    fun homeo => problem_12_2_119_separable.2.2.2 homeo.isOpenMap⟩
+  ⟨(discreteDomain ℝ).2.2,problem_12_2_119_separable.2.2.1,
+    fun ⟨_,opened,_⟩ => problem_12_2_119_separable.2.2.2 opened⟩
 abbrev CompleteDiscreteRealDomainDefeatsInverseMapping := problem_12_2_124_separable -- 280:39-40
 theorem problem_12_2_119_separated :
     @IsTopologicalAddGroup ℝ ⊤ _ ∧ @BaireSpace ℝ ⊤ ∧
@@ -105,21 +101,20 @@ theorem problem_12_2_124_separated :
     @BaireSpace ℝ ⊤ ∧ @Continuous ℝ ℝ inferInstance ⊤ id ∧
     ¬ @IsHomeomorph ℝ ℝ inferInstance ⊤ id :=
   ⟨problem_12_2_119_separated.2.1,problem_12_2_119_separated.2.2.1,
-    fun homeo => problem_12_2_119_separated.2.2.2 homeo.isOpenMap⟩
+    fun ⟨_,opened,_⟩ => problem_12_2_119_separated.2.2.2 opened⟩
 abbrev IndiscreteBaireTargetDefeatsInverseMapping := problem_12_2_124_separated -- 280:39-40
 theorem problem_12_2_119_baire :
     @LocallyCompactSpace ℚ ⊥ ∧ @SeparableSpace ℚ ⊥ ∧ @IsTopologicalAddGroup ℚ ⊥ _ ∧
     @Continuous ℚ ℚ ⊥ inferInstance id ∧ ¬ @IsOpenMap ℚ ℚ ⊥ inferInstance id := by
-  refine ⟨by letI : TopologicalSpace ℚ := ⊥; infer_instance,
-    by letI : TopologicalSpace ℚ := ⊥; infer_instance,
-    by letI : TopologicalSpace ℚ := ⊥; infer_instance,continuous_id_of_le bot_le,fun opened => ?_⟩
+  refine ⟨(discreteDomain ℚ).1,by letI : TopologicalSpace ℚ := ⊥; infer_instance,
+    (discreteDomain ℚ).2.1,continuous_id_of_le bot_le,fun opened => ?_⟩
   exact not_isOpen_singleton (0 : ℚ) (by simpa using opened {0} trivial)
 abbrev RationalTargetDefeatsOpenMapping := problem_12_2_119_baire -- 280:10-11
 theorem problem_12_2_124_baire :
     @IsCompletelyMetrizableSpace ℚ ⊥ ∧ @SeparableSpace ℚ ⊥ ∧
     @Continuous ℚ ℚ ⊥ inferInstance id ∧ ¬ @IsHomeomorph ℚ ℚ ⊥ inferInstance id :=
-  ⟨discreteComplete (Multiplicative ℚ),problem_12_2_119_baire.2.1,problem_12_2_119_baire.2.2.2.1,
-    fun homeo => problem_12_2_119_baire.2.2.2.2 homeo.isOpenMap⟩
+  ⟨(discreteDomain ℚ).2.2,problem_12_2_119_baire.2.1,problem_12_2_119_baire.2.2.2.1,
+    fun ⟨_,opened,_⟩ => problem_12_2_119_baire.2.2.2.2 opened⟩
 abbrev RationalTargetDefeatsInverseMapping := problem_12_2_124_baire -- 280:39-40
 
 theorem problem_12_4_105 :
@@ -129,7 +124,8 @@ theorem problem_12_4_105 :
   let turn (x : ℝ) := Circle.exp (x * (2*π))
   have continuousTurn : Continuous turn := by unfold turn; fun_prop
   have kernel (x : ℝ) : turn x = 1 ↔ x ∈ range ((↑) : ℤ → ℝ) := by
-    rw [turn,Circle.exp_eq_one]
+    unfold turn
+    rw [Circle.exp_eq_one]
     exact ⟨fun ⟨z,equal⟩ => ⟨z,(mul_right_cancel₀ (by positivity : (2:ℝ)*π ≠ 0) equal).symm⟩,
       fun ⟨z,equal⟩ => ⟨z,by rw [equal]⟩⟩
   let χ : Characters (Multiplicative ℝ) := MonoidHom.mk' (fun x => turn (f x.toAdd))
@@ -146,9 +142,10 @@ theorem problem_12_4_105 :
     rw [same]
     exact Real.isClosed_range_intCast
   have equal : (fun x : ℝ => turn (f x)) = turn := by
-    apply Continuous.ext_on Rat.denseRange_cast regular continuousTurn
+    change Continuous (fun x : ℝ => turn (f x)) at regular
+    refine Continuous.ext_on Rat.denseRange_cast regular continuousTurn ?_
     rintro _ ⟨r,rfl⟩
-    rw [fixed]
+    exact congrArg turn (fixed r)
   have full := problem_12_2_107 f.toAddMonoidHom irregular
   have periodic : Chapter06.Graph f ⊆ {p : ℝ × ℝ | turn p.1 = turn p.2} := by
     intro p hit

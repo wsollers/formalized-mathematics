@@ -87,9 +87,10 @@ theorem problem_9_3_202_recurrence {G : Set ℝ} (opened : IsOpen G)
       above below n
     have complement : (returns H n)ᶜ = {x : ℝ | ∀ k : ℕ, k > n → (k:ℝ)*x ∉ H} := by
       ext; simp [returns]
-    have closed := (returnOpen (opened.union (opened.preimage continuous_neg)) n).isClosed_compl
+    have closed : IsClosed (returns H n)ᶜ :=
+      (returnOpen (opened.union (opened.preimage continuous_neg)) n).isClosed_compl
     rw [← complement] at small
-    simpa using (isClosed_isNowhereDense_iff_compl.mp ⟨closed, small⟩).2
+    simpa only [compl_compl] using (isClosed_isNowhereDense_iff_compl.mp ⟨closed, small⟩).2
   obtain ⟨x, positive, hits⟩ := dense_iff_inter_open.mp
     (dense_iInter_of_isOpen_nat (returnOpen (opened.union (opened.preimage continuous_neg))) large)
     (Ioi 0) isOpen_Ioi nonempty_Ioi

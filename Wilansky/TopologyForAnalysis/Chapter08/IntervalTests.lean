@@ -57,7 +57,8 @@ theorem problem_8_5_102 (extension : ∀ D : Set X, IsClosed D →
   let test : C(D,ℝ) := ⟨U.indicator (fun _ => 1),clopen.continuous_indicator continuous_const⟩
   obtain ⟨F,agrees⟩ := extension D (left.union right) test
   refine ⟨F ⁻¹' Iio (1/2),F ⁻¹' Ioi (1/2),isOpen_Iio.preimage F.continuous,
-    isOpen_Ioi.preimage F.continuous,?_,?_,disjoint_left.mpr fun _ low high => lt_asymm low high⟩
+    isOpen_Ioi.preimage F.continuous,?_,?_,disjoint_left.mpr fun x low high =>
+      lt_asymm (show F x < 1/2 from low) (show 1/2 < F x from high)⟩
   · intro x hit
     let p : D := ⟨x,.inl hit⟩
     have missing : p ∉ U := disjoint_left.mp apart hit
@@ -75,7 +76,8 @@ theorem problem_8_5_107_a (D : Set X) (f : D → ℝ) (a b : ℝ) (order : a ≤
     ∃ F : X → ℝ, (∀ x, F x ∈ Icc a b) ∧ F ∘ Subtype.val = f := by
   classical
   refine ⟨fun x => if hit : x ∈ D then f ⟨x,hit⟩ else a,fun x => ?_,?_⟩
-  · split
+  · dsimp only
+    split
     · exact bounds _
     · exact left_mem_Icc.mpr order
   · funext x; simp [x.property]

@@ -77,7 +77,8 @@ private theorem nonBairePatch {S U : Set ℝ} (opened : IsOpen U) (inhabited : U
   obtain ⟨x, inside, rational⟩ := dense_iff_inter_open.mp (show Dense (range ((↑) : ℚ → ℝ))
     from Rat.denseRange_cast) _ opened inhabited
   have small : patch.Countable := (countable_range ((↑) : ℚ → ℝ)).preimage
-    Subtype.val_injective.injOn |>.mono fun y member => (agrees _ member).mp y.property
+    (show Function.Injective (Subtype.val : S → ℝ) from Subtype.val_injective)
+    |>.mono fun y member => (agrees _ member).mp y.property
   apply not_isMeagre_of_isOpen (opened.preimage continuous_subtype_val)
     (show patch.Nonempty from ⟨⟨x, (agrees x inside).mpr rational⟩, inside⟩)
   apply countableSmall small

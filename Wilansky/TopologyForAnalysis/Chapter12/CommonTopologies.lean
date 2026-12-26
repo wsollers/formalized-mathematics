@@ -7,7 +7,7 @@ open Set Filter Topology TopologicalSpace
 
 section Multiplication
 variable {G H K : Type*} [Group G] [Group H] [Group K]
-  [TopologicalSpace G] [TopologicalSpace H] [TopologicalSpace K]
+  [TopologicalSpace G] [TopologicalSpace H] [target : TopologicalSpace K]
   [IsTopologicalGroup G] [IsTopologicalGroup H]
   (first : G ≃* K) (second : H ≃* K)
 
@@ -16,7 +16,7 @@ theorem problem_12_3_201_universal
     Continuous first ∧ Continuous second ∧
     ∀ t : TopologicalSpace K, @IsTopologicalGroup K t _ →
       @Continuous G K _ t first → @Continuous H K _ t second →
-      (inferInstance : TopologicalSpace K) ≤ t := by
+      target ≤ t := by
   refine ⟨?_, ?_, fun t law regularFirst regularSecond => ?_⟩
   · simpa [Function.comp_def] using quotient.continuous.comp
       (continuous_id.prodMk (continuous_const (y := (1 : H))))
@@ -106,7 +106,7 @@ theorem problem_12_3_203 :
       ¬ @IsTopologicalAddGroup (ℝ × ℝ) (s ⊔ t) _ := by
   let s : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (DiscreteLine × ℝ))
   let t : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (ℝ × DiscreteLine))
-  have discrete : (⊥ : TopologicalSpace ℝ) ≤ inferInstance := bot_le
+  have discrete : ⊥ ≤ (inferInstance : TopologicalSpace ℝ) := bot_le
   have usual := le_refl (inferInstance : TopologicalSpace ℝ)
   refine ⟨s,t,inferInstanceAs (IsTopologicalAddGroup (DiscreteLine × ℝ)),
     inferInstanceAs (IsTopologicalAddGroup (ℝ × DiscreteLine)),

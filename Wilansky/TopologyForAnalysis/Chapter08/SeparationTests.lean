@@ -73,7 +73,8 @@ theorem problem_8_5_201_counterexample :
     let left : endpoints := ⟨0,Or.inl rfl⟩
     let right : endpoints := ⟨1,Or.inr rfl⟩
     have projection : Continuous (Prod.fst : Bool × Bool → Bool) := continuous_induced_dom
-    have same := (inferInstanceAs (PreconnectedSpace unitInterval)).constant
+    have connected : PreconnectedSpace unitInterval := inferInstance
+    have same := connected.constant
       (projection.comp F.continuous) (x := left.val) (y := right.val)
     have equality : (code left).1 = (code right).1 := by
       rw [← show F left.val = code left from congrFun agrees left,

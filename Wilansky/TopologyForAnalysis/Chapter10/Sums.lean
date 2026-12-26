@@ -71,8 +71,8 @@ def problem_10_1_103_space : PseudoMetricSpace (Σ i, E i) := by
 abbrev TruncatedSumPseudometric := @problem_10_1_103_space
 
 theorem problem_10_1_103_a : PseudoMetrizableSpace (Σ i, E i) := by
-  letI : PseudoMetricSpace (Σ i, E i) := problem_10_1_103_space
-  infer_instance
+  letI m : PseudoMetricSpace (Σ i, E i) := problem_10_1_103_space
+  exact @UniformSpace.pseudoMetrizableSpace _ m.toUniformSpace inferInstance
 abbrev FreeSumOfSemimetricSpaces := @problem_10_1_103_a
 end Distance
 
@@ -116,7 +116,7 @@ private theorem gluePartition [Finite ι] (pieces : ι → Set X) (closed : ∀ 
         · exact same ▸ hit
         · exact (outside (mem_iUnion.mpr ⟨⟨j,same⟩, hit⟩)).elim
     rw [equal]
-    exact (isClosed_iUnion_of_finite fun j => closed j.val).isOpen_compl
+    exact (isClosed_iUnion_of_finite fun j : {j // j ≠ i} => closed j.val).isOpen_compl
   haveI := compatible
   letI : ∀ i, PseudoMetricSpace (pieces i) := fun i => pseudoMetrizableSpacePseudoMetric _
   haveI := problem_10_1_103_a (E := fun i => ↥(pieces i))
@@ -179,8 +179,8 @@ abbrev DiscretePartAndCompactSingletonDoNotSuffice := problem_10_1_106
 open Tangent in
 theorem problem_10_1_106_note : ¬ @NormalSpace Half boundaryTopology ∧
     @IsDiscrete Half boundaryTopology edge ∧
-    induced (Subtype.val : edgeᶜ → Half) boundaryTopology =
-      induced (Subtype.val : edgeᶜ → Half) (inferInstance : TopologicalSpace Half) := by
+    induced (Subtype.val : ↥(edgeᶜ) → Half) boundaryTopology =
+      induced (Subtype.val : ↥(edgeᶜ) → Half) (inferInstance : TopologicalSpace Half) := by
   refine ⟨problem_5_3_201_d, problem_5_3_201_c.2, le_antisymm (induced_mono finer) ?_⟩
   rintro S ⟨U, opened, rfl⟩
   exact ⟨interior U, isOpen_interior, Set.ext fun p =>

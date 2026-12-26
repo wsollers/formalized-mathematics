@@ -1,6 +1,7 @@
 import Wilansky.TopologyForAnalysis.Chapter05.GeometricTests
 import Wilansky.TopologyForAnalysis.Chapter12.OpenImages
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import Mathlib.LinearAlgebra.Dimension.Free
 import Mathlib.Topology.Instances.ZMod
 
 noncomputable section
@@ -10,7 +11,8 @@ open Set Filter Topology TopologicalSpace
 theorem problem_12_2_206_algebra : Nonempty (ℝ ≃+ ℝ × ℝ) := by
   have equal : Module.rank ℚ ℝ = Module.rank ℚ (ℝ × ℝ) := by
     rw [rank_prod', Real.rank_rat_real, Cardinal.continuum_add_self]
-  exact (Module.Free.nonempty_linearEquiv_of_rank_eq equal).map LinearEquiv.toAddEquiv
+  obtain ⟨e⟩ := nonempty_linearEquiv_of_rank_eq equal
+  exact ⟨e.toAddEquiv⟩
 abbrev AdditiveLineAndPlaneAreIsomorphic := problem_12_2_206_algebra -- 281:37-38 Real.rank_rat_real
 
 theorem problem_12_2_206_topology : ¬ Nonempty (ℝ ≃ₜ ℝ × ℝ) := by
@@ -41,7 +43,8 @@ private theorem closedIntegerSubgroups (S : AddSubgroup ℤ) :
       have divides := (CharP.intCast_eq_zero_iff (ZMod (x.natAbs+1)) (x.natAbs+1) x).mp
         (allZero x.natAbs)
       have bound := Int.natAbs_le_of_dvd_ne_zero divides nonzero
-      simp at bound
+      rw [Int.natAbs_natCast] at bound
+      exact (Nat.not_succ_le_self _) bound
     rw [identity]
     exact isClosed_iInter fun n => isClosed_eq (coordinate n) continuous_const
   obtain ⟨a, member, nonzero⟩ := SetLike.exists_of_lt (bot_lt_iff_ne_bot.mpr trivial)
@@ -68,11 +71,13 @@ theorem problem_12_2_207_b :
       @IsTopologicalGroup (Multiplicative ℤ) s _ ∧ @IsTopologicalGroup (Multiplicative ℤ) t _ ∧
       ∀ A : Set (Multiplicative ℤ),
         @FundamentalSubset (Multiplicative ℤ) _ s A ↔ @FundamentalSubset (Multiplicative ℤ) _ t A := by
-  have groupLaw : @IsTopologicalAddGroup ℤ congruences _ := topologicalAddGroup_induced residues
+  have groupLaw : @IsTopologicalGroup (Multiplicative ℤ) congruences _ :=
+    topologicalGroup_induced residues.toMultiplicative
   have distinct : congruences ≠ ⊥ := by
     letI := congruences
     let terms (k : ℕ) : ℤ := k.factorial
     have limit : Tendsto terms atTop (𝓝 0) := by
+      change Tendsto terms atTop (@nhds ℤ (induced residues inferInstance) 0)
       rw [nhds_induced, tendsto_comap_iff]
       apply tendsto_pi_nhds.mpr
       intro n
@@ -86,9 +91,11 @@ theorem problem_12_2_207_b :
     obtain ⟨k, zero⟩ := (limit.eventually (show ∀ᶠ x : ℤ in 𝓝 0, x = 0 from
       (isOpen_discrete ({0} : Set ℤ)).mem_nhds rfl)).exists
     exact (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero k) : (k.factorial : ℤ) ≠ 0) zero
-  refine ⟨congruences, ⊥, distinct, groupLaw, by infer_instance, fun A => ?_⟩
+  letI : TopologicalSpace (Multiplicative ℤ) := ⊥
+  haveI : DiscreteTopology (Multiplicative ℤ) := ⟨rfl⟩
+  refine ⟨congruences, ⊥, distinct, groupLaw, inferInstance, fun A => ?_⟩
   exact ⟨fun fundamental K _ contains => fundamental K (closedIntegerSubgroups K.toAddSubgroup)
-    contains, fun fundamental K _ contains => fundamental K (by exact isClosed_discrete _) contains⟩
+    contains, fun fundamental K _ contains => fundamental K (isClosed_discrete _) contains⟩
 abbrev FundamentalSetsDoNotDetermineGroupTopology := problem_12_2_207_b -- 281:44-46
 
 end Wilansky.TopologyForAnalysis.Chapter12

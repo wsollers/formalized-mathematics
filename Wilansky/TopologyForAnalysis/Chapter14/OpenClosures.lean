@@ -48,7 +48,7 @@ theorem p319_l14 : ¬ ExtremallyDisconnected ℝ := by
   have apart := theorem_14_1_1.mp property (Ioo 0 1) (Ioo 1 2) isOpen_Ioo isOpen_Ioo
     (disjoint_left.mpr fun _ first second => first.2.not_ge second.1.le)
   rw [closure_Ioo (by norm_num : (0 : ℝ) ≠ 1),closure_Ioo (by norm_num : (1 : ℝ) ≠ 2)] at apart
-  exact disjoint_left.mp apart (a := 1) (by norm_num) (by norm_num)
+  exact disjoint_left.mp apart (show (1 : ℝ) ∈ Icc 0 1 by norm_num) (by norm_num)
 abbrev AdjacentIntervalsObstructOpenClosures := p319_l14 -- 319:13-15 | Adjacent real intervals meet after closure.
 
 theorem theorem_14_1_2 : ExtremallyDisconnected X ↔
@@ -97,15 +97,19 @@ theorem lemma_14_1_1 [T35Space X] [ExtremallyDisconnected X] :
     ⟨isClosed_closure,ExtremallyDisconnected.open_closure _ (opened.preimage etaContinuous)⟩
   have upper : U ⊆ W := by
     intro z member
-    exact (etaDense.induction_on z (opened.isClosed_compl.union both.1)
-      (fun x => or_iff_not_imp_left.mpr fun hit =>
-        (detect x).mpr (subset_closure (not_not.mp hit)))).resolve_left (not_not.mpr member)
+    have alternative : z ∉ U ∨ z ∈ W :=
+      etaDense.induction_on z (opened.isClosed_compl.union both.1)
+        (fun x => or_iff_not_imp_left.mpr fun hit =>
+          (detect x).mpr (subset_closure (not_not.mp hit)))
+    exact alternative.resolve_left (not_not.mpr member)
   have lower : W ⊆ closure U := by
     intro z member
-    exact (etaDense.induction_on z (both.2.isClosed_compl.union isClosed_closure)
-      (fun x => or_iff_not_imp_left.mpr fun hit =>
-        closure_minimal (preimage_mono subset_closure) (isClosed_closure.preimage etaContinuous)
-          ((detect x).mp (not_not.mp hit)))).resolve_left (not_not.mpr member)
+    have alternative : z ∉ W ∨ z ∈ closure U :=
+      etaDense.induction_on z (both.2.isClosed_compl.union isClosed_closure)
+        (fun x => or_iff_not_imp_left.mpr fun hit =>
+          closure_minimal (preimage_mono subset_closure) (isClosed_closure.preimage etaContinuous)
+            ((detect x).mp (not_not.mp hit)))
+    exact alternative.resolve_left (not_not.mpr member)
   rw [Subset.antisymm (closure_minimal upper both.1) lower]
   exact both.2
 abbrev BetaInheritsOpenClosures := @lemma_14_1_1 -- 320:6-22 | A clopen code extends to the evaluation compactification.
@@ -150,7 +154,7 @@ theorem theorem_14_1_3_ii [ExtremallyDisconnected X] {e : Y → X} (emb : IsEmbe
   refine ⟨G,H,left,right,disjoint_left.mpr ?_,Subset.rfl,Subset.rfl⟩
   intro z inG inH
   obtain ⟨_,⟨hit,other⟩,x,rfl⟩ := mem_closure_iff.mp (dense z) _ (left.inter right) ⟨inG,inH⟩
-  exact disjoint_left.mp apart (a := x) hit other
+  exact disjoint_left.mp apart (show x ∈ e ⁻¹' G from hit) other
 abbrev DenseInheritance := @theorem_14_1_3_ii -- 320:45-61 | Dense embeddings reflect the property.
 
 theorem theorem_14_1_3_iii [ExtremallyDisconnected X] {e : Y → X} {r : X → Y}
@@ -171,7 +175,7 @@ theorem problem_14_1_4 {S : Set (Beta ℕ)} (inside : range eta ⊆ S) : Extrema
   haveI := (example_14_1_1 (X := ℕ)).1
   exact theorem_14_1_3_ii IsEmbedding.subtypeVal
     (show DenseRange (Subtype.val : S → Beta ℕ) by
-      rw [DenseRange,Subtype.range_val]; exact etaDense.dense.mono inside)
+      rw [DenseRange,Subtype.range_val]; exact Dense.mono inside etaDense)
 abbrev IntermediateNaturalSubspaces := @problem_14_1_4 -- 323:21 | Every intermediate subspace of beta naturals is extremally disconnected.
 
 theorem problem_14_1_101 : (∀ U V : Set X, Disjoint U V → Disjoint (closure U) (closure V)) ↔

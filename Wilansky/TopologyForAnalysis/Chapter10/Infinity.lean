@@ -65,11 +65,13 @@ theorem problem_10_1_113_b [LocallyCompactSpace X] [T2Space X] :
       isOpen_compl_singleton.isOpenEmbedding_subtypeVal.locallyCompactSpace
     have bijective := (problem_8_1_121_puncture x).2
     have facts := pullCompact _ bijective (problem_8_1_121_corrected (fun _ h => h.isClosed) x)
-    exact ⟨_,facts.1,facts.2,bijective.1.isEmbedding_induced.t2Space⟩
+    let s := induced (restore x) inferInstance
+    exact ⟨s,facts.1,facts.2,@IsEmbedding.t2Space X (NoPointExtension x) s
+      inferInstance inferInstance (restore x) bijective.1.isEmbedding_induced⟩
 abbrev LocallyCompactHausdorffCoarserCompactHausdorff := @problem_10_1_113_b
 
 theorem problem_10_1_113_a [LocallyCompactSpace X] [SeparableSpace X] [MetrizableSpace X] :
-    ∃ s : TopologicalSpace X, (inferInstance : TopologicalSpace X) ≤ s ∧
+    ∃ s : TopologicalSpace X, t ≤ s ∧
       @CompactSpace X s ∧ @MetrizableSpace X s := by
   cases isEmpty_or_nonempty X with
   | inl empty => exact ⟨_, le_rfl, inferInstance, inferInstance⟩
@@ -82,7 +84,9 @@ theorem problem_10_1_113_a [LocallyCompactSpace X] [SeparableSpace X] [Metrizabl
       problem_10_1_112.mpr ⟨inferInstance,inferInstance,inferInstance⟩
     have bijective := (problem_8_1_121_puncture x).2
     have facts := pullCompact _ bijective (problem_8_1_121_corrected (fun _ h => h.isClosed) x)
-    exact ⟨_,facts.1,facts.2,bijective.1.isEmbedding_induced.metrizableSpace⟩
+    let s := induced (restore x) inferInstance
+    exact ⟨s,facts.1,facts.2,@IsEmbedding.metrizableSpace X (NoPointExtension x) s
+      inferInstance inferInstance (restore x) bijective.1.isEmbedding_induced⟩
 abbrev LocallyCompactSeparableMetricCoarserCompactMetric := @problem_10_1_113_a
 
 theorem problem_10_1_113_c [LocallyCompactSpace X] [RegularSpace X] :
@@ -93,7 +97,7 @@ theorem problem_10_1_113_c [LocallyCompactSpace X] [RegularSpace X] :
 abbrev LocallyCompactRegularCoarserCompactRegular := @problem_10_1_113_c
 
 theorem problem_10_1_114 (S : Set (ℝ × ℝ)) (vertical : ∀ x : ℝ, ∃! y, (x,y) ∈ S) :
-    ∃ s : TopologicalSpace S, (inferInstance : TopologicalSpace S) ≤ s ∧
+    ∃ s : TopologicalSpace S, instTopologicalSpaceSubtype ≤ s ∧
       @CompactSpace S s ∧ @MetrizableSpace S s := by
   let project : S → ℝ := fun p => p.val.1
   have bijective : Function.Bijective project := by
@@ -107,7 +111,8 @@ theorem problem_10_1_114 (S : Set (ℝ × ℝ)) (vertical : ∀ x : ℝ, ∃! y,
   have facts := @pullCompact S inferInstance ℝ s compact project bijective continuous
   refine ⟨induced project s,facts.1,facts.2,?_⟩
   letI := s
-  exact bijective.1.isEmbedding_induced.metrizableSpace
+  exact @IsEmbedding.metrizableSpace S ℝ (induced project s) s metric project
+    bijective.1.isEmbedding_induced
 abbrev GraphAdmitsCoarserCompactMetricTopology := problem_10_1_114
 
 theorem problem_10_1_203_corrected [NoncompactSpace X] [MetrizableSpace (OnePoint X)] :

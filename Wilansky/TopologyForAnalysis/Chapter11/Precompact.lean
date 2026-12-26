@@ -32,8 +32,8 @@ theorem theorem_11_3_5_i : FiniteSmallCoverProperty S ↔ TotallyBounded S := by
     let index : occupied := ⟨A,inFamily,x,inside⟩
     exact mem_iUnion₂.mpr ⟨point index,mem_range_self _,small A inFamily ⟨inside,hit index⟩⟩
   · intro bounded U member
-    obtain ⟨V,known,symmetric,small⟩ := comp_symm_of_uniformity member
-    haveI : V.IsSymm := ⟨fun _ _ => symmetric⟩
+    obtain ⟨V,known,symmetric,small⟩ := comp_symm_mem_uniformity_sets member
+    letI := symmetric
     obtain ⟨centers,finite,covered⟩ := bounded V known
     refine ⟨(fun x => ball x V) '' centers,finite.image _,fun x belongs => ?_,?_⟩
     · obtain ⟨y,center,close⟩ := mem_iUnion₂.mp (covered belongs)
@@ -81,7 +81,7 @@ theorem problem_11_3_13 (bounded : TotallyBounded S) : TotallyBounded (closure S
 abbrev PrecompactClosure := @problem_11_3_13 -- 237:31-34 =TotallyBounded.closure
 
 theorem p236_l05 (failure : ¬ TotallyBounded (univ : Set X)) :
-    ∃ U ∈ 𝓤 X, U.IsSymm ∧ ∃ x : ℕ → X, Pairwise fun i j => (x i,x j) ∉ U := by
+    ∃ U ∈ 𝓤 X, SetRel.IsSymm U ∧ ∃ x : ℕ → X, Pairwise fun i j => (x i,x j) ∉ U := by
   classical
   rw [theorem_11_3_5_iii] at failure
   push Not at failure
@@ -102,6 +102,7 @@ theorem p236_l05 (failure : ¬ TotallyBounded (univ : Set X)) :
   have later {i j : ℕ} (order : i < j) : (nextPoint (past i),nextPoint (past j)) ∉ U := by
     apply avoids (past j)
     apply grows (show i+1 ≤ j from order)
+    change nextPoint (past i) ∈ (past (i+1)).val
     unfold past
     rw [Function.iterate_succ_apply']
     exact mem_insert _ _
@@ -145,7 +146,8 @@ theorem problem_11_3_22_a (bounded : Pseudocompact X) : TotallyBounded (univ : S
   have contains {i : ℕ} (hit : (interior (ball (x i) V) ∩ ball y V).Nonempty) :
       y ∈ ball (x i) U := by
     obtain ⟨z,first,second⟩ := hit
-    exact small ⟨z,interior_subset first,symmetric second⟩
+    have close : z ∈ ball (x i) V := interior_subset first
+    exact small ⟨z,close,symmetric second⟩
   exact fun i first j second => by
     by_contra different
     exact disjoint_left.mp (apart different) (contains first) (contains second)
@@ -156,12 +158,12 @@ abbrev CountablyCompactUniformSpacePrecompact := @problem_11_3_20 -- 238:16-17
 theorem problem_11_3_21_a [CountablyCompactSpace X] [CompleteSpace X] : CompactSpace X :=
   theorem_11_3_7.mpr ⟨problem_11_3_20,inferInstance⟩
 abbrev CountablyCompactAndComplete := @problem_11_3_21_a -- 238:18-20
-theorem problem_11_3_21_b [CountablyCompactSpace X] (noncompact : ¬ CompactSpace X)
+theorem problem_11_3_21_b [countable : CountablyCompactSpace X] (noncompact : ¬ CompactSpace X)
     (v : UniformSpace X) (same : EquivalentUniformities u v) : ¬ @CompleteSpace X v := by
   have equal : u.toTopologicalSpace = v.toTopologicalSpace := same
-  haveI : @CountablyCompactSpace X v.toTopologicalSpace := equal ▸ ‹CountablyCompactSpace X›
+  have transported : @CountablyCompactSpace X v.toTopologicalSpace := equal ▸ countable
   intro complete
-  exact noncompact (equal.symm ▸ @problem_11_3_21_a X v _ complete)
+  exact noncompact (equal.symm ▸ @problem_11_3_21_a X v transported complete)
 abbrev CountablyCompactNoncompactHasNoCompleteUniformity := @problem_11_3_21_b -- 238:20-22
 theorem problem_11_3_22_b [CompleteSpace X] (bounded : Pseudocompact X) : CompactSpace X :=
   theorem_11_3_7.mpr ⟨problem_11_3_22_a bounded,inferInstance⟩
@@ -174,7 +176,7 @@ theorem problem_11_3_21_c [TopologicalSpace X] [T35Space X] [CountablyCompactSpa
 abbrev CountablyCompactRealcompactImpliesCompact := @problem_11_3_21_c -- 238:22-23
 theorem problem_11_3_18 {u v : UniformSpace X} (same : CauchyEquivalent u v) :
     @TotallyBounded X u univ ↔ @TotallyBounded X v univ := by
-  rw [theorem_11_3_6,theorem_11_3_6]
+  rw [@theorem_11_3_6 X u,@theorem_11_3_6 X v]
   exact forall_congr' fun F => same F
 abbrev CauchyEquivalentPrecompactness := @problem_11_3_18 -- 237:57-59
 
@@ -183,7 +185,7 @@ def p238_l51 [UniformSpace X] (B : Set (SetRel X X)) :=
 abbrev UniformSubbase := @p238_l51 -- 238:51-53
 theorem problem_11_3_107 [UniformSpace X] {B : Set (SetRel X X)} (basis : UniformSubbase B)
     {S : Set X} (covers : ∀ U ∈ B, finiteSmallCover S U) : TotallyBounded S := by
-  apply theorem_11_3_5_i.mpr
+  apply theorem_11_3_5_i.mp
   intro U member
   obtain ⟨F,inside,finite,small⟩ := basis.2 U member
   suffices finiteSmallCover S (⋂₀ F) by
@@ -210,7 +212,7 @@ theorem problem_11_4_122_a {ι : Type*} {Z : ι → Type*} [∀ i, UniformSpace 
     TotallyBounded (univ : Set (∀ i, Z i)) := by
   apply theorem_11_3_6.mpr
   intro F
-  apply cauchy_pi_iff'.mpr
+  apply (cauchy_pi_iff' (l := (F : Filter (∀ i, Z i)))).mpr
   intro i
   exact theorem_11_3_6.mp (bounded i) (F.map fun x => x i)
 abbrev PrecompactProduct := @problem_11_4_122_a -- 247:13-14 cauchy_pi_iff'
