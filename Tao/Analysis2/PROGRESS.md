@@ -495,6 +495,8 @@ identifying the series with the library exponential.
 
 Definition 4.5.3 sets e = exp(1). Positivity follows from the
 exponential laws, and the nth term at one simplifies to 1/n!.
+The ordered series sums to e (`definition_4_5_3_sum`). Absolute
+convergence permits splitting off the first N terms for any N.
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

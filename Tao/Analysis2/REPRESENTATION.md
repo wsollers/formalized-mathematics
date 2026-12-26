@@ -1450,7 +1450,10 @@ also appears in the earlier flat example.
 
 Definition 4.5.3 uses the value at one of the same exponential
 series. Positivity holds by Theorem 4.5.2(e). With x = 1 each
-numerator xⁿ is one, including at degree zero.
+numerator xⁿ is one, including at degree zero. Theorem 4.5.2(a)
+therefore gives the ordered sum e of the reciprocal factorials
+as well as absolute convergence. By uniqueness of the limit, the
+finite sum over 0 ≤ k < N plus the tail from N equals e.
 For irrationality the reciprocal factorial tail lies strictly between
 zero and the reciprocal of the last included factorial. Multiplication
 by that factorial clears all denominators of the prefix. The same tail

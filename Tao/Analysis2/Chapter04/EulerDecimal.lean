@@ -8,12 +8,8 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Tao.Analysis1.Chapter07
-
 theorem eulerDecimalBounds : 2.718281828 < eulerNumber ∧ eulerNumber < 2.718281829 := by
-  have he := remark_7_2_3 reciprocalFactorialSummable.hasSum.tendsto_sum_nat
-    definition_4_5_3_sum
-  rw [← reciprocalFactorialSummable.sum_add_tsum_nat_add (13+1)] at he
+  have he := eulerSeriesSplit (13+1)
   obtain ⟨hp,hb⟩ := exercise_4_5_2_tail (n := 13) (by decide)
   have h : 2.718281828 < (∑ i ∈ Finset.range (13+1), reciprocalFactorial i) ∧
       (∑ i ∈ Finset.range (13+1), reciprocalFactorial i) + reciprocalFactorial 13 <

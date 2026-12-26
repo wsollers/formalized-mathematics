@@ -2,24 +2,14 @@ import Tao.Analysis2.Chapter04.EulerSeries
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.NumberTheory.Real.Irrational
 
-/-! Definition 4.5.3 and Exercise 4.5.2 (PDF 93–94). Compare the tail
+/-! Exercise 4.5.2 (PDF 94). Compare the tail
 of Euler's series with a geometric series, then clear denominators. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter08
-
-theorem definition_4_5_3_sum : SumsTo reciprocalFactorial eulerNumber := by
-  rw [← expTermsAtOne]
-  exact exponentialSum 1
-
-abbrev EulerNumberSeries := definition_4_5_3_sum
-
-theorem reciprocalFactorialSummable : Summable reciprocalFactorial := by
-  rw [← expTermsAtOne]
-  exact (AbsoluteSummabilityBridge _).mp (exponentialAbsolute 1)
+open Tao.Analysis1.Chapter07
 
 theorem exercise_4_5_2_hint {n : ℕ} (hn : 3 ≤ n) (k : ℕ) :
     2^(k+1) * n.factorial < (n+(k+1)).factorial := by
@@ -68,9 +58,7 @@ theorem scaledEulerPrefix (n : ℕ) :
 theorem exercise_4_5_2_noninteger {n : ℕ} (hn : 3 ≤ n) (z : ℤ) :
     (n.factorial:ℝ) * eulerNumber ≠ z := by
   obtain ⟨u,hu⟩ := scaledEulerPrefix n
-  have he := remark_7_2_3 reciprocalFactorialSummable.hasSum.tendsto_sum_nat
-    definition_4_5_3_sum
-  rw [← reciprocalFactorialSummable.sum_add_tsum_nat_add (n+1)] at he
+  have he := eulerSeriesSplit (n+1)
   obtain ⟨hp,hb⟩ := exercise_4_5_2_tail hn
   have hpos : 0 < (n.factorial:ℝ) := by positivity
   rw [reciprocalFactorial,lt_div_iff₀ hpos] at hb
