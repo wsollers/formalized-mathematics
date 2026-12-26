@@ -2566,3 +2566,12 @@ first derivative exists and zero elsewhere. On U it agrees with
 on U, its expansion uses only values on U. Consequently the second
 differential works for every representative of (10.59). Pointwise
 uniqueness gives uniqueness on U.
+
+PDF 97:21–28. For Definition 1 take order zero to be the original
+mapping on U and write the positive order in (10.60) as n + 1. Store the
+normed range space at each step. The new domain is precisely where
+the preceding mapping admits a tangent in the sense of §10.3. Each
+such point is interior to the preceding domain, hence belongs to U.
+Thus the total representative used to express increments is needed
+only on its own domain. Uniqueness of the tangent there identifies
+the next derivative without assuming differentiability everywhere.

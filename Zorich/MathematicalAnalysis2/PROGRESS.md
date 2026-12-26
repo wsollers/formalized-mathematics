@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4 and §10.5.1 through the second differential
-(printed pp. 1–80, PDF 18:1–97:20). The next passage begins at PDF 97:21.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4 and §10.5.1 through Definition 1
+(printed pp. 1–80, PDF 18:1–97:28). The next passage begins at PDF 97:29.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -46,8 +46,8 @@ Unreviewed material is outside the current counts.
 | §10.4.2a Continuously differentiable mappings | 92–95 | 19 | 4 | 0 | 23 |
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
-| §10.5.1 Definition of the nth differential through the second differential | 97 | 1 | 2 | 0 | 3 |
-| Cumulative | 18–97 | 823 | 23 | 39 | 885 |
+| §10.5.1 Definition of the nth differential through Definition 1 | 97 | 3 | 2 | 0 | 5 |
+| Cumulative | 18–97 | 825 | 23 | 39 | 887 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -983,6 +983,10 @@ condition. This completes §10.4.
 [SecondDifferential](Chapter10/SecondDifferential.lean) equips
 the first derivative space with the transformation norm and proves
 uniqueness of the second differential on the open domain.
+
+[HigherDifferentials](Chapter10/HigherDifferentials.lean) iterates
+the tangent mapping on its successive domains of differentiability and
+proves the recurrence (10.60) by uniqueness.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
