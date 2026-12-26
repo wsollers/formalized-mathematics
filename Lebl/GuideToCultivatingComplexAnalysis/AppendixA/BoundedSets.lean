@@ -124,4 +124,27 @@ theorem exercise_A_1_6_a {X : Type*} [MetricSpace X] [Nonempty X] (S : Set X) :
     exact ⟨center, B, bound⟩
 abbrev RecenterBound := @exercise_A_1_6_a -- 236:30-32
 
+/-- Supplied solution of Exercise A.1.6(b). A center bound gives
+twice that bound for all pair distances. Conversely choose a point
+of S and bound its distances by the finite supremum. -/
+theorem exercise_A_1_6_b {X : Type*} [MetricSpace X] {S : Set X} (inhabited : S.Nonempty) :
+    BoundedAboutSomePoint S ↔ DiameterBySupremum S < ⊤ := by
+  have supremum := diameterIsLeastUpperBound S
+  constructor
+  · rintro ⟨center, B, bound⟩
+    suffices DiameterBySupremum S ≤ ENNReal.ofReal (B + B) from
+      lt_of_le_of_lt this ENNReal.ofReal_lt_top
+    apply supremum.2
+    rintro _ ⟨x, hx, y, hy, rfl⟩
+    rw [edist_dist]
+    apply ENNReal.ofReal_le_ofReal
+    exact (dist_triangle_left x y center).trans (add_le_add (bound x hx) (bound y hy))
+  · intro finite
+    obtain ⟨center, member⟩ := inhabited
+    refine ⟨center, (DiameterBySupremum S).toReal, ?_⟩
+    intro x hx
+    rw [dist_edist]
+    exact ENNReal.toReal_mono finite.ne (supremum.1 ⟨center, member, x, hx, rfl⟩)
+abbrev BoundedByDiameter := @exercise_A_1_6_b -- 236:33-33
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
