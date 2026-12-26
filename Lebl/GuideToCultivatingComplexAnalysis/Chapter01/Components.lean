@@ -1,7 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Plane
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.ComplexSums
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Partitions
-import Lebl.BasicAnalysis1.Chapter05.Averages
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter01
@@ -30,19 +29,16 @@ theorem p012_l12 {f : ℂ → ℂ} {z : ℂ} {s : Set ℂ} {u v : ℝ}
       {r : ℝ | z + r • d ∈ s} 0 := p012_l23 du dv
 abbrev BothCoordinateDirections := @p012_l12
 
-open Lebl.BasicAnalysis1.Chapter05
-
-def p012_l27 (f : ℝ → ℂ) (a b : ℝ) :=
-  RI (fun t => (f t).re) a b ∧ RI (fun t => (f t).im) a b
+def p012_l27 := Riemann.componentwise
 abbrev ComplexRI := p012_l27
 
-def p012_l29 (f : ℝ → ℂ) (a b : ℝ) : ℂ :=
-  area (fun t => (f t).re) a b + I * area (fun t => (f t).im) a b
+def p012_l29 := Riemann.integral
 abbrev ComplexIntegral := p012_l29
 
 def p012_l41 {E : Type*} [AddCommGroup E] [Module ℝ E] {n : ℕ}
     (e : Module.Basis (Fin n) ℝ E) (f : ℝ → E) (a b : ℝ) (v : E) : Prop :=
-  ∀ i, Has (fun t => e.repr (f t) i) a b (e.repr v i)
+  ∀ i, Riemann.Integrable (fun t => e.repr (f t) i) a b ∧
+    Riemann.area (fun t => e.repr (f t) i) a b = e.repr v i
 abbrev VectorRiemannIntegralInBasis := @p012_l41
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter01

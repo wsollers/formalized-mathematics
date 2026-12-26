@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 254 modules and the book aggregate is
+The build target for all 255 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -54,8 +54,7 @@ inequality to the complex sum of their weighted values. Letting both
 gaps tend to zero gives the stated estimate. The right-endpoint sum
 estimate on p. 12 now uses the Guide's own interval partitions.
 Exercises 3.1.5(c) and 3.1.14 use repeated bisection to obtain such
-partitions of arbitrarily small mesh. The line integral bridge in
-Chapter 3 still uses Basic Analysis I.
+partitions of arbitrarily small mesh.
 
 Chapter 2 includes §§2.1–2.4, including conformality. The four sections
 have 8, 23, 12 and 18 exercise headings, respectively, represented by
@@ -75,6 +74,16 @@ integrals, and Schwarz's lemma and automorphisms. The sections have
 direct references. Only the derivative bound using the domain alone
 (page 72) remains open. It has a counterexample for a fixed order and
 a corrected asymptotic estimate for large orders.
+
+For the Riemann integrability argument on p. 53 (`p053_l45`), take
+the continuous extension of each component on each closed arc.
+Uniform continuity makes the oscillation small on fine intervals.
+The lower and upper step functions take the actual integrand value
+at the cuts, so no derivative is required at a corner. Join the step
+bounds across all arcs. Both the Darboux and interval integral values
+lie between their areas, which proves equality as the gaps shrink.
+The real, complex and vector integral interfaces in Chapter 1 and the
+line integral bridge now use only this Guide and Mathlib.
 
 The footnote to Proposition 3.1.7 on page 57 (`p057_l112`) now has
 a supplied proof. Factor the holomorphic derivative at each critical

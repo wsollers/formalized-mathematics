@@ -33,8 +33,13 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   intervals and includes the point case. The right-endpoint sum
   estimate `p012_l84` uses induction on these joins. The same
   subdivisions serve the small-arc arguments on pp. 56 and 60.
-  The component and vector interfaces used alongside the Chapter 3
-  bridge still use `RI`, `Has` and `area` from `Lebl.BasicAnalysis1.Chapter05`.
+  The component and vector definitions on p. 12 use the same real
+  integrability criterion and integral as the Chapter 3 argument.
+  In `p053_l45` the componentwise Riemann integral of the path
+  integrand equals the complex interval integral in `Line`.
+  `Riemann.integrableOfExtension` only needs agreement with a
+  continuous extension on the open cell, allowing arbitrary cut
+  values and zero velocities.
 - `polar` writes the unit phase on the right. `Arguments` is set-valued
   and empty at zero. `PrincipalArgument` requires a nonzero input, takes
   values in `(-π,π]`, and jumps across the negative axis. A sector requires

@@ -27,6 +27,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.SeriesAlgebra
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.Termwise
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.Equations
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.Identity
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.PiecewiseIntegral
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Paths
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Circuits
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Changes

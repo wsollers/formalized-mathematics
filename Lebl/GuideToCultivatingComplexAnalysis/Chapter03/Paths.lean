@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.Components
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.PiecewiseIntegral
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter02.Differentiation
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
@@ -103,24 +104,23 @@ def definition_3_1_3 (γ : ℝ → ℂ) (a b : ℝ) (f : ℂ → ℂ) : ℂ :=
   ∫ t in a..b, f (γ t) * deriv γ t
 abbrev Line := definition_3_1_3
 
-open Lebl.BasicAnalysis1.Chapter05 in
 private theorem riOfPieces (h : Pieces reg γ a b) (F : ℝ → ℂ → ℝ)
     (k : ∀ x y v, Icc x y ⊆ Icc a b → ContinuousOn v (Icc x y) →
       ContinuousOn (fun t => F t (v t)) (Icc x y)) :
-    RI (fun t => F t (deriv γ t)) a b ∧
+    Riemann.Integrable (fun t => F t (deriv γ t)) a b ∧
       IntervalIntegrable (fun t => F t (deriv γ t)) volume a b := by
   induction h with
   | @arc a b lt v _ cv D =>
     have w := k a b v Subset.rfl cv
     have e : EqOn (fun t => F t (v t)) (fun t => F t (deriv γ t)) (Ioo a b) :=
       fun t ht => congrArg (F t) (D t ht).deriv.symm
-    exact ⟨(exercise_5_2_3 (lemma_5_2_7 lt.le w) e).1,
+    exact ⟨Riemann.integrableOfExtension lt.le w e.symm,
       (ContinuousOn.intervalIntegrable (by rw [uIcc_of_le lt.le]; exact w)).congr_uIoo
         (by rw [uIoo_of_le lt.le]; exact e)⟩
   | join p q l r =>
     specialize l fun x y v s => k x y v (s.trans (Icc_subset_Icc le_rfl q.lt.le))
     specialize r fun x y v s => k x y v (s.trans (Icc_subset_Icc p.lt.le le_rfl))
-    exact ⟨(proposition_5_2_2 p.lt.le q.lt.le).1.mpr ⟨l.1,r.1⟩, l.2.trans r.2⟩
+    exact ⟨l.1.join r.1, l.2.trans r.2⟩
 
 theorem Pieces.integrable (h : Pieces reg γ a b) {E : Type*} [NormedAddCommGroup E]
     (F : ℝ → ℂ → E) (k : ∀ x y v, Icc x y ⊆ Icc a b → ContinuousOn v (Icc x y) →
@@ -142,7 +142,9 @@ theorem Pieces.int (h : Pieces reg γ a b) (k : ContinuousOn f (γ '' Icc a b)) 
   h.integrable (fun t v => f (γ t) * v) fun _ _ _ s cv =>
     ((k.comp (p052_l28 h) (mapsTo_image _ _)).mono s).mul cv
 
-open Lebl.BasicAnalysis1.Chapter05 in
+/-- On each piece use the continuous velocity, assigning the actual
+integrand separately at its endpoints. The Darboux bounds give Riemann
+integrability before comparing with the interval integral. -/
 theorem p053_l45 (h : Pieces reg γ a b) (k : ContinuousOn f (γ '' Icc a b)) :
     ComplexRI (fun t => f (γ t) * deriv γ t) a b ∧
     ComplexIntegral (fun t => f (γ t) * deriv γ t) a b = Line γ a b f := by
@@ -152,8 +154,9 @@ theorem p053_l45 (h : Pieces reg γ a b) (k : ContinuousOn f (γ '' Icc a b)) :
   have i := riOfPieces h (fun t v => (f (γ t) * v).im)
     (fun _ _ _ s cv => continuous_im.comp_continuousOn ((w.mono s).mul cv))
   refine ⟨⟨r.1, i.1⟩, ?_⟩
-  unfold ComplexIntegral Chapter01.p012_l29 Line definition_3_1_3
-  rw [p185_l60 r.1 r.2, p185_l60 i.1 i.2, mul_comm I]
+  unfold ComplexIntegral Chapter01.p012_l29 Riemann.integral Riemann.pair Line definition_3_1_3
+  rw [Riemann.area_eq_intervalIntegral r.1 r.2, Riemann.area_eq_intervalIntegral i.1 i.2,
+    mul_comm I]
   have er := Complex.reCLM.intervalIntegral_comp_comm (h.int k)
   have ei := Complex.imCLM.intervalIntegral_comp_comm (h.int k)
   simp only [Complex.reCLM_apply] at er
