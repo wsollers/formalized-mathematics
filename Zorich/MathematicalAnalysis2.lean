@@ -233,3 +233,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.MaximumSpeed
 import Zorich.MathematicalAnalysis2.Chapter10.ChordAndArc
 import Zorich.MathematicalAnalysis2.Chapter10.LimitingDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.ZeroDerivativeConvex
+import Zorich.MathematicalAnalysis2.Chapter10.ZeroDerivativeConnected

@@ -2522,3 +2522,11 @@ derivative used in (10.46) is zero on every contained segment.
 Formula (10.26) makes the supremum zero and forces equality
 of the endpoint images. Convexity supplies such a segment for
 any two points. The pairwise statement also covers empty U.
+
+PDF 96:46–47. Use the open separation formulation of
+connectedness, called IsPreconnected in Lean. As in Definition 2
+of §9.4 this allows the empty set. A ball about any point z in U
+contains the segments from z to all points of that ball. Part (a)
+gives equality of values along each such segment. For a fixed x
+the two sets in U where f equals f(x) and where it differs from
+f(x) are therefore open. If both are nonempty they separate U.
