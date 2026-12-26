@@ -303,6 +303,11 @@ converges there. A single cutoff then bounds the middle term in the
 triangle inequality by ε/3 at every center. Uniform equicontinuity
 bounds both outer terms by ε/3, so completeness of ℂ gives the limit.
 
+The supplied solution of Exercise 6.1.9 uses the mean-value inequality
+for complex-valued functions on the real interval. The common derivative
+bound gives a common Lipschitz constant, hence equicontinuity. Apply
+Theorem 6.1.6 to the restrictions to [0, 1]. The uniform limit is continuous.
+
 Remark 6.3.2 (`remark_6_3_2`) mentions the Schwarz–Christoffel formula
 without a proof. The supplied argument starts with the normalized
 Riemann map. Connectedness of the polygonal boundary gives simple

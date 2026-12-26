@@ -1,6 +1,7 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Envelopes
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Families
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Punctures
+import Mathlib.Analysis.Normed.Module.Connected
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter07

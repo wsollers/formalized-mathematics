@@ -123,17 +123,6 @@ theorem p149_l03 :
       ⟨g,fun x _ => t x⟩⟩
 abbrev SineObstruction := p149_l03
 
-theorem exercise_6_1_9 (f d : ℕ → ℝ → ℂ)
-    (h : ∀ n x, x ∈ Icc (0:ℝ) 1 → HasDerivWithinAt (f n) (d n x) (Icc 0 1) x)
-    {M : ℝ} (m : 0 < M) (b : ∀ n x, x ∈ Icc (0:ℝ) 1 → ‖d n x‖ ≤ M)
-    (p : PointBound fun n (x : Icc (0:ℝ) 1) => f n x) :
-    ∃ g : C(Icc (0:ℝ) 1,ℂ), ∃ σ : ℕ → ℕ, StrictMono σ ∧
-      TendstoUniformly (fun i x => f (σ i) x.val) g atTop := by
-  let a : Icc (0:ℝ) 1 := ⟨0,by simp⟩
-  obtain ⟨L,l⟩ := p a
-  exact BasicAnalysis2.Chapter11.corollary_11_6_11 f d h ⟨M,m.le⟩ b a L l
-abbrev BoundedDerivativeSelection := @exercise_6_1_9
-
 open BasicAnalysis2.Chapter11 in
 theorem exercise_6_1_10 :
     JointBound (fun i => pinch (i+1)) ∧ (∀ x, Tendsto (fun n => pinch (n+1) x) atTop (𝓝 0)) ∧

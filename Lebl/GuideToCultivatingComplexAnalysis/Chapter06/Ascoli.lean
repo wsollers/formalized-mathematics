@@ -93,6 +93,30 @@ theorem theorem_6_1_6 [CompactSpace X] {f : ℕ → X → ℂ}
     (uniform.tendstoUniformlyOn_of_tendsto fun x _ => tends x)⟩
 abbrev CompactAscoli := @theorem_6_1_6
 
+/-- Supplied solution of Exercise 6.1.9, p. 153. The common bound
+on real derivatives gives one Lipschitz constant on the interval.
+Theorem 6.1.6 then applies to the restricted maps. -/
+theorem exercise_6_1_9 (f d : ℕ → ℝ → ℂ)
+    (h : ∀ n x, x ∈ Icc (0:ℝ) 1 → HasDerivWithinAt (f n) (d n x) (Icc 0 1) x)
+    {M : ℝ} (m : 0 < M) (b : ∀ n x, x ∈ Icc (0:ℝ) 1 → ‖d n x‖ ≤ M)
+    (p : PointBound fun n (x : Icc (0:ℝ) 1) => f n x) :
+    ∃ g : C(Icc (0:ℝ) 1,ℂ), ∃ σ : ℕ → ℕ, StrictMono σ ∧
+      TendstoUniformly (fun i x => f (σ i) x.val) g atTop := by
+  let F (n : ℕ) (x : Icc (0:ℝ) 1) := f n x
+  have equi : UniformEquicontinuous F := by
+    apply LipschitzWith.uniformEquicontinuous _ ⟨M, m.le⟩
+    intro n
+    apply (lipschitzOnWith_iff_restrict (f := f n) (s := Icc (0:ℝ) 1)).mp
+    apply (convex_Icc ..).lipschitzOnWith_of_nnnorm_hasDerivWithin_le (h n)
+    intro x hx
+    exact_mod_cast b n x hx
+  obtain ⟨_, σ, increasing, g, uniform⟩ := theorem_6_1_6 p equi.equicontinuous
+  have continuous : Continuous g :=
+    uniform.continuous (Eventually.frequently (Eventually.of_forall fun n =>
+      equi.equicontinuous.continuous (σ n)))
+  exact ⟨⟨g, continuous⟩, σ, increasing, uniform⟩
+abbrev BoundedDerivativeSelection := @exercise_6_1_9
+
 variable {U : Set ℂ}
 
 def layer (U : Set ℂ) (n : ℕ) :=
