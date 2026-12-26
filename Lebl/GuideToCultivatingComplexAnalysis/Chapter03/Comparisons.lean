@@ -1,21 +1,13 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Oscillations
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Gauge
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.CosineSeries
-import Bruckner.ElementaryRealAnalysis.Chapter08.GaugeDerivative
+import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.PSeries
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.Chapter03
 open Set Real Filter MeasureTheory
-open Bruckner.ElementaryRealAnalysis.Chapter08
 open scoped Topology
-
-theorem p061_l64 : ∃ (a b : ℝ) (F f : ℝ → ℝ), a < b ∧
-    (∀ x ∈ Icc a b, HasDerivWithinAt F (f x) (Icc a b) x) ∧
-    HasGaugeIntegral f a b (F b - F a) ∧ ¬ RiemannIntegrable f a b := by
-  obtain ⟨a,b,F,f,h,d,_,i,j⟩ := p554_l04
-  exact ⟨a,b,F,f,h,d,i,j⟩
-abbrev GaugeButNotRiemann := p061_l64
 
 theorem p061_l65 : ∃ F : ℝ → ℝ, Differentiable ℝ F ∧
     Gauge.HasIntegral (deriv F) 0 1 (F 1 - F 0) ∧ ¬IntervalIntegrable (deriv F) volume 0 1 := by
@@ -70,6 +62,27 @@ theorem p061_l65 : ∃ F : ℝ → ℝ, Differentiable ℝ F ∧
   rw [z] at s u
   linarith [intervalIntegral.integral_nonneg_of_forall (μ := volume) (m n).1 (fun t => norm_nonneg (deriv F t))]
 abbrev GaugeButNotLebesgue := p061_l65
+
+/-- The same derivative also answers the Riemann part of Lebl's
+footnote. Any Darboux enclosure would bound its absolute value by the
+sum of the absolute values of two step functions. As the derivative
+is measurable, this would force absolute integrability on [0,1]. -/
+theorem p061_l64 : ∃ (a b : ℝ) (F f : ℝ → ℝ), a < b ∧
+    (∀ x ∈ Icc a b, HasDerivWithinAt F (f x) (Icc a b) x) ∧
+    Gauge.HasIntegral f a b (F b - F a) ∧ ¬Chapter01.Riemann.Integrable f a b := by
+  obtain ⟨F, diff, gauge, divergent⟩ := p061_l65
+  refine ⟨0, 1, F, deriv F, zero_lt_one,
+    fun x _ => (diff x).hasDerivAt.hasDerivWithinAt, gauge, fun ri => divergent ?_⟩
+  obtain ⟨l, u, _, _, low, high, bounds, _⟩ := ri 1 one_pos
+  apply (low.value.1.norm.add high.value.1.norm).mono_fun' (aestronglyMeasurable_deriv F _)
+  filter_upwards [ae_restrict_mem measurableSet_uIoc] with x hx
+  rw [uIoc_of_le zero_le_one] at hx
+  obtain ⟨left, right⟩ := bounds x ⟨hx.1.le, hx.2⟩
+  simp only [Real.norm_eq_abs, abs_le]
+  constructor
+  · linarith [neg_le_abs (l x), abs_nonneg (u x)]
+  · linarith [abs_nonneg (l x), le_abs_self (u x)]
+abbrev GaugeButNotRiemann := p061_l64
 
 theorem p074_l23 {a b c : ℝ} {g : ℝ → ℝ} (k : ContinuousOn g (Ioo a b))
     (hc : c ∈ Ioo a b) (x : ℝ) (hx : x ∈ Ioo a b) :

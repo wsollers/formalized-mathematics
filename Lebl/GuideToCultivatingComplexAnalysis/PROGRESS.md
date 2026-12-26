@@ -104,6 +104,13 @@ also constructs a fine subdivision for any positive gauge and proves
 uniqueness of the integral. Applying the formula to each real linear
 projection recovers the complex formula on each path piece.
 
+The supplied counterexample `p061_l64` uses the same derivative as
+`p061_l65`. It has a gauge integral on [0,1]. Any two Darboux step
+bounds would give an integrable majorant of its absolute value.
+The derivative is measurable, so the harmonic variation estimate
+in `p061_l65` rules out those bounds. Both comparisons now use the
+Guide's own gauge and Riemann definitions.
+
 Lebl mentions continuous nowhere differentiable functions on p. 74
 without giving a construction. The supplied example `p074_l27` sums
 cosines with amplitudes 2⁻ⁿ and frequencies growing by a factor of

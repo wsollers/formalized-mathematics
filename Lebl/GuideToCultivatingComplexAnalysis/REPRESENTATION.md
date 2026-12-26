@@ -151,7 +151,10 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   `Gauge.HasIntegral` tests every such sum for a positive gauge chosen
   separately for each tolerance. `Gauge.subdivision` proves existence
   by extending from the supremum of the reachable endpoints.
-  It does not assert Lebesgue integrability of arbitrary derivatives.
+  The gauge definition does not require absolute integrability.
+  The comparison on p. 61 (`p061_l64`) uses the same derivative as
+  `p061_l65` and tests Riemann integrability by the step criterion
+  of p. 270.
 - The real example on p. 74, lines 27–28, uses
   `CosineSeries.wave x = ∑ n ≥ 0, 2⁻ⁿ cos(20ⁿ x π)`.
   `CosineSeries.increment` treats every pair of consecutive grid
