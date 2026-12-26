@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 255 modules and the book aggregate is
+The build target for all 256 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -94,6 +94,15 @@ chosen to preserve order and fix the endpoints. A finite subdivision
 then gives a regular parametrization of the same traversal. This uses
 analyticity of holomorphic functions and isolation of zeros, developed
 later in the book.
+
+Lebl mentions continuous nowhere differentiable functions on p. 74
+without giving a construction. The supplied example `p074_l27` sums
+cosines with amplitudes 2⁻ⁿ and frequencies growing by a factor of
+twenty. Geometric domination gives continuity. On each interval of
+the grid of width 20⁻ᵐ, all frequencies above m have zero increment.
+The mth term dominates the earlier terms, so the absolute slope is
+at least 10ᵐ. A derivative at any point would bound these slopes on
+the shrinking grid intervals containing it.
 
 Chapter 4 covers §§4.1–4.7, including homotopy, Green's theorem and
 piecewise regular boundaries. The sections have 9, 6, 10, 9, 6, 5 and 7

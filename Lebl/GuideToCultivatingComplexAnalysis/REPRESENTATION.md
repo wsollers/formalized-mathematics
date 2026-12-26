@@ -147,6 +147,12 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   separately on each piece. `GaugePieces` instead applies the gauge
   fundamental theorem to every real linear projection on each closed arc.
   It does not assert Lebesgue integrability of arbitrary derivatives.
+- The real example on p. 74, lines 27–28, uses
+  `CosineSeries.wave x = ∑ n ≥ 0, 2⁻ⁿ cos(20ⁿ x π)`.
+  `CosineSeries.increment` treats every pair of consecutive grid
+  points, including negative indices. The final contradiction uses
+  both endpoints, allowing the point under consideration to equal
+  one of them.
 - `Track U` includes the interval, regularity and image constraint.
   `Chain U` is a list of integer-weighted tracks. `SameChain` compares
   signed integrals for every continuous test on `U`; `Cycle` means

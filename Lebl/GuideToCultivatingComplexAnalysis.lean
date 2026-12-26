@@ -44,6 +44,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Cauchy
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Cuts
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.TestFunctions
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Oscillations
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.CosineSeries
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Comparisons
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Modulus
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Entire

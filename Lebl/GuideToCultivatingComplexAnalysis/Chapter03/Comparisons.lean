@@ -1,6 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Oscillations
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.Smoothing
-import Lebl.BasicAnalysis1.Chapter04.RoughCurve
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter03.CosineSeries
 import Bruckner.ElementaryRealAnalysis.Chapter08.GaugeDerivative
 import Mathlib.Analysis.PSeries
 
@@ -108,9 +108,5 @@ theorem p074_l23 {a b c : ℝ} {g : ℝ → ℝ} (k : ContinuousOn g (Ioo a b))
     (ContinuousOn.stronglyMeasurableAtFilter isOpen_Ioo k x hx)
     (k.continuousAt (isOpen_Ioo.mem_nhds hx))
 abbrev RealContinuousPrimitive := @p074_l23
-
-theorem p074_l27 : ∃ g : ℝ → ℝ, Continuous g ∧ ∀ x, ¬DifferentiableAt ℝ g x :=
-  Lebl.BasicAnalysis1.Chapter04.p157_l11
-abbrev RoughContinuousIntegrand := p074_l27
 
 end Lebl.GuideToCultivatingComplexAnalysis.Chapter03
