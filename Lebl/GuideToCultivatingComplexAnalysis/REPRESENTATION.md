@@ -700,6 +700,9 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
 - Euclidean coordinates use `EuclideanSpace ℝ (Fin n)` and `WithLp.toLp`.
   Lemma A.1.3 works directly with the coordinate functions `Fin n → ℝ`.
   The finite sums include the case of a zero vector.
+  In Example A.1.4, `EuclideanSpace.dist_eq` supplies the coordinate
+  formula. The proof of the triangle inequality expands the square
+  and uses the Guide's finite Cauchy–Schwarz inequality.
   The product metric in A.5.3 is the maximum. Plane examples expressed
   on `ℝ × ℝ` use the same coordinate topology as the Euclidean plane
   (A.3.10). Connected and disconnected both require nonemptiness.

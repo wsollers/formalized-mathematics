@@ -6,25 +6,8 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev example_A_1_4 := @example_7_1_5
-abbrev EuclideanDistanceFormula := @example_A_1_4 -- 233:82-150
-
 abbrev p233_l89 := @p258_l90
 abbrev EuclideanLine := @p233_l89 -- 233:89-90
-
-theorem p233_l92 {n : ℕ} (x y z : E n) :
-    dist x z ^ 2 = dist x y ^ 2 + dist y z ^ 2 +
-      2 * ∑ i, (x i - y i) * (y i - z i) ∧
-    dist x z ^ 2 ≤ (dist x y + dist y z)^2 := by
-  have e (u v : E n) : dist u v ^ 2 = ∑ i, (u i - v i)^2 := by
-    rw [(example_7_1_5 n).2, Real.sq_sqrt (by positivity)]
-  constructor
-  · rw [e, e, e, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl
-    intro i _
-    ring
-  · exact pow_le_pow_left₀ dist_nonneg (dist_triangle x y z) 2
-abbrev SquaredEuclideanTriangle := @p233_l92 -- 233:90-150
 
 theorem example_A_1_5 :
     definition_7_1_1 (dist (α := ℂ)) ∧

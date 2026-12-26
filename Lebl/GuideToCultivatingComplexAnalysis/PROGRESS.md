@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 45 | 242 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 46 | 241 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1784 | 493 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1785 | 492 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -557,6 +557,12 @@ Lemma A.1.3 follows the expansion on p. 233. Each square in the
 double sum is nonnegative. The identity in `p233_l03` gives twice
 the difference between the product of the two square sums and the
 square of the scalar product. Canceling two gives the inequality.
+
+For Example A.1.4, expand the squared distance from x to z through y
+as in `p233_l92`. Apply Lemma A.1.3 to the two displacement vectors.
+Their scalar product is bounded above by the product of their lengths,
+which completes the square. Taking square roots proves the triangle
+inequality. All four metric laws now follow from the coordinate formula.
 
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
