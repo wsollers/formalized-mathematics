@@ -13,7 +13,7 @@ variable {G : Type u} [Group G] [topology : TopologicalSpace G] [IsTopologicalGr
 
 theorem inducedRight {f : G →* H} (induced : IsInducing f) :
     @IsUniformInducing G H (RightStructure G) (RightStructure H) f := by
-  constructor
+  refine @IsUniformInducing.mk G H (RightStructure G) (RightStructure H) f ?_
   change Filter.comap (Prod.map f f) (Filter.comap (fun p : H × H => p.2*p.1⁻¹) (𝓝 1)) =
     Filter.comap (fun p : G × G => p.2*p.1⁻¹) (𝓝 1)
   rw [IsTopologicalGroup.isInducing_iff_nhds_one.mp induced,Filter.comap_comap,Filter.comap_comap]
@@ -22,16 +22,20 @@ theorem inducedRight {f : G →* H} (induced : IsInducing f) :
 theorem p276_l30 {f : G →* H} (induced : IsInducing f) :
     (BilateralStructure H).comap f = BilateralStructure G := by
   rw [BilateralStructure,p262_l54,UniformSpace.comap_inf,
-    (inducedLeft (f := f) induced).comap_uniformSpace,
-    (inducedRight (f := f) induced).comap_uniformSpace]
+    @IsUniformInducing.comap_uniformSpace G H (LeftStructure G) (LeftStructure H) f
+      (inducedLeft (f := f) induced),
+    @IsUniformInducing.comap_uniformSpace G H (RightStructure G) (RightStructure H) f
+      (inducedRight (f := f) induced)]
   rfl
 abbrev BilateralUniformityRestrictsToSubgroups := @p276_l30 -- 276:30-32
 
 theorem p276_l27 {f : G →* H} (induced : IsInducing f)
     (complete : @CompleteSpace H (LeftStructure H)) : SidesCauchyEquivalent G := by
   intro F
-  rw [← (inducedLeft (f := f) induced).cauchy_map_iff,
-    ← (inducedRight (f := f) induced).cauchy_map_iff]
+  rw [← @IsUniformInducing.cauchy_map_iff G H (LeftStructure G) (LeftStructure H) f
+      (inducedLeft (f := f) induced) F,
+    ← @IsUniformInducing.cauchy_map_iff G H (RightStructure G) (RightStructure H) f
+      (inducedRight (f := f) induced) F]
   exact (problem_12_2_5.mp complete).2 _
 abbrev LeftCompleteAmbientForcesCauchyEquivalence := @p276_l27 -- 276:25-33
 

@@ -1,4 +1,5 @@
 import Wilansky.TopologyForAnalysis.Chapter13.WeakCompactness
+import Wilansky.TopologyForAnalysis.Chapter05.LocalCompactness
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
 noncomputable section
@@ -25,6 +26,8 @@ private lemma truncationLimit : Tendsto truncation atTop (𝓝 code) := by
 theorem problem_13_4_113_interchange : Commutes (range truncation) := by
   intro f member points columns rows a b column row first second
   choose index equal using member
+  haveI : Countable (OnePoint ℕ) := inferInstanceAs (Countable (Option ℕ))
+  haveI := Chapter05.problem_5_4_202 (X := OnePoint ℕ)
   obtain ⟨z,_,φ,increasing,subseq⟩ := isCompact_univ.tendsto_subseq
     (x := fun m => (index m : OnePoint ℕ)) (by simp)
   induction z using OnePoint.rec with
@@ -90,6 +93,8 @@ abbrev InterchangeWithoutRelativeCompactness := problem_13_4_113_b -- 318:43-47 
 
 private def threshold (m n : ℕ) : Fin 2 := if m ≤ n then 1 else 0
 private def thresholds := insert (fun _ : ℕ => (0 : Fin 2)) (range threshold)
+local instance : MetricSpace (Fin 2) := TopologicalSpace.metrizableSpaceMetric (Fin 2)
+
 theorem problem_13_4_115_compact :
     thresholds ⊆ PointwiseMaps ℕ (Fin 2) ∧ IsCompact (relativeHull thresholds) := by
   have limit : Tendsto threshold atTop (𝓝 (fun _ => 0)) := by

@@ -1,6 +1,7 @@
 import Wilansky.TopologyForAnalysis.Chapter13.WeakCompactness
 import Wilansky.TopologyForAnalysis.Chapter08.Extensions
 import Wilansky.TopologyForAnalysis.Chapter07.TotalBoundedness
+import Wilansky.TopologyForAnalysis.Chapter06.SmallDeletions
 import Mathlib.Topology.Connected.TotallyDisconnected
 import Mathlib.Topology.Baire.Lemmas
 
@@ -66,30 +67,11 @@ theorem problem_13_4_3_a (fine : ‹TopologicalSpace X› ≤ Chapter02.Cocounta
 abbrev TightCocountableRefinementDiscrete := @problem_13_4_3_a -- 317:38-41 | Countable sets are closed in a cocountable refinement, so countable tightness forces discreteness.
 theorem problem_13_4_3_b :
     ∃ t : TopologicalSpace ℝ, @T2Space ℝ t ∧ ¬ @CountableTightness ℝ t := by
-  let usual := (inferInstance : TopologicalSpace ℝ)
-  let t := usual ⊓ Chapter02.CocountableTopology ℝ
-  have hausdorff : @T2Space ℝ t :=
-    T2Space.of_injective_continuous Function.injective_id
-      (continuous_id_of_le (show t ≤ usual from inf_le_left))
-  refine ⟨t,hausdorff,fun tight => ?_⟩
-  have discrete := @problem_13_4_3_a ℝ t inf_le_right tight
-  have near : {0} ∈ @nhds ℝ t 0 := by rw [@nhds_discrete _ t discrete]; exact mem_pure.mpr rfl
-  unfold t at near
-  rw [nhds_inf] at near
-  obtain ⟨U,nearU,V,nearV,inside⟩ := mem_inf_iff.mp near
-  obtain ⟨W,subset,opened,member⟩ := mem_nhds_iff.mp nearV
-  have small : U.Countable := ((opened ⟨0,member⟩).insert 0).mono fun x hit => by
-    by_cases h : x ∈ W
-    · exact Or.inl (inside ⟨hit,subset h⟩)
-    · exact Or.inr h
-  obtain ⟨r,positive,ball⟩ := Metric.mem_nhds_iff.mp nearU
-  let scale (x : ℝ) : U := ⟨r * (Chapter04.LineToOpenInterval x).val,ball (by
-    rw [Metric.mem_ball,Real.dist_eq,sub_zero,abs_mul,abs_of_pos positive]
-    exact mul_lt_of_lt_one_right positive (abs_lt.mpr (Chapter04.LineToOpenInterval x).property))⟩
-  letI := small.to_subtype
-  exact not_countable (Function.Injective.countable (f := scale) fun x y same =>
-    Chapter04.LineToOpenInterval.injective (Subtype.ext
-      (mul_left_cancel₀ positive.ne' (congrArg Subtype.val same))))
+  refine ⟨Chapter06.refinedReal,t2Space_antitone inf_le_right (inferInstance : T2Space ℝ),
+    fun tight => ?_⟩
+  letI := Chapter06.refinedReal
+  haveI := @problem_13_4_3_a ℝ Chapter06.refinedReal inf_le_left tight
+  exact Chapter06.problem_6_2_205_a inferInstance
 abbrev HausdorffSpaceWithoutCountableTightness := problem_13_4_3_b -- 317:38-41 | The join of Euclidean and cocountable opens is Hausdorff but has no countable tightness.
 
 theorem problem_13_4_101 : ¬ Dense (PointwiseMaps I Bool) := by
@@ -132,9 +114,10 @@ theorem problem_13_4_107 :
     ∃ h ∈ closure (PointwiseMaps I I), ¬ Continuous[weakBy (PointwiseMaps I I),_] h := by
   by_contra! regular
   have full : PointwiseMaps I I = univ := eq_univ_iff_forall.mpr fun h =>
-    (regular h (problem_13_4_2 h)).comp (continuous_id_of_le (weakBy_le Subset.rfl))
+    @Continuous.comp I I I _ (weakBy (PointwiseMaps I I)) _ id h
+      (regular h (problem_13_4_2 h)) (continuous_id_of_le (weakBy_le Subset.rfl))
   have finite := (problem_13_4_106 (X := I)).mp (by rw [full]; exact isCompact_univ.isCountablyCompact)
-  haveI : Infinite I := PreconnectedSpace.infinite
+  haveI : Infinite I := infinite_coe_iff.mpr (Icc_infinite (show (0 : ℝ) < 1 from zero_lt_one))
   exact not_finite I
 abbrev WeakSourceNeedsFamilyCompactness := problem_13_4_107 -- 318:28-29 | The full interval family has a pointwise closure member discontinuous even in the weak source topology.
 

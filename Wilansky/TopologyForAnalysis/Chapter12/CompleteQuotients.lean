@@ -19,7 +19,7 @@ abbrev SpecialLinearPlaneBilaterallyComplete := problem_12_2_208_matrix -- 281:5
 
 theorem inducedLeft {f : G →* H} (induced : IsInducing f) :
     @IsUniformInducing G H (LeftStructure G) (LeftStructure H) f := by
-  constructor
+  refine @IsUniformInducing.mk G H (LeftStructure G) (LeftStructure H) f ?_
   change comap (Prod.map f f) (comap (fun p : H × H => p.1⁻¹*p.2) (𝓝 1)) =
     comap (fun p : G × G => p.1⁻¹*p.2) (𝓝 1)
   rw [IsTopologicalGroup.isInducing_iff_nhds_one.mp induced,comap_comap,comap_comap]
@@ -35,7 +35,8 @@ theorem lemma_12_3_2 [FirstCountableTopology G] {f : G →* H}
     @CompleteSpace H (LeftStructure H) := by
   have homeomorphism := p282_l45 quotient
   have induced := (homeomorphism.homeomorph _).isInducing
-  exact ((inducedLeft (f := QuotientGroup.kerLift f) induced).completeSpace_congr
+  exact (@IsUniformInducing.completeSpace_congr (G ⧸ f.ker) H (LeftStructure (G ⧸ f.ker))
+    (LeftStructure H) (QuotientGroup.kerLift f) (inducedLeft (f := QuotientGroup.kerLift f) induced)
     homeomorphism.bijective.2).mp (theorem_12_3_5 f.ker complete)
 abbrev LeftCompletenessDescendsAlongQuotient := @lemma_12_3_2 -- 284:27-50
 
@@ -44,13 +45,14 @@ private theorem indiscreteOfDenseSingleton {X : Type*} [TopologicalSpace X]
   constructor
   apply le_antisymm le_top
   intro U opened
+  apply (isOpen_top_iff U).mpr
   rcases U.eq_empty_or_nonempty with empty | inhabited
-  · rw [empty]; exact isOpen_empty
-  have full : U = univ := eq_univ_of_forall fun x => by
-    obtain ⟨y,inside,rfl⟩ := (dense x).inter_open_nonempty U opened inhabited
-    exact inside
-  rw [full]
-  exact isOpen_univ
+  · exact Or.inl empty
+  right
+  apply eq_univ_of_forall
+  intro x
+  obtain ⟨y,inside,rfl⟩ := (dense x).inter_open_nonempty U opened inhabited
+  exact inside
 
 theorem problem_12_3_2_a (N : Subgroup G) :
     IndiscreteTopology (G ⧸ N) ↔ Dense (N : Set G) := by
@@ -88,19 +90,21 @@ theorem problem_12_3_104 {f : G →* H} (quotient : IsQuotientMap f)
     (kernel : (f.ker : Set G) = closure {1}) (F : Filter H) :
     @Cauchy H (LeftStructure H) F ↔
       ∃ L : Filter G, @Cauchy G (LeftStructure G) L ∧ map f L = F := by
-  have induced := inducedLeft (unitKernelInducing quotient kernel)
+  have reflect (L : Filter G) := @IsUniformInducing.cauchy_map_iff G H
+    (LeftStructure G) (LeftStructure H) f (inducedLeft (unitKernelInducing quotient kernel)) L
   constructor
   · intro small
     have equal := map_comap_of_surjective quotient.surjective F
-    exact ⟨_,induced.cauchy_map_iff.mp (equal.symm ▸ small),equal⟩
+    exact ⟨_,(reflect (comap f F)).mp (by rwa [equal]),equal⟩
   rintro ⟨L,small,rfl⟩
-  exact induced.cauchy_map_iff.mpr small
+  exact (reflect L).mpr small
 abbrev UnitKernelQuotientLiftsCauchyFilters := @problem_12_3_104 -- 286:22-31
 
 theorem problem_12_3_104_reflection {f : G →* H} (quotient : IsQuotientMap f)
     (kernel : (f.ker : Set G) = closure {1}) (F : Filter G) :
     @Cauchy H (LeftStructure H) (map f F) ↔ @Cauchy G (LeftStructure G) F :=
-  (inducedLeft (unitKernelInducing quotient kernel)).cauchy_map_iff
+  @IsUniformInducing.cauchy_map_iff G H (LeftStructure G) (LeftStructure H) f
+    (inducedLeft (unitKernelInducing quotient kernel)) F
 abbrev UnitClosureKernelReflectsLeftCauchyFilters := @problem_12_3_104_reflection -- 286:24-31
 
 theorem problem_12_3_104_note :
@@ -115,8 +119,9 @@ theorem problem_12_3_104_note :
     rw [← map_one q]
     exact QuotientGroup.eq.mpr (Subgroup.mem_top _)
   refine ⟨QuotientGroup.isQuotientMap_mk _,?_,fun small => ?_⟩
-  · rw [constant,map_const]
-    exact cauchy_pure
+  · rw [constant,Filter.map_const]
+    exact @cauchy_pure _ (LeftStructure _) _
+  letI := LeftStructure (Multiplicative ℤ)
   obtain ⟨A,large,close⟩ := (theorem_12_1_1.1.cauchy_iff.mp small).2 {1}
     ((isOpen_discrete _).mem_nhds rfl)
   have all : A = univ := mem_top.mp large
@@ -127,13 +132,16 @@ theorem problem_12_3_104_note :
 abbrev TrivialQuotientCanHideNonCauchyFilter := problem_12_3_104_note -- 286:31-33
 theorem problem_12_3_105_b :
     let N := (⊥ : Subgroup G).topologicalClosure
+    letI : N.Normal := (problem_12_3_105_a (G := G)).1
     @CompleteSpace (G ⧸ N) (LeftStructure (G ⧸ N)) ↔ @CompleteSpace G (LeftStructure G) := by
   let N := (⊥ : Subgroup G).topologicalClosure
+  letI : N.Normal := (problem_12_3_105_a (G := G)).1
   have quotient : IsQuotientMap (QuotientGroup.mk' N) := QuotientGroup.isQuotientMap_mk N
   have kernel : ((QuotientGroup.mk' N).ker : Set G) = closure {1} := by
     rw [QuotientGroup.ker_mk']; rfl
-  exact ((inducedLeft (unitKernelInducing quotient kernel)).completeSpace_congr
-    quotient.surjective).symm
+  exact (@IsUniformInducing.completeSpace_congr G (G ⧸ N) (LeftStructure G)
+    (LeftStructure (G ⧸ N)) (QuotientGroup.mk' N)
+    (inducedLeft (unitKernelInducing quotient kernel)) quotient.surjective).symm
 abbrev UnitClosureQuotientPreservesLeftCompleteness := @problem_12_3_105_b -- 286:36-37
 
 theorem problem_12_3_5 (noncentral : ∃ x y : G, x*y ≠ y*x) :
@@ -143,16 +151,24 @@ theorem problem_12_3_5 (noncentral : ∃ x y : G, x*y ≠ y*x) :
   obtain ⟨x,y,different⟩ := noncentral
   have dense := dense_indiscrete (show (Subgroup.center G : Set G).Nonempty from
     ⟨1,(Subgroup.center G).one_mem⟩)
-  have member : y ∈ Subgroup.center G := closed.closure_eq ▸ dense y
+  have member : y ∈ Subgroup.center G := closed.closure_subset (dense y)
   exact different (Subgroup.mem_center_iff.mp member x)
 abbrev IndiscreteNoncommutativeCenterNotClosed := @problem_12_3_5 -- 285:28
 theorem problem_12_3_109_b (disconnected : ¬ ConnectedSpace G) :
-    ConnectedSpace (G ⧸ (⊤ : Subgroup G)) ∧ ¬ ConnectedSpace G :=
-  ⟨inferInstance,disconnected⟩
+    ConnectedSpace (G ⧸ (⊤ : Subgroup G)) ∧ ¬ ConnectedSpace G := by
+  have single : (univ : Set (G ⧸ (⊤ : Subgroup G))).Subsingleton := by
+    intro x _ y _
+    have onto := (QuotientGroup.isQuotientMap_mk (⊤ : Subgroup G)).surjective
+    obtain ⟨a,rfl⟩ := onto x
+    obtain ⟨b,rfl⟩ := onto y
+    exact QuotientGroup.eq.mpr (Subgroup.mem_top _)
+  haveI : PreconnectedSpace (G ⧸ (⊤ : Subgroup G)) := ⟨single.isPreconnected⟩
+  exact ⟨⟨⟨1⟩⟩,disconnected⟩
 abbrev WholeSubgroupCanDestroyDisconnectedness := @problem_12_3_109_b -- 286:52-54
 theorem problem_12_3_109_c :
     ConnectedSpace (G ⧸ (⊥ : Subgroup G).topologicalClosure) ↔ ConnectedSpace G := by
   let N := (⊥ : Subgroup G).topologicalClosure
+  letI : N.Normal := (problem_12_3_105_a (G := G)).1
   let q := QuotientGroup.mk' N
   have quotient : IsQuotientMap q := QuotientGroup.isQuotientMap_mk N
   have inducing := unitKernelInducing quotient (by unfold q; rw [QuotientGroup.ker_mk']; rfl)

@@ -33,6 +33,7 @@ abbrev LocallyCompactCountableKCManyIsolated := @problem_9_3_105_kc
 
 theorem problem_9_3_105_cofinite : @LocallyCompactSpace ℕ .cofinite ∧
     @T1Space ℕ .cofinite ∧ ∀ n : ℕ, ¬ IsOpen[.cofinite] {n} := by
+  letI : TopologicalSpace ℕ := .cofinite
   refine ⟨⟨fun _ U near => ⟨U, near, Subset.rfl, problem_5_4_14 U⟩⟩,
     p067_l08 _, fun n opened => ?_⟩
   exact (finite_singleton n).infinite_compl
@@ -64,11 +65,11 @@ theorem problem_9_3_112 (A : Type*) :
         (((example_2_1_3 U).mp openU).resolve_left inhabited.ne_empty).countable.union
           (countable_iUnion fun n => (((example_2_1_3 _).mp (opened n)).resolve_left
             (dense n).nonempty.ne_empty).countable)
-      obtain ⟨x, outside⟩ := (ne_univ_iff_exists_notMem _).mp
-        (fun full => not_countable_univ (full ▸ small))
-      exact ⟨x, not_not.mp fun absent => outside (.inl absent),
+      obtain ⟨x, outside⟩ := (ne_univ_iff_exists_notMem (Uᶜ ∪ ⋃ n, (G n)ᶜ)).mp
+        (fun full => not_countable_univ (small.mono full.ge))
+      exact ⟨x, not_not.mp fun absent => outside (Or.inl absent),
         mem_iInter.mpr fun n => not_not.mp fun absent =>
-          outside (.inr (mem_iUnion.mpr ⟨n, absent⟩))⟩
+          outside (Or.inr (mem_iUnion.mpr ⟨n, absent⟩))⟩
 abbrev CofiniteBaireCriterion := problem_9_3_112
 
 theorem problem_9_3_113_compact [CompactSpace X] [T2Space X] : BaireSpace X := inferInstance
@@ -104,11 +105,15 @@ theorem problem_9_3_113_kc :
     example_9_3_1_rationals OnePoint.isOpenEmbedding_coe.baireSpace⟩
 abbrev CompactKCMayFailBaire := problem_9_3_113_kc
 
+private abbrev usualRationals := (inferInstance : TopologicalSpace ℚ)
+
+private theorem rationalNotIsolated (q : ℚ) : ¬ IsOpen {q} := not_isOpen_singleton q
+
 theorem problem_9_3_121_hausdorff (t : TopologicalSpace ℚ)
-    (coarser : (inferInstance : TopologicalSpace ℚ) ≤ t) (separated : @T2Space ℚ t) :
+    (coarser : usualRationals ≤ t) (separated : @T2Space ℚ t) :
     ¬ @LocallyCompactSpace ℚ t := by
   intro localCompact
-  have never (q : ℚ) : ¬ IsOpen[t] {q} := fun opened => not_isOpen_singleton q (coarser _ opened)
+  have never (q : ℚ) : ¬ IsOpen[t] {q} := fun opened => rationalNotIsolated q (coarser _ opened)
   letI : TopologicalSpace ℚ := t
   exact problem_9_3_111_general (X := ℚ)
     never inferInstance

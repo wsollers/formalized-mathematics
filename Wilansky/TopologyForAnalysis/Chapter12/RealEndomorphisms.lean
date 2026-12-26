@@ -136,7 +136,8 @@ theorem problem_12_2_113_image_note :
   · intro A large
     obtain ⟨x,inside,irrational⟩ := dense_irrational.inter_open_nonempty _ isOpen_interior large
     let V := interior A ∩ ({0,1} : Set ℝ)ᶜ
-    have opened : IsOpen V := isOpen_interior.inter (isClosed_singleton.insert _).isOpen_compl
+    have opened : IsOpen V :=
+      isOpen_interior.inter ((finite_singleton (1 : ℝ)).insert 0).isClosed.isOpen_compl
     have contained : V ⊆ exchange '' A := by
       rintro y ⟨member,other⟩
       simp only [mem_compl_iff,mem_insert_iff,mem_singleton_iff,not_or] at other
@@ -150,9 +151,8 @@ theorem problem_12_2_113_image_note :
       by_cases zero : y = 0
       · simp [zero,exchange]
       have different : y ≠ 1 := ne_of_lt (lt_trans small (by norm_num))
-      exact False.elim (small.not_ge (by
-        simpa [exchange,Equiv.swap_apply_of_ne_of_ne zero different] using
-          (show (1/2 : ℝ) ≤ exchange y from le_of_lt large)))
+      have fixed : exchange y = y := Equiv.swap_apply_of_ne_of_ne zero different
+      exact False.elim ((mem_Iio.mp small).not_ge ((mem_Ioi.mp large).le.trans_eq fixed))
     rintro rfl
     exact ⟨⟨0,by norm_num,by simp [exchange]⟩,by norm_num⟩
   exact not_isOpen_singleton (1 : ℝ) (cut ▸ (opened _ isOpen_Iio).inter isOpen_Ioi)

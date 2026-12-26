@@ -124,7 +124,7 @@ theorem problem_8_6_109_nonempty [T35Space Y] {ι : Type*} [Nonempty ι]
   have inside (z : Upsilon A) : extend j z ∈ A := mem_iInter.mpr fun i =>
     by rw [same j i]; exact (F i z).property
   exact realcompactFromInverse ⟨fun z => ⟨_,inside z⟩,(extend j).continuous.subtype_mk _⟩
-    (fun x => Subtype.ext (congrArg Subtype.val (congrFun (agrees j) x)))
+    (fun x => Subtype.ext (congrArg (Subtype.val : D j → Y) (congrFun (agrees j) x)))
 abbrev NonemptyIntersectionsOfRealcompactSpaces := @problem_8_6_109_nonempty
 
 end Wilansky.TopologyForAnalysis.Chapter08

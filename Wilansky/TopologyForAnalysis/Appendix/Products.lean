@@ -16,7 +16,7 @@ theorem p358_l18 (X : Type*) [Infinite X] : @PreconnectedSpace X .cofinite := by
   apply p088_l62.mp
   rintro ⟨U,both,inhabited,proper⟩
   obtain ⟨x,inside,outside⟩ := p067_l26_meet both.2 both.1.isOpen_compl
-    (nonempty_iff_ne_empty.mpr inhabited) (nonempty_iff_ne_empty.mpr (mt compl_eq_empty_iff.mp proper))
+    (nonempty_iff_ne_empty.mpr inhabited) (nonempty_compl.mpr proper)
   exact outside inside
 abbrev InfiniteCofinitePreconnected := p358_l18
 
@@ -155,8 +155,7 @@ abbrev UniqueSequenceLimitsOnSubspaces := @p385_l17
 theorem p385_l18 {fine coarse : TopologicalSpace X} (refines : fine ≤ coarse)
     (unique : @UniqueSequences X coarse) : @UniqueSequences X fine := by
   intro sequence x y first second
-  have forget := continuous_id_of_le refines
-  exact unique sequence x y ((forget.tendsto x).comp first) ((forget.tendsto y).comp second)
+  exact unique sequence x y (first.mono_right (nhds_mono refines)) (second.mono_right (nhds_mono refines))
 abbrev UniqueSequenceLimitsUnderRefinement := @p385_l18
 
 end Wilansky.TopologyForAnalysis.Appendix

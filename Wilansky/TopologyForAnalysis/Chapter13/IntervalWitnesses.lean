@@ -20,7 +20,7 @@ private lemma awayFromFinite {K : Set I} (finite : K.Finite) {r : ℝ} (positive
       by_contra outside
       exact misses (mem_iUnion.mpr ⟨⟨y,outside⟩,by
         change dist x y < r; rw [dist_comm]; exact near⟩)
-    have infinite : Infinite I := PreconnectedSpace.infinite
+    haveI : Infinite I := infinite_coe_iff.mpr (Icc_infinite (show (0 : ℝ) < 1 from zero_lt_one))
     have equal := IsClopen.eq_univ ⟨(finite.subset subset).isClosed,Metric.isOpen_ball⟩
       (Metric.nonempty_ball.mpr positive)
     exact infinite_univ (by rw [← equal]; exact finite.subset subset)

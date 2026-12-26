@@ -107,7 +107,7 @@ theorem p332_l35 :
   rintro ⟨F,agrees⟩
   let decode : C(OnePoint ℕ,ℝ) := ⟨fun x => ((F x).val+1)/2,by fun_prop⟩
   apply alternatingHasNoLimit (decode OnePoint.infty)
-  refine ((decode.continuous.tendsto _).comp naturalEndpoint).congr (Eventually.of_forall ?_)
+  apply ((decode.continuous.tendsto _).comp naturalEndpoint).congr
   intro n
   change ((F n).val+1)/2 = parityReal n
   rw [agrees]; change (2 * parityReal n - 1 + 1)/2 = _; ring

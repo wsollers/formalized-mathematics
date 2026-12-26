@@ -73,7 +73,11 @@ def countableSupport : Submodule ℝ (ℝ → ℝ) where
   smul_mem' := by
     intro scalar f small
     change {x | f x ≠ 0}.Countable at small
-    exact small.mono fun x changed vanish => changed (by simp [vanish])
+    apply small.mono
+    intro x changed
+    change f x ≠ 0
+    intro vanish
+    exact changed (by simp [vanish])
 
 theorem p379_l81 : SeparableSpace (ℝ → ℝ) ∧ IsTopologicalAddGroup (ℝ → ℝ) ∧
     ¬ SeparableSpace countableSupport.toAddSubgroup := by

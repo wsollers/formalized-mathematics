@@ -89,8 +89,7 @@ theorem problem_14_6_3 : ¬ CStarEmbedded (Subtype.val : shortEdge → Plank) :=
   obtain ⟨f,agrees⟩ := extend test bounded
   obtain ⟨g,agreesAgain⟩ := p342_l38 f
   apply alternatingHasNoLimit (g MissingCorner)
-  refine ((g.continuous.tendsto MissingCorner).comp problem_14_6_1.2).congr
-    (Eventually.of_forall fun n => ?_)
+  refine ((g.continuous.tendsto MissingCorner).comp problem_14_6_1.2).congr fun n => ?_
   exact (congrFun agreesAgain (rim n)).trans (congrFun agrees ⟨rim n,rfl⟩)
 abbrev ShortEdgeNotBoundedRealEmbedded := problem_14_6_3 -- 343:10-12 | Parity on the discrete edge would have to converge at the missing corner.
 

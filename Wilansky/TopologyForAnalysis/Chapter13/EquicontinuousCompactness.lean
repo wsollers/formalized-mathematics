@@ -35,11 +35,12 @@ theorem example_13_4_1 [T2Space X]
     @SeqCompactSpace S (PointTopology read) ∧ @SeqCompactSpace S (CompactTests read) ∧
       @SeqCompactSpace S (TestTopology read {K | IsCompact K}) := by
   have regular : Continuous (fun f : C(X,Y) => ⇑f) := continuous_pi fun x => continuous_eval_const x
-  have closedCompact : IsClosed S := closed.preimage (continuous_id_of_le regular.le_induced)
+  have closedCompact : IsClosed S := closed.mono regular.le_induced
   have compact := (theorem_13_3_4 closedCompact).mpr ⟨common,values⟩
   have sequential := isSeqCompact_iff_seqCompactSpace.mp
     ((problem_13_4_110_a common).2.mp compact)
   obtain ⟨point,uniform⟩ := theorem_13_3_2 common
+  dsimp only
   rw [← uniform,← point,show PointTopology (fun f : S => ⇑f.val) = inferInstance
     from (pointInducing common).eq_induced.symm]
   exact ⟨sequential,sequential,sequential⟩

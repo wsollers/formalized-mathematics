@@ -55,7 +55,9 @@ instance wordSpace : PseudoMetricSpace (CauchyWords X) :=
 
 theorem p196_l43 (left right : CauchyWords X) :
     Tendsto (fun n => dist (wordTerms left n) (wordTerms right n)) atTop (𝓝 (dist left right)) := by
-  simpa only [Function.comp_apply,Completion.dist_eq] using (anchorLimit left).dist (anchorLimit right)
+  change Tendsto _ atTop (𝓝 (dist (anchor left) (anchor right)))
+  exact ((anchorLimit left).dist (anchorLimit right)).congr fun n =>
+    Completion.dist_eq (wordTerms left n) (wordTerms right n)
 abbrev SequenceDistanceIsLimitOfDistances := @p196_l43
 
 theorem p196_l39 (left right : CauchyWords X) :

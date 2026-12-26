@@ -60,9 +60,9 @@ theorem problem_8_3_103_b (outside : z ∉ range eta) : Pseudofinite (AddedNatur
       · exact Or.inl equal
       · exact Or.inr ⟨n,hit,rfl⟩)
     exact short.of_finite_image Subtype.val_injective.injOn
-  let u : ℕ → ℕ := Subtype.val ∘ (show (eta ⁻¹' A).Infinite from finite).natEmbedding
-  have distinct : Function.Injective u := Subtype.val_injective.comp
-    (show (eta ⁻¹' A).Infinite from finite).natEmbedding.injective
+  let enumeration := Set.Infinite.natEmbedding (eta ⁻¹' A) finite
+  let u : ℕ → ℕ := Subtype.val ∘ enumeration
+  have distinct : Function.Injective u := Subtype.val_injective.comp enumeration.injective
   apply False.elim
   apply theorem_8_3_2_b outside u
   apply tendsto_def.mpr
@@ -80,7 +80,7 @@ theorem problem_8_3_103_b (outside : z ∉ range eta) : Pseudofinite (AddedNatur
     (show ∀ᶠ n in cofinite, n ∉ eta ⁻¹' (A \ U) from few.compl_mem_cofinite)
   exact avoid.mono fun k absent => inside (show eta (u k) ∈ U by
     by_contra missing
-    exact absent ⟨((show (eta ⁻¹' A).Infinite from finite).natEmbedding k).property,missing⟩)
+    exact absent ⟨(enumeration k).property,missing⟩)
 abbrev OneExtraPointPseudofinite := @problem_8_3_103_b
 
 theorem problem_8_3_103_c (outside : z ∉ range eta) : ¬ LocallyCompactSpace (AddedNaturalPoint z) := by

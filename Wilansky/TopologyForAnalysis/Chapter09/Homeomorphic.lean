@@ -101,7 +101,8 @@ theorem problem_9_2_105 :
   · intro absent
     exact le_antisymm (le_of_not_gt fun positive => absent
       ⟨Real.expOrderIso.symm ⟨point.val, positive⟩, Subtype.ext
-        (congrArg Subtype.val (Real.expOrderIso.apply_symm_apply _))⟩) point.property
+        (congrArg (Subtype.val : Ioi (0:ℝ) → ℝ)
+          (Real.expOrderIso.apply_symm_apply ⟨point.val, positive⟩))⟩) point.property
   · rintro zero ⟨x, rfl⟩
     exact (Real.exp_pos x).ne' zero
 abbrev OnePointHCompletionsNeedNotAgree := problem_9_2_105
