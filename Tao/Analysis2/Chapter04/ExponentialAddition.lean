@@ -67,6 +67,26 @@ theorem theorem_4_5_2_e :
 
 abbrev ExponentialPositiveAndInverse := theorem_4_5_2_e
 
+open Filter
+
+/-- Exercise 4.5.1 (PDF 94). For positive x the first two terms
+sum to 1+x and every remaining term is nonnegative. -/
+theorem exercise_4_5_1_positive {x : ℝ} (hx : 0 < x) : 1 < seriesExp x := by
+  have initial : (∑ i ∈ Finset.range 2, expTerms x i) = 1+x := by
+    norm_num [Finset.sum_range_succ, expTerms]
+  refine (lt_add_of_pos_right (1:ℝ) hx).trans_le ?_
+  apply ge_of_tendsto (exponentialSum x)
+  filter_upwards [eventually_ge_atTop 2] with n large
+  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le large
+  rw [Finset.sum_range_add, initial]
+  apply le_add_of_nonneg_right
+  apply Finset.sum_nonneg
+  intro i _
+  unfold expTerms
+  positivity
+
+abbrev PositiveArgumentExceedsOne := @exercise_4_5_1_positive
+
 end
 
 end Tao.Analysis2.Chapter04

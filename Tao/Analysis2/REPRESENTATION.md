@@ -1436,6 +1436,9 @@ Since exp(0) is the constant coefficient 1, the addition formula
 gives exp(x)exp(−x) = 1. In particular exp(x/2) cannot vanish.
 Squaring it gives exp(x) > 0. Dividing the product identity by
 this positive value gives the formula for exp(−x).
+For x > 0, split each partial sum of length at least two after
+its linear term. The tail is nonnegative, so the partial sum
+is at least 1+x. Passing to the limit gives exp(x) ≥ 1+x > 1.
 The bridge to `Real.exp` follows afterward by uniqueness of the sum.
 This identifies the function in the earlier flat example.
 

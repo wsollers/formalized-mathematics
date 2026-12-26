@@ -10,13 +10,6 @@ noncomputable section
 
 open Set Tao.Analysis1.Chapter07 Tao.Analysis1.Chapter08
 
-theorem exercise_4_5_1_positive {x : ℝ} (hx : 0 < x) : 1 < seriesExp x := by
-  have hp (n : ℕ) : 0 ≤ expTerms x n := by unfold expTerms; positivity
-  apply lt_of_lt_of_le _ (prefix_le_limit hp (exponentialSum x) 2)
-  norm_num [Prefix,definition_7_2_2_prefix,Finset.sum_range_succ,expTerms,hx]
-
-abbrev PositiveArgumentExceedsOne := @exercise_4_5_1_positive
-
 theorem seriesExpStrictMono : StrictMono seriesExp := by
   intro x y h
   have h' := mul_lt_mul_of_pos_left (exercise_4_5_1_positive (sub_pos.mpr h))
