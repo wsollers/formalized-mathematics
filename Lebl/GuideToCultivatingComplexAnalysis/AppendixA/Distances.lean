@@ -1,20 +1,11 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Euclidean
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
 import Lebl.BasicAnalysis1.Chapter07.FunctionMetrics
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
-
-abbrev example_A_1_6 := @example_7_1_8
-abbrev SegmentSupDistance := @example_A_1_6 -- 234:3-83
-
-theorem p234_l13 {a b : ℝ} (f g : Segment a b) :
-    Continuous (fun x => |f x - g x|) ∧ ∀ x, |f x - g x| ≤ dist f g := by
-  refine ⟨(f.continuous.sub g.continuous).abs, fun x => ?_⟩
-  rw [← Real.dist_eq]
-  exact ContinuousMap.dist_apply_le_dist x
-abbrev BoundedAbsoluteDifference := @p234_l13 -- 234:13-34
 
 abbrev example_A_1_7 := @example_7_1_9
 abbrev SphericalAngleDistance := @example_A_1_7 -- 234:84-105

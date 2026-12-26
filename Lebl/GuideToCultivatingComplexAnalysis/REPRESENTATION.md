@@ -720,6 +720,9 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   behavior is distinguished from the topology by comparing two
   real-line distances.
 - Continuous real functions on closed intervals carry uniform distance.
+  In Example A.1.6, `IntervalFunctions a b` uses the domain `Icc a b`.
+  If b < a, this space has one function and the real supremum of
+  the empty range is zero.
   The noncompact unit-ball and derivative examples use `a < b`.
   `Jet` retains the continuous derivative with one-sided endpoint
   derivatives. The kernel operator uses the same Riemann integral
