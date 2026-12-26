@@ -2612,3 +2612,9 @@ the inverse real parameter and approach zero from both sides, omitting
 zero itself. Openness of U ensures x + th belongs to U for all sufficiently
 small t, so the choice of values outside U has no effect. The limit is
 unique and the value Dₕf(x) is selected only given its existence.
+
+PDF 98:31–34. For (10.61), start only with the existence of the
+derivative along h. Multiplication by a nonzero real number c preserves
+the punctured approach to zero, so use s = tc in the two-sided limit
+and multiply the quotient by c. For c = 0 the numerator vanishes
+identically. Uniqueness gives the formula for the selected values.
