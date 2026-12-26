@@ -31,7 +31,7 @@ abbrev ProjectedZerosMeetCountably := @problem_8_6_118
 theorem problem_8_6_119 (z : Upsilon (∀ i, A i)) (outside : z ∉ range upsilonMap) :
     ∃ i, (⋂ S : ProjectedZeroFamily z i, S.val) = ∅ := by
   by_contra! nonempty
-  choose x meets using fun i => nonempty_iff_ne_empty.mpr (nonempty i)
+  choose x meets using nonempty
   let point : (∀ i, A i) → (∀ i, ↥(Upsilon (A i))) := fun y i => upsilonMap (y i)
   have embedding : IsEmbedding point := IsEmbedding.piMap (fun _ => upsilonEmbedding)
   choose projection agrees using fun i => extendFromUpsilon (theorem_8_6_1 (X := A i))
@@ -52,8 +52,8 @@ theorem problem_8_6_119 (z : Upsilon (∀ i, A i)) (outside : z ∉ range upsilo
       (extensionValue f (H.comp (projection i))
         (funext fun y => congrArg H (congrFun (agrees i) y)) z).trans
         (congrArg ((↑) : ℝ → OnePoint ℝ) (zero rfl))
-    have root : H (upsilonMap (x i)) = 0 :=
-      mem_iInter.mp (meets i) ⟨_,h,⟨f,vanishes,fun _ hit => hit⟩,rfl⟩
+    let S : ProjectedZeroFamily z i := ⟨{y | h y = 0},h,⟨f,vanishes,fun _ hit => hit⟩,rfl⟩
+    have root : H (upsilonMap (x i)) = 0 := mem_iInter.mp (meets i) S
     exact zero_ne_one (root.symm.trans (one rfl))
   have restricted : IsEmbedding ((range upsilonMap).restrict P) := by
     have equality : (range upsilonMap).restrict P = point ∘ upsilonEmbedding.toHomeomorph.symm := by

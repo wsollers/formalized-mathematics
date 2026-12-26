@@ -15,14 +15,17 @@ abbrev NonzeroRealsHaveOneGroupUniformity := example_12_3_1 -- 283:28-38
 def p283_l32 : Subgroup ℝˣ where
   carrier := {x | 0 < x.val}
   one_mem' := zero_lt_one
-  mul_mem' := fun _ _ first second => mul_pos first second
-  inv_mem' := fun x pos => by simpa using inv_pos.mpr (show 0 < x.val from pos)
+  mul_mem' := fun {x y} first second =>
+    show 0 < x.val * y.val from mul_pos first second
+  inv_mem' := fun {x} pos => by
+    change 0 < (x⁻¹).val
+    simpa using inv_pos.mpr (show 0 < x.val from pos)
 abbrev PositiveRealUnits := p283_l32 -- 283:32-33
 
 theorem example_12_3_1_clopen :
     IsClopen (PositiveRealUnits : Set ℝˣ) ∧ ¬ ConnectedSpace ℝˣ := by
   have opened : IsOpen (PositiveRealUnits : Set ℝˣ) :=
-    isOpen_Ioi.preimage Units.isEmbedding_val₀.continuous
+    (isOpen_Ioi (a := (0:ℝ))).preimage Units.isEmbedding_val₀.continuous
   have clopen := And.intro (PositiveRealUnits.isClosed_of_isOpen opened) opened
   refine ⟨clopen,fun connected => ?_⟩
   have full := IsClopen.eq_univ clopen ⟨1,PositiveRealUnits.one_mem⟩
@@ -74,14 +77,16 @@ abbrev RatioEntouragesForRealUnits := example_12_3_1_basis -- 283:38-39
 theorem p283_l39 :
     (𝓤[LeftStructure ℝˣ]).HasBasis (fun r : ℝ => 0 < r)
       (fun r => {p : ℝˣ × ℝˣ | |p.1.val / p.2.val - 1| < r}) := by
-  letI := LeftStructure ℝˣ
-  simpa only [comap_swap_uniformity] using example_12_3_1_basis.comap Prod.swap
+  have swapped := example_12_3_1_basis.comap Prod.swap
+  rw [@comap_swap_uniformity ℝˣ (LeftStructure ℝˣ)] at swapped
+  exact swapped
 abbrev RatioBasisInSourceOrder := p283_l39 -- 283:38-39 comap_swap_uniformity
 
 theorem example_12_3_1_metric : ∃ m : MetricSpace ℝˣ, m.toUniformSpace = LeftStructure ℝˣ := by
   letI := LeftStructure ℝˣ
   haveI : IsCountablyGenerated (𝓤 ℝˣ) := by
     change IsCountablyGenerated (comap (fun p : ℝˣ × ℝˣ => p.1⁻¹*p.2) (𝓝 1))
+    rw [Units.isEmbedding_val₀.isInducing.nhds_eq_comap]
     infer_instance
   exact ⟨UniformSpace.metricSpace ℝˣ,rfl⟩
 abbrev RealMultiplicativeUniformityIsMetrizable := example_12_3_1_metric -- 283:40-44
@@ -154,9 +159,13 @@ theorem problem_12_3_8_corrected :
   constructor
   · rintro ⟨r,positive,inside⟩
     refine ⟨min r 1,lt_min positive zero_lt_one,fun x hit => inside ?_⟩
+    change min (signLog x.val) 1 < min r 1 at hit
+    change signLog x.val < r
     exact lt_of_not_ge fun large => (not_le_of_gt hit) (min_le_min large le_rfl)
   rintro ⟨r,positive,inside⟩
-  exact ⟨r,positive,fun x hit => inside ((min_le_left _ _).trans_lt hit)⟩
+  refine ⟨r,positive,fun x hit => inside ?_⟩
+  change min (signLog x.val) 1 < r
+  exact (min_le_left _ _).trans_lt (show signLog x.val < r from hit)
 abbrev CappedLogRadiusRestoresLengthWithoutChangingTopology := problem_12_3_8_corrected -- 285:35-37
 
 abbrev additiveTrace := UniformSpace.comap (Units.val : ℝˣ → ℝ) inferInstance

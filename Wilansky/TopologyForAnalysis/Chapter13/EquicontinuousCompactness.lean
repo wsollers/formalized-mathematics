@@ -41,7 +41,7 @@ theorem example_13_4_1 [T2Space X]
     ((problem_13_4_110_a common).2.mp compact)
   obtain ⟨point,uniform⟩ := theorem_13_3_2 common
   dsimp only
-  rw [← uniform,← point,show PointTopology (fun f : S => ⇑f.val) = inferInstance
+  rw [← uniform,← point,show PointTopology (fun f : S => ⇑f.val) = (inferInstance : TopologicalSpace S)
     from (pointInducing common).eq_induced.symm]
   exact ⟨sequential,sequential,sequential⟩
 abbrev SequentialCompactnessInThreeTopologies := @example_13_4_1 -- 317:3-13 | Ascoli and pointwise compactness imply sequential compactness in all three topologies on this family.

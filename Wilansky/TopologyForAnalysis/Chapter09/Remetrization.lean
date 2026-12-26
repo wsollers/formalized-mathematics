@@ -65,7 +65,7 @@ private theorem adjustedComplete [CompleteSpace X] (f : X → ℝ) (regular : Co
   suffices ∀ u : ℕ → X,
       (∀ ε : ℝ, 0 < ε → ∃ N, ∀ i ≥ N, ∀ j ≥ N, adjusted f (u i) (u j) < ε) →
         ∃ x, Tendsto u atTop (𝓝 x) by
-    letI := withCoordinate f regular
+    letI metric := withCoordinate f regular
     exact Metric.complete_of_cauchySeq_tendsto fun u small => this u (Metric.cauchySeq_iff.mp small)
   intro u small
   apply cauchySeq_tendsto_of_complete
@@ -139,7 +139,7 @@ theorem problem_9_2_203 :
     ((theorem_8_4_1 model).isGδ.union (((finite_singleton c).insert b).insert a).isClosed.isGδ)
   haveI := IsCompletelyMetrizableSpace_of_isCompletelyPseudoMetrizableSpace (X := ↥S)
   let j : ℝ → S := fun x => ⟨e x, .inl (mem_range_self x)⟩
-  have embedded : IsEmbedding j := model.1.2.1.codRestrict _ _
+  have embedded : IsEmbedding j := model.1.2.1.codRestrict S (fun x => .inl (mem_range_self x))
   have dense : DenseRange j := by
     intro y
     rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image, ← range_comp]

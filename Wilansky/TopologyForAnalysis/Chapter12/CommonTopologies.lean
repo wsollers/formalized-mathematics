@@ -22,8 +22,10 @@ theorem problem_12_3_201_universal
       (continuous_id.prodMk (continuous_const (y := (1 : H))))
   · simpa [Function.comp_def] using quotient.continuous.comp
       ((continuous_const (y := (1 : G))).prodMk continuous_id)
-  apply continuous_id_iff_le.mp
-  apply quotient.continuous_iff.mpr
+  obtain ⟨⟨coinduced_eq⟩,_⟩ := quotient
+  rw [coinduced_eq]
+  apply continuous_iff_coinduced_le.mp
+  letI := t
   exact (regularFirst.comp continuous_fst).mul (regularSecond.comp continuous_snd)
 abbrev MultiplicationQuotientHasCommonTopologyUniversalProperty := @problem_12_3_201_universal -- 286:60-66
 
@@ -72,6 +74,29 @@ private def DiscreteLine := ℝ
 private instance : TopologicalSpace DiscreteLine := ⊥
 private instance : DiscreteTopology DiscreteLine := ⟨rfl⟩
 private instance : AddCommGroup DiscreteLine := inferInstanceAs (AddCommGroup ℝ)
+private def ordinary (x : DiscreteLine) : ℝ := x
+
+private theorem openSlices {D : Type*} [TopologicalSpace D] [DiscreteTopology D] (f : D → ℝ) :
+    IsOpen {p : D × ℝ | f p.1 ≠ p.2 ∨ f p.1 = 0} ∧
+    IsOpen {p : ℝ × D | p.1 ≠ f p.2 ∨ p.1 = 0} := by
+  have left : IsOpen {p : D × ℝ | f p.1 ≠ p.2 ∨ f p.1 = 0} := by
+    apply isOpen_prod_iff.mpr
+    intro a b member
+    change f a ≠ b ∨ f a = 0 at member
+    by_cases zero : f a = 0
+    · exact ⟨{a},univ,isOpen_discrete _,isOpen_univ,rfl,mem_univ _,
+        by rintro ⟨x,y⟩ ⟨rfl,_⟩; exact Or.inr zero⟩
+    exact ⟨{a},{f a}ᶜ,isOpen_discrete _,isOpen_compl_singleton,rfl,
+      (member.resolve_right zero).symm,by rintro ⟨x,y⟩ ⟨rfl,hy⟩; exact Or.inl (Ne.symm hy)⟩
+  refine ⟨left,?_⟩
+  have same : {p : ℝ × D | p.1 ≠ f p.2 ∨ p.1 = 0} =
+      Prod.swap ⁻¹' {p : D × ℝ | f p.1 ≠ p.2 ∨ f p.1 = 0} := by
+    ext ⟨x,y⟩
+    by_cases h : x = f y
+    · simp [h]
+    · simp [h,Ne.symm h]
+  rw [same]
+  exact left.preimage continuous_swap
 
 theorem problem_12_3_203 :
     ∃ s t : TopologicalSpace (ℝ × ℝ),
@@ -81,41 +106,25 @@ theorem problem_12_3_203 :
       ¬ @IsTopologicalAddGroup (ℝ × ℝ) (s ⊔ t) _ := by
   let s : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (DiscreteLine × ℝ))
   let t : TopologicalSpace (ℝ × ℝ) := inferInstanceAs (TopologicalSpace (ℝ × DiscreteLine))
-  have regular : Continuous (fun x : DiscreteLine => (x : ℝ)) := continuous_of_discreteTopology
+  have regular : Continuous ordinary := continuous_of_discreteTopology
+  have usual : Continuous (id : ℝ → ℝ) := continuous_id
+  have left := regular.prodMap usual
+  have right := usual.prodMap regular
   refine ⟨s,t,inferInstanceAs (IsTopologicalAddGroup (DiscreteLine × ℝ)),
     inferInstanceAs (IsTopologicalAddGroup (ℝ × DiscreteLine)),
-    continuous_id_iff_le.mp (regular.prodMap continuous_id),
-    continuous_id_iff_le.mp (continuous_id.prodMap regular), fun law => ?_⟩
+    continuous_id_iff_le.mp left,continuous_id_iff_le.mp right,fun law => ?_⟩
   let U := {p : ℝ × ℝ | p.1 ≠ p.2 ∨ p.1 = 0}
-  have separate : @IsOpen (ℝ × ℝ) (s ⊔ t) U := by
-    apply isOpen_sup.mpr
-    constructor
-    · change IsOpen (X := DiscreteLine × ℝ) U
-      apply isOpen_prod_iff.mpr
-      intro a b member
-      by_cases zero : (a : ℝ) = 0
-      · exact ⟨{a},univ,isOpen_discrete _,isOpen_univ,rfl,mem_univ _,
-          by rintro ⟨x,y⟩ ⟨rfl,_⟩; exact Or.inr zero⟩
-      exact ⟨{a},{(a : ℝ)}ᶜ,isOpen_discrete _,isOpen_compl_singleton,rfl,
-        (member.resolve_right zero).symm,by rintro ⟨x,y⟩ ⟨rfl,hy⟩; exact Or.inl (Ne.symm hy)⟩
-    change IsOpen (X := ℝ × DiscreteLine) U
-    apply isOpen_prod_iff.mpr
-    intro a b member
-    by_cases zero : (b : ℝ) = 0
-    · refine ⟨univ,{b},isOpen_univ,isOpen_discrete _,mem_univ _,rfl,?_⟩
-      rintro ⟨x,y⟩ ⟨_,rfl⟩
-      exact or_iff_not_imp_left.mpr fun same => (not_ne_iff.mp same).trans zero
-    exact ⟨{(b : ℝ)}ᶜ,{b},isOpen_compl_singleton,isOpen_discrete _,
-      fun same => zero (same.symm.trans (member.resolve_left (not_ne_iff.mpr same))),rfl,
-      by rintro ⟨x,y⟩ ⟨hx,rfl⟩; exact Or.inl hx⟩
+  have separate : @IsOpen (ℝ × ℝ) (s ⊔ t) U := isOpen_sup.mpr (openSlices ordinary)
   have vertical : @Continuous ℝ (ℝ × ℝ) _ s (fun x => (0,x)) :=
-    (continuous_const (y := (0 : DiscreteLine))).prodMk continuous_id
+    (continuous_const (y := (0 : DiscreteLine))).prodMk usual
   have horizontal : @Continuous ℝ (ℝ × ℝ) _ t (fun x => (x,0)) :=
-    continuous_id.prodMk (continuous_const (y := (0 : DiscreteLine)))
+    usual.prodMk (continuous_const (y := (0 : DiscreteLine)))
+  letI : TopologicalSpace (ℝ × ℝ) := s ⊔ t
+  haveI : IsTopologicalAddGroup (ℝ × ℝ) := law
   have diagonal : @Continuous ℝ (ℝ × ℝ) _ (s ⊔ t) (fun x => (x,x)) := by
-    have up := (continuous_id_of_le (show s ≤ s ⊔ t from le_sup_left)).comp vertical
-    have across := (continuous_id_of_le (show t ≤ s ⊔ t from le_sup_right)).comp horizontal
-    simpa [Function.comp_def,Prod.mk_add_mk] using up.add across
+    have up := continuous_le_rng (show s ≤ s ⊔ t from le_sup_left) vertical
+    have across := continuous_le_rng (show t ≤ s ⊔ t from le_sup_right) horizontal
+    simpa [Prod.mk_add_mk] using up.add across
   have singleton : IsOpen ({0} : Set ℝ) := by
     simpa [U,Set.preimage] using separate.preimage diagonal
   exact not_isOpen_singleton 0 singleton

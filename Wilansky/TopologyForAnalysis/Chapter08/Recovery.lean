@@ -87,19 +87,21 @@ theorem problem_8_6_106 [T35Space X] (x : X) (delta : IsGδ ({x} : Set X)) :
   problem_4_3_4 (problem_8_6_105 x ((problem_4_3_5 x).mpr delta))
 abbrev SingletonGDeltaPersistsInRealcompactification := @problem_8_6_106
 
+private theorem mapSingletonDelta {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
+    (g : M ≃ₜ N) (a : M) (delta : IsGδ ({a} : Set M)) : IsGδ ({g a} : Set N) := by
+  have equality : g.symm ⁻¹' {a} = {g a} := by ext y; simp [g.symm_apply_eq]
+  rw [← equality]
+  exact delta.preimage g.symm.continuous
+
 theorem recoverByDelta {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     {i : X → A} {j : Y → B} (source : IsEmbedding i) (target : IsEmbedding j)
     (left : ∀ z, z ∈ range i ↔ IsGδ ({z} : Set A))
     (right : ∀ z, z ∈ range j ↔ IsGδ ({z} : Set B)) (h : A ≃ₜ B) :
     Nonempty (X ≃ₜ Y) := by
-  have maps {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] (g : M ≃ₜ N)
-      (a : M) (delta : IsGδ ({a} : Set M)) : IsGδ ({g a} : Set N) := by
-    have equality : g.symm ⁻¹' {a} = {g a} := by ext y; simp [g.symm_apply_eq]
-    rw [← equality]; exact delta.preimage g.symm.continuous
   obtain ⟨forward,valid⟩ := liftThrough target (⟨h ∘ i,h.continuous.comp source.continuous⟩ : C(X,B))
-    (fun x => (right _).mpr (maps h _ ((left _).mp (mem_range_self x))))
+    (fun x => (right _).mpr (mapSingletonDelta h (i x) ((left _).mp (mem_range_self x))))
   obtain ⟨back,returns⟩ := liftThrough source (⟨h.symm ∘ j,h.symm.continuous.comp target.continuous⟩ : C(Y,A))
-    (fun y => (left _).mpr (maps h.symm _ ((right _).mp (mem_range_self y))))
+    (fun y => (left _).mpr (mapSingletonDelta h.symm (j y) ((right _).mp (mem_range_self y))))
   exact ⟨⟨⟨forward,back,
     fun x => source.injective ((returns _).trans ((congrArg h.symm (valid x)).trans (h.symm_apply_apply _))),
     fun y => target.injective ((valid _).trans ((congrArg h (returns y)).trans (h.apply_symm_apply _)))⟩,

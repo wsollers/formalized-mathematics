@@ -22,7 +22,7 @@ private theorem strictTop (X : Type*) [TopologicalSpace X] [T1Space X] [Nontrivi
 
 theorem problem_9_3_204_a : (inferInstance : TopologicalSpace ℝ) < ⊤ ∧
     @Dense ℝ ⊤ {0} ∧ IsNowhereDense ({0} : Set ℝ) := by
-  refine ⟨strictTop _, dense_iff_inter_open.mpr ?_, (isClosed_isNowhereDense_iff_compl.mpr
+  refine ⟨strictTop _, (@dense_iff_inter_open ℝ ⊤ {0}).mpr ?_, (isClosed_isNowhereDense_iff_compl.mpr
     ⟨isClosed_singleton.isOpen_compl, dense_compl_singleton _⟩).2⟩
   intro U opened points
   rw [((isOpen_top_iff _).mp opened).resolve_left points.ne_empty]
@@ -57,7 +57,8 @@ abbrev ProductRefinementMakesSpaceSmall := problem_9_3_204_d
 
 theorem problem_9_3_204_e {X : Type*} {coarse fine : TopologicalSpace X}
     (refines : fine ≤ coarse) {S : Set X} (dense : @Dense X fine S) : @Dense X coarse S :=
-  dense_iff_inter_open.mpr fun U opened => dense_iff_inter_open.mp dense U (refines _ opened)
+  (@dense_iff_inter_open X coarse S).mpr fun U opened =>
+    (@dense_iff_inter_open X fine S).mp dense U (refines _ opened)
 abbrev DensityDescendsToCoarserTopology := @problem_9_3_204_e
 
 theorem problem_9_3_204_f {X : Type*} {coarse fine : TopologicalSpace X}
@@ -120,8 +121,8 @@ private theorem faceClosedThin {I : Type*} (i : I) :
       have member : (1:ℝ) ∈ V := show (1 : unitInterval) ∈ Subtype.val ⁻¹' V by
         rw [trace]; exact rfl
       obtain ⟨y, ⟨inside, positive⟩, below⟩ := mem_closure_iff.mp
-        (show (1:ℝ) ∈ closure (Iio 1) by rw [closure_Iio]; exact le_rfl)
-        _ (openV.inter isOpen_Ioi) ⟨member, zero_lt_one⟩
+        (show (1:ℝ) ∈ closure (Iio 1) by rw [closure_Iio]; exact mem_Iic.mpr le_rfl)
+        _ (openV.inter (isOpen_Ioi (a := (0:ℝ)))) ⟨member, mem_Ioi.mpr zero_lt_one⟩
       have same : (⟨y, positive.le, below.le⟩ : unitInterval) = 1 := by
         change _ ∈ ({1} : Set unitInterval); rw [← trace]; exact inside
       exact below.ne (congrArg Subtype.val same)
@@ -189,7 +190,7 @@ abbrev FiniteCubeEndpointHitsNowhereDense := problem_9_3_119_finite
 theorem problem_9_3_202_counterexample :
     ∃ G : Set ℝ, IsOpen G ∧ ¬ Bornology.IsBounded G ∧
       ∀ n : ℕ, ¬ IsNowhereDense {x : ℝ | ∀ k : ℕ, k > n → (k:ℝ)*x ∉ G} := by
-  refine ⟨Ioi 0, isOpen_Ioi, fun bounded => not_bddAbove_Ioi bounded.bddAbove, ?_⟩
+  refine ⟨Ioi 0, isOpen_Ioi, fun bounded => not_bddAbove_Ioi (0:ℝ) bounded.bddAbove, ?_⟩
   intro n nowhere
   have inside : Iio (0:ℝ) ⊆ {x : ℝ | ∀ k : ℕ, k > n → (k:ℝ)*x ∉ Ioi 0} :=
     fun x negative k _ => not_lt_of_ge (mul_nonpos_of_nonneg_of_nonpos (by positivity) negative.le)

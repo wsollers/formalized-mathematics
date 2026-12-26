@@ -80,7 +80,7 @@ theorem problem_12_2_121 {s t : TopologicalSpace G} (first : @IsTopologicalGroup
     (firstSep : @SeparableSpace G s) (_secondSep : @SeparableSpace G t) : s = t := by
   have baire : @BaireSpace G t := by letI := t; infer_instance
   have opened : @IsOpenMap G G s t id :=
-    @problem_12_2_117_a G G _ _ s first t second (MonoidHom.id G) firstLC firstSep secondT2
+    @problem_12_2_117_a G G _ _ t second s first (MonoidHom.id G) firstLC firstSep secondT2
       baire (continuous_id_of_le fine) Function.surjective_id
   exact le_antisymm fine (fun U openU => by simpa using opened U openU)
 abbrev ComparableLocallyCompactGroupTopologiesAgree := @problem_12_2_121 -- 280:19-20
@@ -96,8 +96,11 @@ theorem problem_12_2_207_a {s t : TopologicalSpace G} (first : @IsTopologicalGro
     intro S large
     change (@interior G a S).Nonempty
     rw [nonempty_iff_ne_empty]
-    exact fun empty => large.ne_empty (interior_eq_empty_iff_dense_compl.mpr
-      ((agree Sᶜ).mp (interior_eq_empty_iff_dense_compl.mp empty)))
+    intro empty
+    rw [interior_eq_empty_iff_dense_compl] at empty
+    apply large.ne_empty
+    rw [interior_eq_empty_iff_dense_compl]
+    exact (agree Sᶜ).mp empty
   exact le_antisymm (finer s t first second same)
     (finer t s second first (fun S => (same S).symm))
 abbrev DenseFamiliesDetermineGroupTopology := @problem_12_2_207_a -- 281:39-44
@@ -131,14 +134,14 @@ theorem problem_12_3_101 {X Y : Type*} [Group X] [PseudoMetricSpace X]
       change IsCountablyGenerated (comap (fun p : (X ⧸ f.ker) × (X ⧸ f.ker) => p.1⁻¹*p.2) (𝓝 1))
       infer_instance
     infer_instance
-  obtain ⟨g,continuousG,injective,extends⟩ := theorem_12_3_6 (f := f) regular
+  obtain ⟨g,continuousG,injective,agrees⟩ := theorem_12_3_6 (f := f) regular
   have surjective : Function.Surjective g := by
     intro y
     obtain ⟨x,rfl⟩ := onto y
-    exact ⟨_,extends x⟩
+    exact ⟨QuotientGroup.mk x,agrees x⟩
   letI := upgradeIsCompletelyMetrizable (X ⧸ f.ker)
   have openG := (problem_12_2_123 g continuousG ⟨injective,surjective⟩).isOpenMap
-  have equal : (f : X → Y) = g ∘ QuotientGroup.mk := (funext extends).symm
+  have equal : (f : X → Y) = g ∘ QuotientGroup.mk := (funext agrees).symm
   rw [equal]
   exact openG.comp (QuotientGroup.isOpenQuotientMap_mk (N := f.ker)).isOpenMap
 abbrev LeftCompleteSeparableQuotientOpenMapping := @problem_12_3_101 -- 285:47-53
@@ -148,10 +151,10 @@ theorem problem_12_2_123_comparable {X : Type*} [Group X] {s t : TopologicalSpac
     (complete : @IsCompletelyMetrizableSpace X s) (separable : @SeparableSpace X s)
     (separated : @T2Space X t) (baire : @BaireSpace X t) : s = t := by
   letI := s
-  letI := upgradeIsCompletelyMetrizable X
-  have opened : @IsOpenMap X X s t id :=
-    (@problem_12_2_123 X X _ _ first separable _ _ t second separated baire
-      (MonoidHom.id X) (continuous_id_of_le fine) Function.bijective_id).isOpenMap
+  obtain ⟨_,opened,_⟩ := @problem_12_2_123 X X _ (completelyMetrizableMetric X) first separable
+    (complete_completelyMetrizableMetric X) _ t second separated baire
+    (MonoidHom.id X) (continuous_id_of_le fine) Function.bijective_id
+  change @IsOpenMap X X s t id at opened
   exact le_antisymm fine (fun U openU => by simpa using opened U openU)
 abbrev ComparableCompleteMetricAndBaireGroupTopologies := @problem_12_2_123_comparable -- 280:37-38
 theorem problem_12_2_123_complete {X : Type*} [Group X] {s t : TopologicalSpace X}
@@ -178,8 +181,8 @@ theorem problem_12_2_122 [LocallyCompactSpace G] [Group H] [MetricSpace H]
       change p.2 = f p.1 at hp
       change p.2⁻¹ = f p.1⁻¹
       rw [hp,map_inv] }
-  haveI : LocallyCompactSpace graph := (show IsClosed (graph : Set (G × H)) from closed)
-    .isClosedEmbedding_subtypeVal.locallyCompactSpace
+  have closedGraph : IsClosed (graph : Set (G × H)) := closed
+  haveI : LocallyCompactSpace graph := closedGraph.isClosedEmbedding_subtypeVal.locallyCompactSpace
   let first := (MonoidHom.fst G H).comp graph.subtype
   have regular : Continuous first := continuous_fst.comp continuous_subtype_val
   have onto : Function.Surjective first := fun x => ⟨⟨(x,f x),rfl⟩,rfl⟩
@@ -205,8 +208,8 @@ theorem problem_12_2_123_graph [CompleteSpace G] [Group H] [MetricSpace H]
       change p.2 = f p.1 at hp
       change p.2⁻¹ = f p.1⁻¹
       rw [hp,map_inv] }
-  haveI : CompleteSpace graph := (show IsClosed (graph : Set (G × H)) from closed)
-    .isComplete.completeSpace_coe
+  have closedGraph : IsClosed (graph : Set (G × H)) := closed
+  haveI : CompleteSpace graph := closedGraph.isComplete.completeSpace_coe
   let first := (MonoidHom.fst G H).comp graph.subtype
   have regular : Continuous first := continuous_fst.comp continuous_subtype_val
   have onto : Function.Surjective first := fun x => ⟨⟨(x,f x),rfl⟩,rfl⟩

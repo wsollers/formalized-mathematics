@@ -21,7 +21,7 @@ theorem p355_l29 (X : Type*) (t : TopologicalSpace X) (closed : @T1Space X t)
   letI := t
   have same := minimal .cofinite problem_4_1_5 (p067_l08 X)
   rw [← same]
-  exact isCompact_univ_iff.mp (problem_5_4_14 univ)
+  exact (@isCompact_univ_iff X .cofinite).mp (problem_5_4_14 univ)
 abbrev MinimalClosedPointTopologyCompact := p355_l29
 
 theorem p358_l14 : IsPreconnected ({0} : Set ℝ) ∧ IsPreconnected ({1} : Set ℝ) ∧
@@ -113,7 +113,7 @@ theorem p354_l42 [Countable X] [Infinite X] [T1Space X]
   Chapter09.countableSmall countable_univ fun x _ => noIsolated x
 abbrev CountableCrowdedClosedPointSpacesMeagre := @p354_l42
 
-theorem p354_l26 : IsMeagre (univ : Set ℚ) := p354_l42 not_isOpen_singleton
+theorem p354_l26 : IsMeagre (univ : Set ℚ) := p354_l42 (fun x => not_isOpen_singleton x)
 abbrev RationalLineMeagreInItself := p354_l26
 
 theorem p354_l07 : CompactSpace (OnePoint ℚ) ∧ CompactSetsClosed (OnePoint ℚ) ∧

@@ -26,13 +26,19 @@ abbrev CountableRegularRowsHaveInfinitelyManyPointsOfBothKinds := problem_9_3_10
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] [Countable X] {x : X}
 
+private theorem isolatedIn {U : Set X} (y : U) (opened : IsOpen {y.val}) : IsOpen {y} := by
+  have trace : (Subtype.val : U → X) ⁻¹' {y.val} = {y} := by
+    ext z
+    exact Subtype.ext_iff.symm
+  rw [← trace]
+  exact opened.preimage continuous_subtype_val
+
 private theorem isolatedPart (others : ∀ y, y ≠ x → IsOpen {y}) {U : Set X} (away : x ∉ U) :
     DiscreteTopology U := by
   apply discreteTopology_iff_isOpen_singleton.mpr
   intro y
   have different : y.val ≠ x := fun same => away (same ▸ y.property)
-  simpa [Set.preimage, Subtype.ext_iff] using
-    (others _ different).preimage (continuous_subtype_val (p := fun z => z ∈ U))
+  exact isolatedIn y (others _ different)
 
 theorem problem_9_3_107 [CompactSpace X] (limit : ¬ IsOpen {x})
     (others : ∀ y, y ≠ x → IsOpen {y}) : Nonempty (X ≃ₜ OnePoint ℕ) := by
@@ -65,15 +71,14 @@ theorem problem_9_3_108 [LocallyCompactSpace X] (noncompact : ¬ CompactSpace X)
     intro y inside
     by_cases same : y = x
     · exact same.symm ▸ near
-    exact mem_of_superset ((others _ same).mem_nhds rfl) (singleton_subset_iff.mpr inside)
+    exact Filter.mem_of_superset ((others _ same).mem_nhds rfl) (singleton_subset_iff.mpr inside)
   haveI : CompactSpace K := isCompact_iff_compactSpace.mp compact
   let p : K := ⟨x, member⟩
   have limitK : ¬ IsOpen {p} := fun isolated => limit (by
     simpa [p] using opened.isOpenMap_subtype_val _ isolated)
   have othersK (y : K) (different : y ≠ p) : IsOpen {y} := by
     have apart : y.val ≠ x := fun same => different (Subtype.ext same)
-    simpa [Set.preimage, Subtype.ext_iff] using
-      (others _ apart).preimage (continuous_subtype_val (p := fun z => z ∈ K))
+    exact isolatedIn y (others _ apart)
   obtain ⟨seq⟩ := problem_9_3_107 limitK othersK
   haveI : DiscreteTopology (↥Kᶜ) := isolatedPart others (not_not.mpr member)
   have infinite : Kᶜ.Infinite := fun finite => noncompact (isCompact_univ_iff.mp (by
@@ -102,13 +107,13 @@ theorem problem_9_3_108_line [LocallyCompactSpace X] (noncompact : ¬ CompactSpa
   have below : range curve ⊆ Iic 1 := by
     rintro _ ⟨p, rfl⟩
     induction p using OnePoint.rec with
-    | infty => rw [origin]; exact zero_le_one
+    | infty => rw [origin]; exact mem_Iic.mpr zero_le_one
     | coe n =>
       rw [values]
       exact (reciprocalDecreases.antitone (Nat.zero_le n)).trans (by norm_num [reciprocal])
   have above : range tail ⊆ Ici 2 := by
     rintro _ ⟨n, rfl⟩
-    exact le_add_of_nonneg_left (Nat.cast_nonneg n)
+    exact mem_Ici.mpr (le_add_of_nonneg_left (Nat.cast_nonneg n : (0:ℝ) ≤ n))
   have separate : Disjoint (closure (range curve)) (closure (range tail)) :=
     disjoint_left.mpr fun _ left right => (by
       have upper := mem_Iic.mp (closure_minimal below isClosed_Iic left)

@@ -75,6 +75,7 @@ local instance : IsTopologicalGroup Tables := basis.isTopologicalGroup
 
 private theorem partialsCauchy :
     @Cauchy _ (LeftStructure (Tables ⧸ totals.ker)) (map partialTotals atTop) := by
+  letI := LeftStructure (Tables ⧸ totals.ker)
   refine theorem_12_1_1.1.cauchy_iff.mpr ⟨by infer_instance,fun U near => ?_⟩
   have quotient : IsQuotientMap project := QuotientGroup.isQuotientMap_mk _
   have around : project ⁻¹' U ∈ 𝓝 (1 : Tables) :=
@@ -95,6 +96,7 @@ private theorem partialsCauchy :
 
 private theorem cannotLift (L : Filter Tables) (small : @Cauchy _ (LeftStructure Tables) L)
     (lifts : map project L = map partialTotals atTop) : False := by
+  letI := LeftStructure Tables
   haveI := small.1
   have agrees (n : ℕ) (cut : ℕ → ℕ) :
       ∃ x : Tables, ∀ᶠ y in L, ∀ i j, i < n ∨ j < cut i → y.toAdd i j = x.toAdd i j := by

@@ -27,10 +27,10 @@ theorem problem_9_1_119 :
     rintro (x | x) U near
     · have around := (show Dense Qpart from Rat.denseRange_cast).isDenseInducing_val.closure_image_mem_nhds
         (continuous_inl.continuousAt.preimage_mem_nhds near)
-      exact mem_of_superset around (closure_mono fun _ ⟨y, member, rfl⟩ => ⟨.inl y, member, rfl⟩)
+      exact mem_of_superset around (closure_mono fun _ ⟨y, member, eq⟩ => ⟨.inl y, member, eq⟩)
     · have around := (show Dense Jpart from dense_irrational).isDenseInducing_val.closure_image_mem_nhds
         (continuous_inr.continuousAt.preimage_mem_nhds near)
-      exact mem_of_superset around (closure_mono fun _ ⟨y, member, rfl⟩ => ⟨.inr y, member, rfl⟩)
+      exact mem_of_superset around (closure_mono fun _ ⟨y, member, eq⟩ => ⟨.inr y, member, eq⟩)
   have failure : ¬ IsEmbedding join := by
     intro embedding
     obtain ⟨U, opened, trace⟩ := embedding.isInducing.isOpen_iff.mp
@@ -44,7 +44,10 @@ theorem problem_9_1_119 :
     rw [trace] at wrong
     obtain ⟨_, impossible⟩ := wrong
     cases impossible
-  exact ⟨one, regular, almost, failure, fun complete => failure (problem_9_1_118 one regular almost)⟩
+  refine ⟨one, regular, almost, failure, ?_⟩
+  intro complete
+  haveI := complete
+  exact failure (problem_9_1_118 one regular almost)
 abbrev IncompleteAlmostOpenInjectionFailsEmbedding := problem_9_1_119
 
 private theorem denseCrowded {X : Type*} [TopologicalSpace X] [T1Space X] {D : Set X}
@@ -113,7 +116,7 @@ theorem problem_9_2_202_irrational :
   haveI := problem_9_1_205
   have dense : Dense Jpart := dense_irrational
   haveI := dense.nonempty.to_subtype
-  exact rationalModel (denseCrowded dense not_isOpen_singleton)
+  exact rationalModel (denseCrowded dense (fun x => not_isOpen_singleton x))
 abbrev IrrationalsHCompleteRationals := problem_9_2_202_irrational
 
 private abbrev Ray := ↥(Ici (0:ℝ))
@@ -124,27 +127,35 @@ private def quadrantMap : Side × Ray → Ray × Ray :=
 private def foldPlane : ℝ × Ray ≃ₜ Ray × Ray where
   toFun p := (⟨max p.1 0 + p.2.val, add_nonneg (le_max_right _ _) p.2.property⟩,
     ⟨max (-p.1) 0 + p.2.val, add_nonneg (le_max_right _ _) p.2.property⟩)
-  invFun p := (p.1.val - p.2.val, ⟨min p.1.val p.2.val, le_min p.1.property p.2.property⟩)
+  invFun p := (p.1.val - p.2.val, ⟨min p.1.val p.2.val,
+    mem_Ici.mpr (le_min (mem_Ici.mp p.1.property) (mem_Ici.mp p.2.property))⟩)
   left_inv p := by
     rcases le_total p.1 0 with negative | positive
     · apply Prod.ext
       · simp [max_eq_right negative, max_eq_left (neg_nonneg.mpr negative)]
       · apply Subtype.ext
-        simp [max_eq_right negative, max_eq_left (neg_nonneg.mpr negative),
+        simp [negative, max_eq_right negative, max_eq_left (neg_nonneg.mpr negative),
           min_eq_left (show p.2.val ≤ -p.1 + p.2.val by linarith)]
     · apply Prod.ext
       · simp [max_eq_left positive, max_eq_right (neg_nonpos.mpr positive)]
       · apply Subtype.ext
-        simp [max_eq_left positive, max_eq_right (neg_nonpos.mpr positive),
+        simp [positive, max_eq_left positive, max_eq_right (neg_nonpos.mpr positive),
           min_eq_right (show p.2.val ≤ p.1 + p.2.val by linarith)]
   right_inv p := by
     rcases le_total p.1.val p.2.val with first | second
-    · ext <;> simp [min_eq_left first, max_eq_right (sub_nonpos.mpr first),
-        max_eq_left (sub_nonneg.mpr first)]
-    · ext <;> simp [min_eq_right second, max_eq_left (sub_nonneg.mpr second),
-        max_eq_right (sub_nonpos.mpr second)]
-  continuous_toFun := by fun_prop
-  continuous_invFun := by fun_prop
+    · apply Prod.ext <;> apply Subtype.ext <;>
+        simp only [neg_sub, min_eq_left first, max_eq_right (sub_nonpos.mpr first),
+          max_eq_left (sub_nonneg.mpr first), zero_add, sub_add_cancel]
+    · apply Prod.ext <;> apply Subtype.ext <;>
+        simp only [neg_sub, min_eq_right second, max_eq_left (sub_nonneg.mpr second),
+          max_eq_right (sub_nonpos.mpr second), zero_add, sub_add_cancel]
+  continuous_toFun := by
+    apply Continuous.prodMk <;> apply Continuous.subtype_mk <;> fun_prop
+  continuous_invFun := by
+    apply Continuous.prodMk
+    · fun_prop
+    · apply Continuous.subtype_mk
+      fun_prop
 
 theorem problem_9_2_103 : MetricCompletion quadrantMap ∧ ¬ CompleteSpace (Side × Ray) ∧
     Nonempty (Side × Ray ≃ₜ Ray × Ray) := by
