@@ -586,6 +586,10 @@ notation e^z = exp(z) (`p100_l65`, `complexPowerAtEulerNumber`).
 The real-exponent case (`p100_l65_real`) now follows within this
 volume by embedding the real exponential partial sums into ℂ and
 using the real power identity from §4.5.
+The logarithm radius on PDF 101 (`p101_l04`) now uses the local
+real series from §4.5 and its harmonic obstruction at two. Scaling
+the terms gives radius ‖a‖ for each center a ≠ 0, regardless of
+the constant coefficient.
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann

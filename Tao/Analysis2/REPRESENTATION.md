@@ -1692,8 +1692,15 @@ real sum. Continuity of the inclusion and uniqueness of limits give
 the same relation for the two exponentials. The formula used to
 prove Theorem 4.5.6(d) identifies the real value with a^x.
 
-At any nonzero center the usual logarithm
-coefficients give a finite radius independent of the constant term.
+For the logarithm about a nonzero center a take any constant b and
+positive-degree coefficients (−1)^(n+1)/(n a^n). To compute the
+radius, use the real series with coefficients given by the moduli.
+At a real displacement x, removing the constant gives precisely
+the magnitudes of the real logarithm terms at 1 + x/‖a‖. These
+sum for |x| < ‖a‖ by Theorem 4.5.6(e). At x = ‖a‖ they give
+the harmonic series at the real endpoint two. A larger radius
+would force absolute convergence there by Theorem 4.1.6(b).
+Thus the radius is exactly ‖a‖ for every b.
 The book leaves the global theory of complex logarithms aside.
 
 ## §4.7 Trigonometric functions and the construction of π

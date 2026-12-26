@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.PositiveBasePowers
-import Tao.Analysis2.Chapter04.ExponentialSeries
 import Tao.Analysis2.Chapter04.LogarithmPowerSeries
 
 /-! PDF 101. For a nonzero center a the standard logarithm series has
@@ -10,46 +9,45 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
-
 def complexLogCoefficients (a b : ℂ) (n : ℕ) :=
   if n = 0 then b else (logCoefficients n : ℂ) / a^n
 
+/-- In each positive degree, changing scale by ‖a‖ recovers the
+absolute terms of the logarithm series centered at one. -/
 theorem complexLogTail (a b : ℂ) (x : ℝ) :
-    dropTerms 1 (fun n => |terms 0 (coefficientNorms (complexLogCoefficients a b)) x n|) =
-      dropTerms 1 (fun n => |terms 1 logCoefficients (1+x/‖a‖) n|) := by
+    (fun i => |terms 0 (coefficientNorms (complexLogCoefficients a b)) x (1+i)|) =
+      (fun i => |terms 1 logCoefficients (1 + x/‖a‖) (1+i)|) := by
   funext i
-  simp only [dropTerms,terms,PowerTerm,definition_4_1_1,coefficientNorms,complexLogCoefficients,
-    if_neg (show 1+i ≠ 0 by omega),sub_zero,add_sub_cancel_left,abs_mul,abs_norm,norm_div,
-    norm_pow,p098_l46,abs_pow,abs_div,abs_abs,div_pow]
+  simp only [terms, PowerTerm, definition_4_1_1, coefficientNorms, complexLogCoefficients,
+    if_neg (show 1+i ≠ 0 by omega), sub_zero, add_sub_cancel_left, abs_mul, abs_norm,
+    norm_div, norm_pow, p098_l46, abs_pow, abs_div, abs_abs, div_pow]
   ring
 
+/-- A supplied proof of finiteness on PDF 101. The scaled series is
+absolutely convergent inside ‖a‖ and has harmonic magnitudes at ‖a‖. -/
 theorem p101_l04 {a : ℂ} (ha : a ≠ 0) (b : ℂ) :
     Radius (coefficientNorms (complexLogCoefficients a b)) = ENNReal.ofReal ‖a‖ := by
-  have hp := (p099_l17 ha).1
+  have positive := (p099_l17 ha).1
+  have scaled (x : ℝ) :
+      Chapter03.AbsolutelyConvergentNumericalSeries
+          (terms 0 (coefficientNorms (complexLogCoefficients a b)) x) ↔
+        Chapter03.AbsolutelyConvergentNumericalSeries (terms 1 logCoefficients (1 + x/‖a‖)) := by
+    unfold Chapter03.AbsolutelyConvergentNumericalSeries
+    rw [← convergenceAfterConstant (fun n => |terms 0 _ x n|),
+      ← convergenceAfterConstant (fun n => |terms 1 _ (1 + x/‖a‖) n|), complexLogTail]
   apply le_antisymm
-  · by_contra! h
-    have hx := theorem_4_1_6_b (a := 0) (x := ‖a‖)
-      (c := coefficientNorms (complexLogCoefficients a b)) (by simpa using h)
-    have ht := (drop_iff _ 1).mpr hx
-    rw [complexLogTail,div_self hp.ne',show (1:ℝ)+1=2 by norm_num] at ht
-    have he : dropTerms 1 (fun n => |terms 1 logCoefficients 2 n|) = unitFrac := by
-      funext i
-      norm_num [dropTerms,terms,PowerTerm,definition_4_1_1,logCoefficients,unitFrac,
-        Nat.add_comm 1 i,abs_mul,abs_div,abs_pow,abs_of_pos (show 0 < (i:ℝ)+1 by positivity)]
-    rw [he] at ht
-    exact p190_l41.1 ht
+  · by_contra! larger
+    have endpoint := (scaled ‖a‖).mp (theorem_4_1_6_b (by simpa using larger))
+    rw [div_self positive.ne', show (1 : ℝ) + 1 = 2 by norm_num] at endpoint
+    exact logarithmNotAbsolutelyConvergentAtTwo endpoint
   · apply radiusLowerBound 0
-    intro x hx
-    rw [memCentered,sub_zero] at hx
-    have hv : 1 + x/‖a‖ ∈ centered 1 1 := by
-      rw [memCentered,add_sub_cancel_left,abs_div,abs_norm,div_lt_one hp]
-      exact hx
-    have ht := theorem_4_1_6_b (theorem_4_5_6_e_radius.1.inside hv)
-    apply (proposition_7_2_9 _).choose
-    apply (drop_iff _ 1).mp
-    rw [complexLogTail]
-    exact (drop_iff _ 1).mpr ht
+    intro x inside
+    rw [memCentered, sub_zero] at inside
+    have scaledInside : 1 + x/‖a‖ ∈ centered 1 1 := by
+      rw [memCentered, add_sub_cancel_left, abs_div, abs_norm, div_lt_one positive]
+      exact inside
+    have absolute := theorem_4_1_6_b (theorem_4_5_6_e_radius.1.inside scaledInside)
+    exact numericalConvergenceOfAbsolute ((scaled x).mpr absolute)
 
 abbrev ComplexLogarithmSeriesRadius := @p101_l04
 

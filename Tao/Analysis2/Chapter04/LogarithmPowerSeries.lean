@@ -13,6 +13,21 @@ noncomputable section
 
 open Set Filter Topology
 
+/-- At the right endpoint the magnitudes form the harmonic series
+after removing the constant coefficient. This also tests the rescaled
+series for the complex logarithm on PDF 101. -/
+lemma logarithmNotAbsolutelyConvergentAtTwo :
+    ¬ Chapter03.AbsolutelyConvergentNumericalSeries (terms 1 logCoefficients 2) := by
+  intro absolute
+  have tail := (convergenceAfterConstant (fun n => |terms 1 logCoefficients 2 n|)).mpr absolute
+  have harmonic : (fun i => |terms 1 logCoefficients 2 (1+i)|) = harmonicTerm := by
+    funext i
+    norm_num [terms, PowerTerm, definition_4_1_1, logCoefficients, harmonicTerm,
+      Nat.add_comm 1 i, abs_mul, abs_div, abs_pow, abs_of_pos (show 0 < (i : ℝ)+1 by positivity),
+      one_div]
+  rw [harmonic] at tail
+  exact harmonicDivergence tail
+
 theorem theorem_4_5_6_e_radius :
     Expansion (Ioi 0) seriesLog 1 1 logCoefficients ∧ Radius logCoefficients = 1 := by
   have interval : centered 1 1 = Ioo (0 : ℝ) 2 := by norm_num [centered]
@@ -23,14 +38,7 @@ theorem theorem_4_5_6_e_radius :
   by_contra! larger
   have absolute := theorem_4_1_6_b (a := 1) (x := 2) (c := logCoefficients)
     (by norm_num; exact larger)
-  have tail := (convergenceAfterConstant (fun n => |terms 1 logCoefficients 2 n|)).mpr absolute
-  have harmonic : (fun i => |terms 1 logCoefficients 2 (1+i)|) = harmonicTerm := by
-    funext i
-    norm_num [terms, PowerTerm, definition_4_1_1, logCoefficients, harmonicTerm,
-      Nat.add_comm 1 i, abs_mul, abs_div, abs_pow, abs_of_pos (show 0 < (i : ℝ)+1 by positivity),
-      one_div]
-  rw [harmonic] at tail
-  exact harmonicDivergence tail
+  exact logarithmNotAbsolutelyConvergentAtTwo absolute
 
 abbrev LogarithmAnalyticAtOneRadius := theorem_4_5_6_e_radius
 
