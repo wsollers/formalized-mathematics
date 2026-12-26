@@ -67,9 +67,8 @@ theorem problem_8_1_5 : IsEmbedding (Subtype.val : RationalCopy → ℝ) ∧
 abbrev OnePointConstructionDoesNotPreserveSubspaces := problem_8_1_5
 
 theorem problem_8_1_101 :
-    let K := (⊥ : TopologicalSpace (OnePoint ℕ))
-    ¬ @CompactSpace _ K ∧ @IsEmbedding ℕ (OnePoint ℕ) _ K OnePoint.some ∧
-      ¬ Tendsto (id : OnePoint ℕ → OnePoint ℕ) (𝓝 ∞) (@nhds _ K ∞) := by
+    ¬ @CompactSpace (OnePoint ℕ) ⊥ ∧ @IsEmbedding ℕ (OnePoint ℕ) _ ⊥ OnePoint.some ∧
+      ¬ Tendsto (id : OnePoint ℕ → OnePoint ℕ) (𝓝 ∞) (@nhds (OnePoint ℕ) ⊥ ∞) := by
   refine ⟨?_,?_,?_⟩
   · letI : TopologicalSpace (OnePoint ℕ) := ⊥
     haveI : DiscreteTopology (OnePoint ℕ) := ⟨rfl⟩
