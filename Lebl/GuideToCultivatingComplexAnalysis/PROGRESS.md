@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 261 modules and the book aggregate is
+The build target for all 262 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 42 | 245 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 44 | 243 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1781 | 496 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1783 | 494 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -547,6 +547,11 @@ headings (9, 17, 14, 17, 22) give 108 exercise records (16, 21, 19,
 20, 32). Of these, 105 have direct drafts or matching references to
 Basic Analysis I, Chapter 7. The remaining three have corrected versions
 and counterexamples, counted separately from the exercise records.
+
+Definition A.1.1 and Example A.1.2 now use the Guide's own metric
+conditions. For the distance |x − y|, the first three laws follow
+from the properties of absolute value. Lebl's proof of the triangle
+inequality on p. 232 splits x − z as (x − y) + (y − z).
 
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

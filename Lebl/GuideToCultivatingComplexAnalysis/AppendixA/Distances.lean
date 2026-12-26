@@ -1,14 +1,9 @@
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Lebl.BasicAnalysis1.Chapter07.FunctionMetrics
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
-
-abbrev definition_A_1_1 := @definition_7_1_1
-abbrev MetricConditions := @definition_A_1_1 -- 231:13-232:11
-
-abbrev example_A_1_2 := @example_7_1_2
-abbrev RealLineMetric := @example_A_1_2 -- 232:18-26
 
 abbrev p232_l27 := @p257_l26
 abbrev RealCoordinates := @p232_l27 -- 232:27-30

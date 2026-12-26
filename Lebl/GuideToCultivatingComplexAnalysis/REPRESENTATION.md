@@ -690,8 +690,9 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   lists local mathematical dependencies; the right-hand sides in the
   appendix modules identify the external declarations. Reuse does not
   imply verification.
-- A metric under construction is a real distance satisfying the four
-  laws in `definition_A_1_1`. With a fixed metric we use `MetricSpace`,
+- The local predicate `definition_A_1_1` checks the four laws on a
+  proposed real-valued distance. Example A.1.2 verifies each law
+  directly for |x − y|. With a fixed metric we use `MetricSpace`,
   subtype metrics, `Metric.ball`, `Metric.closedBall`, `closure`,
   `interior` and `frontier`. A bound needs an actual center in the
   ambient type. Diameters use `Metric.ediam`; Hausdorff separation

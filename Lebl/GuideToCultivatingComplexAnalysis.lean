@@ -242,6 +242,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.Chapter10.BoundaryJets
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter10.Lifting
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter10.Models
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter10.PathCover
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Distances
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Topology
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
