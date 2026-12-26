@@ -1,0 +1,6 @@
+{
+  "wait_minutes": 60,
+  "defer_after_minutes": 15,
+  "batch_proofs": 20,
+  "paused": false
+}
