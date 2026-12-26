@@ -505,7 +505,10 @@ gives exp(xn) = exp(x)ⁿ, and setting x = 1 gives exp(n) = eⁿ.
 The reciprocal formula extends the identity to every negative
 integer (`exercise_4_5_3_integer`). For q = m/n the nth powers
 agree by the integer case and positivity gives equality
-(`exercise_4_5_3_rational`).
+(`exercise_4_5_3_rational`). For each real x, choose rationals
+between x and x + 1/(n+1). Passing to the limit proves
+Proposition 4.5.4 (`proposition_4_5_4`) and completes the
+exercise without importing any other book.
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

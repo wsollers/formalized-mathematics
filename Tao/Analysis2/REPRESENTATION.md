@@ -1472,8 +1472,13 @@ For a rational exponent q = m/n with n > 0, write e^q using
 the real power operation at the cast of q. The natural multiple
 identity gives exp(q)ⁿ = exp(m) = eᵐ. The exponent laws give
 (e^q)ⁿ = eᵐ. Both quantities are positive, so injectivity of the
-nth power on nonnegative reals gives exp(q) = e^q. This notation
-also lets us take limits along a rational approximation to x.
+nth power on nonnegative reals gives exp(q) = e^q.
+
+Given real x, take a rational qₙ with x < qₙ < x + 1/(n+1).
+Squeezing gives qₙ → x. By Theorem 4.5.2(c), exp(qₙ) → exp(x).
+Since e > 0, continuity in the exponent yields e^qₙ → e^x.
+The rational identity identifies these sequences term by term,
+so uniqueness of limits proves Proposition 4.5.4.
 
 ## §4.5 Logarithm, growth estimates and joint continuity
 
