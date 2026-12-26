@@ -194,6 +194,7 @@
     {"id":"p096_l01","pdf":[96,96],"printed":["79","79"],"lines":[1,2],"reason":"Running head."},
     {"id":"p097_l01","pdf":[97,97],"printed":["80","80"],"lines":[1,2],"reason":"Running head."},
     {"id":"p098_l01","pdf":[98,98],"printed":["81","81"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p098_l14","pdf":[98,98],"printed":["81","81"],"lines":[14,19],"reason":"Heading and motivation for computing higher differentials by derivatives with respect to vectors, recalling the real-valued case."}
+    {"id":"p098_l14","pdf":[98,98],"printed":["81","81"],"lines":[14,19],"reason":"Heading and motivation for computing higher differentials by derivatives with respect to vectors, recalling the real-valued case."},
+    {"id":"p099_l01","pdf":[99,99],"printed":["82","82"],"lines":[1,2],"reason":"Running head."}
   ]
 }

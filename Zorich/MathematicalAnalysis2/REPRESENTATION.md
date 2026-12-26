@@ -2638,3 +2638,8 @@ Dₕf(x) is a vector. The directional mapping is defined on the set of
 points where its limit exists. At each such point, continuity carries
 the quotient limit through L and linearity gives the quotient of L ∘ f.
 This does not require differentiability of f in any other direction.
+
+PDF 98:55–99:7. At order one the operator from Definition 1
+agrees with the tangent mapping by uniqueness. Evaluating the
+one-coordinate form of §10.5.1 takes the only entry of the tuple,
+so (10.62) identifies the result with the limit of Definition 2.
