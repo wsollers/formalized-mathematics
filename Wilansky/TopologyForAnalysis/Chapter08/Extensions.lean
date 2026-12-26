@@ -91,7 +91,7 @@ def liftTo {D : Set X} (inside : range e ⊆ D) (s : S) : D :=
 theorem liftDense {D : Set X} (inside : range e ⊆ D) (dense : DenseRange e) :
     DenseRange (liftTo inside) := by
   intro z
-  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,image_range]
+  rw [IsEmbedding.subtypeVal.closure_eq_preimage_closure_image,← range_comp]
   exact dense z.val
 
 theorem intermediateExtension [T35Space S] {D : Set (Beta S)} (inside : range eta ⊆ D) :
