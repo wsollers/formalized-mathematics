@@ -274,3 +274,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.PartialArgumentNorm
 import Zorich.MathematicalAnalysis2.Chapter10.ContinuousHigherPartials
 import Zorich.MathematicalAnalysis2.Chapter10.HigherDerivativeClasses
 import Zorich.MathematicalAnalysis2.Chapter10.IndexedDerivativeCriterion
+import Zorich.MathematicalAnalysis2.Chapter10.DirectionalCompositionEstimate

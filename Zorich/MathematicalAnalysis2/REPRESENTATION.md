@@ -2875,3 +2875,11 @@ Use the product of m factors on PDF 102:31–39 in the general criterion.
 The n indices in the display form a tuple whose entries can repeat.
 Converting it to a list preserves the order. Every length-n list is
 obtained this way, so the two forms of the continuity test agree.
+
+PDF 103:8–9. Exercise 1 requests details of (10.64) on PDF 98.
+In the supplied proof the composite may be represented by any mapping
+agreeing with it on U. The base point and its small displacements
+belong to U. Given ε, require the original quotient error to be
+less than ε divided by 1 + ‖L‖. Formula (10.28) then bounds the
+new error even when L is zero. The equality of attached vectors
+uses the parallel translation of §10.3.
