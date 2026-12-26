@@ -71,24 +71,23 @@ private theorem farFromEvaluation (g : curves →L[ℝ] ℝ) :
   rw [Real.norm_eq_abs] at bound
   linarith [(abs_le.mp bound).2,(abs_le.mp controls).2]
 
+private theorem epiDense {X Y : RealBanach} (f : X ⟶ Y) [Epi f] : DenseRange f.val := by
+  intro y
+  by_contra outside
+  let S := f.val.range
+  obtain ⟨witness,zero,one⟩ := problem_12_4_13 S.topologicalClosure
+    S.isClosed_topologicalClosure (x := y) outside
+  have equal := dualTestsCancel f witness 0
+    (fun x => zero (f.val x) (S.le_topologicalClosure ⟨x,rfl⟩))
+  exact zero_ne_one ((congrArg (fun h : Y →L[ℝ] ℝ => h y) equal).symm.trans one)
+
 theorem problem_14_3_201_c_counterexample :
     ∃ (X Y : RealBanach) (f : X ⟶ Y), Mono f ∧ ¬ Epi (pullDual f) := by
   refine ⟨curves,curves,multiplyCoordinate,coordinateMonic,fun epic => ?_⟩
-  let dual := pullDual multiplyCoordinate
-  let S := coordinatePull.range
-  have outside : evaluation ∉ S.topologicalClosure := by
-    intro member
-    have lower : closure (S : Set (curves →L[ℝ] ℝ)) ⊆
-        {h | 1/2 ≤ ‖evaluation - h‖} := by
-      apply closure_minimal _ (isClosed_le continuous_const (continuous_const.sub continuous_id).norm)
-      rintro _ ⟨g,rfl⟩
-      exact farFromEvaluation g
-    have impossible : (1:ℝ)/2 ≤ ‖evaluation - evaluation‖ := lower member
-    norm_num at impossible
-  obtain ⟨witness,zero,one⟩ := problem_12_4_13 S.topologicalClosure
-    S.isClosed_topologicalClosure outside
-  have equal := dualTestsCancel dual witness 0 (fun g => zero _ (S.le_topologicalClosure ⟨g,rfl⟩))
-  exact zero_ne_one ((congrArg (fun h : (curves →L[ℝ] ℝ) →L[ℝ] ℝ => h evaluation) equal).symm.trans one)
+  obtain ⟨_,⟨g,rfl⟩,close⟩ := Metric.mem_closure_iff.mp
+    (epiDense (pullDual multiplyCoordinate) evaluation) (1/2) (by norm_num)
+  rw [dist_eq_norm] at close
+  exact (farFromEvaluation g).not_gt close
 abbrev MonicOperatorWithoutEpicDual := problem_14_3_201_c_counterexample -- 335:47-48 | Multiplication by the coordinate on interval functions is injective; peak tests separate evaluation at zero from the closure of the dual range. | ContinuousLinearMap.mul,ContinuousMap.evalCLM
 
 end Wilansky.TopologyForAnalysis.Chapter14

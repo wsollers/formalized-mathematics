@@ -89,12 +89,15 @@ private lemma diskLimit {D : Type*} [Preorder D] [IsDirectedOrder D] [Nonempty D
 theorem problem_13_2_113_paranorm : Chapter12.Paranorm EntireDiskGauge := by
   have valid := problem_3_5_101_a validDisk
   change IsSemimetric (fun f g : entire => EntireDiskGauge (f-g)) at valid
-  refine ⟨fun f => by simpa only [sub_zero] using valid.nonnegative f 0,?_,?_,?_,?_⟩
-  · simpa only [sub_zero] using valid.diagonal 0
+  have origin (f : entire) : EntireDiskGauge (f-0) = EntireDiskGauge f :=
+    congrArg EntireDiskGauge (sub_zero f)
+  refine ⟨fun f => (valid.nonnegative f 0).trans_eq (origin f),
+    (origin 0).symm.trans (valid.diagonal 0),?_,?_,?_⟩
   · intro f
-    simpa only [zero_sub,sub_zero] using valid.symmetric 0 f
+    exact (congrArg EntireDiskGauge (zero_sub f)).symm.trans ((valid.symmetric 0 f).trans (origin f))
   · intro f g
-    simpa only [sub_zero,add_sub_cancel_right] using valid.triangle (f+g) g 0
+    exact (origin (f+g)).symm.trans_le ((valid.triangle (f+g) g 0).trans_eq
+      (congrArg₂ (· + ·) (congrArg EntireDiskGauge (add_sub_cancel_right f g)) (origin g)))
   · intro a b u f scalar functions
     exact (diskLimit _ _).mpr (scalar.smul ((diskLimit u f).mp functions))
 abbrev EntireGaugeIsParanorm := problem_13_2_113_paranorm -- 308:9-15 | Each disk supplies a translation invariant pseudometric; the combined gauge also respects simultaneous scalar and function limits.

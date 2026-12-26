@@ -2,7 +2,7 @@ import Wilansky.TopologyForAnalysis.Chapter12.GroupExamples
 import Wilansky.TopologyForAnalysis.Chapter12.Category
 import Wilansky.TopologyForAnalysis.Chapter12.Hyperplanes
 import Mathlib.LinearAlgebra.StdBasis
-import Mathlib.Topology.Separation.GDelta
+import Mathlib.Topology.GDelta.MetrizableSpace
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter12
@@ -63,7 +63,7 @@ theorem problem_12_1_206 :
     obtain ⟨a,rfl⟩ := Submodule.mem_span_singleton.mp (show x ∈ line from onLine)
     exact ⟨a,by rw [← recover a]; exact inGroup,rfl⟩
   refine ⟨G,rationals.range,baire,?_,?_⟩
-  · have closed : IsClosed slice := line.closed_of_finiteDimensional.preimage continuous_subtype_val
+  · have delta : IsGδ slice := line.closed_of_finiteDimensional.isGδ.preimage continuous_subtype_val
     have inside : (rationals.range : Set G) ⊆ slice := by
       rintro _ ⟨q,rfl⟩
       exact Submodule.mem_span_singleton.mpr ⟨(q : ℝ),rfl⟩
@@ -71,7 +71,7 @@ theorem problem_12_1_206 :
       exact Set.ext fun x => ⟨fun member => ⟨inside member,fun bad => bad.2 member⟩,
         fun member => Classical.byContradiction fun absent => member.2 ⟨member.1,absent⟩⟩
     rw [represented]
-    exact closed.isGδ.inter (sparse.mono sdiff_subset).isGδ_compl
+    exact delta.inter (sparse.mono sdiff_subset).isGδ_compl
   intro closed
   let point : G := ⟨r • u,by
     change f (r • u) ∈ twoGenerators r

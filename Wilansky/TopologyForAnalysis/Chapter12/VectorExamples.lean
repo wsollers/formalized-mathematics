@@ -47,7 +47,9 @@ theorem problem_12_4_107 (s : TopologicalSpace ℝ) (vector : VectorTopology s) 
     s = Real.pseudoMetricSpace.toUniformSpace.toTopologicalSpace ∨ s = ⊤ := by
   have smaller : Real.pseudoMetricSpace.toUniformSpace.toTopologicalSpace ≤ s := by
     apply continuous_id_iff_le.mp
-    simpa only [smul_eq_mul,mul_one,id_eq] using (@continuousLine ℝ s _ vector.2 1)
+    have scale := @continuousLine ℝ s _ vector.2 1
+    simp only [smul_eq_mul,mul_one] at scale
+    exact scale
   by_cases closed : @IsClosed ℝ s {0}
   · left
     apply le_antisymm _ smaller
@@ -62,7 +64,7 @@ theorem problem_12_4_107 (s : TopologicalSpace ℝ) (vector : VectorTopology s) 
     have scaled := @problem_12_4_7_a ℝ _ _ s vector.1 vector.2 (y/x) {0}
     rw [Set.smul_set_singleton,smul_zero] at scaled
     exact scaled ⟨x,member,div_mul_cancel₀ y (show x ≠ 0 from different)⟩
-  apply indiscreteTopology_iff.mp
+  refine @IndiscreteTopology.eq_top ℝ s ?_
   apply Chapter02.problem_2_5_17.mpr
   intro y
   have translated := dense.preimage (Homeomorph.addLeft (-y)).isOpenMap
@@ -88,7 +90,9 @@ private theorem denseOfApproximation (S : Submodule ℝ E) {r R : ℝ}
     S.isClosed_topologicalClosure (x := x) outside
   obtain ⟨c,larger,inside⟩ := exists_between smaller
   have pos := radius.trans larger
-  have nonzero : f ≠ 0 := fun zero => (show (0 : ℝ) ≠ 1 from zero_ne_one) (by simpa [zero] using unit)
+  have lower := f.le_opNorm x
+  rw [unit,norm_one] at lower
+  have positiveNorm : 0 < ‖f‖ := pos_of_mul_pos_left (zero_lt_one.trans_le lower) (norm_nonneg x)
   have estimate : ‖f‖ ≤ ‖f‖ * r / c := by
     apply ContinuousLinearMap.opNorm_le_of_unit_norm (by positivity)
     intro y size
@@ -101,7 +105,7 @@ private theorem denseOfApproximation (S : Submodule ℝ E) {r R : ℝ}
     rw [le_div_iff₀ pos,mul_comm, value]
     exact f.le_opNorm_of_le (by simpa [mem_ball] using (mem_ball.mp near).le)
   exact (not_lt_of_ge ((le_div_iff₀ pos).mp estimate))
-    (mul_lt_mul_of_pos_left larger (norm_pos_iff.mpr nonzero))
+    (mul_lt_mul_of_pos_left larger positiveNorm)
 
 theorem problem_12_4_113 (S : Submodule ℝ E) {r : ℝ} (smaller : r < 1)
     (approximate : ball (0 : E) 1 ⊆ (S : Set E) + ball 0 r) : Dense (S : Set E) :=

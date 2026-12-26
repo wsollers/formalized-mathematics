@@ -16,7 +16,7 @@ def boundedMaps : Submodule ℝ (ℝ → ℝ) where
     exact ⟨M+N,fun x => (abs_add_le _ _).trans (add_le_add (first x) (second x))⟩
   smul_mem' := by
     rintro c f ⟨M,bound⟩
-    refine ⟨|c|*M,fun x => ?_⟩
+    refine ⟨|c| * M,fun x => ?_⟩
     change |c * f x| ≤ _
     rw [abs_mul]
     exact mul_le_mul_of_nonneg_left (bound x) (abs_nonneg _)
@@ -78,9 +78,9 @@ private theorem absorbing : ∀ U ∈ windows, Absorbent ℝ U := by
   apply absorbent_iff_eventually_nhdsNE_zero.mpr
   intro f
   obtain ⟨M,bound⟩ := f.property
-  have continuous : Continuous (fun c : ℝ => |c|*M) := by fun_prop
-  have near : ∀ᶠ c : ℝ in 𝓝 0, |c|*M < r :=
-    (continuous.tendsto 0).eventually (gt_mem_nhds (by simpa))
+  have continuous : Continuous (fun c : ℝ => |c| * M) := by fun_prop
+  have near : ∀ᶠ c : ℝ in 𝓝 0, |c| * M < r :=
+    (continuous.tendsto 0).eventually (gt_mem_nhds (by simpa using positive))
   filter_upwards [near.filter_mono nhdsWithin_le_nhds] with c short
   have empty : large r (c • f) = ∅ := by
     apply eq_empty_of_forall_notMem
@@ -92,7 +92,9 @@ private theorem absorbing : ∀ U ∈ windows, Absorbent ℝ U := by
   simp [empty]
 
 def step (a t : ℝ) : boundedMaps :=
-  ⟨fun x => if x ∈ Ico 0 t then a else 0,|a|,fun x => by split <;> simp⟩
+  ⟨fun x => if x ∈ Ico 0 t then a else 0,|a|,fun x => by
+    change |if x ∈ Ico 0 t then a else (0 : ℝ)| ≤ |a|
+    split <;> simp⟩
 
 def family : Set boundedMaps := range fun a => step a 1
 
@@ -149,7 +151,7 @@ theorem witness : ∃ t : TopologicalSpace boundedMaps, letI := t
   have subset : Ico (0:ℝ) 1 ⊆ large (1/2) f := by
     intro x member
     have value : c * f.val x = |c|+1 := by
-      simpa [step,member] using congrArg (fun g : boundedMaps => g.val x) equal
+      simpa [step,member.1,member.2] using congrArg (fun g : boundedMaps => g.val x) equal
     by_contra missed
     have bound : |f.val x| ≤ 1/2 := le_of_not_gt missed
     have impossible := congrArg abs value

@@ -46,7 +46,8 @@ theorem clopenSeparates {U A B : Set X} (both : IsClopen U) (inside : A ⊆ U)
     (away : B ⊆ Uᶜ) : CompletelySeparated A B := by
   classical
   refine ⟨⟨Uᶜ.indicator fun _ => 1,both.compl.continuous_indicator continuous_const⟩,
-    fun x member => indicator_of_notMem (not_not.mpr (inside member)) _,
+    fun x member => indicator_of_notMem (show x ∉ Uᶜ from not_not.mpr (inside member))
+      (fun _ => (1 : ℝ)),
     fun x member => indicator_of_mem (away member) (fun _ => (1 : ℝ)),fun x => ?_⟩
   by_cases member : x ∈ Uᶜ <;> simp [member]
 

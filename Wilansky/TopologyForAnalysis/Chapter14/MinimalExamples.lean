@@ -61,9 +61,8 @@ theorem problem_14_2_2 : MinimalMap crossing ∧ ¬ Injective crossing := by
   refine ⟨⟨by unfold crossing; fun_prop,fun F closed full => ?_⟩,
     fun one => absurd (one (show crossing (-1) = crossing 1 by norm_num [crossing])) (by norm_num)⟩
   have dense : Dense ({(-1 : ℝ),1}ᶜ : Set ℝ) :=
-    ((finite_singleton (1 : ℝ)).insert (-1)).countable.dense_compl
-  apply eq_univ_of_forall
-  apply fun x => closure_minimal (s := ({(-1 : ℝ),1}ᶜ : Set ℝ)) _ closed (dense x)
+    ((finite_singleton (1 : ℝ)).insert (-1)).countable.dense_compl ℝ
+  refine eq_univ_of_forall fun z => closure_minimal ?_ closed (dense z)
   intro x generic
   obtain ⟨y,member,equal⟩ := full (mem_range_self x)
   obtain ⟨same,height⟩ := Prod.mk.inj equal
@@ -182,8 +181,9 @@ abbrev NoUniformCollapseOfHomeomorphisms := @problem_14_2_202 -- 328:5-9 | Surje
 
 theorem problem_14_2_202_hint {z : Beta ℕ} (outside : z ∉ range eta) :
     let S : Set (Beta ℕ) := {z}ᶜ
-    Nontrivial S ∧ ∃! u : UniformSpace S, u.toTopologicalSpace = inferInstance := by
-  intro S
+    let original : TopologicalSpace S := inferInstance
+    Nontrivial S ∧ ∃! u : UniformSpace S, u.toTopologicalSpace = original := by
+  intro S original
   obtain ⟨localCompact,separated,same⟩ := problem_8_5_8 outside
   haveI := (example_14_1_1 (X := ℕ)).1
   obtain ⟨notCompact,countable⟩ := example_14_1_2 (naturalNotIsolated outside)

@@ -32,13 +32,14 @@ theorem problem_11_3_208_b :
     have closed : IsClosed D := (isCompact_iff_compactSpace.mpr compact).isClosed
     have inside : range eta ⊆ D := fun _ hit same => outside (same ▸ hit)
     exact closed.closure_subset (closure_mono inside (etaDense z)) rfl
-  refine ⟨D,RealUniformity D,by rw [example_11_4_4_b]; exact localSpace,?_⟩
+  have topology := example_11_4_4_b (X := D)
+  refine ⟨D,RealUniformity D,by rw [topology]; exact localSpace,?_⟩
   intro v same complete
-  have compatible : v.toTopologicalSpace = (inferInstance : TopologicalSpace D) :=
-    (show (RealUniformity D).toTopologicalSpace = v.toTopologicalSpace from same).symm.trans
-      example_11_4_4_b
-  apply notCompact
-  exact compatible ▸ @problem_11_3_22_b D v complete (by rw [compatible]; exact bounded)
+  unfold EquivalentUniformities p223_l47 at same
+  have compatible := same.symm.trans topology
+  have compact := @problem_11_3_22_b D v complete (by rw [compatible]; exact bounded)
+  rw [compatible] at compact
+  exact notCompact compact
 abbrev LocallyCompactWithoutCompatibleCompleteUniformity := problem_11_3_208_b -- 239:33-37
 
 theorem p242_l30 :
@@ -133,6 +134,9 @@ abbrev NonmetricNaturalUniformityWithOnePointCompletion := problem_11_5_102 -- 2
 
 private theorem preRealcompactOfComplete {A : Type*} [UniformSpace A] [T0Space A]
     [CompleteSpace A] (real : Realcompact A) : PreRealcompact A := by
+  haveI : T35Space A := @T35Space.mk _ _ inferInstance (theorem_11_5_2 (X := A))
+  haveI : T35Space (Gamma A) :=
+    @T35Space.mk _ _ inferInstance (theorem_11_5_2 (X := Gamma A))
   obtain ⟨h,_⟩ := theorem_11_5_6_b (theorem_11_5_6_a (X := A))
     (show SeparatedCompletion (id : A → A) from
       ⟨⟨inferInstance,⟨IsUniformInducing.id,Function.injective_id⟩,denseRange_id⟩,inferInstance⟩)
@@ -153,7 +157,9 @@ theorem problem_11_5_112_note [T35Space X] :
   · intro compact
     exact @problem_11_5_110_a X (BetaUniformity X) (example_11_4_2_complete.mpr compact)
   · intro neumann
-    have compact := isCompact_univ_iff.mp (neumann _ isClosed_univ example_11_4_2_total)
-    rwa [example_11_4_2_topology] at compact
+    have compact := neumann univ (@isClosed_univ X (BetaUniformity X).toTopologicalSpace)
+      example_11_4_2_total
+    rw [example_11_4_2_topology] at compact
+    exact isCompact_univ_iff.mp compact
 abbrev NeumannCompleteBetaExactlyOnCompactSpaces := @problem_11_5_112_note -- 255:56-58
 end Wilansky.TopologyForAnalysis.Chapter11

@@ -11,13 +11,13 @@ variable {X : Type*}
 theorem example_11_4_1 [d : MetricSpace X] :
     let u := d.toUniformSpace ⊓ RealUniformity X
     u.toTopologicalSpace = d.toUniformSpace.toTopologicalSpace ∧ @CompleteSpace X u := by
-  intro u
-  have same : u.toTopologicalSpace = d.toUniformSpace.toTopologicalSpace := by
-    unfold u
-    rw [UniformSpace.toTopologicalSpace_inf,example_11_4_4_b,inf_idem]
+  have same : (d.toUniformSpace ⊓ RealUniformity X).toTopologicalSpace =
+      d.toUniformSpace.toTopologicalSpace := by
+    change d.toUniformSpace.toTopologicalSpace ⊓ (RealUniformity X).toTopologicalSpace = _
+    rw [example_11_4_4_b,inf_idem]
   refine ⟨same,⟨fun {F} small => ?_⟩⟩
-  have ordinary : Cauchy F := small.mono_uniformSpace inf_le_left
-  have real : @Cauchy X (RealUniformity X) F := small.mono_uniformSpace inf_le_right
+  obtain ⟨ordinary,real⟩ :=
+    (cauchy_inf_uniformSpace (u := d.toUniformSpace) (v := RealUniformity X)).mp small
   haveI := ordinary.1
   let embed := ((↑) : X → Completion X)
   obtain ⟨z,limit⟩ := CompleteSpace.complete (ordinary.map (Completion.uniformContinuous_coe X))
@@ -38,7 +38,7 @@ theorem example_11_4_1 [d : MetricSpace X] :
     exact one_ne_zero ((tendsto_nhds_unique tendsto_const_nhds one).trans (zero_mul _))
   obtain ⟨x,rfl⟩ := inside
   refine ⟨x,?_⟩
-  rw [same,Completion.coe_isometry.isEmbedding.toIsInducing.nhds_eq_comap]
+  rw [same,(Completion.isUniformEmbedding_coe X).isEmbedding.toIsInducing.nhds_eq_comap]
   exact map_le_iff_le_comap.mp limit
 abbrev CompleteCompatibleMetricAndRealTestRefinement := @example_11_4_1 -- 241:40-242:5 Completion.uniformContinuous_coe
 
@@ -56,6 +56,7 @@ theorem p242_l31 [t : TopologicalSpace X]
   obtain ⟨v,same,small⟩ := problem_11_4_125 (u := u)
   rw [only v (show v.toTopologicalSpace = u.toTopologicalSpace from
     (show u.toTopologicalSpace = v.toTopologicalSpace from same).symm)] at small
+  clear same v
   intro f
   have uniform := (problem_11_4_9_b f).mp (only _ ((problem_11_4_9_a f).mpr f.continuous))
   change BddAbove (range f) ∧ BddBelow (range f)
@@ -132,7 +133,8 @@ theorem problem_11_3_104_hint :
     (show SeparatedCompletion (Subtype.val : range circleIn → Circle) from
       ⟨⟨inferInstance,isUniformEmbedding_subtype_val,
         (show Dense (range circleIn) from example_8_4_1_circle.1.1.2.2).denseRange_val⟩,inferInstance⟩)
-  exact segmentNotCircle ⟨(segment.mapEquiv circle e).toHomeomorph⟩
+  have extended : unitInterval ≃ᵤ Circle := segment.mapEquiv circle e
+  exact segmentNotCircle ⟨extended.toHomeomorph⟩
 abbrev UniformWrappingDoesNotGiveUniformEquivalence := problem_11_3_104_hint -- 238:38-42
 
 theorem problem_11_3_104_puncture (p : Circle) :
@@ -159,7 +161,8 @@ theorem problem_11_3_104_puncture (p : Circle) :
   rintro ⟨equivalence⟩
   let segment := completionPackage (show SeparatedCompletion segmentIn from
     ⟨p251_l45 Chapter09.example_9_2_2_interval,inferInstance⟩)
-  exact segmentNotCircle ⟨(segment.mapEquiv (densePackage dense) equivalence).toHomeomorph⟩
+  have extended : unitInterval ≃ᵤ Circle := segment.mapEquiv (densePackage dense) equivalence
+  exact segmentNotCircle ⟨extended.toHomeomorph⟩
 abbrev UniformWrappingAtAnyPuncture := problem_11_3_104_puncture -- 238:39-42
 
 theorem problem_11_5_101_a [t : TopologicalSpace X]
@@ -170,8 +173,8 @@ theorem problem_11_5_101_a [t : TopologicalSpace X]
   obtain ⟨t',coarse,regular,miss⟩ := tests S closed x outside
   have split : Disjoint (@nhdsSet X t' S) (@nhds X t' x) :=
     (@disjoint_nhdsSet_nhds X t' _ x S).mpr miss
-  exact split.mono (fun A near => mem_nhdsSet_iff_forall.mpr fun y hit =>
-    nhds_mono coarse (mem_nhdsSet_iff_forall.mp near y hit)) (nhds_mono coarse)
+  exact split.mono (fun A near => (@mem_nhdsSet_iff_forall X t A S).mpr fun y hit =>
+    nhds_mono coarse ((@mem_nhdsSet_iff_forall X t' A S).mp near y hit)) (nhds_mono coarse)
 abbrev RegularityFromCoarserLocalSeparations := @problem_11_5_101_a -- 254:43-47
 theorem problem_11_5_101_b [t : TopologicalSpace X]
     (tests : ∀ S : Set X, IsClosed S → ∀ x ∉ S, ∃ t' : TopologicalSpace X,
@@ -180,6 +183,7 @@ theorem problem_11_5_101_b [t : TopologicalSpace X]
   intro x S closed outside
   obtain ⟨t',coarse,regular,miss⟩ := tests S closed x outside
   obtain ⟨f,continuous,zero,one⟩ := regular.completely_regular x _ isClosed_closure miss
-  exact ⟨f,continuous.comp (continuous_id_of_le coarse),zero,one.mono subset_closure⟩
+  exact ⟨f,@Continuous.comp X X unitInterval t t' _ id f continuous (continuous_id_of_le coarse),
+    zero,one.mono subset_closure⟩
 abbrev CompleteRegularityFromCoarserLocalSeparations := @problem_11_5_101_b -- 254:43-47
 end Wilansky.TopologyForAnalysis.Chapter11
