@@ -2812,3 +2812,26 @@ The domain at each stage is where the selected slice has a derivative.
 Its base point belongs to the previous domain because the slice passes
 through it. The representative outside the domain has no role in the
 definition of the next partial.
+
+PDF 102:40–45. The cited Theorem 2 (PDF 95:26–31) takes partial
+derivatives defined in a neighborhood and continuous at the point.
+Use this convention at order n. Each indexed partial may have its
+own neighborhood. Continuity is taken within its natural domain.
+
+The text indicates induction. The supplied details explain why total
+derivatives of lower order exist throughout a neighborhood even when
+the top partials are continuous only at x. Restrict the finitely many
+partials of each mapping to a common open neighborhood. Near x each
+top partial differs from its value at x by less than one in norm.
+Between any two such points the difference is at most two. By (10.57)
+this bounds the remainder at each nearby point by twice the sum of
+the coordinate increment norms. Hence the preceding partial is
+continuous there. Repeating the argument descends through the orders.
+
+Apply Theorem 2 at each required point. Its total differential is the
+sum of the partial differentials composed with the fixed coordinate
+projections. The linearity and composition rules of §10.3 let us
+differentiate these sums successively. At intermediate stages local
+representatives agree with the iterated differential by uniqueness
+of the tangent. Only the last differentiation takes place solely
+at x.
