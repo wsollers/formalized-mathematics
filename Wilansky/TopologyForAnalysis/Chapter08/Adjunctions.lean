@@ -22,7 +22,7 @@ def specialPoint (X : Type*) [TopologicalSpace X] (large : Set X → Prop)
 theorem specialEmbedding (large : Set X → Prop) (full meet up) :
     @IsEmbedding X (Option X) _ (specialPoint X large full meet up) some := by
   letI := specialPoint X large full meet up
-  refine ⟨⟨TopologicalSpace.ext fun U => ?_⟩,Option.some.inj⟩
+  refine ⟨⟨TopologicalSpace.ext_iff.2 fun U => ?_⟩,Option.some_injective X⟩
   constructor
   · intro opened
     have same := preimage_image_eq U (Option.some_injective X)
@@ -75,12 +75,12 @@ theorem problem_8_1_101 :
     haveI : DiscreteTopology (OnePoint ℕ) := ⟨rfl⟩
     intro compact
     exact (Set.infinite_univ (α := OnePoint ℕ)) isCompact_univ.finite_of_discrete
-  · refine ⟨⟨?_⟩,coe_injective⟩
-    apply TopologicalSpace.ext
-    intro S
+  · letI : TopologicalSpace (OnePoint ℕ) := ⊥
+    refine ⟨⟨TopologicalSpace.ext_iff.2 fun S => ?_⟩,coe_injective⟩
     exact ⟨fun _ => ⟨OnePoint.some '' S,trivial,preimage_image_eq _ coe_injective⟩,
       fun _ => isOpen_discrete _⟩
   · intro cont
+    rw [tendsto_id'] at cont
     have near : ({∞} : Set (OnePoint ℕ)) ∈ 𝓝 ∞ :=
       cont (@IsOpen.mem_nhds (OnePoint ℕ) ⊥ ∞ {∞} trivial rfl)
     obtain ⟨_,same,n,rfl⟩ := mem_closure_iff_nhds.mp (denseRange_coe (∞ : OnePoint ℕ)) _ near
@@ -123,10 +123,12 @@ theorem cofiniteExtensionFacts [T1Space X] [Infinite X] :
   letI := cofiniteExtension X
   refine ⟨⟨?_⟩,?_,specialEmbedding _ _ _ _,?_⟩
   · rintro (_ | x)
-    · exact isOpen_compl_iff.mp ⟨by simp,by simp⟩
-    · apply isOpen_compl_iff.mp
-      exact ⟨by simpa using (isOpen_compl_singleton (x := x)),fun _ =>
-        by change (some ⁻¹' ({some x}ᶜ : Set (Option X)))ᶜ.Finite; simp⟩
+    · have trace : some ⁻¹' ({none} : Set (Option X)) = ∅ := by ext y; simp
+      exact isOpen_compl_iff.mp ⟨by simp [trace],by simp⟩
+    · have trace : some ⁻¹' ({some x} : Set (Option X)) = {x} := by ext y; simp
+      exact isOpen_compl_iff.mp ⟨by simp [trace],fun _ => by
+        change (some ⁻¹' ({some x}ᶜ : Set (Option X)))ᶜ.Finite
+        simp [trace]⟩
   · apply isCompact_univ_iff.mp
     apply isCompact_of_finite_subcover
     intro ι U opened cover
@@ -190,7 +192,8 @@ theorem problem_8_1_107 [T1Space X] [NoncompactSpace X] [Infinite X]
     one,small,embedding,dense,isOpen_compl_image_coe.mpr ⟨closed,compact⟩,?_⟩
   intro opened
   have finite : (some ⁻¹' (some '' K)ᶜ)ᶜ.Finite := opened.2 (by simp)
-  exact large (by simpa using finite)
+  rw [preimage_compl,compl_compl,preimage_image_eq _ (Option.some_injective X)] at finite
+  exact large finite
 abbrev TwoTOneExtensionsWithDifferentInfinityOpens := @problem_8_1_107
 
 theorem problem_8_1_107_example :
