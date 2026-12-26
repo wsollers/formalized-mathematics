@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1, §10.4.2 and §10.4.3 through Problem 2(b)
-(printed pp. 1–79, PDF 18:1–96:35). The next passage begins at PDF 96:36.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1, §10.4.2 and §10.4.3 through Problem 2(c)
+(printed pp. 1–79, PDF 18:1–96:36). The next passage begins at PDF 96:37.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -45,8 +45,8 @@ Unreviewed material is outside the current counts.
 | §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
 | §10.4.2a Continuously differentiable mappings | 92–95 | 19 | 4 | 0 | 23 |
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
-| §10.4.3 Problems and exercises through Problem 2(b) | 96 | 3 | 0 | 0 | 3 |
-| Cumulative | 18–96 | 816 | 21 | 39 | 876 |
+| §10.4.3 Problems and exercises through Problem 2(c) | 96 | 4 | 0 | 0 | 4 |
+| Cumulative | 18–96 | 817 | 21 | 39 | 877 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -957,6 +957,10 @@ continuous velocity formula in Problem 2(a).
 [MaximumSpeed](Chapter10/MaximumSpeed.lean) identifies the
 norm of the tangent map with speed and bounds the length in
 Problem 2(b) by the maximum speed on the unit interval.
+
+[ChordAndArc](Chapter10/ChordAndArc.lean) proves the chord and
+arc length comparison in Problem 2(c) and the bound on the image
+chord for general segments.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

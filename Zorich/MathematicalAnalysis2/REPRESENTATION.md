@@ -2489,3 +2489,15 @@ in (10.26). For the tangent mapping this is the speed, interpreted
 at the endpoints by the continuous velocity field. Its maximum
 exists by compactness. Integrating this constant over [0,1] gives
 the length bound.
+
+PDF 96:36. Apply Problem 1 to the curve and the accumulated
+arc length from 0 to t. The latter has derivative equal to speed
+on the open interval. Thus the distance between endpoints is at
+most the arc length. Problem 2(b) bounds that length by the
+maximum speed on the unit interval.
+
+For an arbitrary segment the lemma imageChordBound gives the
+geometric content of Theorem 1 directly. An upper bound M on
+the tangent stretching factors along the open segment bounds
+the length of the image chord by M times the original length,
+including when both endpoints coincide.
