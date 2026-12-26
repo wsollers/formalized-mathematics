@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1, §10.4.2a and §10.4.2b through Theorem 2
-(printed pp. 1–79, PDF 18:1–96:8). The next passage begins at PDF 96:9.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1 and §10.4.2
+(printed pp. 1–79, PDF 18:1–96:24). The next passage begins at PDF 96:25.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -44,8 +44,8 @@ Unreviewed material is outside the current counts.
 | §10.3.5 Problems and exercises | 88–90 | 34 | 0 | 5 | 39 |
 | §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
 | §10.4.2a Continuously differentiable mappings | 92–95 | 19 | 4 | 0 | 23 |
-| §10.4.2b A sufficient condition for differentiability through Theorem 2 | 95–96 | 5 | 0 | 0 | 5 |
-| Cumulative | 18–96 | 812 | 21 | 39 | 872 |
+| §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
+| Cumulative | 18–96 | 813 | 21 | 39 | 873 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -940,6 +940,10 @@ This completes §10.4.2a.
 [SufficientDifferentiability](Chapter10/SufficientDifferentiability.lean)
 prove Theorem 2 for every finite number of factors by the successive
 coordinate increments of the printed two-variable proof.
+
+[ContinuousPartialsCriterion](Chapter10/ContinuousPartialsCriterion.lean)
+proves the corollary for an open subset of a finite product. This
+completes §10.4.2.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

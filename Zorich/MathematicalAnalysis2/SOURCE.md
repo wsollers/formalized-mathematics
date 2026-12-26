@@ -40,7 +40,7 @@ The scan and its extracts stay outside Git.
 | §10.3.5 Problems and exercises | 88–90 | 71–73 |
 | §10.4.1 The finite-increment theorem | 90–92 | 73–75 |
 | §10.4.2a Continuously differentiable mappings | 92–95 | 75–78 |
-| §10.4.2b A sufficient condition for differentiability through Theorem 2 | 95–96 | 78–79 |
+| §10.4.2b A sufficient condition for differentiability | 95–96 | 78–79 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

@@ -2448,3 +2448,14 @@ For all sufficiently small h the finitely many steps lie in U and
 each partial derivative difference has norm at most ε/(m+1) on
 its entire step. Thus (10.57) bounds the error by ε‖h‖. This also
 covers the empty product. Equation (10.31) now holds with L.
+
+PDF 96:9–24. The right hand side requires partial derivative
+fields satisfying Definition 4 at every point of U and continuous
+on U in the respective transformation norms. In the forward
+direction Example 2 gives continuous partials on U. Assign zero
+outside U to represent these by functions on the ambient product.
+
+Conversely, apply Theorem 2 at every point of the open set.
+Uniqueness on each partial mapping identifies the given fields
+with the partial derivative mappings of Example 2. That example
+then gives continuity of the total derivative.
