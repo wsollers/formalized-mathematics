@@ -1487,9 +1487,15 @@ Bernoulli’s inequality gives B < 1 + n(e − 1) ≤ eⁿ. For x ≥ n,
 monotonicity gives exp(x) ≥ exp(n) = eⁿ. As x tends to −∞,
 exp(−x) tends to +∞, so exp(x) = 1/exp(−x) tends to zero.
 
-The logarithm uses the inverse of the exponential on its positive
-range. Volume I gives the intermediate value theorem, inverse
-continuity on bracketing closed segments and inverse differentiation.
+For a positive target y choose a and b with exp(a) < y < exp(b)
+by the two limits. Strict increase forces a < b. Theorem 2.4.5
+gives connectedness of [a,b], so by Corollary 2.4.7 there exists
+c ∈ [a,b] with exp(c) = y. Strict increase also gives uniqueness.
+The exponential is positive, so its range is precisely (0,∞).
+
+The logarithm uses the inverse of the exponential on this range.
+Volume I gives inverse continuity on bracketing closed segments
+and inverse differentiation.
 Integrating geometric powers by Theorem 4.1.6(e) gives the logarithm
 series on both sides of zero. The harmonic series precludes a larger
 radius. Abel’s theorem identifies the alternating endpoint sum without

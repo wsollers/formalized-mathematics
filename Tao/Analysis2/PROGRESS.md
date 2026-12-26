@@ -511,7 +511,9 @@ Proposition 4.5.4 (`proposition_4_5_4`) and completes the
 exercise without importing any other book. On PDF 93, lines
 27–28, the bound eⁿ ≥ 1 + n(e − 1) gives divergence at +∞.
 Taking reciprocals gives convergence to zero at −∞
-(`p093_l27_limits`).
+(`p093_l27_limits`). The two limits bracket every positive
+target. Corollary 2.4.7 on the resulting interval gives surjectivity,
+and strict monotonicity gives injectivity (`p093_l28`).
 All ten exercises of §4.5 are proved, including the optional second
 proof of Exercise 4.5.10. Euler’s number is rounded to eight places
 in the text. The exact decimal prefix differs in its last digit.

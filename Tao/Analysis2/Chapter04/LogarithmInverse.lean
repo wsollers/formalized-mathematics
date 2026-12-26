@@ -1,26 +1,14 @@
-import Tao.Analysis2.Chapter04.EulerPower
+import Tao.Analysis2.Chapter04.PositiveExponentialRange
 import Tao.Analysis1.Chapter10.Inverse
 
-/-! The positive range of the exponential and Definition 4.5.5
-(PDF 93). Use powers of e to bracket the target, then the
-intermediate value theorem and the monotone inverse theorem. -/
+/-! Definition 4.5.5 (PDF 93). The inverse on the positive ray,
+its monotonicity, continuity and derivative. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter10
-
-theorem p093_l28 : BijOn seriesExp univ (Ioi 0) := by
-  refine ⟨fun x _ => seriesExpPositive x,seriesExpStrictMono.injective.injOn,?_⟩
-  intro y hy
-  obtain ⟨a,ha⟩ := (p093_l27_limits.2.eventually (gt_mem_nhds (show 0 < y from hy))).exists
-  obtain ⟨b,hb⟩ := (p093_l27_limits.1.eventually (eventually_gt_atTop y)).exists
-  have hab := (theorem_4_5_2_f a b).mp (lt_trans ha hb)
-  obtain ⟨c,_,hc⟩ := theorem_9_7_1 hab theorem_4_5_2_c.1.continuousOn (.inl ⟨ha.le,hb.le⟩)
-  exact ⟨c,mem_univ _,hc⟩
-
-abbrev ExponentialBijection := p093_l28
 
 def definition_4_5_5 := Function.invFun seriesExp
 

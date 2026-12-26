@@ -1,0 +1,39 @@
+import Tao.Analysis2.Chapter02.ConnectedImages
+import Tao.Analysis2.Chapter04.EulerPower
+
+/-! The positive range of the exponential (PDF 93, lines 28–31).
+Bracket each positive value, then apply the intermediate value
+theorem of §2.4 on the interval between the two arguments. -/
+
+namespace Tao.Analysis2.Chapter04
+
+noncomputable section
+
+open Set Filter Topology
+
+lemma intermediateValueOnSegment {f : ℝ → ℝ} {a b y : ℝ} (ordered : a ≤ b)
+    (continuous : Continuous f) (between : f a ≤ y ∧ y ≤ f b ∨ f b ≤ y ∧ y ≤ f a) :
+    ∃ c ∈ Icc a b, f c = y := by
+  have connected : Chapter02.ConnectedSubset Chapter01.RealDistance (Icc a b) := by
+    apply (Chapter02.theorem_2_4_5 (nonempty_Icc.mpr ordered)).1.mpr
+    exact fun _ left _ right _ _ inside => ⟨left.1.trans inside.1, inside.2.trans right.2⟩
+  exact Chapter02.corollary_2_4_7 Chapter01.example_1_1_4
+    (Chapter02.continuousBridge.mpr continuous) connected
+    (left_mem_Icc.mpr ordered) (right_mem_Icc.mpr ordered) between
+
+theorem p093_l28 : BijOn seriesExp univ (Ioi 0) := by
+  refine ⟨fun x _ => seriesExpPositive x, seriesExpStrictMono.injective.injOn, ?_⟩
+  intro y positive
+  obtain ⟨a, lower⟩ := (p093_l27_limits.2.eventually
+    (gt_mem_nhds (show 0 < y from positive))).exists
+  obtain ⟨b, upper⟩ := (p093_l27_limits.1.eventually (eventually_gt_atTop y)).exists
+  have ordered := (theorem_4_5_2_f a b).mp (lt_trans lower upper)
+  obtain ⟨c, _, value⟩ := intermediateValueOnSegment ordered.le theorem_4_5_2_c.1
+    (.inl ⟨lower.le, upper.le⟩)
+  exact ⟨c, mem_univ _, value⟩
+
+abbrev ExponentialBijection := p093_l28
+
+end
+
+end Tao.Analysis2.Chapter04
