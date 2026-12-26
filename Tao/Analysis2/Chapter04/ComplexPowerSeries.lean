@@ -1,8 +1,7 @@
 import Tao.Analysis2.Chapter04.ComplexConvergence
 import Tao.Analysis2.Chapter04.ExponentialSeries
 
-/-! PDF 100. The modulus of each power term is the corresponding
-nonnegative real term. Convergence at any point supplies a geometric
+/-! PDF 100. Convergence at any point supplies a geometric
 majorant on every strictly smaller disk. -/
 
 namespace Tao.Analysis2.Chapter04
@@ -12,27 +11,7 @@ noncomputable section
 open Filter Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 open scoped ENNReal
 
-variable {c : ℕ → ℂ} {a z L : ℂ}
-
-def coefficientNorms (c : ℕ → ℂ) (n : ℕ) := ‖c n‖
-
-def complexPowerTerms (a : ℂ) (c : ℕ → ℂ) (z : ℂ) (n : ℕ) := c n * (z-a)^n
-
-theorem normPowerTerms (a : ℂ) (c : ℕ → ℂ) (z : ℂ) (n : ℕ) :
-    ‖complexPowerTerms a c z n‖ = terms 0 (coefficientNorms c) ‖z-a‖ n := by
-  simp [complexPowerTerms,terms,PowerTerm,definition_4_1_1,coefficientNorms]
-
-theorem p100_l53_inside (h : ENNReal.ofReal ‖z-a‖ < Radius (coefficientNorms c)) :
-    Summable (fun n => ‖complexPowerTerms a c z n‖) ∧
-      ∃ L, complexSumsTo (complexPowerTerms a c z) L := by
-  have ht := theorem_4_1_6_b (a := 0) (x := ‖z-a‖) (c := coefficientNorms c)
-    (by simpa using h)
-  have hs : Summable (fun n => ‖complexPowerTerms a c z n‖) := by
-    simp only [normPowerTerms]
-    exact (Tao.Analysis1.Chapter08.AbsoluteSummabilityBridge _).mp ht
-  exact ⟨hs,_,hs.of_norm.hasSum.tendsto_sum_nat⟩
-
-abbrev ComplexConvergenceInsideRadius := @p100_l53_inside
+variable {c : ℕ → ℂ} {a z : ℂ}
 
 theorem p100_l53_outside (h : Radius (coefficientNorms c) < ENNReal.ofReal ‖z-a‖) :
     ¬ ∃ L, complexSumsTo (complexPowerTerms a c z) L := by

@@ -1647,8 +1647,14 @@ sequence of partial sums to characterize convergence to z by
 convergence to Re z and Im z. This argument imposes no absolute
 convergence requirement.
 
-For power series the norm coefficients
-give the radius. A geometric comparison proves the exterior divergence
+For a complex power series centered at a, the nth term has modulus
+‖cₙ‖ ‖z−a‖ⁿ. Apply Theorem 4.1.6(b) at the real point ‖z−a‖
+with center zero and coefficients ‖cₙ‖. Inside the disk this gives
+a summable series of moduli. Lemma 4.6.11 bounds each component
+by the modulus, so each real series converges by comparison. Pair
+their sums to obtain the limit of the ordered complex series.
+
+A geometric comparison proves the exterior divergence
 criterion. The complex ratio test uses the strict upper and lower
 ratio criteria from Volume I applied to the moduli.
 
