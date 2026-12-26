@@ -42,7 +42,7 @@ The scan and its extracts stay outside Git.
 | §10.4.2a Continuously differentiable mappings | 92–95 | 75–78 |
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 78–79 |
 | §10.5.1 Definition of the nth differential | 97–98 | 80–81 |
-| §10.5.2 Derivative with respect to a vector through (10.61) | 98 | 81 |
+| §10.5.2 Derivative with respect to a vector through (10.62) | 98 | 81 |
 | §10.4.3 Problems and exercises | 96 | 79 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering

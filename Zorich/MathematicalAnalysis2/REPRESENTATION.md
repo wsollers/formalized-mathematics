@@ -2618,3 +2618,10 @@ derivative along h. Multiplication by a nonzero real number c preserves
 the punctured approach to zero, so use s = tc in the two-sided limit
 and multiply the quotient by c. For c = 0 the numerator vanishes
 identically. Uniqueness gives the formula for the selected values.
+
+PDF 98:35–40. Assume differentiability only at the specified point
+of the open domain in (10.58). For h nonzero, th approaches zero through
+the admissible increments when t approaches zero through nonzero reals.
+In (10.31), divide by t. The linear term gives the differential applied
+to h and the norm of the error tends to zero by the ratio criterion of
+§10.3. For h = 0 the difference quotient and the linear term are zero.

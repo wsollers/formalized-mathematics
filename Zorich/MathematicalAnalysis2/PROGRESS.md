@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through (10.61)
-(printed pp. 1–81, PDF 18:1–98:34). The next passage begins at PDF 98:35.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through (10.62)
+(printed pp. 1–81, PDF 18:1–98:40). The next passage begins at PDF 98:41.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -47,8 +47,8 @@ Unreviewed material is outside the current counts.
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
-| §10.5.2 Derivative with respect to a vector through (10.61) | 98 | 2 | 0 | 0 | 2 |
-| Cumulative | 18–98 | 831 | 23 | 40 | 894 |
+| §10.5.2 Derivative with respect to a vector through (10.62) | 98 | 3 | 0 | 0 | 3 |
+| Cumulative | 18–98 | 832 | 23 | 40 | 895 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1009,6 +1009,10 @@ and independence of the ambient representative.
 [ScaledVectorDerivative](Chapter10/ScaledVectorDerivative.lean)
 supplies the proof of homogeneity in the direction vector, §10.5.2
 (10.61), including the zero direction.
+
+[VectorDerivativeFromDifferential](Chapter10/VectorDerivativeFromDifferential.lean)
+supplies the proof of (10.62) in §10.5.2 by evaluating the increment
+formula on a line through the point.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
