@@ -18,7 +18,7 @@ private theorem rationalEdge (C : Region) : ∃ r : ℚ, (r : ℝ) ∈ closure (
   obtain ⟨x,member⟩ := C.property.2
   obtain ⟨q,inG⟩ := Rat.denseRange_cast.exists_mem_open opened
     ⟨x.val,show x ∈ Subtype.val ⁻¹' G by rwa [description]⟩
-  refine ⟨q,mem_closure_iff.mpr ?_⟩
+  refine ⟨q,_root_.mem_closure_iff.mpr ?_⟩
   intro U openU contains
   obtain ⟨z,⟨inside,also⟩,irrational⟩ := dense_irrational.inter_open_nonempty _
     (openU.inter opened) ⟨q,contains,inG⟩
@@ -162,7 +162,7 @@ theorem everyPoint (x : IrrationalNumbers) : ∃ s, ∀ n, x ∈ (node s n).val 
   have agrees (n : ℕ) : node s n = (route n).val := by
     induction n with
     | zero => rfl
-    | succ n ih => rw [node,ih]; rfl
+    | succ n ih => rw [node,ih]
   exact ⟨s,fun n => by rw [agrees]; exact (route n).property⟩
 
 theorem samePrefix {s t : ℕ → ℤ} {x : IrrationalNumbers} (n : ℕ)
@@ -206,7 +206,8 @@ theorem problem_6_4_203 : Nonempty (↥IrrationalNumbers ≃ₜ (ℕ → ℤ)) :
     | zero => exact Eventually.of_forall fun _ => rfl
     | succ k ih =>
       have digit : ∀ᶠ t in 𝓝 s, t k = s k :=
-        ((isOpen_discrete {s k}).preimage (continuous_apply k)).mem_nhds rfl
+        ((isOpen_discrete {s k}).preimage
+          (continuous_apply (A := fun _ : ℕ => ℤ) k)).mem_nhds (x := s) rfl
       filter_upwards [ih,digit] with t eq entry
       rw [node,node,eq,entry]
   filter_upwards [fixed (n+1)] with t same
