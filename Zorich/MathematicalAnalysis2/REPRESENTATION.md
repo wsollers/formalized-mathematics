@@ -2393,3 +2393,10 @@ partial mapping at the ith coordinate. The pointwise calculation
 from Example 1 identifies it with the value of the partial linear
 map at 1. Apply the norm identity of Example 1 to differences and
 use Example 2, retaining its assumption of differentiability on U.
+
+PDF 94:27–29. Use the attached vectors of PDF 81:7–15.
+Translation from x to y detaches a displacement at x and attaches
+the same displacement at y. Apply the differential at y there and
+translate the result from f(y) to f(x). Subtracting the differential
+at x now takes place in a single tangent space and agrees with
+attaching the ordinary operator difference at x and f(x).

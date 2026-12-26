@@ -39,7 +39,7 @@ The scan and its extracts stay outside Git.
 | §10.3.4 The partial derivatives of a mapping | 87–88 | 70–71 |
 | §10.3.5 Problems and exercises | 88–90 | 71–73 |
 | §10.4.1 The finite-increment theorem | 90–92 | 73–75 |
-| §10.4.2a Continuously differentiable mappings through Example 2 | 92–94 | 75–77 |
+| §10.4.2a Continuously differentiable mappings through the tangent space remark | 92–94 | 75–77 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
