@@ -105,7 +105,7 @@ theorem p172_l43_counterexample :
     · exact ⟨true,by simp [whole],mem_range_self ()⟩
   have embedding : IsEmbedding e := ⟨⟨Subsingleton.elim _ _⟩,fun _ _ _ => Subsingleton.elim _ _⟩
   refine ⟨⟨inferInstance,embedding,dense⟩,⟨inferInstance,IsEmbedding.id,denseRange_id⟩,
-    fun _ => ⟨(),Subsingleton.elim _ _⟩,funext fun _ => Subsingleton.elim _ _,?_⟩
+    fun _ => ⟨false,Subsingleton.elim _ _⟩,funext fun _ => Subsingleton.elim _ _,?_⟩
   intro equal
   have hit : () ∈ (range (id : Unit → Unit))ᶜ := by
     rw [← equal]; exact ⟨false,by simp [e],rfl⟩
@@ -122,6 +122,7 @@ theorem theorem_8_4_2_a [LocallyCompactSpace X] [T2Space X] [NoncompactSpace X]
   have agrees (x : X) : collapse (e x) = ↑x := by
     simp only [collapse,dif_pos (mem_range_self x)]
     exact congrArg ((↑) : X → OnePoint X) (embedding.toHomeomorph.symm_apply_apply x)
+  have outside (y : Y) (member : y ∉ range e) : collapse y = ∞ := dif_neg member
   have regular : Continuous collapse := by
     apply continuous_def.mpr
     intro U openSet
@@ -133,7 +134,7 @@ theorem theorem_8_4_2_a [LocallyCompactSpace X] [T2Space X] [NoncompactSpace X]
         · obtain ⟨x,rfl⟩ := member
           rw [embedding.injective.mem_set_image]
           simp [agrees]
-        · exact iff_of_false (by simp [collapse,member,contains]) (fun hit =>
+        · exact iff_of_false (by simp [outside y member,contains]) (fun hit =>
             member (image_subset_range _ _ hit))
       exact isClosed_compl_iff.mp (equality.symm ▸
         ((compactTrace contains).image embedding.continuous).isClosed)
@@ -143,7 +144,7 @@ theorem theorem_8_4_2_a [LocallyCompactSpace X] [T2Space X] [NoncompactSpace X]
         · obtain ⟨x,rfl⟩ := member
           rw [embedding.injective.mem_set_image]
           simp [agrees]
-        · exact iff_of_false (by simp [collapse,member,contains]) (fun hit =>
+        · exact iff_of_false (by simp [outside y member,contains]) (fun hit =>
             member (image_subset_range _ _ hit))
       rw [equality]
       exact (show IsOpenEmbedding e from ⟨embedding,opened⟩).isOpenMap _ openTrace
