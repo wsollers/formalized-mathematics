@@ -63,4 +63,13 @@ theorem exercise_A_1_1 (X : Type*) : MetricConditions (UnitOffDiagonal (X := X))
     exact direct.trans (le_add_of_nonneg_right (nonnegative y z))
 abbrev UnitOffDiagonalIsMetric := @exercise_A_1_1 -- 235:23-24
 
+/-- Counterexample to the assertion on p. 235, lines 16–17.
+Exercise A.1.1 permits the discrete metric on the empty set, but
+Definition A.1.10 would require a point of this set as a center. -/
+theorem p235_l16_counterexample :
+    ¬∃ center : Empty, ∃ bound : ℝ, ∀ x : Empty, UnitOffDiagonal center x ≤ bound := by
+  rintro ⟨center, _⟩
+  exact Empty.elim center
+abbrev EmptySpaceHasNoCenter := @p235_l16_counterexample -- 235:16-17
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

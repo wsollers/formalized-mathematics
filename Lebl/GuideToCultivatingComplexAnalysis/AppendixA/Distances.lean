@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev p235_l16_counterexample := @p261_l24_counterexample
-abbrev EmptySpaceHasNoCenter := @p235_l16_counterexample -- 235:16-17
-
 abbrev p235_l16_corrected := @p261_l24_corrected
 abbrev NonemptyDiscreteBound := @p235_l16_corrected -- 235:16-17
 
