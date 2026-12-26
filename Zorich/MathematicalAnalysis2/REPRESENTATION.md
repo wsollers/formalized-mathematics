@@ -2555,3 +2555,14 @@ In particular, connected vertical sections suffice by part (b).
 It suffices even to have connected sections on a dense set of
 abscissas, since equality then passes to the remaining pairs by
 openness of the domain and continuity.
+
+PDF 97:3–20. Formulas (10.58) and (10.59) restate (10.50) and
+(10.51). Equip Y₁ = L(X,Y) with the norm established in §10.2.
+Differentiate into this space by the same definition as before.
+
+The ambient representative has the tangent value wherever the
+first derivative exists and zero elsewhere. On U it agrees with
+(10.59) by uniqueness. If this operator mapping is differentiable
+on U, its expansion uses only values on U. Consequently the second
+differential works for every representative of (10.59). Pointwise
+uniqueness gives uniqueness on U.
