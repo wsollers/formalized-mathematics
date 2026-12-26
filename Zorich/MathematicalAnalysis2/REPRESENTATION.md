@@ -2530,3 +2530,28 @@ contains the segments from z to all points of that ball. Part (a)
 gives equality of values along each such segment. For a fixed x
 the two sets in U where f equals f(x) and where it differs from
 f(x) are therefore open. If both are nonempty they separate U.
+
+PDF 96:48–50. Remove the ray y = 0, x ≥ 0 from the plane.
+The left half-plane meets both the upper and lower half-planes,
+so their union is an open connected domain. On the upper half-plane
+use exp(−1/x) for x > 0, extended by zero for x ≤ 0. Elsewhere
+use zero. Near each point of the domain this is a smooth function
+of x alone. Its vertical partial vanishes, but its values at (1,1)
+and (1,−1) differ.
+
+For the domain question consider a family of smooth one-variable
+functions u_y on the horizontal sections. Require u_y(x) = u_z(x)
+whenever the whole vertical segment joining (x,y) and (x,z) stays
+in the domain. The exact test is that every such family agrees
+even across gaps on a vertical line. Indeed, part (a) gives the
+segment condition for the restrictions of any function in the
+problem. In the reverse direction each point has a small box in
+the domain. Within the box a compatible family agrees with the
+single horizontal function at its center. Thus it gives a smooth
+function with vanishing vertical partial. This test works at
+any prescribed smoothness order, including C¹ and C∞.
+
+In particular, connected vertical sections suffice by part (b).
+It suffices even to have connected sections on a dense set of
+abscissas, since equality then passes to the remaining pairs by
+openness of the domain and continuity.

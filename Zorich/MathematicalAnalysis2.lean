@@ -234,3 +234,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.ChordAndArc
 import Zorich.MathematicalAnalysis2.Chapter10.LimitingDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.ZeroDerivativeConvex
 import Zorich.MathematicalAnalysis2.Chapter10.ZeroDerivativeConnected
+import Zorich.MathematicalAnalysis2.Chapter10.VerticalSections
+import Zorich.MathematicalAnalysis2.Chapter10.SlitPlane

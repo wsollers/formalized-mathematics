@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4.1, §10.4.2 and §10.4.3 through Problem 4(b)
-(printed pp. 1–79, PDF 18:1–96:47). The next passage begins at PDF 96:48.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3 and §10.4
+(printed pp. 1–79, PDF 18:1–96:50). The next passage begins at PDF 97:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -45,8 +45,8 @@ Unreviewed material is outside the current counts.
 | §10.4.1 The finite-increment theorem | 90–92 | 12 | 1 | 0 | 13 |
 | §10.4.2a Continuously differentiable mappings | 92–95 | 19 | 4 | 0 | 23 |
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
-| §10.4.3 Problems and exercises through Problem 4(b) | 96 | 7 | 0 | 0 | 7 |
-| Cumulative | 18–96 | 820 | 21 | 39 | 880 |
+| §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
+| Cumulative | 18–96 | 822 | 21 | 39 | 882 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -973,6 +973,11 @@ each segment in the open convex set.
 [ZeroDerivativeConnected](Chapter10/ZeroDerivativeConnected.lean)
 extends the conclusion to any open connected domain in Problem
 4(b) using local constancy.
+
+[SlitPlane](Chapter10/SlitPlane.lean) gives a smooth counterexample
+in Problem 4(c). [VerticalSections](Chapter10/VerticalSections.lean)
+proves a criterion on horizontal sections and a geometric sufficient
+condition. This completes §10.4.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
