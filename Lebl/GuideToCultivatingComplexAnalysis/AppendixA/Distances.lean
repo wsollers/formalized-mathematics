@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev exercise_A_1_3_b := @exercise_7_1_6_b
-abbrev MaxFactorDistances := @exercise_A_1_3_b -- 235:35-38
-
 abbrev exercise_A_1_4 := @exercise_7_1_7
 abbrev WeightedAreaDistance := @exercise_A_1_4 -- 235:39-51
 

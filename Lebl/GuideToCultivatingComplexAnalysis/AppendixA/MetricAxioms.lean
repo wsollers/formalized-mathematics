@@ -86,4 +86,28 @@ theorem exercise_A_1_3_a (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
         add_add_add_comm _ _ _ _
 abbrev AddFactorDistances := @exercise_A_1_3_a -- 235:30-34
 
+/-- Supplied solution of Exercise A.1.3(b). Each factor distance
+is bounded by the maximum. The two triangle inequalities therefore
+give the same upper bound for both distances between the endpoints. -/
+theorem exercise_A_1_3_b (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
+    MetricConditions (fun p q : X × Y => max (dist p.1 q.1) (dist p.2 q.2)) := by
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro p q
+    exact dist_nonneg.trans (le_max_left _ _)
+  · intro p q
+    constructor
+    · intro vanishes
+      obtain ⟨first, second⟩ := max_le_iff.mp vanishes.le
+      exact Prod.ext (dist_eq_zero.mp (first.antisymm dist_nonneg))
+        (dist_eq_zero.mp (second.antisymm dist_nonneg))
+    · rintro rfl
+      simp
+  · intro p q
+    exact congrArg₂ max (dist_comm p.1 q.1) (dist_comm p.2 q.2)
+  · intro p q r
+    apply max_le
+    · exact (dist_triangle p.1 q.1 r.1).trans (add_le_add (le_max_left _ _) (le_max_left _ _))
+    · exact (dist_triangle p.2 q.2 r.2).trans (add_le_add (le_max_right _ _) (le_max_right _ _))
+abbrev MaxFactorDistances := @exercise_A_1_3_b -- 235:35-38
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
