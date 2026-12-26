@@ -72,4 +72,18 @@ theorem p235_l16_counterexample :
   exact Empty.elim center
 abbrev EmptySpaceHasNoCenter := @p235_l16_counterexample -- 235:16-17
 
+/-- Correction of p. 235, lines 16–17. With a point available as
+center, the entire discrete space lies at distance at most one. -/
+theorem p235_l16_corrected {X : Type*} [MetricSpace X] [Nonempty X]
+    (discrete : ∀ x y : X, x ≠ y → dist x y = 1) :
+    BoundedAboutSomePoint (univ : Set X) := by
+  obtain ⟨center⟩ := ‹Nonempty X›
+  refine ⟨center, 1, ?_⟩
+  intro x _
+  by_cases same : center = x
+  · rw [same, dist_self]
+    exact zero_le_one
+  · exact (discrete center x same).le
+abbrev NonemptyDiscreteBound := @p235_l16_corrected -- 235:16-17
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
