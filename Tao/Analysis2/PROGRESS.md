@@ -572,7 +572,9 @@ convergence of ordered complex series to convergence of the real
 and imaginary series (`p100_l53`). Inside the convergence disk
 the real radius test gives a summable series of moduli. Comparing
 both components to this series yields the ordered complex sum
-(`p100_l53_inside`).
+(`p100_l53_inside`). Beyond the radius, convergence would bound
+the terms. A geometric comparison at an intermediate distance
+then contradicts Theorem 4.1.6(a) (`p100_l53_outside`).
 All twelve exercises of §4.6 are proved. All ten exercises of §4.7 are proved.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann

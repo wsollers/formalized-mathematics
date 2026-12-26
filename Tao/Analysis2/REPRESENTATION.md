@@ -1654,8 +1654,14 @@ a summable series of moduli. Lemma 4.6.11 bounds each component
 by the modulus, so each real series converges by comparison. Pair
 their sums to obtain the limit of the ordered complex series.
 
-A geometric comparison proves the exterior divergence
-criterion. The complex ratio test uses the strict upper and lower
+If the series converged at a point of distance d = ‖z−a‖ beyond
+the radius, its terms would tend to zero and have moduli bounded
+by some M. Choose r strictly between the radius and d. At this r
+the real series with coefficients ‖cₙ‖ has terms
+‖cₙ‖ rⁿ = ‖cₙ‖ dⁿ (r/d)ⁿ ≤ M (r/d)ⁿ. Since 0 ≤ r/d < 1,
+geometric comparison gives convergence, contradicting Theorem 4.1.6(a).
+
+The complex ratio test uses the strict upper and lower
 ratio criteria from Volume I applied to the moduli.
 
 After absolute convergence has been proved, a diagonal product of sums
