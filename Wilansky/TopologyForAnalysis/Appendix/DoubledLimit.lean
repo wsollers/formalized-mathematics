@@ -5,22 +5,22 @@ noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Filter Topology TopologicalSpace Chapter02 Chapter03 Chapter05
 
-local notation "Sequence" => ↥ReciprocalSpace
-local notation "Double" => Option Sequence
+private abbrev LimitSequence := ↥ReciprocalSpace
+local notation "Double" => Option LimitSequence
 local instance : TopologicalSpace Double := DuplicatedPointTopology tip
 local instance : T1Space Double := p387_l41.1
-local instance : CompactSpace Sequence := isCompact_iff_compactSpace.mp
+local instance : CompactSpace LimitSequence := isCompact_iff_compactSpace.mp
   reciprocalLimit.isCompact_insert_range
 
-private def foldTip (p : Double) : Sequence := p.getD tip
+private def foldTip (p : Double) : LimitSequence := p.getD tip
 
 private theorem chartAt (p : Double) :
-    ∃ chart : Sequence → Double, IsOpenEmbedding chart ∧ p ∈ range chart := by
+    ∃ chart : LimitSequence → Double, IsOpenEmbedding chart ∧ p ∈ range chart := by
   classical
   let endpoint := if p = none then none else some tip
-  have folds : foldTip endpoint = tip := by simp [endpoint,foldTip]; split <;> rfl
-  let chart := fun x : Sequence => if x = tip then endpoint else some x
-  have sectionLaw (x : Sequence) : foldTip (chart x) = x := by
+  have folds : foldTip endpoint = tip := by unfold endpoint; split <;> rfl
+  let chart := fun x : LimitSequence => if x = tip then endpoint else some x
+  have sectionLaw (x : LimitSequence) : foldTip (chart x) = x := by
     by_cases equal : x = tip
     · simp [chart,equal,folds]
     · rw [show chart x = some x from if_neg equal]; rfl
@@ -36,7 +36,7 @@ private theorem chartAt (p : Double) :
       cases h : chart x with
       | none => exact extra (h ▸ hit)
       | some y => exact includes y (h ▸ hit)
-    have outside (x : Sequence) (member : x ∈ V) (different : x ≠ tip) :
+    have outside (x : LimitSequence) (member : x ∈ V) (different : x ≠ tip) :
         x ∈ chart ⁻¹' U := by
       simpa [chart,different] using ordinary x member different
     by_cases hit : tip ∈ chart ⁻¹' U
@@ -71,7 +71,7 @@ abbrev DoubledLimitLocallyNormalHausdorffButNotHausdorff := p381_l51
 
 theorem p381_l61 : TotallyDisconnectedSpace Double ∧ ¬ T2Space Double := by
   have small : ReciprocalSpace.Countable := (countable_range reciprocal).insert _
-  haveI : TotallyDisconnectedSpace Sequence :=
+  haveI : TotallyDisconnectedSpace LimitSequence :=
     totallyDisconnectedSpace_subtype_iff.mpr small.isTotallyDisconnected
   have continuous : Continuous foldTip := by
     apply continuous_def.mpr

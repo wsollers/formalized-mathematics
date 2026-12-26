@@ -131,7 +131,7 @@ private theorem localOrdinalMetrics (x : W) :
     exact Cardinal.lt_omega_iff_card_lt.mp (nextOrdinal x).property
   let U : Set W := Subtype.val ⁻¹' Iio (succ x.val)
   have opened : IsOpen U := isOpen_Iio.preimage continuous_subtype_val
-  have small : U.Countable := countable.preimage Subtype.val_injective.injOn
+  have small : U.Countable := countable.preimage Subtype.val_injective
   haveI := small.to_subtype
   haveI := p339_l50.1
   haveI := opened.locallyCompactSpace
