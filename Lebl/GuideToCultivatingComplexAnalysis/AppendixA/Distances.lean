@@ -8,12 +8,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev proposition_A_1_8 := @proposition_7_1_10
-abbrev RestrictedDistance := @proposition_A_1_8 -- 235:3-4
-
-abbrev definition_A_1_9 := @definition_7_1_11
-abbrev InducedMetric := @definition_A_1_9 -- 235:5-8
-
 abbrev definition_A_1_10 := @definition_7_1_12
 abbrev BoundedAboutSomePoint := @definition_A_1_10 -- 235:9-13
 

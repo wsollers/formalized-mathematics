@@ -723,6 +723,9 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   the two radii. Antipodal vectors have angle π even though they
   determine the same unoriented line. The metric laws here concern
   angular distance. The ambient Euclidean space supplies the unit sphere.
+- Definition A.1.9 uses `MetricSpace.induced` for the inclusion
+  `Subtype.val`. The four laws in Proposition A.1.8 use the ambient
+  distance evaluated at those underlying points.
 - Continuous real functions on closed intervals carry uniform distance.
   In Example A.1.6, `IntervalFunctions a b` uses the domain `Icc a b`.
   If b < a, this space has one function and the real supremum of
