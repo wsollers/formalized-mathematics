@@ -33,6 +33,7 @@ theorem p142_l57 : letI := DensityTopology
     exact (increasing (Nat.lt_succ_self start)).ne (Nat.succ.inj same)
 abbrev DensityClusterWithoutSubsequence := p142_l57
 
+omit [TopologicalSpace X] in
 theorem p143_l20 {terms : ℕ → X} (finite : (range terms).Finite) :
     ∃ x ∈ range terms, ∃ᶠ n in atTop, terms n = x := by
   by_contra! misses

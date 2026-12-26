@@ -13,9 +13,7 @@ theorem theorem_7_4_1 [∀ i, CompactSpace (spaces i)] : CompactSpace (∀ i, sp
   intro ultra
   choose point converges using fun i => theorem_7_3_6.1 (inferInstance : CompactSpace (spaces i))
     (ultra.map (eval i))
-  refine ⟨point, ?_⟩
-  simpa using (tendsto_pi_nhds.2 converges :
-    Tendsto id (ultra : Filter (∀ i, spaces i)) (𝓝 point))
+  exact ⟨point, tendsto_id'.1 (tendsto_pi_nhds.2 converges)⟩
 abbrev TychonoffViaUltrafilters := @theorem_7_4_1
 
 theorem problem_7_4_101 [∀ i, CompactSpace (spaces i)] : CompactSpace (∀ i, spaces i) := by
@@ -80,7 +78,7 @@ theorem problem_7_4_104 : CompactSpace Bool ∧
   letI := problem_6_4_102 (A := fun _ : ℕ => Bool)
   intro compact
   haveI : Finite (ℕ → Bool) := finite_of_compact_of_discrete
-  exact not_finite (ℕ → Bool)
+  exact _root_.not_finite (ℕ → Bool)
 abbrev InfiniteDiscreteBoxNotCompact := problem_7_4_104
 
 theorem problem_7_4_105 : IsCompact cantorSet := by

@@ -32,11 +32,12 @@ theorem problem_7_3_207 {sequence : ℕ → X} (universal : UniversalNet sequenc
   rcases (range sequence).finite_or_infinite with finite | infinite
   · obtain ⟨point, _, often⟩ := p143_l20 finite
     exact ⟨point, problem_7_3_208_a universal (S := {point}) often⟩
-  let terms : ℕ → X := Subtype.val ∘ infinite.natEmbedding
+  let enumeration := Set.Infinite.natEmbedding (range sequence) infinite
+  let terms : ℕ → X := Subtype.val ∘ enumeration
   have distinct : Function.Injective terms :=
-    Subtype.val_injective.comp infinite.natEmbedding.injective
+    Subtype.val_injective.comp enumeration.injective
   choose indices chosen using (show ∀ k, terms k ∈ range sequence from
-    fun k => (infinite.natEmbedding k).property)
+    fun k => (enumeration k).property)
   have injective : Function.Injective indices := fun i j same =>
     distinct ((chosen i).symm.trans ((congrArg sequence same).trans (chosen j)))
   have escape : Tendsto indices atTop atTop := by

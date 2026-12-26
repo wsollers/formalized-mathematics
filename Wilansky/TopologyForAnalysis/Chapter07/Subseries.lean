@@ -47,7 +47,7 @@ theorem problem_7_4_110 :
       (congrArg Subtype.val (cantorSetEquivNatToBool.symm_apply_apply ⟨x,member⟩))⟩
 abbrev TernarySubseriesExactlyCantorSet := problem_7_4_110
 
-private def prefix (keep : ℕ → Bool) (n i : ℕ) := if i < n then keep i else false
+private def truncateMask (keep : ℕ → Bool) (n i : ℕ) := if i < n then keep i else false
 
 private theorem selectedSummable {a : ℕ → ℝ} (absolute : Summable fun n => |a n|)
     (keep : ℕ → Bool) : Summable (Subseries a keep) :=
@@ -77,26 +77,26 @@ theorem problem_7_4_202 (S : Set ℝ) :
   rintro ⟨value, regular, rfl, zero, add⟩
   let a := fun n => value (atom n)
   have evaluate (keep : ℕ → Bool) (n : ℕ) :
-      ∑ k ∈ Finset.range n, Subseries a keep k = value (prefix keep n) := by
+      ∑ k ∈ Finset.range n, Subseries a keep k = value (truncateMask keep n) := by
     induction n with
-    | zero => simpa [prefix] using zero.symm
+    | zero => simpa [truncateMask] using zero.symm
     | succ n previous =>
       rw [Finset.sum_range_succ, previous]
       cases atIndex : keep n with
       | false =>
-        have same : prefix keep (n+1) = prefix keep n := by
+        have same : truncateMask keep (n+1) = truncateMask keep n := by
           funext i
           by_cases equal : i = n
-          · simp [prefix, equal, atIndex]
-          simp [prefix, show i < n+1 ↔ i < n by omega]
+          · simp [truncateMask, equal, atIndex]
+          simp [truncateMask, show i < n+1 ↔ i < n by omega]
         simp [same, Subseries, problem_7_4_109_def, atIndex]
       | true =>
-        have step : prefix keep (n+1) = update (prefix keep n) n true := by
+        have step : truncateMask keep (n+1) = update (truncateMask keep n) n true := by
           funext i
           by_cases equal : i = n
-          · simp [prefix, equal, atIndex]
-          simp [prefix, update_of_ne equal, show i < n+1 ↔ i < n by omega]
-        rw [step, add _ _ (by simp [prefix])]
+          · simp [truncateMask, equal, atIndex]
+          simp [truncateMask, update_of_ne equal, show i < n+1 ↔ i < n by omega]
+        rw [step, add (truncateMask keep n) n (by simp [truncateMask])]
         simp [a, Subseries, problem_7_4_109_def, atIndex]
   obtain ⟨upper, above⟩ := (isCompact_range regular).bddAbove
   obtain ⟨lower, below⟩ := (isCompact_range regular).bddBelow
@@ -117,15 +117,15 @@ theorem problem_7_4_202 (S : Set ℝ) :
     exact sub_le_sub (above (mem_range_self _)) (below (mem_range_self _))
   refine ⟨a, absolute, congrArg range ?_⟩
   funext keep
-  have converges : Tendsto (prefix keep) atTop (𝓝 keep) := by
+  have converges : Tendsto (truncateMask keep) atTop (𝓝 keep) := by
     apply tendsto_pi_nhds.2
     intro i
     refine tendsto_const_nhds.congr' ?_
     filter_upwards [eventually_gt_atTop i] with n later
-    simp [prefix, later]
-  have partial := (selectedSummable absolute keep).hasSum.tendsto_sum_nat
-  simp_rw [evaluate] at partial
-  exact tendsto_nhds_unique partial ((regular.tendsto keep).comp converges)
+    simp [truncateMask, later]
+  have partialSums := (selectedSummable absolute keep).hasSum.tendsto_sum_nat
+  simp_rw [evaluate] at partialSums
+  exact tendsto_nhds_unique partialSums ((regular.tendsto keep).comp converges)
 abbrev SubseriesSetsViaAdditiveBinaryCubeMaps := problem_7_4_202
 
 end Wilansky.TopologyForAnalysis.Chapter07
