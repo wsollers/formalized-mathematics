@@ -483,6 +483,13 @@ arclength. No such chart is presumed in the general construction.
 The submean criterion has drafts for both the upper Darboux and
 extended Lebesgue conventions.
 
+For the warning on p. 189, `p189_l08` retains the interval example
+and now gives a function on the plane. Compose the upper semicontinuous
+example from `p189_l07` with z ↦ min(1, |Im z|). On the unit circle
+this map takes every value in [0, 1]. A lower step bound for the
+angular trace would give a lower bound for the interval example.
+This removes the last direct import from another book in Chapter 7.
+
 Chapter 8 covers §§8.1–8.2: ordered and absolute products, compact
 convergence, differentiation, Weierstrass products for plane and open-set
 divisors, the sine product and meromorphic quotients. All 19 exercise

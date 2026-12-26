@@ -1,6 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Weighted
 import Lebl.GuideToCultivatingComplexAnalysis.Chapter07.Boundary
-import Lebl.BasicAnalysis1.Chapter05.Grids
+import Lebl.GuideToCultivatingComplexAnalysis.Chapter01.RealIntegral
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import Mathlib.Analysis.SpecialFunctions.PolarCoord
@@ -115,15 +115,74 @@ theorem p189_l07 :
   nlinarith [neg_le_abs B,abs_nonneg B,sq_nonneg |B|]
 abbrev UpperSemicontinuousUnboundedBelow := p189_l07
 
+/-- A step function has a lower bound even when the endpoint values
+are unrelated to its value on the interior of a cell. -/
+private lemma stepLowerBound {f : ℝ → ℝ} {a b v : ℝ} (step : AppendixB.Step f a b v) :
+    ∃ B, ∀ x ∈ Icc a b, B ≤ f x := by
+  induction step with
+  | @flat a b k _ constant =>
+    refine ⟨min (min (f a) (f b)) k, fun x hx => ?_⟩
+    rcases hx.1.eq_or_lt with rfl | left
+    · exact (min_le_left _ _).trans (min_le_left _ _)
+    rcases hx.2.eq_or_lt with rfl | right
+    · exact (min_le_left _ _).trans (min_le_right _ _)
+    rw [constant x ⟨left, right⟩]
+    exact min_le_right _ _
+  | @join a c b _ _ _ _ first last =>
+    obtain ⟨L, left⟩ := first
+    obtain ⟨R, right⟩ := last
+    refine ⟨min L R, fun x hx => ?_⟩
+    rcases le_total x c with before | after
+    · exact (min_le_left _ _).trans (left x ⟨hx.1, before⟩)
+    exact (min_le_right _ _).trans (right x ⟨after, hx.2⟩)
+
+private lemma riemannLowerBound {f : ℝ → ℝ} {a b : ℝ}
+    (integrable : Chapter01.Riemann.Integrable f a b) :
+    ∃ B, ∀ x ∈ Icc a b, B ≤ f x := by
+  obtain ⟨_, _, _, _, lower, _, bounds, _⟩ := integrable 1 one_pos
+  obtain ⟨B, bound⟩ := stepLowerBound lower
+  exact ⟨B, fun x hx => (bound x hx).trans (bounds x hx).1⟩
+
+/-- Supplied counterexample for p. 189. The continuous map
+z ↦ min(1, |Im z|) takes the unit circle onto [0, 1]. Pulling back
+the unbounded example therefore gives a nonintegrable angular trace
+in the setting of the sub-mean-value property itself. -/
 theorem p189_l08 :
-    ∃ f : ℝ → ℝ, UpperSemicontinuousOn f (Icc 0 1) ∧
-      ¬Lebl.BasicAnalysis1.Chapter05.RI f 0 1 := by
-  obtain ⟨f,h,k⟩ := p189_l07
-  refine ⟨f,h,fun r => k ?_⟩
-  obtain ⟨a,b,l⟩ := r.2.1
-  refine ⟨a,?_⟩
-  rintro _ ⟨x,hx,rfl⟩
-  exact (l x hx).1
+    (∃ f : ℝ → ℝ, UpperSemicontinuousOn f (Icc 0 1) ∧
+      ¬Chapter01.Riemann.Integrable f 0 1) ∧
+    ∃ u : ℂ → ℝ, UpperSemicontinuous u ∧
+      ¬Chapter01.Riemann.Integrable (fun θ => u (circleMap 0 1 θ)) (-Real.pi) Real.pi := by
+  obtain ⟨f, upper, unbounded⟩ := p189_l07
+  let project (z : ℂ) := min 1 |z.im|
+  have continuous : Continuous project := by
+    unfold project
+    fun_prop
+  have rangeBound (z : ℂ) : project z ∈ Icc (0 : ℝ) 1 :=
+    ⟨le_min zero_le_one (abs_nonneg _), min_le_left _ _⟩
+  refine ⟨⟨f, upper, ?_⟩, f ∘ project, ?_, ?_⟩
+  · intro integrable
+    obtain ⟨B, bound⟩ := riemannLowerBound integrable
+    apply unbounded
+    refine ⟨B, ?_⟩
+    rintro _ ⟨x, hx, rfl⟩
+    exact bound x hx
+  · intro z y above
+    have tends : Tendsto project (𝓝 z) (𝓝[Icc 0 1] (project z)) :=
+      tendsto_nhdsWithin_iff.mpr ⟨continuous.tendsto z, Eventually.of_forall rangeBound⟩
+    exact tends.eventually (upper (project z) (rangeBound z) y above)
+  · intro integrable
+    obtain ⟨B, bound⟩ := riemannLowerBound integrable
+    apply unbounded
+    refine ⟨B, ?_⟩
+    rintro _ ⟨x, hx, rfl⟩
+    have angle : Real.arcsin x ∈ Icc (-Real.pi) Real.pi :=
+      ⟨(neg_nonpos.mpr Real.pi_pos.le).trans (Real.arcsin_nonneg.mpr hx.1),
+       (Real.arcsin_le_pi_div_two x).trans (half_le_self Real.pi_pos.le)⟩
+    have onto : project (circleMap 0 1 (Real.arcsin x)) = x := by
+      unfold project
+      rw [circleMap_zero_im, one_mul,
+        Real.sin_arcsin (by linarith [hx.1]) hx.2, abs_of_nonneg hx.1, min_eq_right hx.2]
+    simpa only [Function.comp_apply, onto] using bound (Real.arcsin x) angle
 abbrev UpperSemicontinuityDoesNotGiveRiemann := p189_l08
 
 private lemma lowerOfSum {X : Set Value} (n : X.Nonempty) {x y : ℝ}

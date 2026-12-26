@@ -509,6 +509,9 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   Upper semicontinuity is relative; the limsup criterion includes
   local boundedness above because `Value` is only conditionally
   complete. `Superharmonic` encodes the negative in the dual order.
+  The counterexample `p189_l08` uses finite real values, with center 0,
+  radius 1 and angles in [−π, π]. Its Riemann predicate uses the
+  Guide's lower and upper step bounds, including values at cuts.
   `UpperMean` takes the infimum of normalized real continuous
   majorants. `StepUpperIntegral` and `angularSteps` use bounded
   step functions with finitely many exceptional points. The angular
