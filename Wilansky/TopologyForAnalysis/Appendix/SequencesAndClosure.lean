@@ -67,6 +67,7 @@ theorem p386_l19 : Homogeneous ↥(range reciprocal) := by
         includeTerms ⁻¹' {term n} := by
       ext y
       rw [mem_singleton_iff,mem_preimage,mem_singleton_iff,Subtype.ext_iff,Subtype.ext_iff]
+      rfl
     rw [same]
     exact (p091_l31 n).2.preimage regular
   intro x y

@@ -99,7 +99,8 @@ private theorem continuousPairing :
   intro x
   change Continuous (fun y : ℕ → ℤ => ∑ i ∈ (show Vectors from x).support,
     (show Vectors from x) i • y i)
-  exact continuous_finsetSum _ fun i _ => continuous_const.smul (continuous_apply i)
+  exact continuous_finsetSum _ fun i _ =>
+    (continuous_apply (A := fun _ : ℕ => ℤ) i).const_smul ((show Vectors from x) i)
 
 private theorem crossContinuous {side : Bool} :
     Continuous (fun p : Shear (some side) × Shear (some side) =>

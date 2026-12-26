@@ -16,8 +16,10 @@ variable [t : TopologicalSpace X]
 
 def example_11_4_2_beta (X : Type*) [TopologicalSpace X] := WeakUniformity (eta (X := X))
 abbrev BetaUniformity := example_11_4_2_beta -- 242:33-38
-theorem betaInducing : @IsUniformInducing X (Beta X) (BetaUniformity X) _ eta := ⟨rfl⟩
+theorem betaInducing : @IsUniformInducing X (Beta X) (BetaUniformity X) _ eta :=
+  @IsUniformInducing.mk X (Beta X) (BetaUniformity X) _ eta rfl
 theorem example_11_4_2_total : @TotallyBounded X (BetaUniformity X) univ :=
+  letI := BetaUniformity X
   totallyBounded_preimage betaInducing isCompact_univ.totallyBounded
 abbrev BetaAlwaysPrecompact := @example_11_4_2_total -- 242:38-40 totallyBounded_preimage
 theorem example_11_4_2_topology [T35Space X] : (BetaUniformity X).toTopologicalSpace = t :=
@@ -36,6 +38,7 @@ theorem example_11_5_1_extension [T35Space X] : CStarEmbedded (eta (X := X)) := 
 abbrev BoundedExtensionInBetaCompletion := @example_11_5_1_extension -- 253:44-46
 theorem problem_11_4_111 [T35Space X] (f : C(X,ℝ)) :
     UniformContinuous[BetaUniformity X,inferInstance] f ↔ f ∈ BoundedContinuousFunctions X := by
+  letI := BetaUniformity X
   constructor
   · intro uniform
     simpa only [image_univ] using problem_11_3_9_b example_11_4_2_total uniform
@@ -92,6 +95,7 @@ abbrev NonpseudocompactSpacesHaveSeveralUniformities := @example_11_4_4_e -- 244
 
 theorem realInducing :
     @IsUniformInducing X (C(X,ℝ) → ℝ) (RealUniformity X) _ RealEvaluation := by
+  letI := RealUniformity X
   apply isUniformInducing_iff_uniformSpace.mpr
   rw [Pi.uniformSpace_eq,UniformSpace.comap_iInf]
   simp only [← UniformSpace.comap_comap]
@@ -100,6 +104,7 @@ theorem example_11_4_5 [T35Space X] : @CompleteSpace X (RealUniformity X) ↔ Re
   rw [problem_8_6_122]
   constructor
   · intro complete
+    letI := RealUniformity X
     have closed := (completeSpace_iff_isComplete_range realInducing).mp complete
     exact ⟨C(X,ℝ),RealEvaluation,problem_8_6_122_embedding,closed.isClosed⟩
   · rintro ⟨A,e,closed⟩
@@ -107,6 +112,7 @@ theorem example_11_4_5 [T35Space X] : @CompleteSpace X (RealUniformity X) ↔ Re
     haveI : @CompleteSpace X v := (completeSpace_iff_isComplete_range
       (show @IsUniformInducing X (A → ℝ) v _ e from ⟨rfl⟩)).mpr closed.isClosed_range.isComplete
     have uniform : UniformContinuous[RealUniformity X,inferInstance] e := by
+      letI := RealUniformity X
       apply uniformContinuous_pi.mpr
       intro i
       exact realTestUniform ⟨fun x => e x i,(continuous_apply i).comp closed.continuous⟩
@@ -119,7 +125,8 @@ theorem problem_11_5_103 [T35Space X] :
   have compatible := example_11_4_4_b (X := ↥(Upsilon X))
   have inducing : @IsUniformInducing X (↥(Upsilon X)) (RealUniformity X)
       (RealUniformity (↥(Upsilon X))) upsilonMap := by
-    apply isUniformInducing_iff_uniformSpace.mpr
+    apply (@isUniformInducing_iff_uniformSpace X (↥(Upsilon X)) (RealUniformity X)
+      (RealUniformity (↥(Upsilon X))) upsilonMap).mpr
     unfold RealUniformity example_11_4_4_a WeakUniformFamily p241_l14 WeakUniformity p240_l51
     rw [UniformSpace.comap_iInf]
     simp only [← UniformSpace.comap_comap]
@@ -131,12 +138,15 @@ theorem problem_11_5_103 [T35Space X] :
         (congrArg (fun h : X → ℝ => WeakUniformity h) agrees)
     · exact le_iInf fun F => iInf_le (fun g : C(X,ℝ) => WeakUniformity (g : X → ℝ))
         ⟨F ∘ upsilonMap,F.continuous.comp upsilonContinuous⟩
-  refine ⟨⟨example_11_4_5.mpr theorem_8_6_1,⟨inducing,upsilonEmbedding.injective⟩,?_⟩,?_⟩
+  refine ⟨⟨example_11_4_5.mpr theorem_8_6_1,
+    @IsUniformEmbedding.mk X (↥(Upsilon X)) (RealUniformity X) (RealUniformity (↥(Upsilon X)))
+      upsilonMap inducing upsilonEmbedding.injective,?_⟩,?_⟩
   · rw [compatible]; exact upsilonDense
   · rw [compatible]; infer_instance
 abbrev UpsilonAsRealTestCompletion := @problem_11_5_103 -- 255:16 UniformSpace.comap_iInf
 theorem problem_11_5_109 [T35Space X] (A : Set X) :
     Pseudobounded A ↔ @TotallyBounded X (RealUniformity X) A := by
+  letI := RealUniformity X
   constructor
   · intro bounded
     apply (totallyBounded_image_iff realInducing).mp
@@ -151,10 +161,12 @@ abbrev RealPrecompactnessIffPseudobounded := @problem_11_5_109 -- 255:39-44 isCo
 theorem problem_11_5_112 [T35Space X] :
     NSSpace X ↔ @NeumannComplete X (RealUniformity X) := by
   unfold NSSpace problem_8_6_115_def NeumannComplete problem_11_5_110_def
-  simp only [example_11_4_4_b,← problem_11_5_109,and_iff_right (inferInstance : T35Space X)]
+  rw [and_iff_right (inferInstance : T35Space X),example_11_4_4_b]
+  simp only [← problem_11_5_109]
 abbrev RealNeumannCompletenessIffNS := @problem_11_5_112 -- 255:54-58
 
 theorem example_11_4_3_sequential [T4Space X] : @SequentialCompleteness X (BetaUniformity X) := by
+  letI := BetaUniformity X
   intro x cauchy
   have mapped : CauchySeq (eta ∘ x) := by
     unfold CauchySeq
@@ -172,14 +184,13 @@ abbrev BetaSequentiallyCompleteForNormalHausdorff := @example_11_4_3_sequential 
 theorem example_11_4_3_nonmetric [T35Space X] (failure : ¬ CompactSpace X) :
     ¬ SemimetrizableUniformity (BetaUniformity X) := by
   rintro ⟨d,same⟩
-  have topology : d.toTopologicalSpace = t :=
-    (congrArg UniformSpace.toTopologicalSpace same).trans example_11_4_2_topology
-  haveI : @T0Space X d.toTopologicalSpace := topology.symm ▸ (inferInstance : T0Space X)
+  haveI : PseudoMetrizableSpace X := by
+    have metric := @p247_l46_a X (BetaUniformity X) ⟨d,same⟩
+    rw [example_11_4_2_topology] at metric
+    exact metric
   haveI : T4Space X := by
-    have normal : @T4Space X d.toTopologicalSpace := by
-      letI := d
-      infer_instance
-    exact topology ▸ normal
+    letI := metrizableSpaceMetric X
+    infer_instance
   apply failure
   apply example_11_4_2_complete.mp
   have sequential := example_11_4_3_sequential (X := X)
@@ -201,12 +212,13 @@ theorem problem_11_4_3 [Infinite X] [DiscreteTopology X] :
     ∃ u : UniformSpace X, u.toTopologicalSpace = t ∧ ¬ SemimetrizableUniformity u := by
   refine ⟨BetaUniformity X,example_11_4_2_topology,example_11_4_3_nonmetric ?_⟩
   intro compact
-  exact infinite_univ (isCompact_iff_finite.mp isCompact_univ)
+  exact (Set.infinite_univ (α := X)) isCompact_univ.finite_of_discrete
 abbrev InfiniteDiscreteHasNonmetricUniformity := @problem_11_4_3 -- 244:37-38 IsCompact.finite
 theorem problem_11_5_111 :
     ∃ u : UniformSpace ℕ, @FirstCountableTopology ℕ u.toTopologicalSpace ∧
       @SequentialCompleteness ℕ u ∧ ¬ @NeumannComplete ℕ u ∧ ¬ @CompleteSpace ℕ u := by
-  have failure : ¬ CompactSpace ℕ := fun _ => infinite_univ (isCompact_iff_finite.mp isCompact_univ)
+  have failure : ¬ CompactSpace ℕ := fun _ =>
+    (Set.infinite_univ (α := ℕ)) isCompact_univ.finite_of_discrete
   refine ⟨BetaUniformity ℕ,by rw [example_11_4_2_topology]; infer_instance,
     example_11_4_3_sequential,?_,mt example_11_4_2_complete.mp failure⟩
   intro neumann
@@ -217,19 +229,19 @@ abbrev FirstCountableSequentialCompletenessNotNeumann := problem_11_5_111 -- 255
 end
 
 theorem problem_11_4_2_a :
-    CompressedDistance.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧
+    CompressedDistance.toUniformSpace.toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧
       ¬ @CompleteSpace ℝ CompressedDistance.toUniformSpace :=
   ⟨example_11_1_2_topology,example_11_3_1.2.1⟩
 abbrev IncompleteRealMetricModel := problem_11_4_2_a -- 244:34-35
 theorem problem_11_4_2_b : CompleteSpace ℝ := inferInstance
 abbrev CompleteEuclideanModel := problem_11_4_2_b -- 244:35 =CompleteSpace
-theorem problem_11_4_2_c : (BetaUniformity ℝ).toTopologicalSpace = inferInstance ∧
+theorem problem_11_4_2_c : (BetaUniformity ℝ).toTopologicalSpace = (inferInstance : TopologicalSpace ℝ) ∧
     @SequentialCompleteness ℝ (BetaUniformity ℝ) ∧ ¬ @CompleteSpace ℝ (BetaUniformity ℝ) :=
   ⟨example_11_4_2_topology,example_11_4_3_sequential,
     mt example_11_4_2_complete.mp (fun _ => Chapter09.problem_9_1_103_note_counterexample.2.2.2
       isCompact_univ.isBounded)⟩
 abbrev SequentiallyCompleteIncompleteRealModel := problem_11_4_2_c -- 244:36
-theorem p242_l16 : (RealUniformity ℚ).toTopologicalSpace = inferInstance ∧
+theorem p242_l16 : (RealUniformity ℚ).toTopologicalSpace = (inferInstance : TopologicalSpace ℚ) ∧
     @CompleteSpace ℚ (RealUniformity ℚ) :=
   ⟨example_11_4_4_b,example_11_4_5.mpr theorem_8_6_3⟩
 abbrev CompleteUniformityOnRationals := p242_l16 -- 242:16-18

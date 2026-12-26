@@ -188,7 +188,8 @@ theorem p274_l43 [FirstCountableTopology G] :
       fun _ _ _ => law.triangle _ _ _⟩,?_,fun x => ?_⟩
   · intro a x y
     simpa using left a⁻¹ x⁻¹ y⁻¹
-  have same : m.toUniformSpace.toTopologicalSpace = t := congrArg UniformSpace.toTopologicalSpace compatible
+  have same : m.toUniformSpace.toTopologicalSpace = t :=
+    (congrArg (fun u : UniformSpace G => u.toTopologicalSpace) compatible).trans theorem_12_1_1.2
   have basis : (𝓝 x⁻¹).HasBasis (fun r : ℝ => 0 < r) (fun r => {y | d y x⁻¹ < r}) := by
     rw [← same]
     exact @Metric.nhds_basis_ball G m x⁻¹

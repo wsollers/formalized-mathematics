@@ -16,7 +16,7 @@ theorem problem_12_2_125 {G H : Type*}
     let join := m.toUniformSpace.toTopologicalSpace ⊔ induced e n.toUniformSpace.toTopologicalSpace
     letI := m.toUniformSpace.toTopologicalSpace
     have closedUnit : @IsClosed G join {1} := by
-      constructor
+      apply (@isOpen_compl_iff G {1} join).mp
       apply isOpen_sup.mpr
       refine ⟨isOpen_compl_singleton,?_⟩
       have same : ({1} : Set G)ᶜ = e ⁻¹' ({e 1} : Set H)ᶜ := by ext; simp
@@ -54,8 +54,9 @@ theorem problem_12_2_126 :
   have distinct : s ≠ induced e s := fun equal => discontinuous (continuous_iff_le_induced.mpr equal.le)
   refine ⟨s,induced e s,inferInstance,topologicalGroup_induced e.toMonoidHom,inferInstance,?_,
     problem_12_2_125 e distinct⟩
-  exact @IsClosedEmbedding.IsCompletelyMetrizableSpace _ _ (induced e s) s inferInstance e
-    ⟨e.injective.isEmbedding_induced,by rw [e.surjective.range_eq]; exact isClosed_univ⟩
+  have closed := @IsClosedEmbedding.mk _ _ (induced e s) s e
+    e.injective.isEmbedding_induced (by rw [e.surjective.range_eq]; exact isClosed_univ)
+  exact @IsClosedEmbedding.IsCompletelyMetrizableSpace _ _ (induced e s) s inferInstance e closed
 abbrev IntersectionFailureEvenForCompleteCommutativeGroups := problem_12_2_126 -- 280:47-50
 
 def graphLength (f : ℝ →+ ℝ) (x : Multiplicative ℝ) := |x.toAdd| + |f x.toAdd|

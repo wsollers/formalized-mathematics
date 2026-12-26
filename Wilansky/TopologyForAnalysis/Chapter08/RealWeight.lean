@@ -90,8 +90,10 @@ private theorem largeCharacter : 𝔠 < PointCharacter summit := by
     refine mem_iUnion.mpr ⟨U,?_⟩
     by_contra absent
     let flip : WideCube := fun j => if j = i then false else true
-    have hit : flip i = true := inside (forces U flip (fun j hj =>
-      if_neg (fun equal => absent (equal ▸ hj))))
+    have agrees (j) (member : j ∈ support U) : flip j = summit j := by
+      have different : j ≠ i := fun equal => absent (equal ▸ member)
+      exact if_neg different
+    have hit : flip i = true := inside (forces U flip agrees)
     simp [flip] at hit
   have estimate := (mk_iUnion_le support).trans (show #B * (⨆ U, #(support U)) ≤ 𝔠 from by
     calc
@@ -115,7 +117,7 @@ theorem problem_8_6_201_weight :
     isCompact_iff_compactSpace.mp (by rw [full]; exact isCompact_univ)
   let bottom : peaked := ⟨fun _ => false,Or.inr (by simp [sparse])⟩
   haveI : Nontrivial (↥(Upsilon (↥peaked))) :=
-    ⟨⟨upsilonMap peak,upsilonMap bottom,fun same => Bool.true_ne_false
+    ⟨⟨upsilonMap peak,upsilonMap bottom,fun same => (show true ≠ false by decide)
       (congrArg (fun p : peaked => p.val ∅) (upsilonEmbedding.injective same))⟩⟩
   have dense : DenseRange (Subtype.val : peaked → WideCube) := by
     rw [DenseRange,Subtype.range_coe]; exact peakedDense

@@ -3,6 +3,7 @@ import Wilansky.TopologyForAnalysis.Chapter08.IntervalTests
 import Wilansky.TopologyForAnalysis.Chapter08.Beta
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import Mathlib.Topology.Algebra.UniformConvergence
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter13
@@ -101,6 +102,13 @@ theorem problem_13_2_110_construction [CompactlyCoherentSpace X] (closed : IsClo
   exact ⟨f,congrArg DFunLike.coe equal⟩
 abbrev NonnormalRestrictionYieldsIncompleteQuotient := @problem_13_2_110_construction -- 307:57-64 | A nonextendible restriction on a closed set of a Tychonoff k-space produces a proper dense quotient with closed kernel.
 
+private theorem compactOpenUniformAddGroup (A : Type*) [TopologicalSpace A] :
+    IsUniformAddGroup C(A,ℝ) := by
+  have embedding := ContinuousMap.isUniformEmbedding_toUniformOnFunIsCompact (α := A) (β := ℝ)
+  refine ⟨embedding.uniformContinuous_iff.mpr ?_⟩
+  exact (embedding.uniformContinuous.comp uniformContinuous_fst).sub
+    (embedding.uniformContinuous.comp uniformContinuous_snd)
+
 theorem problem_13_2_110 :
     ∃ (E F : Type) (_ : AddCommGroup E) (_ : AddCommGroup F) (_ : Module ℝ E)
       (_ : Module ℝ F) (_ : UniformSpace E) (_ : UniformSpace F)
@@ -118,8 +126,10 @@ theorem problem_13_2_110 :
     exact notNormal (problem_8_5_102 extension)
   have witness := problem_13_2_110_construction closed obstruction
   let q := (restrictReal S).rangeRestrict
+  haveI := compactOpenUniformAddGroup (↥S)
   exact ⟨C(A,ℝ),↥(restrictReal S).range,inferInstance,inferInstance,inferInstance,inferInstance,
-    inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,inferInstance,
+    inferInstance,inferInstance,compactOpenUniformAddGroup A,
+    (restrictReal S).range.toAddSubgroup.isUniformAddGroup,inferInstance,inferInstance,
     q,witness.1,isClosed_eq witness.2.2.1.continuous continuous_const,witness.2.2⟩
 abbrev CompleteVectorSpaceIncompleteQuotient := problem_13_2_110 -- 307:57-64 | The nonnormal first-countable Sorgenfrey square supplies a closed nonextension set and hence an incomplete quotient.
 

@@ -95,7 +95,7 @@ private theorem diagonalSquare (para : RegularParacompact X) (U : SetRel X X)
   refine ⟨V,member,?_⟩
   rintro ⟨x,y⟩ ⟨z,left,right⟩
   obtain ⟨A,good,inside⟩ := refines z
-  exact good.2 ⟨inside (symmetry left),inside right⟩
+  exact good.2 ⟨inside (SetRel.symm V left),inside right⟩
 
 def p337_l22 (para : RegularParacompact X) : UniformSpace X :=
   let core := UniformSpace.Core.mk' (DiagonalFilter X)

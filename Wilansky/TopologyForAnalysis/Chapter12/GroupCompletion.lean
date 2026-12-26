@@ -40,7 +40,7 @@ theorem p276_l27 {f : G →* H} (induced : IsInducing f)
 abbrev LeftCompleteAmbientForcesCauchyEquivalence := @p276_l27 -- 276:25-33
 
 private theorem recoverUniformity {Y : Type v} {u₁ u₂ : UniformSpace Y} {e : G → Y}
-    (dense : @DenseRange G Y u₁.toTopologicalSpace e)
+    (dense : @DenseRange Y u₁.toTopologicalSpace G e)
     (compatible : u₁.toTopologicalSpace = u₂.toTopologicalSpace)
     (same : u₁.comap e = u₂.comap e) : u₁ = u₂ := by
   apply Chapter11.problem_11_5_203_b (D := range e) dense compatible
@@ -61,7 +61,9 @@ theorem theorem_12_2_4 [T2Space G] :
   let e : G → Y := (↑)
   have dense : DenseRange e := Completion.denseRange_coe
   have uniform : IsUniformInducing e := Completion.isUniformInducing_coe G
-  have denseMap : IsDenseInducing e := Completion.isDenseInducing_coe
+  have denseMap : IsDenseInducing e := by
+    rw [← same]
+    exact Completion.isDenseInducing_coe
   have traced (y : Y) : @Cauchy G uG (Filter.comap e (𝓝 y)) := by
     haveI := denseMap.comap_nhds_neBot y
     exact uniform.cauchy_map_iff.mp (cauchy_nhds.mono' (by infer_instance) map_comap_le)
