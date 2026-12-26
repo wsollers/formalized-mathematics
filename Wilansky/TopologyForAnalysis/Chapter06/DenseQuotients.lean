@@ -252,7 +252,8 @@ theorem problem_6_5_204 (Y : Type*) [Infinite Y] :
   · exact .inl same
   right
   rintro ⟨x,inside,rfl⟩
-  exact same (interior_subset inside)
+  have inFiber : x ∈ f ⁻¹' {y} := interior_subset inside
+  exact same inFiber
 abbrev NoContinuousOpenRealCofiniteSurjection := problem_6_5_204
 
 end Wilansky.TopologyForAnalysis.Chapter06
