@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 267 modules and the book aggregate is
+The build target for all 268 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 71 | 216 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 72 | 215 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1810 | 467 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1811 | 466 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -713,6 +713,11 @@ continuous derivative in a pair is determined by the function.
 Use the sum metric from Exercise A.1.3(a) and the uniform norm
 formula of Example A.1.6 on each component, then restrict to
 these pairs.
+
+For the definition of ℓ² on p. 236, index `i` represents term
+`i + 1`. Specialize the general summability criterion to exponent
+two and use `|x|² = x²` for each real term. This proves both
+directions of `SquareSumCondition`.
 
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

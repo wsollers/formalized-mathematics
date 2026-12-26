@@ -3,14 +3,12 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.GreatCircle
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.HausdorffDistance
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.SquareSummable
 import Lebl.BasicAnalysis1.Chapter07.FunctionMetrics
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
-
-abbrev p236_l43 := @p263_l12
-abbrev SquareSumCondition := @p236_l43 -- 236:43-46
 
 abbrev exercise_A_1_9_a := @exercise_7_1_13_a
 abbrev InfiniteCauchySchwarz := @exercise_A_1_9_a -- 236:47-67
