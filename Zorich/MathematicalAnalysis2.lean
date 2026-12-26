@@ -251,3 +251,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SecondDifferentialValue
 import Zorich.MathematicalAnalysis2.Chapter10.DirectionalFirstDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.EvaluationAtVector
 import Zorich.MathematicalAnalysis2.Chapter10.SuccessiveVectorDerivatives
+import Zorich.MathematicalAnalysis2.Chapter10.SuccessiveDirectionsAllOrders

@@ -2671,3 +2671,18 @@ the directional derivative along h₂ by (10.62). This determines the
 outer derivative independently of the representative outside that
 neighborhood. Formula (10.66) identifies its value with the second
 differential on the given pair.
+
+PDF 99:42–48. Supply the indicated induction by the method of the
+two-vector case. Apply the first vector to the outermost operator, then
+the remaining vectors in order. For directional derivatives, start
+with the last vector. At the final step differentiate along the first
+vector on the interior of the preceding domain. The induction hypothesis
+identifies the inner derivatives throughout that neighborhood. Hence
+the outer limit is the one obtained by applying (10.64) repeatedly to
+fixed-vector evaluations of the preceding derivative.
+
+The two recursions use order zero for the underlying value. The proof
+establishes the limit at every positive order before identifying selected
+values. To check the equality with the multilinear transformation of
+§10.5.1, split off one input by Proposition 4 of §10.2, reindex the
+remaining tuple by its tail and apply induction.

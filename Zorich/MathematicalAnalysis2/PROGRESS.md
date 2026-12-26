@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2 through the two successive derivatives
-(printed pp. 1–82, PDF 18:1–99:41). The next passage begins at PDF 99:42.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1 and §10.5.2
+(printed pp. 1–82, PDF 18:1–99:48). The next passage begins at PDF 99:49.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -47,8 +47,8 @@ Unreviewed material is outside the current counts.
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 6 | 0 | 0 | 6 |
 | §10.4.3 Problems and exercises | 96 | 9 | 0 | 0 | 9 |
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
-| §10.5.2 Derivative with respect to a vector through the two successive derivatives | 98–99 | 10 | 0 | 0 | 10 |
-| Cumulative | 18–99 | 839 | 23 | 40 | 902 |
+| §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
+| Cumulative | 18–99 | 840 | 23 | 40 | 903 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1040,6 +1040,10 @@ in §10.5.2 (`p099_l30`).
 [SuccessiveVectorDerivatives](Chapter10/SuccessiveVectorDerivatives.lean)
 proves the two-direction formula in §10.5.2 (`p099_l33`) by passing
 evaluation through the outer directional derivative.
+
+[SuccessiveDirectionsAllOrders](Chapter10/SuccessiveDirectionsAllOrders.lean)
+finishes §10.5.2 with the induction for (10.67), proving existence
+of the successive limits and both equalities for every positive order.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
