@@ -2783,3 +2783,14 @@ in the expansion over a finite basis gives the diagonal formula
 over either scalar field. For the real directional derivatives of
 §10.5.2 the coefficients are the indexed partials from the
 corrected reading of PDF 101:25–32.
+
+PDF 101:43–102:23. The opening example in §10.5.4 is unnumbered.
+The scan cites §10.4, Example 5. The printed sum of single increments
+is the result of §10.3, Example 5 (PDF 82:19–83:27).
+
+A positive arity is written as n + 1 so the last slot is available
+even at arity one. The diagonal map into the product with maximum norm
+is the tuple of identity operators. The chain rule inserts the same
+increment into every coordinate of the product differential. Swapping
+each changed slot with the last shows all terms agree. The resulting
+equality for every increment identifies the continuous linear map.

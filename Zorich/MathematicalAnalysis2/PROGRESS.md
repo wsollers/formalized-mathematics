@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2 and §10.5.3
-(printed pp. 1–84, PDF 18:1–101:42). The next passage begins at PDF 101:43.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2, §10.5.3 and §10.5.4 through the symmetric multilinear example
+(printed pp. 1–85, PDF 18:1–102:23). The next passage begins at PDF 102:24.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -49,7 +49,8 @@ Unreviewed material is outside the current counts.
 | §10.5.1 Definition of the nth differential | 97–98 | 7 | 2 | 1 | 10 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
 | §10.5.3 Symmetry of the higher-order differentials | 99–101 | 13 | 0 | 2 | 15 |
-| Cumulative | 18–101 | 853 | 23 | 42 | 918 |
+| §10.5.4 Some remarks through the symmetric multilinear example | 101–102 | 1 | 0 | 0 | 1 |
+| Cumulative | 18–102 | 854 | 23 | 42 | 919 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1089,6 +1090,10 @@ counterexample using the second-coordinate projection.
 [RepeatedDifferential](Chapter10/RepeatedDifferential.lean)
 concludes §10.5.3 with notation (10.68) and the coordinate
 formula for a differential evaluated on a repeated vector.
+
+[SymmetricMultilinearPower](Chapter10/SymmetricMultilinearPower.lean)
+begins §10.5.4 with the differential of a symmetric multilinear
+map restricted to the diagonal. The cited Example 5 is in §10.3.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

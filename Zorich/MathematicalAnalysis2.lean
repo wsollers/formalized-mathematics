@@ -262,3 +262,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.AttachedHigherDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentialInBasis
 import Zorich.MathematicalAnalysis2.Chapter10.HigherPartialCoordinates
 import Zorich.MathematicalAnalysis2.Chapter10.RepeatedDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.SymmetricMultilinearPower

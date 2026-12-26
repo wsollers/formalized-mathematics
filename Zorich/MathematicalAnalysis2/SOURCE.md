@@ -41,10 +41,11 @@ The scan and its extracts stay outside Git.
 | §10.4.1 The finite-increment theorem | 90–92 | 73–75 |
 | §10.4.2a Continuously differentiable mappings | 92–95 | 75–78 |
 | §10.4.2b A sufficient condition for differentiability | 95–96 | 78–79 |
+| §10.4.3 Problems and exercises | 96 | 79 |
 | §10.5.1 Definition of the nth differential | 97–98 | 80–81 |
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 81–82 |
 | §10.5.3 Symmetry of the higher-order differentials | 99–101 | 82–84 |
-| §10.4.3 Problems and exercises | 96 | 79 |
+| §10.5.4 Some remarks through the symmetric multilinear example | 101–102 | 84–85 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
