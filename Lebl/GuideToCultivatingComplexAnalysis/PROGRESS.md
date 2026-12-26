@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 67 | 220 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 68 | 219 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1806 | 471 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1807 | 470 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -689,6 +689,12 @@ distance zero on the open interval. In the reverse direction use
 that the closed interval is its closure, a forward reference to
 Definition A.2.17. Both directed suprema are zero.
 
+Exercise A.1.7(a) uses the enumeration `n ↦ n + 1` from Lean
+indices to Lebl's natural numbers, which start at one on p. 8.
+The supplied proof pulls back the real metric of Example A.1.2.
+For any proposed center and bound, a natural number larger than
+their sum contradicts the bound.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
@@ -718,7 +724,7 @@ sequence limit draft relates positive indices to the shift used in
 Appendix A. There are no exercises or open records in this appendix.
 
 **Book coverage:** All 607 source exercise headings match the manifest.
-Their 771 exercise records comprise 589 implemented, 169 referenced
+Their 771 exercise records comprise 590 implemented, 168 referenced
 and 13 open. Those 13 affect distinct headings, leaving 594 headings
 with no open exercise part. The remaining 24 open records concern other items,
 including the boundary and covering results and the global inverse

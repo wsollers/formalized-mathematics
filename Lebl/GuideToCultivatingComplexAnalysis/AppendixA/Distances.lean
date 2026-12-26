@@ -9,9 +9,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev exercise_A_1_7_a := @exercise_7_1_11_a
-abbrev UnboundedNaturals := @exercise_A_1_7_a -- 236:34-35
-
 abbrev exercise_A_1_7_b := @exercise_7_1_11_b
 abbrev BoundedNaturals := @exercise_A_1_7_b -- 236:36-36
 

@@ -168,4 +168,30 @@ theorem p235_l18 {X : Type*} [MetricSpace X] [Nonempty X] (S : Set X) :
   · exact BoundedByDiameter inhabited
 abbrev BoundednessCriteria := @p235_l18 -- 235:18-22
 
+/-- Supplied solution of Exercise A.1.7(a). Index n denotes
+Lebl's positive integer n + 1. Pull back the real metric along
+this enumeration, which exceeds every proposed real bound. -/
+theorem exercise_A_1_7_a :
+    ∃ d : ℕ → ℕ → ℝ, MetricConditions d ∧ ¬∃ n : ℕ, ∃ B : ℝ, ∀ m : ℕ, d n m ≤ B := by
+  let number (n : ℕ) : ℝ := (n : ℝ) + 1
+  have injective : Function.Injective number := by
+    intro n m same
+    exact Nat.cast_injective (R := ℝ) (add_right_cancel same)
+  refine ⟨fun n m => |number n - number m|, ?_, ?_⟩
+  · refine ⟨fun n m => RealLineMetric.1 (number n) (number m), ?_, ?_, ?_⟩
+    · intro n m
+      exact (RealLineMetric.2.1 (number n) (number m)).trans injective.eq_iff
+    · intro n m
+      exact RealLineMetric.2.2.1 (number n) (number m)
+    · intro n m k
+      exact RealLineMetric.2.2.2 (number n) (number m) (number k)
+  · rintro ⟨center, B, bound⟩
+    obtain ⟨m, large⟩ := exists_nat_gt (B + number center)
+    have beyond : B < number m - number center :=
+      lt_sub_iff_add_lt.mpr (large.trans (lt_add_one _))
+    have estimate : |number center - number m| ≤ B := bound m
+    rw [abs_sub_comm] at estimate
+    exact beyond.not_ge ((le_abs_self _).trans estimate)
+abbrev UnboundedNaturals := @exercise_A_1_7_a -- 236:34-35
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
