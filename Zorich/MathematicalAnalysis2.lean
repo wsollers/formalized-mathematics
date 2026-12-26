@@ -240,3 +240,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SecondDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.HigherDifferentials
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentialRangeIndex
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentialAsMultilinearMap
+import Zorich.MathematicalAnalysis2.Chapter10.CommonTangentSpaces

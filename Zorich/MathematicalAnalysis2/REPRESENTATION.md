@@ -2595,3 +2595,13 @@ linear isometry. This preserves each quotient in (10.26). Joining the
 first vector to the remaining tuple now yields a multilinear map.
 The inverse grouping returns the same derivative and the two norms
 agree.
+
+PDF 97:43–98:13. For the concluding remark use the attached
+vectors from §10.3. Identifying the source and target tangent spaces
+with the underlying vector spaces preserves every quotient in (10.26).
+Detaching and reattaching operators thus gives a linear isometry with
+a continuous inverse. Applied to an arbitrary derivative order, this
+shows that testing continuity of its derivative in common tangent spaces
+gives the same criterion as Definition 1 of §10.4. At order zero this
+is the original mapping. The argument does not assert differentiability
+at any new point.
