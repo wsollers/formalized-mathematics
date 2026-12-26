@@ -114,7 +114,7 @@ theorem problem_8_1_101_hint :
     ContinuousOn inverse {wrap 0}ᶜ ∧ ¬ ContinuousAt inverse (wrap 0) := by
   intro inverse
   have agrees (t : interiorSegment) : inverse (circleIn t) = inclusion Ioo_subset_Ico_self t :=
-    (Equiv.ofBijective wrapHalf wrapHalfBijective).symm_apply_apply _
+    (Equiv.ofBijective wrapHalf wrapHalfBijective).symm_apply_apply (inclusion Ioo_subset_Ico_self t)
   have regular (t : interiorSegment) : ContinuousAt inverse (circleIn t) := by
     have chart : IsOpenEmbedding circleIn := p123_l48
     apply chart.continuousAt_iff.mp
@@ -183,11 +183,13 @@ theorem problem_8_2_101_curve :
   obtain ⟨t,equal⟩ := (show path x ∈ range pair from image ▸ mem_range_self
     (f := f) (rotate (circleIn (openSegmentLine.symm x))))
   have zero : t = 0 := by
-    have division : t / (1 + t^2) = 0 := (congrArg Prod.fst equal).trans vanishes
+    have division : t / (1 + t^2) = 0 := by
+      simpa [pair,RationalCoordinate,problem_8_2_101_def] using
+        (congrArg Prod.fst equal).trans vanishes
     exact (div_eq_zero_iff.mp division).resolve_right (by positivity)
   subst t
   have reaches : circleIn (openSegmentLine.symm x) = wrap 0 :=
-    rotate.injective ((embedding.injective (equal.symm.trans origin)).trans sends.symm)
+    rotate.injective ((embedding.injective (equal.symm.trans origin.symm)).trans sends.symm)
   have forbidden : wrap 0 ∈ range circleIn := ⟨_,reaches⟩
   rw [example_8_4_1_circle.2] at forbidden
   exact forbidden rfl

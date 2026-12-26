@@ -22,7 +22,7 @@ theorem p155_l47 (inhabited : ∀ i, Nonempty (spaces i)) :
     refine ⟨update point i (Sum.inl x), mem_iInter₂.2 ?_⟩
     intro j member
     rcases Finset.mem_insert.1 member with rfl | belongs
-    · exact ⟨x, (update_self ..).symm⟩
+    · exact ⟨x, (update_self j (Sum.inl x) point).symm⟩
     · change update point i (Sum.inl x) j ∈ range _
       rw [update_of_ne (show j ≠ i from fun same => fresh (same ▸ belongs))]
       exact mem_iInter₂.1 selected j belongs

@@ -20,7 +20,8 @@ theorem problem_13_2_202 [UniformSpace F] [UniformSpace X] :
       filter_upwards [nearW] with pair near f
       exact inside (show ((f,pair.1),(f,pair.2)) ∈ entourageProd V W from
         ⟨refl_mem_uniformity nearV,near⟩)
-    · intro A member
+    · apply uniformContinuous_def.mpr
+      intro A member
       obtain ⟨U,entourage,small⟩ := (UniformFun.hasBasis_uniformity X Y).mem_iff.mp member
       obtain ⟨V,nearV,W,nearW,inside⟩ := entourageProd_subset (joint entourage)
       filter_upwards [nearV] with pair near
@@ -28,12 +29,15 @@ theorem problem_13_2_202 [UniformSpace F] [UniformSpace X] :
       intro x
       exact inside (show ((pair.1,x),(pair.2,x)) ∈ entourageProd V W from
         ⟨near,refl_mem_uniformity nearW⟩)
-  · rintro ⟨common,maps⟩ U entourage
+  · rintro ⟨common,maps⟩
+    apply uniformContinuous_def.mpr
+    intro U entourage
     obtain ⟨V,near,square⟩ := comp_mem_uniformity_sets entourage
-    filter_upwards [tendsto_prod_uniformity_fst (maps
-      ((UniformFun.hasBasis_uniformity X Y).mem_of_mem near)),
-      tendsto_prod_uniformity_snd (common V near)] with pair functions points
-    exact square ⟨read pair.2.1 pair.1.2,functions pair.1.2,points pair.2.1⟩
+    have functions := uniformContinuous_def.mp maps _
+      ((UniformFun.hasBasis_uniformity X Y).mem_of_mem near)
+    refine mem_of_superset (entourageProd_mem_uniformity functions (common V near)) ?_
+    intro pair close
+    exact square ⟨read pair.2.1 pair.1.2,close.1 pair.1.2,close.2 pair.2.1⟩
 abbrev UniformJointCriterion := @problem_13_2_202 -- 308:19 | Uniform evaluation is equivalent to uniform equicontinuity and uniform dependence of the entire function on its parameter. | entourageProd_subset,UniformFun.hasBasis_uniformity
 
 def commonSet (read : F → X → Y) (x : X) (V : SetRel Y Y) :=
@@ -71,8 +75,10 @@ theorem p309_l24 (common : Equicontinuous read) : Joint read (PointTopology read
   rintro ⟨f,x⟩ G near
   obtain ⟨U,member,inside⟩ := UniformSpace.mem_nhds_iff.mp near
   obtain ⟨V,entourage,square⟩ := comp_mem_uniformity_sets member
-  exact mem_of_superset (prod_mem_nhds (p309_l13 read x f entourage) (common x V entourage))
-    fun _ hit => inside (lemma_13_3_1 read x f square hit)
+  apply mem_map.mpr
+  refine mem_of_superset (prod_mem_nhds (p309_l13 read x f entourage) (common x V entourage)) ?_
+  intro pair hit
+  exact inside (lemma_13_3_1 read x f square hit)
 abbrev EquicontinuousPointEvaluationJoint := @p309_l24 -- 309:14-26 | Pointwise evaluation on an equicontinuous family is jointly continuous.
 theorem theorem_13_3_1 (common : Equicontinuous read) {tests : Set (Set X)}
     (singletons : ∀ x, {x} ∈ tests) : Joint read (SetOpen read tests) univ :=

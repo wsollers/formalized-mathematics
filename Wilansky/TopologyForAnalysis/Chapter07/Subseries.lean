@@ -79,7 +79,11 @@ theorem problem_7_4_202 (S : Set ℝ) :
   have evaluate (keep : ℕ → Bool) (n : ℕ) :
       ∑ k ∈ Finset.range n, Subseries a keep k = value (truncateMask keep n) := by
     induction n with
-    | zero => simpa [truncateMask] using zero.symm
+    | zero =>
+      have empty : truncateMask keep 0 = fun _ => false := by
+        funext i
+        simp [truncateMask]
+      rw [Finset.sum_range_zero, empty, zero]
     | succ n previous =>
       rw [Finset.sum_range_succ, previous]
       cases atIndex : keep n with

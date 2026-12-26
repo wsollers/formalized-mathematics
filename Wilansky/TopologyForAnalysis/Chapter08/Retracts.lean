@@ -10,7 +10,7 @@ variable {X : Type u} [TopologicalSpace X]
 def problem_8_5_111_def (X : Type u) [TopologicalSpace X] :=
   ∀ (Y : Type v) [TopologicalSpace Y] [T4Space Y] (e : X → Y), IsClosedEmbedding e →
     ∃ r : C(Y,X), ∀ x, r (e x) = x
-abbrev AbsoluteRetract := problem_8_5_111_def
+abbrev AbsoluteRetract := @problem_8_5_111_def.{u,v}
 
 theorem problem_8_5_114 (extension : ∀ (Y : Type v) [TopologicalSpace Y] [NormalSpace Y]
     (D : Set Y), IsClosed D → ∀ f : C(D,X), ∃ F : C(Y,X), F ∘ Subtype.val = f) :

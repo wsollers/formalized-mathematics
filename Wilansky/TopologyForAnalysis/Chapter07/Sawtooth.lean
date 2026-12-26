@@ -33,12 +33,15 @@ private theorem zigzagIntegral {f : ℝ → ℝ} (regular : Continuous f)
           apply intervalIntegral.integral_congr
           intro x member
           rw [uIcc_of_le order] at member
+          change f x + f ((a : ℝ) + b - x) = 1
           rw [formula _ member, formula ((a : ℝ) + b - x)
             ⟨by linarith [member.2], by linarith [member.1]⟩]
           linarith
         _ = _ := by simp
+    have reflected : Continuous (fun x : ℝ => f ((a : ℝ) + b - x)) :=
+      regular.comp (continuous_const.sub continuous_id)
     rw [intervalIntegral.integral_add (regular.intervalIntegrable _ _)
-        ((regular.comp (continuous_const.sub continuous_id)).intervalIntegrable _ _),
+        (reflected.intervalIntegrable _ _),
       intervalIntegral.integral_comp_sub_left, add_sub_cancel_right, add_sub_cancel_left] at mirror
     linarith
   | @join a b c _ _ left right =>
@@ -146,7 +149,7 @@ private theorem rippleOscillates (indices : ℕ → ℕ) (rises : StrictMono ind
     cases flag : p.2
     · exact isClosed_le continuous_const regular
     · exact isClosed_le regular continuous_const
-  have cover : ⋃ p, stable p = univ := by
+  have cover : ⋃ p, stable p = Set.univ := by
     apply eq_univ_of_forall
     intro x
     by_cases inside : x ∈ Ioo (0 : ℝ) 1

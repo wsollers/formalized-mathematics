@@ -62,7 +62,7 @@ theorem lemma_13_2_1_counterexample :
     rintro ⟨q,n⟩ member
     have opens (m : ℕ) : IsOpen (Iic m) := fun _ smaller _ less => less.trans smaller
     obtain ⟨indices,covered⟩ := (conditions.2.image continuous_snd).elim_finite_subcover
-      Iic opens (fun m _ => mem_iUnion.mpr ⟨m,le_rfl⟩)
+      Iic opens (fun m _ => mem_iUnion.mpr ⟨m,mem_Iic.mpr le_rfl⟩)
     let large := indices.sup id + n + 1
     have hit : (q,large) ∈ K := by
       by_contra missing
@@ -99,9 +99,10 @@ theorem problem_13_2_111 (x : X) (constant : ∀ f : C(X,ℝ), ∀ y, f y = f x)
     intro f g equal
     ext y
     exact (constant f y).trans (equal.trans (constant g y).symm)
-  have point : PointTopology read ≤ induced eval inferInstance :=
-    ((continuous_apply x).comp (show Continuous[PointTopology read,_] read from
-      continuous_induced_dom)).le_induced
+  have point : PointTopology read ≤ induced eval inferInstance := by
+    letI := PointTopology read
+    have coordinates : Continuous read := continuous_induced_dom
+    exact ((continuous_apply x).comp coordinates).le_induced
   have compact : CompactTests read ≤ PointTopology read := p299_l33 read
   have uniform : TestTopology read {univ} ≤ CompactTests read := by
     rw [← theorem_13_2_3 (read := read) (fun f => f.continuous)]
@@ -109,13 +110,15 @@ theorem problem_13_2_111 (x : X) (constant : ∀ f : C(X,ℝ), ∀ y, f y = f x)
       (fun _ _ => ⟨univ,rfl,subset_univ _⟩))
   have reverse : induced eval inferInstance ≤ TestTopology read {univ} := by
     apply continuous_id_iff_le.mp
-    rw [continuous_iff_continuousAt]
+    apply (@continuous_iff_continuousAt C(X,ℝ) C(X,ℝ) (induced eval inferInstance)
+      (TestTopology read {univ}) id).mpr
     intro f
-    apply wholeLimit.mpr
+    apply (wholeLimit (read := read) (family := id) (f := f)).mpr
     intro V entourage
-    have near : Tendsto eval (@nhds _ (induced eval inferInstance) f) (𝓝 (eval f)) :=
-      continuous_induced_dom.continuousAt
-    filter_upwards [near (UniformSpace.ball_mem_nhds _ entourage)] with g close y
+    letI : TopologicalSpace C(X,ℝ) := induced eval inferInstance
+    have regular : Continuous eval := continuous_induced_dom
+    filter_upwards [(regular.tendsto f).eventually_mem
+      (UniformSpace.ball_mem_nhds (eval f) entourage)] with g close y
     change (f y,g y) ∈ V
     rw [constant f y,constant g y]
     exact close
@@ -124,8 +127,9 @@ theorem problem_13_2_111 (x : X) (constant : ∀ f : C(X,ℝ), ∀ y, f y = f x)
     le_antisymm point (reverse.trans (uniform.trans compact))⟩
 abbrev ConstantsHaveOneEvaluationTopology := @problem_13_2_111 -- 307:65-71 | On constant continuous functions pointwise, compact-open and uniform convergence are all induced by one real evaluation.
 theorem problem_13_2_111_distance (x : X) (constant : ∀ f : C(X,ℝ), ∀ y, f y = f x) :
-    ∃ m : MetricSpace C(X,ℝ), m.toTopologicalSpace = ContinuousMap.compactOpen ∧
-      ∀ f g, @dist _ m.toDist f g = |f x - g x| := by
+    ∃ m : MetricSpace C(X,ℝ),
+      m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace = ContinuousMap.compactOpen ∧
+      ∀ f g, @dist _ m.toPseudoMetricSpace.toDist f g = |f x - g x| := by
   obtain ⟨faithful,compact,_,same⟩ := problem_13_2_111 x constant
   exact ⟨MetricSpace.induced _ faithful inferInstance,(compact.trans same).symm,
     fun _ _ => Real.dist_eq _ _⟩

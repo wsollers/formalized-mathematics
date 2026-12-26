@@ -4,7 +4,7 @@ import Wilansky.TopologyForAnalysis.Chapter08.CompactTests
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter08
-open Set Topology Filter Chapter03 Chapter04 Chapter05
+open Set Topology TopologicalSpace Filter Chapter02 Chapter03 Chapter04 Chapter05
 universe u v
 variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
@@ -24,9 +24,11 @@ theorem theorem_8_3_2_b [T4Space X] {z : Beta X} (outside : z ∉ range eta)
     have member := (finite.image eta).isClosed.mem_of_tendsto limit
       (.of_forall fun n => mem_image_of_mem _ (mem_range_self n))
     exact outside (image_subset_range _ _ member)
-  let sample : ℕ → X := Subtype.val ∘ large.natEmbedding
-  have distinct : Function.Injective sample := Subtype.val_injective.comp large.natEmbedding.injective
-  choose index hit using fun n => (large.natEmbedding n).property
+  let enumeration := Set.Infinite.natEmbedding (range sequence) large
+  let sample : ℕ → X := Subtype.val ∘ enumeration
+  have distinct : Function.Injective sample := Subtype.val_injective.comp enumeration.injective
+  choose index hit using (show ∀ n, sample n ∈ range sequence from
+    fun n => (enumeration n).property)
   have oneToOne : Function.Injective index := fun i j equal => distinct
     ((hit i).symm.trans ((congrArg sequence equal).trans (hit j)))
   have escapes : Tendsto index atTop atTop := by
@@ -105,7 +107,7 @@ abbrev NormalBetaRemainderNotGDelta := @problem_8_3_112
 def problem_8_3_116_def (X : Type u) [TopologicalSpace X] :=
   T2Space X ∧ ∀ (Y : Type v) [TopologicalSpace Y] [T2Space Y] (e : X → Y),
     IsEmbedding e → IsClosed (range e)
-abbrev AbsolutelyClosed := problem_8_3_116_def
+abbrev AbsolutelyClosed := @problem_8_3_116_def.{u,v}
 
 theorem problem_8_3_116_a [T2Space X] [CompactSpace X] : AbsolutelyClosed.{u,v} X :=
   ⟨inferInstance,fun _ _ _ _ embedding => (isCompact_range embedding.continuous).isClosed⟩
@@ -125,13 +127,14 @@ theorem transferCharacter [RegularSpace Y] {e : X → Y} (embedding : IsEmbeddin
     exact inducing.closure_image_mem_nhds (basis.1 U member)
   · intro N near
     obtain ⟨V,small,closed,inside⟩ := exists_mem_nhds_isClosed_subset near
-    obtain ⟨U,member,bound⟩ := basis.2 _ (embedding.continuous.continuousAt small)
+    obtain ⟨U,member,bound⟩ := basis.2 (e ⁻¹' V) (embedding.continuous.continuousAt small)
     exact ⟨_,⟨U,member,rfl⟩,(closure_minimal (image_subset_iff.mpr bound) closed).trans inside⟩
 
 theorem problem_8_3_117 [T35Space X] {x : X} (countable : FirstCountableAt x) :
     FirstCountableAt (eta x) := by
   obtain ⟨B,small,basis⟩ := (p047_l27 x).mp countable
-  exact (p047_l27 _).mpr ⟨_,small.image _,transferCharacter etaEmbedding etaDense basis⟩
+  exact (p047_l27 (eta x)).mpr ⟨_,small.image _,transferCharacter (e := eta)
+    etaEmbedding etaDense basis⟩
 abbrev BetaPreservesFirstCountabilityAtSourcePoints := @problem_8_3_117
 
 theorem problem_8_3_122 {z : Beta ℕ} (outside : z ∉ range eta) {V : Set (Beta ℕ × Beta ℕ)}

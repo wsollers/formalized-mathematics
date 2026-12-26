@@ -58,13 +58,14 @@ private theorem linkedCenters {f : M → Y} (regular : Continuous f) (one : Func
     dist_le_of_le_geometric_of_tendsto₀ (1/2) r (by norm_num) stepL limitA
   have second : dist y a ≤ r / (1 - 1/2) :=
     dist_le_of_le_geometric_of_tendsto₀ (1/2) r (by norm_num) stepR limitB
+  rw [show r / (1 - 1/2) = 2 * r by ring] at first second
   linarith [dist_triangle_right x y a]
 
 theorem problem_9_1_118 {f : M → Y} (one : Function.Injective f) (regular : Continuous f)
     (almost : AlmostOpen f) : IsEmbedding f := by
   refine ⟨⟨le_antisymm (continuous_iff_le_induced.mp regular) ?_⟩, one⟩
   intro U opened
-  apply isOpen_iff_mem_nhds.mpr
+  apply (@isOpen_iff_mem_nhds M (TopologicalSpace.induced f inferInstance) U).mpr
   intro x member
   obtain ⟨r, pos, inside⟩ := Metric.isOpen_iff.mp opened x member
   rw [nhds_induced]

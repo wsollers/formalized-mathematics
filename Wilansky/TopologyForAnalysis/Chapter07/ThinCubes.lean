@@ -95,7 +95,7 @@ theorem p154_l10 : @T2Space mixedCube mixedTopology ∧
       ⟨⟨fun _ => false, .inl (by simp [thin])⟩, by simp [light, thin]⟩
     exact disjoint_left.1 disjointThin first second
   have sequential : @SeqCompactSpace mixedCube mixedTopology := by
-    constructor
+    apply (@isSeqCompact_univ_iff mixedCube mixedTopology).mp
     intro sequence _
     let project := fun n => (sequence n).val
     have frequent : ∃ᶠ n in atTop, project n ∈ thin false ∨ project n ∈ thin true :=
@@ -112,7 +112,7 @@ theorem p154_l10 : @T2Space mixedCube mixedTopology ∧
     let x : mixedCube := ⟨point, accepted⟩
     have original : Tendsto (sequence ∘ (first ∘ second)) atTop (𝓝 x) :=
       tendsto_subtype_rng.2 limit
-    refine ⟨x, trivial, _, rising.comp increasing, ?_⟩
+    refine ⟨x, trivial, first ∘ second, rising.comp increasing, ?_⟩
     cases b
     · rw [mixedTopology, p111_l31 (show x ∈ light from belongs), tendsto_inf]
       exact ⟨original, tendsto_principal.2 (.of_forall fun n => inside (second n))⟩
@@ -167,7 +167,10 @@ theorem p154_l10_regular : RegularSpace (enlargedCube × sparsePoint) ∧
     intro p equal same
     have impossible : tip.val = p.2.val := (congrArg Subtype.val
       (show p.1 = tip from equal)).symm.trans same
-    exact allTrueOutside (impossible.symm ▸ p.2.property)
+    apply allTrueOutside
+    change tip.val ∈ thin false
+    rw [impossible]
+    exact p.2.property
   obtain ⟨U, V, openU, openV, along, diagonalInside, disjoint⟩ :=
     normal_separation closedEdge closedDiag apart
   have step (y : sparsePoint) :
@@ -209,11 +212,12 @@ theorem p154_l10_regular : RegularSpace (enlargedCube × sparsePoint) ∧
     · cases value : (chain (indices k+1)).val i
       · rfl
       have impossible := propagate _ (indices (k+1)) (increasing (Nat.lt_succ_self k)) value
-      exact False.elim (Bool.true_ne_false (impossible.symm.trans (next.trans color)))
+      exact False.elim (Bool.false_ne_true ((next.trans color).symm.trans impossible))
     · exact (retains (chain (indices k)) i (current.trans color)).symm
-  have joint : Tendsto (fun k => (liftSparse (chain (indices k+1)), chain (indices k)))
-      atTop (𝓝 (liftSparse z, z)) :=
-    (tendsto_subtype_rng.2 (tendsto_subtype_rng.1 shifted)).prodMk_nhds limit
+  have lifted : Tendsto (fun k => liftSparse (chain (indices k+1))) atTop (𝓝 (liftSparse z)) := by
+    apply tendsto_subtype_rng.2
+    exact tendsto_subtype_rng.1 shifted
+  have joint := lifted.prodMk_nhds limit
   obtain ⟨k, inside⟩ := (joint.eventually (eventually_mem_set.2
     (openV.mem_nhds (diagonalInside (show (liftSparse z,z) ∈ diag from rfl))))).exists
   exact disjoint_left.1 disjoint (hits (chain (indices k))) inside
