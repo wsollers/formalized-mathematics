@@ -6,12 +6,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-theorem example_A_1_5 :
-    definition_7_1_1 (dist (α := ℂ)) ∧
-    ∀ z w : ℂ, dist z w = Real.sqrt ((z.re - w.re)^2 + (z.im - w.im)^2) :=
-  ⟨laws ℂ, fun z w => (example_7_1_6 z w).2.2.2.2.1⟩
-abbrev PlaneMetricInCoordinates := @example_A_1_5 -- 233:151-152
-
 abbrev example_A_1_6 := @example_7_1_8
 abbrev SegmentSupDistance := @example_A_1_6 -- 234:3-83
 

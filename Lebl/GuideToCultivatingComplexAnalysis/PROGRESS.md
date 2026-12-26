@@ -566,6 +566,11 @@ inequality. All four metric laws now follow from the coordinate formula.
 At n = 1 the sum has a single term. Its square root gives exactly
 the absolute difference of Example A.1.2 (`p233_l89`).
 
+For Example A.1.5, identify z with its pair of real coordinates.
+Expanding the squared modulus shows that this map preserves
+distances. Injectivity and Example A.1.4 in dimension two give
+the four metric laws on ℂ.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The

@@ -703,6 +703,8 @@ every lemma in a proof. See [SOURCE.md](SOURCE.md) for the locator rules.
   In Example A.1.4, `EuclideanSpace.dist_eq` supplies the coordinate
   formula. The proof of the triangle inequality expands the square
   and uses the Guide's finite Cauchy–Schwarz inequality.
+  Example A.1.5 uses the ordered pair of real and imaginary parts
+  as a vector in `RealCoordinates 2`.
   The product metric in A.5.3 is the maximum. Plane examples expressed
   on `ℝ × ℝ` use the same coordinate topology as the Euclidean plane
   (A.3.10). Connected and disconnected both require nonemptiness.

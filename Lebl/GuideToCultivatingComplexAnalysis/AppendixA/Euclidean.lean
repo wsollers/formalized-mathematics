@@ -110,4 +110,35 @@ theorem p233_l89 (x y : RealCoordinates 1) : dist x y = |x 0 - y 0| := by
   rw [(example_A_1_4 1).2 x y, Fin.sum_univ_one, Real.sqrt_sq_eq_abs]
 abbrev EuclideanLine := @p233_l89 -- 233:89-90
 
+/-- Example A.1.5. Identify z with its real and imaginary coordinates
+and transport the four laws proved for the Euclidean plane. -/
+theorem example_A_1_5 :
+    MetricConditions (dist (α := ℂ)) ∧
+    ∀ z w : ℂ, dist z w = Real.sqrt ((z.re - w.re)^2 + (z.im - w.im)^2) := by
+  let coordinates (z : ℂ) : RealCoordinates 2 := WithLp.toLp 2 ![z.re, z.im]
+  have injective : Function.Injective coordinates := by
+    intro z w same
+    exact Complex.ext (congrArg (fun v : RealCoordinates 2 => v 0) same)
+      (congrArg (fun v : RealCoordinates 2 => v 1) same)
+  obtain ⟨⟨nonnegative, separate, symmetric, triangle⟩, euclidean⟩ := example_A_1_4 2
+  have formula (z w : ℂ) :
+      dist z w = Real.sqrt ((z.re - w.re)^2 + (z.im - w.im)^2) := by
+    rw [Complex.dist_eq, Complex.norm_def, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
+      sq, sq]
+  have preserve (z w : ℂ) : dist z w = dist (coordinates z) (coordinates w) := by
+    rw [formula, euclidean, Fin.sum_univ_two]
+    rfl
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, formula⟩
+  · intro z w
+    rw [preserve]
+    exact nonnegative _ _
+  · intro z w
+    rw [preserve, separate, injective.eq_iff]
+  · intro z w
+    rw [preserve, preserve w z, symmetric]
+  · intro z w v
+    rw [preserve, preserve z w, preserve w v]
+    exact triangle _ _ _
+abbrev PlaneMetricInCoordinates := @example_A_1_5 -- 233:151-152
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
