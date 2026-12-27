@@ -659,6 +659,10 @@ The Leibniz formula (`exercise_4_7_9`) uses arctan 1 = π/4.
 Both displayed forms on PDF 105 are verified, including the
 limit of the ordered sums with the factor four inside
 (`scaledLeibnizSeriesForPi`).
+For the strict inequalities (`exercise_4_7_9_bounds`), pair the
+terms to see that even partial sums increase and odd partial
+sums decrease. The fourth and third sums enclose π/4 and imply
+4−4/3 < π < 4.
 
 All 43 exercises of Chapter 4 are covered.
 

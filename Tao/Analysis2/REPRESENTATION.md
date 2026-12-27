@@ -1854,8 +1854,11 @@ Since arctan 1 = π/4, uniqueness of the ordered limit gives
 π = 4L. Distributing the factor four into each partial sum
 also gives the displayed series 4 − 4/3 + 4/5 − ⋯ with limit π.
 
-Use finite alternating bounds for the two strict estimates. Only the separate check of the printed decimal
-uses numerical bounds on Lean’s π.
+Let Sₙ be the sum of the first n terms before scaling. The sign
+of Sₙ₊₂ − Sₙ follows from the decrease of the odd reciprocals.
+Both subsequences converge to π/4, so S₄ ≤ π/4 ≤ S₃. Evaluating
+these two rational sums gives the strict bounds 4 − 4/3 < π < 4.
+Only the separate decimal check uses numerical bounds on Lean’s π.
 
 ## Chapter 5 opening and §5.1 Periodic functions
 
