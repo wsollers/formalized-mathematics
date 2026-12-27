@@ -319,3 +319,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.StationaryVariation
 import Zorich.MathematicalAnalysis2.Chapter10.EndpointTestFunction
 import Zorich.MathematicalAnalysis2.Chapter10.VanishingAgainstVariations
 import Zorich.MathematicalAnalysis2.Chapter10.EulerLagrangeEquation
+import Zorich.MathematicalAnalysis2.Chapter10.GraphArcLength
+import Zorich.MathematicalAnalysis2.Chapter10.GraphLengthRegularity

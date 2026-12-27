@@ -3224,3 +3224,19 @@ within the segment identifies D even at the endpoints.
 The intermediate result uses stationarity only on C² variations.
 Example 1 gives it on all C¹ variations. The restriction to C²
 curves in Problem 3(b) is a separate source claim.
+
+PDF 108:38–109:6. Example 2 starts with the planar shortest-path
+question and then restricts the computation to C¹ graphs joining
+(0,0) to (1,0). The graph of f has coordinates (x,f(x)), hence
+velocity (1,f′(x)). Apply the speed integral of §10.4 Problem 2(a)
+with the Euclidean norm. On the open interval this is the ordinary
+derivative. The one-sided endpoint values do not affect the integral.
+
+The integrand in (10.81) is L(x,u,v) = √(1 + v²). The formula
+for length holds for every C¹ graph on this parameter interval.
+The two zero endpoint values select the graphs in the problem.
+To check the regularity needed for (10.80), compose the last
+coordinate projection with the scalar speed function. Its derivative
+v/√(1 + v²) has continuous derivative by the quotient rule, since
+the square root is strictly positive. Multiplication of the fixed
+projection by this scalar gives the first differential of L.
