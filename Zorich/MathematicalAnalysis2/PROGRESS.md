@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2 through Theorem 2
-(printed pp. 1–88, PDF 18:1–105:44). The next passage begins at PDF 105:45.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2 through Remark 1
+(printed pp. 1–89, PDF 18:1–106:7). The next passage begins at PDF 106:8.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -52,8 +52,8 @@ Unreviewed material is outside the current counts.
 | §10.5.4 Some remarks | 101–103 | 8 | 0 | 1 | 9 |
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
-| §10.6.2 Methods of studying interior extrema through Theorem 2 | 104–105 | 2 | 0 | 1 | 3 |
-| Cumulative | 18–105 | 870 | 24 | 44 | 938 |
+| §10.6.2 Methods of studying interior extrema through Remark 1 | 104–106 | 4 | 0 | 2 | 6 |
+| Cumulative | 18–106 | 872 | 24 | 45 | 941 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1180,6 +1180,13 @@ supplies the argument detecting a nonzero symmetric form.
 expansion and its sign tests. The unsigned reading of
 `theorem_10_6_2` remains open. [CubicExtremumObstruction](Chapter10/CubicExtremumObstruction.lean)
 verifies a counterexample on the real line.
+
+[FiniteDimensionalExtrema](Chapter10/FiniteDimensionalExtrema.lean)
+proves the finite-dimensional tests in §10.6.2, Remark 1 on
+unit increments and recovers the coordinate formula.
+[CubicExtremumObstruction](Chapter10/CubicExtremumObstruction.lean)
+refutes the literal reading of `remark_10_6_1` that feeds the points
+of the sphere centered at x directly into the form.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

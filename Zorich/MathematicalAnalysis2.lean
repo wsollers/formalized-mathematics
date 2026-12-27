@@ -292,3 +292,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.LeadingDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.ExtremumSign
 import Zorich.MathematicalAnalysis2.Chapter10.InteriorExtrema
 import Zorich.MathematicalAnalysis2.Chapter10.CubicExtremumObstruction
+import Zorich.MathematicalAnalysis2.Chapter10.FiniteDimensionalExtrema

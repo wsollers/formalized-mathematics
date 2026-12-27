@@ -3007,3 +3007,22 @@ extremum. Exercise 4 applied to the product of three real numbers
 gives the third diagonal form 6h³, with absolute value six on
 the two-point sphere. The obstruction also checks vanishing
 and continuity of the lower derivatives.
+
+PDF 105:45–106:7. The printed sphere has center x. Parametrize
+its points by z = x+h and evaluate the leading form on h = z−x.
+This agrees with the unit sphere of directions in Theorem 2.
+The top differential supplies a nonzero direction, so normalizing
+it proves that the sphere is inhabited. Compactness in finite
+dimension and continuity of the diagonal form give points with
+least and greatest values. Opposite signs contradict semidefiniteness.
+Homogeneity extends strict positivity or negativity from the
+unit sphere to all nonzero vectors. The signed uniform bounds
+then give strict local extrema by Theorem 2.
+
+If the form takes z itself as its input, translation can change
+the outcome. For f(t) = (t−2)³ at x = 2 the third diagonal form
+6h³ is positive at both points of S(2,1), although f has no
+extremum there. The formal counterexample translates the earlier
+cubic by preserving every increment in the successive tangent
+expansions. The actual directions from the center are −1 and 1,
+which give opposite signs as expected.

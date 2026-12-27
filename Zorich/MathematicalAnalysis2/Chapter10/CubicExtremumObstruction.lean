@@ -86,5 +86,83 @@ theorem theorem_10_6_2_obstruction :
 
 abbrev UnsignedSphereBoundCounterexample := theorem_10_6_2_obstruction
 
+-- PDF 105:45–52. A translation changes the point of evaluation
+-- but leaves the increment unchanged in every tangent expansion.
+private theorem translatedCube (j : ℕ) (order : j ≤ 3) :
+    let F := definition_10_5_1 ℝ univ (fun t : ℝ => (t - 2) ^ 3) j
+    let G := definition_10_5_1 ℝ univ (fun t : ℝ => t ^ 3) j
+    F.domain = univ ∧ F.representative = fun t => G.representative (t - 2) := by
+  induction j with
+  | zero => exact ⟨rfl, rfl⟩
+  | succ j previous =>
+    let F := definition_10_5_1 ℝ univ (fun t : ℝ => (t - 2) ^ 3) j
+    let G := definition_10_5_1 ℝ univ (fun t : ℝ => t ^ 3) (j + 1)
+    obtain ⟨whole, identity⟩ := previous (by omega)
+    have tangent (z : ℝ) :
+        definition_10_3_2 F.domain F.representative z (G.representative (z - 2)) := by
+      have member : z - 2 ∈ G.domain := by
+        dsimp only [G]
+        rw [cubeDomain _ order]
+        exact mem_univ _
+      have original := (formula_10_60 ℝ univ (fun t : ℝ => t ^ 3) j member).1
+      rw [cubeDomain j (by omega)] at original
+      obtain ⟨_, α, equation, small⟩ := original
+      dsimp only [F]
+      rw [whole, identity]
+      refine ⟨by simp, α, ?_, small⟩
+      intro h _
+      dsimp only
+      rw [show z + h - 2 = z - 2 + h by ring]
+      exact equation h (mem_univ _)
+    have defined (z : ℝ) :
+        z ∈ (definition_10_5_1 ℝ univ (fun t : ℝ => (t - 2) ^ 3) (j + 1)).domain :=
+      ⟨(tangent z).1, _, (tangent z).2⟩
+    refine ⟨Set.eq_univ_of_forall defined, funext fun z => ?_⟩
+    exact ((formula_10_60 ℝ univ (fun t : ℝ => (t - 2) ^ 3) j
+      (defined z)).2 _ (tangent z)).symm
+
+private theorem translatedCritical :
+    InteriorCriticalPoint univ (fun t : ℝ => (t - 2) ^ 3) 2 2 := by
+  refine ⟨isOpen_univ, mem_univ _, by decide, ⟨univ, univ_mem, isOpen_univ, Subset.rfl, ?_⟩,
+    ?_, ?_, ?_⟩
+  · intro j order
+    let F := definition_10_5_1 ℝ univ (fun t : ℝ => (t - 2) ^ 3) j
+    refine ⟨by rw [(translatedCube j (by omega)).1], fun x _ => ?_⟩
+    have d : x ∈ (definition_10_5_1 ℝ univ (fun t : ℝ => (t - 2) ^ 3) (j + 1)).domain := by
+      rw [(translatedCube _ (by omega)).1]
+      exact mem_univ _
+    exact (p079_l24 (K := ℝ) (E := F.domain) (f := F.representative) d).continuousWithinAt
+  · rw [(translatedCube 3 le_rfl).1]
+    exact mem_univ _
+  · intro j positive order
+    simp only [(translatedCube j (by omega)).2, sub_self]
+    exact cubeCritical.lower j positive order
+  simp only [(translatedCube 3 le_rfl).2, sub_self]
+  exact cubeCritical.nonzero
+
+-- At center 2 the actual points of S(2,1) are 1 and 3.
+-- Substituting them directly gives positive values at both,
+-- yet the translated cubic has no extremum at the center.
+theorem remark_10_6_1_obstruction :
+    ∃ point : InteriorCriticalPoint univ (fun t : ℝ => (t - 2) ^ 3) 2 2,
+      (∀ z ∈ Metric.sphere (2 : ℝ) 1, 0 < point.form z) ∧
+      ¬IsLocalExtr (fun t : ℝ => (t - 2) ^ 3) 2 := by
+  refine ⟨translatedCritical, ?_, ?_⟩
+  · intro z member
+    have distance := Metric.mem_sphere.mp member
+    rw [Real.dist_eq] at distance
+    have positive : 0 < z := by linarith [neg_le_abs (z - 2)]
+    change 0 < formula_10_68 2 translatedCritical.top z
+    unfold formula_10_68 multilinearDifferential
+    simp only [(translatedCube 3 le_rfl).2, sub_self]
+    change 0 < formula_10_68 2 cubeTop z
+    rw [cubeForm]
+    positivity
+  intro extremum
+  have even := ((theorem_10_6_2_corrected translatedCritical).1 extremum).1
+  exact (by decide : ¬Even (2 + 1 : ℕ)) even
+
+abbrev SpherePointCounterexample := remark_10_6_1_obstruction
+
 end
 end Zorich.MathematicalAnalysis2.Chapter10
