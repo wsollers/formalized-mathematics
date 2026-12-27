@@ -3178,3 +3178,16 @@ whose first derivative depends linearly on the point. The curves
 ±(x²−x) on [0,1] have the same endpoints and identical products
 ff′. Yet G = 2f′ along either curve has derivative 4 on the first
 curve and −4 on the second.
+
+PDF 108:26–29. The extremum is relative to the affine space of
+admissible curves with the C¹ norm of (10.71). Use displacements
+h from the base curve as coordinates. Their whole direction space
+is available, so the translated functional has an interior
+extremum at zero. Its differential restricts the original one
+because the norm and remainder estimate persist on the subspace.
+
+Apply the order-one sign argument of Theorem 2 from PDF 106 to
+this translated functional. The vanishing condition concerns
+precisely the h with h(a) = h(b) = 0. This step needs only the
+C¹ hypotheses giving (10.78) and in particular applies under
+the C² hypotheses of (10.79).

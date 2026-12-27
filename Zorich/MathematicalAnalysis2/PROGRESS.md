@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.79)
-(printed pp. 1–91, PDF 18:1–108:25). The next passage begins at PDF 108:26.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through stationarity at fixed endpoints
+(printed pp. 1–91, PDF 18:1–108:29). The next passage begins at PDF 108:30.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -53,8 +53,8 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through (10.79) | 106–108 | 16 | 1 | 5 | 22 |
-| Cumulative | 18–108 | 890 | 25 | 50 | 965 |
+| §10.6.3 Some examples through stationarity at fixed endpoints | 106–108 | 17 | 1 | 5 | 23 |
+| Cumulative | 18–108 | 891 | 25 | 50 | 966 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1246,6 +1246,10 @@ integrates by parts for every fixed endpoint variation.
 [ParabolicVariations](Chapter10/ParabolicVariations.lean) and
 [VelocityDerivativeLoss](Chapter10/VelocityDerivativeLoss.lean)
 test the missing separator on two C² curves with the same endpoints.
+
+[StationaryVariation](Chapter10/StationaryVariation.lean)
+proves that the differential vanishes on the fixed endpoint
+variations at an extremum in §10.6.3, Example 1.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

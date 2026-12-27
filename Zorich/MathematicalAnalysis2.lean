@@ -315,3 +315,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.VelocityAlongTrajectory
 import Zorich.MathematicalAnalysis2.Chapter10.VariationByParts
 import Zorich.MathematicalAnalysis2.Chapter10.ParabolicVariations
 import Zorich.MathematicalAnalysis2.Chapter10.VelocityDerivativeLoss
+import Zorich.MathematicalAnalysis2.Chapter10.StationaryVariation
