@@ -794,6 +794,12 @@ For the negative center on p. 238, line 9, the calculation
 A.2.2 gives `x − (−x) = 2x` and `x + (−x) = 0`, so every point
 of the ball is negative.
 
+The endpoint witnesses on p. 238, lines 10–13, use the Guide's
+real-ball formula directly. With radius `r > 0`, take `−(r/2)`
+in the ball about zero. At one, take `1 − min(r,1)/2`. Capping
+the step before halving keeps the second point above zero even
+when the radius is large.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The

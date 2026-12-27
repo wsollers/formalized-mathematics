@@ -8,17 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-theorem p238_l10 {r : ℝ} (h : 0 < r) :
-    (Metric.ball (0 : ℝ) r ∩ Iio 0).Nonempty ∧
-    (Metric.ball (1 : ℝ) r ∩ Ico 0 1).Nonempty := by
-  rw [(example_7_2_2 0 r).1, (example_7_2_2 1 r).1]
-  have p : 0 < min r 1 := lt_min h zero_lt_one
-  have i := min_le_left r 1
-  have j := min_le_right r 1
-  exact ⟨⟨-r/2, ⟨by linarith, by linarith⟩, by show -r/2 < 0; linarith⟩,
-    ⟨1 - min r 1 / 2, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩⟩
-abbrev BothHalfSegmentEndpointsObstruct := @p238_l10 -- 238:10-13
-
 abbrev proposition_A_2_6 := @proposition_7_2_6
 abbrev LawsOfOpenSets := @proposition_A_2_6 -- 238:14-36
 

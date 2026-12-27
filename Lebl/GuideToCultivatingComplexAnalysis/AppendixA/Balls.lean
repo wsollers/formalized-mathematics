@@ -220,4 +220,24 @@ theorem p238_l09 {x : ℝ} (_negative : x < 0) :
   exact ⟨rfl, fun _ member => member.2⟩
 abbrev NegativeCenterRadius := @p238_l09 -- 238:9-9
 
+/-- Endpoint witnesses from Example A.2.5. Move left by half the
+radius at zero. At one, cap the radius by one before halving it,
+so the point reached still belongs to the half-open interval. -/
+theorem p238_l10 {r : ℝ} (positive : 0 < r) :
+    (Metric.ball (0 : ℝ) r ∩ Set.Iio 0).Nonempty ∧
+    (Metric.ball (1 : ℝ) r ∩ Set.Ico 0 1).Nonempty := by
+  rw [(SymmetricIntervals 0 r).1, (SymmetricIntervals 1 r).1, zero_sub, zero_add]
+  constructor
+  · have negative : -(r / 2) < 0 := neg_lt_zero.mpr (half_pos positive)
+    exact ⟨-(r / 2), ⟨neg_lt_neg (half_lt_self positive), negative.trans positive⟩, negative⟩
+  · let step := min r 1 / 2
+    have capped : 0 < min r 1 := lt_min positive zero_lt_one
+    have short : step < min r 1 := half_lt_self capped
+    have within : step < r := short.trans_le (min_le_left _ _)
+    have belowOne : 1 - step < 1 := sub_lt_self _ (half_pos capped)
+    have aboveZero : 0 < 1 - step := sub_pos.mpr (short.trans_le (min_le_right _ _))
+    exact ⟨1 - step, ⟨sub_lt_sub_left within _, belowOne.trans (lt_add_of_pos_right _ positive)⟩,
+      aboveZero.le, belowOne⟩
+abbrev BothHalfSegmentEndpointsObstruct := @p238_l10 -- 238:10-13
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
