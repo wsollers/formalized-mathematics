@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2 through Remark 1
-(printed pp. 1–89, PDF 18:1–106:7). The next passage begins at PDF 106:8.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2 through Remark 2
+(printed pp. 1–89, PDF 18:1–106:11). The next passage begins at PDF 106:12.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -52,8 +52,8 @@ Unreviewed material is outside the current counts.
 | §10.5.4 Some remarks | 101–103 | 8 | 0 | 1 | 9 |
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
-| §10.6.2 Methods of studying interior extrema through Remark 1 | 104–106 | 4 | 0 | 2 | 6 |
-| Cumulative | 18–106 | 872 | 24 | 45 | 941 |
+| §10.6.2 Methods of studying interior extrema through Remark 2 | 104–106 | 5 | 0 | 2 | 7 |
+| Cumulative | 18–106 | 873 | 24 | 45 | 942 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1187,6 +1187,12 @@ unit increments and recovers the coordinate formula.
 [CubicExtremumObstruction](Chapter10/CubicExtremumObstruction.lean)
 refutes the literal reading of `remark_10_6_1` that feeds the points
 of the sphere centered at x directly into the form.
+
+[QuarticDifferentials](Chapter10/QuarticDifferentials.lean)
+calculates the successive derivatives for the example recalled in
+§10.6.2, Remark 2. [SemidefiniteAtSaddle](Chapter10/SemidefiniteAtSaddle.lean)
+verifies the critical point hypotheses and rules out either kind
+of local extremum by testing the coordinate axes.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

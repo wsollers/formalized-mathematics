@@ -3026,3 +3026,15 @@ extremum there. The formal counterexample translates the earlier
 cubic by preserving every increment in the successive tangent
 expansions. The actual directions from the center are −1 and 1,
 which give opposite signs as expected.
+
+PDF 106:8–11. The earlier plane example recalled in the remark
+is the polynomial f(x,y) = x⁴+y⁴−2x² (Example 3 of the discussion
+of extrema in several variables, printed pp. 465–466 in the
+first volume). The proof here derives the derivatives within
+this volume. Split f into functions of the two coordinates.
+The chain rule and linearity give the first differential with
+coefficients 4x³−4x and 4y³. These coefficients are continuous
+and vanish at the origin. Differentiate the operator again to
+obtain the nonzero form −4h₁² there. The even order and the
+semidefinite sign thus both hold. Nevertheless f(0,t) = t⁴ > 0
+and f(t,0) = t²(t²−2) < 0 when 0 < t < 1.
