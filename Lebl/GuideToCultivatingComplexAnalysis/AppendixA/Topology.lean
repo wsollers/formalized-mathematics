@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev p237_l34 := @p264_l43
-abbrev OpenAroundPoint := @p237_l34 -- 237:34-34
-
 theorem p237_l35 (x : X) (U : Set X) :
     U ∈ 𝓝 x ↔ ∃ V ⊆ U, p264_l43 x V := mem_nhds_iff
 abbrev NeighborhoodContainsOpen := @p237_l35 -- 237:35-36

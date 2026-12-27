@@ -81,4 +81,21 @@ theorem definition_A_2_4 (S : Set X) :
       simpa only [compl_compl] using openComplement.isClosed_compl
 abbrev OpenAndClosedCriteria := @definition_A_2_4 -- 237:28-33
 
+/-- On p. 237, line 34, Lebl requires the neighborhood itself
+to be open and to contain the given point. -/
+def p237_l34 (x : X) (V : Set X) : Prop := IsOpen V ∧ x ∈ V
+abbrev OpenAroundPoint := @p237_l34 -- 237:34-34
+
+/-- Among open sets the neighborhood filter picks out exactly
+Lebl's open neighborhoods. Use the ball about x provided by
+Definition A.2.4 in the forward direction. -/
+theorem openAroundPoint_iff (x : X) (V : Set X) :
+    OpenAroundPoint x V ↔ IsOpen V ∧ V ∈ nhds x := by
+  constructor
+  · rintro ⟨openSet, member⟩
+    have ball := (OpenAndClosedCriteria V).1.mp openSet x member
+    exact ⟨openSet, Metric.mem_nhds_iff.mpr ball⟩
+  · rintro ⟨openSet, neighborhood⟩
+    exact ⟨openSet, mem_of_mem_nhds neighborhood⟩
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
