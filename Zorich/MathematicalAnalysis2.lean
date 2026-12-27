@@ -298,3 +298,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SemidefiniteAtSaddle
 import Zorich.MathematicalAnalysis2.Chapter10.StationaryCandidates
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentiableCurves
 import Zorich.MathematicalAnalysis2.Chapter10.VariationalFunctional
+import Zorich.MathematicalAnalysis2.Chapter10.VariationalFactors

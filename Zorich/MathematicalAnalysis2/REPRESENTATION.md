@@ -3067,3 +3067,16 @@ component of the curve by zero for interval integration as in
 the closed segment, and differentiability of L implies continuity
 there along the path. The resulting real integral is unchanged
 by either extension outside [a,b].
+
+PDF 107:7–20. The first mapping restricts x ↦ L(x,f(x),f′(x))
+to the closed segment. The second is the integral functional
+from §10.2. Their composition equals (10.72) by equality of
+the integrands on the interval.
+
+The scan of (10.74) omits the comma between f(x) and f′(x).
+The three-variable definition in (10.72) fixes the reading.
+For the alternative product interpretation, take the smooth
+Lagrangian L(x,u,v) = u. The constant curves zero and one
+have the same product f(x)f′(x) everywhere but distinct values
+of L. Thus no function of just x and this product could recover
+the required integrand.
