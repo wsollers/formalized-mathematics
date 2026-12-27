@@ -1821,6 +1821,11 @@ Strict increase gives a < b and injectivity. The closed interval
 [a,b] is connected by Theorem 2.4.5 and contained in the principal
 interval. Restrict tangent to this closed interval before applying
 Corollary 2.4.7 to obtain a preimage of y. This proves surjectivity.
+Take arctangent to be the inverse with values in (−π/2,π/2).
+For any a < arctan y choose t between max(a,−π/2) and arctan y.
+Then tan t < y, and for all z > tan t strict increase gives
+arctan z > t > a. Similarly for b > arctan y use t between
+arctan y and min(b,π/2). These two bounds prove continuity.
 The inverse derivative still uses Volume I. For Exercise 4.7.9 substitute
 −t² in the geometric series. Use the monomial integral of Theorem
 4.1.6(e) with degree 2n and coefficient (−1)ⁿ. Corollary 3.6.2

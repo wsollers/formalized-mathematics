@@ -638,6 +638,9 @@ half-difference of any two candidate angles is a sine zero.
 The tangent bijection (`exercise_4_7_8_bij`) now uses §2.4 on
 a closed interval inside the two poles. The limits supply
 bracketing points and strict increase gives uniqueness.
+The inverse identities and continuity of arctangent
+(`exercise_4_7_8_inverse`) now follow within this volume by the
+same order argument used for the logarithm.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The

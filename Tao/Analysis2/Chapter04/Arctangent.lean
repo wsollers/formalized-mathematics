@@ -1,41 +1,14 @@
 import Tao.Analysis1.Chapter10.Inverse
-import Tao.Analysis2.Chapter04.Tangent
+import Tao.Analysis2.Chapter04.PrincipalInverse
 
-/-! Exercise 4.7.8 (PDF 105). On a compact interval bracketing the
-given target, use the continuous inverse theorem. Then apply the
-inverse derivative theorem of Volume I. -/
+/-! Exercise 4.7.8 (PDF 105). Use continuity of the principal inverse
+and the inverse derivative theorem of Volume I. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
 open Set Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter10
-
-def exercise_4_7_8_inverse := Function.invFunOn tangent tangentInterval
-
-abbrev arctangent := exercise_4_7_8_inverse
-
-theorem arctangentInvOn : InvOn arctangent tangent tangentInterval univ :=
-  exercise_4_7_8_bij.invOn_invFunOn
-
-theorem arctangentMapsTo : MapsTo arctangent univ tangentInterval :=
-  (Set.BijOn.symm arctangentInvOn.symm exercise_4_7_8_bij).mapsTo
-
-theorem tangentArctangent (y : ℝ) : tangent (arctangent y) = y :=
-  arctangentInvOn.2 (mem_univ _)
-
-theorem arctangentContinuous : Continuous arctangent := by
-  apply continuous_iff_continuousAt.mpr
-  intro y
-  obtain ⟨a,ha,b,hb,h,hl,hu⟩ := tangentBracket y
-  have hs := tangentBracketInside ha hb
-  obtain ⟨_,g,hg,hi,hc,_⟩ := exercise_9_8_4 h (tangentContinuous.mono hs)
-    (exercise_4_7_8_mono.mono hs)
-  have he : EqOn arctangent g (Icc (tangent a) (tangent b)) := by
-    intro z hz
-    exact exercise_4_7_8_mono.injOn (arctangentMapsTo (mem_univ _)) (hs (hg hz))
-      ((tangentArctangent z).trans (hi.2 hz).symm)
-  exact (hc.congr he).continuousAt (Icc_mem_nhds hl hu)
 
 theorem exercise_4_7_8 (y : ℝ) :
     arctangent y ∈ tangentInterval ∧ tangent (arctangent y) = y ∧
