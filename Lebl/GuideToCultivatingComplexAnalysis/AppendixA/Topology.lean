@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev example_A_2_3 := @example_7_2_3
-abbrev HalfBallAtEndpoint := @example_A_2_3 -- 237:20-27
-
 abbrev definition_A_2_4 := @definition_7_2_4
 abbrev OpenAndClosedCriteria := @definition_A_2_4 -- 237:28-33
 

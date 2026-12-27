@@ -33,4 +33,31 @@ theorem example_A_2_2 (center radius : ℝ) :
       sub_le_comm, and_comm, Set.mem_Icc]
 abbrev SymmetricIntervals := @example_A_2_2 -- 237:16-19
 
+/-- Zero as a point of the closed unit interval. -/
+def unitIntervalLeft : Set.Icc (0 : ℝ) 1 := ⟨0, le_rfl, zero_le_one⟩
+
+/-- Example A.2.3. Inside the unit interval the distance from zero
+to a point is the point's nonnegative coordinate. The ambient ball
+also contains negative points such as −1/4. -/
+theorem example_A_2_3 :
+    Subtype.val '' Metric.ball unitIntervalLeft (1 / 2) = Set.Ico 0 (1 / 2) ∧
+    Metric.ball (0 : ℝ) (1 / 2) = Set.Ioo (-(1 / 2)) (1 / 2) := by
+  have distance (y : Set.Icc (0 : ℝ) 1) : dist y unitIntervalLeft = y.val := by
+    rw [Subtype.dist_eq, Real.dist_eq]
+    change |y.val - 0| = y.val
+    rw [sub_zero, abs_of_nonneg y.property.1]
+  constructor
+  · ext x
+    constructor
+    · rintro ⟨y, inside, rfl⟩
+      rw [Metric.mem_ball, distance] at inside
+      exact ⟨y.property.1, inside⟩
+    · intro hx
+      have belowOne : x ≤ 1 := (hx.2.trans (half_lt_self zero_lt_one)).le
+      refine ⟨⟨x, hx.1, belowOne⟩, ?_, rfl⟩
+      rw [Metric.mem_ball, distance]
+      exact hx.2
+  · simpa only [zero_sub, zero_add] using (SymmetricIntervals 0 (1 / 2)).1
+abbrev HalfBallAtEndpoint := @example_A_2_3 -- 237:20-27
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
