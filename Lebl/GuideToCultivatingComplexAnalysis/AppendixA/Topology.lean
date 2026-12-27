@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev proposition_A_2_10 := @proposition_7_2_11
-abbrev RelativeOpenness := @proposition_A_2_10 -- 239:31-240:10
-
 abbrev p240_l03 := @p267_l13
 abbrev AmbientIntervalWitness := @p240_l03 -- 240:3-4
 

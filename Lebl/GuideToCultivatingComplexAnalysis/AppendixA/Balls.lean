@@ -451,4 +451,40 @@ abbrev RealIntervalsAndRays := @proposition_A_2_9 -- 239:27-28
 abbrev exercise_A_2_3 := @proposition_A_2_9
 abbrev OpenAndClosedIntervals := @exercise_A_2_3 -- 239:29-30
 
+/-- Proposition A.2.10. A subset of Y is represented as a set
+of points of the subtype, so its trace condition is a preimage
+equality. Lebl restricts balls to Y. For the converse left as
+an exercise, take the union of the corresponding ambient balls. -/
+theorem proposition_A_2_10 (Y : Set X) (U : Set Y) :
+    IsOpen U ↔ ∃ V : Set X, IsOpen V ∧ Subtype.val ⁻¹' V = U := by
+  constructor
+  · intro relativeOpen
+    have balls (x : U) := (OpenAndClosedCriteria U).1.mp relativeOpen x.val x.property
+    let radius (x : U) := Classical.choose (balls x)
+    have fits (x : U) : 0 < radius x ∧ Metric.ball x.val (radius x) ⊆ U :=
+      Classical.choose_spec (balls x)
+    let ambient (x : U) := Metric.ball x.val.val (radius x)
+    have openBalls (x : U) : IsOpen (ambient x) :=
+      (BallMarginAndClosedBall x.val.val (fits x).1).1
+    refine ⟨⋃ x : U, ambient x, isOpen_iUnion openBalls, ?_⟩
+    ext y
+    rw [Set.mem_preimage, Set.mem_iUnion]
+    constructor
+    · rintro ⟨x, near⟩
+      apply (fits x).2
+      rw [Metric.mem_ball, Subtype.dist_eq]
+      exact Metric.mem_ball.mp near
+    · intro member
+      exact ⟨⟨y, member⟩, Metric.mem_ball_self (fits ⟨y, member⟩).1⟩
+  · rintro ⟨V, ambientOpen, rfl⟩
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro x inside
+    obtain ⟨radius, positive, fits⟩ :=
+      (OpenAndClosedCriteria V).1.mp ambientOpen x.val inside
+    refine ⟨radius, positive, ?_⟩
+    intro y near
+    rw [Metric.mem_ball, Subtype.dist_eq] at near
+    exact fits (Metric.mem_ball.mpr near)
+abbrev RelativeOpenness := @proposition_A_2_10 -- 239:31-240:10
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
