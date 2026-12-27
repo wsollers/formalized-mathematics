@@ -1815,9 +1815,13 @@ cosecant as reciprocals and uses the tangent and cotangent quotients.
 Each identity in `ReciprocalTrigonometricIdentities` requires a
 nonzero denominator before dividing the unit circle equality.
 
-On the open principal interval cosine is positive. The tangent endpoint
-limits and intermediate value theorem give a bijection, whose inverse
-derivative follows from Volume I. For Exercise 4.7.9 substitute
+On the open principal interval cosine is positive. For each real y
+the tangent endpoint limits give a,b with tan a < y < tan b.
+Strict increase gives a < b and injectivity. The closed interval
+[a,b] is connected by Theorem 2.4.5 and contained in the principal
+interval. Restrict tangent to this closed interval before applying
+Corollary 2.4.7 to obtain a preimage of y. This proves surjectivity.
+The inverse derivative still uses Volume I. For Exercise 4.7.9 substitute
 −t² in the geometric series. Use the monomial integral of Theorem
 4.1.6(e) with degree 2n and coefficient (−1)ⁿ. Corollary 3.6.2
 gives the integral on any compact subinterval of (−1,1), and

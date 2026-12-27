@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter04.TrigonometricPeriod
-import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Exercise 4.7.8 (PDF 105). On the principal open interval cosine is
 positive. Differentiate the quotient, determine both infinite limits and
@@ -9,7 +8,7 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Filter Topology Tao.Analysis1.Chapter09
+open Set Filter Topology
 
 abbrev tangentInterval := Ioo (-(firstSineZero/2)) (firstSineZero/2)
 
@@ -73,22 +72,34 @@ theorem tangentBracket (y : ℝ) :
     right_nhdsWithin_Ioo_neBot tangentIntervalOrder
   haveI : NeBot (𝓝[tangentInterval] (-(firstSineZero/2))) :=
     left_nhdsWithin_Ioo_neBot tangentIntervalOrder
-  have hmem (x : ℝ) : ∀ᶠ a in 𝓝[tangentInterval] x, a ∈ tangentInterval := self_mem_nhdsWithin
-  obtain ⟨a,ha,hl⟩ := ((hmem _).and
+  have inside (x : ℝ) : ∀ᶠ a in 𝓝[tangentInterval] x, a ∈ tangentInterval := self_mem_nhdsWithin
+  obtain ⟨a, left, below⟩ := ((inside _).and
     (exercise_4_7_8_limits.2.eventually (eventually_lt_atBot y))).exists
-  obtain ⟨b,hb,hu⟩ := ((hmem _).and
+  obtain ⟨b, right, above⟩ := ((inside _).and
     (exercise_4_7_8_limits.1.eventually (eventually_gt_atTop y))).exists
-  exact ⟨a,ha,b,hb,(exercise_4_7_8_mono.lt_iff_lt ha hb).mp (hl.trans hu),hl,hu⟩
+  have ordered := (exercise_4_7_8_mono.lt_iff_lt left right).mp (below.trans above)
+  exact ⟨a, left, b, right, ordered, below, above⟩
 
 theorem tangentBracketInside {a b : ℝ} (ha : a ∈ tangentInterval) (hb : b ∈ tangentInterval) :
-    Icc a b ⊆ tangentInterval := fun _ h => ⟨ha.1.trans_le h.1,h.2.trans_lt hb.2⟩
+    Icc a b ⊆ tangentInterval := fun _ h => ⟨ha.1.trans_le h.1, h.2.trans_lt hb.2⟩
 
+/-- Restrict tangent to its domain before applying the intermediate
+value theorem of §2.4. Continuity at the two poles is never needed. -/
 theorem exercise_4_7_8_bij : BijOn tangent tangentInterval univ := by
-  refine ⟨fun _ _ => mem_univ _,exercise_4_7_8_mono.injOn,fun y _ => ?_⟩
-  obtain ⟨a,ha,b,hb,h,hl,hu⟩ := tangentBracket y
-  have hs := tangentBracketInside ha hb
-  obtain ⟨x,hx,he⟩ := theorem_9_7_1 h (tangentContinuous.mono hs) (.inl ⟨hl.le,hu.le⟩)
-  exact ⟨x,hs hx,he⟩
+  refine ⟨fun _ _ => mem_univ _, exercise_4_7_8_mono.injOn, fun y _ => ?_⟩
+  obtain ⟨a, left, b, right, ordered, below, above⟩ := tangentBracket y
+  have connected : Chapter02.ConnectedSubset Chapter01.RealDistance (Icc a b) := by
+    apply (Chapter02.theorem_2_4_5 (nonempty_Icc.mpr ordered.le)).1.mpr
+    exact fun _ first _ last _ _ between => ⟨first.1.trans between.1, between.2.trans last.2⟩
+  have inside := tangentBracketInside left right
+  have continuous := Chapter02.continuousBridge.mpr
+    (continuousOn_iff_continuous_restrict.mp (tangentContinuous.mono inside))
+  let start : Icc a b := ⟨a, left_mem_Icc.mpr ordered.le⟩
+  let finish : Icc a b := ⟨b, right_mem_Icc.mpr ordered.le⟩
+  have interval := (Chapter02.connectedUniv (Chapter01.distLaws (Icc a b))).mpr connected
+  obtain ⟨x, _, value⟩ := Chapter02.corollary_2_4_7 (Chapter01.distLaws _) continuous interval
+    (mem_univ start) (mem_univ finish) (y := y) (.inl ⟨below.le, above.le⟩)
+  exact ⟨x, inside x.property, value⟩
 
 abbrev PrincipalTangentBijection := exercise_4_7_8_bij
 
