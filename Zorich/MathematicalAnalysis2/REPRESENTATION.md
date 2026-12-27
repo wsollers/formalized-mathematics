@@ -2926,3 +2926,19 @@ Use the four-point quotient of PDF 100 with both vectors equal
 to the horizontal unit vector. Its numerator at the origin is
 2t|t|. The resulting one-sided limits disagree, which excludes
 a second differential by the necessary limit already proved.
+
+PDF 103:22–25. Evaluation on the coordinate vectors and symmetry
+give existence and equality of the mixed partials whenever the
+second differential exists. For the supplied counterexample set
+g(t) = t⁴ sin(1/t) for t ≠ 0 and g(0) = 0. The Lean expression uses
+the value zero of the reciprocal at zero, so all three formulas
+for g and its derivatives give zero there. Separate quadratic
+bounds on g and its first derivative justify the two derivatives
+at zero directly. Away from zero use the ordinary differentiation
+rules for powers, reciprocals, sine and cosine.
+
+Compose g with the linear map (x,y) ↦ x+y. By the chain rule
+the first differential is g′(x+y) times this linear map. It has
+a derivative since g′ does, and both mixed partials are g″(x+y).
+On the horizontal axis take the reciprocals of π/2 + 2πk. The
+values approach −1, contradicting continuity at zero.
