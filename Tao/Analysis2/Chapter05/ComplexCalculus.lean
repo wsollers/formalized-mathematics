@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.ComplexIntegration
+import Tao.Analysis2.Chapter05.ComplexPrimitive
 import Tao.Analysis1.Chapter11.Substitution
 
 /-! Remark 5.2.2 (PDF 110). Apply the Riemann integral rules of
@@ -16,20 +17,6 @@ variable {a b : ℝ} {f g F G : ℝ → ℂ} {u v : ℂ}
 def ComplexPrimitive (a b : ℝ) (f F : ℝ → ℂ) :=
   Antiderivative (Icc a b) (fun t => (f t).re) (fun t => (F t).re) ∧
   Antiderivative (Icc a b) (fun t => (f t).im) (fun t => (F t).im)
-
-theorem p110_l36_primitive (h : a < b) (hf : ComplexRI a b f u) (hc : ContinuousOn f (Icc a b)) :
-    ∃ P, ComplexPrimitive a b f P ∧ ∀ x ∈ Icc a b, complexIntegral a x f = P x := by
-  let P (x : ℝ) : ℂ :=
-    ⟨primitive a (fun t => (f t).re) x,primitive a (fun t => (f t).im) x⟩
-  refine ⟨P,⟨fun x hx => ?_,fun x hx => ?_⟩,fun x hx => ?_⟩
-  · exact (theorem_11_9_1 h hf.1).2 x hx
-      (Complex.continuous_re.continuousAt.comp_continuousWithinAt (hc x hx))
-  · exact (theorem_11_9_1 h hf.2).2 x hx
-      (Complex.continuous_im.continuousAt.comp_continuousWithinAt (hc x hx))
-  · exact complexIntegralValue ⟨hf.1.restrict boxCC (Icc_subset_Icc le_rfl hx.2),
-      hf.2.restrict boxCC (Icc_subset_Icc le_rfl hx.2)⟩
-
-abbrev ComplexPrimitiveByIntegration := @p110_l36_primitive
 
 theorem p110_l36_fundamental (h : a ≤ b) (hf : ComplexRI a b f u)
     (hd : ComplexPrimitive a b f F) : u = F b - F a :=

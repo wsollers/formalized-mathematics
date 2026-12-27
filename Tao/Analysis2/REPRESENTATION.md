@@ -1932,9 +1932,17 @@ primitive formula. Combining them gives 1 + (3/2)i.
 For a ≤ b and continuous integrands, the primitive formula on each
 component identifies this integral with the complex interval integral.
 The earlier `complexIntegral` used in the discontinuous examples
-agrees under these hypotheses. The existing endpoint and primitive
-forms of the fundamental theorem, integration by parts and both
-substitution orientations still use Volume I componentwise.
+agrees under these hypotheses.
+
+For the primitive in Remark 5.2.2, continuity on [a,b] alone suffices.
+Write each component of P(x) as the lower Darboux integral from a
+to x. For a ≤ x ≤ y ≤ b, cutting [a,y] at x shows that P(y) − P(x)
+has components equal to the areas on [x,y]. Comparison with the
+constant value at the point of differentiation gives the relative
+derivative by §3.7. When a < b, even the endpoints are accumulation
+points of the interval. Uniqueness identifies P(b) with the prescribed
+integral. The endpoint difference theorem, integration by parts
+and both substitution orientations still use Volume I componentwise.
 
 In Example 5.2.3 compute
 a primitive by dividing the conjugate exponential by its constant

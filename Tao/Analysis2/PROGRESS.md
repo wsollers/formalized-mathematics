@@ -701,6 +701,13 @@ example immediately following it (`p110_l28`) evaluates the
 integral of 1 + ix on [1,2] as 1 + (3/2)i by combining the
 constant area and the endpoint difference for x²/2.
 
+For the first fundamental theorem in Remark 5.2.2
+(`p110_l36_primitive`, PDF 110), the supplied proof integrates
+the two components from the left endpoint. Additivity at a cut
+and the increment estimate from §3.7 give the derivative within
+the interval, including both endpoints. The primitive also takes
+the given integral value at the right endpoint.
+
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
 are proved. The square wave and two spike constructions complete
