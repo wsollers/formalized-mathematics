@@ -113,4 +113,23 @@ theorem p237_l35 (x : X) (U : Set X) :
     exact Filter.mem_of_superset neighborhood inside
 abbrev NeighborhoodContainsOpen := @p237_l35 -- 237:35-36
 
+/-- Supplied illustration of Figure A.3. On the positive ray,
+radius x works at x. For any proposed uniform positive radius r,
+the ball around r / 2 contains zero. -/
+theorem p237_l41 :
+    IsOpen (Set.Ioi (0 : ℝ)) ∧
+    ¬∃ r : ℝ, 0 < r ∧ ∀ x ∈ Set.Ioi (0 : ℝ), Metric.ball x r ⊆ Set.Ioi 0 := by
+  constructor
+  · apply (OpenAndClosedCriteria _).1.mpr
+    intro x positive
+    refine ⟨x, positive, ?_⟩
+    rw [(SymmetricIntervals x x).1, sub_self]
+    exact fun _ member => member.1
+  · rintro ⟨radius, positive, uniform⟩
+    have inside : (0 : ℝ) ∈ Metric.ball (radius / 2) radius := by
+      rw [(SymmetricIntervals (radius / 2) radius).1]
+      exact ⟨sub_neg.mpr (half_lt_self positive), add_pos (half_pos positive) positive⟩
+    exact (lt_irrefl (0 : ℝ)) (uniform (radius / 2) (half_pos positive) inside)
+abbrev RadiiMayDependOnCenter := @p237_l41 -- 237:37-41
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

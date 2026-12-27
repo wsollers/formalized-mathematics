@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev p237_l41 := @p265_l07
-abbrev RadiiMayDependOnCenter := @p237_l41 -- 237:37-41
-
 abbrev p238_l03 := @p264_l45
 abbrev BoundaryAndDistanceCriteria := @p238_l03 -- 238:3-7
 
