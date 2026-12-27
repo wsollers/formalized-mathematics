@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5 and §10.6.1
-(printed pp. 1–87, PDF 18:1–104:28). The next passage begins at PDF 104:29.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2 through Theorem 2
+(printed pp. 1–88, PDF 18:1–105:44). The next passage begins at PDF 105:45.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -52,7 +52,8 @@ Unreviewed material is outside the current counts.
 | §10.5.4 Some remarks | 101–103 | 8 | 0 | 1 | 9 |
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
-| Cumulative | 18–104 | 868 | 24 | 43 | 935 |
+| §10.6.2 Methods of studying interior extrema through Theorem 2 | 104–105 | 2 | 0 | 1 | 3 |
+| Cumulative | 18–105 | 870 | 24 | 44 | 938 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1169,6 +1170,16 @@ of §10.6, including (10.70), by induction on the order.
 [TaylorPolynomial](Chapter10/TaylorPolynomial.lean) identify the
 derivative of the polynomial in h. [TaylorRemainderBound](Chapter10/TaylorRemainderBound.lean)
 estimates the resulting error on the segment from 0 to h.
+
+[InteriorExtrema](Chapter10/InteriorExtrema.lean) proves the
+necessary conditions and both signed sufficient conditions in
+§10.6.2, Theorem 2. [NonzeroDiagonal](Chapter10/NonzeroDiagonal.lean)
+supplies the argument detecting a nonzero symmetric form.
+[LeadingDifferential](Chapter10/LeadingDifferential.lean) and
+[ExtremumSign](Chapter10/ExtremumSign.lean) implement the Taylor
+expansion and its sign tests. The unsigned reading of
+`theorem_10_6_2` remains open. [CubicExtremumObstruction](Chapter10/CubicExtremumObstruction.lean)
+verifies a counterexample on the real line.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

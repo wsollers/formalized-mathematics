@@ -2978,3 +2978,32 @@ At every v = θh with 0 ≤ θ ≤ 1 this is at most ε‖h‖ⁿ for small h.
 Thus the closed-segment estimate (10.48) applies with a common
 finite bound, including the endpoints. It gives ε‖h‖ⁿ⁺¹ for the
 original remainder since that remainder vanishes at h = 0.
+
+PDF 104:35–105:44. Write k = n+1 with n ≥ 1. The hypotheses
+in `InteriorCriticalPoint` include an open neighborhood on which
+the derivatives through order n are continuous. The Taylor proof
+uses their existence near x and the kth differential at x.
+The lower derivatives vanish as operators. A nonzero symmetric
+differential has a nonzero value on some repeated vector. To
+supply this step, suppose the diagonal vanishes. Its derivative
+vanishes as well. The calculation from §10.5.5, Exercise 4 frees
+one slot with a nonzero scalar factor. Induction on the number
+of remaining slots shows that the original map vanishes.
+
+Taylor’s formula leaves the leading term and an error α(h)‖h‖ᵏ
+with α(h) tending to zero. At a minimum divide by tᵏ along each
+positive ray th and let t tend to zero. The form is nonnegative.
+Testing the opposite ray at a nonzero value forces even k.
+For sufficiency normalize h to a unit vector. A uniform positive
+lower bound there dominates the error for every small nonzero h.
+Apply the minimum argument to the negative function for maxima.
+
+The phrase about separation from zero on PDF 104:48–51 requires
+care. The proof uses the displayed signed inequalities. The
+correction verifies each and also proves sufficiency for absolute
+separation when the form is semidefinite. Under the unsigned
+reading alone, t ↦ t³ at zero meets the hypotheses but has no
+extremum. Exercise 4 applied to the product of three real numbers
+gives the third diagonal form 6h³, with absolute value six on
+the two-point sphere. The obstruction also checks vanishing
+and continuity of the lower derivatives.

@@ -287,3 +287,8 @@ import Zorich.MathematicalAnalysis2.Chapter10.TaylorShift
 import Zorich.MathematicalAnalysis2.Chapter10.TaylorPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.TaylorRemainderBound
 import Zorich.MathematicalAnalysis2.Chapter10.TaylorFormula
+import Zorich.MathematicalAnalysis2.Chapter10.NonzeroDiagonal
+import Zorich.MathematicalAnalysis2.Chapter10.LeadingDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.ExtremumSign
+import Zorich.MathematicalAnalysis2.Chapter10.InteriorExtrema
+import Zorich.MathematicalAnalysis2.Chapter10.CubicExtremumObstruction
