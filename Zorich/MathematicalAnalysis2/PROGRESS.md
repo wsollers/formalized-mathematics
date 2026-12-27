@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.75)
-(printed pp. 1–90, PDF 18:1–107:20). The next passage begins at PDF 107:21.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the derivative of (10.75)
+(printed pp. 1–90, PDF 18:1–107:22). The next passage begins at PDF 107:23.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -53,8 +53,8 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through (10.75) | 106–107 | 6 | 1 | 1 | 8 |
-| Cumulative | 18–107 | 880 | 25 | 46 | 951 |
+| §10.6.3 Some examples through the derivative of (10.75) | 106–107 | 7 | 1 | 1 | 9 |
+| Cumulative | 18–107 | 881 | 25 | 46 | 952 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1209,6 +1209,10 @@ and depends only on the curve and its derivative on the segment.
 the factorization of the functional in §10.6.3, Example 1.
 It also verifies why the literal product reading of (10.74)
 remains open and restores the separate arguments of (10.72).
+
+[IntegralFactor](Chapter10/IntegralFactor.lean) proves
+linearity, continuity and differentiability of the integration
+factor in §10.6.3, Example 1.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -3080,3 +3080,10 @@ Lagrangian L(x,u,v) = u. The constant curves zero and one
 have the same product f(x)f′(x) everywhere but distinct values
 of L. Thus no function of just x and this product could recover
 the required integrand.
+
+PDF 107:21–22. Package (10.75) as a continuous linear
+functional. The integral is linear by Example 3 of §10.2.
+Its norm b−a from Example 3′ is finite, so Proposition 1 of
+that section gives continuity. Example 2 of §10.3 identifies
+the differential at every g with this same operator, including
+when a = b.
