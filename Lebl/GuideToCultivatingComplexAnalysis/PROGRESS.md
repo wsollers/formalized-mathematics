@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 84 | 203 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 85 | 202 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1823 | 454 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1824 | 453 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -799,6 +799,12 @@ real-ball formula directly. With radius `r > 0`, take `−(r/2)`
 in the ball about zero. At one, take `1 − min(r,1)/2`. Capping
 the step before halving keeps the second point above zero even
 when the radius is large.
+
+Proposition A.2.6 follows the proof on p. 238. At a point of a
+finite intersection, choose one positive radius per set and use
+the smallest. With no sets to intersect, any positive radius
+works. For a point in an arbitrary union, take the ball supplied by
+one member of the family that contains the point.
 
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev proposition_A_2_6 := @proposition_7_2_6
-abbrev LawsOfOpenSets := @proposition_A_2_6 -- 238:14-36
-
 abbrev p238_l37 := @example_7_2_7
 abbrev IntersectionLosesOpenness := @p238_l37 -- 238:37-39
 

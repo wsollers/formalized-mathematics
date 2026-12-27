@@ -1,4 +1,5 @@
 import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Data.Finset.Max
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -239,5 +240,41 @@ theorem p238_l10 {r : ℝ} (positive : 0 < r) :
     exact ⟨1 - step, ⟨sub_lt_sub_left within _, belowOne.trans (lt_add_of_pos_right _ positive)⟩,
       aboveZero.le, belowOne⟩
 abbrev BothHalfSegmentEndpointsObstruct := @p238_l10 -- 238:10-13
+
+/-- Proposition A.2.6. At a point in a finite intersection use
+the least of the radii for the individual sets. The empty family
+has the whole space as its intersection. For a union, use the
+radius supplied by any one set containing the point. -/
+theorem proposition_A_2_6 {ι κ : Type*} [Finite ι] (U : ι → Set X) (V : κ → Set X)
+    (openU : ∀ i, IsOpen (U i)) (openV : ∀ j, IsOpen (V j)) :
+    IsOpen (∅ : Set X) ∧ IsOpen (Set.univ : Set X) ∧
+      IsOpen (⋂ i, U i) ∧ IsOpen (⋃ j, V j) := by
+  refine ⟨isOpen_empty, isOpen_univ, ?_, ?_⟩
+  · apply (OpenAndClosedCriteria _).1.mpr
+    intro x member
+    by_cases nonempty : Nonempty ι
+    · letI := Fintype.ofFinite ι
+      have balls (i : ι) := (OpenAndClosedCriteria (U i)).1.mp (openU i) x
+        (Set.mem_iInter.mp member i)
+      let radius (i : ι) := Classical.choose (balls i)
+      have fits (i : ι) : 0 < radius i ∧ Metric.ball x (radius i) ⊆ U i :=
+        Classical.choose_spec (balls i)
+      obtain ⟨first⟩ := nonempty
+      obtain ⟨least, _, minimal⟩ := Finset.exists_min_image Finset.univ radius
+        ⟨first, Finset.mem_univ _⟩
+      refine ⟨radius least, (fits least).1, ?_⟩
+      intro y near
+      apply Set.mem_iInter.mpr
+      intro i
+      exact (fits i).2 (Metric.ball_subset_ball (minimal i (Finset.mem_univ _)) near)
+    · refine ⟨1, zero_lt_one, ?_⟩
+      intro y _
+      exact Set.mem_iInter.mpr fun i => (nonempty ⟨i⟩).elim
+  · apply (OpenAndClosedCriteria _).1.mpr
+    intro x member
+    obtain ⟨j, belongs⟩ := Set.mem_iUnion.mp member
+    obtain ⟨radius, positive, inside⟩ := (OpenAndClosedCriteria _).1.mp (openV j) x belongs
+    exact ⟨radius, positive, inside.trans (Set.subset_iUnion V j)⟩
+abbrev LawsOfOpenSets := @proposition_A_2_6 -- 238:14-36
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
