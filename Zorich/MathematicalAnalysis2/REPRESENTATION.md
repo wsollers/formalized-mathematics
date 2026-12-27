@@ -3211,3 +3211,16 @@ Use a < b as in the integral norm on C[a,b] in §10.1.
 The interval must be nondegenerate. If a = b is allowed,
 the constant function one has zero integral against every
 test function, as verified in `singletonVariationTests`.
+
+PDF 108:29–36. On a nondegenerate segment use the C² hypotheses
+of (10.79) and the fixed endpoint extremum of Example 1. The
+difference ∂₂L − D, where D is the derivative along the trajectory
+of ∂₃L, is continuous. Its integral against each C² variation
+vanishing at both endpoints is zero by stationarity and (10.79).
+Apply Problem 3(a) on PDF 112 as directed. This gives (10.80)
+throughout the closed segment. Uniqueness of the derivative
+within the segment identifies D even at the endpoints.
+
+The intermediate result uses stationarity only on C² variations.
+Example 1 gives it on all C¹ variations. The restriction to C²
+curves in Problem 3(b) is a separate source claim.
