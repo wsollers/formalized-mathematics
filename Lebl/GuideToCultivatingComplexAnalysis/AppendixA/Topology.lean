@@ -8,12 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev proposition_A_2_7 := @proposition_7_2_8
-abbrev LawsOfClosedSets := @proposition_A_2_7 -- 238:40-49
-
-abbrev exercise_A_2_1 := @exercise_7_2_1
-abbrev ComplementaryOperations := @exercise_A_2_1 -- 239:3-4
-
 abbrev proposition_A_2_8 := @proposition_7_2_9
 abbrev BallMarginAndClosedBall := @proposition_A_2_8 -- 239:7-21
 

@@ -313,4 +313,31 @@ theorem p238_l37 :
     exact (half_pos positive).ne' (Set.mem_singleton_iff.mp (inside member))
 abbrev IntersectionLosesOpenness := @p238_l37 -- 238:37-39
 
+/-- Proposition A.2.7. Lebl leaves the proof as Exercise A.2.1.
+Apply Proposition A.2.6 to the complements and use De Morgan's
+identities to pass back to the original families. -/
+theorem proposition_A_2_7 {ι κ : Type*} [Finite ι] (U : ι → Set X) (V : κ → Set X)
+    (closedU : ∀ i, IsClosed (U i)) (closedV : ∀ j, IsClosed (V j)) :
+    IsClosed (∅ : Set X) ∧ IsClosed (Set.univ : Set X) ∧
+      IsClosed (⋂ j, V j) ∧ IsClosed (⋃ i, U i) := by
+  obtain ⟨emptyOpen, wholeOpen, intersectionOpen, unionOpen⟩ :=
+    proposition_A_2_6 (fun i => (U i)ᶜ) (fun j => (V j)ᶜ)
+      (fun i => (OpenAndClosedCriteria _).2.mp (closedU i))
+      (fun j => (OpenAndClosedCriteria _).2.mp (closedV j))
+  refine ⟨(OpenAndClosedCriteria _).2.mpr ?_, (OpenAndClosedCriteria _).2.mpr ?_,
+    (OpenAndClosedCriteria _).2.mpr ?_, (OpenAndClosedCriteria _).2.mpr ?_⟩
+  · rw [Set.compl_empty]
+    exact wholeOpen
+  · rw [Set.compl_univ]
+    exact emptyOpen
+  · rw [Set.compl_iInter]
+    exact unionOpen
+  · rw [Set.compl_iUnion]
+    exact intersectionOpen
+abbrev LawsOfClosedSets := @proposition_A_2_7 -- 238:40-49
+
+/-- Exercise A.2.1 asks for the proof of Proposition A.2.7 above. -/
+abbrev exercise_A_2_1 := @proposition_A_2_7
+abbrev ComplementaryOperations := @exercise_A_2_1 -- 239:3-4
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
