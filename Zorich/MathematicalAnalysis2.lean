@@ -300,3 +300,6 @@ import Zorich.MathematicalAnalysis2.Chapter10.DifferentiableCurves
 import Zorich.MathematicalAnalysis2.Chapter10.VariationalFunctional
 import Zorich.MathematicalAnalysis2.Chapter10.VariationalFactors
 import Zorich.MathematicalAnalysis2.Chapter10.IntegralFactor
+import Zorich.MathematicalAnalysis2.Chapter10.LagrangianGradient
+import Zorich.MathematicalAnalysis2.Chapter10.LagrangianRemainder
+import Zorich.MathematicalAnalysis2.Chapter10.WrongIncrementSegment

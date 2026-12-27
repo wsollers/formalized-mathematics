@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the derivative of (10.75)
-(printed pp. 1–90, PDF 18:1–107:22). The next passage begins at PDF 107:23.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the estimate (10.77), with (10.76) pending
+(printed pp. 1–90, PDF 18:1–107:22 and 107:30–49). The next proof starts at PDF 107:23 and resumes at PDF 107:50.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -53,8 +53,8 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through the derivative of (10.75) | 106–107 | 7 | 1 | 1 | 9 |
-| Cumulative | 18–107 | 881 | 25 | 46 | 952 |
+| §10.6.3 Some examples through the estimate (10.77), with (10.76) pending | 106–107 | 9 | 1 | 2 | 12 |
+| Cumulative | 18–107 | 883 | 25 | 47 | 955 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1213,6 +1213,13 @@ remains open and restores the separate arguments of (10.72).
 [IntegralFactor](Chapter10/IntegralFactor.lean) proves
 linearity, continuity and differentiability of the integration
 factor in §10.6.3, Example 1.
+
+[LagrangianGradient](Chapter10/LagrangianGradient.lean)
+and [LagrangianRemainder](Chapter10/LagrangianRemainder.lean)
+prove the two bounds required for (10.76) in §10.6.3, Example 1.
+[WrongIncrementSegment](Chapter10/WrongIncrementSegment.lean)
+refutes the final maximum as printed in (10.77). The correction
+keeps the same increment segment in both bounds.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

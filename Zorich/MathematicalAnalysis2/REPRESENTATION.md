@@ -3087,3 +3087,24 @@ Its norm b−a from Example 3′ is finite, so Proposition 1 of
 that section gives continuity. Example 2 of §10.3 identifies
 the differential at every g with this same operator, including
 when a = b.
+
+PDF 107:30–49. The numerical partial derivatives are continuous
+by §10.4. Use (10.45) to express the linear part as a sum of three
+products. The Euclidean norm of the gradient difference bounds
+the operator norm by Cauchy–Schwarz. The corollary to the
+mean-value theorem therefore gives the first estimate. The
+supremum uses extended nonnegative reals as in §10.4. The second
+estimate supplies a finite upper bound.
+
+Each of the three partial changes attains its maximum on [0,1].
+Take the largest of the three maxima. In three dimensions the
+Euclidean norm of a vector is at most √3 times the largest
+absolute coordinate. Apply this once to the gradient difference
+and once to the increment, giving the factor 3. The norm of the
+underlying coordinate function in Lean is the maximum norm.
+
+The last line of (10.77) prints u+θu. The preceding lines
+and the later application both require u+θΔ. For the square of
+the first coordinate at u = 0, taking Δ to be the first unit
+vector gives remainder one, while the printed segment never
+leaves the origin. The verified correction uses u+θΔ throughout.
