@@ -687,8 +687,16 @@ Definition 5.2.1 (`definition_5_2_1`, PDF 110) now uses the
 space of continuous unit-periodic functions and §3.6 Darboux
 integrals. The supplied comparison `periodicInnerExtension`
 identifies the general formula used later for the square wave
-with this inner product on the stated space. The opening of §5.2
-through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
+with this inner product on the stated space.
+
+Remark 5.2.2 (`remark_5_2_2`, PDF 110) uses the two closed-interval
+Darboux area relations from §3.6. The supplied proofs establish the
+existence criterion and uniqueness componentwise, including the
+empty interval. For continuous functions on ordered intervals,
+`complexIntegralAgreement` checks agreement with the earlier
+integral still used by later examples.
+
+The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
 are proved. The square wave and two spike constructions complete
 Exercises 5.2.5–6 and Remarks 5.2.9–10. All three exercises

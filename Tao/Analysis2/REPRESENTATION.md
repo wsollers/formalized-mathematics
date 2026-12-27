@@ -1912,14 +1912,20 @@ the pair with the complex interval integral. The comparison
 `periodicInnerExtension` shows that `PeriodicInner`, the general
 formula used for discontinuous examples, agrees on this space.
 
-For the extension, use two Riemann integral relations from Volume I,
-one for each component. Uniqueness determines a complex number when both exist.
-The total function chooses zero off this domain. Theorems giving
-its value require an integral witness or a continuity hypothesis.
-The endpoint and primitive forms of the fundamental theorem,
-integration by parts and both substitution orientations follow
-componentwise from Volume I. For a continuous integrand the interval
-integral agrees with this definition by the real primitive formula.
+Remark 5.2.2 gives `ComplexArea` by applying `ClosedIntervalArea`
+from §3.6 separately to the real and imaginary parts. An integral
+exists precisely when both parts are integrable. Uniqueness of their
+Darboux areas determines the complex number. For b < a, [a,b] is
+empty and the integral is zero. The default value zero in
+`complexDarbouxIntegral` outside the domain gives no evidence of
+integrability.
+
+For a ≤ b and continuous integrands, the primitive formula on each
+component identifies this integral with the complex interval integral.
+The earlier `complexIntegral` used in the discontinuous examples
+agrees under these hypotheses. The existing endpoint and primitive
+forms of the fundamental theorem, integration by parts and both
+substitution orientations still use Volume I componentwise.
 
 In Example 5.2.3 compute
 a primitive by dividing the conjugate exponential by its constant

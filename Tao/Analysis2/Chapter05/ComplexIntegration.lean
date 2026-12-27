@@ -1,12 +1,11 @@
-import Tao.Analysis2.Chapter05.ContinuousPeriodicInner
+import Tao.Analysis2.Chapter05.ComplexArea
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-/-! Remark 5.2.2 (PDF 110). Integrate the real
-and imaginary parts with the Riemann integral of Volume I. For a
-continuous integrand compare each answer with the interval integral
-by exhibiting its primitive and applying the fundamental theorem. -/
+/-! Comparison with the earlier Riemann integral used by the remaining
+applications of Remark 5.2.2 (PDF 110). On a continuous integrand,
+both formulations evaluate the same primitive in each component. -/
 
 namespace Tao.Analysis2.Chapter05
 
@@ -17,10 +16,8 @@ open scoped Classical ComplexConjugate
 
 variable {a b : ℝ} {f g : ℝ → ℂ}
 
-def remark_5_2_2 (a b : ℝ) (f : ℝ → ℂ) (z : ℂ) :=
+def ComplexRI (a b : ℝ) (f : ℝ → ℂ) (z : ℂ) :=
   RI (Icc a b) (fun x => (f x).re) z.re ∧ RI (Icc a b) (fun x => (f x).im) z.im
-
-abbrev ComplexRI := remark_5_2_2
 
 def complexIntegral (a b : ℝ) (f : ℝ → ℂ) : ℂ :=
   if h : ∃ z, ComplexRI a b f z then h.choose else 0
@@ -34,7 +31,7 @@ theorem p110_l21 {s t : ℝ} (hr : RI (Icc a b) (fun x => (f x).re) s)
     (hi : RI (Icc a b) (fun x => (f x).im) t) :
     complexIntegral a b f = (s:ℂ) + Complex.I * t := by
   apply complexIntegralValue
-  simpa [ComplexRI,remark_5_2_2] using And.intro hr hi
+  simpa [ComplexRI] using And.intro hr hi
 
 abbrev IntegralOfTwoComponents := @p110_l21
 
@@ -59,6 +56,11 @@ theorem continuousComplexIntegral (h : a ≤ b) (hf : Continuous f) :
 theorem complexIntegralBridge (h : a ≤ b) (hf : Continuous f) :
     complexIntegral a b f = ∫ t in a..b, f t :=
   complexIntegralValue (continuousComplexIntegral h hf)
+
+theorem complexIntegralAgreement (ordered : a ≤ b) (continuous : Continuous f) :
+    complexIntegral a b f = complexDarbouxIntegral a b f :=
+  (complexIntegralBridge ordered continuous).trans
+    (continuousComplexArea ordered continuous).value.symm
 
 /-- The extension used for discontinuous examples, including the square wave.
 On the space of Definition 5.2.1 it agrees with the two Darboux integrals. -/

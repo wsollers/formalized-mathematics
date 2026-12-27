@@ -57,7 +57,7 @@ theorem squareWaveEnergy : PeriodicNorm squareWave ^ 2 = 1/2 := by
   have h₀ : RI (Icc 0 (1/2)) (fun _ => 0) 0 := by
     simpa using RIcc (show (0:ℝ) ≤ 1/2 by norm_num) 0
   have h : ComplexRI 0 1 (fun t => squareWave t * conj (squareWave t)) (↑(1/2:ℝ)) := by
-    unfold ComplexRI remark_5_2_2
+    unfold ComplexRI
     rw [ofReal_re,ofReal_im]
     refine ⟨squareWaveMask h₁ ?_ ?_,squareWaveMask h₀ ?_ ?_⟩
     · intro t ht

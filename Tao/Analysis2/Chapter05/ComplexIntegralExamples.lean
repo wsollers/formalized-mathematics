@@ -26,7 +26,7 @@ theorem p110_l28 :
     norm_num at hh
     exact hh
   apply complexIntegralValue
-  simpa [ComplexRI,remark_5_2_2] using And.intro h₁ h₂
+  simpa [ComplexRI] using And.intro h₁ h₂
 
 abbrev ComplexAffineIntegral := p110_l28
 
