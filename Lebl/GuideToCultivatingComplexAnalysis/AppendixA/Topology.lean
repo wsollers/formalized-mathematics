@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev example_A_2_2 := @example_7_2_2
-abbrev SymmetricIntervals := @example_A_2_2 -- 237:16-19
-
 abbrev example_A_2_3 := @example_7_2_3
 abbrev HalfBallAtEndpoint := @example_A_2_3 -- 237:20-27
 
