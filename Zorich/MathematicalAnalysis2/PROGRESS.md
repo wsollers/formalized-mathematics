@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.76) and (10.77)
-(printed pp. 1–91, PDF 18:1–108:3). The next passage begins at PDF 108:4.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.78)
+(printed pp. 1–91, PDF 18:1–108:11). The next passage begins at PDF 108:12.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -53,8 +53,8 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through (10.76) and (10.77) | 106–108 | 11 | 1 | 3 | 15 |
-| Cumulative | 18–108 | 885 | 25 | 48 | 958 |
+| §10.6.3 Some examples through (10.78) | 106–108 | 13 | 1 | 4 | 18 |
+| Cumulative | 18–108 | 887 | 25 | 49 | 961 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1228,6 +1228,11 @@ and [IntegrandDerivative](Chapter10/IntegrandDerivative.lean)
 prove the uniform error estimate and the differential formula.
 [VelocityLoss](Chapter10/VelocityLoss.lean) refutes the product
 reading of the arguments in the third partial.
+
+[FunctionalVariation](Chapter10/FunctionalVariation.lean)
+derives (10.78) from (10.76) and the chain rule.
+[MisgroupedVariation](Chapter10/MisgroupedVariation.lean)
+uses constant paths to test the printed arguments and grouping.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

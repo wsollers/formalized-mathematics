@@ -53,7 +53,7 @@ private theorem positionSmooth : definition_10_4_1 ℝ univ positionProjection.v
       (differentialAt_spec existsDerivative)).trans value
   exact ⟨d, by rw [constant]; exact continuous_const⟩
 
-private def constantPath (c : ℝ) : differentiableCurves 0 1 := by
+def constantPath (c : ℝ) : differentiableCurves 0 1 := by
   refine ⟨(ContinuousMap.const _ c, 0), fun x => ?_⟩
   exact (hasDerivWithinAt_const x.val (Icc (0 : ℝ) 1) c).congr_of_mem
     (fun t member => curveIntegrandAt _ member) x.property

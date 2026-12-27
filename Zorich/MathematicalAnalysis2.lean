@@ -307,3 +307,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.TrajectoryVariation
 import Zorich.MathematicalAnalysis2.Chapter10.UniformPartialChange
 import Zorich.MathematicalAnalysis2.Chapter10.IntegrandDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.VelocityLoss
+import Zorich.MathematicalAnalysis2.Chapter10.FunctionalVariation
+import Zorich.MathematicalAnalysis2.Chapter10.MisgroupedVariation

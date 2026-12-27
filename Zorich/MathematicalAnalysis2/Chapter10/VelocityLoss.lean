@@ -4,17 +4,17 @@ namespace Zorich.MathematicalAnalysis2.Chapter10
 noncomputable section
 open Set
 
--- PDF 107:26 and 61. For L(x,u,v) = v² the third numerical
--- partial is 2v. Holding the other two arguments fixed leaves
--- the ordinary derivative of the square function.
-private theorem velocitySquarePartial (z : LagrangianPoint) :
-    lagrangianPartial (coordinateSquare 2) z 2 = 2 * z 2 := by
-  have slice : definition_10_3_3 (coordinateSquare 2) z 2 = fun t : ℝ => t ^ 2 := by
+-- PDF 107:26, 61 and 108:7–9. For L(z) = (z i)², holding
+-- the other two arguments fixed leaves the ordinary derivative
+-- of the square function.
+theorem coordinateSquarePartial (i : Fin 3) (z : LagrangianPoint) :
+    lagrangianPartial (coordinateSquare i) z i = 2 * z i := by
+  have slice : definition_10_3_3 (coordinateSquare i) z i = fun t : ℝ => t ^ 2 := by
     funext t
     rw [formula_10_44]
-    change (Function.update z.ofLp 2 t 2) ^ 2 = t ^ 2
+    change (Function.update z.ofLp i t i) ^ 2 = t ^ 2
     rw [Function.update_self]
-  rw [lagrangianPartial, slice, (hasDerivAt_pow 2 (z 2)).deriv]
+  rw [lagrangianPartial, slice, (hasDerivAt_pow 2 (z i)).deriv]
   norm_num
 
 private def straightPath (c : ℝ) : differentiableCurves 0 1 := by
@@ -35,7 +35,7 @@ theorem formula_10_76_obstruction :
   let x : Icc (0 : ℝ) 1 := ⟨0, left_mem_Icc.mpr zero_le_one⟩
   have test (c : ℝ) : 2 * c = G 0 0 := by
     have value := factors (straightPath c) x
-    rw [velocitySquarePartial, trajectory, curveIntegrandAt _ x.property,
+    rw [coordinateSquarePartial, trajectory, curveIntegrandAt _ x.property,
       curveIntegrandAt _ x.property] at value
     change 2 * c = G 0 (c * 0 * c) at value
     simpa using value

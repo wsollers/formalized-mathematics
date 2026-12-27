@@ -3130,3 +3130,17 @@ this compact ball makes every partial change less than ε/3 on
 every segment. Apply (10.77) with the corrected increment and
 take the uniform norm to bound the remainder by ε times the
 C¹ norm of h. This proves differentiability by the definition.
+
+PDF 108:4–11. Use the factorization on PDF 107 and apply the
+chain rule of §10.3. The differential of integration at any
+integrand is integration itself. Inserting (10.76) gives the
+integral of the sum ∂₂L h + ∂₃L h′. Both coefficients are
+evaluated at (x,f(x),f′(x)).
+
+The scan omits the comma between position and velocity in the
+second partial and closes the sum before the factor h′.
+Test both readings with L(x,u,v) = u². For f constant at c,
+the product f(x)f′(x) is zero for every c while ∂₂L is 2c.
+Taking f and h constant at one on [0,1] gives a first variation
+of two. Any integrand with h′ as a factor of the entire sum
+would give zero.
