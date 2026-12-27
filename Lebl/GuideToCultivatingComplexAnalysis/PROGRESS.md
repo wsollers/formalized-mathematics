@@ -765,6 +765,12 @@ containing the point. The proof `openAroundPoint_iff` verifies
 that this means membership in the neighborhood filter together
 with openness, using Definition A.2.4 to obtain a ball.
 
+For the general neighborhoods of p. 237, lines 35–36, the
+interior supplies a contained open neighborhood. This use of
+interior anticipates Definition A.2.22. In the other direction
+the neighborhood filter contains every superset of one of its
+members. Lebl normally uses the open-neighborhood convention.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The

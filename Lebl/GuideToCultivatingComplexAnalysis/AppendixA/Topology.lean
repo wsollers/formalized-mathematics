@@ -8,10 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-theorem p237_l35 (x : X) (U : Set X) :
-    U ∈ 𝓝 x ↔ ∃ V ⊆ U, p264_l43 x V := mem_nhds_iff
-abbrev NeighborhoodContainsOpen := @p237_l35 -- 237:35-36
-
 abbrev p237_l41 := @p265_l07
 abbrev RadiiMayDependOnCenter := @p237_l41 -- 237:37-41
 

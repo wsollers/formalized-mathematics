@@ -98,4 +98,19 @@ theorem openAroundPoint_iff (x : X) (V : Set X) :
   · rintro ⟨openSet, neighborhood⟩
     exact ⟨openSet, mem_of_mem_nhds neighborhood⟩
 
+open scoped Topology in
+/-- General neighborhoods on p. 237, lines 35–36. The interior of
+a neighborhood supplies a contained open neighborhood. Conversely,
+membership in the neighborhood filter passes to supersets. -/
+theorem p237_l35 (x : X) (U : Set X) :
+    U ∈ 𝓝 x ↔ ∃ V ⊆ U, OpenAroundPoint x V := by
+  constructor
+  · intro neighborhood
+    exact ⟨interior U, interior_subset, isOpen_interior,
+      mem_interior_iff_mem_nhds.mpr neighborhood⟩
+  · rintro ⟨V, inside, openNeighborhood⟩
+    have neighborhood := ((openAroundPoint_iff x V).mp openNeighborhood).2
+    exact Filter.mem_of_superset neighborhood inside
+abbrev NeighborhoodContainsOpen := @p237_l35 -- 237:35-36
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
