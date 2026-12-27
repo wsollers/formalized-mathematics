@@ -1779,8 +1779,12 @@ is positive. The quotient rule gives numerator −sin² x − cos² x = −1
 for its derivative. The denominator sin² x is positive and at most
 one, so cot′(x) ≤ −1.
 
-The proof of a positive sine zero integrates the cotangent derivative
-bound. The infimum construction of π, Euler’s identity, periodicity and
+On [x,x+s] for x,s > 0 the nonvanishing of sine makes this derivative
+continuous. The fundamental theorem for Riemann areas gives the
+integral of cot′ as cot(x+s)−cot(x). Monotonicity bounds it by the
+integral of the constant −1, namely −s. Hence cot(x+s) ≤ cot(x)−s.
+
+The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s
 real π. The identity also distinguishes the two arguments needed for
 the noninjectivity remark in §4.6.

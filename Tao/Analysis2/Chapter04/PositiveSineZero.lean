@@ -9,22 +9,6 @@ namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter11
-
-theorem p103_l43 (hn : ∀ t : ℝ, 0 < t → Real.sin t ≠ 0)
-    {x s : ℝ} (hx : 0 < x) (hs : 0 < s) :
-    cotangent (x+s) ≤ cotangent x - s := by
-  have h : x ≤ x+s := by linarith
-  have hu (t : ℝ) (ht : t ∈ Icc x (x+s)) := hn t (hx.trans_le ht.1)
-  have hc : ContinuousOn (fun t => -1 / Real.sin t ^ 2) (Icc x (x+s)) :=
-    continuousOn_const.div (p103_l16.1.continuousOn.pow 2) (fun t ht => pow_ne_zero _ (hu t ht))
-  have hI := primitiveIntegral h hc (fun t ht => (p103_l41 (hu t ht)).1)
-  have hJ : RI (Icc x (x+s)) (fun _ => -1) (-(x+s) - -x) :=
-    primitiveIntegral (F := fun t => -t) h continuousOn_const (fun t _ => (hasDerivAt_id' t).neg)
-  linarith [hI.mono hJ (fun t ht => (p103_l41 (hu t ht)).2)]
-
-abbrev IntegratedCotangentBound := @p103_l43
-
 theorem lemma_4_7_3 : ∃ x : ℝ, 0 < x ∧ Real.sin x = 0 := by
   by_contra! hn
   have hp (x : ℝ) (hx : 0 < x) : 0 < cotangent x :=
