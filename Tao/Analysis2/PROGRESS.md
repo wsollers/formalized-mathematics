@@ -623,6 +623,10 @@ strict increase and hence positivity immediately to the right.
 To extend positivity up to any x with no sine zero in (0,x],
 `p103_l37` now applies the intermediate value theorem of §2.4
 between a sufficiently small positive argument and x.
+For the cotangent estimate (`p103_l41`), the quotient rule and
+unit circle identity now yield an explicit numerator of −1 and
+a denominator in (0,1]. Under the contradiction hypothesis,
+both numerator and denominator of cotangent itself are positive.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The

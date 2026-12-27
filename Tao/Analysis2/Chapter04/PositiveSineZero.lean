@@ -1,6 +1,5 @@
-import Tao.Analysis2.Chapter04.SineNearZero
+import Tao.Analysis2.Chapter04.CotangentBound
 import Tao.Analysis2.Chapter04.ExponentialSeries
-import Mathlib.Analysis.Calculus.Deriv.Inv
 
 /-! Lemma 4.7.3 (PDF 103). In the absence of a positive sine zero
 both functions would stay positive. Integrate the cotangent derivative
@@ -11,20 +10,6 @@ namespace Tao.Analysis2.Chapter04
 noncomputable section
 
 open Set Filter Topology Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter11
-
-def cotangent (x : ℝ) := Real.cos x / Real.sin x
-
-theorem p103_l41 {x : ℝ} (hn : Real.sin x ≠ 0) :
-    HasDerivAt cotangent (-1 / Real.sin x ^ 2) x ∧ -1 / Real.sin x ^ 2 ≤ -1 := by
-  have h := (theorem_4_7_2_a x).1
-  constructor
-  · apply ((theorem_4_7_2_b x).2.fun_div (theorem_4_7_2_b x).1 hn).congr_deriv
-    congr 1
-    linarith
-  · rw [div_le_iff₀ (sq_pos_of_ne_zero hn)]
-    nlinarith [sq_nonneg (Real.cos x)]
-
-abbrev CotangentDerivativeBound := @p103_l41
 
 theorem p103_l43 (hn : ∀ t : ℝ, 0 < t → Real.sin t ≠ 0)
     {x s : ℝ} (hx : 0 < x) (hs : 0 < s) :

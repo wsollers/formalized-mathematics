@@ -1773,6 +1773,12 @@ would give a zero in [y,x] by the intermediate value theorem.
 Thus sin(x) > 0. This argument also applies below the first
 positive sine zero once its existence has been established.
 
+Under the contradiction hypothesis both sine and cosine are positive
+on the positive half-line, so their quotient cot x = cos x / sin x
+is positive. The quotient rule gives numerator −sin² x − cos² x = −1
+for its derivative. The denominator sin² x is positive and at most
+one, so cot′(x) ≤ −1.
+
 The proof of a positive sine zero integrates the cotangent derivative
 bound. The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s
