@@ -707,6 +707,11 @@ the two components from the left endpoint. Additivity at a cut
 and the increment estimate from §3.7 give the derivative within
 the interval, including both endpoints. The primitive also takes
 the given integral value at the right endpoint.
+The second fundamental theorem (`p110_l36_fundamental`, PDF 110)
+uses only Riemann integrability of the derivative. A mean value
+comparison on each cell traps the endpoint difference between
+the lower and upper sums, first for the real part and then for
+the imaginary part.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

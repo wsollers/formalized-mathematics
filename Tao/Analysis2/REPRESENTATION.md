@@ -1941,8 +1941,20 @@ has components equal to the areas on [x,y]. Comparison with the
 constant value at the point of differentiation gives the relative
 derivative by §3.7. When a < b, even the endpoints are accumulation
 points of the interval. Uniqueness identifies P(b) with the prescribed
-integral. The endpoint difference theorem, integration by parts
-and both substitution orientations still use Volume I componentwise.
+integral.
+
+For the reverse direction, a Riemann-integrable derivative can be
+discontinuous. On each proper cell choose a point where the
+derivative equals the slope of the primitive. The area of any
+lower step function on this cell is at most the increment, and
+an upper step gives the reverse bound. Singleton cells have area
+and increment zero. When neighboring cells are joined, the endpoint
+differences telescope. Taking the supremum of the lower sums and
+infimum of the upper sums gives the component formula, and the
+two formulas give the complex endpoint difference.
+
+Integration by parts and both substitution orientations still
+use Volume I componentwise.
 
 In Example 5.2.3 compute
 a primitive by dividing the conjugate exponential by its constant

@@ -18,12 +18,6 @@ def ComplexPrimitive (a b : ℝ) (f F : ℝ → ℂ) :=
   Antiderivative (Icc a b) (fun t => (f t).re) (fun t => (F t).re) ∧
   Antiderivative (Icc a b) (fun t => (f t).im) (fun t => (F t).im)
 
-theorem p110_l36_fundamental (h : a ≤ b) (hf : ComplexRI a b f u)
-    (hd : ComplexPrimitive a b f F) : u = F b - F a :=
-  Complex.ext (endDifference h hf.1 hd.1) (endDifference h hf.2 hd.2)
-
-abbrev ComplexFundamentalTheorem := @p110_l36_fundamental
-
 private theorem changeIntegralValue {f : ℝ → ℝ} {x y : ℝ}
     (h : RI (Icc a b) f x) (he : x = y) : RI (Icc a b) f y := he ▸ h
 
