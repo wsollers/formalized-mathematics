@@ -310,3 +310,8 @@ import Zorich.MathematicalAnalysis2.Chapter10.VelocityLoss
 import Zorich.MathematicalAnalysis2.Chapter10.FunctionalVariation
 import Zorich.MathematicalAnalysis2.Chapter10.MisgroupedVariation
 import Zorich.MathematicalAnalysis2.Chapter10.FixedEndpointVariations
+import Zorich.MathematicalAnalysis2.Chapter10.VelocityPartial
+import Zorich.MathematicalAnalysis2.Chapter10.VelocityAlongTrajectory
+import Zorich.MathematicalAnalysis2.Chapter10.VariationByParts
+import Zorich.MathematicalAnalysis2.Chapter10.ParabolicVariations
+import Zorich.MathematicalAnalysis2.Chapter10.VelocityDerivativeLoss

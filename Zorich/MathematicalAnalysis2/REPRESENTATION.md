@@ -3155,3 +3155,26 @@ gives h(a) = h(b) = 0, and the same calculation proves sufficiency.
 Use the identification on PDF 81 to read an attached tangent vector
 as such a displacement. The argument also holds when a = b at any
 admissible base curve, which then requires A = B.
+
+PDF 108:17–25. Use the criterion for C² on PDF 102 for the
+Lagrangian. Evaluation at the third coordinate vector is continuous
+and linear, so the first differential of L applied to that vector
+gives a C¹ function G = ∂₃L. On a closed interval, take f in C² to
+mean that its continuous derivative belongs to C¹, with the same
+convention for endpoint derivatives as in (10.71).
+
+The trajectory has derivative (1,f′,f″). Composing G with the
+trajectory gives a continuous derivative D by the chain rule.
+Recording D by its within-interval derivative property avoids
+differentiating an arbitrary extension at the endpoints. Apply
+integration by parts to G h′ along the trajectory. Translation
+in the affine space of admissible curves gives h(a) = h(b) = 0.
+The remaining integrand is (∂₂L − D) h.
+
+On line 21 the scan joins f(x) and f′(x) in the third partial.
+The two arguments are separate in (10.72). Even at this higher
+regularity a product would lose information. Take L(x,u,v) = v²,
+whose first derivative depends linearly on the point. The curves
+±(x²−x) on [0,1] have the same endpoints and identical products
+ff′. Yet G = 2f′ along either curve has derivative 4 on the first
+curve and −4 on the second.

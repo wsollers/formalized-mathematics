@@ -10,14 +10,14 @@ open Set DifferentialTarget
 -- PDF 107:23–47. Use a square of one coordinate to check
 -- the last arguments of (10.76) and the maximum in (10.77).
 -- Its derivative is a continuous scalar multiple of projection.
-private def variationalCoordinate (i : Fin 3) : continuousLinearSubspace ℝ LagrangianPoint ℝ :=
+def variationalCoordinate (i : Fin 3) : continuousLinearSubspace ℝ LagrangianPoint ℝ :=
   ⟨{ toFun := fun u => u i
      map_add' := fun _ _ => rfl
      map_smul' := fun _ _ => rfl }, PiLp.continuous_apply 2 (fun _ : Fin 3 => ℝ) i⟩
 
 def coordinateSquare (i : Fin 3) (u : LagrangianPoint) := (u i) ^ 2
 
-private theorem coordinateSquareDerivative (i : Fin 3) (u : LagrangianPoint) :
+theorem coordinateSquareDerivative (i : Fin 3) (u : LagrangianPoint) :
     ∃ d : definition_10_3_1 univ (coordinateSquare i) u ℝ,
       differentialAt d = (2 * u i) • (variationalCoordinate i) := by
   let s := (variationalCoordinate i).val u
