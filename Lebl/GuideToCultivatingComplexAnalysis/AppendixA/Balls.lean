@@ -60,4 +60,25 @@ theorem example_A_2_3 :
   · simpa only [zero_sub, zero_add] using (SymmetricIntervals 0 (1 / 2)).1
 abbrev HalfBallAtEndpoint := @example_A_2_3 -- 237:20-27
 
+/-- Definition A.2.4. Each point of an open set has a ball
+contained in that set. Its radius may depend on the point.
+Closedness is openness of the complement in the same space. -/
+theorem definition_A_2_4 (S : Set X) :
+    (IsOpen S ↔ ∀ x ∈ S, ∃ r : ℝ, 0 < r ∧ Metric.ball x r ⊆ S) ∧
+    (IsClosed S ↔ IsOpen Sᶜ) := by
+  constructor
+  · constructor
+    · intro openSet x member
+      exact Metric.mem_nhds_iff.mp (openSet.mem_nhds member)
+    · intro balls
+      apply isOpen_iff_mem_nhds.mpr
+      intro x member
+      obtain ⟨radius, positive, inside⟩ := balls x member
+      exact Filter.mem_of_superset (Metric.ball_mem_nhds x positive) inside
+  · constructor
+    · exact fun closedSet => closedSet.isOpen_compl
+    · intro openComplement
+      simpa only [compl_compl] using openComplement.isClosed_compl
+abbrev OpenAndClosedCriteria := @definition_A_2_4 -- 237:28-33
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
