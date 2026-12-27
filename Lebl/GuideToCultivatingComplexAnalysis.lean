@@ -250,6 +250,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.BoundedSets
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.HausdorffDistance
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.SquareSummable
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Distances
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Topology
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Compact

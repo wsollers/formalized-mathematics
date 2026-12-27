@@ -1,3 +1,4 @@
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
 import Lebl.BasicAnalysis1.Chapter07.Bases
 import Mathlib.Analysis.Convex.PathConnected
 
@@ -6,9 +7,6 @@ namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
-
-abbrev definition_A_2_1 := @definition_7_2_1
-abbrev TwoKindsOfBalls := @definition_A_2_1 -- 237:5-15
 
 abbrev example_A_2_2 := @example_7_2_2
 abbrev SymmetricIntervals := @example_A_2_2 -- 237:16-19
