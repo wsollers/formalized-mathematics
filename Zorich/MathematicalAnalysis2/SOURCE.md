@@ -47,6 +47,7 @@ The scan and its extracts stay outside Git.
 | §10.5.3 Symmetry of the higher-order differentials | 99–101 | 82–84 |
 | §10.5.4 Some remarks | 101–103 | 84–86 |
 | §10.5.5 Problems and exercises | 103 | 86 |
+| §10.6.1 Taylor’s formula for mappings | 103–104 | 86–87 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

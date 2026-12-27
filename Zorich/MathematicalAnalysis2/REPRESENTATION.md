@@ -2957,3 +2957,24 @@ The recursion for successive differentials identifies this derivative
 on the whole space. At order n the tuple of remaining arguments
 is empty, so the map is constant and Example 1 of §10.3 gives zero
 at order n+1. This includes the case n = 0.
+
+PDF 103:32–104:24. Theorem 1 and (10.70) use positive orders
+indexed by n+1. The domain of the highest differential records
+existence of the lower derivatives on a neighborhood of x.
+The proof needs no continuity of the highest derivative.
+The Taylor polynomial sums from order zero, with f(x) given
+by evaluation on the empty tuple. For each positive order
+`TaylorShift.diagonal` identifies the repeated inputs with (10.68).
+
+By (10.69) differentiating the term of degree j+1 leaves its
+final slot open and cancels the factor j+1 in the denominator.
+The resulting term of degree j belongs to the polynomial of f′.
+`TaylorShift.lastSlot` verifies the identification of the operator
+spaces and `TaylorShift.domain` verifies equality of the domains.
+
+Subtract this polynomial from the derivative of h ↦ f(x+h).
+By induction its error has norm at most ε‖v‖ⁿ for small v.
+At every v = θh with 0 ≤ θ ≤ 1 this is at most ε‖h‖ⁿ for small h.
+Thus the closed-segment estimate (10.48) applies with a common
+finite bound, including the endpoints. It gives ε‖h‖ⁿ⁺¹ for the
+original remainder since that remainder vanishes at h = 0.

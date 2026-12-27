@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, and §10.5
-(printed pp. 1–86, PDF 18:1–103:29). The next passage begins at PDF 103:30.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5 and §10.6.1
+(printed pp. 1–87, PDF 18:1–104:28). The next passage begins at PDF 104:29.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -51,7 +51,8 @@ Unreviewed material is outside the current counts.
 | §10.5.3 Symmetry of the higher-order differentials | 99–101 | 13 | 0 | 2 | 15 |
 | §10.5.4 Some remarks | 101–103 | 8 | 0 | 1 | 9 |
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–103 | 867 | 23 | 43 | 933 |
+| §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
+| Cumulative | 18–104 | 868 | 24 | 43 | 935 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1161,6 +1162,13 @@ groups the final argument of a symmetric multilinear map.
 [SymmetricPowerDerivatives](Chapter10/SymmetricPowerDerivatives.lean)
 iterates Example 1 on the remaining arguments and proves the
 formula through order n+1 in §10.5.5, Exercise 4.
+
+[TaylorFormula](Chapter10/TaylorFormula.lean) proves Theorem 1
+of §10.6, including (10.70), by induction on the order.
+[TaylorShift](Chapter10/TaylorShift.lean) and
+[TaylorPolynomial](Chapter10/TaylorPolynomial.lean) identify the
+derivative of the polynomial in h. [TaylorRemainderBound](Chapter10/TaylorRemainderBound.lean)
+estimates the resulting error on the segment from 0 to h.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

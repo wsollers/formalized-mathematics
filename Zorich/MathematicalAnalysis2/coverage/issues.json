@@ -202,6 +202,9 @@
     {"id":"p100_l01","pdf":[100,100],"printed":["83","83"],"lines":[1,2],"reason":"Running head."},
     {"id":"p101_l01","pdf":[101,101],"printed":["84","84"],"lines":[1,2],"reason":"Running head."},
     {"id":"p102_l01","pdf":[102,102],"printed":["85","85"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p103_l01","pdf":[103,103],"printed":["86","86"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p103_l01","pdf":[103,103],"printed":["86","86"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p103_l30","pdf":[103,103],"printed":["86","86"],"lines":[30,31],"reason":"Section and subsection headings for Taylor’s formula and the study of extrema."},
+    {"id":"p104_l01","pdf":[104,104],"printed":["87","87"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p104_l25","pdf":[104,104],"printed":["87","87"],"lines":[25,28],"reason":"Other forms of Taylor’s formula are left for the problems below."}
   ]
 }
