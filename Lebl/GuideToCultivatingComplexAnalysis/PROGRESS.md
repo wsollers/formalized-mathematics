@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 91 | 196 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 92 | 195 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1830 | 447 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1831 | 446 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -842,6 +842,10 @@ restricts an ambient ball to `Y` without changing its radius.
 For the converse, the supplied proof takes one such radius per
 point of the relatively open set and unites the ambient balls.
 This also works when the set is empty.
+
+The example on p. 240, lines 3–4, uses the open interval
+`(−1/2,1/2)` in the real line. Comparing the endpoints shows
+that its intersection with `[0,1]` is exactly `[0,1/2)`.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

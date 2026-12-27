@@ -487,4 +487,22 @@ theorem proposition_A_2_10 (Y : Set X) (U : Set Y) :
     exact fits (Metric.mem_ball.mpr near)
 abbrev RelativeOpenness := @proposition_A_2_10 -- 239:31-240:10
 
+/-- The example on p. 240. The symmetric interval is open,
+and intersecting it with the unit interval retains just the
+nonnegative points below one half. -/
+theorem p240_l03 :
+    IsOpen (Set.Ioo (-(1 / 2) : ℝ) (1 / 2)) ∧
+    Set.Ioo (-(1 / 2) : ℝ) (1 / 2) ∩ Set.Icc 0 1 = Set.Ico 0 (1 / 2) := by
+  have positive : (0 : ℝ) < 1 / 2 := half_pos zero_lt_one
+  have negative := neg_lt_zero.mpr positive
+  refine ⟨(RealIntervalsAndRays (negative.trans positive)).1, ?_⟩
+  ext x
+  constructor
+  · rintro ⟨interval, segment⟩
+    exact ⟨segment.1, interval.2⟩
+  · rintro ⟨nonnegative, belowHalf⟩
+    have belowOne := belowHalf.trans (half_lt_self zero_lt_one)
+    exact ⟨⟨negative.trans_le nonnegative, belowHalf⟩, nonnegative, belowOne.le⟩
+abbrev AmbientIntervalWitness := @p240_l03 -- 240:3-4
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

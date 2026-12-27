@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev p240_l03 := @p267_l13
-abbrev AmbientIntervalWitness := @p240_l03 -- 240:3-4
-
 abbrev p240_l07 := @p267_l17
 abbrev RelativeBallTrace := @p240_l07 -- 240:5-7
 
