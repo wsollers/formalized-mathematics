@@ -27,14 +27,6 @@ theorem complexIntegralValue {z : ℂ} (h : ComplexRI a b f z) : complexIntegral
   rw [complexIntegral,dif_pos he]
   exact Complex.ext (he.choose_spec.1.unique h.1) (he.choose_spec.2.unique h.2)
 
-theorem p110_l21 {s t : ℝ} (hr : RI (Icc a b) (fun x => (f x).re) s)
-    (hi : RI (Icc a b) (fun x => (f x).im) t) :
-    complexIntegral a b f = (s:ℂ) + Complex.I * t := by
-  apply complexIntegralValue
-  simpa [ComplexRI] using And.intro hr hi
-
-abbrev IntegralOfTwoComponents := @p110_l21
-
 theorem continuousRealIntegral {u : ℝ → ℝ} (h : a ≤ b) (hu : Continuous u) :
     RI (Icc a b) u (∫ t in a..b, u t) := by
   have hp : ∀ x ∈ Icc a b, HasDerivAt (fun y => ∫ t in a..y, u t) (u x) x :=

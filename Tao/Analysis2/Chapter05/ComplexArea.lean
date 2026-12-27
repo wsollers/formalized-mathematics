@@ -1,5 +1,6 @@
 import Tao.Analysis2.Chapter05.ContinuousPeriodicInner
 import Tao.Analysis2.Chapter03.LogarithmSeries
+import Tao.Analysis2.Chapter03.PolynomialMoments
 
 /-! Remark 5.2.2, PDF 110. Integrate each component on the closed
 interval. Existence for the complex function is equivalent to existence
@@ -46,6 +47,41 @@ theorem ComplexArea.value (area : ComplexArea a b f z) : complexDarbouxIntegral 
 /-- For an empty interval both real areas vanish. -/
 theorem complexAreaEmpty (reversed : b < a) : ComplexArea a b f 0 := by
   simp [ComplexArea, remark_5_2_2, ClosedIntervalArea, reversed.not_ge]
+
+private theorem sameClosedIntervalArea {u v : ℝ → ℝ} {s : ℝ}
+    (area : ClosedIntervalArea u a b s) (agrees : Set.EqOn u v (Set.Icc a b)) :
+    ClosedIntervalArea v a b s := by
+  by_cases ordered : a ≤ b
+  · simp only [ClosedIntervalArea, if_pos ordered] at area ⊢
+    exact area.congr agrees
+  · simpa only [ClosedIntervalArea, if_neg ordered] using area
+
+/-- In the printed decomposition f = g + ih, only the values on [a,b]
+enter the real integrals. The two real areas give a complex area witness. -/
+theorem areaOfDecomposition {g h : ℝ → ℝ} {s t : ℝ}
+    (decomposition : ∀ x ∈ Set.Icc a b, f x = (g x : ℂ) + Complex.I * h x)
+    (realArea : ClosedIntervalArea g a b s) (imaginaryArea : ClosedIntervalArea h a b t) :
+    ComplexArea a b f ((s : ℂ) + Complex.I * t) := by
+  have realPart : Set.EqOn g (fun x => (f x).re) (Set.Icc a b) := by
+    intro x inside
+    simp [decomposition x inside]
+  have imaginaryPart : Set.EqOn h (fun x => (f x).im) (Set.Icc a b) := by
+    intro x inside
+    simp [decomposition x inside]
+  simpa [ComplexArea, remark_5_2_2] using
+    And.intro (sameClosedIntervalArea realArea realPart)
+      (sameClosedIntervalArea imaginaryArea imaginaryPart)
+
+theorem p110_l21 {s t : ℝ}
+    (realArea : ClosedIntervalArea (fun x => (f x).re) a b s)
+    (imaginaryArea : ClosedIntervalArea (fun x => (f x).im) a b t) :
+    complexDarbouxIntegral a b f = (s : ℂ) + Complex.I * t := by
+  apply ComplexArea.value
+  apply areaOfDecomposition _ realArea imaginaryArea
+  intro x _
+  rw [mul_comm Complex.I, Complex.re_add_im]
+
+abbrev IntegralOfTwoComponents := @p110_l21
 
 theorem continuousComplexArea (ordered : a ≤ b) (continuous : Continuous f) :
     ComplexArea a b f (∫ t in a..b, f t) := by

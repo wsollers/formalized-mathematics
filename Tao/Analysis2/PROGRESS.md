@@ -694,7 +694,9 @@ Darboux area relations from §3.6. The supplied proofs establish the
 existence criterion and uniqueness componentwise, including the
 empty interval. For continuous functions on ordered intervals,
 `complexIntegralAgreement` checks agreement with the earlier
-integral still used by later examples.
+integral still used by later examples. The component formula
+(`p110_l21`, PDF 110) now covers the printed decomposition f = g + ih
+even when that equality is specified only on [a,b].
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

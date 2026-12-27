@@ -1920,6 +1920,12 @@ empty and the integral is zero. The default value zero in
 `complexDarbouxIntegral` outside the domain gives no evidence of
 integrability.
 
+For the formula on PDF 110, `areaOfDecomposition` first reads
+off g and h from f = g + ih on [a,b]. Equality there suffices to
+transfer both area witnesses. If g has integral s and h has integral
+t then the complex integral is s + it, by uniqueness. Taking g and h
+to be the actual projections gives `IntegralOfTwoComponents`.
+
 For a ≤ b and continuous integrands, the primitive formula on each
 component identifies this integral with the complex interval integral.
 The earlier `complexIntegral` used in the discontinuous examples
