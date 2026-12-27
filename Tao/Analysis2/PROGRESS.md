@@ -648,6 +648,9 @@ Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. Its
 specialization to arctangent now also uses only this volume.
+For convergence at one (`exercise_4_7_9_alternating`) the odd
+reciprocals decrease to zero. The alternating test from §4.1
+gives the ordered limit after reversing the initial sign.
 
 All 43 exercises of Chapter 4 are covered.
 

@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.ArctangentSeries
+import Tao.Analysis2.Chapter04.OddReciprocals
 import Tao.Analysis2.Chapter04.AbelTheorem
 import Tao.Analysis1.Chapter07.Alternating
 import Mathlib.Analysis.Real.Pi.Bounds
@@ -13,34 +14,9 @@ noncomputable section
 
 open Filter Set Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 
-def oddReciprocal (n : ℕ) : ℝ := 1 / (2*(n:ℝ)+1)
-
 theorem oddCoefficientSigned : oddCoefficient = signed 0 oddReciprocal := by
   funext n
   simp [oddCoefficient,signed,oddReciprocal,div_eq_mul_inv]
-
-theorem oddReciprocalPositive (n : ℕ) : 0 ≤ oddReciprocal n := by
-  unfold oddReciprocal
-  positivity
-
-theorem oddReciprocalAntitone : Antitone oddReciprocal := by
-  intro n m h
-  apply one_div_le_one_div_of_le (by positivity)
-  gcongr
-
-theorem exercise_4_7_9_alternating : SeriesConverges oddCoefficient := by
-  rw [oddCoefficientSigned]
-  apply (proposition_7_2_12 0 oddReciprocalPositive
-    (fun i => oddReciprocalAntitone (Nat.le_succ i))).mpr
-  have h : Tendsto (fun i : ℕ => 2*i) atTop atTop :=
-    tendsto_atTop_mono (f := fun n : ℕ => n) (fun n => by omega) tendsto_id
-  have he : oddReciprocal = unitFrac ∘ (fun i : ℕ => 2*i) := by
-    funext i
-    simp [oddReciprocal,unitFrac]
-  rw [he]
-  exact proposition_6_1_11.comp h
-
-abbrev AlternatingOddSeriesConverges := exercise_4_7_9_alternating
 
 theorem exercise_4_7_9_abel : SumsTo oddCoefficient (arctangent 1) := by
   obtain ⟨L,hL⟩ := exercise_4_7_9_alternating

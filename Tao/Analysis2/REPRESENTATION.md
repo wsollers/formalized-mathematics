@@ -1837,8 +1837,14 @@ For Exercise 4.7.9 substitute
 gives the integral on any compact subinterval of (−1,1), and
 the primitive identifies it with the arctangent difference.
 For x < 0, integrate from x to zero and negate the ordered
-partial sums. Apply the normalized Abel
-limit at the squared variable, then use finite alternating bounds for
+partial sums. At one the magnitudes 1/(2n+1) are decreasing and
+tend to zero as a subsequence of 1/(n+1). Apply the alternating
+test of Exercise 4.1.2(b), reversing signs because that test starts
+with a negative term. Negation commutes with every finite sum and
+with its limit.
+
+Apply the normalized Abel limit at the squared variable, then use
+finite alternating bounds for
 the two strict estimates. Only the separate check of the printed decimal
 uses numerical bounds on Lean’s π.
 
