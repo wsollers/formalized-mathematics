@@ -1961,7 +1961,23 @@ formulas to obtain the real part and add the cross terms for
 the imaginary part. If fG has integral z, this proves that Fg
 has integral F(b)G(b) − F(a)G(a) − z.
 
-Both substitution orientations still use Volume I componentwise.
+For a nondecreasing substitution φ, pull each cut of a lower
+step function back by the intermediate value theorem. A cell
+of height c contributes c(φ(y) − φ(x)) on [x,y]. To approximate
+this contribution from below, cut a lower step for cφ′ at x and
+y. Each discarded part is bounded by its corresponding increment
+by the same mean value comparison as above.
+
+Inside a cell, φ′ is nonnegative. If an interior point maps to
+an endpoint of the image, φ has a local extremum there and its
+derivative is zero. Thus a flat portion needs no choice of an
+inverse. The values of a step at its two endpoints can be set
+to the actual substituted integrand without changing the area.
+Join the approximations at the cuts and repeat for the negative
+integrand to bound the upper integral. The two bounds agree
+for each component of the complex function.
+
+The decreasing substitution rule still uses Volume I componentwise.
 
 In Example 5.2.3 compute
 a primitive by dividing the conjugate exponential by its constant

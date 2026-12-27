@@ -61,7 +61,7 @@ abbrev ComplexPrimitiveByIntegration := @p110_l36_primitive
 
 /-- On each open cell the mean value theorem compares a step height
 with the slope of the primitive. The increments telescope at a cut. -/
-private lemma encloseIncrement {g d F : ℝ → ℝ} {s : ℝ} (step : StepArea g a b s)
+lemma encloseIncrement {g d F : ℝ → ℝ} {s : ℝ} (step : StepArea g a b s)
     (derivative : ∀ x ∈ Icc a b, HasDerivWithinAt F (d x) (Icc a b) x) :
     ((∀ x ∈ Icc a b, g x ≤ d x) → s ≤ F b - F a) ∧
     ((∀ x ∈ Icc a b, d x ≤ g x) → F b - F a ≤ s) := by
