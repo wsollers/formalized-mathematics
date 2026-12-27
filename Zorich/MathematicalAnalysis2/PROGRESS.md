@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.78)
-(printed pp. 1–91, PDF 18:1–108:11). The next passage begins at PDF 108:12.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the fixed endpoint conditions
+(printed pp. 1–91, PDF 18:1–108:17). The next passage begins at PDF 108:18.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -53,8 +53,8 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through (10.78) | 106–108 | 13 | 1 | 4 | 18 |
-| Cumulative | 18–108 | 887 | 25 | 49 | 961 |
+| §10.6.3 Some examples through the fixed endpoint conditions | 106–108 | 14 | 1 | 4 | 19 |
+| Cumulative | 18–108 | 888 | 25 | 49 | 962 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1233,6 +1233,10 @@ reading of the arguments in the third partial.
 derives (10.78) from (10.76) and the chain rule.
 [MisgroupedVariation](Chapter10/MisgroupedVariation.lean)
 uses constant paths to test the printed arguments and grouping.
+
+[FixedEndpointVariations](Chapter10/FixedEndpointVariations.lean)
+identifies the tangent space at a curve with prescribed endpoint
+values in §10.6.3, Example 1.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

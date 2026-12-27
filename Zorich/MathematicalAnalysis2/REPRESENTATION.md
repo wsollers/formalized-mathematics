@@ -3144,3 +3144,14 @@ the product f(x)f′(x) is zero for every c while ∂₂L is 2c.
 Taking f and h constant at one on [0,1] gives a first variation
 of two. Any integrand with h′ as a factor of the entire sum
 would give zero.
+
+PDF 108:12–17. The endpoint constraints on the curves in (10.72)
+define an affine subspace. A difference of two admissible functions
+vanishes at both endpoints, so adding any multiple of that difference
+preserves admissibility. At an admissible f, translation identifies
+the direction space with the displacements h for which h + f still
+takes values A and B. Cancelling the values of f at each endpoint
+gives h(a) = h(b) = 0, and the same calculation proves sufficiency.
+Use the identification on PDF 81 to read an attached tangent vector
+as such a displacement. The argument also holds when a = b at any
+admissible base curve, which then requires A = B.
