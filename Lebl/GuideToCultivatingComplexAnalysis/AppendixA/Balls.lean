@@ -340,4 +340,42 @@ abbrev LawsOfClosedSets := @proposition_A_2_7 -- 238:40-49
 abbrev exercise_A_2_1 := @proposition_A_2_7
 abbrev ComplementaryOperations := @exercise_A_2_1 -- 239:3-4
 
+/-- Proposition A.2.8. Lebl takes the radius r − d(x,y) at
+a point y of the open ball. For the closed-ball part left as
+Exercise A.2.2, take d(x,y) − r at a point of the complement. -/
+theorem proposition_A_2_8 {r : ℝ} (x : X) (positive : 0 < r) :
+    IsOpen (Metric.ball x r) ∧ IsClosed (Metric.closedBall x r) ∧
+      ∀ y ∈ Metric.ball x r, 0 < r - dist x y ∧
+        Metric.ball y (r - dist x y) ⊆ Metric.ball x r := by
+  have margin (y : X) (inside : y ∈ Metric.ball x r) :
+      0 < r - dist x y ∧ Metric.ball y (r - dist x y) ⊆ Metric.ball x r := by
+    rw [(TwoKindsOfBalls x positive).1, Set.mem_setOf_eq] at inside
+    have gap := sub_pos.mpr inside
+    refine ⟨gap, ?_⟩
+    intro z near
+    rw [(TwoKindsOfBalls y gap).1, Set.mem_setOf_eq] at near
+    rw [(TwoKindsOfBalls x positive).1, Set.mem_setOf_eq]
+    exact (dist_triangle x y z).trans_lt (lt_sub_iff_add_lt'.mp near)
+  refine ⟨?_, ?_, margin⟩
+  · apply (OpenAndClosedCriteria _).1.mpr
+    exact fun y inside => ⟨r - dist x y, margin y inside⟩
+  · apply (OpenAndClosedCriteria _).2.mpr
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro y outside
+    rw [Set.mem_compl_iff, (TwoKindsOfBalls x positive).2, Set.mem_setOf_eq, not_le] at outside
+    have gap := sub_pos.mpr outside
+    refine ⟨dist x y - r, gap, ?_⟩
+    intro z near
+    rw [Metric.mem_ball] at near
+    rw [Set.mem_compl_iff, (TwoKindsOfBalls x positive).2, Set.mem_setOf_eq]
+    intro inside
+    have bound := (dist_triangle x z y).trans (add_le_add_left inside (dist z y))
+    exact (not_lt_of_ge bound) (lt_sub_iff_add_lt'.mp near)
+abbrev BallMarginAndClosedBall := @proposition_A_2_8 -- 239:7-21
+
+/-- Exercise A.2.2 asks for the closed-ball part of Proposition A.2.8. -/
+abbrev exercise_A_2_2 {r : ℝ} (x : X) (positive : 0 < r) :
+    IsClosed (Metric.closedBall x r) := (proposition_A_2_8 x positive).2.1
+abbrev ClosedDistanceSublevel := @exercise_A_2_2 -- 239:22-23
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
