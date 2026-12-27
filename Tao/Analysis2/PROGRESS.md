@@ -666,7 +666,14 @@ sums decrease. The fourth and third sums enclose π/4 and imply
 
 All 43 exercises of Chapter 4 are covered.
 
-Chapter 5 begins with periodic functions and Exercise 5.1.1.
+The introduction to Chapter 5 recalls polynomial approximation
+(`p107_l03`, PDF 107). The interval theorem now stands apart
+from the square root argument. For the compactly supported
+example, `approximateOnSupportingInterval` chooses a single
+interval for all tolerances and supplies a polynomial on ℝ
+with the requested error bound there.
+
+Section 5.1 begins with periodic functions and Exercise 5.1.1.
 The historical pointwise claim is tested on a periodic indicator.
 On PDF 109 the closed-interval warning is refuted by gluing two
 periods. The corrected half-open warning has a checked counterexample.

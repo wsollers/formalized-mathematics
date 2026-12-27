@@ -1,6 +1,6 @@
 import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
-import Tao.Analysis2.Chapter03.WeierstrassApproximation
+import Tao.Analysis2.Chapter05.PolynomialApproximation
 import Tao.Analysis2.Chapter04.RealAnalytic
 import Mathlib.Topology.Instances.Irrational
 import Mathlib.Topology.Baire.CompleteMetrizable
@@ -17,13 +17,6 @@ noncomputable section
 
 open Chapter04 Set Filter Topology
 open scoped Classical
-
-theorem p107_l03 {a b ε : ℝ} {f : ℝ → ℝ}
-    (hf : ContinuousOn f (Icc a b)) (hε : 0 < ε) :
-    ∃ P, Chapter03.PolynomialOn (Icc a b) P ∧ ∀ x ∈ Icc a b, |P x - f x| ≤ ε :=
-  Chapter03.theorem_3_8_3 hf hε
-
-abbrev CompactIntervalPolynomialApproximation := @p107_l03
 
 theorem p107_l11 {f : ℝ → ℝ} (hf : ∀ x ≥ 0, f x = Real.sqrt x) :
     ¬ RealAnalyticAt univ f 0 := by

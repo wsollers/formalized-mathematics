@@ -1862,6 +1862,13 @@ Only the separate decimal check uses numerical bounds on Lean’s π.
 
 ## Chapter 5 opening and §5.1 Periodic functions
 
+For the compactly supported example on PDF 107, fix a closed
+bounded interval containing the support. Theorem 3.8.3 gives an
+approximation to within ε/2 there. Evaluate the same polynomial
+on the whole line, keeping the strict error bound below ε on the
+chosen interval. A global uniform approximation would go beyond
+the interval assertion in §3.8.
+
 The introductory square root obstruction concerns expansion at zero.
 On the right the square of any extension equals the identity. A
 derivative of the extension would make the derivative of its square
