@@ -281,3 +281,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.MixedDirectionsAtPoint
 import Zorich.MathematicalAnalysis2.Chapter10.MixedPartialsWithoutSecondDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.OscillatingSecondDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.DiscontinuousMixedPartials
+import Zorich.MathematicalAnalysis2.Chapter10.SymmetricPowerStep
+import Zorich.MathematicalAnalysis2.Chapter10.SymmetricPowerDerivatives

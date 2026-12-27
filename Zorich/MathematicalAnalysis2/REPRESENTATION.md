@@ -2942,3 +2942,18 @@ the first differential is g′(x+y) times this linear map. It has
 a derivative since g′ does, and both mixed partials are g″(x+y).
 On the horizontal axis take the reciprocals of π/2 + 2πk. The
 values approach −1, contradicting continuity at zero.
+
+PDF 103:26–29. Write n = r+k. The derivative of order k is
+a diagonal power of a symmetric r-linear map with values in the
+kth operator space. Evaluating its value on the k directions
+appends them to the r repeated arguments of A and multiplies
+by n(n−1)⋯(n−k+1), represented by `Nat.descFactorial`.
+
+For each step, group the final argument separately as in §10.2.
+The remaining arguments retain symmetry since interchanging two
+of them fixes the last one. Example 1 of §10.5.4 then gives the
+next derivative, multiplying by the number of remaining arguments.
+The recursion for successive differentials identifies this derivative
+on the whole space. At order n the tuple of remaining arguments
+is empty, so the map is constant and Example 1 of §10.3 gives zero
+at order n+1. This includes the case n = 0.
