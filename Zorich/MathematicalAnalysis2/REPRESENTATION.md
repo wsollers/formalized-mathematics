@@ -3191,3 +3191,23 @@ this translated functional. The vanishing condition concerns
 precisely the h with h(a) = h(b) = 0. This step needs only the
 C¹ hypotheses giving (10.78) and in particular applies under
 the C² hypotheses of (10.79).
+
+PDF 112:29–34, cited on PDF 108:30. Supplied proof of §10.6.4
+Problem 3(a). Represent a continuous φ on [a,b] by any function
+continuous on the segment. Extend the restriction constantly
+beyond each endpoint and integrate twice from a. Subtract the
+line joining the endpoint values of this second primitive H.
+Then h(a) = h(b) = 0 and h″ = φ on the segment. The pair of
+restrictions h, h′ and the pair h′, φ give the two C¹ curves
+required by the C² test.
+
+Use h in the hypothesis. Integration by parts gives
+∫ (h′)² = [h′h] − ∫ φh = 0. If h′ were nonzero anywhere
+on the segment, continuity and positivity would make the
+integral positive. Thus h′ vanishes, and uniqueness of the
+derivative within the segment gives φ = 0 even at the endpoints.
+
+Use a < b as in the integral norm on C[a,b] in §10.1.
+The interval must be nondegenerate. If a = b is allowed,
+the constant function one has zero integral against every
+test function, as verified in `singletonVariationTests`.

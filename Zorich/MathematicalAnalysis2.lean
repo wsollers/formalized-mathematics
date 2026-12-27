@@ -316,3 +316,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.VariationByParts
 import Zorich.MathematicalAnalysis2.Chapter10.ParabolicVariations
 import Zorich.MathematicalAnalysis2.Chapter10.VelocityDerivativeLoss
 import Zorich.MathematicalAnalysis2.Chapter10.StationaryVariation
+import Zorich.MathematicalAnalysis2.Chapter10.EndpointTestFunction
+import Zorich.MathematicalAnalysis2.Chapter10.VanishingAgainstVariations

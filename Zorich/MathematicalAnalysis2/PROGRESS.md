@@ -2,6 +2,8 @@
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through stationarity at fixed endpoints
 (printed pp. 1–91, PDF 18:1–108:29). The next passage begins at PDF 108:30.
+The pass also covers §10.6.4 Problem 3(a), cited in Example 1
+(printed p. 95, PDF 112:29–34).
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -54,7 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples through stationarity at fixed endpoints | 106–108 | 17 | 1 | 5 | 23 |
-| Cumulative | 18–108 | 891 | 25 | 50 | 966 |
+| §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
+| Cumulative | 18–108, 112 | 892 | 25 | 50 | 967 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1250,6 +1253,12 @@ test the missing separator on two C² curves with the same endpoints.
 [StationaryVariation](Chapter10/StationaryVariation.lean)
 proves that the differential vanishes on the fixed endpoint
 variations at an extremum in §10.6.3, Example 1.
+
+§10.6.4 Problem 3(a) (`exercise_10_6_3_a`) is the vanishing
+criterion cited for (10.80). [EndpointTestFunction](Chapter10/EndpointTestFunction.lean)
+constructs a test by two integrations.
+[VanishingAgainstVariations](Chapter10/VanishingAgainstVariations.lean)
+gives the supplied proof by parts and checks the singleton exception.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

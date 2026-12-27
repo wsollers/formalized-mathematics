@@ -50,6 +50,7 @@ The scan and its extracts stay outside Git.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 86–87 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 87–89 |
 | §10.6.3 Some examples through stationarity at fixed endpoints | 106–108 | 89–91 |
+| §10.6.4 Problem 3(a), cited in Example 1 | 112 | 95 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
