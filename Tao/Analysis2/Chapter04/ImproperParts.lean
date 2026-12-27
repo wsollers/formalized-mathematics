@@ -46,7 +46,7 @@ private lemma stepError (area : RiemannArea f a b A) {δ : ℝ} (positive : 0 < 
 
 /-- Riemann integrability of a product. Clip one approximant at the
 bound of its target so that the error estimate uses fixed constants. -/
-private lemma productAreaExists (hf : RiemannArea f a b A) (hg : RiemannArea g a b B) :
+lemma productAreaExists (hf : RiemannArea f a b A) (hg : RiemannArea g a b B) :
     ∃ C, RiemannArea (f*g) a b C := by
   obtain ⟨M, boundF⟩ := hf.bounded
   obtain ⟨N, boundG⟩ := hg.bounded

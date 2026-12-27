@@ -1953,8 +1953,15 @@ differences telescope. Taking the supremum of the lower sums and
 infimum of the upper sums gives the component formula, and the
 two formulas give the complex endpoint difference.
 
-Integration by parts and both substitution orientations still
-use Volume I componentwise.
+To integrate by parts, take primitives F and G of f and g.
+The product argument of Remark 4.3.3 gives an area for each
+component product in fG. Apply the finite formula there to the
+four pairs of components. Subtract the two like-component
+formulas to obtain the real part and add the cross terms for
+the imaginary part. If fG has integral z, this proves that Fg
+has integral F(b)G(b) − F(a)G(a) − z.
+
+Both substitution orientations still use Volume I componentwise.
 
 In Example 5.2.3 compute
 a primitive by dividing the conjugate exponential by its constant

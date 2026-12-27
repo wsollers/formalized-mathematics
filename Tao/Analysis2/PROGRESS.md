@@ -712,6 +712,10 @@ uses only Riemann integrability of the derivative. A mean value
 comparison on each cell traps the endpoint difference between
 the lower and upper sums, first for the real part and then for
 the imaginary part.
+Integration by parts (`p110_l36_parts`, PDF 110) uses the finite
+formula of §4.3 four times. Each derivative is integrable and
+each primitive continuous, so the products have Riemann areas.
+Combining the signed component formulas gives the complex result.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

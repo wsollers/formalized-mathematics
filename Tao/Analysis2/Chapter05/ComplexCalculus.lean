@@ -1,10 +1,9 @@
 import Tao.Analysis2.Chapter05.ComplexIntegration
-import Tao.Analysis2.Chapter05.ComplexPrimitive
+import Tao.Analysis2.Chapter05.ComplexParts
 import Tao.Analysis1.Chapter11.Substitution
 
-/-! Remark 5.2.2 (PDF 110). Apply the Riemann integral rules of
-Volume I separately to the components, with four products for
-integration by parts. -/
+/-! Remark 5.2.2 (PDF 110). Apply substitution to each component
+of the complex integrand. -/
 
 namespace Tao.Analysis2.Chapter05
 
@@ -12,31 +11,7 @@ noncomputable section
 
 open Set Tao.Analysis1.Chapter11
 
-variable {a b : ℝ} {f g F G : ℝ → ℂ} {u v : ℂ}
-
-def ComplexPrimitive (a b : ℝ) (f F : ℝ → ℂ) :=
-  Antiderivative (Icc a b) (fun t => (f t).re) (fun t => (F t).re) ∧
-  Antiderivative (Icc a b) (fun t => (f t).im) (fun t => (F t).im)
-
-private theorem changeIntegralValue {f : ℝ → ℝ} {x y : ℝ}
-    (h : RI (Icc a b) f x) (he : x = y) : RI (Icc a b) f y := he ▸ h
-
-theorem p110_l36_parts (h : a ≤ b) (hf : ComplexRI a b f u) (hg : ComplexRI a b g v)
-    (hF : ComplexPrimitive a b f F) (hG : ComplexPrimitive a b g G) :
-    ∃ z, ComplexRI a b (f * G) z ∧ ComplexRI a b (F * g) (F b*G b - F a*G a - z) := by
-  obtain ⟨r,hr,hr'⟩ := proposition_11_10_1 h hF.1 hG.1 hf.1 hg.1
-  obtain ⟨s,hs,hs'⟩ := proposition_11_10_1 h hF.2 hG.2 hf.2 hg.2
-  obtain ⟨t,ht,ht'⟩ := proposition_11_10_1 h hF.1 hG.2 hf.1 hg.2
-  obtain ⟨w,hw,hw'⟩ := proposition_11_10_1 h hF.2 hG.1 hf.2 hg.1
-  refine ⟨⟨r-s,t+w⟩,⟨hr.sub hs,ht.add hw⟩,?_,?_⟩
-  · apply changeIntegralValue (hr'.sub hs')
-    simp only [Complex.sub_re,Complex.mul_re]
-    ring
-  · apply changeIntegralValue (ht'.add hw')
-    simp only [Complex.sub_im,Complex.mul_im]
-    ring
-
-abbrev ComplexIntegrationByParts := @p110_l36_parts
+variable {a b : ℝ} {f : ℝ → ℂ} {u : ℂ}
 
 variable {φ D : ℝ → ℝ} {s : ℝ}
 
