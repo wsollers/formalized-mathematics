@@ -1,6 +1,7 @@
 import Tao.Analysis2.Chapter05.ContinuousPeriodicInner
 import Tao.Analysis2.Chapter03.LogarithmSeries
 import Tao.Analysis2.Chapter03.PolynomialMoments
+import Tao.Analysis2.Chapter03.KernelMass
 
 /-! Remark 5.2.2, PDF 110. Integrate each component on the closed
 interval. Existence for the complex function is equivalent to existence
@@ -82,6 +83,33 @@ theorem p110_l21 {s t : ℝ}
   rw [mul_comm Complex.I, Complex.re_add_im]
 
 abbrev IntegralOfTwoComponents := @p110_l21
+
+/-- The real part has constant height one. For the imaginary part
+evaluate the primitive x²/2 at the two endpoints. -/
+theorem p110_l28 :
+    complexDarbouxIntegral 1 2 (fun t => 1 + Complex.I * (t : ℂ)) =
+      1 + Complex.I * (3/2) := by
+  have ordered : (1 : ℝ) ≤ 2 := by norm_num
+  have realArea : ClosedIntervalArea (fun _ => 1) 1 2 1 := by
+    rw [ClosedIntervalArea, if_pos ordered]
+    have area := RiemannArea.constant ordered 1
+    norm_num at area
+    exact area
+  have imaginaryArea : ClosedIntervalArea (fun x => x) 1 2 (3/2) := by
+    have slope (x : ℝ) (_ : x ∈ Set.Icc (1 : ℝ) 2) :
+        HasDerivAt (fun y : ℝ => y^2 / 2) x x := by
+      simpa using (hasDerivAt_pow 2 x).div_const 2
+    rw [ClosedIntervalArea, if_pos ordered]
+    have area := Chapter04.areaByPrimitive ordered continuousOn_id slope
+    norm_num at area
+    exact area
+  have decomposition (x : ℝ) (_ : x ∈ Set.Icc (1 : ℝ) 2) :
+      1 + Complex.I * (x : ℂ) = ((1 : ℝ) : ℂ) + Complex.I * x := by simp
+  have area := areaOfDecomposition (f := fun x => 1 + Complex.I * (x : ℂ))
+    decomposition realArea imaginaryArea
+  simpa using area.value
+
+abbrev ComplexAffineIntegral := p110_l28
 
 theorem continuousComplexArea (ordered : a ≤ b) (continuous : Continuous f) :
     ComplexArea a b f (∫ t in a..b, f t) := by
