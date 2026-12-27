@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev p238_l09 := @p265_l11_corrected
-abbrev NegativeCenterRadius := @p238_l09 -- 238:9-9
-
 theorem p238_l10 {r : ℝ} (h : 0 < r) :
     (Metric.ball (0 : ℝ) r ∩ Iio 0).Nonempty ∧
     (Metric.ball (1 : ℝ) r ∩ Ico 0 1).Nonempty := by

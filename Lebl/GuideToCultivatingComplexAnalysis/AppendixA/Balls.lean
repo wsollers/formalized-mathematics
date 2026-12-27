@@ -211,4 +211,13 @@ theorem example_A_2_5 :
   exact ⟨positiveRay, nonnegativeRay, radiusAtPoint, notOpen, notClosed⟩
 abbrev PositiveRaysAndHalfSegment := @example_A_2_5 -- 238:8-13
 
+/-- The ball for the radius chosen in Example A.2.5, p. 238,
+line 9. For a negative center x the positive radius −x gives
+lower endpoint x − (−x) = 2x and upper endpoint x + (−x) = 0. -/
+theorem p238_l09 {x : ℝ} (_negative : x < 0) :
+    Metric.ball x (-x) = Set.Ioo (2 * x) 0 ∧ Metric.ball x (-x) ⊆ Set.Iio 0 := by
+  rw [(SymmetricIntervals x (-x)).1, sub_neg_eq_add, add_neg_cancel, two_mul]
+  exact ⟨rfl, fun _ member => member.2⟩
+abbrev NegativeCenterRadius := @p238_l09 -- 238:9-9
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
