@@ -1,23 +1,25 @@
 import Tao.Analysis2.Chapter04.CotangentBound
-import Tao.Analysis2.Chapter04.ExponentialSeries
 
-/-! Lemma 4.7.3 (PDF 103). In the absence of a positive sine zero
-both functions would stay positive. Integrate the cotangent derivative
-bound to contradict this. -/
+/-! Lemma 4.7.3 (PDF 103). If sine had no positive zero, cotangent
+would remain positive. Integrating its derivative gives an upper
+bound tending to minus infinity as the increment grows. -/
 
 namespace Tao.Analysis2.Chapter04
 
-noncomputable section
+open Filter
 
 theorem lemma_4_7_3 : ∃ x : ℝ, 0 < x ∧ Real.sin x = 0 := by
-  by_contra! hn
-  have hp (x : ℝ) (hx : 0 < x) : 0 < cotangent x :=
-    div_pos (p103_l33 hn x hx) (p103_l37 hx (fun t ht => hn t ht.1))
-  have h := p103_l43 hn zero_lt_one (hp 1 zero_lt_one)
-  exact (hp _ (add_pos zero_lt_one (hp 1 zero_lt_one))).not_ge (h.trans_eq (sub_self _))
+  by_contra! noRoot
+  have decreases : Tendsto (fun s => cotangent (1+s)) atTop atBot := by
+    apply tendsto_atBot.mpr
+    intro bound
+    filter_upwards [eventually_gt_atTop (0 : ℝ), eventually_ge_atTop (cotangent 1 - bound)]
+      with s positive large
+    exact (p103_l43 noRoot zero_lt_one positive).trans (by linarith only [large])
+  obtain ⟨s, positive, nonpositive⟩ := ((eventually_gt_atTop (0 : ℝ)).and
+    (decreases.eventually (eventually_le_atBot 0))).exists
+  exact (cotangentPositive noRoot (add_pos zero_lt_one positive)).not_ge nonpositive
 
 abbrev PositiveSineZeroExists := lemma_4_7_3
-
-end
 
 end Tao.Analysis2.Chapter04

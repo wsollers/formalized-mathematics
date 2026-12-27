@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.TrigonometricPeriod
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Exercise 4.7.8 (PDF 105). On the principal open interval cosine is
 positive. Differentiate the quotient, determine both infinite limits and

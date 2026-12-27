@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter04.TrigonometricPeriod
+import Tao.Analysis2.Chapter04.ExponentialSeries
 
 /-! Exercises 4.7.4–5 (PDF 104–105). Obtain a point of the upper
 semicircle by the intermediate value theorem. Reflect across the real

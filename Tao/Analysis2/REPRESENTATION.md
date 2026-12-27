@@ -1784,6 +1784,12 @@ continuous. The fundamental theorem for Riemann areas gives the
 integral of cot′ as cot(x+s)−cot(x). Monotonicity bounds it by the
 integral of the constant −1, namely −s. Hence cot(x+s) ≤ cot(x)−s.
 
+Fix x = 1 and let s tend to infinity. For any real bound B, once
+s is positive and at least cot(1)−B, the inequality implies
+cot(1+s) ≤ B. Thus cot(1+s) tends to negative infinity. This
+contradicts positivity on the positive half-line and proves
+Lemma 4.7.3.
+
 The infimum construction of π, Euler’s identity, periodicity and
 the zero sets are proved before identifying this infimum with Lean’s
 real π. The identity also distinguishes the two arguments needed for
