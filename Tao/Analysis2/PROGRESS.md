@@ -721,6 +721,10 @@ is now proved for a nondecreasing change of variable with
 Riemann-integrable derivative. Pulling back the cuts of a step
 minorant works even on flat portions. Applying the comparison to
 the negative function controls the upper sums as well.
+For decreasing substitution (`p110_l36_decreasing`, PDF 110),
+reflection reverses the order of the cells and preserves their
+areas. Applying increasing substitution to −φ then gives the
+required minus sign from its derivative.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

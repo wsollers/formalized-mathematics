@@ -1977,7 +1977,11 @@ Join the approximations at the cuts and repeat for the negative
 integrand to bound the upper integral. The two bounds agree
 for each component of the complex function.
 
-The decreasing substitution rule still uses Volume I componentwise.
+For a nonincreasing φ, reflect both the real and imaginary parts
+of f by taking y ↦ f(−y) on [−φ(a),−φ(b)]. Reflection preserves
+the lower and upper step areas in both directions, as in §3.8.
+Substitution with −φ recovers f(φ(t)) and multiplies it by −φ′(t).
+Negating both components gives the reversed orientation.
 
 In Example 5.2.3 compute
 a primitive by dividing the conjugate exponential by its constant
