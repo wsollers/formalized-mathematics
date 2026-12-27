@@ -1869,10 +1869,14 @@ on the whole line, keeping the strict error bound below ε on the
 chosen interval. A global uniform approximation would go beyond
 the interval assertion in §3.8.
 
-The introductory square root obstruction concerns expansion at zero.
-On the right the square of any extension equals the identity. A
-derivative of the extension would make the derivative of its square
-zero there. For the historical remark, the unrestricted pointwise
+The square root example concerns expansion at zero. Assume that
+an extension agrees with the square root near zero on [0, ∞).
+An expansion gives a derivative by §4.2, so the product rule makes
+the right derivative of its square zero at zero. Yet the square agrees
+locally with the identity on the right and has right derivative one.
+Uniqueness of the right derivative rules out the expansion.
+
+For the historical remark, the unrestricted pointwise
 reading fails by the Baire argument for the indicator of the irrationals.
 
 Periods are strictly positive as in Definition 5.1.1. Translate by

@@ -672,6 +672,10 @@ from the square root argument. For the compactly supported
 example, `approximateOnSupportingInterval` chooses a single
 interval for all tolerances and supplies a polynomial on ℝ
 with the requested error bound there.
+For the square root example (`p107_l11`, PDF 107), the supplied
+proof uses the local derivative of the power series in §4.2.
+It now rules out expansions even when agreement holds only
+on a right neighborhood of zero including the endpoint.
 
 Section 5.1 begins with periodic functions and Exercise 5.1.1.
 The historical pointwise claim is tested on a periodic indicator.

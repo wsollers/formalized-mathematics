@@ -1,7 +1,7 @@
 import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.MetricSpace.ProperSpace.Real
 import Tao.Analysis2.Chapter05.PolynomialApproximation
-import Tao.Analysis2.Chapter04.RealAnalytic
+import Tao.Analysis2.Chapter04.ExpansionDerivative
 import Mathlib.Topology.Instances.Irrational
 import Mathlib.Topology.Baire.CompleteMetrizable
 import Mathlib.Topology.Baire.Lemmas
@@ -18,22 +18,29 @@ noncomputable section
 open Chapter04 Set Filter Topology
 open scoped Classical
 
+/-- Even agreement with the square root just to the right of zero,
+including zero itself, rules out any local power series expansion. -/
+theorem noSquareRootExpansion {E : Set ℝ} {f : ℝ → ℝ}
+    (agrees : f =ᶠ[𝓝[Ici 0] 0] Real.sqrt) : ¬ RealAnalyticAt E f 0 := by
+  rintro ⟨r, c, expansion⟩
+  have center : (0 : ℝ) ∈ centered 0 r := memCentered.mpr (by simpa using expansion.1)
+  have derivative := expansion.derivative center
+  have atZero : f 0 = 0 := (agrees.eq_of_nhdsWithin self_mem_Ici).trans Real.sqrt_zero
+  have productRule : HasDerivWithinAt (fun x : ℝ => f x * f x) 0 (Ici 0) 0 := by
+    have square := derivative.mul derivative
+    rw [atZero, mul_zero, zero_mul, zero_add] at square
+    exact square.hasDerivWithinAt
+  have identityRule : HasDerivWithinAt (fun x : ℝ => f x * f x) 1 (Ici 0) 0 := by
+    apply (hasDerivAt_id' (0 : ℝ)).hasDerivWithinAt.congr_of_eventuallyEq_of_mem _ self_mem_Ici
+    filter_upwards [agrees, self_mem_nhdsWithin] with x squareRoot nonnegative
+    rw [squareRoot, Real.mul_self_sqrt nonnegative]
+  exact zero_ne_one ((uniqueDiffWithinAt_Ici 0).eq_deriv _ productRule identityRule)
+
 theorem p107_l11 {f : ℝ → ℝ} (hf : ∀ x ≥ 0, f x = Real.sqrt x) :
     ¬ RealAnalyticAt univ f 0 := by
-  rintro ⟨r,c,h⟩
-  have hx : (0:ℝ) ∈ centered 0 r := memCentered.mpr (by simpa using h.1)
-  have hd := h.derivative hx
-  have h₀ : f 0 = 0 := by rw [hf 0 le_rfl,Real.sqrt_zero]
-  have hs : HasDerivWithinAt (fun x : ℝ => f x * f x) 0 (Ici 0) 0 := by
-    have ht := hd.mul hd
-    rw [h₀,mul_zero,zero_mul,zero_add] at ht
-    exact ht.hasDerivWithinAt
-  have hi : HasDerivWithinAt (fun x : ℝ => f x * f x) 1 (Ici 0) 0 := by
-    apply (hasDerivAt_id' (0:ℝ)).hasDerivWithinAt.congr
-    · intro x hx'
-      rw [hf x hx',Real.mul_self_sqrt hx']
-    · rw [h₀,mul_zero]
-  exact zero_ne_one ((uniqueDiffWithinAt_Ici 0).eq_deriv _ hs hi)
+  apply noSquareRootExpansion
+  filter_upwards [self_mem_nhdsWithin] with x nonnegative
+  exact hf x nonnegative
 
 abbrev SquareRootNoExpansionAtZero := @p107_l11
 
