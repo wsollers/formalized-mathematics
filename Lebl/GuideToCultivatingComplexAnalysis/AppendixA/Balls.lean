@@ -277,4 +277,40 @@ theorem proposition_A_2_6 {ι κ : Type*} [Finite ι] (U : ι → Set X) (V : κ
     exact ⟨radius, positive, inside.trans (Set.subset_iUnion V j)⟩
 abbrev LawsOfOpenSets := @proposition_A_2_6 -- 238:14-36
 
+/-- Each interval in the example on p. 238 is open. The shift by
+one indexes Lebl's positive integers by Lean's natural numbers. -/
+theorem shrinkingIntervalOpen (n : ℕ) :
+    IsOpen (Set.Ioo (-1 / (n + 1 : ℝ)) (1 / (n + 1 : ℝ))) := isOpen_Ioo
+
+/-- Supplied proof of the example after Proposition A.2.6.
+Every nonzero point is excluded by some interval of radius
+less than its absolute value. No ball about zero fits inside
+the remaining singleton. -/
+theorem p238_l37 :
+    (⋂ n : ℕ, Set.Ioo (-1 / (n + 1 : ℝ)) (1 / (n + 1 : ℝ))) = {0} ∧
+      ¬IsOpen ({0} : Set ℝ) := by
+  constructor
+  · ext x
+    rw [Set.mem_iInter, Set.mem_singleton_iff]
+    constructor
+    · intro member
+      by_contra nonzero
+      obtain ⟨n, small⟩ := exists_nat_one_div_lt (abs_pos.mpr nonzero)
+      have bounds := member n
+      rw [neg_div, Set.mem_Ioo] at bounds
+      exact (lt_asymm small) (abs_lt.mpr bounds)
+    · rintro rfl n
+      have positive : 0 < 1 / (n + 1 : ℝ) :=
+        one_div_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
+      rw [neg_div, Set.mem_Ioo]
+      exact ⟨neg_lt_zero.mpr positive, positive⟩
+  · intro openZero
+    obtain ⟨radius, positive, inside⟩ :=
+      (OpenAndClosedCriteria _).1.mp openZero 0 (Set.mem_singleton 0)
+    have member : radius / 2 ∈ Metric.ball (0 : ℝ) radius := by
+      rw [(SymmetricIntervals 0 radius).1, zero_sub, zero_add]
+      exact ⟨(neg_lt_zero.mpr positive).trans (half_pos positive), half_lt_self positive⟩
+    exact (half_pos positive).ne' (Set.mem_singleton_iff.mp (inside member))
+abbrev IntersectionLosesOpenness := @p238_l37 -- 238:37-39
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
