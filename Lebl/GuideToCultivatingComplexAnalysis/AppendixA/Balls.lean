@@ -132,4 +132,38 @@ theorem p237_l41 :
     exact (lt_irrefl (0 : ℝ)) (uniform (radius / 2) (half_pos positive) inside)
 abbrev RadiiMayDependOnCenter := @p237_l41 -- 237:37-41
 
+/-- The intuition on p. 238, lines 3–7. A point of the set that
+is not interior would belong to its boundary. For the closed-set
+criterion use a ball in the complement about each outside point. -/
+theorem p238_l03 {S : Set X} :
+    (IsOpen S ↔ frontier S ∩ S = ∅) ∧
+    (IsClosed S ↔ ∀ x ∉ S, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ S, r ≤ dist y x) := by
+  constructor
+  · constructor
+    · intro openSet
+      apply Set.eq_empty_iff_forall_notMem.mpr
+      rintro x ⟨boundary, member⟩
+      exact boundary.2 (mem_interior_iff_mem_nhds.mpr (openSet.mem_nhds member))
+    · intro omitted
+      apply isOpen_iff_mem_nhds.mpr
+      intro x member
+      apply mem_interior_iff_mem_nhds.mp
+      by_contra outside
+      have both : x ∈ frontier S ∩ S := ⟨⟨subset_closure member, outside⟩, member⟩
+      rw [omitted] at both
+      exact Set.notMem_empty x both
+  · rw [(OpenAndClosedCriteria S).2, (OpenAndClosedCriteria Sᶜ).1]
+    constructor
+    · intro balls x outside
+      obtain ⟨radius, positive, inside⟩ := balls x outside
+      refine ⟨radius, positive, ?_⟩
+      intro y member
+      exact le_of_not_gt fun near => inside (Metric.mem_ball.mpr near) member
+    · intro bounds x outside
+      obtain ⟨radius, positive, bound⟩ := bounds x outside
+      refine ⟨radius, positive, ?_⟩
+      intro y near member
+      exact (bound y member).not_gt (Metric.mem_ball.mp near)
+abbrev BoundaryAndDistanceCriteria := @p238_l03 -- 238:3-7
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

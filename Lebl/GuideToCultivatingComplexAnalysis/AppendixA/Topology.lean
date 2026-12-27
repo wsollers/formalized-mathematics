@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev p238_l03 := @p264_l45
-abbrev BoundaryAndDistanceCriteria := @p238_l03 -- 238:3-7
-
 abbrev example_A_2_5 := @example_7_2_5
 abbrev PositiveRaysAndHalfSegment := @example_A_2_5 -- 238:8-13
 
