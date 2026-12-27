@@ -11,7 +11,7 @@ No source files, extracts or scans are distributed here.
 | 02 | 25–34 | 21–30 |
 | 03 | 35–51 | 31–45, with 34–35 repeated |
 | 04 | 52–67 | 46–61 |
-| 05 | 68–76 | 62, 64–71 |
+| 05 | 68–76 plus private supplement | 62–71 |
 | 06 | 77–89 | 72–84 |
 | 07 | 90–115 | 85–110 |
 | 08 | 116–141 | 111–136 |
@@ -19,17 +19,17 @@ No source files, extracts or scans are distributed here.
 
 Use one-based PDF positions, not a global offset. PDF 40–41 repeat the
 folios 34–35 at PDF 38–39; compare both copies in Chapter 03 and inventory
-each mathematical item only once. **Printed 63 is absent** between PDF 68
-(62) and PDF 69 (64). This is a Chapter 05 source gap, not an invitation
-to reconstruct the missing material. PDF 7 also breaks off after a display:
+each mathematical item only once. PDF 7 breaks off after a display:
 PDF 8 starts mid-discussion. Front matter (1–4) and index (148–149) serve
 as navigation.
 
-Chapter 05 inspection: PDF 68 ends in the proof of the open-set
-separation test. Its statement is visible; the draft gives an independent
-proof. PDF 69 starts with an argument about a disconnected ambient space.
-No heading, definition, statement or intervening argument from printed
-63 is inferred. The break is `p068_l31` in the coverage ledgers.
+Printed page 63 is a private supplement between PDF 68 (printed 62) and
+PDF 69 (printed 64). The PDF itself is unchanged. For `p068_l31` and
+`s063_lNN`, the `pdf` pair `[68,69]` brackets the insertion, not a page
+of the PDF. Read `lines` against the indicated printed pages. The proof
+starting on PDF 68 continues through row 8 of the supplement. The
+clopen criterion `p069_l07` retains its proof location on PDF 69; its
+`statement` points to rows 34–35 of printed 63.
 
 `pNNN_lNN` identifies a starting PDF page and visual line. Count nonempty
 rows from 1 including running heads, folios, headings and displays; a

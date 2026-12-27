@@ -36,12 +36,12 @@ refutations and repairs, not their aliases or helpers.
 | 63–65 (through section 37) | 20 | 2 | 0 | 22 |
 | 65–67 (exercises) | 38 | 0 | 2 | 40 |
 | Chapter04, PDF 52–67 (printed 46–61) | 149 | 7 | 9 | 165 |
-| 68–69 (printed 62 and 64) | 21 | 0 | 2 | 23 |
+| 68–69 plus printed 63 | 27 | 0 | 1 | 28 |
 | 70–72 | 32 | 1 | 1 | 34 |
 | 73–74 | 40 | 5 | 3 | 48 |
 | 75 | 23 | 0 | 1 | 24 |
 | 76 (including exercises) | 12 | 0 | 0 | 12 |
-| Chapter05, PDF 68–76 (printed 62, 64–71) | 128 | 6 | 7 | 141 |
+| Chapter05, PDF 68–76 plus supplement (printed 62–71) | 134 | 6 | 6 | 146 |
 | 77–78 | 21 | 2 | 0 | 23 |
 | 79–80 | 22 | 3 | 0 | 25 |
 | 81–82 | 19 | 0 | 1 | 20 |
@@ -71,7 +71,7 @@ refutations and repairs, not their aliases or helpers.
 | 144–146 (section 84) | 49 | 5 | 4 | 58 |
 | 147 (section 85) | 10 | 3 | 0 | 13 |
 | Chapter09, PDF 142–147 (printed 137–142) | 90 | 18 | 5 | 113 |
-| **Book, Chapters 1–9** | **1521** | **97** | **78** | **1696** |
+| **Book, Chapters 1–9** | **1527** | **97** | **77** | **1701** |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
@@ -126,16 +126,17 @@ theorem and two inferences from fixed-error approximations. Each has
 a counterexample and a repair in `coverage/issues.json`. The corrected
 approximation argument addresses both fixed-error inferences.
 
-Chapter 5: all nine available pages were inspected. **Printed p. 63
-is missing between PDF 68 and 69.** The open-set separation proof is
-cut off on printed 62; its statement is visible and has an independent
-draft proof. The argument on printed 64 is recorded only as visible.
-The missing context remains open (`p068_l31`); nothing on printed 63
-was inferred. All eight exercises on PDF 76 have complete draft proofs:
+Chapter 5: the private supplement supplies printed page 63 between
+PDF 68 and 69. The draft now follows the ball argument for `p068_l31`,
+proves openness and closedness of separated parts, and groups three
+separated parts into two. Section 40 confirms that connectedness means
+`IsPreconnected`, including the empty set. The clopen criterion at the
+foot of the page was already covered by `p069_l07` on printed 64.
+All eight exercises on PDF 76 have complete draft proofs:
 ten questions or subparts, plus the metric in Exercise 7. No separate
 solutions or hints occur in this unit.
 
-Six further records remain open: the ambient disjoint closed cover
+Six records remain open: the ambient disjoint closed cover
 criterion, the one-component claim for an empty set, unrestricted
 half-open intervals, two strict bisection monotonicity claims, and
 the interval list omitting the whole line. The ledgers distinguish
@@ -231,18 +232,17 @@ of Exercise 4.10. Thus the 195 exercise-related records comprise 185
 implemented, two referenced and eight open. All seven open questions
 and the hint have counterexamples and linked repairs.
 
-The 1,696 records have unique IDs. The 78 open entries match
+The 1,701 records have unique IDs. The 77 open entries match
 `coverage/issues.json`: 76 have counterexample and correction links,
-including the eight exercise-related gaps; two are source gaps. The
+including the eight exercise-related gaps; one is a source gap. The
 32 exclusions are not counted as items. The book imports all 109
 chapter modules directly.
 
-This is coverage of the **available scan**, not a claim about unseen
-material. PDF 5–147 has 143 page images and 141 distinct printed
-folios. PDF 40–41 repeat printed 34–35 and were counted only at PDF
-38–39. The break between PDF 7 and 8 (`p007_l25`) and **missing printed
-63** between PDF 68 and 69 (`p068_l31`) remain unresolved. No missing
-claims were inferred. PDF 1–4 and 148–149 are navigation, not additional
-units. There is no next chapter in this source.
+PDF 5–147 has 143 page images and 141 distinct printed folios. PDF
+40–41 repeat printed 34–35 and were counted only at PDF 38–39. With
+the separate printed page 63, coverage spans 142 distinct folios.
+The break between PDF 7 and 8 (`p007_l25`) remains unresolved. No
+missing claims were inferred. PDF 1–4 and 148–149 are navigation,
+not additional units. There is no next chapter in this source.
 
 The source pass did not include Lean compilation.

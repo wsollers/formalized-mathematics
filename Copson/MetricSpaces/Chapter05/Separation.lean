@@ -72,10 +72,51 @@ theorem p068_l27 (first : IsClosed A) (second : IsClosed B) :
   simp only [Separated, p068_l04, first.closure_eq, second.closure_eq, and_self]
 abbrev ClosedSetsSeparationTest := @p068_l27
 
+theorem p068_l31 (opened : IsOpen A) (disjoint : Disjoint A B) :
+    Disjoint A (closure B) := by
+  refine disjoint_left.mpr fun x inside adherent => ?_
+  obtain ⟨r, positive, contained⟩ := Metric.isOpen_iff.mp opened x inside
+  obtain ⟨y, near, member⟩ := mem_closure_iff.mp adherent (Metric.ball x r)
+    Metric.isOpen_ball (Metric.mem_ball_self positive)
+  exact disjoint_left.mp disjoint (contained near) member
+abbrev OpenSetAvoidsDisjointClosure := @p068_l31
+
 theorem p068_l30 (first : IsOpen A) (second : IsOpen B) :
     Separated A B ↔ Disjoint A B :=
   ⟨p068_l06, fun disjoint =>
-    separated_iff_neighborhoods.mpr ⟨_, _, first, second, subset_rfl, subset_rfl, disjoint⟩⟩
+    ⟨p068_l31 first disjoint, (p068_l31 second disjoint.symm).symm⟩⟩
 abbrev OpenSetsSeparationTest := @p068_l30
+
+private lemma openSeparatedPart (opened : IsOpen (A ∪ B)) (apart : Disjoint A (closure B)) :
+    IsOpen A := by
+  refine Metric.isOpen_iff.mpr fun x member => ?_
+  have outside : x ∈ (closure B)ᶜ := disjoint_left.mp apart member
+  obtain ⟨r, positive, contained⟩ := Metric.isOpen_iff.mp
+    (opened.inter isClosed_closure.isOpen_compl) x ⟨Or.inl member, outside⟩
+  refine ⟨r, positive, fun y near => ?_⟩
+  obtain ⟨inside, avoids⟩ := contained near
+  exact inside.resolve_right fun inB => avoids (subset_closure inB)
+
+theorem s063_l09 (opened : IsOpen (A ∪ B)) (apart : Separated A B) :
+    IsOpen A ∧ IsOpen B :=
+  ⟨openSeparatedPart opened apart.1,
+   openSeparatedPart (by rwa [union_comm B A]) apart.2.symm⟩
+abbrev OpenPartsOfSeparatedUnion := @s063_l09
+
+theorem s063_l19 (closed : IsClosed (A ∪ B)) (apart : Separated A B) :
+    IsClosed A ∧ IsClosed B := by
+  have covered : closure A ∪ closure B ⊆ A ∪ B := by
+    rw [← closure_union]
+    exact closed.closure_subset
+  exact ⟨isClosed_of_closure_subset fun x hx =>
+      (covered (Or.inl hx)).resolve_right (disjoint_left.mp apart.2 hx),
+    isClosed_of_closure_subset fun x hx =>
+      (covered (Or.inr hx)).resolve_left (disjoint_left.mp apart.1.symm hx)⟩
+abbrev ClosedPartsOfSeparatedUnion := @s063_l19
+
+lemma separated_union_right {C : Set X} (left : Separated A B) (right : Separated A C) :
+    Separated A (B ∪ C) :=
+  separated_iff_neighborhoods.mpr ((separated_iff_neighborhoods.mp left).union_right
+    (separated_iff_neighborhoods.mp right))
 
 end Copson.MetricSpaces.Chapter05

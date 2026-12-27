@@ -8,8 +8,7 @@ namespace Copson.MetricSpaces.Chapter05
 variable {X : Type*} [MetricSpace X] {A B C : Set X}
 
 theorem exercise_5_1 (left : Separated A B) (right : Separated B C) : Separated B (A ∪ C) :=
-  separated_iff_neighborhoods.mpr ((separated_iff_neighborhoods.mp left).symm.union_right
-    (separated_iff_neighborhoods.mp right))
+  separated_union_right (separated_symm left) right
 abbrev SeparationAcrossUnion := @exercise_5_1
 
 theorem exercise_5_2 (first : IsClosed A) (second : IsClosed B) :
@@ -64,8 +63,7 @@ private lemma complementOfOtherPart (partition : Aᶜ = B ∪ C) (disjoint : Dis
 theorem exercise_5_3_ii [PreconnectedSpace X] (_connected : IsPreconnected A)
     (partition : Aᶜ = B ∪ C) (apart : Separated B C) (closed : IsClosed A) :
     IsClosed (A ∪ B) ∧ IsClosed (A ∪ C) := by
-  obtain ⟨openB, openC⟩ := (separated_iff_neighborhoods.mp apart).isOpen_union_iff.mp
-    (partition ▸ closed.isOpen_compl : IsOpen (B ∪ C))
+  obtain ⟨openB, openC⟩ := s063_l09 (partition ▸ closed.isOpen_compl : IsOpen (B ∪ C)) apart
   have disjoint := p068_l06 apart
   have left := complementOfOtherPart partition disjoint
   have right := complementOfOtherPart (partition.trans (union_comm B C)) disjoint.symm

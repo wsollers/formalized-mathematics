@@ -7,6 +7,18 @@ namespace Copson.MetricSpaces.Chapter05
 
 variable {X : Type*} [MetricSpace X] {A B C : Set X}
 
+def s063_l27 (A : Set X) : Prop :=
+  ∃ B C : Set X, B.Nonempty ∧ C.Nonempty ∧ A = B ∪ C ∧ Separated B C
+abbrev DisconnectedBySeparation (A : Set X) := s063_l27 A
+
+theorem s063_l29 {D : Set X} (cover : A = B ∪ C ∪ D)
+    (parts : B.Nonempty ∧ C.Nonempty ∧ D.Nonempty)
+    (apart : Separated B C ∧ Separated B D ∧ Separated C D) :
+    DisconnectedBySeparation A :=
+  ⟨B, C ∪ D, parts.1, parts.2.1.mono subset_union_left,
+   cover.trans (union_assoc B C D), separated_union_right apart.1 apart.2.1⟩
+abbrev ThreeSeparatedPartsDisconnect := @s063_l29
+
 theorem p069_l02 (X : Type*) [MetricSpace X] :
     ¬ IsPreconnected (univ : Set X) ↔
       ∃ B C : Set X, IsClopen B ∧ IsClopen C ∧ B.Nonempty ∧ C.Nonempty ∧
@@ -34,9 +46,7 @@ theorem p069_l18 (A : Set X) :
   isPreconnected_iff_preconnectedSpace.trans (p069_l07 A)
 abbrev RelativeClopenCriterion := @p069_l18
 
-theorem p069_l21 (A : Set X) :
-    ¬ IsPreconnected A ↔
-      ∃ B C : Set X, B.Nonempty ∧ C.Nonempty ∧ A = B ∪ C ∧ Separated B C := by
+theorem p069_l21 (A : Set X) : ¬ IsPreconnected A ↔ DisconnectedBySeparation A := by
   constructor
   · intro disconnected
     rw [isPreconnected_closed_iff] at disconnected
@@ -55,6 +65,10 @@ theorem p069_l21 (A : Set X) :
     exact disjoint_left.mp disjoint inU inV
 abbrev DisconnectedIffSeparatedSplit := @p069_l21
 
+theorem s063_l32 (A : Set X) : IsPreconnected A ↔ ¬ DisconnectedBySeparation A := by
+  rw [← p069_l21, not_not]
+abbrev ConnectedIffNoSeparatedSplit := @s063_l32
+
 theorem p069_l23 (cover : A = B ∪ C) (apart : Separated B C) :
     A ∩ closure B = B ∧ A ∩ closure C = C := by
   subst A
@@ -70,8 +84,9 @@ theorem p069_l24 (cover : A = B ∪ C) (apart : Separated B C) :
   have full : (Subtype.val : A → X) ⁻¹' B ∪ (Subtype.val : A → X) ⁻¹' C = univ := by
     rw [← preimage_union, ← cover]
     exact eq_univ_of_forall fun x => x.property
-  obtain ⟨openB, openC⟩ := neighborhoods.isOpen_union_iff.mp (by rw [full]; exact isOpen_univ)
-  obtain ⟨closedB, closedC⟩ := neighborhoods.isClosed_union_iff.mp (by rw [full]; exact isClosed_univ)
+  have split := separated_iff_neighborhoods.mpr neighborhoods
+  obtain ⟨openB, openC⟩ := s063_l09 (by rw [full]; exact isOpen_univ) split
+  obtain ⟨closedB, closedC⟩ := s063_l19 (by rw [full]; exact isClosed_univ) split
   exact ⟨⟨closedB, openB⟩, ⟨closedC, openC⟩⟩
 abbrev RelativeClopenParts := @p069_l24
 
@@ -121,7 +136,7 @@ theorem p069_l36_corrected (closed : IsClosed A) :
     ¬ IsPreconnected A ↔ hasDisjointClosedCover A := by
   refine ⟨fun disconnected => ?_, p069_l36_one_way⟩
   obtain ⟨B, C, ⟨b, left⟩, ⟨c, right⟩, rfl, apart⟩ := (p069_l21 A).mp disconnected
-  obtain ⟨closedB, closedC⟩ := (separated_iff_neighborhoods.mp apart).isClosed_union_iff.mp closed
+  obtain ⟨closedB, closedC⟩ := s063_l19 closed apart
   exact ⟨B, C, closedB, closedC, p068_l06 apart, subset_rfl,
     ⟨b, Or.inl left, left⟩, ⟨c, Or.inr right, right⟩⟩
 abbrev DisjointClosedCoverForClosedSets := @p069_l36_corrected

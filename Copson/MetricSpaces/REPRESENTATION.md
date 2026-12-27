@@ -170,11 +170,11 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   criterion with disjoint ambient **closed** sets fails for the punctured
   line. It works for closed subsets; Exercise 6 only requires disjointness
   on the subset and works in general.
-- Use `IsPreconnected` for absence of a nontrivial separation, following
-  the visible clopen and closed-cover criteria. It permits the empty
-  set. `IsConnected` adds nonemptiness, needed when asserting existence
-  of a component. This is a translation convention, not a reconstruction
-  of the missing folio. `LinkedIn` compares subtype points; `Components`
+- Section 40 on printed page 63 defines `DisconnectedBySeparation` using
+  two nonempty pieces. `ConnectedIffNoSeparatedSplit` identifies its
+  negation with `IsPreconnected`, so the empty set qualifies. `IsConnected`
+  adds nonemptiness, needed when asserting existence of a component.
+  `LinkedIn` compares subtype points; `Components`
   collects `connectedComponentIn` only at members. `IsTotallyDisconnected`
   restricts preconnected subsets to subsingletons. Products use `WithLp`
   for the sum and quadratic distances and the ordinary pair metric for max.
