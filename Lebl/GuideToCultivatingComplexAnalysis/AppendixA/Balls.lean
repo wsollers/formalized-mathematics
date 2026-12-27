@@ -166,4 +166,49 @@ theorem p238_l03 {S : Set X} :
       exact (bound y member).not_gt (Metric.mem_ball.mp near)
 abbrev BoundaryAndDistanceCriteria := @p238_l03 -- 238:3-7
 
+/-- Example A.2.5. Use radius x on the positive ray and radius
+−x on the negative ray. At the two endpoints of [0,1), choose
+points on the opposite side of the membership condition. -/
+theorem example_A_2_5 :
+    IsOpen (Set.Ioi (0 : ℝ)) ∧ IsClosed (Set.Ici (0 : ℝ)) ∧
+    (∀ x : ℝ, 0 < x → Metric.ball x x = Set.Ioo 0 (2 * x)) ∧
+    ¬IsOpen (Set.Ico (0 : ℝ) 1) ∧ ¬IsClosed (Set.Ico (0 : ℝ) 1) := by
+  have radiusAtPoint (x : ℝ) (_positive : 0 < x) :
+      Metric.ball x x = Set.Ioo 0 (2 * x) := by
+    rw [(SymmetricIntervals x x).1, sub_self, two_mul]
+  have positiveRay : IsOpen (Set.Ioi (0 : ℝ)) := by
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro x positive
+    refine ⟨x, positive, ?_⟩
+    rw [radiusAtPoint x positive]
+    exact fun _ member => member.1
+  have nonnegativeRay : IsClosed (Set.Ici (0 : ℝ)) := by
+    apply (OpenAndClosedCriteria _).2.mpr
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro x outside
+    have negative : x < 0 := lt_of_not_ge outside
+    refine ⟨-x, neg_pos.mpr negative, ?_⟩
+    rw [(SymmetricIntervals x (-x)).1, add_neg_cancel]
+    exact fun _ member => member.2.not_ge
+  have notOpen : ¬IsOpen (Set.Ico (0 : ℝ) 1) := by
+    intro openSet
+    obtain ⟨r, positive, inside⟩ :=
+      (OpenAndClosedCriteria _).1.mp openSet 0 ⟨le_rfl, zero_lt_one⟩
+    rw [(SymmetricIntervals 0 r).1, zero_sub, zero_add] at inside
+    obtain ⟨y, left, negative⟩ := exists_between (neg_lt_zero.mpr positive)
+    exact negative.not_ge (inside ⟨left, negative.trans positive⟩).1
+  have notClosed : ¬IsClosed (Set.Ico (0 : ℝ) 1) := by
+    intro closedSet
+    have outside : (1 : ℝ) ∈ (Set.Ico (0 : ℝ) 1)ᶜ := fun h => (lt_irrefl _) h.2
+    obtain ⟨r, positive, inside⟩ :=
+      (OpenAndClosedCriteria _).1.mp closedSet.isOpen_compl 1 outside
+    rw [(SymmetricIntervals 1 r).1] at inside
+    have lower : max 0 (1 - r) < 1 := max_lt_iff.mpr ⟨zero_lt_one, sub_lt_self 1 positive⟩
+    obtain ⟨y, left, right⟩ := exists_between lower
+    have within : y ∈ Set.Ioo (1 - r) (1 + r) :=
+      ⟨(max_lt_iff.mp left).2, right.trans (lt_add_of_pos_right _ positive)⟩
+    exact inside within ⟨(max_lt_iff.mp left).1.le, right⟩
+  exact ⟨positiveRay, nonnegativeRay, radiusAtPoint, notOpen, notClosed⟩
+abbrev PositiveRaysAndHalfSegment := @example_A_2_5 -- 238:8-13
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

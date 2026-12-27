@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev example_A_2_5 := @example_7_2_5
-abbrev PositiveRaysAndHalfSegment := @example_A_2_5 -- 238:8-13
-
 abbrev p238_l09 := @p265_l11_corrected
 abbrev NegativeCenterRadius := @p238_l09 -- 238:9-9
 
