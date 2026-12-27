@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev p240_l07 := @p267_l17
-abbrev RelativeBallTrace := @p240_l07 -- 240:5-7
-
 abbrev exercise_A_2_4 := @exercise_7_2_12
 abbrev FindAmbientOpenSet := @exercise_A_2_4 -- 240:11-14
 

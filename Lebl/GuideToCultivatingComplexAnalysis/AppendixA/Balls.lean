@@ -505,4 +505,20 @@ theorem p240_l03 :
     exact ⟨⟨negative.trans_le nonnegative, belowHalf⟩, nonnegative, belowOne.le⟩
 abbrev AmbientIntervalWitness := @p240_l03 -- 240:3-4
 
+/-- Page 240, line 7. The inclusion preserves distances, so
+a ball in the subspace is the trace of the ambient ball. Lebl
+uses positive radii, but the equality holds for every radius. -/
+theorem p240_l07 (Y : Set X) (x : Y) (r : ℝ) :
+    Subtype.val '' Metric.ball x r = Metric.ball x.val r ∩ Y := by
+  ext y
+  constructor
+  · rintro ⟨z, near, rfl⟩
+    rw [Metric.mem_ball, Subtype.dist_eq] at near
+    exact ⟨Metric.mem_ball.mpr near, z.property⟩
+  · rintro ⟨near, member⟩
+    refine ⟨⟨y, member⟩, ?_, rfl⟩
+    rw [Metric.mem_ball, Subtype.dist_eq]
+    exact Metric.mem_ball.mp near
+abbrev RelativeBallTrace := @p240_l07 -- 240:5-7
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
