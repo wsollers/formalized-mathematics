@@ -3108,3 +3108,25 @@ and the later application both require u+θΔ. For the square of
 the first coordinate at u = 0, taking Δ to be the first unit
 vector gives remainder one, while the printed segment never
 leaves the origin. The verified correction uses u+θΔ throughout.
+
+PDF 107:23–29, 107:50–108:3. In (10.76) the same arguments
+(x,f(x),f′(x)) enter the second and third partials, as in
+(10.72). The third partial again lacks a comma, and the last
+remainder display prints X for x. The product reading fails
+even for L(x,u,v) = v². Its third partial is 2v. The paths
+t ↦ 0 and t ↦ t start at zero and thus have zero products
+at that point, yet the third partial takes different values.
+
+The variation in the three arguments is Δ = (0,h(x),h′(x)).
+The maximum of its absolute coordinates is bounded by the C¹ norm
+of h. Pointwise multiplication by the two fixed continuous
+coefficients and addition give a continuous linear map into the
+space of continuous functions with the uniform norm.
+
+Enclose the trajectory in a closed ball and enlarge its radius
+by one. For small enough h, every segment of perturbed arguments
+lies in the larger ball. Uniform continuity of the gradient on
+this compact ball makes every partial change less than ε/3 on
+every segment. Apply (10.77) with the corrected increment and
+take the uniform norm to bound the remainder by ε times the
+C¹ norm of h. This proves differentiability by the definition.

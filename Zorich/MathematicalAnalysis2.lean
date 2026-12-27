@@ -303,3 +303,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.IntegralFactor
 import Zorich.MathematicalAnalysis2.Chapter10.LagrangianGradient
 import Zorich.MathematicalAnalysis2.Chapter10.LagrangianRemainder
 import Zorich.MathematicalAnalysis2.Chapter10.WrongIncrementSegment
+import Zorich.MathematicalAnalysis2.Chapter10.TrajectoryVariation
+import Zorich.MathematicalAnalysis2.Chapter10.UniformPartialChange
+import Zorich.MathematicalAnalysis2.Chapter10.IntegrandDerivative
+import Zorich.MathematicalAnalysis2.Chapter10.VelocityLoss

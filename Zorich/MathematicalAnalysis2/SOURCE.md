@@ -49,7 +49,7 @@ The scan and its extracts stay outside Git.
 | §10.5.5 Problems and exercises | 103 | 86 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 86–87 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 87–89 |
-| §10.6.3 Some examples through the estimate (10.77), with (10.76) pending | 106–107 | 89–90 |
+| §10.6.3 Some examples through (10.76) and (10.77) | 106–108 | 89–91 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
