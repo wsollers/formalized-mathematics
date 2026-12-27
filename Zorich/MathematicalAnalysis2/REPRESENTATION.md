@@ -2898,3 +2898,20 @@ desired one to second place, apply symmetry to the second
 differential of the mapping two orders lower and reverse the
 preliminary move. Every permutation consists of such a choice
 of first argument followed by a permutation of the tail.
+
+PDF 103:12–16. Each mixed derivative is represented by two successive
+directional limits on a neighborhood of the point. Continuity of the
+second limit is required only at that point. The first derivatives
+need only exist along the indicated directions, and the two outer
+limits can use different open neighborhoods.
+
+For the supplied proof, use the four corners of the parallelogram
+from the symmetry argument on PDF 100. Along a line, the directional
+limit gives the ordinary tangent on the parameter interval. Apply
+the restricted finite-increment estimate of §10.4 to the inner
+derivative on the segments parallel to the outer direction. Apply
+the same estimate to the difference of the boundary values on
+the other pair of sides. If the mixed derivative varies from its
+central value by at most ε throughout the parallelogram, the error
+in the four-point increment is at most ε times the square of the
+step. Interchanging the directions preserves this increment.
