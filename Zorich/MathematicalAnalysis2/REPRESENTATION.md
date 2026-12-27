@@ -3240,3 +3240,14 @@ coordinate projection with the scalar speed function. Its derivative
 v/√(1 + v²) has continuous derivative by the quotient rule, since
 the square root is strictly positive. Multiplication of the fixed
 projection by this scalar gives the first differential of L.
+
+PDF 109:7–18. Apply (10.80) at a C² extremal for the graph
+length in (10.81). Varying the position leaves the Lagrangian
+unchanged. Varying the velocity gives the derivative of
+v ↦ √(1 + v²), so the third partial along the curve equals
+f′(x)/√(1 + f′(x)²).
+
+By (10.79) this quotient has a derivative throughout the closed
+interval in the one-sided sense at either endpoint. The equation
+gives zero for that derivative. Integration from 0 to each x
+shows that the quotient equals its value at the left endpoint.
