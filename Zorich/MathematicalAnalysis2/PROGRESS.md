@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2 through Remark 2
-(printed pp. 1–89, PDF 18:1–106:11). The next passage begins at PDF 106:12.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2
+(printed pp. 1–89, PDF 18:1–106:16). The next passage begins at PDF 106:17.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -52,8 +52,8 @@ Unreviewed material is outside the current counts.
 | §10.5.4 Some remarks | 101–103 | 8 | 0 | 1 | 9 |
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
-| §10.6.2 Methods of studying interior extrema through Remark 2 | 104–106 | 5 | 0 | 2 | 7 |
-| Cumulative | 18–106 | 873 | 24 | 45 | 942 |
+| §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
+| Cumulative | 18–106 | 874 | 24 | 45 | 943 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1193,6 +1193,10 @@ calculates the successive derivatives for the example recalled in
 §10.6.2, Remark 2. [SemidefiniteAtSaddle](Chapter10/SemidefiniteAtSaddle.lean)
 verifies the critical point hypotheses and rules out either kind
 of local extremum by testing the coordinate axes.
+
+[StationaryCandidates](Chapter10/StationaryCandidates.lean)
+supplies the first-order argument for §10.6.2, Remark 3 and
+reduces the search for a known extremum to stationary points.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

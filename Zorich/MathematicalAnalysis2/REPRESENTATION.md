@@ -3038,3 +3038,16 @@ and vanish at the origin. Differentiate the operator again to
 obtain the nonzero form −4h₁² there. The even order and the
 semidefinite sign thus both hold. Nevertheless f(0,t) = t⁴ > 0
 and f(t,0) = t²(t²−2) < 0 when 0 < t < 1.
+
+PDF 106:12–16. The sign argument in Theorem 2 at order one
+uses only the tangent expansion. If that linear part were
+nonzero, its order would have to be even. Thus every interior
+extremum is stationary. If a minimum is known to exist on the
+open domain, compare any stationary candidate with a point
+attaining that minimum, which is itself stationary. This gives
+the same minimizers whether one compares values on the whole
+domain or just among the candidates. The argument for maxima
+reverses the inequalities. The conclusion still applies when
+several points attain a minimum or maximum. If the equation
+for stationary points has only one solution, it locates any
+interior extremum already known to exist.
