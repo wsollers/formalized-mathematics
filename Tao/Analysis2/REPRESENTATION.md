@@ -1797,11 +1797,18 @@ the noninjectivity remark in §4.6.
 
 ## §4.7 Polar angles, tangent and the Leibniz series
 
-On the unit circle use the intermediate value theorem for cosine on
-the upper semicircle and reflect according to the sign of the requested
-sine. The half-angle zero criterion gives uniqueness. The polar form
-then follows by normalization, and integer powers of the imaginary
-exponential give de Moivre’s identities.
+Exercise 4.7.4 puts x = sin θ and y = cos θ. Since −1 ≤ y ≤ 1,
+the intermediate value theorem of §2.4 gives t in [0,π] with
+cos t = y. Then sin t ≥ 0 and sin² t = x². If x ≥ 0 take θ = t.
+If x < 0 then t ≠ π, since sin π = 0. Hence θ = −t belongs to
+(−π,π] and reflection gives the required components.
+
+If two such angles θ and α have equal components, cos(θ−α) = 1.
+The double-angle formula gives sin((θ−α)/2) = 0, so θ−α is a
+multiple of 2π. The half-open interval forces this difference
+to be zero. The polar form then follows by normalization, and
+integer powers of the imaginary exponential give de Moivre’s
+identities.
 
 The supplied proof for `p104_l23` on PDF 104 defines secant and
 cosecant as reciprocals and uses the tangent and cotangent quotients.

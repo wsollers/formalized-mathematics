@@ -631,9 +631,12 @@ for Riemann areas and comparison with the constant −1 on [x,x+s].
 Both results are now proved within this volume.
 Lemma 4.7.3 (`lemma_4_7_3`) follows by taking s to infinity
 as printed. The integrated bound forces cot(1+s) to tend to
-negative infinity, contradicting positivity. The subsequent
-angle and tangent arguments still use an earlier intermediate
-value theorem from outside the volume.
+negative infinity, contradicting positivity.
+Exercise 4.7.4 (`exercise_4_7_4`) now obtains the principal angle
+using §2.4 on [0,π] and reflection for negative sine. The
+half-difference of any two candidate angles is a sine zero.
+The tangent argument still uses an intermediate value theorem
+from outside the volume.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
 area and ordered sums to integrate the geometric series. The
