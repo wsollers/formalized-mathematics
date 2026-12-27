@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 72 | 215 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 73 | 214 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1811 | 466 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1812 | 465 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -719,6 +719,13 @@ For the definition of ℓ² on p. 236, index `i` represents term
 two and use `|x|² = x²` for each real term. This proves both
 directions of `SquareSumCondition`.
 
+For Exercise A.1.9(a), the larger of the two absolute values
+bounds both factors, so each absolute product is bounded by the
+sum of the two squares. This gives absolute convergence. Apply
+Lemma A.1.3 to the first `n` terms of each sequence. Taking limits
+of the three partial sums gives the infinite Cauchy–Schwarz
+inequality.
+
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
@@ -748,7 +755,7 @@ sequence limit draft relates positive indices to the shift used in
 Appendix A. There are no exercises or open records in this appendix.
 
 **Book coverage:** All 607 source exercise headings match the manifest.
-Their 771 exercise records comprise 593 implemented, 165 referenced
+Their 771 exercise records comprise 594 implemented, 164 referenced
 and 13 open. Those 13 affect distinct headings, leaving 594 headings
 with no open exercise part. The remaining 24 open records concern other items,
 including the boundary and covering results and the global inverse

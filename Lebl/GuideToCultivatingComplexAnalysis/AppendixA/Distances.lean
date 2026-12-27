@@ -10,9 +10,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric
 
-abbrev exercise_A_1_9_a := @exercise_7_1_13_a
-abbrev InfiniteCauchySchwarz := @exercise_A_1_9_a -- 236:47-67
-
 abbrev exercise_A_1_9_b := @exercise_7_1_13_b
 abbrev HilbertDistance := @exercise_A_1_9_b -- 236:68-71
 
