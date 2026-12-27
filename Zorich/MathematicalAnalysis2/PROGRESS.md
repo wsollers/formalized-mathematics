@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2, §10.5.3, §10.5.4 and §10.5.5 through Exercise 3(a)
-(printed pp. 1–86, PDF 18:1–103:16). The next passage begins at PDF 103:17.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5.1, §10.5.2, §10.5.3, §10.5.4 and §10.5.5 through Exercise 3(b)
+(printed pp. 1–86, PDF 18:1–103:21). The next passage begins at PDF 103:22.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -50,8 +50,8 @@ Unreviewed material is outside the current counts.
 | §10.5.2 Derivative with respect to a vector and computation of the values of the nth differential | 98–99 | 11 | 0 | 0 | 11 |
 | §10.5.3 Symmetry of the higher-order differentials | 99–101 | 13 | 0 | 2 | 15 |
 | §10.5.4 Some remarks | 101–103 | 8 | 0 | 1 | 9 |
-| §10.5.5 Problems and exercises through Exercise 3(a) | 103 | 3 | 0 | 0 | 3 |
-| Cumulative | 18–103 | 864 | 23 | 43 | 930 |
+| §10.5.5 Problems and exercises through Exercise 3(b) | 103 | 4 | 0 | 0 | 4 |
+| Cumulative | 18–103 | 865 | 23 | 43 | 931 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1145,6 +1145,11 @@ invariance under an arbitrary permutation at every positive order.
 proves §10.5.5, Exercise 3(a) without assuming a second differential.
 [DirectionalIncrementBound](Chapter10/DirectionalIncrementBound.lean)
 provides the finite-increment estimate on a single parameter line.
+
+[MixedPartialsWithoutSecondDifferential](Chapter10/MixedPartialsWithoutSecondDifferential.lean)
+answers §10.5.5, Exercise 3(b) with the function x|x| on the plane.
+Its continuous mixed partials vanish everywhere, while the second
+differential fails to exist at the origin.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

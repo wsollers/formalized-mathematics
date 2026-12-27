@@ -278,3 +278,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DirectionalCompositionEstimate
 import Zorich.MathematicalAnalysis2.Chapter10.DifferentialPermutations
 import Zorich.MathematicalAnalysis2.Chapter10.DirectionalIncrementBound
 import Zorich.MathematicalAnalysis2.Chapter10.MixedDirectionsAtPoint
+import Zorich.MathematicalAnalysis2.Chapter10.MixedPartialsWithoutSecondDifferential

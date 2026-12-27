@@ -2915,3 +2915,14 @@ the other pair of sides. If the mixed derivative varies from its
 central value by at most ε throughout the parallelogram, the error
 in the four-point increment is at most ε times the square of the
 step. Interchanging the directions preserves this increment.
+
+PDF 103:17–21. The supplied example uses the two coordinate
+directions on the real plane. The horizontal difference quotient
+of x|x| at zero is the absolute value of the step. On either side
+of zero the sign is locally constant, giving 2|x| for the first
+partial. Vertical differentiation of either function gives zero.
+
+Use the four-point quotient of PDF 100 with both vectors equal
+to the horizontal unit vector. Its numerator at the origin is
+2t|t|. The resulting one-sided limits disagree, which excludes
+a second differential by the necessary limit already proved.
