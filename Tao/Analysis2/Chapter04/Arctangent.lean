@@ -1,28 +1,26 @@
-import Tao.Analysis1.Chapter10.Inverse
 import Tao.Analysis2.Chapter04.PrincipalInverse
+import Tao.Analysis2.Chapter04.LogarithmInverse
 
-/-! Exercise 4.7.8 (PDF 105). Use continuity of the principal inverse
-and the inverse derivative theorem of Volume I. -/
+/-! Exercise 4.7.8 (PDF 105). Apply the inverse derivative rule
+proved in §4.5 to tangent at the principal preimage of y. -/
 
 namespace Tao.Analysis2.Chapter04
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter09 Tao.Analysis1.Chapter10
+open Set Filter
 
 theorem exercise_4_7_8 (y : ℝ) :
     arctangent y ∈ tangentInterval ∧ tangent (arctangent y) = y ∧
     HasDerivAt arctangent (1/(1+y^2)) y := by
-  have hx := arctangentMapsTo (mem_univ y)
-  have he := tangentArctangent y
-  refine ⟨hx,he,?_⟩
-  have hd := exercise_4_7_8_derivative hx
-  rw [he] at hd
-  have hs : HasSlope tangentInterval tangent (arctangent y) (1+y^2) :=
-    definition_10_1_1_iff.mpr ⟨hx,openCluster hx,hd.hasDerivWithinAt⟩
-  have h := theorem_10_4_2 exercise_4_7_8_bij.mapsTo arctangentMapsTo
-    arctangentInvOn he hs arctangentContinuous.continuousAt.continuousWithinAt (by positivity)
-  exact hasDerivWithinAt_univ.mp (definition_10_1_1_iff.mp h).2.2
+  have inside := arctangentMapsTo (mem_univ y)
+  have inverse := tangentArctangent y
+  have derivative := exercise_4_7_8_derivative inside
+  rw [inverse] at derivative
+  have positive : 0 < 1 + y^2 := by positivity
+  refine ⟨inside, inverse, ?_⟩
+  exact derivativeOfContinuousInverse (f := tangent) (Eventually.of_forall tangentArctangent)
+    arctangentContinuous.continuousAt derivative positive.ne'
 
 abbrev ArctangentDerivative := exercise_4_7_8
 

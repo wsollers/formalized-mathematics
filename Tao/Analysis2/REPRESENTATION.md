@@ -1826,7 +1826,12 @@ For any a < arctan y choose t between max(a,−π/2) and arctan y.
 Then tan t < y, and for all z > tan t strict increase gives
 arctan z > t > a. Similarly for b > arctan y use t between
 arctan y and min(b,π/2). These two bounds prove continuity.
-The inverse derivative still uses Volume I. For Exercise 4.7.9 substitute
+At arctan y the derivative of tangent equals 1 + tan²(arctan y)
+= 1 + y² > 0. The inverse derivative rule proved for the logarithm
+in §4.5 applies to the continuous principal inverse. Thus its
+derivative is 1/(1+y²) throughout ℝ.
+
+For Exercise 4.7.9 substitute
 −t² in the geometric series. Use the monomial integral of Theorem
 4.1.6(e) with degree 2n and coefficient (−1)ⁿ. Corollary 3.6.2
 gives the integral on any compact subinterval of (−1,1), and

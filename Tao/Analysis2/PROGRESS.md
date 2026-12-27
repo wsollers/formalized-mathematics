@@ -641,11 +641,13 @@ bracketing points and strict increase gives uniqueness.
 The inverse identities and continuity of arctangent
 (`exercise_4_7_8_inverse`) now follow within this volume by the
 same order argument used for the logarithm.
+For the derivative of arctangent (`exercise_4_7_8`), apply the
+inverse derivative rule proved in §4.5. The derivative of tangent
+at the principal preimage of y equals 1+y² and is positive.
 Euler’s formula resolves the noninjectivity remark on PDF 101.
 Exercise 4.7.9 (`exercise_4_7_9_series`) uses the local Riemann
-area and ordered sums to integrate the geometric series. The
-specialization to arctangent still uses Exercise 4.7.8, whose
-inverse function proof depends on Volume I.
+area and ordered sums to integrate the geometric series. Its
+specialization to arctangent now also uses only this volume.
 
 All 43 exercises of Chapter 4 are covered.
 
