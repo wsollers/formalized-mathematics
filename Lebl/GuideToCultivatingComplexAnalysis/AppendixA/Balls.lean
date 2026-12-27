@@ -411,4 +411,44 @@ theorem p239_l24 :
     exact inside near ⟨aboveZero.le, belowHalf⟩
 abbrev HalfSegmentChangesTopology := @p239_l24 -- 239:24-26
 
+/-- Proposition A.2.9, left as Exercise A.2.3. The midpoint and
+half the length give the two balls for the bounded intervals.
+For an open ray take the distance to its endpoint as the radius. -/
+theorem proposition_A_2_9 {a b : ℝ} (ordered : a < b) :
+    IsOpen (Set.Ioo a b) ∧ IsOpen (Set.Ioi a) ∧ IsOpen (Set.Iio b) ∧
+    IsClosed (Set.Icc a b) ∧ IsClosed (Set.Ici a) ∧ IsClosed (Set.Iic b) := by
+  let radius := (b - a) / 2
+  let midpoint := a + radius
+  have positive : 0 < radius := half_pos (sub_pos.mpr ordered)
+  have leftEnd : midpoint - radius = a := add_sub_cancel_right a radius
+  have rightEnd : midpoint + radius = b := by
+    dsimp [midpoint, radius]
+    rw [add_assoc, add_halves, add_sub_cancel]
+  obtain ⟨openBall, closedBall, _⟩ := BallMarginAndClosedBall midpoint positive
+  rw [(SymmetricIntervals midpoint radius).1, leftEnd, rightEnd] at openBall
+  rw [(SymmetricIntervals midpoint radius).2, leftEnd, rightEnd] at closedBall
+  have above (endpoint : ℝ) : IsOpen (Set.Ioi endpoint) := by
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro x member
+    refine ⟨x - endpoint, sub_pos.mpr member, ?_⟩
+    rw [(SymmetricIntervals x _).1, sub_sub_cancel]
+    exact fun _ near => near.1
+  have below (endpoint : ℝ) : IsOpen (Set.Iio endpoint) := by
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro x member
+    refine ⟨endpoint - x, sub_pos.mpr member, ?_⟩
+    rw [(SymmetricIntervals x _).1, add_sub_cancel]
+    exact fun _ near => near.2
+  refine ⟨openBall, above a, below b, closedBall,
+    (OpenAndClosedCriteria _).2.mpr ?_, (OpenAndClosedCriteria _).2.mpr ?_⟩
+  · rw [Set.compl_Ici]
+    exact below a
+  · rw [Set.compl_Iic]
+    exact above b
+abbrev RealIntervalsAndRays := @proposition_A_2_9 -- 239:27-28
+
+/-- Exercise A.2.3 asks for the proof of Proposition A.2.9 above. -/
+abbrev exercise_A_2_3 := @proposition_A_2_9
+abbrev OpenAndClosedIntervals := @exercise_A_2_3 -- 239:29-30
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 89 | 198 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 90 | 197 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1828 | 449 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1829 | 448 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -830,7 +830,13 @@ radius `r > 0` about `1/2` contains the point
 `1/2 − min(r,1/2)/2` in the half segment, so its complement
 also fails to be open.
 
-Six literal items remain open. The claim on page 235, A.2.9 and
+For Proposition A.2.9 the supplied solution of Exercise A.2.3
+writes the bounded intervals as balls of radius `(b − a)/2`
+about the midpoint. At each point of either open ray the distance
+to the endpoint gives a ball in that ray. The two remaining rays
+are closed by taking complements.
+
+Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
 claim on page 265 and A.5.22 need the cluster point in the domain
