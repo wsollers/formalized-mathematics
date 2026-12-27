@@ -1,6 +1,4 @@
-import Tao.Analysis2.Chapter04.ArctangentSeries
-import Tao.Analysis2.Chapter04.OddReciprocals
-import Tao.Analysis2.Chapter04.AbelTheorem
+import Tao.Analysis2.Chapter04.ArctangentEndpoint
 import Tao.Analysis1.Chapter07.Alternating
 import Mathlib.Analysis.Real.Pi.Bounds
 
@@ -17,36 +15,6 @@ open Filter Set Topology Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
 theorem oddCoefficientSigned : oddCoefficient = signed 0 oddReciprocal := by
   funext n
   simp [oddCoefficient,signed,oddReciprocal,div_eq_mul_inv]
-
-theorem exercise_4_7_9_abel : SumsTo oddCoefficient (arctangent 1) := by
-  obtain ⟨L,hL⟩ := exercise_4_7_9_alternating
-  haveI := right_nhdsWithin_Ioo_neBot (show (0:ℝ) < 1 by norm_num)
-  have ht : Tendsto (fun x : ℝ => x^2) (𝓝[Ioo (0:ℝ) 1] 1) (𝓝[Ioo (-1:ℝ) 1] 1) := by
-    refine tendsto_nhdsWithin_iff.mpr ⟨?_,?_⟩
-    · simpa using ((tendsto_id (x := 𝓝 (1:ℝ))).mono_left
-        (nhdsWithin_le_nhds (s := Ioo (0:ℝ) 1))).pow 2
-    · filter_upwards [self_mem_nhdsWithin] with x hx
-      exact ⟨by nlinarith [sq_nonneg x],by nlinarith [hx.1,hx.2]⟩
-  have hs := ((p087_l60 hL).comp ht).mul
-    ((tendsto_id (x := 𝓝 (1:ℝ))).mono_left nhdsWithin_le_nhds)
-  rw [mul_one] at hs
-  have hu : Tendsto arctangent (𝓝[Ioo (0:ℝ) 1] 1) (𝓝 L) := by
-    apply hs.congr'
-    filter_upwards [self_mem_nhdsWithin] with x hx
-    have hv : x ∈ Ioo (-1:ℝ) 1 := ⟨by linarith [hx.1],hx.2⟩
-    have hp := abelInteriorSum hL (y := x^2)
-      (by rw [abs_of_nonneg (sq_nonneg x)]; nlinarith [hx.1,hx.2])
-    have hq := proposition_7_2_14_b hp x
-    have he : (fun n => x * terms 0 oddCoefficient (x^2) n) =
-        fun n => oddCoefficient n * x^(2*n+1) := by
-      funext n
-      rw [terms,PowerTerm,definition_4_1_1,sub_zero,pow_succ x (2*n),← pow_mul]
-      ring
-    rw [he,mul_comm x] at hq
-    exact remark_7_2_3 hq (exercise_4_7_9_series hv)
-  rwa [← tendsto_nhds_unique hu ((arctangentContinuous.tendsto 1).mono_left nhdsWithin_le_nhds)]
-
-abbrev ArctangentEndpointByAbel := exercise_4_7_9_abel
 
 theorem exercise_4_7_9 : SumsTo oddCoefficient (firstSineZero/4) ∧
     firstSineZero = 4 * SeriesValue oddCoefficient exercise_4_7_9_alternating := by

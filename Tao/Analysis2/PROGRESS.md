@@ -651,6 +651,10 @@ specialization to arctangent now also uses only this volume.
 For convergence at one (`exercise_4_7_9_alternating`) the odd
 reciprocals decrease to zero. The alternating test from §4.1
 gives the ordered limit after reversing the initial sign.
+The endpoint identity (`exercise_4_7_9_abel`) applies the normalized
+Abel limit at x². Multiplication by x restores the odd powers in
+each finite partial sum, and continuity identifies the limit with
+arctan 1.
 
 All 43 exercises of Chapter 4 are covered.
 

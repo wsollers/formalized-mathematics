@@ -1843,8 +1843,14 @@ test of Exercise 4.1.2(b), reversing signs because that test starts
 with a negative term. Negation commutes with every finite sum and
 with its limit.
 
-Apply the normalized Abel limit at the squared variable, then use
-finite alternating bounds for
+Let L be the limit of the ordered alternating sums. As x tends
+to one through (0,1), Abel’s theorem applied at x² gives limit L
+for the series with terms (−1)ⁿ(x²)ⁿ/(2n+1). Multiply by x,
+which tends to one. Distributing through the finite sums gives
+terms (−1)ⁿx²ⁿ⁺¹/(2n+1), whose sum is arctan x. Continuity of
+arctangent at one therefore identifies L with arctan 1.
+
+Use finite alternating bounds for
 the two strict estimates. Only the separate check of the printed decimal
 uses numerical bounds on Lean’s π.
 
