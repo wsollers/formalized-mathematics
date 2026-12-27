@@ -43,4 +43,28 @@ theorem exercise_4_7_9_abel : NumericalSeriesSumsTo oddCoefficient (arctangent 1
 
 abbrev ArctangentEndpointByAbel := exercise_4_7_9_abel
 
+/-- Take the limit of the partial sums in their prescribed order.
+The alternating test gives its existence. -/
+noncomputable def alternatingOddSum : ℝ := exercise_4_7_9_alternating.choose
+
+theorem exercise_4_7_9 : NumericalSeriesSumsTo oddCoefficient (firstSineZero/4) ∧
+    firstSineZero = 4 * alternatingOddSum := by
+  have endpoint := exercise_4_7_9_abel
+  rw [exercise_4_7_9_quarter] at endpoint
+  have sum : NumericalSeriesSumsTo oddCoefficient alternatingOddSum :=
+    exercise_4_7_9_alternating.choose_spec
+  refine ⟨endpoint, ?_⟩
+  rw [tendsto_nhds_unique sum endpoint]
+  ring
+
+abbrev LeibnizSeriesForPi := exercise_4_7_9
+
+/-- The other displayed form in Exercise 4.7.9 puts the factor four
+inside each finite sum, giving 4 − 4/3 + 4/5 − 4/7 + ⋯. -/
+theorem scaledLeibnizSeriesForPi :
+    NumericalSeriesSumsTo (fun n => 4 * oddCoefficient n) firstSineZero := by
+  have scaled := exercise_4_7_9.1.const_mul 4
+  rw [show 4 * (firstSineZero / 4) = firstSineZero by ring] at scaled
+  simpa only [Finset.mul_sum] using scaled
+
 end Tao.Analysis2.Chapter04

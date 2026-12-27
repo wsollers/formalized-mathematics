@@ -655,6 +655,10 @@ The endpoint identity (`exercise_4_7_9_abel`) applies the normalized
 Abel limit at x². Multiplication by x restores the odd powers in
 each finite partial sum, and continuity identifies the limit with
 arctan 1.
+The Leibniz formula (`exercise_4_7_9`) uses arctan 1 = π/4.
+Both displayed forms on PDF 105 are verified, including the
+limit of the ordered sums with the factor four inside
+(`scaledLeibnizSeriesForPi`).
 
 All 43 exercises of Chapter 4 are covered.
 

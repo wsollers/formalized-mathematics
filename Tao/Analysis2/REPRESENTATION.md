@@ -1850,8 +1850,11 @@ which tends to one. Distributing through the finite sums gives
 terms (−1)ⁿx²ⁿ⁺¹/(2n+1), whose sum is arctan x. Continuity of
 arctangent at one therefore identifies L with arctan 1.
 
-Use finite alternating bounds for
-the two strict estimates. Only the separate check of the printed decimal
+Since arctan 1 = π/4, uniqueness of the ordered limit gives
+π = 4L. Distributing the factor four into each partial sum
+also gives the displayed series 4 − 4/3 + 4/5 − ⋯ with limit π.
+
+Use finite alternating bounds for the two strict estimates. Only the separate check of the printed decimal
 uses numerical bounds on Lean’s π.
 
 ## Chapter 5 opening and §5.1 Periodic functions

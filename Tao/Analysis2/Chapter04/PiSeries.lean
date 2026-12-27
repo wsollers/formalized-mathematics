@@ -16,14 +16,6 @@ theorem oddCoefficientSigned : oddCoefficient = signed 0 oddReciprocal := by
   funext n
   simp [oddCoefficient,signed,oddReciprocal,div_eq_mul_inv]
 
-theorem exercise_4_7_9 : SumsTo oddCoefficient (firstSineZero/4) ∧
-    firstSineZero = 4 * SeriesValue oddCoefficient exercise_4_7_9_alternating := by
-  have h := exercise_4_7_9_abel
-  rw [exercise_4_7_9_quarter] at h
-  exact ⟨h,by rw [remark_7_2_3 (valueSums _) h]; ring⟩
-
-abbrev LeibnizSeriesForPi := exercise_4_7_9
-
 theorem exercise_4_7_9_bounds : 4 - 4/3 < firstSineZero ∧ firstSineZero < 4 := by
   have ht := exercise_4_7_9.1
   rw [oddCoefficientSigned] at ht
