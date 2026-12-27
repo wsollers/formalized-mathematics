@@ -71,7 +71,7 @@ theorem example_5_2_3 : PeriodicInner (fun _ => 1) (harmonic 1) = 0 := by
     funext x
     rw [one_mul,harmonicConjugate]
     norm_num
-  rw [PeriodicInner,definition_5_2_1,he]
+  rw [PeriodicInner,he]
   exact harmonicIntegral (by norm_num)
 
 abbrev FirstHarmonicOrthogonalToConstants := example_5_2_3

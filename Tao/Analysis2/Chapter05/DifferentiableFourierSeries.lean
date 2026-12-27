@@ -16,7 +16,7 @@ variable {f g : ℝ → ℂ} {x : ℝ} {a : ℂ}
 
 theorem shiftedCoefficient (g : ℝ → ℂ) (n : ℤ) :
     FourierTransform (character 1 * g) n = FourierTransform g (n-1) := by
-  unfold FourierTransform definition_5_3_7 PeriodicInner definition_5_2_1
+  unfold FourierTransform definition_5_3_7 PeriodicInner
   congr 1
   funext t
   rw [Pi.mul_apply,← characterNeg,← characterNeg,

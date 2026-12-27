@@ -28,7 +28,7 @@ theorem lemma_5_3_5 (n m : ℤ) :
     PeriodicNorm (character n) = 1 := by
   refine ⟨?_,harmonicNorm n⟩
   have he := funext (characterProductConjugate n m)
-  rw [PeriodicInner,definition_5_2_1,he,characterIntegral]
+  rw [PeriodicInner,he,characterIntegral]
   simp only [sub_eq_zero]
 
 abbrev CharactersOrthonormal := lemma_5_3_5

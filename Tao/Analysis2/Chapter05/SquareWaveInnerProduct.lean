@@ -68,7 +68,7 @@ theorem squareWaveEnergy : PeriodicNorm squareWave ^ 2 = 1/2 := by
       simp [hl t ht]
     · intro t ht
       simp [hr t ht]
-  rw [PeriodicNorm,p111_l20,PeriodicInner,definition_5_2_1,complexIntegralValue h,
+  rw [PeriodicNorm,p111_l20,PeriodicInner,complexIntegralValue h,
     ofReal_re,Real.sq_sqrt (by norm_num)]
 
 theorem waveErrorExpansion (hf : ContinuousPeriodic f) :
@@ -81,7 +81,7 @@ theorem waveErrorExpansion (hf : ContinuousPeriodic f) :
   have hw : RI (Icc 0 1) (fun t => (squareWave t).re) (1/2) :=
     squareWaveMask h₁ (fun t ht => by simp [hl t ht]) (fun t ht => by simp [hr t ht])
   have hm := squareWaveMaskInner hf.2
-  rw [PeriodicInner,definition_5_2_1,complexIntegralValue hm]
+  rw [PeriodicInner,complexIntegralValue hm]
   have hq := (remark_5_2_4 hf hf).1
   rw [(p111_l33 hf).2.2,ofReal_re] at hq
   apply (waveErrorIntegral hf.2).unique

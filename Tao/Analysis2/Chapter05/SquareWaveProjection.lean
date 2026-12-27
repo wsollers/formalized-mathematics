@@ -19,7 +19,7 @@ theorem waveInnerSum (N : ℕ) (c : ℤ → ℂ) :
       ∑ n ∈ frequencyBand N, conj (c n) * FourierTransform squareWave n := by
   have hi (n : ℤ) : Continuous (fun t => conj (c n) * conj (character n t)) :=
     continuous_const.mul (p113_l29 n).2.star
-  rw [PeriodicInner,definition_5_2_1,complexIntegralValue
+  rw [PeriodicInner,complexIntegralValue
     (squareWaveMaskInner (periodicTrigSum N c).2)]
   simp only [trigSumAt,map_sum,map_mul]
   rw [intervalIntegral.integral_finsetSum (f := fun n t => conj (c n) * conj (character n t))
@@ -27,7 +27,7 @@ theorem waveInnerSum (N : ℕ) (c : ℤ → ℂ) :
   apply Finset.sum_congr rfl
   intro n _
   rw [intervalIntegral.integral_const_mul,FourierTransform,definition_5_3_7,
-    PeriodicInner,definition_5_2_1,complexIntegralValue (squareWaveMaskInner (p113_l29 n).2)]
+    PeriodicInner,complexIntegralValue (squareWaveMaskInner (p113_l29 n).2)]
 
 theorem waveProjection (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicInner squareWave (trigSum M c) =

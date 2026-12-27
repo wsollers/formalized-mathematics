@@ -681,8 +681,14 @@ Section 5.1 begins with periodic functions and Exercise 5.1.1.
 The historical pointwise claim is tested on a periodic indicator.
 On PDF 109 the closed-interval warning is refuted by gluing two
 periods. The corrected half-open warning has a checked counterexample.
-All three exercises of §5.1 are proved. The opening of §5.2 through
-Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
+All three exercises of §5.1 are proved.
+
+Definition 5.2.1 (`definition_5_2_1`, PDF 110) now uses the
+space of continuous unit-periodic functions and §3.6 Darboux
+integrals. The supplied comparison `periodicInnerExtension`
+identifies the general formula used later for the square wave
+with this inner product on the stated space. The opening of §5.2
+through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
 are proved. The square wave and two spike constructions complete
 Exercises 5.2.5–6 and Remarks 5.2.9–10. All three exercises

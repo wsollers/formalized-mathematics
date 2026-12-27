@@ -59,7 +59,7 @@ abbrev FejerKernelNonnegative := @p118_l34
 theorem p118_l35 (N : ℕ) : complexIntegral 0 1 (FejerKernel N) = 1 := by
   have he := corollary_5_3_6_coeff N (fejerWeight N) 0
   have hz : (0:ℤ) ∈ frequencyBand N := inFrequencyBand.mpr (by omega)
-  rw [truncated,if_pos hz,PeriodicInner,definition_5_2_1,characterZero] at he
+  rw [truncated,if_pos hz,PeriodicInner,characterZero] at he
   simpa [FejerKernel,p117_l45,fejerWeight] using he
 
 abbrev FejerKernelMass := p118_l35

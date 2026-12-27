@@ -1,9 +1,9 @@
-import Tao.Analysis2.Chapter05.PeriodicMetric
+import Tao.Analysis2.Chapter05.ContinuousPeriodicInner
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
-/-! Definition 5.2.1 and Remark 5.2.2 (PDF 110). Integrate the real
+/-! Remark 5.2.2 (PDF 110). Integrate the real
 and imaginary parts with the Riemann integral of Volume I. For a
 continuous integrand compare each answer with the interval integral
 by exhibiting its primitive and applying the fundamental theorem. -/
@@ -60,15 +60,20 @@ theorem complexIntegralBridge (h : a ≤ b) (hf : Continuous f) :
     complexIntegral a b f = ∫ t in a..b, f t :=
   complexIntegralValue (continuousComplexIntegral h hf)
 
-def definition_5_2_1 (f g : ℝ → ℂ) : ℂ :=
+/-- The extension used for discontinuous examples, including the square wave.
+On the space of Definition 5.2.1 it agrees with the two Darboux integrals. -/
+def PeriodicInner (f g : ℝ → ℂ) : ℂ :=
   complexIntegral 0 1 (fun t => f t * conj (g t))
 
-abbrev PeriodicInner := definition_5_2_1
+theorem periodicInnerExtension (f g : ContinuousPeriodicFunction) :
+    PeriodicInner f.val g.val = ContinuousPeriodicInner f g :=
+  (complexIntegralBridge zero_le_one (f.property.2.mul g.property.2.star)).trans
+    (continuousPeriodicInnerValue f g).symm
 
 theorem remark_5_2_4 (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ComplexRI 0 1 (fun t => f t * conj (g t)) (PeriodicInner f g) := by
   have hc : Continuous (fun t => f t * conj (g t)) := hf.2.mul hg.2.star
-  rw [PeriodicInner,definition_5_2_1,complexIntegralBridge zero_le_one hc]
+  rw [PeriodicInner,complexIntegralBridge zero_le_one hc]
   exact continuousComplexIntegral zero_le_one hc
 
 abbrev InnerProductIntegrable := @remark_5_2_4
