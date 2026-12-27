@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 73 | 214 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 74 | 213 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1812 | 465 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1813 | 464 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -725,6 +725,12 @@ sum of the two squares. This gives absolute convergence. Apply
 Lemma A.1.3 to the first `n` terms of each sequence. Taking limits
 of the three partial sums gives the infinite Cauchy–Schwarz
 inequality.
+
+The hint to Exercise A.1.9(b) requires convergence of the series
+under the square root. In `FiniteSquareDifferenceSum` expand
+`(xᵢ − yᵢ)²` into the two squares minus twice the product.
+The square series converge by definition and the cross term
+converges absolutely by part (a).
 
 Six literal items remain open. The claim on page 235, A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

@@ -56,4 +56,20 @@ theorem exercise_A_1_9_a (x y : SquareSummableSequences) :
   exact FiniteCauchySchwarz (fun i : Fin n => x i.val) (fun i => y i.val)
 abbrev InfiniteCauchySchwarz := @exercise_A_1_9_a -- 236:47-67
 
+/-- Hint to Exercise A.1.9(b). The series under the square root
+has a finite sum. Expand the square and use the absolute convergence
+of the product series from part (a) for the cross term. -/
+theorem p236_l70 (x y : SquareSummableSequences) :
+    Summable (fun i : ℕ => (x i - y i) ^ 2) := by
+  have squaresX := (SquareSumCondition x).mp (lp.memℓp x)
+  have squaresY := (SquareSumCondition y).mp (lp.memℓp y)
+  have products : Summable (fun i : ℕ => x i * y i) :=
+    summable_abs_iff.mp (InfiniteCauchySchwarz x y).1
+  have expanded := (squaresX.add squaresY).sub (products.mul_left 2)
+  have identity (i : ℕ) : (x i - y i) ^ 2 = x i ^ 2 + y i ^ 2 - 2 * (x i * y i) := by
+    ring
+  simp only [identity]
+  exact expanded
+abbrev FiniteSquareDifferenceSum := @p236_l70 -- 236:70-71
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

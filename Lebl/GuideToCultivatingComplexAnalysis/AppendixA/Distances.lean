@@ -13,7 +13,4 @@ open Lebl.BasicAnalysis1.Chapter07 Set Metric
 abbrev exercise_A_1_9_b := @exercise_7_1_13_b
 abbrev HilbertDistance := @exercise_A_1_9_b -- 236:68-71
 
-abbrev p236_l70 := @p263_l41
-abbrev FiniteSquareDifferenceSum := @p236_l70 -- 236:70-71
-
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
