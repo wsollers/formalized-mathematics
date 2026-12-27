@@ -378,4 +378,37 @@ abbrev exercise_A_2_2 {r : ℝ} (x : X) (positive : 0 < r) :
     IsClosed (Metric.closedBall x r) := (proposition_A_2_8 x positive).2.1
 abbrev ClosedDistanceSublevel := @exercise_A_2_2 -- 239:22-23
 
+/-- On p. 239 the half segment is a ball in the unit interval.
+In the real line, test openness at zero and openness of the
+complement at one half. -/
+theorem p239_l24 :
+    IsOpen ((Subtype.val : Set.Icc (0 : ℝ) 1 → ℝ) ⁻¹' Set.Ico 0 (1 / 2)) ∧
+    ¬IsOpen (Set.Ico (0 : ℝ) (1 / 2)) ∧ ¬IsClosed (Set.Ico (0 : ℝ) (1 / 2)) := by
+  have halfPositive : (0 : ℝ) < 1 / 2 := half_pos zero_lt_one
+  refine ⟨?_, ?_, ?_⟩
+  · rw [← HalfBallAtEndpoint.1, Set.preimage_image_eq _ Subtype.val_injective]
+    exact (BallMarginAndClosedBall unitIntervalLeft halfPositive).1
+  · intro openSegment
+    obtain ⟨radius, positive, inside⟩ :=
+      (OpenAndClosedCriteria _).1.mp openSegment 0 ⟨le_rfl, halfPositive⟩
+    obtain ⟨point, near, negative⟩ := (BothHalfSegmentEndpointsObstruct positive).1
+    exact (not_lt_of_ge (inside near).1) negative
+  · intro closedSegment
+    have outside : (1 / 2 : ℝ) ∈ (Set.Ico 0 (1 / 2))ᶜ :=
+      fun member => lt_irrefl _ member.2
+    have openComplement := (OpenAndClosedCriteria _).2.mp closedSegment
+    obtain ⟨radius, positive, inside⟩ :=
+      (OpenAndClosedCriteria _).1.mp openComplement (1 / 2) outside
+    let step := min radius (1 / 2) / 2
+    have capped := lt_min positive halfPositive
+    have short : step < min radius (1 / 2) := half_lt_self capped
+    have within : step < radius := short.trans_le (min_le_left _ _)
+    have aboveZero : 0 < 1 / 2 - step := sub_pos.mpr (short.trans_le (min_le_right _ _))
+    have belowHalf : 1 / 2 - step < 1 / 2 := sub_lt_self _ (half_pos capped)
+    have near : 1 / 2 - step ∈ Metric.ball (1 / 2 : ℝ) radius := by
+      rw [(SymmetricIntervals _ _).1]
+      exact ⟨sub_lt_sub_left within _, belowHalf.trans (lt_add_of_pos_right _ positive)⟩
+    exact inside near ⟨aboveZero.le, belowHalf⟩
+abbrev HalfSegmentChangesTopology := @p239_l24 -- 239:24-26
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev p239_l24 := @p266_l42
-abbrev HalfSegmentChangesTopology := @p239_l24 -- 239:24-26
-
 abbrev proposition_A_2_9 := @proposition_7_2_10
 abbrev RealIntervalsAndRays := @proposition_A_2_9 -- 239:27-28
 
