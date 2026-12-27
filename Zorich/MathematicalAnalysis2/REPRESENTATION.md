@@ -3051,3 +3051,19 @@ reverses the inequalities. The conclusion still applies when
 several points attain a minimum or maximum. If the equation
 for stationary points has only one solution, it locates any
 interior extremum already known to exist.
+
+PDF 106:18–33. Represent a C¹ curve on [a,b] by the pair of
+continuous functions (f,f′) satisfying the derivative relation
+within the segment, including the one-sided derivatives at
+its endpoints. Addition and scalar multiplication preserve
+this relation. For a < b the first function uniquely determines
+the second. The subspace inherits the maximum of their uniform
+norms, as used in Example 1. On a singleton the integral is zero
+for every possible choice of derivative data.
+
+Use Euclidean three-space for the arguments of L. Extend each
+component of the curve by zero for interval integration as in
+§10.2, Example 3. The path x ↦ (x,f(x),f′(x)) is continuous on
+the closed segment, and differentiability of L implies continuity
+there along the path. The resulting real integral is unchanged
+by either extension outside [a,b].

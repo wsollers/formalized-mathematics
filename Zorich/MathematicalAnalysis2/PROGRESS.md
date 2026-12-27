@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1 and §10.6.2
-(printed pp. 1–89, PDF 18:1–106:16). The next passage begins at PDF 106:17.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.72)
+(printed pp. 1–90, PDF 18:1–107:4). The next passage begins at PDF 107:5.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -53,7 +53,8 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| Cumulative | 18–106 | 874 | 24 | 45 | 943 |
+| §10.6.3 Some examples through (10.72) | 106–107 | 2 | 0 | 0 | 2 |
+| Cumulative | 18–107 | 876 | 24 | 45 | 945 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1197,6 +1198,12 @@ of local extremum by testing the coordinate axes.
 [StationaryCandidates](Chapter10/StationaryCandidates.lean)
 supplies the first-order argument for §10.6.2, Remark 3 and
 reduces the search for a known extremum to stationary points.
+
+[DifferentiableCurves](Chapter10/DifferentiableCurves.lean)
+constructs the domain of the functional in §10.6.3, Example 1.
+[VariationalFunctional](Chapter10/VariationalFunctional.lean)
+proves that the integral defining (10.71)–(10.72) exists
+and depends only on the curve and its derivative on the segment.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
