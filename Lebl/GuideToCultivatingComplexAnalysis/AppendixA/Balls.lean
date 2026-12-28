@@ -521,4 +521,31 @@ theorem p240_l07 (Y : Set X) (x : Y) (r : ℝ) :
     exact Metric.mem_ball.mp near
 abbrev RelativeBallTrace := @p240_l07 -- 240:5-7
 
+/-- Exercise A.2.4. Choose a ball at each point of the relative
+open set and take the union of the ambient balls of the same
+radii. The ball equality on line 7 gives the reverse inclusion
+in the image formula directly. -/
+theorem exercise_A_2_4 (Y : Set X) {U : Set Y} (relativeOpen : IsOpen U) :
+    ∃ V : Set X, IsOpen V ∧ Subtype.val '' U = V ∩ Y := by
+  have balls (x : U) := (OpenAndClosedCriteria U).1.mp relativeOpen x.val x.property
+  let radius (x : U) := Classical.choose (balls x)
+  have fits (x : U) : 0 < radius x ∧ Metric.ball x.val (radius x) ⊆ U :=
+    Classical.choose_spec (balls x)
+  let ambient (x : U) := Metric.ball x.val.val (radius x)
+  have openBalls (x : U) : IsOpen (ambient x) :=
+    (BallMarginAndClosedBall x.val.val (fits x).1).1
+  refine ⟨⋃ x : U, ambient x, isOpen_iUnion openBalls, ?_⟩
+  ext y
+  constructor
+  · rintro ⟨z, member, rfl⟩
+    exact ⟨Set.mem_iUnion.mpr ⟨⟨z, member⟩, Metric.mem_ball_self (fits ⟨z, member⟩).1⟩,
+      z.property⟩
+  · rintro ⟨covered, belongs⟩
+    obtain ⟨x, near⟩ := Set.mem_iUnion.mp covered
+    have trace : y ∈ Subtype.val '' Metric.ball x.val (radius x) := by
+      rw [RelativeBallTrace]
+      exact ⟨near, belongs⟩
+    exact Set.image_mono (fits x).2 trace
+abbrev FindAmbientOpenSet := @exercise_A_2_4 -- 240:11-14
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
