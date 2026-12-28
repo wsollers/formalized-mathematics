@@ -357,3 +357,8 @@ import Zorich.MathematicalAnalysis2.Chapter10.CycloidSecants
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidCusp
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidEndpoint
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidScales
+import Zorich.MathematicalAnalysis2.Chapter10.CycloidGraphRestriction
+import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
+import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
+import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues
+import Zorich.MathematicalAnalysis2.Chapter10.EulerConditionInsufficient

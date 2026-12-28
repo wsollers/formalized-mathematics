@@ -3501,3 +3501,26 @@ This proves nonuniqueness in the parametric family (10.92).
 Both parameter intervals extend beyond the first depth maximum.
 No assertion of multiple minimizing graphs follows from the
 endpoint calculation.
+
+### §10.6.3 Example 3, PDF 111:27–28
+
+Nonuniqueness of endpoint solutions alone does not exclude a
+local extremum. The two cycloids used in the preceding sketch
+both extend past the first depth maximum. The parameters π ± u
+give equal depths and different horizontal coordinates for small
+positive u, so neither full arc is a graph of the type in (10.71).
+
+To complete the comparison of Euler candidates within the stated
+graph class, take q(x) = x² − x and L(x,u,v) = u³(u − q(x))².
+Both the zero path and q solve (10.80) on [0,1] with zero endpoints.
+The velocity partial vanishes identically, and the position partial
+vanishes on both paths. The polynomial's two differential stages
+are checked in the book's operator spaces via the remainder estimate
+of (10.31). For the fixed-endpoint variation c q, the integral is
+(−c)³(c − 1)² times the positive integral of (x − x²)⁵.
+The paths for c and −c tend to the zero path in the C¹ norm,
+and their functional values have opposite signs for 0 < c < 1.
+Thus this solution of (10.80) is neither a local minimum nor
+a local maximum. The general claim is proved with this added
+comparison, without treating the multiple scales as a proof
+of insufficiency by themselves.
