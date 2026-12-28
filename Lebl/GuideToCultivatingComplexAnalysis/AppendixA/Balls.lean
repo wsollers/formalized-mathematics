@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Euclidean
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Topology.Instances.Nat
 import Mathlib.Data.Finset.Max
@@ -754,5 +755,57 @@ theorem exercise_A_2_9_counterexample :
   rintro ⟨_, _, center, _⟩
   exact Empty.elim center
 abbrev EmptyObstructionToBound := @exercise_A_2_9_counterexample -- 240:41-42
+
+/-- Exercise A.2.10. A box of radius δ lies in the region
+of Euclidean distance at most √n δ, and each coordinate distance
+is at most the Euclidean distance. Choosing δ = r / (√n + 1)
+gives a strict bound by r even in dimension zero. -/
+theorem exercise_A_2_10 {n : ℕ} (S : Set (RealCoordinates n)) :
+    IsOpen S ↔ ∀ x ∈ S, ∃ r : ℝ, 0 < r ∧
+      {y : RealCoordinates n | ∀ i, y i ∈ Set.Ioo (x i - r) (x i + r)} ⊆ S := by
+  have squared (y x : RealCoordinates n) :
+      dist y x ^ 2 = ∑ i, dist (y i) (x i) ^ 2 := by
+    rw [(EuclideanDistanceFormula n).2, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]
+    simp only [Real.dist_eq, sq_abs]
+  rw [(OpenAndClosedCriteria S).1]
+  constructor
+  · intro openSet x member
+    obtain ⟨radius, positive, inside⟩ := openSet x member
+    have root := Real.sqrt_nonneg (n : ℝ)
+    have denominator := add_pos_of_nonneg_of_pos root zero_lt_one
+    let width := radius / (Real.sqrt n + 1)
+    have widthPositive : 0 < width := div_pos positive denominator
+    refine ⟨width, widthPositive, ?_⟩
+    intro y inBox
+    have coordinate (i : Fin n) : dist (y i) (x i) ^ 2 ≤ width ^ 2 := by
+      have near := inBox i
+      rw [← (SymmetricIntervals _ _).1, Metric.mem_ball] at near
+      exact (sq_le_sq₀ dist_nonneg widthPositive.le).mpr near.le
+    have bound : dist y x ≤ Real.sqrt n * width := by
+      apply (sq_le_sq₀ dist_nonneg (mul_nonneg root widthPositive.le)).mp
+      rw [squared, mul_pow, Real.sq_sqrt (Nat.cast_nonneg n)]
+      calc
+        _ ≤ ∑ _ : Fin n, width ^ 2 := Finset.sum_le_sum fun i _ => coordinate i
+        _ = (n : ℝ) * width ^ 2 := by rw [Finset.sum_const, Finset.card_univ,
+          Fintype.card_fin, nsmul_eq_mul]
+    apply inside
+    rw [Metric.mem_ball]
+    calc
+      _ ≤ _ := bound
+      _ < (Real.sqrt n + 1) * width := mul_lt_mul_of_pos_right (lt_add_one _) widthPositive
+      _ = radius := mul_div_cancel₀ _ denominator.ne'
+  · intro boxes x member
+    obtain ⟨radius, positive, inside⟩ := boxes x member
+    refine ⟨radius, positive, ?_⟩
+    intro y near
+    apply inside
+    intro i
+    rw [← (SymmetricIntervals _ _).1, Metric.mem_ball]
+    apply lt_of_le_of_lt _ (Metric.mem_ball.mp near)
+    apply (sq_le_sq₀ dist_nonneg dist_nonneg).mp
+    rw [squared]
+    exact Finset.single_le_sum (f := fun j => dist (y j) (x j) ^ 2)
+      (fun _ _ => sq_nonneg _) (Finset.mem_univ i)
+abbrev CenteredBoxesGenerateTopology := @exercise_A_2_10 -- 241:3-7
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

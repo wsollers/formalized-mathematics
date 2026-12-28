@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev exercise_A_2_10 := @exercise_7_2_18
-abbrev CenteredBoxesGenerateTopology := @exercise_A_2_10 -- 241:3-7
-
 theorem p241_l09 (S : Set X) (h : IsPathConnected S) : IsConnected S :=
   h.isConnected
 abbrev PathsSufficeForConnectivity := @p241_l09 -- 241:9-11
