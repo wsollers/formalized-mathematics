@@ -357,6 +357,12 @@ import Zorich.MathematicalAnalysis2.Chapter10.CycloidSecants
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidCusp
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidEndpoint
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidScales
+import Zorich.MathematicalAnalysis2.Chapter10.FirstCycloidArch
+import Zorich.MathematicalAnalysis2.Chapter10.FirstArchEndpoint
+import Zorich.MathematicalAnalysis2.Chapter10.CycloidTransitTime
+import Zorich.MathematicalAnalysis2.Chapter10.CycloidMotion
+import Zorich.MathematicalAnalysis2.Chapter10.CycloidArchComparison
+import Zorich.MathematicalAnalysis2.Chapter10.PreferredCycloidScale
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidGraphRestriction
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through insufficiency of the Euler condition
-(printed pp. 1–94, PDF 18:1–111:28). The next passage begins at PDF 111:29.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3
+(printed pp. 1–94, PDF 18:1–111:30). The next passage begins at PDF 111:31.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
 (printed p. 95, PDF 112:29–34), and Problem 5(a), needed in Example 3
 (printed p. 95, PDF 112:43–46).
@@ -56,10 +56,10 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through insufficiency of the Euler condition | 106–111 | 41 | 1 | 7 | 49 |
+| §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
 | §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–111, 112 | 917 | 25 | 52 | 994 |
+| Cumulative | 18–111, 112 | 918 | 25 | 52 | 995 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1377,6 +1377,14 @@ smooth Euler solutions for a common endpoint problem.
 `EulerVariationValues.lean` and `EulerConditionInsufficient.lean`
 exhibit smaller and larger functional values arbitrarily near one
 of those solutions.
+
+§10.6.3 Example 3 ends with the direct comparison of travel times
+(`p111_l28`). `FirstCycloidArch.lean` and `FirstArchEndpoint.lean`
+give existence and uniqueness on the first arch.
+`CycloidTransitTime.lean` and `CycloidMotion.lean` compute the
+time and exhibit the motion. `CycloidArchComparison.lean` and
+`PreferredCycloidScale.lean` prove the largest scale is fastest
+among all cycloid solutions with the prescribed endpoint.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

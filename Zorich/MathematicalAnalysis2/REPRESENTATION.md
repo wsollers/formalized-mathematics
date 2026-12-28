@@ -3524,3 +3524,26 @@ Thus this solution of (10.80) is neither a local minimum nor
 a local maximum. The general claim is proved with this added
 comparison, without treating the multiple scales as a proof
 of insufficiency by themselves.
+
+### §10.6.3 Example 3, PDF 111:28–30
+
+For the positive coordinates assumed on PDF 109, intersect the
+ray through (x,y) with the unit cycloid. Its ratio
+(t − sin t)/(1 − cos t) is strictly increasing on 0 < t < 2π.
+The secant estimate near zero and the intermediate value theorem
+give a crossing, hence a unique first-arch solution.
+
+Dividing the arc element by the speed from (10.83) gives the
+constant √(a/g) off the countable set of cusps. The time to
+parameter t is therefore t√(a/g). The motion with angular rate
+√(g/a) starts from rest and realizes this time. Its acceleration
+minus gravity is normal to the velocity.
+
+For a competitor reaching the same endpoint at u ≥ 2π, the
+bound |sin(u − 2π)| ≤ u − 2π gives y ≥ πx and gT² ≥ 2πy.
+The first-arch solution then has π < t < 2π, so sin t < 0
+and gT² < 2πy. Its horizontal displacement per unit scale is
+less than 2π, while every later competitor has displacement per
+unit scale at least 2π. Thus the largest scale wins the comparison.
+The quantifiers range over all cycloid solutions of (10.92).
+This comparison makes no sufficiency claim for arbitrary tracks.
