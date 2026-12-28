@@ -393,15 +393,17 @@ private theorem interval_of_no_gaps {S : Set ℝ} (many : S.Nontrivial)
         ⟨sSup S, (rightEnd above).imp (recover.trans ·) (recover.trans ·)⟩))
     · exact Or.inr (Or.inr (Or.inr (recover.trans (rightInfinite above))))
 
-/-- The infimum construction on p. 242. Starting at x in U,
-take the infimum z of the points of V between x and y. Openness
-places z in U and then gives a point of V still inside U. -/
-private theorem interval_cover_overlap {S U V : Set ℝ} (openU : IsOpen U) (openV : IsOpen V)
-    (cover : S = (U ∩ S) ∪ (V ∩ S)) {x y : ℝ}
-    (left : x ∈ U) (right : y ∈ V) (ordered : x ≤ y)
-    (inside : Set.Icc x y ⊆ S) : (U ∩ V ∩ S).Nonempty := by
+/-- On p. 242 Lebl uses the first contact level z with V in
+[x,y]. It belongs to U, and every ball about z contained in U
+contains a point w of V with z ≤ w < z + δ. -/
+theorem p242_l32 {x y : ℝ} (ordered : x < y) {U V : Set ℝ}
+    (_openU : IsOpen U) (openV : IsOpen V) (left : x ∈ U) (right : y ∈ V)
+    (cover : Set.Icc x y ⊆ U ∪ V) :
+    let z := sInf (V ∩ Set.Icc x y)
+    z ∈ U ∧ ∀ δ : ℝ, 0 < δ → Metric.ball z δ ⊆ U →
+      ∃ w ∈ U ∩ V ∩ Set.Icc x y, z ≤ w ∧ w < z + δ := by
   let points := V ∩ Set.Icc x y
-  have endpoint : y ∈ points := ⟨right, ordered, le_rfl⟩
+  have endpoint : y ∈ points := ⟨right, ordered.le, le_rfl⟩
   have nonempty : points.Nonempty := ⟨y, endpoint⟩
   have bounded : BddBelow points := ⟨x, fun _ member => member.2.1⟩
   let z := sInf points
@@ -420,16 +422,38 @@ private theorem interval_cover_overlap {S U V : Set ℝ} (openU : IsOpen U) (ope
       have member : t ∈ points :=
         ⟨ball near, (max_lt_iff.mp before).1.le, after.le.trans upper⟩
       exact (not_lt_of_ge (csInf_le bounded member)) after
-    rcases cover.subset (inside ⟨lower, upper⟩) with inFirst | inSecond
-    · exact inFirst.1
-    · exact (outside inSecond.1).elim
-  obtain ⟨r, positive, ball⟩ := (OpenAndClosedCriteria U).1.mp openU z first
+    rcases cover ⟨lower, upper⟩ with inFirst | inSecond
+    · exact inFirst
+    · exact (outside inSecond).elim
+  refine ⟨first, ?_⟩
+  intro δ positive ball
   obtain ⟨w, member, close⟩ :=
-    exists_lt_of_csInf_lt nonempty (show z < z + r from lt_add_of_pos_right _ positive)
-  have near : w ∈ Metric.ball z r := by
-    rw [(SymmetricIntervals z r).1]
-    exact ⟨(sub_lt_self z positive).trans_le (csInf_le bounded member), close⟩
-  exact ⟨w, ⟨ball near, member.1⟩, inside member.2⟩
+    exists_lt_of_csInf_lt nonempty (show z < z + δ from lt_add_of_pos_right _ positive)
+  have lowerBound : z ≤ w := csInf_le bounded member
+  have near : w ∈ Metric.ball z δ := by
+    rw [(SymmetricIntervals z δ).1]
+    exact ⟨(sub_lt_self z positive).trans_le lowerBound, close⟩
+  exact ⟨w, ⟨⟨ball near, member.1⟩, member.2⟩, lowerBound, close⟩
+abbrev ContactWithSecondOpenSet := @p242_l32 -- 242:32-47
+
+/-- Apply the contact argument to a segment in the set being
+covered. If the endpoints coincide they already witness overlap. -/
+private theorem interval_cover_overlap {S U V : Set ℝ} (openU : IsOpen U) (openV : IsOpen V)
+    (cover : S = (U ∩ S) ∪ (V ∩ S)) {x y : ℝ}
+    (left : x ∈ U) (right : y ∈ V) (ordered : x ≤ y)
+    (inside : Set.Icc x y ⊆ S) : (U ∩ V ∩ S).Nonempty := by
+  rcases ordered.eq_or_lt with equal | strict
+  · subst y
+    exact ⟨x, ⟨left, right⟩, inside ⟨le_rfl, le_rfl⟩⟩
+  have covered : Set.Icc x y ⊆ U ∪ V := by
+    intro t member
+    rcases cover.subset (inside member) with first | second
+    · exact Or.inl first.1
+    · exact Or.inr second.1
+  obtain ⟨first, contact⟩ := ContactWithSecondOpenSet strict openU openV left right covered
+  obtain ⟨radius, positive, ball⟩ := (OpenAndClosedCriteria U).1.mp openU _ first
+  obtain ⟨w, ⟨both, onSegment⟩, _⟩ := contact radius positive ball
+  exact ⟨w, both, inside onSegment⟩
 
 /-- Proposition A.2.15. Example A.2.14 rules out any missing
 intermediate point. Conversely, the infimum argument shows that

@@ -16,9 +16,6 @@ theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 
-abbrev p242_l32 := @p269_l17
-abbrev ContactWithSecondOpenSet := @p242_l32 -- 242:32-47
-
 abbrev example_A_2_16 := @example_7_2_17
 abbrev DiscretePairBall := @example_A_2_16 -- 242:48-50
 
