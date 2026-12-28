@@ -3251,3 +3251,19 @@ By (10.79) this quotient has a derivative throughout the closed
 interval in the one-sided sense at either endpoint. The equation
 gives zero for that derivative. Integration from 0 to each x
 shows that the quotient equals its value at the left endpoint.
+
+PDF 109:19–25. Use [0,1] throughout, as specified on PDF 108.
+The occurrence of [a,b] on line 22 denotes this same interval.
+Constancy of u/√(1 + u²) on an interval implies constancy of u²
+there by squaring and cross-multiplying. Comparing the endpoints
+with their midpoint excludes any nontrivial interval. If f′ took
+two distinct values, continuity would supply every intermediate
+value, contradicting (10.82). Integrating the constant derivative
+gives a line. The values at zero and one force f to vanish.
+
+The source restricts the planar problem to C¹ graphs on PDF
+108:43–47. To check minimality in that entire class, compare the
+speed in (10.81) to one. If f′ is nonzero anywhere the comparison
+is strict on a relative neighborhood, so the integral exceeds one.
+The horizontal segment realizes length one. This supplied check
+does not require the minimizer to be C².
