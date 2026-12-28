@@ -16,9 +16,6 @@ theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 
-abbrev p241_l15 := @p268_l11
-abbrev DisconnectedNonempty := @p241_l15 -- 241:14-17
-
 abbrev p241_l18 := @p268_l15
 abbrev SpacePartition := @p241_l18 -- 241:18-21
 

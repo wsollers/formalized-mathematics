@@ -49,4 +49,32 @@ theorem definition_A_2_12 (S : Set X) :
     · exact disjoint ⟨y, Set.mem_univ _, full.symm ▸ Set.mem_univ y, inV⟩
 abbrev ClopenCharacterization := @definition_A_2_12 -- 241:12-17
 
+/-- On p. 241 Lebl calls a nonempty set disconnected when it
+fails to be connected in the subspace topology. -/
+def p241_l15 (S : Set X) : Prop := S.Nonempty ∧ ¬IsConnected S
+abbrev DisconnectedNonempty := @p241_l15 -- 241:14-17
+
+/-- Definition A.2.12 detects disconnection by a nontrivial
+clopen subset. Such a subset supplies a point of S, so the
+criterion does not classify the empty set as disconnected. -/
+theorem disconnected_iff_exists_nontrivial_clopen (S : Set X) :
+    DisconnectedNonempty S ↔ ∃ V : Set S, IsClopen V ∧ V ≠ ∅ ∧ V ≠ Set.univ := by
+  constructor
+  · rintro ⟨nonempty, disconnected⟩
+    by_contra missing
+    apply disconnected
+    apply (ClopenCharacterization S).mpr
+    refine ⟨nonempty, ?_⟩
+    intro V clopen
+    by_cases empty : V = ∅
+    · exact Or.inl empty
+    · right
+      by_contra proper
+      exact missing ⟨V, clopen, empty, proper⟩
+  · rintro ⟨V, clopen, nonempty, proper⟩
+    obtain ⟨x, _⟩ := Set.nonempty_iff_ne_empty.mpr nonempty
+    refine ⟨⟨x.val, x.property⟩, ?_⟩
+    intro connected
+    exact ((ClopenCharacterization S).mp connected).2 V clopen |>.elim nonempty proper
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
