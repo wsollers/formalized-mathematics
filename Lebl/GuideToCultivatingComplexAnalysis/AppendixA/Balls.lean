@@ -744,4 +744,15 @@ theorem exercise_A_2_9_corrected [Nonempty X] :
       exact inside y ((min_le_left (dist y x) 1).trans_lt (Metric.mem_ball.mp near))
 abbrev BoundedEquivalentForInhabitedSpace := @exercise_A_2_9_corrected -- 240:41-42
 
+/-- Counterexample to Exercise A.2.9 as printed. Exercise A.1.1
+allows the discrete metric on the empty set. Even without asking
+for the same open sets, a replacement metric bounded in the sense
+of Definition A.1.10 would supply a point of the empty set. -/
+theorem exercise_A_2_9_counterexample :
+    ¬∃ d : Empty → Empty → ℝ, MetricConditions d ∧
+      ∃ center : Empty, ∃ bound : ℝ, ∀ y : Empty, d center y ≤ bound := by
+  rintro ⟨_, _, center, _⟩
+  exact Empty.elim center
+abbrev EmptyObstructionToBound := @exercise_A_2_9_counterexample -- 240:41-42
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

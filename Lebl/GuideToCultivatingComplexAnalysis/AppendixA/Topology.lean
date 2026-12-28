@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev exercise_A_2_9_counterexample := @exercise_7_2_16_counterexample
-abbrev EmptyObstructionToBound := @exercise_A_2_9_counterexample -- 240:41-42
-
 abbrev exercise_A_2_10 := @exercise_7_2_18
 abbrev CenteredBoxesGenerateTopology := @exercise_A_2_10 -- 241:3-7
 
