@@ -302,4 +302,175 @@ theorem example_A_2_14 {S : Set ℝ} {x y z : ℝ}
       · exact upper.2
 abbrev GapSeparatesRealSet := @example_A_2_14 -- 242:12-18
 
+/-- In Proposition A.2.15 Lebl lists a single point separately.
+Thus the bounded intervals here have distinct endpoints. -/
+def RealInterval (S : Set ℝ) : Prop :=
+  (∃ a b : ℝ, a < b ∧ (S = Set.Icc a b ∨ S = Set.Ioo a b ∨
+    S = Set.Ioc a b ∨ S = Set.Ico a b)) ∨
+  (∃ a : ℝ, S = Set.Ici a ∨ S = Set.Ioi a) ∨
+  (∃ b : ℝ, S = Set.Iic b ∨ S = Set.Iio b) ∨ S = Set.univ
+
+/-- Make explicit the step from "no gaps" to an interval. The
+points at or above some member form an upper ray or the whole
+line, and dually for those at or below some member. The two rays
+determine all endpoint choices. -/
+private theorem interval_of_no_gaps {S : Set ℝ} (many : S.Nontrivial)
+    (noGaps : S.OrdConnected) : RealInterval S := by
+  obtain ⟨x, xIn, y, yIn, ordered⟩ := many.exists_lt
+  have nonempty : S.Nonempty := ⟨x, xIn⟩
+  let lower := {t : ℝ | ∃ u ∈ S, u ≤ t}
+  let upper := {t : ℝ | ∃ v ∈ S, t ≤ v}
+  have recover : S = lower ∩ upper := by
+    ext t
+    constructor
+    · intro member
+      exact ⟨⟨t, member, le_rfl⟩, ⟨t, member, le_rfl⟩⟩
+    · rintro ⟨⟨u, uIn, left⟩, ⟨v, vIn, right⟩⟩
+      exact noGaps.out uIn vIn ⟨left, right⟩
+  have leftEnd (bounded : BddBelow S) :
+      lower = Set.Ici (sInf S) ∨ lower = Set.Ioi (sInf S) := by
+    by_cases included : sInf S ∈ S
+    · left
+      ext t
+      constructor
+      · rintro ⟨u, member, before⟩
+        exact (csInf_le bounded member).trans before
+      · exact fun after => ⟨sInf S, included, after⟩
+    · right
+      ext t
+      constructor
+      · rintro ⟨u, member, before⟩
+        have strict : sInf S < u := lt_of_le_of_ne (csInf_le bounded member)
+          (fun equal => included (equal.symm ▸ member))
+        exact strict.trans_le before
+      · intro after
+        obtain ⟨u, member, before⟩ := exists_lt_of_csInf_lt nonempty (Set.mem_Ioi.mp after)
+        exact ⟨u, member, before.le⟩
+  have rightEnd (bounded : BddAbove S) :
+      upper = Set.Iic (sSup S) ∨ upper = Set.Iio (sSup S) := by
+    by_cases included : sSup S ∈ S
+    · left
+      ext t
+      constructor
+      · rintro ⟨v, member, after⟩
+        exact after.trans (le_csSup bounded member)
+      · exact fun before => ⟨sSup S, included, before⟩
+    · right
+      ext t
+      constructor
+      · rintro ⟨v, member, after⟩
+        have strict : v < sSup S := lt_of_le_of_ne (le_csSup bounded member)
+          (fun equal => included (equal ▸ member))
+        exact after.trans_lt strict
+      · intro before
+        obtain ⟨v, member, after⟩ := exists_lt_of_lt_csSup nonempty (Set.mem_Iio.mp before)
+        exact ⟨v, member, after.le⟩
+  have leftInfinite (unbounded : ¬BddBelow S) : lower = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro t
+    obtain ⟨u, member, before⟩ := not_bddBelow_iff.mp unbounded t
+    exact ⟨u, member, before.le⟩
+  have rightInfinite (unbounded : ¬BddAbove S) : upper = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro t
+    obtain ⟨v, member, after⟩ := not_bddAbove_iff.mp unbounded t
+    exact ⟨v, member, after.le⟩
+  by_cases below : BddBelow S
+  · by_cases above : BddAbove S
+    · have distinct := (csInf_le below xIn).trans_lt (ordered.trans_le (le_csSup above yIn))
+      refine Or.inl ⟨sInf S, sSup S, distinct, ?_⟩
+      rcases leftEnd below with left | left <;>
+        rcases rightEnd above with right | right <;> rw [left, right] at recover
+      · exact Or.inl recover
+      · exact Or.inr (Or.inr (Or.inr recover))
+      · exact Or.inr (Or.inr (Or.inl recover))
+      · exact Or.inr (Or.inl recover)
+    · rw [rightInfinite above, Set.inter_univ] at recover
+      exact Or.inr (Or.inl ⟨sInf S, (leftEnd below).imp (recover.trans ·) (recover.trans ·)⟩)
+  · rw [leftInfinite below, Set.univ_inter] at recover
+    by_cases above : BddAbove S
+    · exact Or.inr (Or.inr (Or.inl
+        ⟨sSup S, (rightEnd above).imp (recover.trans ·) (recover.trans ·)⟩))
+    · exact Or.inr (Or.inr (Or.inr (recover.trans (rightInfinite above))))
+
+/-- The infimum construction on p. 242. Starting at x in U,
+take the infimum z of the points of V between x and y. Openness
+places z in U and then gives a point of V still inside U. -/
+private theorem interval_cover_overlap {S U V : Set ℝ} (openU : IsOpen U) (openV : IsOpen V)
+    (cover : S = (U ∩ S) ∪ (V ∩ S)) {x y : ℝ}
+    (left : x ∈ U) (right : y ∈ V) (ordered : x ≤ y)
+    (inside : Set.Icc x y ⊆ S) : (U ∩ V ∩ S).Nonempty := by
+  let points := V ∩ Set.Icc x y
+  have endpoint : y ∈ points := ⟨right, ordered, le_rfl⟩
+  have nonempty : points.Nonempty := ⟨y, endpoint⟩
+  have bounded : BddBelow points := ⟨x, fun _ member => member.2.1⟩
+  let z := sInf points
+  have lower : x ≤ z := le_csInf nonempty (fun _ member => member.2.1)
+  have upper : z ≤ y := csInf_le bounded endpoint
+  have first : z ∈ U := by
+    rcases lower.eq_or_lt with equal | strict
+    · exact equal ▸ left
+    have outside : z ∉ V := by
+      intro second
+      obtain ⟨r, positive, ball⟩ := (OpenAndClosedCriteria V).1.mp openV z second
+      obtain ⟨t, before, after⟩ := exists_between (max_lt strict (sub_lt_self z positive))
+      have near : t ∈ Metric.ball z r := by
+        rw [(SymmetricIntervals z r).1]
+        exact ⟨(max_lt_iff.mp before).2, after.trans (lt_add_of_pos_right _ positive)⟩
+      have member : t ∈ points :=
+        ⟨ball near, (max_lt_iff.mp before).1.le, after.le.trans upper⟩
+      exact (not_lt_of_ge (csInf_le bounded member)) after
+    rcases cover.subset (inside ⟨lower, upper⟩) with inFirst | inSecond
+    · exact inFirst.1
+    · exact (outside inSecond.1).elim
+  obtain ⟨r, positive, ball⟩ := (OpenAndClosedCriteria U).1.mp openU z first
+  obtain ⟨w, member, close⟩ :=
+    exists_lt_of_csInf_lt nonempty (show z < z + r from lt_add_of_pos_right _ positive)
+  have near : w ∈ Metric.ball z r := by
+    rw [(SymmetricIntervals z r).1]
+    exact ⟨(sub_lt_self z positive).trans_le (csInf_le bounded member), close⟩
+  exact ⟨w, ⟨ball near, member.1⟩, inside member.2⟩
+
+/-- Proposition A.2.15. Example A.2.14 rules out any missing
+intermediate point. Conversely, the infimum argument shows that
+an open cover of an interval by two sets meeting it must overlap
+on the interval. -/
+theorem proposition_A_2_15 {S : Set ℝ} (nonempty : S.Nonempty) :
+    IsConnected S ↔ RealInterval S ∨ ∃ x, S = {x} := by
+  constructor
+  · intro connected
+    by_cases single : S.Subsingleton
+    · obtain ⟨x, member⟩ := nonempty
+      exact Or.inr ⟨x, single.eq_singleton_of_mem member⟩
+    left
+    apply interval_of_no_gaps (Set.not_subsingleton_iff.mp single)
+    apply Set.ordConnected_of_Ioo
+    intro x xIn y yIn _ z between
+    by_contra gap
+    exact (GapSeparatesRealSet xIn yIn between.1 between.2 gap).2 connected
+  · rintro (interval | ⟨x, rfl⟩)
+    · have noGaps : S.OrdConnected := by
+        rcases interval with ⟨a, b, _, rfl | rfl | rfl | rfl⟩ |
+          ⟨a, rfl | rfl⟩ | ⟨b, rfl | rfl⟩ | rfl
+        · exact Set.ordConnected_Icc
+        · exact Set.ordConnected_Ioo
+        · exact Set.ordConnected_Ioc
+        · exact Set.ordConnected_Ico
+        · exact Set.ordConnected_Ici
+        · exact Set.ordConnected_Ioi
+        · exact Set.ordConnected_Iic
+        · exact Set.ordConnected_Iio
+        · exact Set.ordConnected_univ
+      by_contra disconnected
+      obtain ⟨U, V, openU, openV, disjoint, ⟨x, left, xIn⟩, ⟨y, right, yIn⟩, cover⟩ :=
+        (RelativeSeparation nonempty).mp ⟨nonempty, disconnected⟩
+      apply Set.nonempty_iff_ne_empty.mp _ disjoint
+      rcases le_total x y with ordered | ordered
+      · exact interval_cover_overlap openU openV cover left right ordered (noGaps.out xIn yIn)
+      · rw [Set.inter_comm U V]
+        rw [Set.union_comm] at cover
+        exact interval_cover_overlap openV openU cover right left ordered (noGaps.out yIn xIn)
+    · exact isConnected_singleton
+abbrev ConnectedRealSubsets := @proposition_A_2_15 -- 242:19-47
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
