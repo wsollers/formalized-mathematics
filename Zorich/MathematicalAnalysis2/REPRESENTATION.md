@@ -3370,3 +3370,14 @@ The resulting identity therefore includes the release point.
 The downward axis is the x-axis, so distinct vertical lines mean
 distinct prescribed values A and B of the horizontal coordinate.
 When c = 0 the slope vanishes, forcing A = B by integration.
+
+### §10.6.3 Example 3, PDF 110:21–25
+
+By the arc element (10.84), ds/dx is at least one. The function
+s(x) − x is nondecreasing, so s(x) is strictly increasing and maps
+the depth interval onto the full arc interval. Its inverse x(s) is
+1-Lipschitz. The reciprocal difference quotients give dx/ds,
+including the one-sided derivatives at the endpoints. Composing
+the horizontal coordinate with this inverse gives an actual function
+y(s). The chain rule gives dy/ds = f′(x)/√(1+f′(x)²), so (10.86)
+and (10.87) use the same nonzero constant.
