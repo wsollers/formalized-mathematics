@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 83 | 5 | 92 | 180 |
-| Tables 12–21, PDF 362–369 | 88 | 9 | 69 | 166 |
-| Tables 22–30, PDF 370–378 | 54 | 12 | 93 | 159 |
-| Tables 31–42, PDF 379–385 | 79 | 13 | 60 | 152 |
+| Tables 1–11, PDF 353–361 | 86 | 5 | 89 | 180 |
+| Tables 12–21, PDF 362–369 | 93 | 9 | 64 | 166 |
+| Tables 22–30, PDF 370–378 | 60 | 12 | 87 | 159 |
+| Tables 31–42, PDF 379–385 | 86 | 13 | 53 | 152 |
 | Notes 1–43, PDF 386–388 | 39 | 1 | 13 | 53 |
-| Appendix, PDF 349–388, printed 329–368 | 343 | 40 | 327 | 710 |
-| Cumulative | 4603 | 427 | 465 | 5495 |
+| Appendix, PDF 349–388, printed 329–368 | 364 | 40 | 306 | 710 |
+| Cumulative | 4624 | 427 | 444 | 5495 |
 
 ## Chapter 1
 
@@ -542,20 +542,27 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The 35 Appendix modules are uncompiled drafts. The introduction, rotated
+The Appendix has 36 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Sixteen of those links point to canonical claims
+not add to the totals. Thirty of those links point to canonical claims
 that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions, 11 separate refutations, five new
 corrected statements and 53 independent note items give 710 records.
 Introductory illustrations reuse the corresponding entries.
+
+[Inversions](Appendix/Inversions.lean) supplies proofs of the 21 Ryeburn
+entries from Table 3 (`p355_l19`, `p355_l25`) through Table 38 (`p383_l10`).
+The open set and its inverse image cover the space. For separation,
+one chart contains both closed sets unless they already partition the
+space. Metrizability uses Chapter 10's finite closed union theorem;
+paracompactness uses refinements on the closures of the two charts.
 
 The refutations concern the point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
@@ -576,7 +583,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,495 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 465 open records, 138 from the chapters and 327 from the Appendix.
+all 444 open records, 138 from the chapters and 306 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

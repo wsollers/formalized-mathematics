@@ -399,6 +399,7 @@ import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
 import Wilansky.TopologyForAnalysis.Appendix.Images
+import Wilansky.TopologyForAnalysis.Appendix.Inversions
 import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
 import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
 import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces

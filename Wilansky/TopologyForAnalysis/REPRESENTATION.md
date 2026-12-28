@@ -634,6 +634,15 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Lowercase `i` means invertible: for every nonempty open `G` a
+  self-homeomorphism sends its complement into `G`. It need not be
+  an involution. In the Ryeburn entries the bar over `G` denotes
+  **closure**, not complement. Tables 3, 7, 23 and 32 impose compactness,
+  countable compactness, paracompactness and sequential compactness,
+  respectively, on that closure. Tables 18, 24 and 28 impose
+  Lindelöfness, pseudocompactness and σ-compactness on `G` itself.
+  A regular open subspace in Table 27 has the regularity separation
+  property; the hypothesis is not `G = interior (closure G)`.
 - A repeated statement, its contrapositive, or an example already
   covered by a stronger witness is an exclusion with `dependencies`
   pointing to the canonical inventory IDs. Such a link is not a proof;
