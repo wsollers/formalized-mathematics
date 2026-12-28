@@ -1991,6 +1991,14 @@ from Remark 5.2.2. The harmonic takes the value one at both
 endpoints, so the difference vanishes. Specializing to n = −1
 gives the displayed inner product.
 
+In Remark 5.2.4 the product of f with the conjugate of g is
+continuous and periodic. Its global norm bound from Lemma 5.1.5
+bounds both real components. Apply continuous Riemann integrability
+on [0,1] to each and use uniqueness of the lower Darboux integral
+to identify the value in Definition 5.2.1. For a constant c paired
+with one, each component has constant height on an interval of
+length one. Thus every complex number occurs as an inner product.
+
 ## §5.2 Inner product and root mean square
 
 Use continuity of the squared modulus near a nonzero value to prove

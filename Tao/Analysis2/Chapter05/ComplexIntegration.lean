@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter05.ComplexIntegralExamples
+import Tao.Analysis2.Chapter05.InnerProductArea
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -73,13 +73,11 @@ theorem firstHarmonicExtended : PeriodicInner (fun _ => 1) (harmonic 1) = 0 :=
   (periodicInnerExtension ⟨fun _ => 1, p109_l18 1⟩
     ⟨harmonic 1, by simpa using (p109_l17 1).2.2⟩).trans example_5_2_3
 
-theorem remark_5_2_4 (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
+theorem extendedInnerProductArea (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ComplexRI 0 1 (fun t => f t * conj (g t)) (PeriodicInner f g) := by
   have hc : Continuous (fun t => f t * conj (g t)) := hf.2.mul hg.2.star
   rw [PeriodicInner,complexIntegralBridge zero_le_one hc]
   exact continuousComplexIntegral zero_le_one hc
-
-abbrev InnerProductIntegrable := @remark_5_2_4
 
 theorem periodicInnerBridge (hf : Continuous f) (hg : Continuous g) :
     PeriodicInner f g = ∫ t in (0:ℝ)..1, f t * conj (g t) :=

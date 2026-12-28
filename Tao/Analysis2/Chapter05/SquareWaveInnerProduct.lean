@@ -82,7 +82,7 @@ theorem waveErrorExpansion (hf : ContinuousPeriodic f) :
     squareWaveMask h₁ (fun t ht => by simp [hl t ht]) (fun t ht => by simp [hr t ht])
   have hm := squareWaveMaskInner hf.2
   rw [PeriodicInner,complexIntegralValue hm]
-  have hq := (remark_5_2_4 hf hf).1
+  have hq := (extendedInnerProductArea hf hf).1
   rw [(p111_l33 hf).2.2,ofReal_re] at hq
   apply (waveErrorIntegral hf.2).unique
   rw [sub_eq_add_neg,← neg_mul]

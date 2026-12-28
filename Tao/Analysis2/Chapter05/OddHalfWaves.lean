@@ -85,7 +85,7 @@ theorem oddWaveCoefficient (N : ℕ) (n : ℤ) (hn : n ∈ frequencyBand N) :
   have he : RI (Icc 0 1) (fun t => (oddWave N t * conj (character n t)).re)
       ((1/2)*(2/halfFrequency (N+n) + 2/halfFrequency (N-n))) :=
     hi.congr (fun t ht => (halfWaveProduct N n ht).symm)
-  exact ((remark_5_2_4 (oddWavePeriodic N) (p113_l29 n)).1.unique he).trans (by ring)
+  exact ((extendedInnerProductArea (oddWavePeriodic N) (p113_l29 n)).1.unique he).trans (by ring)
 
 end
 

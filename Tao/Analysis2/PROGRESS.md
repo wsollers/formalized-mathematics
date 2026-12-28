@@ -731,6 +731,11 @@ inner product on the space of continuous unit-periodic functions.
 Conjugation changes the first harmonic to frequency −1, and
 the endpoint formula applied to its exponential primitive gives
 zero. The same computation covers all nonzero integer frequencies.
+For Remark 5.2.4 (`remark_5_2_4`, PDF 111), boundedness of the
+continuous periodic product controls both components. The real
+Darboux areas on [0,1] give the two parts of the inner product.
+The supplied example `constantAgainstOne` attains every complex
+value by pairing that constant with one.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
