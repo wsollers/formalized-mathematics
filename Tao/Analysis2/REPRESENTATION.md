@@ -2115,8 +2115,11 @@ itself. The cross terms are conjugates, so their sum is
 2 Re ⟨f,g⟩. Its upper bound 2‖f‖₂‖g‖₂ follows from part (b).
 The resulting bound on the square is (‖f‖₂ + ‖g‖₂)².
 Since this sum is nonnegative, the triangle inequality follows.
-When the inner product vanishes the same expansion gives the
-Pythagorean identity.
+
+In Lemma 5.2.7(d) the hypothesis ⟨f,g⟩ = 0 forces its real
+part to vanish. Thus the expansion `continuousSumSquare` from
+the proof of (c) gives the Pythagorean identity directly,
+without an estimate on the cross term.
 
 ## §5.2 Prescribing norms and comparing metrics
 

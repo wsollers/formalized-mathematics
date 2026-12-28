@@ -96,4 +96,14 @@ theorem lemma_5_2_7_c (first : ContinuousPeriodic f) (second : ContinuousPeriodi
 
 abbrev PeriodicTriangle := @lemma_5_2_7_c
 
+/-- Lemma 5.2.7(d), PDF 112. For orthogonal functions the entire
+cross term in the squared norm of the sum vanishes. -/
+theorem lemma_5_2_7_d (first : ContinuousPeriodic f) (second : ContinuousPeriodic g)
+    (orthogonal : ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩ = 0) :
+    ContinuousPeriodicNorm ⟨f + g, sumPeriodic first second⟩ ^ 2 =
+      ContinuousPeriodicNorm ⟨f, first⟩ ^ 2 + ContinuousPeriodicNorm ⟨g, second⟩ ^ 2 := by
+  rw [continuousSumSquare first second, orthogonal, Complex.zero_re, mul_zero, add_zero]
+
+abbrev PeriodicPythagoras := @lemma_5_2_7_d
+
 end Tao.Analysis2.Chapter05

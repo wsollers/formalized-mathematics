@@ -68,12 +68,13 @@ theorem extendedTriangle (first : ContinuousPeriodic f) (second : ContinuousPeri
     periodicNormExtension ⟨g, second⟩]
   exact lemma_5_2_7_c first second
 
-theorem lemma_5_2_7_d (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
-    (h : PeriodicInner f g = 0) :
-    PeriodicNorm (f+g) ^ 2 = PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 := by
-  rw [periodicSumSquare hf hg,h,Complex.zero_re,mul_zero,add_zero]
-
-abbrev PeriodicPythagoras := @lemma_5_2_7_d
+theorem extendedPythagoras (first : ContinuousPeriodic f) (second : ContinuousPeriodic g)
+    (orthogonal : PeriodicInner f g = 0) :
+    PeriodicNorm (f + g) ^ 2 = PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 := by
+  rw [periodicNormExtension ⟨f + g, sumPeriodic first second⟩, periodicNormExtension ⟨f, first⟩,
+    periodicNormExtension ⟨g, second⟩]
+  rw [periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩] at orthogonal
+  exact lemma_5_2_7_d first second orthogonal
 
 theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
     PeriodicNorm (fun t => c*f t) = ‖c‖ * PeriodicNorm f := by
@@ -87,7 +88,7 @@ theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
 abbrev PeriodicHomogeneous := @lemma_5_2_7_e
 
 abbrev exercise_5_2_2 := And.intro (@extendedNormDefinite) (And.intro (@extendedCauchySchwarz)
-  (And.intro (@extendedTriangle) (And.intro (@lemma_5_2_7_d) (@lemma_5_2_7_e))))
+  (And.intro (@extendedTriangle) (And.intro (@extendedPythagoras) (@lemma_5_2_7_e))))
 abbrev VerifyPeriodicNormLaws := exercise_5_2_2
 
 end

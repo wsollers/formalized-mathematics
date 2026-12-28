@@ -61,7 +61,7 @@ abbrev FourierProjectionOrthogonal := @p120_l43
 theorem p120_l46 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicNorm (f-trigSum M c)^2 = PeriodicNorm (f-fourierSum N f)^2 +
       PeriodicNorm (fourierSum N f-trigSum M c)^2 := by
-  have ht := lemma_5_2_7_d (subPeriodic hf (partialSumPeriodic N f))
+  have ht := extendedPythagoras (subPeriodic hf (partialSumPeriodic N f))
     (subPeriodic (partialSumPeriodic N f) (periodicTrigSum M c)) (p120_l43 hf h c)
   rwa [sub_add_sub_cancel] at ht
 
