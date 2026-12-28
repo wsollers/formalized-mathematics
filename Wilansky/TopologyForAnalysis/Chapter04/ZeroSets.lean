@@ -33,10 +33,10 @@ theorem problem_4_3_4_hint (f : C(X,ℝ)) :
     obtain ⟨n,bound⟩ := exists_nat_one_div_lt (abs_pos.2 nonzero)
     exact bound.not_gt (small n)
 abbrev ZeroFiberByReciprocalThresholds := @problem_4_3_4_hint
-theorem problem_4_3_5 [T35Space X] (x : X) : IsContinuousZeroSet {x} ↔ IsGδ ({x} : Set X) := by
-  refine ⟨problem_4_3_4,fun countable => ?_⟩
+theorem zeroInsideGDelta [CompletelyRegularSpace X] {x : X} (inside : x ∈ S)
+    (countable : IsGδ S) : ∃ f : C(X,ℝ), f x = 0 ∧ ∀ y, f y = 0 → y ∈ S := by
   obtain ⟨U,opened,equal⟩ := countable.eq_iInter_nat
-  have member (n : ℕ) : x ∈ U n := mem_iInter.1 (equal ▸ (mem_singleton x)) n
+  have member (n : ℕ) : x ∈ U n := mem_iInter.1 (equal ▸ inside) n
   choose f zero one bounds using fun n => p081_l10.1 (inferInstanceAs (CompletelyRegularSpace X))
     x (U n)ᶜ (opened n).isClosed_compl (not_not.2 (member n))
   let term := fun (n : ℕ) (y : X) => min |f n y| ((1 / 2 : ℝ) ^ n)
@@ -46,17 +46,14 @@ theorem problem_4_3_5 [T35Space X] (x : X) : IsContinuousZeroSet {x} ↔ IsGδ (
     exact min_le_right ..
   have continuous := continuous_tsum (f := term)
     (fun n => (f n).continuous.abs.min continuous_const) summable_geometric_two majorant
-  refine ⟨⟨_,continuous⟩,?_⟩
-  ext y
-  change y ∈ ({x} : Set X) ↔ ∑' n, term n y = 0
-  constructor
-  · intro member
-    rw [mem_singleton_iff.mp member]
+  refine ⟨⟨_,continuous⟩,?_,?_⟩
+  · change ∑' n, term n x = 0
     have vanishes (n : ℕ) : term n x = 0 := by
       have atCenter : f n x = 0 := zero n rfl
       simp [term,atCenter,min_eq_left (by positivity : (0 : ℝ) ≤ (1/2)^n)]
     simp [vanishes]
-  · intro vanishes
+  · intro y vanishes
+    change ∑' n, term n y = 0 at vanishes
     rw [equal,mem_iInter]
     intro n
     by_contra outside
@@ -65,6 +62,11 @@ theorem problem_4_3_5 [T35Space X] (x : X) : IsContinuousZeroSet {x} ↔ IsGδ (
     have finite : Summable (fun k => term k y) :=
       Summable.of_norm_bounded summable_geometric_two fun k => majorant k y
     exact positive.not_ge ((finite.le_tsum n fun k _ => nonnegative k y).trans vanishes.le)
+
+theorem problem_4_3_5 [T35Space X] (x : X) : IsContinuousZeroSet {x} ↔ IsGδ ({x} : Set X) := by
+  refine ⟨problem_4_3_4,fun countable => ?_⟩
+  obtain ⟨f,zero,only⟩ := zeroInsideGDelta (mem_singleton x) countable
+  exact ⟨f,Subset.antisymm (singleton_subset_iff.mpr zero) (fun y => only y)⟩
 abbrev TychonoffZeroSingletonCriterion := @problem_4_3_5
 
 def p083_l39 (S : Set X) := IsContinuousZeroSet Sᶜ

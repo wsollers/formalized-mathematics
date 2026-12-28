@@ -41,7 +41,7 @@ theorem theorem_13_2_4 [T35Space X] : MetrizableSpace C(X,ℝ) ↔ Hemicompact X
     fun K hK => cofinal K ⟨IsCompact.isClosed hK,hK⟩⟩
 abbrev TychonoffCompactOpenMetrization := @theorem_13_2_4 -- 305:50-306:4 | For Tychonoff spaces real compact-open metrizability characterizes hemicompactness.
 
-private def initialSegments : TopologicalSpace ℕ where
+def initialSegments : TopologicalSpace ℕ where
   IsOpen S := ∀ n ∈ S, ∀ m ≤ n, m ∈ S
   isOpen_univ := fun _ _ _ _ => trivial
   isOpen_inter _ _ first second := fun n h m less =>
@@ -50,13 +50,25 @@ private def initialSegments : TopologicalSpace ℕ where
     rintro n ⟨A,member,point⟩ m less
     exact ⟨A,member,members A member n point m less⟩
 
-theorem lemma_13_2_1_counterexample :
+theorem initialSegmentModel (Z : Type*) [TopologicalSpace Z] :
     letI := initialSegments
-    Hemicompact (Chapter05.RationalCopy × ℕ) ∧
-      ¬ MetrizableSpace C(Chapter05.RationalCopy × ℕ,ℝ) := by
+    FirstCountableTopology ℕ ∧ Hemicompact (Z × ℕ) ∧
+      Nonempty (C(Z,ℝ) ≃ₜ C(Z × ℕ,ℝ)) := by
   letI := initialSegments
-  let Z := Chapter05.RationalCopy
-  constructor
+  refine ⟨⟨fun n => ?_⟩,?_,?_⟩
+  · have least : 𝓝 n = Filter.principal (Iic n) := by
+      apply Filter.ext
+      intro S
+      rw [mem_principal]
+      constructor
+      · intro near
+        obtain ⟨U,inside,opened,hit⟩ := mem_nhds_iff.mp near
+        exact fun m h => inside (opened n hit m h)
+      · intro inside
+        have opened : IsOpen (Iic n) := fun _ smaller _ less => less.trans smaller
+        exact mem_of_superset (opened.mem_nhds (mem_Iic.mpr le_rfl)) inside
+    rw [least]
+    infer_instance
   · refine ⟨{∅},countable_singleton _,singleton_subset_iff.mpr ⟨isClosed_empty,isCompact_empty⟩,
       fun K conditions => ⟨∅,rfl,?_⟩⟩
     rintro ⟨q,n⟩ member
@@ -74,8 +86,7 @@ theorem lemma_13_2_1_counterexample :
     change large ≤ m at bound
     unfold large at bound
     omega
-  · intro metric
-    let projection : C(Z × ℕ,Z) := ⟨Prod.fst,continuous_fst⟩
+  · let projection : C(Z × ℕ,Z) := ⟨Prod.fst,continuous_fst⟩
     let sectionMap : C(Z,Z × ℕ) := ⟨fun x => (x,0),continuous_id.prodMk continuous_const⟩
     let lift := fun f : C(Z,ℝ) => f.comp projection
     have embeds : IsEmbedding lift := by
@@ -83,7 +94,24 @@ theorem lemma_13_2_1_counterexample :
         fun f => by ext; rfl
       exact left.isEmbedding (ContinuousMap.continuous_precomp sectionMap)
         (ContinuousMap.continuous_precomp projection)
-    exact problem_8_1_112_c.2 (theorem_13_2_4.mp embeds.metrizableSpace)
+    refine ⟨embeds.toHomeomorphOfSurjective ?_⟩
+    intro f
+    refine ⟨f.comp sectionMap,?_⟩
+    apply ContinuousMap.ext
+    rintro ⟨z,n⟩
+    have below : (0 : ℕ) ⤳ n :=
+      specializes_iff_forall_open.mpr fun _ opened hit => opened n hit 0 (Nat.zero_le n)
+    exact (below.map (f.continuous.comp (continuous_const.prodMk continuous_id :
+      Continuous (fun m : ℕ => (z,m))))).eq
+
+theorem lemma_13_2_1_counterexample :
+    letI := initialSegments
+    Hemicompact (Chapter05.RationalCopy × ℕ) ∧
+      ¬ MetrizableSpace C(Chapter05.RationalCopy × ℕ,ℝ) := by
+  letI := initialSegments
+  obtain ⟨_,hemi,⟨maps⟩⟩ := initialSegmentModel Chapter05.RationalCopy
+  exact ⟨hemi,fun metric =>
+    problem_8_1_112_c.2 (theorem_13_2_4.mp maps.isEmbedding.metrizableSpace)⟩
 abbrev ClosedCompactCobaseAloneFails := lemma_13_2_1_counterexample -- 305:33-36 | The rational line times initial-segment naturals has only the empty closed compact but a nonmetrizable retract of its function space.
 
 theorem problem_13_2_111 (x : X) (constant : ∀ f : C(X,ℝ), ∀ y, f y = f x) :

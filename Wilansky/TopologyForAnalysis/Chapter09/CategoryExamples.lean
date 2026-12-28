@@ -70,7 +70,7 @@ theorem problem_9_3_118_necessity :
       (embedded.toHomeomorphOfSurjective onto).isOpenEmbedding.baireSpace⟩
 abbrev ClosedGDeltaCanFailBaireInBaireMetricSpace := problem_9_3_118_necessity
 
-private theorem nonBairePatch {S U : Set ℝ} (opened : IsOpen U) (inhabited : U.Nonempty)
+theorem nonBairePatch {S U : Set ℝ} (opened : IsOpen U) (inhabited : U.Nonempty)
     (agrees : ∀ x ∈ U, x ∈ S ↔ x ∈ range ((↑) : ℚ → ℝ)) : ¬ BaireSpace S := by
   intro baire
   let patch := (Subtype.val : S → ℝ) ⁻¹' U

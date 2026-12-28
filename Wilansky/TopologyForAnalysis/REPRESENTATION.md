@@ -665,6 +665,16 @@ aliases do not count as extra source items.
   `CompactSetsClosed` is the KC condition. `Hemicompact` tests **closed**
   compact subsets, so a cobase need not cover the carrier. The column
   example tests this distinction against Lindelöfness and σ-compactness.
+- For Table 1 (`p353_l18`), take the rationals times the naturals with
+  initial segments open. This first-countable product has no nonempty
+  closed compact subset. Continuous real functions are constant on
+  each vertical fiber, so restriction at zero identifies the compact-open
+  space with the meagre one on the rationals. The repair uses Chapter
+  13's `CompactCobase`, which tests all compact subsets instead.
+- In Table 1 (`p353_l55`), the Tychonoff hypothesis is on the product.
+  Only a nonempty product is used to infer complete regularity of its
+  factors. The realcompactification comparison uses the original copy
+  inside `Upsilon X`, not a general assertion about dense subspaces.
 - `CompactlyCoherentSpace` is the compact-subspace closedness test.
   Note 11's `ClosedCompactContinuityTest` uses restrictions to closed
   compact sets and arbitrary targets. Allowing the compactly coherent
