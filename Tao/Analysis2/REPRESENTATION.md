@@ -2061,6 +2061,13 @@ Lines 43–44 name this norm the root mean square. Since the
 square root returns a nonnegative real number, the norm is
 nonnegative for every member of C(ℝ/ℤ; ℂ).
 
+In Example 5.2.6 conjugating the first harmonic negates its
+exponent. The addition law for the exponential gives exp(0)
+for the product. Its real component has constant height one
+on [0,1], and the imaginary component vanishes. Taking the
+square root of this unit area gives one. The same argument
+works with any integer in place of the first frequency.
+
 The squared sine wave integrates to one half by cancellation
 of the second harmonic.
 

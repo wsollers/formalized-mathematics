@@ -43,4 +43,27 @@ theorem p111_l43 (f : ContinuousPeriodicFunction) : 0 ≤ ContinuousPeriodicNorm
 
 abbrev PeriodicNormNonnegative := p111_l43
 
+/-- Example 5.2.6, PDF 111. Multiplying the two opposite
+exponentials leaves the constant one on the whole unit interval. -/
+theorem continuousHarmonicNorm (n : ℤ) :
+    ContinuousPeriodicNorm ⟨harmonic n, (p109_l17 n).2.2⟩ = 1 := by
+  have product (x : ℝ) : harmonic n x * conj (harmonic n x) = 1 := by
+    unfold harmonic imaginaryExp
+    rw [Chapter04.imaginaryExponentialConjugate, ← Chapter04.exercise_4_6_12_add,
+      add_neg_cancel, Chapter04.complexExpZero]
+  have periodic := (p109_l17 n).2.2
+  have unit : ContinuousPeriodicInner ⟨harmonic n, periodic⟩ ⟨harmonic n, periodic⟩ = 1 := by
+    apply (remark_5_2_4 periodic periodic).unique
+    simp only [product, ComplexArea, remark_5_2_2, Chapter03.ClosedIntervalArea,
+      if_pos zero_le_one, Complex.one_re, Complex.one_im]
+    exact ⟨by simpa using Chapter03.RiemannArea.constant zero_le_one 1,
+      Chapter03.RiemannArea.zero zero_le_one⟩
+  rw [ContinuousPeriodicNorm, p111_l20, unit, Complex.one_re, Real.sqrt_one]
+
+theorem example_5_2_6 :
+    ContinuousPeriodicNorm ⟨harmonic 1, by simpa using (p109_l17 1).2.2⟩ = 1 := by
+  simpa using continuousHarmonicNorm 1
+
+abbrev FirstHarmonicUnitNorm := example_5_2_6
+
 end Tao.Analysis2.Chapter05

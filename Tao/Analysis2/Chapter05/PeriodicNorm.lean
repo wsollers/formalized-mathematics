@@ -30,16 +30,8 @@ theorem extendedNormFormula (periodic : ContinuousPeriodic f) :
 /-- Nonnegativity also holds for the extension to arbitrary functions. -/
 theorem extendedNormNonneg (f : ℝ → ℂ) : 0 ≤ PeriodicNorm f := Real.sqrt_nonneg _
 
-theorem harmonicNorm (n : ℤ) : PeriodicNorm (harmonic n) = 1 := by
-  have he (x : ℝ) : ‖harmonic n x‖^2 = 1 := by
-    rw [harmonic,imaginaryExp,normImaginaryExp,one_pow]
-  rw [(extendedNormFormula (p109_l17 n).2.2).1]
-  simp only [he,intervalIntegral.integral_const,sub_zero,one_smul,Real.sqrt_one]
-
-theorem example_5_2_6 : PeriodicNorm (harmonic 1) = 1 := by
-  simpa using harmonicNorm 1
-
-abbrev FirstHarmonicUnitNorm := example_5_2_6
+theorem harmonicNorm (n : ℤ) : PeriodicNorm (harmonic n) = 1 :=
+  (periodicNormExtension ⟨harmonic n, (p109_l17 n).2.2⟩).trans (continuousHarmonicNorm n)
 
 def p111_l65 (f : ℝ → ℂ) := sSup (range fun t => ‖f t‖)
 
