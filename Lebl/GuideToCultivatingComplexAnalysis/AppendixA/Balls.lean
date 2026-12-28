@@ -1,3 +1,4 @@
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Mathlib.Topology.MetricSpace.Basic
 import Mathlib.Data.Finset.Max
 
@@ -624,5 +625,33 @@ theorem exercise_A_2_6 (S : Set X) :
       rw [Set.mem_singleton_iff.mp singleton]
       exact x.property
 abbrev ClosedUnionPresentation := @exercise_A_2_6 -- 240:32-33
+
+/-- Definition A.2.4 with an explicit distance, for comparing
+two metrics on the same set. As in Metric.mem_ball, the center
+is the second argument. -/
+def OpenForDistance {X : Type*} (d : X → X → ℝ) (S : Set X) : Prop :=
+  ∀ x ∈ S, ∃ r : ℝ, 0 < r ∧ ∀ y : X, d y x < r → y ∈ S
+
+/-- Exercise A.2.7. From a ball for d take a ball for e of radius
+a times as large. In the opposite direction divide the radius by b.
+Only the two bounds are needed once openness is written in terms
+of the distances. -/
+theorem exercise_A_2_7 {X : Type*} {d e : X → X → ℝ}
+    (_metricD : MetricConditions d) (_metricE : MetricConditions e)
+    {a b : ℝ} (positiveA : 0 < a) (positiveB : 0 < b)
+    (comparison : ∀ x y, a * d x y ≤ e x y ∧ e x y ≤ b * d x y) (S : Set X) :
+    OpenForDistance d S ↔ OpenForDistance e S := by
+  constructor
+  · intro openD x member
+    obtain ⟨radius, positive, fits⟩ := openD x member
+    refine ⟨a * radius, mul_pos positiveA positive, ?_⟩
+    intro y near
+    exact fits y (lt_of_mul_lt_mul_left ((comparison y x).1.trans_lt near) positiveA.le)
+  · intro openE x member
+    obtain ⟨radius, positive, fits⟩ := openE x member
+    refine ⟨radius / b, div_pos positive positiveB, ?_⟩
+    intro y near
+    exact fits y ((comparison y x).2.trans_lt ((lt_div_iff₀' positiveB).mp near))
+abbrev ComparableDistancesSameOpens := @exercise_A_2_7 -- 240:34-37
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
