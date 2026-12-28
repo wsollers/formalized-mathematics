@@ -3381,3 +3381,13 @@ including the one-sided derivatives at the endpoints. Composing
 the horizontal coordinate with this inverse gives an actual function
 y(s). The chain rule gives dy/ds = f′(x)/√(1+f′(x)²), so (10.86)
 and (10.87) use the same nonzero constant.
+
+### §10.6.3 Example 3, PDF 110:26–35
+
+The graph is traversed in the direction of increasing depth x.
+The tangent (1,f′(x)) therefore has signed angle φ = arctan f′(x)
+from the positive x-axis. This convention preserves the sign of
+horizontal motion. The two component identities follow from the
+previously computed derivatives of x(s) and y(s) and the sine and
+cosine of the arctangent. They apply to any C¹ graph on a nontrivial
+depth interval, including the one-sided derivatives at its ends.

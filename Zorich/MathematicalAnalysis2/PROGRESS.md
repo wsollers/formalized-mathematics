@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the arc-length form (10.87)
-(printed pp. 1–93, PDF 18:1–110:25). The next passage begins at PDF 110:26.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the tangent components (10.88)
+(printed pp. 1–93, PDF 18:1–110:35). The next passage begins at PDF 110:36.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
 (printed p. 95, PDF 112:29–34), and Problem 5(a), needed in Example 3
 (printed p. 95, PDF 112:43–46).
@@ -56,10 +56,10 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through the arc-length form (10.87) | 106–110 | 28 | 1 | 5 | 34 |
+| §10.6.3 Some examples through the tangent components (10.88) | 106–110 | 29 | 1 | 5 | 35 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
 | §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–110, 112 | 904 | 25 | 50 | 979 |
+| Cumulative | 18–110, 112 | 905 | 25 | 50 | 980 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1323,6 +1323,10 @@ to release, and distinct horizontal endpoints force a nonzero constant.
 to invert the arc-length map. `DescentArcDerivative.lean`
 differentiates the inverse and the horizontal coordinate and proves
 the equivalence with (10.86) for each fixed integration constant.
+
+§10.6.3 Example 3 (`formula_10_88`) identifies the depth and
+horizontal derivatives with the two components of the unit tangent
+in `DescentTangentAngle.lean`.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
