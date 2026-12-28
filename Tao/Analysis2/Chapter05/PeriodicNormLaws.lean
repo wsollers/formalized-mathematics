@@ -63,7 +63,7 @@ theorem exercise_5_2_2_hint (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic
     ring
   have hpf : PeriodicInner P f = ↑(B * PeriodicNorm f ^ 2 - ‖A‖ ^ 2) := by
     rw [innerSumLeft hu hv hf,innerScaleLeft hf hf,innerScaleLeft hg hf,(p111_l33 hf).2.2,
-      lemma_5_2_5_a hf hg,Complex.ofReal_sub,Complex.ofReal_mul,Complex.sq_norm,
+      extendedInnerHermitian hf hg,Complex.ofReal_sub,Complex.ofReal_mul,Complex.sq_norm,
       Complex.normSq_eq_conj_mul_self]
     unfold A
     ring
@@ -93,7 +93,7 @@ theorem periodicSumSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g
       PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 + 2 * (PeriodicInner f g).re := by
   have he := congrArg Complex.re (innerSumRight (sumPeriodic hf hg) hf hg)
   rw [(p111_l33 (sumPeriodic hf hg)).2.2,innerSumLeft hf hg hf,innerSumLeft hf hg hg,
-    (p111_l33 hf).2.2,(p111_l33 hg).2.2,lemma_5_2_5_a hf hg] at he
+    (p111_l33 hf).2.2,(p111_l33 hg).2.2,extendedInnerHermitian hf hg] at he
   simp only [Complex.add_re,Complex.ofReal_re,Complex.conj_re] at he
   linarith
 

@@ -13,14 +13,10 @@ open scoped ComplexConjugate
 
 variable {f g h : ℝ → ℂ}
 
-theorem lemma_5_2_5_a (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
+theorem extendedInnerHermitian (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
     PeriodicInner g f = conj (PeriodicInner f g) := by
-  rw [periodicInnerBridge hf.2 hg.2,periodicInnerBridge hg.2 hf.2,
-    intervalIntegral.integral_of_le zero_le_one,intervalIntegral.integral_of_le zero_le_one,
-    ← integral_conj]
-  simp only [map_mul,starRingEnd_self_apply,mul_comm]
-
-abbrev PeriodicHermitian := @lemma_5_2_5_a
+  rw [periodicInnerExtension ⟨g, second⟩ ⟨f, first⟩, periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
+  exact lemma_5_2_5_a first second
 
 def squareIntegral (f : ℝ → ℂ) := ∫ t in (0:ℝ)..1, ‖f t‖^2
 
@@ -77,14 +73,14 @@ theorem lemma_5_2_5_d (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
     PeriodicInner f (g+h) = PeriodicInner f g + PeriodicInner f h ∧
     PeriodicInner f (fun t => c*g t) = conj c * PeriodicInner f g := by
   constructor
-  · rw [lemma_5_2_5_a (lemma_5_1_5_b hg hh 0).1 hf,
-      (lemma_5_2_5_c hg hh hf c).1,map_add,← lemma_5_2_5_a hg hf,← lemma_5_2_5_a hh hf]
-  · rw [lemma_5_2_5_a (lemma_5_1_5_b hg hg c).2.2.2 hf,
-      (lemma_5_2_5_c hg hf hf c).2,map_mul,← lemma_5_2_5_a hg hf]
+  · rw [extendedInnerHermitian (lemma_5_1_5_b hg hh 0).1 hf,
+      (lemma_5_2_5_c hg hh hf c).1,map_add,← extendedInnerHermitian hg hf,← extendedInnerHermitian hh hf]
+  · rw [extendedInnerHermitian (lemma_5_1_5_b hg hg c).2.2.2 hf,
+      (lemma_5_2_5_c hg hf hf c).2,map_mul,← extendedInnerHermitian hg hf]
 
 abbrev PeriodicAntilinearSecond := @lemma_5_2_5_d
 
-abbrev exercise_5_2_1 := And.intro (@lemma_5_2_5_a)
+abbrev exercise_5_2_1 := And.intro (@extendedInnerHermitian)
   (And.intro (@lemma_5_2_5_b) (And.intro (@lemma_5_2_5_c) (@lemma_5_2_5_d)))
 abbrev VerifyPeriodicInnerProduct := exercise_5_2_1
 

@@ -41,12 +41,12 @@ abbrev FourierResidualAgainstCharacter := @p120_l36
 theorem residualAgainstSum (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicInner (f - fourierSum N f) (trigSum M c) = 0 := by
   have hr := subPeriodic hf (partialSumPeriodic N f)
-  rw [lemma_5_2_5_a (periodicTrigSum M c) hr,innerTrigSum M c hr]
+  rw [extendedInnerHermitian (periodicTrigSum M c) hr,innerTrigSum M c hr]
   have he : (∑ n ∈ frequencyBand M, c n *
       PeriodicInner (character n) (f - fourierSum N f)) = 0 := by
     apply Finset.sum_eq_zero
     intro n hn
-    rw [lemma_5_2_5_a hr (p113_l29 n),p120_l36 hf (bandMonotone h hn),map_zero,mul_zero]
+    rw [extendedInnerHermitian hr (p113_l29 n),p120_l36 hf (bandMonotone h hn),map_zero,mul_zero]
   rw [he,map_zero]
 
 theorem p120_l43 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :

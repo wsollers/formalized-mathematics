@@ -60,7 +60,7 @@ theorem corollary_5_3_6_norm (N : ℕ) (c : ℤ → ℂ) :
   rw [← (p111_l33 hf).2.2,innerTrigSum N c hf,Complex.ofReal_sum]
   apply Finset.sum_congr rfl
   intro n hn
-  rw [lemma_5_2_5_a hf (p113_l29 n),corollary_5_3_6_coeff,truncated,if_pos hn,
+  rw [extendedInnerHermitian hf (p113_l29 n),corollary_5_3_6_coeff,truncated,if_pos hn,
     Complex.sq_norm,Complex.normSq_eq_conj_mul_self,mul_comm]
 
 abbrev FinitePlancherel := corollary_5_3_6_norm

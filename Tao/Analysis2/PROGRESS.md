@@ -736,6 +736,10 @@ continuous periodic product controls both components. The real
 Darboux areas on [0,1] give the two parts of the inner product.
 The supplied example `constantAgainstOne` attains every complex
 value by pairing that constant with one.
+Hermitian symmetry in Lemma 5.2.5(a) (`lemma_5_2_5_a`, PDF 111)
+follows directly from Remark 5.2.4. Conjugation preserves the
+real area and negates the imaginary area, and swapping the
+arguments conjugates the integrand.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

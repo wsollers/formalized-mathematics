@@ -18,9 +18,9 @@ theorem polarizationPeriodic (hf : ContinuousPeriodic f) (hg : ContinuousPeriodi
   have hp := congrArg Complex.re (p111_l33 (sumPeriodic hf hg)).2.2
   have hm := congrArg Complex.re (p111_l33 (subPeriodic hf hg)).2.2
   rw [innerSumLeft hf hg (sumPeriodic hf hg),innerSumRight hf hf hg,innerSumRight hg hf hg,
-    lemma_5_2_5_a hf hg,add_re,add_re,add_re,conj_re,ofReal_re] at hp
+    extendedInnerHermitian hf hg,add_re,add_re,add_re,conj_re,ofReal_re] at hp
   rw [innerDifferenceLeft hf hg (subPeriodic hf hg),innerDifferenceRight hf hf hg,
-    innerDifferenceRight hg hf hg,lemma_5_2_5_a hf hg,sub_re,sub_re,sub_re,conj_re,ofReal_re] at hm
+    innerDifferenceRight hg hf hg,extendedInnerHermitian hf hg,sub_re,sub_re,sub_re,conj_re,ofReal_re] at hm
   linarith
 
 theorem polarizationCoefficients (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (n : ℤ) :

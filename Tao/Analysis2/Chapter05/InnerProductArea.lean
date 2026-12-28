@@ -46,4 +46,24 @@ theorem constantAgainstOne (c : ℂ) :
   · simpa using RiemannArea.constant zero_le_one c.re
   · simpa using RiemannArea.constant zero_le_one c.im
 
+/-- Conjugation leaves the real area fixed and negates the imaginary area. -/
+lemma ComplexArea.conjugate {a b : ℝ} {u : ℂ} (area : ComplexArea a b f u) :
+    ComplexArea a b (fun x => conj (f x)) (conj u) := by
+  refine ⟨area.1, ?_⟩
+  simpa only [Complex.neg_im, Complex.conj_im] using area.neg.2
+
+/-- Lemma 5.2.5(a), PDF 111. The integrands in the two orders
+are complex conjugates, so uniqueness gives Hermitian symmetry. -/
+theorem lemma_5_2_5_a (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    ContinuousPeriodicInner ⟨g, second⟩ ⟨f, first⟩ =
+      conj (ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩) := by
+  have swapped : (fun x => conj (f x * conj (g x))) = (fun x => g x * conj (f x)) := by
+    funext x
+    rw [map_mul, starRingEnd_self_apply, mul_comm]
+  have conjugated := (remark_5_2_4 first second).conjugate
+  rw [swapped] at conjugated
+  exact (remark_5_2_4 second first).unique conjugated
+
+abbrev PeriodicHermitian := @lemma_5_2_5_a
+
 end Tao.Analysis2.Chapter05

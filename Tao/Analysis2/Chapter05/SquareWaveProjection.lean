@@ -33,17 +33,17 @@ theorem waveProjection (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicInner squareWave (trigSum M c) =
       PeriodicInner (fourierSum N squareWave) (trigSum M c) := by
   have hs := partialSumPeriodic N squareWave
-  rw [waveInnerSum,lemma_5_2_5_a (periodicTrigSum M c) hs,innerTrigSum M c hs,map_sum]
+  rw [waveInnerSum,extendedInnerHermitian (periodicTrigSum M c) hs,innerTrigSum M c hs,map_sum]
   apply Finset.sum_congr rfl
   intro n hn
-  rw [map_mul,lemma_5_2_5_a hs (p113_l29 n),starRingEnd_self_apply,
+  rw [map_mul,extendedInnerHermitian hs (p113_l29 n),starRingEnd_self_apply,
     fourierSum,corollary_5_3_6_coeff,truncated,if_pos (bandMonotone h hn)]
 
 theorem periodicDifferenceSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     PeriodicNorm (f-g)^2 = PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 - 2 * (PeriodicInner f g).re := by
   have he := congrArg Complex.re (p111_l33 (subPeriodic hf hg)).2.2
   rw [innerDifferenceLeft hf hg (subPeriodic hf hg),innerDifferenceRight hf hf hg,
-    innerDifferenceRight hg hf hg,lemma_5_2_5_a hf hg,(p111_l33 hf).2.2,(p111_l33 hg).2.2,
+    innerDifferenceRight hg hf hg,extendedInnerHermitian hf hg,(p111_l33 hf).2.2,(p111_l33 hg).2.2,
     sub_re,sub_re,sub_re,conj_re,ofReal_re,ofReal_re,ofReal_re] at he
   linarith
 

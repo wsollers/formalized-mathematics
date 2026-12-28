@@ -2001,6 +2001,13 @@ length one. Thus every complex number occurs as an inner product.
 
 ## §5.2 Inner product and root mean square
 
+For Lemma 5.2.5(a), conjugating f times the conjugate of g gives
+g times the conjugate of f. The real component is unchanged and
+the imaginary component changes sign. By uniqueness of the two
+Riemann areas, reversing the order of the arguments conjugates
+their inner product. The same identity transfers to the extended
+integral whenever both functions are continuous and periodic.
+
 Use continuity of the squared modulus near a nonzero value to prove
 strict positivity of the integral, after translation into a fundamental
 interval. The real and imaginary parts state positivity without
