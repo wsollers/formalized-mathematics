@@ -33,17 +33,6 @@ theorem extendedNormNonneg (f : ℝ → ℂ) : 0 ≤ PeriodicNorm f := Real.sqrt
 theorem harmonicNorm (n : ℤ) : PeriodicNorm (harmonic n) = 1 :=
   (periodicNormExtension ⟨harmonic n, (p109_l17 n).2.2⟩).trans (continuousHarmonicNorm n)
 
-def p111_l65 (f : ℝ → ℂ) := sSup (range fun t => ‖f t‖)
-
-abbrev PeriodicSup := p111_l65
-
-theorem periodicSupBound (hf : ContinuousPeriodic f) (x : ℝ) : ‖f x‖ ≤ PeriodicSup f := by
-  obtain ⟨M,_,h⟩ := lemma_5_1_5_a hf
-  exact le_csSup ⟨M,by rintro _ ⟨t,rfl⟩; exact h t⟩ ⟨x,rfl⟩
-
-theorem periodicSupLe {B : ℝ} (h : ∀ x, ‖f x‖ ≤ B) : PeriodicSup f ≤ B :=
-  csSup_le (range_nonempty _) (by rintro _ ⟨t,rfl⟩; exact h t)
-
 theorem p111_l66_sup : PeriodicSup (sineWave 1) = 1 := by
   apply le_antisymm
   · apply periodicSupLe

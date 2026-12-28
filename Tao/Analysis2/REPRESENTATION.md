@@ -2068,6 +2068,12 @@ on [0,1], and the imaginary component vanishes. Taking the
 square root of this unit area gives one. The same argument
 works with any integer in place of the first frequency.
 
+The uniform norm on PDF 111 line 65 uses the range of the
+modulus on all of ℝ. The range contains the modulus at zero.
+Lemma 5.1.5(a) gives an upper bound for continuous periodic
+functions, so `periodicSupIsLeastUpperBound` justifies both
+comparison rules used to compute the norm.
+
 The squared sine wave integrates to one half by cancellation
 of the second harmonic.
 

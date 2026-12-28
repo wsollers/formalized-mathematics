@@ -770,6 +770,9 @@ from the root mean square formula on continuous periodic functions.
 Example 5.2.6 (`example_5_2_6`, PDF 111) multiplies the two
 opposite exponentials, integrates one over [0,1], and takes
 the square root. This gives norm one at every integer frequency.
+For the uniform norm (`p111_l65`, PDF 111), Lemma 5.1.5(a)
+supplies a global bound on the modulus, so the supremum over
+the full real line is a least upper bound.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

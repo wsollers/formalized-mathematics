@@ -66,4 +66,27 @@ theorem example_5_2_6 :
 
 abbrev FirstHarmonicUnitNorm := example_5_2_6
 
+open Set
+
+/-- The uniform norm on PDF 111 takes the supremum over the full real line. -/
+noncomputable def p111_l65 (f : ℝ → ℂ) := sSup (range fun x => ‖f x‖)
+
+noncomputable abbrev PeriodicSup := p111_l65
+
+variable {f : ℝ → ℂ}
+
+theorem periodicSupIsLeastUpperBound (periodic : ContinuousPeriodic f) :
+    IsLUB (range fun x => ‖f x‖) (PeriodicSup f) := by
+  obtain ⟨bound, _, estimate⟩ := lemma_5_1_5_a periodic
+  refine isLUB_csSup (range_nonempty _) ⟨bound, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  exact estimate x
+
+theorem periodicSupBound (periodic : ContinuousPeriodic f) (x : ℝ) :
+    ‖f x‖ ≤ PeriodicSup f :=
+  (periodicSupIsLeastUpperBound periodic).1 ⟨x, rfl⟩
+
+theorem periodicSupLe {bound : ℝ} (estimate : ∀ x, ‖f x‖ ≤ bound) : PeriodicSup f ≤ bound :=
+  csSup_le (range_nonempty _) (by rintro _ ⟨x, rfl⟩; exact estimate x)
+
 end Tao.Analysis2.Chapter05
