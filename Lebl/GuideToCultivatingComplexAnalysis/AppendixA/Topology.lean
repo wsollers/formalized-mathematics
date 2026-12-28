@@ -16,9 +16,6 @@ theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 
-abbrev p241_l38 := @p268_l45
-abbrev UnitIsNeitherPrimeNorComposite := @p241_l38 -- 241:38-39
-
 abbrev p241_l39 := @p268_l44
 abbrev CountClopenSubsets := @p241_l39 -- 241:39-40
 

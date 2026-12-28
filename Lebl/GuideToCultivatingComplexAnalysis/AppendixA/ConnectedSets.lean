@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
+import Mathlib.Data.Nat.Prime.Defs
 import Mathlib.Topology.Connected.Basic
 
 noncomputable section
@@ -220,5 +221,18 @@ theorem p241_l37 (X : Type*) [MetricSpace X] :
   rintro U V _ _ _ ⟨x, empty, _⟩
   exact False.elim empty
 abbrev EmptySetConventions := @p241_l37 -- 241:37-40
+
+/-- The arithmetic comparison in the footnote on p. 241.
+Every prime exceeds one, and a natural divisor of one must
+itself be one. -/
+theorem p241_l38 :
+    ¬Nat.Prime 1 ∧ ¬∃ a b : ℕ, 1 < a ∧ 1 < b ∧ a * b = 1 := by
+  constructor
+  · intro prime
+    exact lt_irrefl 1 prime.one_lt
+  · rintro ⟨a, b, larger, _, product⟩
+    have divides : a ∣ 1 := ⟨b, product.symm⟩
+    exact larger.ne' (Nat.eq_one_of_dvd_one divides)
+abbrev UnitIsNeitherPrimeNorComposite := @p241_l38 -- 241:38-39
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
