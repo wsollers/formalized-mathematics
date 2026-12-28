@@ -544,4 +544,35 @@ theorem example_A_2_16 (unitDistance : ∀ x y : X, x ≠ y → dist x y = 1)
   · rw [unit a, unit b, Set.singleton_union, twoPoints]
 abbrev DiscretePairBall := @example_A_2_16 -- 242:48-50
 
+/-- Exercise A.2.11. A singleton and its complement are open
+in the discrete topology. If there is a second point, these
+two sets separate the space. -/
+theorem exercise_A_2_11 [Nonempty X] [DiscreteTopology X] :
+    ConnectedSpace X ↔ ∃ x : X, ∀ y : X, y = x := by
+  rw [connectedSpace_iff_univ]
+  constructor
+  · intro connected
+    obtain ⟨x⟩ := ‹Nonempty X›
+    refine ⟨x, ?_⟩
+    intro y
+    by_contra different
+    have outside : y ∈ ({x} : Set X)ᶜ := fun member => different (Set.mem_singleton_iff.mp member)
+    have disjoint : ({x} : Set X) ∩ {x}ᶜ = ∅ := by
+      apply Set.eq_empty_of_forall_notMem
+      exact fun _ both => both.2 both.1
+    have cover : (Set.univ : Set X) = {x} ∪ {x}ᶜ := by
+      symm
+      exact Set.eq_univ_of_forall fun z => Classical.em (z ∈ ({x} : Set X))
+    have disconnected := (SpacePartition (X := X)).mpr
+      ⟨{x}, {x}ᶜ, isOpen_discrete _, isOpen_discrete _, disjoint,
+        ⟨x, Set.mem_singleton x⟩, ⟨y, outside⟩, cover⟩
+    exact disconnected.2 connected
+  · rintro ⟨x, unique⟩
+    have whole : (Set.univ : Set X) = {x} := by
+      symm
+      exact Set.eq_univ_of_forall fun y => Set.mem_singleton_iff.mpr (unique y)
+    rw [whole]
+    exact isConnected_singleton
+abbrev DiscreteConnectivity := @exercise_A_2_11 -- 243:3-4
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
