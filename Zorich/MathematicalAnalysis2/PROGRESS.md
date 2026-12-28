@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.83)
-(printed pp. 1–92, PDF 18:1–109:44). The next passage begins at PDF 109:45.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through (10.84)
+(printed pp. 1–92, PDF 18:1–109:48). The next passage begins at PDF 109:49.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
 (printed p. 95, PDF 112:29–34).
 Unreviewed material is outside the current counts.
@@ -55,9 +55,9 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through (10.83) | 106–109 | 22 | 1 | 5 | 28 |
+| §10.6.3 Some examples through (10.84) | 106–109 | 23 | 1 | 5 | 29 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–109, 112 | 897 | 25 | 50 | 972 |
+| Cumulative | 18–109, 112 | 898 | 25 | 50 | 973 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1284,6 +1284,10 @@ straight extremal from the constant normalized slope in §10.6.3.
 records the graph class for the brachistochrone in §10.6.3,
 Example 3, and supplies a derivation of the speed law
 (`formula_10_83`) for release from rest.
+
+[DescentArcElement](Chapter10/DescentArcElement.lean) proves
+the arc length differential (`formula_10_84`) for the graph in
+§10.6.3, Example 3, with the downward coordinate as parameter.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

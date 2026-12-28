@@ -3286,3 +3286,15 @@ speed minus 2gx therefore gives zero, so this quantity equals its
 initial value. Release at depth zero from rest gives (10.83).
 The calculation does not require the track to be a graph or
 the acceleration to be defined at release.
+
+PDF 109:45–48. The length accumulated from depth zero to x is
+the speed integral of the graph as in (10.81). To differentiate
+at the endpoints, extend the speed constantly beyond the segment
+and restrict the primitive back to it. Inside the segment the
+extension does not affect the primitive.
+
+For any displacement dx, substituting dy = f′(x) dx gives the
+length √(1 + f′(x)²) |dx|. In the direction of increasing depth,
+dx ≥ 0, so this is the differential of accumulated arc length
+in (10.84). This orientation follows from the downward coordinate
+and the parametrization from 0 to x₁ on PDF 109:33–39.

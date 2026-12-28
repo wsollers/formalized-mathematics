@@ -325,3 +325,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.GraphLengthExtremal
 import Zorich.MathematicalAnalysis2.Chapter10.StraightExtremal
 import Zorich.MathematicalAnalysis2.Chapter10.ShortestGraph
 import Zorich.MathematicalAnalysis2.Chapter10.FrictionlessDescent
+import Zorich.MathematicalAnalysis2.Chapter10.DescentArcElement
