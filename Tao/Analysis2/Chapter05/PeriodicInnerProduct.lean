@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter05.ComplexIntegration
 
-/-! Lemma 5.2.5 and Exercise 5.2.1 (PDF 111–112).
-Positivity is strict for a nonzero function because continuity keeps
-the squared norm positive near a nonzero value in the unit interval. -/
+/-! Transfer the four laws of Lemma 5.2.5 to the extended integral
+for use in the remaining applications. The exercise itself is proved
+on continuous periodic functions in InnerProductLinearity. -/
 
 namespace Tao.Analysis2.Chapter05
 
@@ -53,10 +53,6 @@ theorem extendedInnerAntilinear (first : ContinuousPeriodic f) (second : Continu
     periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩, periodicInnerExtension ⟨f, first⟩ ⟨h, third⟩,
     periodicInnerExtension ⟨f, first⟩ ⟨fun x => c * g x, (lemma_5_1_5_b second first c).2.2.2⟩]
   exact lemma_5_2_5_d first second third c
-
-abbrev exercise_5_2_1 := And.intro (@extendedInnerHermitian)
-  (And.intro (@extendedInnerPositive) (And.intro (@extendedInnerLinear) (@extendedInnerAntilinear)))
-abbrev VerifyPeriodicInnerProduct := exercise_5_2_1
 
 end
 

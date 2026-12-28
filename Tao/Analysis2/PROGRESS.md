@@ -754,6 +754,9 @@ The proof allows an arbitrary complex scalar in the first slot.
 Lemma 5.2.5(d) (`lemma_5_2_5_d`, PDF 111) now uses (a) and
 (c) on continuous periodic functions to move sums and complex
 scalars out of the second argument, conjugating each scalar.
+Exercise 5.2.1 (`exercise_5_2_1`, PDF 112) states all four laws
+together on the domain of Definition 5.2.1. Each part uses
+the component areas and results within this volume.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

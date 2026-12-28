@@ -60,4 +60,33 @@ theorem lemma_5_2_5_d (first : ContinuousPeriodic f) (second : ContinuousPeriodi
 
 abbrev PeriodicAntilinearSecond := @lemma_5_2_5_d
 
+/-- Exercise 5.2.1 (PDF 112). All four laws for the Darboux inner
+product on continuous periodic functions. In the second law the hint
+rules out a nonzero function with zero squared modulus integral. -/
+theorem exercise_5_2_1 :
+    (∀ {f g : ℝ → ℂ} (first : ContinuousPeriodic f) (second : ContinuousPeriodic g),
+      ContinuousPeriodicInner ⟨g, second⟩ ⟨f, first⟩ =
+        conj (ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩)) ∧
+    (∀ {f : ℝ → ℂ} (first : ContinuousPeriodic f),
+      (ContinuousPeriodicInner ⟨f, first⟩ ⟨f, first⟩).im = 0 ∧
+      0 ≤ (ContinuousPeriodicInner ⟨f, first⟩ ⟨f, first⟩).re ∧
+      (ContinuousPeriodicInner ⟨f, first⟩ ⟨f, first⟩ = 0 ↔ f = 0)) ∧
+    (∀ {f g h : ℝ → ℂ} (first : ContinuousPeriodic f) (second : ContinuousPeriodic g)
+        (third : ContinuousPeriodic h) (c : ℂ),
+      ContinuousPeriodicInner ⟨f + g, (lemma_5_1_5_b first second c).1⟩ ⟨h, third⟩ =
+        ContinuousPeriodicInner ⟨f, first⟩ ⟨h, third⟩ +
+        ContinuousPeriodicInner ⟨g, second⟩ ⟨h, third⟩ ∧
+      ContinuousPeriodicInner ⟨fun x => c * f x, (lemma_5_1_5_b first second c).2.2.2⟩ ⟨g, second⟩ =
+        c * ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩) ∧
+    (∀ {f g h : ℝ → ℂ} (first : ContinuousPeriodic f) (second : ContinuousPeriodic g)
+        (third : ContinuousPeriodic h) (c : ℂ),
+      ContinuousPeriodicInner ⟨f, first⟩ ⟨g + h, (lemma_5_1_5_b second third c).1⟩ =
+        ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩ +
+        ContinuousPeriodicInner ⟨f, first⟩ ⟨h, third⟩ ∧
+      ContinuousPeriodicInner ⟨f, first⟩ ⟨fun x => c * g x, (lemma_5_1_5_b second first c).2.2.2⟩ =
+        conj c * ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩) :=
+  ⟨@lemma_5_2_5_a, @lemma_5_2_5_b, @lemma_5_2_5_c, @lemma_5_2_5_d⟩
+
+abbrev VerifyPeriodicInnerProduct := exercise_5_2_1
+
 end Tao.Analysis2.Chapter05

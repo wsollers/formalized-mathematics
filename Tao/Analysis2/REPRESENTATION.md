@@ -2038,6 +2038,13 @@ before applying (c). Conjugation distributes across the sum
 and across the product. Swapping the arguments back leaves
 the conjugate of the scalar outside the inner product.
 
+Exercise 5.2.1 combines these four arguments as a conjunction
+of universally quantified statements. In particular the scalar
+identities hold for every complex number, and the vanishing
+condition means equality to the zero function on the whole line.
+The extended integral only enters when transferring the laws for
+later applications.
+
 For Schwarz use the residual prescribed in Exercise 5.2.2. It is
 orthogonal to the second function. Simplifying its self inner product
 gives the required bound once the zero case has been separated.
