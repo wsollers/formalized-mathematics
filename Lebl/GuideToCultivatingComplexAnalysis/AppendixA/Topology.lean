@@ -1,4 +1,4 @@
-import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ConnectedSets
 import Lebl.BasicAnalysis1.Chapter07.Bases
 import Mathlib.Analysis.Convex.PathConnected
 
@@ -15,9 +15,6 @@ abbrev PathsSufficeForConnectivity := @p241_l09 -- 241:9-11
 theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
-
-abbrev definition_A_2_12 := @definition_7_2_13
-abbrev ClopenCharacterization := @definition_A_2_12 -- 241:12-17
 
 abbrev p241_l15 := @p268_l11
 abbrev DisconnectedNonempty := @p241_l15 -- 241:14-17
