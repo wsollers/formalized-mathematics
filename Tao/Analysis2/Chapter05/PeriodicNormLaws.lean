@@ -40,11 +40,10 @@ theorem innerScaleRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) 
     PeriodicInner f (fun t => c * g t) = conj c * PeriodicInner f g :=
   (extendedInnerAntilinear hf hg hg c).2
 
-theorem lemma_5_2_7_a (hf : ContinuousPeriodic f) : PeriodicNorm f = 0 ↔ f = 0 := by
-  have h := (extendedInnerPositive hf).2.2
-  rwa [(extendedNormFormula hf).2.2,Complex.ofReal_eq_zero,sq_eq_zero_iff] at h
-
-abbrev PeriodicNormDefinite := @lemma_5_2_7_a
+theorem extendedNormDefinite (periodic : ContinuousPeriodic f) :
+    PeriodicNorm f = 0 ↔ f = 0 := by
+  rw [periodicNormExtension ⟨f, periodic⟩]
+  exact lemma_5_2_7_a periodic
 
 theorem exercise_5_2_2_hint (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     0 ≤ PeriodicNorm g ^ 2 *
@@ -78,7 +77,7 @@ abbrev SchwarzResidualPositivity := @exercise_5_2_2_hint
 theorem lemma_5_2_7_b (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ‖PeriodicInner f g‖ ≤ PeriodicNorm f * PeriodicNorm g := by
   rcases (extendedNormNonneg g).eq_or_lt with he|h
-  · obtain rfl := (lemma_5_2_7_a hg).mp he.symm
+  · obtain rfl := (extendedNormDefinite hg).mp he.symm
     rw [← he,mul_zero,periodicInnerBridge hf.2 hg.2]
     simp
   have h₁ := nonneg_of_mul_nonneg_right (exercise_5_2_2_hint hf hg) (pow_pos h 2)
@@ -123,7 +122,7 @@ theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
 
 abbrev PeriodicHomogeneous := @lemma_5_2_7_e
 
-abbrev exercise_5_2_2 := And.intro (@lemma_5_2_7_a) (And.intro (@lemma_5_2_7_b)
+abbrev exercise_5_2_2 := And.intro (@extendedNormDefinite) (And.intro (@lemma_5_2_7_b)
   (And.intro (@lemma_5_2_7_c) (And.intro (@lemma_5_2_7_d) (@lemma_5_2_7_e))))
 abbrev VerifyPeriodicNormLaws := exercise_5_2_2
 

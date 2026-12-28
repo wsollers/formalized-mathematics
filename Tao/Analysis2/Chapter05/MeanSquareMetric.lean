@@ -32,7 +32,7 @@ theorem p112_l14 (f g : PeriodicMap) :
 abbrev DistanceByIntegratedSquare := p112_l14
 
 theorem meanSquareZero (f g : PeriodicMap) : MeanSquareDistance f g = 0 ↔ f = g := by
-  rw [MeanSquareDistance,p112_l13,lemma_5_2_7_a (differenceContinuous f g),sub_eq_zero]
+  rw [MeanSquareDistance,p112_l13,extendedNormDefinite (differenceContinuous f g),sub_eq_zero]
   exact ⟨fun h => Subtype.ext (Subtype.ext h),fun h => congrArg values h⟩
 
 theorem exercise_5_2_4 : MetricLaws MeanSquareDistance := by

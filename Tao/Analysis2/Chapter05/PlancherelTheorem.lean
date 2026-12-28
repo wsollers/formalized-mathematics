@@ -53,9 +53,9 @@ theorem p122_l47_counterexample :
     (show Tendsto (fun N => coefficientEnergy N 0) atTop (𝓝 0) by
       simp_rw [ht]; exact tendsto_const_nhds).limsup_eq
   refine ⟨hz,fun N => ?_,?_⟩
-  · rw [ht,(lemma_5_2_7_a hz).mpr rfl]
+  · rw [ht,(extendedNormDefinite hz).mpr rfl]
     norm_num
-  · rw [hl,(lemma_5_2_7_a hz).mpr rfl]
+  · rw [hl,(extendedNormDefinite hz).mpr rfl]
     norm_num
 
 abbrev SquaredLowerBoundFailsAtZero := p122_l47_counterexample

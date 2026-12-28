@@ -158,4 +158,13 @@ theorem p111_l70 (periodic : ContinuousPeriodic f) :
 
 abbrev RootMeanSquareLeSup := @p111_l70
 
+/-- Lemma 5.2.7(a), PDF 111. The squared norm is exactly
+the self inner product, which vanishes only at the zero function. -/
+theorem lemma_5_2_7_a (periodic : ContinuousPeriodic f) :
+    ContinuousPeriodicNorm ⟨f, periodic⟩ = 0 ↔ f = 0 := by
+  have vanishing := (lemma_5_2_5_b periodic).2.2
+  rwa [(p111_l33 periodic).2.2, Complex.ofReal_eq_zero, sq_eq_zero_iff] at vanishing
+
+abbrev PeriodicNormDefinite := @lemma_5_2_7_a
+
 end Tao.Analysis2.Chapter05

@@ -17,7 +17,7 @@ theorem extendedNormLeSup (periodic : ContinuousPeriodic f) :
 
 theorem exercise_5_2_3_bound (hf : ContinuousPeriodic f) (hne : f ≠ 0) :
     0 < PeriodicNorm f ∧ PeriodicNorm f ≤ PeriodicSup f :=
-  ⟨(extendedNormNonneg _).lt_of_ne (fun h => hne ((lemma_5_2_7_a hf).mp h.symm)),(extendedNormLeSup hf).2⟩
+  ⟨(extendedNormNonneg _).lt_of_ne (fun h => hne ((extendedNormDefinite hf).mp h.symm)),(extendedNormLeSup hf).2⟩
 
 abbrev PositiveRootMeanSquareBound := @exercise_5_2_3_bound
 
@@ -52,7 +52,7 @@ theorem exercise_5_2_3 (ha : 0 < A) (hab : A ≤ B) :
   have hs := tentProfileSup h c hd
   rw [hA,Real.sqrt_sq ha.le] at hn
   rw [hB,Real.sqrt_sq (ha.le.trans hab)] at hs
-  exact ⟨_,hf,fun he => ha.ne' (hn.symm.trans ((lemma_5_2_7_a hf).mpr he)),hn,hs⟩
+  exact ⟨_,hf,fun he => ha.ne' (hn.symm.trans ((extendedNormDefinite hf).mpr he)),hn,hs⟩
 
 abbrev PrescribedRootMeanSquareAndSup := @exercise_5_2_3
 

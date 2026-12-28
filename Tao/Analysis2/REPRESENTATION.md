@@ -2093,6 +2093,11 @@ bounds the square of the root mean square. Since the uniform
 norm dominates |f(0)|, it is nonnegative and one may compare
 the roots.
 
+In Lemma 5.2.7(a) the self inner product vanishes exactly when
+the real square of the norm does. A real number vanishes if and
+only if its square does, so Lemma 5.2.5(b) characterizes a function
+of norm zero as the zero function on all of ℝ.
+
 For Schwarz use the residual prescribed in Exercise 5.2.2. It is
 orthogonal to the second function. Simplifying its self inner product
 gives the required bound once the zero case has been separated.
