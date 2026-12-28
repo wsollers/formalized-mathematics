@@ -548,4 +548,55 @@ theorem exercise_A_2_4 (Y : Set X) {U : Set Y} (relativeOpen : IsOpen U) :
     exact Set.image_mono (fits x).2 trace
 abbrev FindAmbientOpenSet := @exercise_A_2_4 -- 240:11-14
 
+/-- Proposition A.2.11. For the open case Lebl uses the ambient
+open set from Proposition A.2.10. For the closed case left as
+Exercise A.2.5, use that result on the relative complement. -/
+theorem proposition_A_2_11 {S T : Set X} (openS : IsOpen S) (closedT : IsClosed T)
+    (U : Set S) (F : Set T) :
+    (IsOpen U ↔ IsOpen (Subtype.val '' U)) ∧
+    (IsClosed F ↔ IsClosed (Subtype.val '' F)) := by
+  constructor
+  · constructor
+    · intro relativeOpen
+      obtain ⟨W, openW, trace⟩ := FindAmbientOpenSet S relativeOpen
+      rw [trace]
+      exact openW.inter openS
+    · intro ambientOpen
+      exact (RelativeOpenness S U).mpr
+        ⟨Subtype.val '' U, ambientOpen, Set.preimage_image_eq U Subtype.val_injective⟩
+  · constructor
+    · intro relativeClosed
+      have openComplement := (OpenAndClosedCriteria F).2.mp relativeClosed
+      obtain ⟨W, openW, trace⟩ := (RelativeOpenness T Fᶜ).mp openComplement
+      have closedTrace : Subtype.val '' F = Wᶜ ∩ T := by
+        ext x
+        constructor
+        · rintro ⟨y, member, rfl⟩
+          refine ⟨?_, y.property⟩
+          intro inW
+          have outside : y ∈ Fᶜ := trace ▸ (show y ∈ Subtype.val ⁻¹' W from inW)
+          exact outside member
+        · rintro ⟨outside, member⟩
+          refine ⟨⟨x, member⟩, ?_, rfl⟩
+          by_contra missing
+          have inW : (⟨x, member⟩ : T) ∈ Subtype.val ⁻¹' W := by
+            rw [trace]
+            exact missing
+          exact outside inW
+      rw [closedTrace]
+      exact openW.isClosed_compl.inter closedT
+    · intro ambientClosed
+      apply (OpenAndClosedCriteria F).2.mpr
+      apply (RelativeOpenness T Fᶜ).mpr
+      refine ⟨(Subtype.val '' F)ᶜ, ambientClosed.isOpen_compl, ?_⟩
+      rw [Set.preimage_compl, Set.preimage_image_eq _ Subtype.val_injective]
+abbrev TransferThroughSubspaces := @proposition_A_2_11 -- 240:17-29
+
+/-- Exercise A.2.5 is the second conclusion of Proposition A.2.11.
+The first conclusion plays no role, so take the whole space there. -/
+abbrev exercise_A_2_5 {T : Set X} (closedT : IsClosed T) (F : Set T) :
+    IsClosed F ↔ IsClosed (Subtype.val '' F) :=
+  (proposition_A_2_11 isOpen_univ closedT Set.univ F).2
+abbrev TransferThroughClosedSets := @exercise_A_2_5 -- 240:30-31
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
