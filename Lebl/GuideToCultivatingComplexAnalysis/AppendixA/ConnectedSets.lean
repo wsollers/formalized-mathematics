@@ -105,4 +105,63 @@ theorem p241_l18 [Nonempty X] :
     exact Set.nonempty_iff_ne_empty.mp ⟨z, both⟩ disjoint
 abbrev SpacePartition := @p241_l18 -- 241:18-21
 
+/-- Proposition A.2.13. Apply the partition criterion in the
+subspace S. Lebl uses Proposition A.2.10 to lift the two relative
+open sets to ambient open sets and to restrict them in the reverse
+direction. They need only be disjoint on S. -/
+theorem proposition_A_2_13 {S : Set X} (nonempty : S.Nonempty) :
+    DisconnectedNonempty S ↔ ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧
+      U ∩ V ∩ S = ∅ ∧ (U ∩ S).Nonempty ∧ (V ∩ S).Nonempty ∧
+      S = (U ∩ S) ∪ (V ∩ S) := by
+  letI : Nonempty S := nonempty.to_subtype
+  have transfer : DisconnectedNonempty S ↔ DisconnectedNonempty (Set.univ : Set S) := by
+    change S.Nonempty ∧ ¬IsConnected S ↔
+      (Set.univ : Set S).Nonempty ∧ ¬IsConnected (Set.univ : Set S)
+    rw [isConnected_iff_connectedSpace, connectedSpace_iff_univ]
+    exact ⟨fun h => ⟨Set.univ_nonempty, h.2⟩, fun h => ⟨nonempty, h.2⟩⟩
+  rw [transfer, SpacePartition]
+  constructor
+  · rintro ⟨A, B, openA, openB, disjoint, ⟨x, inA⟩, ⟨y, inB⟩, cover⟩
+    obtain ⟨U, openU, traceU⟩ := (RelativeOpenness S A).mp openA
+    obtain ⟨V, openV, traceV⟩ := (RelativeOpenness S B).mp openB
+    have first (z : S) : z.val ∈ U ↔ z ∈ A := by
+      change z ∈ Subtype.val ⁻¹' U ↔ _
+      rw [traceU]
+    have second (z : S) : z.val ∈ V ↔ z ∈ B := by
+      change z ∈ Subtype.val ⁻¹' V ↔ _
+      rw [traceV]
+    refine ⟨U, V, openU, openV, ?_, ⟨x.val, (first x).mpr inA, x.property⟩,
+      ⟨y.val, (second y).mpr inB, y.property⟩, ?_⟩
+    · apply Set.eq_empty_of_forall_notMem
+      rintro z ⟨⟨inU, inV⟩, member⟩
+      let point : S := ⟨z, member⟩
+      have both : point ∈ A ∩ B := ⟨(first point).mp inU, (second point).mp inV⟩
+      exact Set.nonempty_iff_ne_empty.mp ⟨point, both⟩ disjoint
+    · ext z
+      constructor
+      · intro member
+        let point : S := ⟨z, member⟩
+        rcases cover.subset (Set.mem_univ point) with left | right
+        · exact Or.inl ⟨(first point).mpr left, member⟩
+        · exact Or.inr ⟨(second point).mpr right, member⟩
+      · rintro (left | right)
+        · exact left.2
+        · exact right.2
+  · rintro ⟨U, V, openU, openV, disjoint, ⟨x, inU, xInS⟩, ⟨y, inV, yInS⟩, cover⟩
+    refine ⟨Subtype.val ⁻¹' U, Subtype.val ⁻¹' V,
+      (RelativeOpenness S _).mpr ⟨U, openU, rfl⟩,
+      (RelativeOpenness S _).mpr ⟨V, openV, rfl⟩, ?_,
+      ⟨⟨x, xInS⟩, inU⟩, ⟨⟨y, yInS⟩, inV⟩, ?_⟩
+    · apply Set.eq_empty_of_forall_notMem
+      intro z both
+      have overlap : z.val ∈ U ∩ V ∩ S := ⟨⟨both.1, both.2⟩, z.property⟩
+      exact Set.nonempty_iff_ne_empty.mp ⟨z.val, overlap⟩ disjoint
+    · symm
+      apply Set.eq_univ_of_forall
+      intro z
+      rcases cover.subset z.property with left | right
+      · exact Or.inl left.1
+      · exact Or.inr right.1
+abbrev RelativeSeparation := @proposition_A_2_13 -- 241:22-242:11
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

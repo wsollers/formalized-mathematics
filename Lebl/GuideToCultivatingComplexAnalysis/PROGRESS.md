@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 105 | 182 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 106 | 181 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1844 | 433 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1845 | 432 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -922,6 +922,13 @@ both sets nonempty contradicts connectedness. Conversely, in
 the absence of such a partition, each open cover by two
 nonempty sets has a point in their intersection. This argument
 uses the open cover definition directly.
+
+Proposition A.2.13 applies the preceding criterion to the
+subspace itself. Following p. 242, use Proposition A.2.10 to
+lift each part to an ambient open set, preserving the cover
+and disjointness on the subspace. Conversely, take the two
+preimages under the inclusion. Overlap outside the subspace
+is allowed.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
