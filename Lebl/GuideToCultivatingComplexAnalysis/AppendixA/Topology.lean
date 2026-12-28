@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev exercise_A_2_6 := @exercise_7_2_6
-abbrev ClosedUnionPresentation := @exercise_A_2_6 -- 240:32-33
-
 abbrev exercise_A_2_7 := @exercise_7_2_9
 abbrev ComparableDistancesSameOpens := @exercise_A_2_7 -- 240:34-37
 

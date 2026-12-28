@@ -599,4 +599,30 @@ abbrev exercise_A_2_5 {T : Set X} (closedT : IsClosed T) (F : Set T) :
   (proposition_A_2_11 isOpen_univ closedT Set.univ F).2
 abbrev TransferThroughClosedSets := @exercise_A_2_5 -- 240:30-31
 
+/-- Exercise A.2.6. Write the set as a union of singletons.
+At any other point, the distance to the singleton is a positive
+radius whose open ball avoids it. This works for every subset,
+including the open sets in the exercise. -/
+theorem exercise_A_2_6 (S : Set X) :
+    ∃ C : S → Set X, (∀ x, IsClosed (C x)) ∧ S = ⋃ x, C x := by
+  refine ⟨fun x => {x.val}, ?_, ?_⟩
+  · intro x
+    apply (OpenAndClosedCriteria _).2.mpr
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro y outside
+    have different : x.val ≠ y := fun equal => outside (Set.mem_singleton_iff.mpr equal.symm)
+    refine ⟨dist x.val y, dist_pos.mpr different, ?_⟩
+    intro z near member
+    rw [Metric.mem_ball, Set.mem_singleton_iff.mp member] at near
+    exact lt_irrefl _ near
+  · ext y
+    rw [Set.mem_iUnion]
+    constructor
+    · intro member
+      exact ⟨⟨y, member⟩, Set.mem_singleton y⟩
+    · rintro ⟨x, singleton⟩
+      rw [Set.mem_singleton_iff.mp singleton]
+      exact x.property
+abbrev ClosedUnionPresentation := @exercise_A_2_6 -- 240:32-33
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
