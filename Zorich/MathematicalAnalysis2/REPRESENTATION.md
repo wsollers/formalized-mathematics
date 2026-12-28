@@ -3477,3 +3477,13 @@ horizontal displacements for 0 < t < π. The mean value theorem
 applied to t − sin t bounds the absolute horizontal-to-depth
 secant ratio by |t| near release. The limit gives the vertical
 tangent independently of the vanishing velocity.
+
+### §10.6.3 Example 3, PDF 111:24–25
+
+The scale a acts by scalar multiplication on the ordered pair of
+coordinates. For x₁ > 0 the depth equation forces 1 − cos t ≠ 0.
+Thus a = x₁/(1 − cos t), and the horizontal equation becomes
+x₁(t − sin t) = B(1 − cos t). Substitution proves the converse.
+For an extremal represented by (10.92), the inverse arc parameter
+at the total length recovers x₁ and the endpoint condition gives B.
+The record shares line 24 with the preceding sentence on the cusp.

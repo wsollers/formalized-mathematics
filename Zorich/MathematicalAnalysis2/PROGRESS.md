@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the cusp at release
-(printed pp. 1–94, PDF 18:1–111:24). The next passage begins at PDF 111:25.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the endpoint condition on the scale
+(printed pp. 1–94, PDF 18:1–111:25). The next passage begins at PDF 111:26.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
 (printed p. 95, PDF 112:29–34), and Problem 5(a), needed in Example 3
 (printed p. 95, PDF 112:43–46).
@@ -56,10 +56,10 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through the cusp at release | 106–111 | 38 | 1 | 7 | 46 |
+| §10.6.3 Some examples through the endpoint condition on the scale | 106–111 | 39 | 1 | 7 | 47 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
 | §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–111, 112 | 914 | 25 | 52 | 991 |
+| Cumulative | 18–111, 112 | 915 | 25 | 52 | 992 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1361,6 +1361,10 @@ origin with the normalized cycloid.
 cycloid at release. `CycloidCusp.lean` checks the rolling-circle
 description and the derivative criterion. `CycloidSecants.lean`
 proves verticality by a two-sided secant limit.
+
+§10.6.3 Example 3 (`p111_l24`) evaluates the cycloid at the
+end of the descent arc in `CycloidEndpoint.lean` and derives
+the conditions on the scale and the final parameter.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
