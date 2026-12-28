@@ -1,5 +1,7 @@
 import OSearcoid.MetricSpaces.Chapter12.Dimension
 import OSearcoid.MetricSpaces.Chapter12.PowerNorms
+import Mathlib.Analysis.Normed.Lp.lpHolder
+import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
@@ -37,6 +39,100 @@ abbrev EveryRealPowerSequenceSpaceIsInfiniteDimensional := p240_l51
 theorem p240_l52 (p : ℝ≥0∞) [Fact (1 ≤ p)] : CompleteSpace (RealPowerSequences p) :=
   inferInstance
 abbrev RealPowerSequenceSpacesAreComplete := p240_l52
+
+section Duality
+variable {q : ℝ≥0∞} [Fact (1 ≤ q)]
+
+private theorem onCoordinate (F : RealPowerSequences q →L[ℝ] ℝ) (i : ℕ) (t : ℝ) :
+    F (lp.single (E := fun _ : ℕ => ℝ) q i t) = t * F (unitVector q i) := by
+  have scale : lp.single (E := fun _ : ℕ => ℝ) q i t = t • unitVector q i := by
+    rw [unitVector, ← lp.single_smul, smul_eq_mul, mul_one]
+  rw [scale, map_smul, smul_eq_mul]
+
+-- Test F on finite sections of the signed (p - 1)st powers of its coefficients.
+-- The value and the qth power of the test-vector norm are the same sum.
+private theorem dualCoefficientBound (conj : p.toReal.HolderConjugate q.toReal)
+    (F : RealPowerSequences q →L[ℝ] ℝ) (s : Finset ℕ) :
+    ∑ i ∈ s, ‖F (unitVector q i)‖ ^ p.toReal ≤ ‖F‖ ^ p.toReal := by
+  let a := fun i => F (unitVector q i)
+  let b := fun i => if 0 ≤ a i then |a i| ^ (p.toReal - 1) else -(|a i| ^ (p.toReal - 1))
+  let v : RealPowerSequences q := ∑ i ∈ s, lp.single (E := fun _ : ℕ => ℝ) q i (b i)
+  let S := ∑ i ∈ s, ‖a i‖ ^ p.toReal
+  have value : F v = S := by
+    unfold v S
+    rw [map_sum]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [onCoordinate, Real.norm_eq_abs]
+    change b i * a i = |a i| ^ p.toReal
+    have power : |a i| ^ (p.toReal - 1) * |a i| = |a i| ^ p.toReal := by
+      rw [← Real.rpow_add_one' (y := p.toReal - 1) (abs_nonneg (a i))
+        (by rw [sub_add_cancel]; exact conj.ne_zero), sub_add_cancel]
+    unfold b
+    split
+    next h => simpa only [abs_of_nonneg h] using power
+    next h => simpa only [abs_of_neg (lt_of_not_ge h), mul_neg, neg_mul] using power
+  have size : ‖v‖ ^ q.toReal = S := by
+    unfold v S
+    rw [lp.norm_sum_single (E := fun _ : ℕ => ℝ) conj.symm.pos b s]
+    apply Finset.sum_congr rfl
+    intro i _
+    have magnitude : ‖b i‖ = |a i| ^ (p.toReal - 1) := by
+      unfold b
+      split <;> simp only [Real.norm_eq_abs, abs_neg, abs_of_nonneg (Real.rpow_nonneg (abs_nonneg _) _)]
+    rw [magnitude, ← Real.rpow_mul (abs_nonneg _), conj.sub_one_mul_conj, Real.norm_eq_abs]
+  change S ≤ ‖F‖ ^ p.toReal
+  have nonneg : 0 ≤ S := (Real.rpow_nonneg (norm_nonneg v) _).trans_eq size
+  rcases nonneg.eq_or_lt with zero | positive
+  · rw [← zero]
+    exact Real.rpow_nonneg (norm_nonneg _) _
+  apply (Real.rpow_inv_le_iff_of_pos nonneg (norm_nonneg F) conj.pos).mp
+  apply le_of_mul_le_mul_right _ (Real.rpow_pos_of_pos positive q.toReal⁻¹)
+  rw [← Real.rpow_add positive, conj.inv_add_inv_eq_one, Real.rpow_one,
+    ← size, Real.rpow_rpow_inv (norm_nonneg _) conj.symm.ne_zero, size, ← value]
+  exact (le_abs_self _).trans ((Real.norm_eq_abs _).symm.trans_le (F.le_opNorm v))
+
+-- Supplied proof of the identification cited on printed p. 224.
+theorem p240_l53 (lower : 1 < p.toReal) (exponent : q.toReal = p.toReal / (p.toReal - 1)) :
+    ∃ e : RealPowerSequences p ≃ₗᵢ[ℝ] (RealPowerSequences q →L[ℝ] ℝ),
+      ∀ a x, e a x = ∑' i, a i * x i := by
+  have conj := (Real.holderConjugate_iff_eq_conjExponent lower).mpr exponent
+  haveI : p.HolderConjugate q := ENNReal.HolderConjugate.of_toReal conj
+  let pair : RealPowerSequences p →L[ℝ] RealPowerSequences q →L[ℝ] ℝ :=
+    lp.dualPairing p q (fun _ : ℕ => ContinuousLinearMap.mul ℝ ℝ) (K := 1)
+      (fun _ => ContinuousLinearMap.opNorm_mul_le ℝ ℝ)
+  have axis (a : RealPowerSequences p) (i : ℕ) : pair a (unitVector q i) = a i := by
+    change ∑' j, a j * unitVector q i j = a i
+    rw [tsum_eq_single i]
+    · rw [unitVector, lp.single_apply_self, mul_one]
+    intro j distinct
+    rw [unitVector, lp.single_apply_ne _ _ _ distinct, mul_zero]
+  have preserves (a : RealPowerSequences p) : ‖pair a‖ = ‖a‖ := by
+    apply le_antisymm
+    · have bound : ‖pair‖ ≤ 1 :=
+        lp.norm_dualPairing (p := p) (q := q) (fun _ : ℕ => ContinuousLinearMap.mul ℝ ℝ)
+          (K := 1) (fun _ => ContinuousLinearMap.opNorm_mul_le ℝ ℝ)
+      exact (pair.le_opNorm a).trans (mul_le_of_le_one_left (norm_nonneg _) bound)
+    apply lp.norm_le_of_forall_sum_le conj.pos (norm_nonneg _)
+    intro s
+    simpa only [axis] using dualCoefficientBound conj (pair a) s
+  have onto : Function.Surjective pair := by
+    intro F
+    let a : RealPowerSequences p :=
+      ⟨fun i => F (unitVector q i), memℓp_gen' (dualCoefficientBound conj F)⟩
+    refine ⟨a, ?_⟩
+    apply lp.ext_continuousLinearMap (ENNReal.toReal_pos_iff.mp conj.symm.pos).2.ne
+    intro i
+    apply ContinuousLinearMap.ext
+    intro t
+    change pair a (lp.single q i t) = F (lp.single q i t)
+    rw [onCoordinate, onCoordinate F, axis] <;> rfl
+  let embedding : RealPowerSequences p →ₗᵢ[ℝ] (RealPowerSequences q →L[ℝ] ℝ) :=
+    { toLinearMap := pair.toLinearMap, norm_map' := preserves }
+  exact ⟨LinearIsometryEquiv.ofSurjective embedding onto, fun _ _ => rfl⟩
+abbrev RealPowerSequencesAreTheDualAtTheConjugateExponent := @p240_l53
+
+end Duality
 
 theorem p240_l56 (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     IsNorm ℂ (fun a : lp (fun _ : ℕ => ℂ) p => ‖a‖) ∧

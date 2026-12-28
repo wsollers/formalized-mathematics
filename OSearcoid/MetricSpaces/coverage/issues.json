@@ -67,7 +67,6 @@
     {"id":"example_12_9_4_infimum","pdf":[234,234],"lines":[15,28],"issue":"The draft constructs a rectifiable arc and strictly shortens every rectifiable crossing, so no shortest crossing exists. The sharp tangent-and-arc lower bound and a matching limiting family in the open exterior are not established."},
     {"id":"p236_l15","pdf":[235,236],"lines":[65,15],"issue":"Lifting gives the already established upper bound, as recorded in p236_l15_upper. Sending partitions in the other direction proves the lower bound and is used in the draft of 12.9.7.","correction":"p236_l15_reverse"},
     {"id":"p239_l38","pdf":[239,239],"lines":[36,38],"issue":"The argument takes the weight strictly between the endpoints. The closing sentence enlarges the interval to include the endpoints, one of which must maximize the sum. The numbered statement is unaffected.","counterexample":"p239_l38_counterexample","correction":"theorem_12_11_1"},
-    {"id":"p240_l53","pdf":[240,240],"lines":[52,56],"issue":"Completeness is supplied independently by the lp instance. The Hölder pairing alone does not prove that all bounded functionals are represented with equality of norms; a surjective isometry is still missing."},
     {"id":"p306_l53","pdf":[306,306],"lines":[52,55],"issue":"The displayed index set is reversed. Opposite scalar values cancel at one half, giving zero instead of the indicated unit contribution. Sum over surviving coordinates.","counterexample":"p306_l53_counterexample","correction":"p306_l53_corrected"},
     {"id":"p306_l58_all","pdf":[306,306],"lines":[58,58],"issue":"Distinctness forces a nonempty set of changes, not a proper set of changes. A single coordinate can already change.","counterexample":"p306_l53_counterexample","correction":"p238_l39"},
     {"id":"p306_l58","pdf":[306,306],"lines":[58,59],"issue":"Every coordinate can vanish at the interior weight. Use a changed coordinate instead: it vanishes at that weight but makes a nonzero contribution at an endpoint. The question itself has a separate proof.","counterexample":"p306_l53_counterexample","correction":"p306_l58_corrected"},
@@ -86,7 +85,9 @@
     {"id":"example_b_21_4","pdf":[292,292],"lines":[27,32],"issue":"The coefficient rule fails for infinite support, and the full real sequence space has uncountable rank whereas the polynomial basis is countable. Finite support gives the indicated map.","counterexample":"example_b_21_4_counterexample","correction":"example_b_21_4_corrected"},
     {"id":"p293_l43_choice","pdf":[293,294],"lines":[42,3],"issue":"The basis construction with choice does not show that some infinite-dimensional spaces can lack bases without it. A model witnessing that failure in a weaker foundation is needed."}
   ],
-  "resolved": [],
+  "resolved": [
+    {"id":"p240_l53","pdf":[240,240],"lines":[52,56],"issue":"The Hölder pairing alone did not prove surjectivity or equality of norms.","resolution":"Finite signed-power tests give the reverse norm bound and summable coefficient powers. Agreement on single-coordinate vectors identifies every functional."}
+  ],
   "exclusions": [
     {"pdf":[20,21],"lines":[1,9],"reason":"Heading, epigraph and empirical motivation; plane geometry is covered by p021_l10 and example_1_1_8."},
     {"pdf":[24,24],"lines":[34,42],"reason":"Rounded axis labels are illustrative, without exact coordinate assignments. The exponential metric comparisons are indexed as p024_l30."},

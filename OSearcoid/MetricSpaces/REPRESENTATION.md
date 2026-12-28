@@ -408,6 +408,13 @@ the manifest. Helpers do not add coverage. These are uncompiled drafts.
   entries using Lean's total inverse. The surviving coordinates in
   12.11.1 are those with **nonzero** interpolated value. The answer
   to Q 12.24 requires distinguishing these from their complement.
+- Example 12.11.4, printed p. 224 (PDF 240:52–56), cites the duality
+  assertion without proof. `p240_l53` supplies one: `lp.dualPairing`
+  gives the contraction for `q = p/(p−1)`. Testing a functional on the
+  signed `(p−1)`st powers of finitely many coefficients gives the reverse
+  norm inequality. Since `q` is finite, agreement on the coordinate
+  vectors suffices for equality on all of `ℓᵠ`. Completeness in `p240_l52`
+  remains independent of this argument.
 
 ## Chapter 13
 

@@ -643,6 +643,16 @@ aliases do not count as extra source items.
   Lindelöfness, pseudocompactness and σ-compactness on `G` itself.
   A regular open subspace in Table 27 has the regularity separation
   property; the hypothesis is not `G = interior (closure G)`.
+- In Tables 19, 27, 29 and 35 a decomposition is represented by the
+  fibers of a quotient map. Upper semicontinuity means each open set
+  containing a fiber admits a smaller open neighborhood of that fiber
+  whose intersecting pieces all lie in the original open set. Closedness
+  of the projection is proved, not assumed.
+- Note 8 (printed p. 366, PDF 386:22–23) and Table 2 (p. 334, PDF
+  354:46) do not require Hausdorffness. Section 12.4, Problem 2 admits
+  the indiscrete vector topology. The same real sequence carrier with
+  its ordinary product topology is the completely metrizable witness
+  in Table 28, not the indiscrete counterexample to Note 8.
 - A repeated statement, its contrapositive, or an example already
   covered by a stronger witness is an exclusion with `dependencies`
   pointing to the canonical inventory IDs. Such a link is not a proof;

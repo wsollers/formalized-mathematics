@@ -397,6 +397,7 @@ import Wilansky.TopologyForAnalysis.Appendix.CountableExamples
 import Wilansky.TopologyForAnalysis.Appendix.CountableTests
 import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
+import Wilansky.TopologyForAnalysis.Appendix.Decompositions
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Appendix.Inversions
@@ -414,5 +415,6 @@ import Wilansky.TopologyForAnalysis.Appendix.SparseGroups
 import Wilansky.TopologyForAnalysis.Appendix.TableConsequences
 import Wilansky.TopologyForAnalysis.Appendix.TopologyChanges
 import Wilansky.TopologyForAnalysis.Appendix.TwoLimits
+import Wilansky.TopologyForAnalysis.Appendix.VectorCategory
 import Wilansky.TopologyForAnalysis.Appendix.WeakEvaluations
 import Wilansky.TopologyForAnalysis.Appendix.Witnesses
