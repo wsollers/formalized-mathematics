@@ -3349,3 +3349,13 @@ to √x (q − c√x) with c chosen to make its integral zero. Stationarity
 gives zero for the integral of (q − c√x)². This supplies the same
 equation at positive depths without requiring a bounded second
 derivative at release.
+
+### §10.6.3 Example 3, PDF 110:10–14
+
+The derivative in the display acts on f′(x)/√(x(1+f′(x)²)).
+`descentEulerReduction` substitutes the position and velocity
+partials in (10.80) using a derivative predicate. For the actual
+travel-time functional, `p110_l10` first removes the constant
+positive scale factor, then uses Problem 5(a). The differential
+equation holds on (0,x₁], with a one-sided derivative at x₁.
+There is no assertion of differentiability at depth zero.
