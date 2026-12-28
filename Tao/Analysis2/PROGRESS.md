@@ -748,6 +748,9 @@ For Lemma 5.2.5(b) (`lemma_5_2_5_b`, PDF 111), uniqueness of
 the two component areas gives a real self inner product equal
 to the integral of the squared modulus. Comparison with zero
 and the hint prove positive definiteness.
+Lemma 5.2.5(c) (`lemma_5_2_5_c`, PDF 111) follows from
+additivity and real scaling of the component areas on [0,1].
+The proof allows an arbitrary complex scalar in the first slot.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

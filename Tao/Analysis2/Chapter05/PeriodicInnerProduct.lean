@@ -35,20 +35,15 @@ theorem extendedInnerPositive (periodic : ContinuousPeriodic f) :
   rw [periodicInnerExtension ⟨f, periodic⟩ ⟨f, periodic⟩]
   exact lemma_5_2_5_b periodic
 
-theorem lemma_5_2_5_c (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
-    (hh : ContinuousPeriodic h) (c : ℂ) :
-    PeriodicInner (f+g) h = PeriodicInner f h + PeriodicInner g h ∧
-    PeriodicInner (fun t => c*f t) g = c * PeriodicInner f g := by
-  constructor
-  · rw [periodicInnerBridge (hf.2.add hg.2) hh.2,periodicInnerBridge hf.2 hh.2,
-      periodicInnerBridge hg.2 hh.2]
-    simp only [Pi.add_apply,add_mul]
-    exact intervalIntegral.integral_add ((hf.2.mul hh.2.star).intervalIntegrable _ _)
-      ((hg.2.mul hh.2.star).intervalIntegrable _ _)
-  · rw [periodicInnerBridge (f := fun t => c * f t) (continuous_const.mul hf.2) hg.2,periodicInnerBridge hf.2 hg.2]
-    simp only [mul_assoc,intervalIntegral.integral_const_mul]
-
-abbrev PeriodicLinearFirst := @lemma_5_2_5_c
+theorem extendedInnerLinear (first : ContinuousPeriodic f) (second : ContinuousPeriodic g)
+    (third : ContinuousPeriodic h) (c : ℂ) :
+    PeriodicInner (f + g) h = PeriodicInner f h + PeriodicInner g h ∧
+    PeriodicInner (fun t => c * f t) g = c * PeriodicInner f g := by
+  rw [periodicInnerExtension ⟨f + g, (lemma_5_1_5_b first second c).1⟩ ⟨h, third⟩,
+    periodicInnerExtension ⟨f, first⟩ ⟨h, third⟩, periodicInnerExtension ⟨g, second⟩ ⟨h, third⟩,
+    periodicInnerExtension ⟨fun x => c * f x, (lemma_5_1_5_b first second c).2.2.2⟩ ⟨g, second⟩,
+    periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
+  exact lemma_5_2_5_c first second third c
 
 theorem lemma_5_2_5_d (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
     (hh : ContinuousPeriodic h) (c : ℂ) :
@@ -56,14 +51,14 @@ theorem lemma_5_2_5_d (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
     PeriodicInner f (fun t => c*g t) = conj c * PeriodicInner f g := by
   constructor
   · rw [extendedInnerHermitian (lemma_5_1_5_b hg hh 0).1 hf,
-      (lemma_5_2_5_c hg hh hf c).1,map_add,← extendedInnerHermitian hg hf,← extendedInnerHermitian hh hf]
+      (extendedInnerLinear hg hh hf c).1,map_add,← extendedInnerHermitian hg hf,← extendedInnerHermitian hh hf]
   · rw [extendedInnerHermitian (lemma_5_1_5_b hg hg c).2.2.2 hf,
-      (lemma_5_2_5_c hg hf hf c).2,map_mul,← extendedInnerHermitian hg hf]
+      (extendedInnerLinear hg hf hf c).2,map_mul,← extendedInnerHermitian hg hf]
 
 abbrev PeriodicAntilinearSecond := @lemma_5_2_5_d
 
 abbrev exercise_5_2_1 := And.intro (@extendedInnerHermitian)
-  (And.intro (@extendedInnerPositive) (And.intro (@lemma_5_2_5_c) (@lemma_5_2_5_d)))
+  (And.intro (@extendedInnerPositive) (And.intro (@extendedInnerLinear) (@lemma_5_2_5_d)))
 abbrev VerifyPeriodicInnerProduct := exercise_5_2_1
 
 end

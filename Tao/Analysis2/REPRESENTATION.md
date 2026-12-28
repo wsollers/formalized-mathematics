@@ -2027,6 +2027,12 @@ function integrates to zero. The component formulation avoids
 choosing an order on the complex plane. The squared sine wave
 integrates to one half by cancellation of the second harmonic.
 
+For Lemma 5.2.5(c) distribute the conjugated factor over the sum
+and integrate each real and imaginary component. Multiplication
+by a complex number a + ib carries components u and v to
+au − bv and av + bu. Apply real scaling and addition to these
+expressions, then use uniqueness of the component areas.
+
 For Schwarz use the residual prescribed in Exercise 5.2.2. It is
 orthogonal to the second function. Simplifying its self inner product
 gives the required bound once the zero case has been separated.

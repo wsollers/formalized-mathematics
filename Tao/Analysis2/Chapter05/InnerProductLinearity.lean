@@ -1,0 +1,44 @@
+import Tao.Analysis2.Chapter05.PositiveSquare
+
+/-! Linearity of the periodic inner product, Lemma 5.2.5(c) on PDF 111.
+Use the real Darboux sum and scalar rules on both components. -/
+
+namespace Tao.Analysis2.Chapter05
+
+open Chapter03
+
+variable {f g h : ℝ → ℂ} {u v : ℂ}
+
+lemma ComplexArea.add (first : ComplexArea 0 1 f u) (second : ComplexArea 0 1 g v) :
+    ComplexArea 0 1 (fun x => f x + g x) (u + v) := by
+  simp only [ComplexArea, remark_5_2_2, ClosedIntervalArea, if_pos zero_le_one,
+    Complex.add_re, Complex.add_im] at first second ⊢
+  exact ⟨first.1.add second.1, first.2.add second.2⟩
+
+lemma ComplexArea.scale (area : ComplexArea 0 1 f u) (c : ℂ) :
+    ComplexArea 0 1 (fun x => c * f x) (c * u) := by
+  simp only [ComplexArea, remark_5_2_2, ClosedIntervalArea, if_pos zero_le_one,
+    Complex.mul_re, Complex.mul_im] at area ⊢
+  constructor
+  · simpa only [neg_mul, sub_eq_add_neg] using
+      (area.1.scale c.re).add (area.2.scale (-c.im))
+  · exact (area.2.scale c.re).add (area.1.scale c.im)
+
+theorem lemma_5_2_5_c (first : ContinuousPeriodic f) (second : ContinuousPeriodic g)
+    (third : ContinuousPeriodic h) (c : ℂ) :
+    ContinuousPeriodicInner ⟨f + g, (lemma_5_1_5_b first second c).1⟩ ⟨h, third⟩ =
+      ContinuousPeriodicInner ⟨f, first⟩ ⟨h, third⟩ +
+      ContinuousPeriodicInner ⟨g, second⟩ ⟨h, third⟩ ∧
+    ContinuousPeriodicInner ⟨fun x => c * f x, (lemma_5_1_5_b first second c).2.2.2⟩ ⟨g, second⟩ =
+      c * ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩ := by
+  constructor
+  · apply (remark_5_2_4 (lemma_5_1_5_b first second c).1 third).unique
+    simp only [Pi.add_apply, add_mul]
+    exact (remark_5_2_4 first third).add (remark_5_2_4 second third)
+  · apply (remark_5_2_4 (lemma_5_1_5_b first second c).2.2.2 second).unique
+    simp only [mul_assoc]
+    exact (remark_5_2_4 first second).scale c
+
+abbrev PeriodicLinearFirst := @lemma_5_2_5_c
+
+end Tao.Analysis2.Chapter05
