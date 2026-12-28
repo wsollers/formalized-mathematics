@@ -2098,9 +2098,12 @@ the real square of the norm does. A real number vanishes if and
 only if its square does, so Lemma 5.2.5(b) characterizes a function
 of norm zero as the zero function on all of ℝ.
 
-For Schwarz use the residual prescribed in Exercise 5.2.2. It is
-orthogonal to the second function. Simplifying its self inner product
-gives the required bound once the zero case has been separated.
+For the hint in Exercise 5.2.2 put A = ⟨f,g⟩, B = ‖g‖₂² and
+P = Bf − Ag. Lemma 5.2.5 gives ⟨P,P⟩ ≥ 0. The first argument
+rules give ⟨P,g⟩ = BA − AB = 0 and ⟨P,f⟩ = B‖f‖₂² − |A|².
+Expand the second argument of ⟨P,P⟩. The term involving
+⟨P,g⟩ vanishes, leaving B(B‖f‖₂² − |A|²). No division by B
+occurs in this calculation.
 Expanding the square of a sum now gives the triangle inequality and,
 when the inner product vanishes, the Pythagorean identity.
 

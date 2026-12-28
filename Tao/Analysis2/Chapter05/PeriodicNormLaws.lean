@@ -45,34 +45,12 @@ theorem extendedNormDefinite (periodic : ContinuousPeriodic f) :
   rw [periodicNormExtension ⟨f, periodic⟩]
   exact lemma_5_2_7_a periodic
 
-theorem exercise_5_2_2_hint (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
+theorem extendedResidualPositivity (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
     0 ≤ PeriodicNorm g ^ 2 *
-      (PeriodicNorm g ^ 2 * PeriodicNorm f ^ 2 - ‖PeriodicInner f g‖^2) := by
-  let A := PeriodicInner f g
-  let B := PeriodicNorm g ^ 2
-  let U := fun t => (B:ℂ) * f t
-  let V := fun t => -A * g t
-  let P := U + V
-  have hu : ContinuousPeriodic U := scalePeriodic _ hf
-  have hv : ContinuousPeriodic V := scalePeriodic _ hg
-  have hp : ContinuousPeriodic P := sumPeriodic hu hv
-  have hpg : PeriodicInner P g = 0 := by
-    rw [innerSumLeft hu hv hg,innerScaleLeft hf hg,innerScaleLeft hg hg,(extendedNormFormula hg).2.2]
-    unfold A B
-    ring
-  have hpf : PeriodicInner P f = ↑(B * PeriodicNorm f ^ 2 - ‖A‖ ^ 2) := by
-    rw [innerSumLeft hu hv hf,innerScaleLeft hf hf,innerScaleLeft hg hf,(extendedNormFormula hf).2.2,
-      extendedInnerHermitian hf hg,Complex.ofReal_sub,Complex.ofReal_mul,Complex.sq_norm,
-      Complex.normSq_eq_conj_mul_self]
-    unfold A
-    ring
-  have hpp : PeriodicInner P P = ↑(B * (B * PeriodicNorm f ^ 2 - ‖A‖ ^ 2)) := by
-    rw [innerSumRight hp hu hv,innerScaleRight hp hf,innerScaleRight hp hg,
-      hpg,mul_zero,add_zero,hpf,Complex.conj_ofReal,Complex.ofReal_mul]
-  have h₀ := (extendedInnerPositive hp).2.1
-  rwa [hpp,Complex.ofReal_re] at h₀
-
-abbrev SchwarzResidualPositivity := @exercise_5_2_2_hint
+      (PeriodicNorm g ^ 2 * PeriodicNorm f ^ 2 - ‖PeriodicInner f g‖ ^ 2) := by
+  rw [periodicNormExtension ⟨f, first⟩, periodicNormExtension ⟨g, second⟩,
+    periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
+  exact exercise_5_2_2_hint first second
 
 theorem lemma_5_2_7_b (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ‖PeriodicInner f g‖ ≤ PeriodicNorm f * PeriodicNorm g := by
@@ -80,7 +58,7 @@ theorem lemma_5_2_7_b (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
   · obtain rfl := (extendedNormDefinite hg).mp he.symm
     rw [← he,mul_zero,periodicInnerBridge hf.2 hg.2]
     simp
-  have h₁ := nonneg_of_mul_nonneg_right (exercise_5_2_2_hint hf hg) (pow_pos h 2)
+  have h₁ := nonneg_of_mul_nonneg_right (extendedResidualPositivity hf hg) (pow_pos h 2)
   apply le_of_sq_le_sq _ (mul_nonneg (extendedNormNonneg _) h.le)
   rw [mul_pow,mul_comm (PeriodicNorm f ^ 2)]
   exact sub_nonneg.mp h₁
