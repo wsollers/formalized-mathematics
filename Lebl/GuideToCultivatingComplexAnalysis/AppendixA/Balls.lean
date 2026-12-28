@@ -1,5 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.MetricAxioms
 import Mathlib.Topology.MetricSpace.Basic
+import Mathlib.Topology.Instances.Nat
 import Mathlib.Data.Finset.Max
 
 noncomputable section
@@ -666,5 +667,24 @@ theorem exercise_A_2_8_a (x : X) {r : ℝ} (positive : 0 < r) :
   rw [(TwoKindsOfBalls x positive).2, Set.mem_setOf_eq]
   exact inside.le
 abbrev BallClosureInClosedBall := @exercise_A_2_8_a -- 240:38-39
+
+/-- Exercise A.2.8(b). On the natural numbers the open unit
+ball at zero is the closed singleton {0}. Its closure misses
+one, which lies in the closed unit ball. -/
+theorem exercise_A_2_8_b :
+    closure (Metric.ball (0 : ℕ) 1) ≠ Metric.closedBall 0 1 := by
+  have distance (n : ℕ) : dist n (0 : ℕ) = (n : ℝ) := by
+    rw [← Nat.dist_cast_real, Real.dist_eq, Nat.cast_zero, sub_zero,
+      abs_of_nonneg (Nat.cast_nonneg n)]
+  have singleton : Metric.ball (0 : ℕ) 1 = {0} := by
+    ext n
+    rw [Metric.mem_ball, distance, Set.mem_singleton_iff, Nat.cast_lt_one]
+  have closed : IsClosed ({0} : Set ℕ) := isClosed_singleton
+  have extra : (1 : ℕ) ∈ Metric.closedBall 0 1 := by
+    rw [Metric.mem_closedBall, distance, Nat.cast_one]
+  intro equal
+  rw [← equal, singleton, closed.closure_eq] at extra
+  exact one_ne_zero (Set.mem_singleton_iff.mp extra)
+abbrev StrictBallClosureInclusion := @exercise_A_2_8_b -- 240:40-40
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

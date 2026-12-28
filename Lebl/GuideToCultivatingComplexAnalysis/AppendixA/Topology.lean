@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
-abbrev exercise_A_2_8_b := @exercise_7_2_13_b
-abbrev StrictBallClosureInclusion := @exercise_A_2_8_b -- 240:40-40
-
 abbrev exercise_A_2_9_counterexample := @exercise_7_2_16_counterexample
 abbrev EmptyObstructionToBound := @exercise_A_2_9_counterexample -- 240:41-42
 
