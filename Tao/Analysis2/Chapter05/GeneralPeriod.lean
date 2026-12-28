@@ -48,7 +48,7 @@ theorem rescaleEnergy (hp : Periodic L f) (hc : Continuous f) (N : ℕ) :
   have he := intervalIntegral.smul_integral_comp_mul_left (a := 0) (b := 1)
     (fun t => ‖f t - periodPartialSum L f N t‖^2) L
   simp only [rescalePartialSum hp hc,mul_zero,mul_one,smul_eq_mul] at he
-  rw [fourierSum,(p111_l33 (subPeriodic ht (periodicTrigSum N _))).2.1,squareIntegral]
+  rw [fourierSum,(extendedNormFormula (subPeriodic ht (periodicTrigSum N _))).2.1,squareIntegral]
   exact he.symm
 
 theorem exercise_5_5_6_a (hp : Periodic L f) (hc : Continuous f) :
@@ -78,7 +78,7 @@ theorem exercise_5_5_6_c (hp : Periodic L f) (hc : Continuous f) :
     (fun t => ‖f t‖^2) hp.1.ne'
   simp only [mul_zero,mul_one,smul_eq_mul] at he
   have h := (theorem_5_5_4 ht).1
-  rw [(p111_l33 ht).2.1,squareIntegral] at h
+  rw [(extendedNormFormula ht).2.1,squareIntegral] at h
   simp_rw [periodCoefficientFormula hp hc,one_div,← he]
   exact h
 

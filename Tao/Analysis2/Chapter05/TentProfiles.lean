@@ -75,7 +75,7 @@ theorem tentProfileMean (h : TentFits z r) (hc : 0 ≤ c) (hd : 0 ≤ d) :
     change c+d*tent z r t = ‖tentProfile c d z r t‖^2
     rw [tentProfileFormula h _ _ ht,Complex.norm_real,Real.norm_eq_abs,sq_abs,
       Real.sq_sqrt (add_nonneg hc (mul_nonneg hd (tentBounds h t).1))]
-  rw [(p111_l33 hf).1]
+  rw [(extendedNormFormula hf).1]
   exact congrArg Real.sqrt ((continuousRealIntegral zero_le_one (hf.2.norm.pow 2)).unique hi)
 
 end

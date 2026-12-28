@@ -41,9 +41,9 @@ theorem waveProjection (h : M ≤ N) (c : ℤ → ℂ) :
 
 theorem periodicDifferenceSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     PeriodicNorm (f-g)^2 = PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 - 2 * (PeriodicInner f g).re := by
-  have he := congrArg Complex.re (p111_l33 (subPeriodic hf hg)).2.2
+  have he := congrArg Complex.re (extendedNormFormula (subPeriodic hf hg)).2.2
   rw [innerDifferenceLeft hf hg (subPeriodic hf hg),innerDifferenceRight hf hf hg,
-    innerDifferenceRight hg hf hg,extendedInnerHermitian hf hg,(p111_l33 hf).2.2,(p111_l33 hg).2.2,
+    innerDifferenceRight hg hf hg,extendedInnerHermitian hf hg,(extendedNormFormula hf).2.2,(extendedNormFormula hg).2.2,
     sub_re,sub_re,sub_re,conj_re,ofReal_re,ofReal_re,ofReal_re] at he
   linarith
 
@@ -53,7 +53,7 @@ theorem partialWaveError (N : ℕ) :
   have he : PeriodicInner squareWave (fourierSum N squareWave) =
       PeriodicInner (fourierSum N squareWave) (fourierSum N squareWave) :=
     waveProjection le_rfl _
-  rw [waveErrorExpansion hs,he,(p111_l33 hs).2.2,ofReal_re]
+  rw [waveErrorExpansion hs,he,(extendedNormFormula hs).2.2,ofReal_re]
   ring
 
 theorem waveProjectionBest (h : M ≤ N) (c : ℤ → ℂ) :

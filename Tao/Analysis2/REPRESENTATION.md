@@ -2052,6 +2052,12 @@ integral real and nonnegative. The extension `PeriodicNorm`
 agrees by `periodicNormExtension`. This separate function also
 accepts the discontinuous square wave used on PDF 115.
 
+The last equality on PDF 111, lines 33–42, uses
+`continuousInnerSelf` to replace the product with the conjugate
+by the squared modulus inside the integral. Positivity from
+Lemma 5.2.5(b) gives the hypothesis of `Real.sq_sqrt`. This
+also gives both squared identities used in later calculations.
+
 The squared sine wave integrates to one half by cancellation
 of the second harmonic.
 

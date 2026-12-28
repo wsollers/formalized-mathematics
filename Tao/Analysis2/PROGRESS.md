@@ -761,6 +761,10 @@ The L² norm (`p111_l20`, PDF 111) now takes a continuous
 periodic function. The integral under the square root has zero
 imaginary part and nonnegative real part by Lemma 5.2.5(b).
 The extension used for the square wave agrees on this domain.
+The root mean square formula (`p111_l33`, PDF 111) follows
+by identifying the self inner product with the real area of
+the squared modulus. Nonnegativity lets us square the root
+and recover both the area and the self inner product.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

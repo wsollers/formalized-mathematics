@@ -63,7 +63,7 @@ theorem parabolaEnergy : PeriodicNorm periodicParabola ^ 2 = 1/5 := by
     dsimp only
     rw [parabolaFormula ht,norm_real,Real.norm_eq_abs,sq_abs]
     ring
-  rw [(p111_l33 parabolaContinuous).2.1,squareIntegral,intervalIntegral.integral_congr he,
+  rw [(extendedNormFormula parabolaContinuous).2.1,squareIntegral,intervalIntegral.integral_congr he,
     descendingPowerIntegral]
   norm_num
 

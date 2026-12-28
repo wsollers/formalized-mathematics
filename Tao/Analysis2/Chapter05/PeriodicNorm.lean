@@ -20,15 +20,12 @@ theorem periodicNormExtension (f : ContinuousPeriodicFunction) :
   rw [PeriodicNorm, periodicInnerExtension f f]
   rfl
 
-theorem p111_l33 (hf : ContinuousPeriodic f) :
-    PeriodicNorm f = Real.sqrt (∫ t in (0:ℝ)..1, ‖f t‖^2) ∧
+theorem extendedNormFormula (periodic : ContinuousPeriodic f) :
+    PeriodicNorm f = Real.sqrt (∫ t in (0 : ℝ)..1, ‖f t‖ ^ 2) ∧
     PeriodicNorm f ^ 2 = squareIntegral f ∧
-    (PeriodicInner f f) = ((PeriodicNorm f ^ 2 : ℝ) : ℂ) := by
-  rw [PeriodicNorm,innerSelfIntegral hf.2,Complex.ofReal_re,
-    Real.sq_sqrt (squareIntegralNonneg _)]
-  exact ⟨rfl,rfl,rfl⟩
-
-abbrev RootMeanSquareFormula := @p111_l33
+    PeriodicInner f f = ((PeriodicNorm f ^ 2 : ℝ) : ℂ) := by
+  rw [periodicNormExtension ⟨f, periodic⟩, periodicInnerExtension ⟨f, periodic⟩ ⟨f, periodic⟩]
+  exact p111_l33 periodic
 
 theorem p111_l43 (f : ℝ → ℂ) : 0 ≤ PeriodicNorm f := Real.sqrt_nonneg _
 
@@ -37,7 +34,7 @@ abbrev PeriodicNormNonnegative := p111_l43
 theorem harmonicNorm (n : ℤ) : PeriodicNorm (harmonic n) = 1 := by
   have he (x : ℝ) : ‖harmonic n x‖^2 = 1 := by
     rw [harmonic,imaginaryExp,normImaginaryExp,one_pow]
-  rw [(p111_l33 (p109_l17 n).2.2).1]
+  rw [(extendedNormFormula (p109_l17 n).2.2).1]
   simp only [he,intervalIntegral.integral_const,sub_zero,one_smul,Real.sqrt_one]
 
 theorem example_5_2_6 : PeriodicNorm (harmonic 1) = 1 := by

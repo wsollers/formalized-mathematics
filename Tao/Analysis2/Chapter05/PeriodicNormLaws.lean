@@ -42,7 +42,7 @@ theorem innerScaleRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) 
 
 theorem lemma_5_2_7_a (hf : ContinuousPeriodic f) : PeriodicNorm f = 0 ↔ f = 0 := by
   have h := (extendedInnerPositive hf).2.2
-  rwa [(p111_l33 hf).2.2,Complex.ofReal_eq_zero,sq_eq_zero_iff] at h
+  rwa [(extendedNormFormula hf).2.2,Complex.ofReal_eq_zero,sq_eq_zero_iff] at h
 
 abbrev PeriodicNormDefinite := @lemma_5_2_7_a
 
@@ -58,11 +58,11 @@ theorem exercise_5_2_2_hint (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic
   have hv : ContinuousPeriodic V := scalePeriodic _ hg
   have hp : ContinuousPeriodic P := sumPeriodic hu hv
   have hpg : PeriodicInner P g = 0 := by
-    rw [innerSumLeft hu hv hg,innerScaleLeft hf hg,innerScaleLeft hg hg,(p111_l33 hg).2.2]
+    rw [innerSumLeft hu hv hg,innerScaleLeft hf hg,innerScaleLeft hg hg,(extendedNormFormula hg).2.2]
     unfold A B
     ring
   have hpf : PeriodicInner P f = ↑(B * PeriodicNorm f ^ 2 - ‖A‖ ^ 2) := by
-    rw [innerSumLeft hu hv hf,innerScaleLeft hf hf,innerScaleLeft hg hf,(p111_l33 hf).2.2,
+    rw [innerSumLeft hu hv hf,innerScaleLeft hf hf,innerScaleLeft hg hf,(extendedNormFormula hf).2.2,
       extendedInnerHermitian hf hg,Complex.ofReal_sub,Complex.ofReal_mul,Complex.sq_norm,
       Complex.normSq_eq_conj_mul_self]
     unfold A
@@ -92,8 +92,8 @@ theorem periodicSumSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g
     PeriodicNorm (f+g) ^ 2 =
       PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 + 2 * (PeriodicInner f g).re := by
   have he := congrArg Complex.re (innerSumRight (sumPeriodic hf hg) hf hg)
-  rw [(p111_l33 (sumPeriodic hf hg)).2.2,innerSumLeft hf hg hf,innerSumLeft hf hg hg,
-    (p111_l33 hf).2.2,(p111_l33 hg).2.2,extendedInnerHermitian hf hg] at he
+  rw [(extendedNormFormula (sumPeriodic hf hg)).2.2,innerSumLeft hf hg hf,innerSumLeft hf hg hg,
+    (extendedNormFormula hf).2.2,(extendedNormFormula hg).2.2,extendedInnerHermitian hf hg] at he
   simp only [Complex.add_re,Complex.ofReal_re,Complex.conj_re] at he
   linarith
 
@@ -117,8 +117,8 @@ theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
   apply (pow_left_inj₀ (p111_l43 _) (mul_nonneg (norm_nonneg c) (p111_l43 _))
     (show (2:ℕ) ≠ 0 by decide)).mp
   apply Complex.ofReal_injective
-  rw [← (p111_l33 (scalePeriodic c hf)).2.2,innerScaleRight (scalePeriodic c hf) hf,
-    innerScaleLeft hf hf,(p111_l33 hf).2.2,mul_pow,Complex.ofReal_mul,Complex.sq_norm,
+  rw [← (extendedNormFormula (scalePeriodic c hf)).2.2,innerScaleRight (scalePeriodic c hf) hf,
+    innerScaleLeft hf hf,(extendedNormFormula hf).2.2,mul_pow,Complex.ofReal_mul,Complex.sq_norm,
     Complex.normSq_eq_conj_mul_self,mul_assoc]
 
 abbrev PeriodicHomogeneous := @lemma_5_2_7_e

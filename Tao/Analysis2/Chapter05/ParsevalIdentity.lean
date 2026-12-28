@@ -15,8 +15,8 @@ variable {f g : ℝ → ℂ}
 
 theorem polarizationPeriodic (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     (PeriodicNorm (f+g)^2 - PeriodicNorm (f-g)^2) / 4 = (PeriodicInner f g).re := by
-  have hp := congrArg Complex.re (p111_l33 (sumPeriodic hf hg)).2.2
-  have hm := congrArg Complex.re (p111_l33 (subPeriodic hf hg)).2.2
+  have hp := congrArg Complex.re (extendedNormFormula (sumPeriodic hf hg)).2.2
+  have hm := congrArg Complex.re (extendedNormFormula (subPeriodic hf hg)).2.2
   rw [innerSumLeft hf hg (sumPeriodic hf hg),innerSumRight hf hf hg,innerSumRight hg hf hg,
     extendedInnerHermitian hf hg,add_re,add_re,add_re,conj_re,ofReal_re] at hp
   rw [innerDifferenceLeft hf hg (subPeriodic hf hg),innerDifferenceRight hf hf hg,

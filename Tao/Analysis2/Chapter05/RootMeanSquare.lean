@@ -21,4 +21,19 @@ theorem continuousPeriodicNormIntegral (f : ContinuousPeriodicFunction) :
   have positive := lemma_5_2_5_b f.property
   exact ⟨positive.1, positive.2.1, rfl⟩
 
+/-- PDF 111. In the self inner product the integrand is the
+squared modulus. Nonnegativity permits squaring the real root. -/
+theorem p111_l33 {f : ℝ → ℂ} (periodic : ContinuousPeriodic f) :
+    ContinuousPeriodicNorm ⟨f, periodic⟩ = Real.sqrt (∫ t in (0 : ℝ)..1, ‖f t‖ ^ 2) ∧
+    ContinuousPeriodicNorm ⟨f, periodic⟩ ^ 2 = squareIntegral f ∧
+    ContinuousPeriodicInner ⟨f, periodic⟩ ⟨f, periodic⟩ =
+      ((ContinuousPeriodicNorm ⟨f, periodic⟩ ^ 2 : ℝ) : ℂ) := by
+  have nonnegative := (lemma_5_2_5_b periodic).2.1
+  rw [continuousInnerSelf periodic, Complex.ofReal_re] at nonnegative
+  rw [ContinuousPeriodicNorm, p111_l20, continuousInnerSelf periodic, Complex.ofReal_re,
+    Real.sq_sqrt nonnegative]
+  exact ⟨rfl, rfl, rfl⟩
+
+abbrev RootMeanSquareFormula := @p111_l33
+
 end Tao.Analysis2.Chapter05

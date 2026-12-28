@@ -16,7 +16,7 @@ theorem p111_l70 (hf : ContinuousPeriodic f) :
     0 ≤ PeriodicNorm f ∧ PeriodicNorm f ≤ PeriodicSup f := by
   have hb := (norm_nonneg _).trans (periodicSupBound hf 0)
   refine ⟨p111_l43 _,le_of_sq_le_sq ?_ hb⟩
-  rw [(p111_l33 hf).2.1]
+  rw [(extendedNormFormula hf).2.1]
   have hc := RIcc (show (0:ℝ) ≤ 1 by norm_num) (PeriodicSup f ^ 2)
   rw [sub_zero,mul_one] at hc
   exact (continuousRealIntegral zero_le_one (hf.2.norm.pow 2)).mono hc (fun x _ =>

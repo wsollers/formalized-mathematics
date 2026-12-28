@@ -27,7 +27,7 @@ theorem differenceContinuous (f g : PeriodicMap) :
 theorem p112_l14 (f g : PeriodicMap) :
     MeanSquareDistance f g =
       Real.sqrt (∫ t in (0:ℝ)..1, ‖values f t - values g t‖^2) :=
-  (p111_l33 (differenceContinuous f g)).1
+  (extendedNormFormula (differenceContinuous f g)).1
 
 abbrev DistanceByIntegratedSquare := p112_l14
 
@@ -50,7 +50,7 @@ abbrev MeanSquareIsMetric := remark_5_2_8
 
 theorem meanSquareDistanceSquared (f g : PeriodicMap) :
     MeanSquareDistance f g ^ 2 = squareIntegral (values f - values g) :=
-  (p111_l33 (differenceContinuous f g)).2.1
+  (extendedNormFormula (differenceContinuous f g)).2.1
 
 theorem p112_l28 (F : ℕ → PeriodicMap) (f : PeriodicMap) :
     ConvergesIn MeanSquareDistance 1 F f ↔

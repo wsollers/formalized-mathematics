@@ -57,7 +57,7 @@ theorem corollary_5_3_6_norm (N : ℕ) (c : ℤ → ℂ) :
     PeriodicNorm (trigSum N c) ^ 2 = ∑ n ∈ frequencyBand N, ‖c n‖ ^ 2 := by
   have hf := periodicTrigSum N c
   apply Complex.ofReal_injective
-  rw [← (p111_l33 hf).2.2,innerTrigSum N c hf,Complex.ofReal_sum]
+  rw [← (extendedNormFormula hf).2.2,innerTrigSum N c hf,Complex.ofReal_sum]
   apply Finset.sum_congr rfl
   intro n hn
   rw [extendedInnerHermitian hf (p113_l29 n),corollary_5_3_6_coeff,truncated,if_pos hn,
