@@ -3400,3 +3400,14 @@ even at the endpoints. The theorem retains sin φ = c√x alongside
 (10.89). This records the sign lost on squaring. The depth belongs
 to the original interval [0,x₁], so (√x)² = x there, and c ≠ 0
 permits division by c².
+
+### §10.6.3 Example 3, PDF 110:40–54
+
+The parameter set is the image of the arc interval under the
+continuous signed tangent angle. The calculation works for either
+sign of c. By (10.89), x(φ) = sin² φ/c² lies in the graph domain
+throughout this set. For y(φ) = f(x(φ)) the chain rule multiplies
+the slope tan φ by 2 sin φ cos φ/c². The tangent has positive
+depth component on the graph, so cos φ is nonzero and the product
+equals 2 sin² φ/c². Derivatives at the ends are taken within the
+set of angles attained by the trajectory.
