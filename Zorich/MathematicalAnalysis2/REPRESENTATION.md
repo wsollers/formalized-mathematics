@@ -3442,3 +3442,13 @@ The coordinate functions of (10.91) themselves are retained.
 Taking a = 1/(2c²) recovers (10.89) and the corrected (10.90)
 simultaneously. The formal statement keeps the same nonzero c
 and proves a > 0 for the descent graph.
+
+### §10.6.3 Example 3, PDF 111:11–13
+
+For any nonzero scale, the depth condition reduces to cos t = 1.
+A zero-depth parameter t₀ is therefore an integer multiple of 2π.
+Under the parameter change from t to t + t₀, both trigonometric
+terms stay fixed. The linear term adds a t₀ to the horizontal
+translation. With this adjustment the new coordinates at t = 0
+agree with both original coordinates at t₀, and the correspondence
+holds for all remaining points as well.
