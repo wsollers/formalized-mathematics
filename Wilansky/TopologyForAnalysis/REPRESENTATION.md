@@ -691,6 +691,24 @@ aliases do not count as extra source items.
   selected slices above successive integer thresholds sum to a finite
   sum on each compact subset. This argument needs no separation of the
   other pseudocompact factor, so it also handles the sequential case.
+- Tables 12 and 30 use the integer span of a countable dense sequence
+  in the real power (`p362_l46`, `p378_l49`). Taking closures of a base
+  at zero works because the span is dense and the ambient power regular.
+  The closed quotient in `p362_l56` identifies only the row limits;
+  each row may have a different finite set of exceptions.
+- In Table 31 (`p379_l43`), a countable dense real sample is rounded
+  only after prescribing finitely many open intervals. This does not
+  assume floor is continuous. For `p379_l102` the printed nonindiscrete
+  hypothesis permits a dense singleton in each factor. Two disjoint
+  nonempty opens per counted factor make the traces distinguishable;
+  the product must also be nonempty.
+- The join in `p379_l96` is Lean's `⊓`. On pairs `(x,v)` with `v` of
+  countable support, the two initial vector topologies see `x` and
+  `x + v` respectively. Neither must be Hausdorff under §12.4. The join
+  sees `v`, which ranges over the nonseparable subspace of `p379_l83`.
+- Tables 14 and 31 use the same remainder `naturalBoundary`. Chapter
+  14's trace argument now allows finite intersections, not just a single
+  common term, so it applies to all binary branches (`p379_l115`).
 - The group in Note 34 is a subgroup of a binary product indexed by
   natural-number rows and real columns. Beyond a finite initial segment
   every row has countable support. Its dense subgroup with countable

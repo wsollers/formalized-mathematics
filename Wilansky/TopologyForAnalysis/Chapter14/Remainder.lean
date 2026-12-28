@@ -94,24 +94,32 @@ theorem problem_14_1_111 :
   exact different ((only x (by simp [S])).symm.trans (only y (by simp [S])))
 abbrev TwoUniformitiesOnCountablyCompactPuncture := problem_14_1_111 -- 323:49-52 | Extending the inclusion from the one-point completion cannot restore two different endpoints. | AbstractCompletion.extend_coe
 
-private def tracePatch (S : Set ℕ) := (Subtype.val : naturalBoundary → Beta ℕ) ⁻¹' patch S
-private theorem thinTrace {S T : Set ℕ} {k : ℕ} (small : S ∩ T ⊆ {k}) :
+def tracePatch (S : Set ℕ) := (Subtype.val : naturalBoundary → Beta ℕ) ⁻¹' patch S
+
+theorem openTracePatch (S : Set ℕ) : IsOpen (tracePatch S) :=
+  (openPatch _).preimage continuous_subtype_val
+
+theorem nonemptyTracePatch {S : Set ℕ} (many : S.Infinite) : (tracePatch S).Nonempty := by
+  obtain ⟨z,boundary,member⟩ := patchHitsBoundary many
+  exact ⟨⟨z,boundary⟩,member⟩
+
+theorem thinTrace {S T : Set ℕ} (small : (S ∩ T).Finite) :
     Disjoint (tracePatch S) (tracePatch T) := by
-  have cover : patch S ⊆ patch Tᶜ ∪ {eta k} := by
-    apply closure_minimal _ (isClosed_closure.union isClosed_singleton)
+  have cover : patch S ⊆ patch Tᶜ ∪ eta '' (S ∩ T) := by
+    apply closure_minimal _ (isClosed_closure.union (small.image eta).isClosed)
     rintro _ ⟨n,hit,rfl⟩
     by_cases also : n ∈ T
-    · exact Or.inr (congrArg eta (show n = k from small ⟨hit,also⟩))
+    · exact Or.inr (mem_image_of_mem _ ⟨hit,also⟩)
     exact Or.inl (subset_closure (mem_image_of_mem _ also))
   refine disjoint_left.mpr fun z first second => ?_
-  rcases cover first with outside | equal
+  rcases cover first with outside | old
   · exact disjoint_left.mp (apartPatches disjoint_compl_left) outside second
-  exact z.property ⟨k,Eq.symm equal⟩
+  exact z.property (image_subset_range _ _ old)
 
 theorem problem_14_1_203_a : ¬ ExtremallyDisconnected naturalBoundary := by
   intro property
   let U := ⋃ i, tracePatch (row i)
-  have opened : IsOpen U := isOpen_iUnion fun i => (openPatch _).preimage continuous_subtype_val
+  have opened : IsOpen U := isOpen_iUnion fun i => openTracePatch (row i)
   have clopen : IsClopen (closure U) := ⟨isClosed_closure,ExtremallyDisconnected.open_closure _ opened⟩
   let embed := (Subtype.val : naturalBoundary → Beta ℕ)
   have left := (clopen.1.isCompact.image (show Continuous embed from continuous_subtype_val)).isClosed
@@ -133,12 +141,12 @@ theorem problem_14_1_203_a : ¬ ExtremallyDisconnected naturalBoundary := by
   have apart : Disjoint U (tracePatch (range d)) := by
     apply disjoint_iUnion_left.mpr
     intro i
-    apply thinTrace (k := d i)
+    apply thinTrace
+    apply (finite_singleton (d i)).subset
     rintro _ ⟨⟨n,rfl⟩,⟨j,equal⟩⟩
     have same : j = i := (Nat.pair_eq_pair.mp equal).1
     exact (equal.symm.trans (congrArg d same))
-  have closedApart := theorem_14_1_1.mp property _ _ opened
-    ((openPatch _).preimage continuous_subtype_val) apart
+  have closedApart := theorem_14_1_1.mp property _ _ opened (openTracePatch _) apart
   exact avoids inC ⟨⟨z,boundary⟩,fun inside =>
     disjoint_left.mp closedApart inside (subset_closure member),rfl⟩
 abbrev NaturalRemainderNotExtremallyDisconnected := problem_14_1_203_a -- 324:16-17 | A clopen envelope of all row traces would still contain a transversal trace disjoint from them. | exists_clopen_of_closed_subset_open

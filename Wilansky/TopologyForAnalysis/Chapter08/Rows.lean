@@ -8,7 +8,7 @@ open Set Topology Filter OnePoint Chapter05
 
 abbrev Rows := ℕ × OnePoint ℕ
 
-private theorem openRows (U : Set Rows) :
+theorem openRows (U : Set Rows) :
     IsOpen U ↔ ∀ i : ℕ, (i,∞) ∈ U → ∃ N : ℕ, ∀ n ≥ N, (i,↑n) ∈ U := by
   constructor
   · intro opened i hit

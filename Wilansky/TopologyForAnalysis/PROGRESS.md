@@ -89,8 +89,8 @@ part of the [default build](../../BUILD.md).
 | Tables 22–30, PDF 370–378 | 72 | 12 | 75 | 159 |
 | Tables 31–42, PDF 379–385 | 87 | 13 | 52 | 152 |
 | Notes 1–43, PDF 386–388 | 41 | 1 | 13 | 55 |
-| Appendix, PDF 349–388, printed 329–368 | 399 | 40 | 277 | 716 |
-| Cumulative | 4659 | 427 | 415 | 5501 |
+| Appendix, PDF 349–388, printed 329–368 | 415 | 40 | 263 | 718 |
+| Cumulative | 4675 | 427 | 401 | 5503 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 40 modules. The introduction, rotated
+The Appendix has 42 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -554,8 +554,25 @@ that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 14 separate refutations and eight corrections, give 716 records.
+plus 15 separate refutations and nine corrections, give 718 records.
 Introductory illustrations reuse the corresponding entries.
+
+[First countability](Appendix/FirstCountability.lean) supplies the
+countably compact neighborhood argument in Table 12 (`p362_l14`, `p362_l20`).
+Identifying the limits of the rows in Problem 8.1.208 gives a closed
+quotient onto the fan of Chapter 3 (`p362_l56`, `p362_l67`). The join of
+coordinate topologies on the real power fails first countability
+(`p362_l73`); so does a countable dense integer span, giving the group
+examples in Tables 12 and 30 (`p362_l46`, `p378_l49`).
+
+[Separability](Appendix/Separability.lean) supplies the almost-disjoint
+branch proof for the natural remainder (`p379_l115`), hence the closed
+and hereditary counterexamples (`p379_l64`, `p364_l24`). It opens the
+cube's spikes (`p379_l77`) and uses the countable-support subspace for
+the barrelled example and the join of two locally convex topologies
+(`p379_l83`, `p379_l96`). Finite prescriptions give the positive product
+bound (`p379_l43`). The negative entry `p379_l102` stays open, with a
+separate counterexample and a correction requiring disjoint open pairs.
 
 [Baire products](Appendix/BaireProducts.lean) uses complete neighborhoods
 (`p353_l38`) and specializes Problem 9.3.206 to metric factors (`p353_l40`).
@@ -618,10 +635,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,501 distinct records,
+The [inventory](coverage/manifest.json) contains 5,503 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 415 open records, 138 from the chapters and 277 from the Appendix.
+all 401 open records, 138 from the chapters and 263 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

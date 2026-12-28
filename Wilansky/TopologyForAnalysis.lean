@@ -400,6 +400,7 @@ import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
 import Wilansky.TopologyForAnalysis.Appendix.Decompositions
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
+import Wilansky.TopologyForAnalysis.Appendix.FirstCountability
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Appendix.Inversions
 import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
@@ -410,6 +411,7 @@ import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
 import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
+import Wilansky.TopologyForAnalysis.Appendix.Separability
 import Wilansky.TopologyForAnalysis.Appendix.Separation
 import Wilansky.TopologyForAnalysis.Appendix.SequencesAndClosure
 import Wilansky.TopologyForAnalysis.Appendix.SimpleExtensions
