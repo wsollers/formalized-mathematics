@@ -1,6 +1,6 @@
 import Wilansky.TopologyForAnalysis.Chapter04.Hereditary
 import Wilansky.TopologyForAnalysis.Chapter02.ClopenBases
-import Wilansky.TopologyForAnalysis.Chapter02.FiniteCounts
+import Wilansky.TopologyForAnalysis.Chapter02.PointSplit
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter04
@@ -103,6 +103,14 @@ theorem p070_l47 : LabeledKolmogorovCount 3 = 19 := by
   set_option maxRecDepth 16384 in
     set_option maxHeartbeats 2000000 in decide
 abbrev ThreePointTZeroCount := p070_l47
+
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 16384 in
+theorem p070_l48_four : LabeledKolmogorovCount 4 = 219 := by
+  refine (countByPoint (0 : Fin 4) (fun family =>
+    ∀ x y : Fin 4, x ≠ y → ∃ U ∈ family, ¬ (x ∈ U ↔ y ∈ U))).trans ?_
+  decide +kernel
+abbrev FourPointTZeroCount := p070_l48_four
 
 open Classical in
 def p070_l65 (x y : X) : ℝ := if 𝓝 x = 𝓝 y then 0 else 1

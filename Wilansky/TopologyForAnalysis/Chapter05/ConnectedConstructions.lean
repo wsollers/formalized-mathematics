@@ -172,4 +172,19 @@ set_option maxHeartbeats 6000000 in
 theorem p095_l28 : ConnectedTopologyCount 3 = 19 := by decide
 abbrev ThreePointConnectedCount := p095_l28
 
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 16384 in
+theorem p095_l28_four_tzero : ConnectedKolmogorovCount 4 = 146 := by
+  refine (countByPoint (0 : Fin 4) (fun family =>
+    noProperClopen family ∧ ∀ x y : Fin 4, x ≠ y → ∃ U ∈ family, ¬ (x ∈ U ↔ y ∈ U))).trans ?_
+  decide +kernel
+abbrev FourPointConnectedKolmogorovCount := p095_l28_four_tzero
+
+set_option maxHeartbeats 8000000 in
+set_option maxRecDepth 16384 in
+theorem p095_l28_four : ConnectedTopologyCount 4 = 233 := by
+  refine (countByPoint (0 : Fin 4) noProperClopen).trans ?_
+  decide +kernel
+abbrev FourPointConnectedCount := p095_l28_four
+
 end Wilansky.TopologyForAnalysis.Chapter05

@@ -12,7 +12,7 @@ private abbrev closedUnderPairs (family : FamilyCode n) :=
 private def halves (available : FamilyCode n) (required : Finset (Fin n)) :=
   available.powerset.filter fun family => required ∈ family ∧ closedUnderPairs family
 
-private def compatiblePairs (point : Fin n) : Finset (FamilyCode n × FamilyCode n) :=
+def compatiblePairs (point : Fin n) : Finset (FamilyCode n × FamilyCode n) :=
   let containing := halves (Finset.univ.filter fun U : Finset (Fin n) => point ∈ U) Finset.univ
   let omitting := halves (Finset.univ.filter fun U : Finset (Fin n) => point ∉ U) ∅
   (containing ×ˢ omitting).filter fun pair =>
@@ -26,14 +26,17 @@ private theorem mem_compatiblePairs {point : Fin n} {A B : FamilyCode n} :
   simp only [compatiblePairs, halves, Finset.mem_filter, Finset.mem_product,
     Finset.mem_powerset, Finset.subset_iff, Finset.mem_univ, true_and, and_assoc]
 
-private theorem countByPoint (point : Fin n) :
-    TopologyCount n = (compatiblePairs point).card := by
-  unfold TopologyCount p032_l23
+-- Test extra conditions only after recombining compatible halves.
+theorem countByPoint (point : Fin n) (P : FamilyCode n → Prop) [DecidablePred P] :
+    (Finset.univ.filter fun family => passesTopologyTest family ∧ P family).card =
+      ((compatiblePairs point).filter fun pair => P (pair.1 ∪ pair.2)).card := by
   refine Finset.card_bij'
     (fun family _ => (family.filter (fun U => point ∈ U), family.filter (fun U => point ∉ U)))
     (fun pair _ => pair.1 ∪ pair.2) ?_ ?_ ?_ ?_
   · intro family valid
-    obtain ⟨empty, whole, closed⟩ := (Finset.mem_filter.mp valid).2
+    obtain ⟨⟨empty, whole, closed⟩, property⟩ := (Finset.mem_filter.mp valid).2
+    have reunited := Finset.filter_union_filter_not_eq (fun U => point ∈ U) family
+    refine Finset.mem_filter.mpr ⟨?_, (congrArg P reunited).mpr property⟩
     apply mem_compatiblePairs.mpr
     simp only [closedUnderPairs, Finset.mem_filter]
     refine ⟨⟨fun _ h => h.2, ⟨whole, Finset.mem_univ _⟩, ?_⟩,
@@ -50,8 +53,9 @@ private theorem countByPoint (point : Fin n) :
       exact ⟨⟨meet, fun hit => outV (Finset.mem_inter.mp hit).2⟩,
         ⟨join, Finset.mem_union_left _ inU⟩⟩
   · rintro ⟨A, B⟩ valid
-    obtain ⟨⟨_, whole, closedA⟩, ⟨_, empty, closedB⟩, mixed⟩ := mem_compatiblePairs.mp valid
-    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+    obtain ⟨compatible, property⟩ := Finset.mem_filter.mp valid
+    obtain ⟨⟨_, whole, closedA⟩, ⟨_, empty, closedB⟩, mixed⟩ := mem_compatiblePairs.mp compatible
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, property⟩
     change passesTopologyTest (A ∪ B)
     simp only [passesTopologyTest, Finset.mem_union]
     refine ⟨Or.inr empty, Or.inl whole, ?_⟩
@@ -64,7 +68,8 @@ private theorem countByPoint (point : Fin n) :
   · intro family _
     exact Finset.filter_union_filter_not_eq (fun U => point ∈ U) family
   · rintro ⟨A, B⟩ valid
-    obtain ⟨⟨containsPoint, _, _⟩, ⟨omitsPoint, _, _⟩, _⟩ := mem_compatiblePairs.mp valid
+    obtain ⟨⟨containsPoint, _, _⟩, ⟨omitsPoint, _, _⟩, _⟩ :=
+      mem_compatiblePairs.mp (Finset.mem_filter.mp valid).1
     apply Prod.ext
     · ext U
       simp only [Finset.mem_filter, Finset.mem_union]
@@ -79,7 +84,9 @@ private theorem countByPoint (point : Fin n) :
 set_option maxHeartbeats 8000000 in
 set_option maxRecDepth 8192 in
 theorem p032_l25_four : TopologyCount 4 = 355 := by
-  rw [countByPoint (0 : Fin 4)]
+  have count : TopologyCount 4 = (compatiblePairs (0 : Fin 4)).card := by
+    simpa [TopologyCount, p032_l23] using countByPoint (0 : Fin 4) (fun _ => True)
+  rw [count]
   decide +kernel
 abbrev FourPointTopologyCount := p032_l25_four
 

@@ -10,28 +10,28 @@ part of the [default build](../../BUILD.md).
 | 1.2 | 59 | 4 | 3 | 66 |
 | 1.3 | 3 | 8 | 0 | 11 |
 | Chapter01, PDF 21–28, printed 1–8 | 123 | 28 | 4 | 155 |
-| 2.1 | 41 | 2 | 4 | 47 |
+| 2.1 | 42 | 2 | 3 | 47 |
 | 2.2 | 43 | 8 | 0 | 51 |
 | 2.3 | 37 | 0 | 0 | 37 |
 | 2.4 | 6 | 4 | 1 | 11 |
 | 2.5 | 91 | 4 | 2 | 97 |
 | 2.6 | 71 | 0 | 1 | 72 |
-| Chapter02, PDF 29–45, printed 9–25 | 289 | 18 | 8 | 315 |
+| Chapter02, PDF 29–45, printed 9–25 | 290 | 18 | 7 | 315 |
 | 3.1 | 88 | 9 | 0 | 97 |
 | 3.2 | 73 | 8 | 0 | 81 |
 | 3.3 | 71 | 11 | 3 | 85 |
 | 3.4 | 56 | 2 | 1 | 59 |
 | 3.5 | 33 | 0 | 4 | 37 |
 | Chapter03, PDF 46–65, printed 26–45 | 321 | 30 | 8 | 359 |
-| 4.1 | 121 | 6 | 8 | 135 |
+| 4.1 | 122 | 6 | 7 | 135 |
 | 4.2 | 151 | 9 | 5 | 165 |
 | 4.3 | 57 | 0 | 3 | 60 |
-| Chapter04, PDF 66–84, printed 46–64 | 329 | 15 | 16 | 360 |
+| Chapter04, PDF 66–84, printed 46–64 | 330 | 15 | 15 | 360 |
 | 5.1 | 51 | 0 | 2 | 53 |
-| 5.2 | 128 | 1 | 2 | 131 |
+| 5.2 | 130 | 1 | 0 | 131 |
 | 5.3 | 66 | 3 | 1 | 70 |
 | 5.4 | 143 | 1 | 3 | 147 |
-| Chapter05, PDF 85–108, printed 65–88 | 388 | 5 | 8 | 401 |
+| Chapter05, PDF 85–108, printed 65–88 | 390 | 5 | 6 | 401 |
 | 6.1 (introduction) | 0 | 0 | 0 | 0 |
 | 6.2 | 65 | 0 | 0 | 65 |
 | 6.3 | 26 | 5 | 0 | 31 |
@@ -90,7 +90,7 @@ part of the [default build](../../BUILD.md).
 | Tables 31–42, PDF 379–385 | 79 | 13 | 60 | 152 |
 | Notes 1–43, PDF 386–388 | 39 | 1 | 13 | 53 |
 | Appendix, PDF 349–388, printed 329–368 | 343 | 40 | 327 | 710 |
-| Cumulative | 4599 | 427 | 469 | 5495 |
+| Cumulative | 4603 | 427 | 465 | 5495 |
 
 ## Chapter 1
 
@@ -112,7 +112,7 @@ and corrected draft in [the inventory](coverage/manifest.json):
 
 Inspected the 17 rendered pages. Locators use text-layer lines, including
 the extracted body rather than detached problem labels on multi-column
-pages. The 20 modules include a pending four-point count. The
+pages. The 20 modules include the four-point count. The
 inventory covers 98 numbered problems (46 ordinary, 39 in the 100 series
 and 13 in the 200 series), with 150 implemented and two open records of
 kind `problem`. Definitions, hints, refutations and repairs are separate.
@@ -126,13 +126,15 @@ kind `problem`. Definitions, hints, refutations and repairs are separate.
 | 2.5 | 1–17 | 101–110, 201–205 |
 | 2.6 | 1–7 | 101–112, 201–204 |
 
-Eight items remain open:
+The supplied proof of the note to §2.1 Problem 201 (printed p. 12,
+PDF 32:25–26) counts 355 labeled topologies by splitting opens at a
+fixed point (`p032_l25_four`). The [full build](https://github.com/wsollers/formalized-mathematics/actions/runs/52349650317)
+verified the original proof. The same bijection now preserves a predicate
+on the reunited family for the counts in Chapters 4 and 5.
 
-- The note to §2.1 Problem 201 (printed p. 12, PDF 32:25–26) gives
-  355 labeled topologies on four points (`p032_l25_four`). The new
-  supplied proof splits each family at a fixed point and counts the
-  compatible pairs of halves. It remains open pending the full CI run.
-  The counts on five through seven points still need proofs.
+Seven items remain open:
+
+- The counts on five through seven points in the same note need proofs.
 - §2.4 Example 1 distinguishes the two integer metrics from their common
   topology; the literal identification is false.
 - §2.5 Example 1 needs a nonempty set for real infimum distance. The
@@ -194,12 +196,16 @@ separate entries.
 | 4.2 | 1–33 | 101–117, 201–208 |
 | 4.3 | 1–7 | 101–109, 201–203 |
 
-Sixteen items remain open:
+For §4.1 Problem 106 (printed p. 50, PDF 70:48), the supplied proof
+filters the compatible pairs by the T0 test, giving 219 labeled
+four-point topologies (`p070_l48_four`).
+
+Fifteen items remain open:
 
 - §4.1: the complementary-neighborhood test in Problem 1 characterizes
   symmetry, not T0. Problems 8 and 102 need a second point and a first
   point respectively. Problem 123 cannot glue arbitrary overlapping
-  normal clopen pieces. The four labeled T0 counts for four through
+  normal clopen pieces. The three labeled T0 counts for five through
   seven points in the note to Problem 106 still need counting proofs.
 - §4.2: comparison of the indiscrete function rings needs nonempty
   spaces. Problems 105, 202 and 203 need a nonempty domain, nonempty
@@ -210,7 +216,7 @@ Sixteen items remain open:
   values and omit the required zero from the target.
 
 The twelve source qualifications have separate counterexample drafts;
-the four larger counts have no proof draft. [Issues and exclusions](coverage/issues.json)
+the three larger counts have no proof draft. [Issues and exclusions](coverage/issues.json)
 give the individual obstructions.
 
 ## Chapter 5
@@ -230,12 +236,15 @@ and corrections are counted separately.
 | 5.3 | 1–9 | 101–107, 201–203 |
 | 5.4 | 1–16 | 101–117, 201–208 |
 
-Eight items remain open:
+For §5.2 Problem 205 (printed p. 75, PDF 95:28), the supplied proofs
+exclude nontrivial clopen sets after reuniting the two halves. This gives
+233 connected topologies (`p095_l28_four`), of which 146 are T0
+(`p095_l28_four_tzero`).
+
+Six items remain open:
 
 - §5.1: the ambient knot obstruction, and Problem 208 without
   surjectivity. The latter has counterexample and corrected drafts.
-- §5.2: the two four-point counts in Problem 205's note. The general
-  parity arguments are separate drafts.
 - §5.3: Example 3's unconditional countability inference. The drafts
   give the strict continuum bound, and countability under CH.
 - §5.4: a noncompact minimal Hausdorff example. Problems 107 and 208(b)
@@ -567,6 +576,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,495 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 469 open records, 142 from the chapters and 327 from the Appendix.
+all 465 open records, 138 from the chapters and 327 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
-**Lean was not run and the proofs remain unverified.**
+The original draft descriptions above record the source pass. The
+[default build](../../BUILD.md) checks Lean separately from these counts.

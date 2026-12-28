@@ -73,7 +73,10 @@ aliases do not count as extra source items.
   unions and intersections. In a mixed pair the union must belong to the
   first half and the intersection to the second. `Finset.card_bij'`
   identifies the resulting count with `TopologyCount 4` before the
-  kernel checks the finite enumeration.
+  kernel checks the finite enumeration. More generally, `countByPoint`
+  transports a decidable condition on the whole family along this
+  bijection. Chapters 4 and 5 test separation of distinct points and
+  absence of nontrivial clopen sets **after** reuniting the halves.
 - Wilansky's **semimetric** is a nonnegative symmetric real function
   satisfying the triangle inequality and vanishing on the diagonal.
   Distinct points may have distance zero. The unbundled predicate
