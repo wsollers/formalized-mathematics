@@ -654,4 +654,17 @@ theorem exercise_A_2_7 {X : Type*} {d e : X → X → ℝ}
     exact fits y ((comparison y x).2.trans_lt ((lt_div_iff₀' positiveB).mp near))
 abbrev ComparableDistancesSameOpens := @exercise_A_2_7 -- 240:34-37
 
+/-- Exercise A.2.8(a). The bar in the question denotes closure
+as in Definition A.2.17 below. The closed ball is a closed
+superset, so it contains the smallest such set. -/
+theorem exercise_A_2_8_a (x : X) {r : ℝ} (positive : 0 < r) :
+    closure (Metric.ball x r) ⊆ Metric.closedBall x r := by
+  have closed := (BallMarginAndClosedBall x positive).2.1
+  apply closure_minimal _ closed
+  intro y inside
+  rw [(TwoKindsOfBalls x positive).1, Set.mem_setOf_eq] at inside
+  rw [(TwoKindsOfBalls x positive).2, Set.mem_setOf_eq]
+  exact inside.le
+abbrev BallClosureInClosedBall := @exercise_A_2_8_a -- 240:38-39
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
