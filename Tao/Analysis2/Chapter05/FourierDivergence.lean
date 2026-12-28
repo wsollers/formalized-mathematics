@@ -24,7 +24,7 @@ theorem coefficientDifference (f g : PeriodicMap) (n : ℤ) :
   have hu := lemma_5_2_7_b h (p113_l29 n)
   rw [(lemma_5_3_5 n n).2,mul_one] at hu
   rw [p109_l35]
-  exact hu.trans (p111_l70 h).2
+  exact hu.trans (extendedNormLeSup h).2
 
 private def UniformPeriodicDomain := PeriodicMap
 

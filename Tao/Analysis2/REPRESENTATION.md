@@ -2086,6 +2086,13 @@ two. Its real part gives zero area for cos(4πx). Scale this
 area by −1/2 and add the constant area 1/2. Taking the square
 root gives 1/√2, distinct from the uniform norm.
 
+The general comparison on PDF 111 uses the constant function
+of height ‖f‖∞² as an upper bound for |f|². Its integral over
+[0,1] equals that same height. Monotonicity of the two areas
+bounds the square of the root mean square. Since the uniform
+norm dominates |f(0)|, it is nonnegative and one may compare
+the roots.
+
 For Schwarz use the residual prescribed in Exercise 5.2.2. It is
 orthogonal to the second function. Simplifying its self inner product
 gives the required bound once the zero case has been separated.

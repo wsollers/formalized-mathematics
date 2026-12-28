@@ -74,7 +74,7 @@ theorem exercise_5_2_6_a (F : ℕ → PeriodicMap) (f : PeriodicMap)
   have hu := (proposition_3_4_4 (distLaws ℂ) (fun n => (F n).val) f.val).mpr ht
   intro ε hε
   obtain ⟨N,hN,h⟩ := hu ε hε
-  refine ⟨N,hN,fun n hn => (p111_l70 (differenceContinuous (F n) f)).2.trans ?_⟩
+  refine ⟨N,hN,fun n hn => (extendedNormLeSup (differenceContinuous (F n) f)).2.trans ?_⟩
   have he : PeriodicSup (values (F n) - values f) = PeriodicDistance (F n) f :=
     (p109_l35 _ _).symm
   rw [he]

@@ -82,7 +82,7 @@ theorem theorem_5_5_1 (hf : ContinuousPeriodic f) :
   refine ⟨M+1,by omega,fun N hN => ?_⟩
   rw [exercise_5_2_4.symm]
   exact (p120_l51 hf (show M ≤ N by omega) c).trans
-    ((p111_l70 (subPeriodic hf hp)).2.trans he)
+    ((extendedNormLeSup (subPeriodic hf hp)).2.trans he)
 
 abbrev FourierTheorem := @theorem_5_5_1
 

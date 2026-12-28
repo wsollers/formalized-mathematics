@@ -8,25 +8,16 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter11
-
 variable {f : ℝ → ℂ} {A B : ℝ}
 
-theorem p111_l70 (hf : ContinuousPeriodic f) :
+theorem extendedNormLeSup (periodic : ContinuousPeriodic f) :
     0 ≤ PeriodicNorm f ∧ PeriodicNorm f ≤ PeriodicSup f := by
-  have hb := (norm_nonneg _).trans (periodicSupBound hf 0)
-  refine ⟨extendedNormNonneg _,le_of_sq_le_sq ?_ hb⟩
-  rw [(extendedNormFormula hf).2.1]
-  have hc := RIcc (show (0:ℝ) ≤ 1 by norm_num) (PeriodicSup f ^ 2)
-  rw [sub_zero,mul_one] at hc
-  exact (continuousRealIntegral zero_le_one (hf.2.norm.pow 2)).mono hc (fun x _ =>
-    pow_le_pow_left₀ (norm_nonneg _) (periodicSupBound hf x) _)
-
-abbrev RootMeanSquareLeSup := @p111_l70
+  rw [periodicNormExtension ⟨f, periodic⟩]
+  exact p111_l70 periodic
 
 theorem exercise_5_2_3_bound (hf : ContinuousPeriodic f) (hne : f ≠ 0) :
     0 < PeriodicNorm f ∧ PeriodicNorm f ≤ PeriodicSup f :=
-  ⟨(extendedNormNonneg _).lt_of_ne (fun h => hne ((lemma_5_2_7_a hf).mp h.symm)),(p111_l70 hf).2⟩
+  ⟨(extendedNormNonneg _).lt_of_ne (fun h => hne ((lemma_5_2_7_a hf).mp h.symm)),(extendedNormLeSup hf).2⟩
 
 abbrev PositiveRootMeanSquareBound := @exercise_5_2_3_bound
 

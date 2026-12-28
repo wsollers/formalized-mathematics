@@ -142,4 +142,20 @@ theorem p111_l66 :
 
 abbrev SineWaveRootMeanSquare := p111_l66
 
+/-- PDF 111. Bound the squared modulus by the constant square
+of the uniform norm, then compare the areas on the unit interval. -/
+theorem p111_l70 (periodic : ContinuousPeriodic f) :
+    0 ≤ ContinuousPeriodicNorm ⟨f, periodic⟩ ∧
+    ContinuousPeriodicNorm ⟨f, periodic⟩ ≤ PeriodicSup f := by
+  have nonnegative := (norm_nonneg _).trans (periodicSupBound periodic 0)
+  refine ⟨p111_l43 _, le_of_sq_le_sq ?_ nonnegative⟩
+  rw [(p111_l33 periodic).2.1]
+  have upper : RiemannArea (fun _ => PeriodicSup f ^ 2) 0 1 (PeriodicSup f ^ 2) := by
+    simpa using RiemannArea.constant zero_le_one (PeriodicSup f ^ 2)
+  apply (squareIntegralArea periodic.2).mono upper
+  intro x _
+  exact pow_le_pow_left₀ (norm_nonneg _) (periodicSupBound periodic x) 2
+
+abbrev RootMeanSquareLeSup := @p111_l70
+
 end Tao.Analysis2.Chapter05
