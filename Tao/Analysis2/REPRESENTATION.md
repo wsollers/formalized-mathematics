@@ -2104,6 +2104,12 @@ rules give ⟨P,g⟩ = BA − AB = 0 and ⟨P,f⟩ = B‖f‖₂² − |A|².
 Expand the second argument of ⟨P,P⟩. The term involving
 ⟨P,g⟩ vanishes, leaving B(B‖f‖₂² − |A|²). No division by B
 occurs in this calculation.
+
+In Lemma 5.2.7(b), if ‖g‖₂ vanishes, part (a) gives g = 0.
+Both component integrands then vanish and both areas equal
+zero. Otherwise B is strictly positive, so the residual bound
+implies |A|² ≤ ‖f‖₂²‖g‖₂². The right side is the square of
+the nonnegative product of the norms, giving Cauchy–Schwarz.
 Expanding the square of a sum now gives the triangle inequality and,
 when the inner product vanishes, the Pythagorean identity.
 

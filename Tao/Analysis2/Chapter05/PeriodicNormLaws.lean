@@ -52,18 +52,11 @@ theorem extendedResidualPositivity (first : ContinuousPeriodic f) (second : Cont
     periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
   exact exercise_5_2_2_hint first second
 
-theorem lemma_5_2_7_b (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
+theorem extendedCauchySchwarz (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
     ‖PeriodicInner f g‖ ≤ PeriodicNorm f * PeriodicNorm g := by
-  rcases (extendedNormNonneg g).eq_or_lt with he|h
-  · obtain rfl := (extendedNormDefinite hg).mp he.symm
-    rw [← he,mul_zero,periodicInnerBridge hf.2 hg.2]
-    simp
-  have h₁ := nonneg_of_mul_nonneg_right (extendedResidualPositivity hf hg) (pow_pos h 2)
-  apply le_of_sq_le_sq _ (mul_nonneg (extendedNormNonneg _) h.le)
-  rw [mul_pow,mul_comm (PeriodicNorm f ^ 2)]
-  exact sub_nonneg.mp h₁
-
-abbrev PeriodicCauchySchwarz := @lemma_5_2_7_b
+  rw [periodicNormExtension ⟨f, first⟩, periodicNormExtension ⟨g, second⟩,
+    periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
+  exact lemma_5_2_7_b first second
 
 theorem periodicSumSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     PeriodicNorm (f+g) ^ 2 =
@@ -78,7 +71,7 @@ theorem lemma_5_2_7_c (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     PeriodicNorm (f+g) ≤ PeriodicNorm f + PeriodicNorm g := by
   apply le_of_sq_le_sq _ (add_nonneg (extendedNormNonneg _) (extendedNormNonneg _))
   rw [periodicSumSquare hf hg]
-  nlinarith [(Complex.re_le_norm _).trans (lemma_5_2_7_b hf hg)]
+  nlinarith [(Complex.re_le_norm _).trans (extendedCauchySchwarz hf hg)]
 
 abbrev PeriodicTriangle := @lemma_5_2_7_c
 
@@ -100,7 +93,7 @@ theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
 
 abbrev PeriodicHomogeneous := @lemma_5_2_7_e
 
-abbrev exercise_5_2_2 := And.intro (@extendedNormDefinite) (And.intro (@lemma_5_2_7_b)
+abbrev exercise_5_2_2 := And.intro (@extendedNormDefinite) (And.intro (@extendedCauchySchwarz)
   (And.intro (@lemma_5_2_7_c) (And.intro (@lemma_5_2_7_d) (@lemma_5_2_7_e))))
 abbrev VerifyPeriodicNormLaws := exercise_5_2_2
 

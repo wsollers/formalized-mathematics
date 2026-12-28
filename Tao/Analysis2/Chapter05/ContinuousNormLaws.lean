@@ -47,4 +47,25 @@ theorem exercise_5_2_2_hint (first : ContinuousPeriodic f) (second : ContinuousP
 
 abbrev SchwarzResidualPositivity := @exercise_5_2_2_hint
 
+/-- Lemma 5.2.7(b), PDF 111. The hint on PDF 112 only permits
+cancelling the squared norm when the second function is nonzero. -/
+theorem lemma_5_2_7_b (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    ‖ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩‖ ≤
+      ContinuousPeriodicNorm ⟨f, first⟩ * ContinuousPeriodicNorm ⟨g, second⟩ := by
+  rcases (p111_l43 ⟨g, second⟩).eq_or_lt with vanishing | positive
+  · obtain rfl := (lemma_5_2_7_a second).mp vanishing.symm
+    have pairing : ContinuousPeriodicInner ⟨f, first⟩ ⟨0, second⟩ = 0 := by
+      apply (remark_5_2_4 first second).unique
+      simp only [Pi.zero_apply, map_zero, mul_zero, ComplexArea, remark_5_2_2,
+        Complex.zero_re, Complex.zero_im, Chapter03.ClosedIntervalArea, if_pos zero_le_one]
+      exact ⟨Chapter03.RiemannArea.zero zero_le_one, Chapter03.RiemannArea.zero zero_le_one⟩
+    rw [pairing, norm_zero, ← vanishing, mul_zero]
+  · have difference := nonneg_of_mul_nonneg_right
+      (exercise_5_2_2_hint first second) (pow_pos positive 2)
+    apply le_of_sq_le_sq _ (mul_nonneg (p111_l43 _) positive.le)
+    rw [mul_pow, mul_comm (ContinuousPeriodicNorm ⟨f, first⟩ ^ 2)]
+    exact sub_nonneg.mp difference
+
+abbrev PeriodicCauchySchwarz := @lemma_5_2_7_b
+
 end Tao.Analysis2.Chapter05

@@ -21,7 +21,7 @@ theorem coefficientDifference (f g : PeriodicMap) (n : ℤ) :
   rw [dist_eq_norm]
   unfold FourierTransform definition_5_3_7
   rw [← innerDifferenceLeft (f := values f) (g := values g) f.property g.property (p113_l29 n)]
-  have hu := lemma_5_2_7_b h (p113_l29 n)
+  have hu := extendedCauchySchwarz h (p113_l29 n)
   rw [(lemma_5_3_5 n n).2,mul_one] at hu
   rw [p109_l35]
   exact hu.trans (extendedNormLeSup h).2

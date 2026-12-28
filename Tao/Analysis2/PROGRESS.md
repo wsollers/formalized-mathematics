@@ -789,6 +789,10 @@ The hint to Exercise 5.2.2 (`exercise_5_2_2_hint`, PDF 112)
 applies positivity to ‖g‖₂² f − ⟨f,g⟩g. The calculation uses the
 four inner product laws on continuous periodic functions and
 keeps the factor ‖g‖₂² so it also holds when g is zero.
+The Cauchy–Schwarz inequality (`lemma_5_2_7_b`, PDF 111)
+handles zero norm by integrating the zero product. For positive
+norm the residual inequality permits cancelling ‖g‖₂² and
+comparing the squares.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
