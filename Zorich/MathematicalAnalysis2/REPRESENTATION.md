@@ -3267,3 +3267,22 @@ speed in (10.81) to one. If f′ is nonzero anywhere the comparison
 is strict on a relative neighborhood, so the integral exceeds one.
 The horizontal segment realizes length one. This supplied check
 does not require the minimizer to be C².
+
+PDF 109:26–44. Set x positive vertically downward. The graph
+class takes a positive final depth x₁, positive final horizontal
+displacement y₁ and endpoint values 0 and y₁. This is a restriction
+of the model in Example 3. Line 40 refers to Problem 4, which
+concerns surfaces of revolution on PDF 112. Problem 5(a) addresses
+the singular Lagrangian. Neither reference establishes that all
+fastest tracks are smooth graphs.
+
+The text uses the frictionless speed law without a derivation.
+For the supplied proof, write the motion in time coordinates.
+Take the velocity continuous up to both endpoints. In the interior
+Newton’s law gives acceleration (g + n₁,n₂), where (n₁,n₂) is
+the track reaction per unit mass. Frictionless contact makes its
+scalar product with velocity zero. Differentiating the squared
+speed minus 2gx therefore gives zero, so this quantity equals its
+initial value. Release at depth zero from rest gives (10.83).
+The calculation does not require the track to be a graph or
+the acceleration to be defined at release.
