@@ -16,9 +16,6 @@ theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 
-abbrev p241_l36 := @p268_l30
-abbrev AmbientOverlapAllowed := @p241_l36 -- 241:30-36
-
 theorem p241_l37 (X : Type*) [MetricSpace X] :
     IsPreconnected (∅ : Set X) ∧ ¬IsConnected (∅ : Set X) ∧ ¬p268_l11 (∅ : Set X) :=
   ⟨isPreconnected_empty, p268_l12 X⟩

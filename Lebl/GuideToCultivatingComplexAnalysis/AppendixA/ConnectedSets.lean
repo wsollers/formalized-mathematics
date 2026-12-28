@@ -164,4 +164,36 @@ theorem proposition_A_2_13 {S : Set X} (nonempty : S.Nonempty) :
       · exact Or.inr right.1
 abbrev RelativeSeparation := @proposition_A_2_13 -- 241:22-242:11
 
+/-- Supplied example for Figure A.5. The rays below one and
+above zero overlap at one half, but each contains just one
+point of the pair {0,1}. -/
+theorem p241_l36 :
+    ∃ U V S : Set ℝ, IsOpen U ∧ IsOpen V ∧ (U ∩ V).Nonempty ∧
+      U ∩ V ∩ S = ∅ ∧ (U ∩ S).Nonempty ∧ (V ∩ S).Nonempty ∧
+      S = (U ∩ S) ∪ (V ∩ S) := by
+  obtain ⟨_, aboveZero, belowOne, _⟩ := RealIntervalsAndRays (zero_lt_one : (0 : ℝ) < 1)
+  refine ⟨Set.Iio 1, Set.Ioi 0, {0, 1}, belowOne, aboveZero,
+    ⟨1 / 2, Set.mem_Iio.mpr (half_lt_self zero_lt_one),
+      Set.mem_Ioi.mpr (half_pos zero_lt_one)⟩, ?_,
+    ⟨0, Set.mem_Iio.mpr zero_lt_one, Set.mem_insert _ _⟩,
+    ⟨1, Set.mem_Ioi.mpr zero_lt_one, Set.mem_insert_of_mem _ (Set.mem_singleton 1)⟩, ?_⟩
+  · apply Set.eq_empty_of_forall_notMem
+    rintro x ⟨⟨below, above⟩, member⟩
+    rw [Set.mem_insert_iff, Set.mem_singleton_iff] at member
+    rcases member with rfl | rfl
+    · exact lt_irrefl (0 : ℝ) (Set.mem_Ioi.mp above)
+    · exact lt_irrefl (1 : ℝ) (Set.mem_Iio.mp below)
+  · ext x
+    constructor
+    · intro member
+      have cases := member
+      rw [Set.mem_insert_iff, Set.mem_singleton_iff] at cases
+      rcases cases with rfl | rfl
+      · exact Or.inl ⟨Set.mem_Iio.mpr zero_lt_one, member⟩
+      · exact Or.inr ⟨Set.mem_Ioi.mpr zero_lt_one, member⟩
+    · rintro (left | right)
+      · exact left.2
+      · exact right.2
+abbrev AmbientOverlapAllowed := @p241_l36 -- 241:30-36
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

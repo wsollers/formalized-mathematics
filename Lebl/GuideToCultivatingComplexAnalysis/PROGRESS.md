@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 106 | 181 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 107 | 180 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1845 | 432 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1846 | 431 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -929,6 +929,11 @@ lift each part to an ambient open set, preserving the cover
 and disjointness on the subspace. Conversely, take the two
 preimages under the inclusion. Overlap outside the subspace
 is allowed.
+
+For Figure A.5 the supplied example takes the two points
+zero and one on the real line. The rays below one and above
+zero overlap at one half. Each contains exactly one of the
+two points, so their traces on the pair are disjoint.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
