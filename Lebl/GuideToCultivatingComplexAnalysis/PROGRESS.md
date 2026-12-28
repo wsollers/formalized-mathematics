@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 109 | 178 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 110 | 177 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1848 | 429 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1849 | 428 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -951,6 +951,11 @@ distinguishes the empty and whole subsets using a point of
 the subspace. In the connected case `connected_clopen_pair`
 identifies the family of clopen subsets with that two-element
 set. Disconnection supplies at least one more clopen subset.
+
+Example A.2.14 uses the two open rays at the missing point
+`z` as on p. 242. The given points `x` and `y` witness
+nonempty traces, and each member of the set lies strictly
+on one side of `z`.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

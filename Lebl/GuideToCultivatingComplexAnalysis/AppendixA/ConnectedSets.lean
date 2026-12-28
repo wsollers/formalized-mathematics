@@ -275,4 +275,31 @@ theorem connected_clopen_pair {S : Set X} (connected : IsConnected S) :
   · exact empty
   · exact full
 
+/-- Example A.2.14. The missing point z separates S into its
+traces on the two open rays at z. The points x and y witness
+that neither trace is empty. -/
+theorem example_A_2_14 {S : Set ℝ} {x y z : ℝ}
+    (leftMember : x ∈ S) (rightMember : y ∈ S)
+    (left : x < z) (right : z < y) (missing : z ∉ S) :
+    DisconnectedNonempty S := by
+  have lowerOpen := (RealIntervalsAndRays left).2.2.1
+  have upperOpen := (RealIntervalsAndRays right).2.1
+  apply (RelativeSeparation (S := S) ⟨x, leftMember⟩).mpr
+  refine ⟨Set.Iio z, Set.Ioi z, lowerOpen, upperOpen, ?_,
+    ⟨x, Set.mem_Iio.mpr left, leftMember⟩, ⟨y, Set.mem_Ioi.mpr right, rightMember⟩, ?_⟩
+  · apply Set.eq_empty_of_forall_notMem
+    rintro t ⟨⟨below, above⟩, _⟩
+    exact lt_asymm (Set.mem_Iio.mp below) (Set.mem_Ioi.mp above)
+  · ext t
+    constructor
+    · intro member
+      rcases lt_trichotomy t z with below | rfl | above
+      · exact Or.inl ⟨Set.mem_Iio.mpr below, member⟩
+      · exact (missing member).elim
+      · exact Or.inr ⟨Set.mem_Ioi.mpr above, member⟩
+    · rintro (lower | upper)
+      · exact lower.2
+      · exact upper.2
+abbrev GapSeparatesRealSet := @example_A_2_14 -- 242:12-18
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
