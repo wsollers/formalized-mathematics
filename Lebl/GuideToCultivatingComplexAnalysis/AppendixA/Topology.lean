@@ -16,11 +16,6 @@ theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 
-theorem p241_l37 (X : Type*) [MetricSpace X] :
-    IsPreconnected (∅ : Set X) ∧ ¬IsConnected (∅ : Set X) ∧ ¬p268_l11 (∅ : Set X) :=
-  ⟨isPreconnected_empty, p268_l12 X⟩
-abbrev EmptySetConventions := @p241_l37 -- 241:37-40
-
 abbrev p241_l38 := @p268_l45
 abbrev UnitIsNeitherPrimeNorComposite := @p241_l38 -- 241:38-39
 

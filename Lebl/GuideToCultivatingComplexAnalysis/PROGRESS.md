@@ -935,6 +935,12 @@ zero and one on the real line. The rays below one and above
 zero overlap at one half. Each contains exactly one of the
 two points, so their traces on the pair are disjoint.
 
+The footnote on p. 241 is formalized by
+`emptySubspace_unique_clopen` and `EmptySetConventions`.
+There is only one subset of the empty subspace and it is
+clopen. An open cover cannot meet the empty set in even one
+point. Lebl's two classifications each require such a point.
+
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The

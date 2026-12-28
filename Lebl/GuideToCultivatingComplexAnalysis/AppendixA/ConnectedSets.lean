@@ -196,4 +196,29 @@ theorem p241_l36 :
       · exact right.2
 abbrev AmbientOverlapAllowed := @p241_l36 -- 241:30-36
 
+/-- Lebl's footnote on p. 241. The empty subspace has exactly
+one clopen subset because it has just one subset at all. -/
+theorem emptySubspace_unique_clopen (X : Type*) [MetricSpace X] :
+    ∃! V : Set (∅ : Set X), IsClopen V := by
+  refine ⟨∅, ⟨isClosed_empty, isOpen_empty⟩, ?_⟩
+  intro V _
+  apply Set.eq_empty_of_forall_notMem
+  intro x _
+  exact x.property
+
+/-- Without a nonemptiness requirement the empty set satisfies
+the open cover criterion vacuously. Under Lebl's convention it
+is neither connected nor disconnected. -/
+theorem p241_l37 (X : Type*) [MetricSpace X] :
+    IsPreconnected (∅ : Set X) ∧ ¬IsConnected (∅ : Set X) ∧
+      ¬DisconnectedNonempty (∅ : Set X) := by
+  have noPoint : ¬(∅ : Set X).Nonempty := by
+    rintro ⟨x, member⟩
+    exact member
+  refine ⟨?_, fun connected => noPoint ((ClopenCharacterization _).mp connected).1,
+    fun disconnected => noPoint disconnected.1⟩
+  rintro U V _ _ _ ⟨x, empty, _⟩
+  exact False.elim empty
+abbrev EmptySetConventions := @p241_l37 -- 241:37-40
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
