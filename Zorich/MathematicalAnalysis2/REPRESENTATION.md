@@ -3429,3 +3429,16 @@ identity and the range of the angle give φ = 0. Thus b = A,
 the prescribed initial horizontal coordinate. The original
 coefficient remains in the open record and in
 `printedDescentCoordinate`.
+
+### §10.6.3 Example 3, PDF 111:3–10
+
+The printed substitution a = 2/c², t = 2φ reproduces the printed
+horizontal formula (10.90). By the double-angle identity it gives
+x = 4 sin² φ/c², contradicting (10.89) at every positive depth.
+The explicit instance c = 1, φ = π/4 respects the signed sine
+identity with depth 1/2, while the printed substitution gives 2.
+
+The coordinate functions of (10.91) themselves are retained.
+Taking a = 1/(2c²) recovers (10.89) and the corrected (10.90)
+simultaneously. The formal statement keeps the same nonzero c
+and proves a > 0 for the descent graph.

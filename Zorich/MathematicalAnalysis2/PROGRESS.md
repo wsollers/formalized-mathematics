@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the horizontal coordinate (10.90)
-(printed pp. 1–93, PDF 18:1–110:59). The next passage begins at PDF 111:1.
+The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the cycloid coordinates (10.91)
+(printed pp. 1–94, PDF 18:1–111:10). The next passage begins at PDF 111:11.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
 (printed p. 95, PDF 112:29–34), and Problem 5(a), needed in Example 3
 (printed p. 95, PDF 112:43–46).
@@ -56,10 +56,10 @@ Unreviewed material is outside the current counts.
 | §10.5.5 Problems and exercises | 103 | 6 | 0 | 0 | 6 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
-| §10.6.3 Some examples through the horizontal coordinate (10.90) | 106–110 | 33 | 1 | 6 | 40 |
+| §10.6.3 Some examples through the cycloid coordinates (10.91) | 106–111 | 35 | 1 | 7 | 43 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
 | §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–110, 112 | 909 | 25 | 51 | 985 |
+| Cumulative | 18–111, 112 | 911 | 25 | 52 | 988 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1342,6 +1342,11 @@ the original graph at each value of the parameter.
 in the derivative and its effect on endpoint differences.
 `DescentPrimitive.lean` and `DescentHorizontalCoordinate.lean`
 prove `formula_10_90_corrected` with coefficient 1/(2c²).
+
+§10.6.3 Example 3 leaves the printed substitution for (10.91)
+open. `CycloidScaleObstruction.lean` verifies the depth mismatch.
+`DescentCycloidCoordinates.lean` proves both coordinate formulas
+with the common scale 1/(2c²).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

@@ -50,7 +50,8 @@
     {"id":"formula_10_76","pdf":[107,107],"lines":[23,29],"issue":"The third partial needs three inputs, just as the second does. Reading the juxtaposition as a product loses the velocity. For L(x,u,v) = v² and the curves t ↦ 0 and t ↦ t, the products agree at zero but the third partial has values zero and two. The differential formula holds with the separate arguments of the defining integrand.","counterexample":"formula_10_76_obstruction","correction":"formula_10_76_corrected"},
     {"id":"formula_10_78","pdf":[108,108],"lines":[4,11],"issue":"For L(x,u,v) = u², constant paths have zero position times velocity but different second partials. If the closing parenthesis is retained before h′, a constant variation forces the result to vanish. On the unit interval the derivative at the constant path one in the direction one is two. Restore the comma and multiply only the third partial by h′.","counterexample":"formula_10_78_obstruction","correction":"formula_10_78_corrected"},
     {"id":"formula_10_79","pdf":[108,108],"lines":[17,25],"issue":"The product f(x)f′(x) cannot supply the missing argument. For L(x,u,v) = v², consider opposite parabolas ±(x²−x) on the unit interval. Both have fixed zero endpoints and the same product function. Yet the derivatives along them of the third partial are 4 and −4 respectively. Restoring the comma as in the defining integrand gives the integration by parts formula.","counterexample":"formula_10_79_obstruction","correction":"formula_10_79_corrected"},
-    {"id":"formula_10_90","pdf":[110,110],"lines":[55,59],"issue":"Differentiating the printed expression gives 8 sin² φ/c², four times the required derivative. For c = 1 at φ = π/4 the derivative is 4 instead of 1, independently of b. No additive shift can restore both prescribed horizontal endpoints. The correct coefficient is 1/(2c²).","counterexample":"formula_10_90_obstruction","correction":"formula_10_90_corrected"}
+    {"id":"formula_10_90","pdf":[110,110],"lines":[55,59],"issue":"Differentiating the printed expression gives 8 sin² φ/c², four times the required derivative. For c = 1 at φ = π/4 the derivative is 4 instead of 1, independently of b. No additive shift can restore both prescribed horizontal endpoints. The correct coefficient is 1/(2c²).","counterexample":"formula_10_90_obstruction","correction":"formula_10_90_corrected"},
+    {"id":"formula_10_91","pdf":[111,111],"lines":[3,10],"issue":"The substitution a = 2/c² reproduces the printed horizontal coordinate but multiplies the depth in (10.89) by four. For c = 1 and φ = π/4 it gives 2 in place of 1/2. With the corrected (10.90), taking a = 1/(2c²) gives both coordinates in (10.91).","counterexample":"formula_10_91_obstruction","correction":"formula_10_91_corrected"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -225,6 +226,7 @@
     {"id":"p108_l01","pdf":[108,108],"printed":["91","91"],"lines":[1,2],"reason":"Running head."},
     {"id":"p108_l37","pdf":[108,108],"printed":["91","91"],"lines":[37,37],"reason":"Transition from the Euler–Lagrange equation to individual examples."},
     {"id":"p109_l01","pdf":[109,109],"printed":["92","92"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p110_l01","pdf":[110,110],"printed":["93","93"],"lines":[1,2],"reason":"Running head above the displayed time integral."}
+    {"id":"p110_l01","pdf":[110,110],"printed":["93","93"],"lines":[1,2],"reason":"Running head above the displayed time integral."},
+    {"id":"p111_l01","pdf":[111,111],"printed":["94","94"],"lines":[1,2],"reason":"Running head."}
   ]
 }

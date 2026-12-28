@@ -349,3 +349,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.DescentAngleParameter
 import Zorich.MathematicalAnalysis2.Chapter10.DescentPrimitive
 import Zorich.MathematicalAnalysis2.Chapter10.DescentHorizontalCoordinate
 import Zorich.MathematicalAnalysis2.Chapter10.DescentCoefficientObstruction
+import Zorich.MathematicalAnalysis2.Chapter10.DescentCycloidCoordinates
+import Zorich.MathematicalAnalysis2.Chapter10.CycloidScaleObstruction
