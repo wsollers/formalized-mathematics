@@ -1983,9 +1983,13 @@ the lower and upper step areas in both directions, as in §3.8.
 Substitution with −φ recovers f(φ(t)) and multiplies it by −φ′(t).
 Negating both components gives the reversed orientation.
 
-In Example 5.2.3 compute
-a primitive by dividing the conjugate exponential by its constant
-angular factor and evaluate at the endpoints.
+In Example 5.2.3 the bar on the exponential changes frequency 1
+to −1. For any nonzero integer n, divide the harmonic by 2πin
+to obtain a primitive. Project the derivative to its real and
+imaginary components and apply the endpoint difference formula
+from Remark 5.2.2. The harmonic takes the value one at both
+endpoints, so the difference vanishes. Specializing to n = −1
+gives the displayed inner product.
 
 ## §5.2 Inner product and root mean square
 

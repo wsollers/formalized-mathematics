@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter05.ComplexCalculus
-import Tao.Analysis2.Chapter05.ComplexIntegration
 import Mathlib.Analysis.Complex.RealDeriv
 
 /-! PDF 110. For the first harmonic conjugate the exponential and divide by the constant
@@ -37,25 +36,41 @@ theorem harmonicDerivative (ν x : ℝ) :
   simpa only [ofReal_one,mul_one] using!
     (((hasDerivAt_id' x).ofReal_comp.const_mul (angularFactor ν)).cexp)
 
-theorem harmonicIntegral {n : ℤ} (hn : n ≠ 0) : complexIntegral 0 1 (harmonic n) = 0 := by
-  have h₀ : angularFactor n ≠ 0 := by
+/-- Division by the angular factor gives a primitive of any nonzero
+integer harmonic. Periodicity makes its endpoint difference zero. -/
+theorem harmonicPeriodIntegral {n : ℤ} (nonzero : n ≠ 0) :
+    (∫ t in (0 : ℝ)..1, harmonic n t) = 0 := by
+  have factor : angularFactor n ≠ 0 := by
     unfold angularFactor
     exact mul_ne_zero I_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num)
-      (ofReal_ne_zero.mpr p104_l06.1.ne')) (by exact_mod_cast hn))
-  have hd (x : ℝ) : HasDerivAt (fun t => harmonic n t / angularFactor n) (harmonic n x) x := by
-    simpa only [mul_div_cancel_right₀ _ h₀] using (harmonicDerivative n x).div_const (angularFactor n)
-  have hc := (p109_l17 n).2.2.2
-  rw [complexIntegralBridge zero_le_one hc,
-    intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x) (hc.intervalIntegrable _ _),
-    harmonicAtOne,harmonicAtZero,sub_self]
+      (ofReal_ne_zero.mpr p104_l06.1.ne')) (by exact_mod_cast nonzero))
+  let P (x : ℝ) := harmonic n x / angularFactor n
+  have derivative (x : ℝ) : HasDerivAt P (harmonic n x) x := by
+    simpa only [mul_div_cancel_right₀ _ factor] using
+      (harmonicDerivative n x).div_const (angularFactor n)
+  have primitive : ComplexIntervalPrimitive 0 1 (harmonic n) P := by
+    constructor
+    · intro x inside
+      exact ⟨Chapter03.segmentAccumulation zero_lt_one inside,
+        (reCLM.hasFDerivAt.comp_hasDerivAt x (derivative x)).hasDerivWithinAt⟩
+    · intro x inside
+      exact ⟨Chapter03.segmentAccumulation zero_lt_one inside,
+        (imCLM.hasFDerivAt.comp_hasDerivAt x (derivative x)).hasDerivWithinAt⟩
+  have area := continuousComplexArea zero_le_one (p109_l17 n).2.2.2
+  rw [p110_l36_fundamental zero_le_one area primitive]
+  simp only [P, harmonicAtOne, harmonicAtZero, sub_self]
 
-theorem example_5_2_3 : PeriodicInner (fun _ => 1) (harmonic 1) = 0 := by
-  have he : (fun x => 1 * conj (harmonic 1 x)) = harmonic ((-1:ℤ):ℝ) := by
-    funext x
-    rw [one_mul,harmonicConjugate]
+theorem example_5_2_3 :
+    ContinuousPeriodicInner ⟨fun _ => 1, p109_l18 1⟩
+      ⟨harmonic 1, by simpa using (p109_l17 1).2.2⟩ = 0 := by
+  rw [continuousPeriodicInnerValue]
+  change (∫ t in (0 : ℝ)..1, 1 * conj (harmonic 1 t)) = 0
+  have integrand : (fun t => 1 * conj (harmonic 1 t)) = harmonic ((-1 : ℤ) : ℝ) := by
+    funext t
+    rw [one_mul, harmonicConjugate]
     norm_num
-  rw [PeriodicInner,he]
-  exact harmonicIntegral (by norm_num)
+  rw [integrand]
+  exact harmonicPeriodIntegral (by norm_num)
 
 abbrev FirstHarmonicOrthogonalToConstants := example_5_2_3
 

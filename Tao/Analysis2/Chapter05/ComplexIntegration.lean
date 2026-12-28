@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter05.ComplexArea
+import Tao.Analysis2.Chapter05.ComplexIntegralExamples
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
@@ -63,6 +63,15 @@ theorem periodicInnerExtension (f g : ContinuousPeriodicFunction) :
     PeriodicInner f.val g.val = ContinuousPeriodicInner f g :=
   (complexIntegralBridge zero_le_one (f.property.2.mul g.property.2.star)).trans
     (continuousPeriodicInnerValue f g).symm
+
+/-- The general integral used later for Fourier coefficients gives the
+same answer as the calculation in Example 5.2.3. -/
+theorem harmonicIntegral {n : ℤ} (nonzero : n ≠ 0) : complexIntegral 0 1 (harmonic n) = 0 :=
+  (complexIntegralBridge zero_le_one (p109_l17 n).2.2.2).trans (harmonicPeriodIntegral nonzero)
+
+theorem firstHarmonicExtended : PeriodicInner (fun _ => 1) (harmonic 1) = 0 :=
+  (periodicInnerExtension ⟨fun _ => 1, p109_l18 1⟩
+    ⟨harmonic 1, by simpa using (p109_l17 1).2.2⟩).trans example_5_2_3
 
 theorem remark_5_2_4 (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ComplexRI 0 1 (fun t => f t * conj (g t)) (PeriodicInner f g) := by

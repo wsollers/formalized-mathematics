@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter05.ComplexIntegralExamples
+import Tao.Analysis2.Chapter05.ComplexIntegration
 
 /-! Lemma 5.2.5 and Exercise 5.2.1 (PDF 111–112).
 Positivity is strict for a nonzero function because continuity keeps
