@@ -776,6 +776,9 @@ the full real line is a least upper bound.
 The sine wave (`p111_l66_sup`, PDF 111) has uniform norm one.
 The bound for sine holds everywhere, and the value at a quarter
 period gives a maximum.
+The same sine wave has root mean square 1/√2 (`p111_l66`,
+PDF 111). The double-angle identity gives a constant term
+of one half and a second harmonic whose area vanishes.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

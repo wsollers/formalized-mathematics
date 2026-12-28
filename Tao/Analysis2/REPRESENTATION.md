@@ -2079,8 +2079,12 @@ one. At x = 1/4 the angle is π/2, so the hint to Exercise 4.7.3
 gives value one. Consequently the range of the modulus has
 greatest member one, equal to its supremum.
 
-The squared sine wave integrates to one half by cancellation
-of the second harmonic.
+For the root mean square of the same wave, the double-angle
+formula writes the squared modulus as 1/2 − cos(4πx)/2. The
+primitive calculation for Example 5.2.3 applies at frequency
+two. Its real part gives zero area for cos(4πx). Scale this
+area by −1/2 and add the constant area 1/2. Taking the square
+root gives 1/√2, distinct from the uniform norm.
 
 For Schwarz use the residual prescribed in Exercise 5.2.2. It is
 orthogonal to the second function. Simplifying its self inner product

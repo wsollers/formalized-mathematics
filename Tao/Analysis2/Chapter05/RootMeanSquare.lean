@@ -109,4 +109,37 @@ theorem p111_l66_sup : PeriodicSup (sineWave 1) = 1 := by
 
 abbrev SineWaveSupremum := p111_l66_sup
 
+open Chapter03 Chapter04
+
+theorem squaredSineWave (x : ℝ) :
+    ‖sineWave 1 x‖ ^ 2 = 1 / 2 - (1 / 2) * (harmonic 2 x).re := by
+  rw [sineWave, Complex.norm_real, Real.norm_eq_abs, sq_abs, harmonic, imaginaryExp,
+    ← (theorem_4_7_2_f_parts _).1,
+    show angle 2 x = angle 1 x + angle 1 x by unfold angle; ring,
+    (theorem_4_7_2_d _ _).1]
+  nlinarith [(theorem_4_7_2_a (angle 1 x)).1]
+
+/-- The constant contributes one half. The second harmonic integrates to zero. -/
+theorem sineSquareIntegral : squareIntegral (sineWave 1) = 1 / 2 := by
+  have sine : ContinuousPeriodic (sineWave 1) := by simpa using (p109_l17 1).1
+  have second : ContinuousPeriodic (harmonic 2) := by simpa using (p109_l17 2).2.2
+  have cancellation : (∫ t in (0 : ℝ)..1, harmonic 2 t) = 0 := by
+    simpa using harmonicPeriodIntegral (n := 2) (by decide)
+  have realArea := (continuousComplexArea zero_le_one second.2).1
+  rw [cancellation, Complex.zero_re, ClosedIntervalArea, if_pos zero_le_one] at realArea
+  have combined := (RiemannArea.constant zero_le_one (1 / 2)).add (realArea.scale (-(1 / 2)))
+  simp only [sub_zero, mul_one, mul_zero, add_zero, neg_mul, ← sub_eq_add_neg] at combined
+  have area : RiemannArea (fun x => ‖sineWave 1 x‖ ^ 2) 0 1 (1 / 2) :=
+    combined.congr (fun x _ => (squaredSineWave x).symm)
+  exact (squareIntegralArea sine.2).lower.unique area.lower
+
+theorem p111_l66 :
+    ContinuousPeriodicNorm ⟨sineWave 1, by simpa using (p109_l17 1).1⟩ = 1 / Real.sqrt 2 := by
+  have periodic : ContinuousPeriodic (sineWave 1) := by simpa using (p109_l17 1).1
+  rw [(p111_l33 periodic).1]
+  change Real.sqrt (squareIntegral (sineWave 1)) = _
+  rw [sineSquareIntegral, Real.sqrt_div zero_le_one, Real.sqrt_one]
+
+abbrev SineWaveRootMeanSquare := p111_l66
+
 end Tao.Analysis2.Chapter05

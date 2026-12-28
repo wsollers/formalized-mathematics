@@ -1,14 +1,12 @@
 import Tao.Analysis2.Chapter05.PeriodicInnerProduct
 
-/-! PDF 111. The first exponential has constant modulus one.
-For the sine wave the double-angle identity reduces the square
-integral to a constant and a nonzero harmonic. -/
+/-! The extension of the norm on PDF 111 used for the square wave
+and other applications. On continuous periodic functions it equals
+the root mean square given by the Darboux areas. -/
 
 namespace Tao.Analysis2.Chapter05
 
 noncomputable section
-
-open Set Chapter04 Tao.Analysis1.Chapter11
 
 variable {f : ℝ → ℂ}
 
@@ -32,34 +30,6 @@ theorem extendedNormNonneg (f : ℝ → ℂ) : 0 ≤ PeriodicNorm f := Real.sqrt
 
 theorem harmonicNorm (n : ℤ) : PeriodicNorm (harmonic n) = 1 :=
   (periodicNormExtension ⟨harmonic n, (p109_l17 n).2.2⟩).trans (continuousHarmonicNorm n)
-
-theorem squaredSineWave (x : ℝ) : ‖sineWave 1 x‖^2 = 1/2 - (1/2)*(harmonic 2 x).re := by
-  rw [sineWave,Complex.norm_real,Real.norm_eq_abs,sq_abs,harmonic,imaginaryExp,
-    ← (theorem_4_7_2_f_parts _).1,
-    show angle 2 x = angle 1 x + angle 1 x by unfold angle; ring,
-    (theorem_4_7_2_d _ _).1]
-  nlinarith [(theorem_4_7_2_a (angle 1 x)).1]
-
-theorem sineSquareIntegral : squareIntegral (sineWave 1) = 1/2 := by
-  have hc : ContinuousPeriodic (sineWave 1) := by simpa using (p109_l17 1).1
-  have hh : ContinuousPeriodic (harmonic 2) := by simpa using (p109_l17 2).2.2
-  have he : complexIntegral 0 1 (harmonic 2) = 0 := by
-    simpa using (harmonicIntegral (n := 2) (by decide))
-  rw [complexIntegralBridge zero_le_one hh.2] at he
-  have hr := continuousComplexIntegral zero_le_one hh.2
-  rw [he] at hr
-  have hs := (RIcc (show (0:ℝ) ≤ 1 by norm_num) (1/2)).sub (hr.1.scale (1/2))
-  have h : RI (Icc (0:ℝ) 1) (fun x => ‖sineWave 1 x‖^2) (1/2) := by
-    norm_num only [Complex.zero_re,mul_zero,sub_zero,mul_one] at hs
-    exact hs.congr (fun x _ => (squaredSineWave x).symm)
-  exact (continuousRealIntegral zero_le_one (hc.2.norm.pow 2)).unique h
-
-theorem p111_l66 : PeriodicNorm (sineWave 1) = 1 / Real.sqrt 2 := by
-  have hc : ContinuousPeriodic (sineWave 1) := by simpa using (p109_l17 1).1
-  rw [PeriodicNorm,innerSelfIntegral hc.2,Complex.ofReal_re,sineSquareIntegral,
-    Real.sqrt_div zero_le_one,Real.sqrt_one]
-
-abbrev SineWaveRootMeanSquare := p111_l66
 
 end
 
