@@ -313,6 +313,14 @@ Neither status indicates successful elaboration.
   choose the positive representative of a line and lift its tangent vector
   with the same sign; the model is the specified simultaneous-sign quotient,
   not an identification with a separately defined smooth tangent functor.
+- The operations on printed p. 198 use the fixed ranks of Definition 9.4.1.
+  The supplied construction gives the actual fiberwise vector spaces the
+  final total-space topology for all induced local frame maps (Chapter02).
+  On overlaps the coordinate maps are continuous by the block, tensor,
+  inverse-transpose, and rank-one matrix formulas. We read “external
+  powers” in the Cartan calculus remark as exterior powers: the entries
+  are minors, including the empty determinant in degree zero. Above the
+  original rank the indexing set is empty and the rank is zero.
 - A Serre lifting problem has time first and parameter `Fin d → I`,
   including `d = 0`. Bundle lifting uses finitely many moving time fronts
   subordinate to chart neighborhoods. The boundary restriction proof uses
