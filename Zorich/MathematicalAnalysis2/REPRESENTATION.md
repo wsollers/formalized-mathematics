@@ -3411,3 +3411,21 @@ the slope tan φ by 2 sin φ cos φ/c². The tangent has positive
 depth component on the graph, so cos φ is nonzero and the product
 equals 2 sin² φ/c². Derivatives at the ends are taken within the
 set of angles attained by the trajectory.
+
+### §10.6.3 Example 3, PDF 110:55–59
+
+The scan prints (2/c²)(2φ − sin 2φ) + b. Its derivative at
+c = 1, φ = π/4 is 4, while the derivative immediately above
+the formula is 1. Changing b does not affect the derivative or
+the fourfold displacement error at distinct horizontal endpoints.
+
+The double-angle formula gives the primitive
+(2φ − sin 2φ)/(2c²) for 2 sin² φ/c². The signed tangent angle
+is continuous on the arc interval, so the set of angles attained
+contains the segment between any two of them. Integrating the
+zero derivative of y minus the primitive on that segment gives
+one constant throughout the arc. At release the signed sine
+identity and the range of the angle give φ = 0. Thus b = A,
+the prescribed initial horizontal coordinate. The original
+coefficient remains in the open record and in
+`printedDescentCoordinate`.
