@@ -3391,3 +3391,12 @@ horizontal motion. The two component identities follow from the
 previously computed derivatives of x(s) and y(s) and the sine and
 cosine of the arctangent. They apply to any C¹ graph on a nontrivial
 depth interval, including the one-sided derivatives at its ends.
+
+### §10.6.3 Example 3, PDF 110:36–39
+
+Positive final depth ensures a nondegenerate arc interval. Hence
+(10.87) and the second equation of (10.88) give the same derivative
+even at the endpoints. The theorem retains sin φ = c√x alongside
+(10.89). This records the sign lost on squaring. The depth belongs
+to the original interval [0,x₁], so (√x)² = x there, and c ≠ 0
+permits division by c².

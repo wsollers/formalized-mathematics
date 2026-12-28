@@ -344,3 +344,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DescentFirstIntegral
 import Zorich.MathematicalAnalysis2.Chapter10.DepthByArcLength
 import Zorich.MathematicalAnalysis2.Chapter10.DescentArcDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.DescentTangentAngle
+import Zorich.MathematicalAnalysis2.Chapter10.DepthFromTangentAngle
