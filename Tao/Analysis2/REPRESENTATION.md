@@ -2110,8 +2110,13 @@ Both component integrands then vanish and both areas equal
 zero. Otherwise B is strictly positive, so the residual bound
 implies |A|² ≤ ‖f‖₂²‖g‖₂². The right side is the square of
 the nonnegative product of the norms, giving Cauchy–Schwarz.
-Expanding the square of a sum now gives the triangle inequality and,
-when the inner product vanishes, the Pythagorean identity.
+For Lemma 5.2.7(c) expand the inner product of f + g with
+itself. The cross terms are conjugates, so their sum is
+2 Re ⟨f,g⟩. Its upper bound 2‖f‖₂‖g‖₂ follows from part (b).
+The resulting bound on the square is (‖f‖₂ + ‖g‖₂)².
+Since this sum is nonnegative, the triangle inequality follows.
+When the inner product vanishes the same expansion gives the
+Pythagorean identity.
 
 ## §5.2 Prescribing norms and comparing metrics
 

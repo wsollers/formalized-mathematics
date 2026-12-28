@@ -41,7 +41,7 @@ theorem exercise_5_2_4 : MetricLaws MeanSquareDistance := by
     fun f g => ?_,fun f g k => ?_⟩
   · rw [p112_l14,p112_l14]
     simp_rw [norm_sub_rev (values f _) (values g _)]
-  · have h := lemma_5_2_7_c (differenceContinuous f g) (differenceContinuous g k)
+  · have h := extendedTriangle (differenceContinuous f g) (differenceContinuous g k)
     rwa [sub_add_sub_cancel] at h
 
 abbrev MeanSquareMetricLaws := exercise_5_2_4

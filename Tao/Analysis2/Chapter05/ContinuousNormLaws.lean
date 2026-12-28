@@ -68,4 +68,32 @@ theorem lemma_5_2_7_b (first : ContinuousPeriodic f) (second : ContinuousPeriodi
 
 abbrev PeriodicCauchySchwarz := @lemma_5_2_7_b
 
+theorem sumPeriodic (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    ContinuousPeriodic (f + g) := (lemma_5_1_5_b first second 0).1
+
+/-- Hermitian symmetry makes the two cross terms twice the real
+part of the inner product. -/
+theorem continuousSumSquare (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    ContinuousPeriodicNorm ⟨f + g, sumPeriodic first second⟩ ^ 2 =
+      ContinuousPeriodicNorm ⟨f, first⟩ ^ 2 + ContinuousPeriodicNorm ⟨g, second⟩ ^ 2 +
+        2 * (ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩).re := by
+  have expansion := congrArg Complex.re
+    (lemma_5_2_5_d (sumPeriodic first second) first second 0).1
+  rw [(p111_l33 (sumPeriodic first second)).2.2, (lemma_5_2_5_c first second first 0).1,
+    (lemma_5_2_5_c first second second 0).1, (p111_l33 first).2.2,
+    (p111_l33 second).2.2, lemma_5_2_5_a first second] at expansion
+  simp only [Complex.add_re, Complex.ofReal_re, Complex.conj_re] at expansion
+  linarith
+
+/-- Lemma 5.2.7(c), PDF 111. Apply Cauchy–Schwarz to the cross
+term as suggested in Exercise 5.2.2. -/
+theorem lemma_5_2_7_c (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    ContinuousPeriodicNorm ⟨f + g, sumPeriodic first second⟩ ≤
+      ContinuousPeriodicNorm ⟨f, first⟩ + ContinuousPeriodicNorm ⟨g, second⟩ := by
+  apply le_of_sq_le_sq _ (add_nonneg (p111_l43 _) (p111_l43 _))
+  rw [continuousSumSquare first second]
+  nlinarith [(Complex.re_le_norm _).trans (lemma_5_2_7_b first second)]
+
+abbrev PeriodicTriangle := @lemma_5_2_7_c
+
 end Tao.Analysis2.Chapter05

@@ -16,9 +16,6 @@ variable {f g h : ℝ → ℂ}
 theorem scalePeriodic (c : ℂ) (hf : ContinuousPeriodic f) :
     ContinuousPeriodic (fun x => c * f x) := (lemma_5_1_5_b hf hf c).2.2.2
 
-theorem sumPeriodic (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
-    ContinuousPeriodic (f+g) := (lemma_5_1_5_b hf hg 0).1
-
 theorem subPeriodic (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ContinuousPeriodic (f-g) := (lemma_5_1_5_b hf hg 0).2.1
 
@@ -58,22 +55,18 @@ theorem extendedCauchySchwarz (first : ContinuousPeriodic f) (second : Continuou
     periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
   exact lemma_5_2_7_b first second
 
-theorem periodicSumSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
-    PeriodicNorm (f+g) ^ 2 =
+theorem periodicSumSquare (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    PeriodicNorm (f + g) ^ 2 =
       PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 + 2 * (PeriodicInner f g).re := by
-  have he := congrArg Complex.re (innerSumRight (sumPeriodic hf hg) hf hg)
-  rw [(extendedNormFormula (sumPeriodic hf hg)).2.2,innerSumLeft hf hg hf,innerSumLeft hf hg hg,
-    (extendedNormFormula hf).2.2,(extendedNormFormula hg).2.2,extendedInnerHermitian hf hg] at he
-  simp only [Complex.add_re,Complex.ofReal_re,Complex.conj_re] at he
-  linarith
+  rw [periodicNormExtension ⟨f + g, sumPeriodic first second⟩, periodicNormExtension ⟨f, first⟩,
+    periodicNormExtension ⟨g, second⟩, periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
+  exact continuousSumSquare first second
 
-theorem lemma_5_2_7_c (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
-    PeriodicNorm (f+g) ≤ PeriodicNorm f + PeriodicNorm g := by
-  apply le_of_sq_le_sq _ (add_nonneg (extendedNormNonneg _) (extendedNormNonneg _))
-  rw [periodicSumSquare hf hg]
-  nlinarith [(Complex.re_le_norm _).trans (extendedCauchySchwarz hf hg)]
-
-abbrev PeriodicTriangle := @lemma_5_2_7_c
+theorem extendedTriangle (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    PeriodicNorm (f + g) ≤ PeriodicNorm f + PeriodicNorm g := by
+  rw [periodicNormExtension ⟨f + g, sumPeriodic first second⟩, periodicNormExtension ⟨f, first⟩,
+    periodicNormExtension ⟨g, second⟩]
+  exact lemma_5_2_7_c first second
 
 theorem lemma_5_2_7_d (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
     (h : PeriodicInner f g = 0) :
@@ -94,7 +87,7 @@ theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
 abbrev PeriodicHomogeneous := @lemma_5_2_7_e
 
 abbrev exercise_5_2_2 := And.intro (@extendedNormDefinite) (And.intro (@extendedCauchySchwarz)
-  (And.intro (@lemma_5_2_7_c) (And.intro (@lemma_5_2_7_d) (@lemma_5_2_7_e))))
+  (And.intro (@extendedTriangle) (And.intro (@lemma_5_2_7_d) (@lemma_5_2_7_e))))
 abbrev VerifyPeriodicNormLaws := exercise_5_2_2
 
 end

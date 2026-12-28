@@ -15,9 +15,9 @@ variable {f g : ℝ → ℂ} {ε : ℝ}
 theorem reversePeriodicTriangle (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     PeriodicNorm f - PeriodicNorm (f-g) ≤ PeriodicNorm g ∧
     PeriodicNorm g ≤ PeriodicNorm f + PeriodicNorm (f-g) := by
-  have hl := lemma_5_2_7_c (subPeriodic hf hg) hg
+  have hl := extendedTriangle (subPeriodic hf hg) hg
   rw [sub_add_cancel] at hl
-  have hr := lemma_5_2_7_c (subPeriodic hg hf) hf
+  have hr := extendedTriangle (subPeriodic hg hf) hf
   rw [sub_add_cancel] at hr
   have he : PeriodicNorm (g-f) = PeriodicNorm (f-g) :=
     exercise_5_2_4.symm (asPeriodic hg) (asPeriodic hf)
