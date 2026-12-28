@@ -16,7 +16,7 @@ theorem p353_l60 :
     not_isMeagre_of_isOpen isOpen_Ioo (nonempty_Ioo.mpr (zero_lt_one : (0:ℝ) < 1))
       (small.mono (Ioo_subset_Icc_self.trans subset_union_right))
   refine ⟨inferInstance,large,.inr (fun small => large (problem_9_3_6_first small)),?_⟩
-  apply nonBairePatch (U := Ioi (1:ℝ)) isOpen_Ioi (nonempty_Ioi _)
+  apply nonBairePatch (U := Ioi (1:ℝ)) isOpen_Ioi nonempty_Ioi
   intro x above
   constructor
   · rintro (rational | inside)
