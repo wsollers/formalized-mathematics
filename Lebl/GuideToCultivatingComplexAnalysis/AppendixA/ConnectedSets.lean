@@ -235,4 +235,44 @@ theorem p241_l38 :
     exact larger.ne' (Nat.eq_one_of_dvd_one divides)
 abbrev UnitIsNeitherPrimeNorComposite := @p241_l38 -- 241:38-39
 
+/-- The count in the footnote on p. 241. The empty space has
+one subset. In a nonempty subspace the two trivial clopen sets
+are distinct, and disconnection gives a further one. -/
+theorem p241_l39 {S : Set X} :
+    (∀ U : Set Empty, U = ∅) ∧
+    (S.Nonempty → (∅ : Set S) ≠ Set.univ ∧
+      IsClopen (∅ : Set S) ∧ IsClopen (Set.univ : Set S)) ∧
+    (DisconnectedNonempty S ↔ S.Nonempty ∧
+      ∃ V : Set S, IsClopen V ∧ V ≠ ∅ ∧ V ≠ Set.univ) := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro U
+    exact Set.eq_empty_of_forall_notMem fun x => Empty.elim x
+  · rintro ⟨x, member⟩
+    refine ⟨?_, ⟨isClosed_empty, isOpen_empty⟩, ⟨isClosed_univ, isOpen_univ⟩⟩
+    intro equal
+    have impossible : (⟨x, member⟩ : S) ∈ (∅ : Set S) := by
+      rw [equal]
+      exact Set.mem_univ _
+    exact impossible
+  · constructor
+    · intro disconnected
+      exact ⟨disconnected.1, (disconnected_iff_exists_nontrivial_clopen S).mp disconnected⟩
+    · intro more
+      exact (disconnected_iff_exists_nontrivial_clopen S).mpr more.2
+abbrev CountClopenSubsets := @p241_l39 -- 241:39-40
+
+/-- In the connected case these two distinct sets exhaust the
+clopen subsets of the subspace. -/
+theorem connected_clopen_pair {S : Set X} (connected : IsConnected S) :
+    (∅ : Set S) ≠ Set.univ ∧ {V : Set S | IsClopen V} = {∅, Set.univ} := by
+  obtain ⟨nonempty, trivial⟩ := (ClopenCharacterization S).mp connected
+  obtain ⟨distinct, empty, full⟩ := (CountClopenSubsets (S := S)).2.1 nonempty
+  refine ⟨distinct, ?_⟩
+  ext V
+  rw [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
+  refine ⟨trivial V, ?_⟩
+  rintro (rfl | rfl)
+  · exact empty
+  · exact full
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
