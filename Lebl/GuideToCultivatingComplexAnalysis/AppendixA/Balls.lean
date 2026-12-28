@@ -687,4 +687,61 @@ theorem exercise_A_2_8_b :
   exact one_ne_zero (Set.mem_singleton_iff.mp extra)
 abbrev StrictBallClosureInclusion := @exercise_A_2_8_b -- 240:40-40
 
+open scoped NNReal in
+/-- Exercise A.2.9 with a nonempty carrier, as required for a
+center in Definition A.1.10. Cap the distance at one. Exercise
+A.1.2 gives the metric laws, and balls of radius at most one
+are unchanged. -/
+theorem exercise_A_2_9_corrected [Nonempty X] :
+    ∃ d : X → X → ℝ, MetricConditions d ∧
+      (∃ x : X, ∃ r : ℝ, ∀ y : X, d x y ≤ r) ∧
+      ∀ S : Set X, IsOpen S ↔ OpenForDistance d S := by
+  let cap (t : ℝ≥0) := min (t : ℝ) 1
+  have nonnegative (t : ℝ≥0) : 0 ≤ cap t := le_min t.property zero_le_one
+  have separates (t : ℝ≥0) : cap t = 0 ↔ t = 0 := by
+    constructor
+    · intro zero
+      by_contra different
+      have positive : 0 < cap t := lt_min (show (0 : ℝ) < t from
+        NNReal.coe_pos.mpr (pos_of_ne_zero different)) zero_lt_one
+      exact positive.ne' zero
+    · rintro rfl
+      exact min_eq_left zero_le_one
+  have subadditive (s t : ℝ≥0) : cap (s + t) ≤ cap s + cap t := by
+    have bound : cap (s + t) ≤ 1 := min_le_right _ _
+    by_cases smallS : (s : ℝ) ≤ 1
+    · by_cases smallT : (t : ℝ) ≤ 1
+      · simp only [cap, NNReal.coe_add, min_eq_left smallS, min_eq_left smallT]
+        exact min_le_left _ _
+      · have full : cap t = 1 := min_eq_right (le_of_not_ge smallT)
+        rw [full]
+        exact bound.trans (le_add_of_nonneg_left (nonnegative s))
+    · have full : cap s = 1 := min_eq_right (le_of_not_ge smallS)
+      rw [full]
+      exact bound.trans (le_add_of_nonneg_right (nonnegative t))
+  refine ⟨fun x y => cap (nndist x y), TransformDistance
+    (fun _ _ h => min_le_min_right _ (NNReal.coe_le_coe.mpr h))
+    nonnegative separates subadditive, ?_, ?_⟩
+  · obtain ⟨center⟩ := ‹Nonempty X›
+    exact ⟨center, 1, fun _ => min_le_right _ _⟩
+  · intro S
+    rw [(OpenAndClosedCriteria S).1]
+    constructor
+    · intro openSet x member
+      obtain ⟨r, positive, inside⟩ := openSet x member
+      refine ⟨min r 1, lt_min positive zero_lt_one, ?_⟩
+      intro y near
+      change min (dist y x) 1 < min r 1 at near
+      have small : dist y x < r := by
+        by_contra fails
+        have large := le_of_not_gt fails
+        exact (not_le_of_gt near) (min_le_min_right _ large)
+      exact inside (Metric.mem_ball.mpr small)
+    · intro openSet x member
+      obtain ⟨r, positive, inside⟩ := openSet x member
+      refine ⟨r, positive, ?_⟩
+      intro y near
+      exact inside y ((min_le_left (dist y x) 1).trans_lt (Metric.mem_ball.mp near))
+abbrev BoundedEquivalentForInhabitedSpace := @exercise_A_2_9_corrected -- 240:41-42
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
