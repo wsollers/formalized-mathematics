@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 89 | 5 | 88 | 182 |
+| Tables 1–11, PDF 353–361 | 91 | 5 | 86 | 182 |
 | Tables 12–21, PDF 362–369 | 95 | 9 | 62 | 166 |
-| Tables 22–30, PDF 370–378 | 64 | 12 | 83 | 159 |
+| Tables 22–30, PDF 370–378 | 71 | 12 | 76 | 159 |
 | Tables 31–42, PDF 379–385 | 87 | 13 | 52 | 152 |
 | Notes 1–43, PDF 386–388 | 41 | 1 | 13 | 55 |
-| Appendix, PDF 349–388, printed 329–368 | 376 | 40 | 298 | 714 |
-| Cumulative | 4636 | 427 | 436 | 5499 |
+| Appendix, PDF 349–388, printed 329–368 | 385 | 40 | 289 | 714 |
+| Cumulative | 4645 | 427 | 427 | 5499 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 38 modules. The introduction, rotated
+The Appendix has 39 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -575,6 +575,15 @@ Hamel basis argument (`p354_l48`), the hemicompactness obstruction
 (`p386_l22`, `p354_l46`) remain open as printed: the indiscrete vector
 topology refutes both. The Hausdorff repairs have separate proofs.
 
+[Pseudocompactness](Appendix/Pseudocompactness.lean) supplies nine
+proofs. In Table 24, compact slices give uniform bounds (`p372_l34`,
+`p372_l36`, `p372_l37`, `p372_l40`), finite changes reduce an arbitrary
+product to countable subproducts (`p373_l24`, `p372_l30`), and alternating
+values separate two zero sets (`p373_l14`). In Table 7 a locally finite
+refinement gives a finite subcover (`p359_l36`). For normal products
+of sequentially compact spaces (`p359_l66`), coordinate specializations
+replace the closed-point assumption unavailable in general normal spaces.
+
 The refutations concern the point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
 two implications from closed-compact cobases, local connectedness of an
@@ -595,7 +604,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,499 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 436 open records, 138 from the chapters and 298 from the Appendix.
+all 427 open records, 138 from the chapters and 289 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

@@ -671,6 +671,16 @@ aliases do not count as extra source items.
   modification itself as a target prevents the proposed counterexample.
   In Note 41 closure by sequences means `FrechetUrysohnSpace`, not
   merely `SequentialSpace`.
+- Table 7 tests countable paracompactness by locally finite open
+  refinements of countable open covers. In the normal product argument,
+  a coordinate is successively specialized into compatible point
+  closures. A subsequential limit preserves all these choices. This
+  permits disjoint closed sets to be selected without assuming T1.
+- In Table 24 the norm of a compact slice bounds its values even on an
+  empty factor. On a pseudocompact k-space the positive parts of the
+  selected slices above successive integer thresholds sum to a finite
+  sum on each compact subset. This argument needs no separation of the
+  other pseudocompact factor, so it also handles the sequential case.
 - The group in Note 34 is a subgroup of a binary product indexed by
   natural-number rows and real columns. Beyond a finite initial segment
   every row has countable support. Its dense subgroup with countable
