@@ -744,6 +744,10 @@ The hint to Exercise 5.2.1 (`exercise_5_2_1_hint`, PDF 112)
 now uses the lower rectangle from Chapter 3. A nonzero periodic
 value gives a positive squared norm in [0,1), including at zero
 where continuity gives a rectangle extending to the right.
+For Lemma 5.2.5(b) (`lemma_5_2_5_b`, PDF 111), uniqueness of
+the two component areas gives a real self inner product equal
+to the integral of the squared modulus. Comparison with zero
+and the hint prove positive definiteness.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

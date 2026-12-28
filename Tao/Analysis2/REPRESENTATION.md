@@ -2017,7 +2017,13 @@ elsewhere. Chapter 3 gives strict positivity of its Darboux area.
 The primitive comparison in `continuousComponentArea` identifies
 that area with `squareIntegral`.
 
-The real and imaginary parts state positivity without
+For Lemma 5.2.5(b), the product of a complex value with its
+conjugate is its squared modulus. Uniqueness in Remark 5.2.4
+identifies the real component of the self inner product with
+`squareIntegral` and the imaginary component with zero. The real
+area dominates the zero area. If it vanishes, the hint gives a
+contradiction for every nonzero function. Conversely the zero
+function integrates to zero. The component formulation avoids
 choosing an order on the complex plane. The squared sine wave
 integrates to one half by cancellation of the second harmonic.
 

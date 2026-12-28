@@ -41,7 +41,7 @@ theorem innerScaleRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) 
   (lemma_5_2_5_d hf hg hg c).2
 
 theorem lemma_5_2_7_a (hf : ContinuousPeriodic f) : PeriodicNorm f = 0 ↔ f = 0 := by
-  have h := (lemma_5_2_5_b hf).2.2
+  have h := (extendedInnerPositive hf).2.2
   rwa [(p111_l33 hf).2.2,Complex.ofReal_eq_zero,sq_eq_zero_iff] at h
 
 abbrev PeriodicNormDefinite := @lemma_5_2_7_a
@@ -70,7 +70,7 @@ theorem exercise_5_2_2_hint (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic
   have hpp : PeriodicInner P P = ↑(B * (B * PeriodicNorm f ^ 2 - ‖A‖ ^ 2)) := by
     rw [innerSumRight hp hu hv,innerScaleRight hp hf,innerScaleRight hp hg,
       hpg,mul_zero,add_zero,hpf,Complex.conj_ofReal,Complex.ofReal_mul]
-  have h₀ := (lemma_5_2_5_b hp).2.1
+  have h₀ := (extendedInnerPositive hp).2.1
   rwa [hpp,Complex.ofReal_re] at h₀
 
 abbrev SchwarzResidualPositivity := @exercise_5_2_2_hint

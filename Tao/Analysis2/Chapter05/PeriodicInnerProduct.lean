@@ -29,16 +29,11 @@ theorem innerSelfIntegral (hf : Continuous f) :
 theorem squareIntegralNonneg (f : ℝ → ℂ) : 0 ≤ squareIntegral f :=
   intervalIntegral.integral_nonneg_of_forall zero_le_one (fun t => sq_nonneg ‖f t‖)
 
-theorem lemma_5_2_5_b (hf : ContinuousPeriodic f) :
+theorem extendedInnerPositive (periodic : ContinuousPeriodic f) :
     (PeriodicInner f f).im = 0 ∧ 0 ≤ (PeriodicInner f f).re ∧
     (PeriodicInner f f = 0 ↔ f = 0) := by
-  rw [innerSelfIntegral hf.2,Complex.ofReal_im,Complex.ofReal_re,Complex.ofReal_eq_zero]
-  refine ⟨rfl,squareIntegralNonneg _,fun h => Classical.byContradiction fun hn => ?_,?_⟩
-  · exact (exercise_5_2_1_hint hf hn).ne' h
-  · rintro rfl
-    simp [squareIntegral]
-
-abbrev PeriodicPositiveDefinite := @lemma_5_2_5_b
+  rw [periodicInnerExtension ⟨f, periodic⟩ ⟨f, periodic⟩]
+  exact lemma_5_2_5_b periodic
 
 theorem lemma_5_2_5_c (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
     (hh : ContinuousPeriodic h) (c : ℂ) :
@@ -68,7 +63,7 @@ theorem lemma_5_2_5_d (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
 abbrev PeriodicAntilinearSecond := @lemma_5_2_5_d
 
 abbrev exercise_5_2_1 := And.intro (@extendedInnerHermitian)
-  (And.intro (@lemma_5_2_5_b) (And.intro (@lemma_5_2_5_c) (@lemma_5_2_5_d)))
+  (And.intro (@extendedInnerPositive) (And.intro (@lemma_5_2_5_c) (@lemma_5_2_5_d)))
 abbrev VerifyPeriodicInnerProduct := exercise_5_2_1
 
 end
