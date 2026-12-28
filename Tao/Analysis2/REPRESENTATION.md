@@ -2121,6 +2121,12 @@ part to vanish. Thus the expansion `continuousSumSquare` from
 the proof of (c) gives the Pythagorean identity directly,
 without an estimate on the cross term.
 
+For Lemma 5.2.7(e), write ‖cf‖₂² as ⟨cf,cf⟩. The second
+argument contributes the conjugate of c and the first contributes
+c itself. Their product is |c|², so the result is |c|²‖f‖₂².
+Both quantities before squaring are nonnegative, giving the
+identity even when c or f is zero.
+
 ## §5.2 Prescribing norms and comparing metrics
 
 For the converse in Exercise 5.2.3 a triangular function of radius

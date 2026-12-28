@@ -13,9 +13,6 @@ open scoped ComplexConjugate
 
 variable {f g h : ℝ → ℂ}
 
-theorem scalePeriodic (c : ℂ) (hf : ContinuousPeriodic f) :
-    ContinuousPeriodic (fun x => c * f x) := (lemma_5_1_5_b hf hf c).2.2.2
-
 theorem subPeriodic (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ContinuousPeriodic (f-g) := (lemma_5_1_5_b hf hg 0).2.1
 
@@ -76,19 +73,14 @@ theorem extendedPythagoras (first : ContinuousPeriodic f) (second : ContinuousPe
   rw [periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩] at orthogonal
   exact lemma_5_2_7_d first second orthogonal
 
-theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
-    PeriodicNorm (fun t => c*f t) = ‖c‖ * PeriodicNorm f := by
-  apply (pow_left_inj₀ (extendedNormNonneg _) (mul_nonneg (norm_nonneg c) (extendedNormNonneg _))
-    (show (2:ℕ) ≠ 0 by decide)).mp
-  apply Complex.ofReal_injective
-  rw [← (extendedNormFormula (scalePeriodic c hf)).2.2,innerScaleRight (scalePeriodic c hf) hf,
-    innerScaleLeft hf hf,(extendedNormFormula hf).2.2,mul_pow,Complex.ofReal_mul,Complex.sq_norm,
-    Complex.normSq_eq_conj_mul_self,mul_assoc]
-
-abbrev PeriodicHomogeneous := @lemma_5_2_7_e
+theorem extendedHomogeneous (periodic : ContinuousPeriodic f) (c : ℂ) :
+    PeriodicNorm (fun x => c * f x) = ‖c‖ * PeriodicNorm f := by
+  rw [periodicNormExtension ⟨fun x => c * f x, scalePeriodic c periodic⟩,
+    periodicNormExtension ⟨f, periodic⟩]
+  exact lemma_5_2_7_e periodic c
 
 abbrev exercise_5_2_2 := And.intro (@extendedNormDefinite) (And.intro (@extendedCauchySchwarz)
-  (And.intro (@extendedTriangle) (And.intro (@extendedPythagoras) (@lemma_5_2_7_e))))
+  (And.intro (@extendedTriangle) (And.intro (@extendedPythagoras) (@extendedHomogeneous))))
 abbrev VerifyPeriodicNormLaws := exercise_5_2_2
 
 end

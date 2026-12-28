@@ -106,4 +106,22 @@ theorem lemma_5_2_7_d (first : ContinuousPeriodic f) (second : ContinuousPeriodi
 
 abbrev PeriodicPythagoras := @lemma_5_2_7_d
 
+theorem scalePeriodic (c : ℂ) (periodic : ContinuousPeriodic f) :
+    ContinuousPeriodic (fun x => c * f x) := (lemma_5_1_5_b periodic periodic c).2.2.2
+
+/-- Lemma 5.2.7(e), PDF 112. Scaling the two arguments produces
+the scalar times its conjugate, hence its squared modulus. -/
+theorem lemma_5_2_7_e (periodic : ContinuousPeriodic f) (c : ℂ) :
+    ContinuousPeriodicNorm ⟨fun x => c * f x, scalePeriodic c periodic⟩ =
+      ‖c‖ * ContinuousPeriodicNorm ⟨f, periodic⟩ := by
+  apply (pow_left_inj₀ (p111_l43 _) (mul_nonneg (norm_nonneg c) (p111_l43 _))
+    (show (2 : ℕ) ≠ 0 by decide)).mp
+  apply Complex.ofReal_injective
+  rw [← (p111_l33 (scalePeriodic c periodic)).2.2,
+    (lemma_5_2_5_d (scalePeriodic c periodic) periodic periodic c).2,
+    (lemma_5_2_5_c periodic periodic periodic c).2, (p111_l33 periodic).2.2,
+    mul_pow, Complex.ofReal_mul, Complex.sq_norm, Complex.normSq_eq_conj_mul_self, mul_assoc]
+
+abbrev PeriodicHomogeneous := @lemma_5_2_7_e
+
 end Tao.Analysis2.Chapter05

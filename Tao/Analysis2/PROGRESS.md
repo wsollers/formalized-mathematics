@@ -799,6 +799,9 @@ Cauchy–Schwarz as suggested in Exercise 5.2.2.
 For Lemma 5.2.7(d) (`lemma_5_2_7_d`, PDF 112), orthogonality
 eliminates the cross term in the same expansion and gives
 Pythagoras’ identity.
+Lemma 5.2.7(e) (`lemma_5_2_7_e`, PDF 112) gives homogeneity
+for all complex scalars by applying the two scalar identities
+of Lemma 5.2.5 and comparing nonnegative roots.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
