@@ -2074,6 +2074,11 @@ Lemma 5.1.5(a) gives an upper bound for continuous periodic
 functions, so `periodicSupIsLeastUpperBound` justifies both
 comparison rules used to compute the norm.
 
+For sin(2πx), Theorem 4.7.2(a) bounds the absolute value by
+one. At x = 1/4 the angle is π/2, so the hint to Exercise 4.7.3
+gives value one. Consequently the range of the modulus has
+greatest member one, equal to its supremum.
+
 The squared sine wave integrates to one half by cancellation
 of the second harmonic.
 

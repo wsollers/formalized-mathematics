@@ -89,4 +89,24 @@ theorem periodicSupBound (periodic : ContinuousPeriodic f) (x : ℝ) :
 theorem periodicSupLe {bound : ℝ} (estimate : ∀ x, ‖f x‖ ≤ bound) : PeriodicSup f ≤ bound :=
   csSup_le (range_nonempty _) (by rintro _ ⟨x, rfl⟩; exact estimate x)
 
+/-- The modulus of the sine wave attains its maximum at a quarter period. -/
+theorem sineWaveMaximum : IsGreatest (range fun x => ‖sineWave 1 x‖) 1 := by
+  constructor
+  · refine ⟨1 / 4, ?_⟩
+    change ‖sineWave 1 (1 / 4)‖ = 1
+    have quarter : angle 1 (1 / 4) = Chapter04.firstSineZero / 2 := by
+      unfold angle
+      ring
+    rw [sineWave, quarter, Chapter04.exercise_4_7_3_hint.1, Complex.ofReal_one, norm_one]
+  · rintro _ ⟨x, rfl⟩
+    change ‖sineWave 1 x‖ ≤ 1
+    rw [sineWave, Complex.norm_real, Real.norm_eq_abs]
+    exact abs_le.mpr (Chapter04.theorem_4_7_2_a _).2.1
+
+theorem p111_l66_sup : PeriodicSup (sineWave 1) = 1 := by
+  have periodic : ContinuousPeriodic (sineWave 1) := by simpa using (p109_l17 1).1
+  exact (periodicSupIsLeastUpperBound periodic).unique sineWaveMaximum.isLUB
+
+abbrev SineWaveSupremum := p111_l66_sup
+
 end Tao.Analysis2.Chapter05

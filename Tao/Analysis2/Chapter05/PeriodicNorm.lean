@@ -33,18 +33,6 @@ theorem extendedNormNonneg (f : ℝ → ℂ) : 0 ≤ PeriodicNorm f := Real.sqrt
 theorem harmonicNorm (n : ℤ) : PeriodicNorm (harmonic n) = 1 :=
   (periodicNormExtension ⟨harmonic n, (p109_l17 n).2.2⟩).trans (continuousHarmonicNorm n)
 
-theorem p111_l66_sup : PeriodicSup (sineWave 1) = 1 := by
-  apply le_antisymm
-  · apply periodicSupLe
-    intro t
-    rw [sineWave,Complex.norm_real,Real.norm_eq_abs]
-    exact abs_le.mpr (theorem_4_7_2_a _).2.1
-  · have h := periodicSupBound (p109_l17 1).1 (1/4)
-    have he : angle 1 (1/4) = firstSineZero / 2 := by unfold angle; ring
-    simpa only [Int.cast_one,sineWave,he,exercise_4_7_3_hint.1,Complex.ofReal_one,norm_one] using h
-
-abbrev SineWaveSupremum := p111_l66_sup
-
 theorem squaredSineWave (x : ℝ) : ‖sineWave 1 x‖^2 = 1/2 - (1/2)*(harmonic 2 x).re := by
   rw [sineWave,Complex.norm_real,Real.norm_eq_abs,sq_abs,harmonic,imaginaryExp,
     ← (theorem_4_7_2_f_parts _).1,
