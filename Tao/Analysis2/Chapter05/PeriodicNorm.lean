@@ -27,9 +27,8 @@ theorem extendedNormFormula (periodic : ContinuousPeriodic f) :
   rw [periodicNormExtension ⟨f, periodic⟩, periodicInnerExtension ⟨f, periodic⟩ ⟨f, periodic⟩]
   exact p111_l33 periodic
 
-theorem p111_l43 (f : ℝ → ℂ) : 0 ≤ PeriodicNorm f := Real.sqrt_nonneg _
-
-abbrev PeriodicNormNonnegative := p111_l43
+/-- Nonnegativity also holds for the extension to arbitrary functions. -/
+theorem extendedNormNonneg (f : ℝ → ℂ) : 0 ≤ PeriodicNorm f := Real.sqrt_nonneg _
 
 theorem harmonicNorm (n : ℤ) : PeriodicNorm (harmonic n) = 1 := by
   have he (x : ℝ) : ‖harmonic n x‖^2 = 1 := by

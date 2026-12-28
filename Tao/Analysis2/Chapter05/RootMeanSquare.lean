@@ -36,4 +36,11 @@ theorem p111_l33 {f : ℝ → ℂ} (periodic : ContinuousPeriodic f) :
 
 abbrev RootMeanSquareFormula := @p111_l33
 
+/-- The root mean square is the nonnegative square root, PDF 111. -/
+theorem p111_l43 (f : ContinuousPeriodicFunction) : 0 ≤ ContinuousPeriodicNorm f := by
+  rw [(p111_l33 f.property).1]
+  exact Real.sqrt_nonneg _
+
+abbrev PeriodicNormNonnegative := p111_l43
+
 end Tao.Analysis2.Chapter05

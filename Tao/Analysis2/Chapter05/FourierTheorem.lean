@@ -69,7 +69,7 @@ abbrev FourierProjectionPythagoras := @p120_l46
 
 theorem p120_l51 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicNorm (f-fourierSum N f) ≤ PeriodicNorm (f-trigSum M c) := by
-  apply le_of_sq_le_sq _ (p111_l43 _)
+  apply le_of_sq_le_sq _ (extendedNormNonneg _)
   rw [p120_l46 hf h c]
   exact le_add_of_nonneg_right (sq_nonneg _)
 

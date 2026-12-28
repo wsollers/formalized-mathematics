@@ -2057,6 +2057,9 @@ The last equality on PDF 111, lines 33–42, uses
 by the squared modulus inside the integral. Positivity from
 Lemma 5.2.5(b) gives the hypothesis of `Real.sq_sqrt`. This
 also gives both squared identities used in later calculations.
+Lines 43–44 name this norm the root mean square. Since the
+square root returns a nonnegative real number, the norm is
+nonnegative for every member of C(ℝ/ℤ; ℂ).
 
 The squared sine wave integrates to one half by cancellation
 of the second harmonic.

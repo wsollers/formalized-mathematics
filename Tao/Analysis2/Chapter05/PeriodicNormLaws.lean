@@ -77,12 +77,12 @@ abbrev SchwarzResidualPositivity := @exercise_5_2_2_hint
 
 theorem lemma_5_2_7_b (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ‖PeriodicInner f g‖ ≤ PeriodicNorm f * PeriodicNorm g := by
-  rcases (p111_l43 g).eq_or_lt with he|h
+  rcases (extendedNormNonneg g).eq_or_lt with he|h
   · obtain rfl := (lemma_5_2_7_a hg).mp he.symm
     rw [← he,mul_zero,periodicInnerBridge hf.2 hg.2]
     simp
   have h₁ := nonneg_of_mul_nonneg_right (exercise_5_2_2_hint hf hg) (pow_pos h 2)
-  apply le_of_sq_le_sq _ (mul_nonneg (p111_l43 _) h.le)
+  apply le_of_sq_le_sq _ (mul_nonneg (extendedNormNonneg _) h.le)
   rw [mul_pow,mul_comm (PeriodicNorm f ^ 2)]
   exact sub_nonneg.mp h₁
 
@@ -99,7 +99,7 @@ theorem periodicSumSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g
 
 theorem lemma_5_2_7_c (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     PeriodicNorm (f+g) ≤ PeriodicNorm f + PeriodicNorm g := by
-  apply le_of_sq_le_sq _ (add_nonneg (p111_l43 _) (p111_l43 _))
+  apply le_of_sq_le_sq _ (add_nonneg (extendedNormNonneg _) (extendedNormNonneg _))
   rw [periodicSumSquare hf hg]
   nlinarith [(Complex.re_le_norm _).trans (lemma_5_2_7_b hf hg)]
 
@@ -114,7 +114,7 @@ abbrev PeriodicPythagoras := @lemma_5_2_7_d
 
 theorem lemma_5_2_7_e (hf : ContinuousPeriodic f) (c : ℂ) :
     PeriodicNorm (fun t => c*f t) = ‖c‖ * PeriodicNorm f := by
-  apply (pow_left_inj₀ (p111_l43 _) (mul_nonneg (norm_nonneg c) (p111_l43 _))
+  apply (pow_left_inj₀ (extendedNormNonneg _) (mul_nonneg (norm_nonneg c) (extendedNormNonneg _))
     (show (2:ℕ) ≠ 0 by decide)).mp
   apply Complex.ofReal_injective
   rw [← (extendedNormFormula (scalePeriodic c hf)).2.2,innerScaleRight (scalePeriodic c hf) hf,

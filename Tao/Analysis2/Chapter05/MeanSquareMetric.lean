@@ -36,8 +36,8 @@ theorem meanSquareZero (f g : PeriodicMap) : MeanSquareDistance f g = 0 ↔ f = 
   exact ⟨fun h => Subtype.ext (Subtype.ext h),fun h => congrArg values h⟩
 
 theorem exercise_5_2_4 : MetricLaws MeanSquareDistance := by
-  refine ⟨fun _ _ => p111_l43 _,fun f => (meanSquareZero _ _).mpr rfl,
-    fun f g h => (p111_l43 _).lt_of_ne (fun he => h ((meanSquareZero _ _).mp he.symm)),
+  refine ⟨fun _ _ => extendedNormNonneg _,fun f => (meanSquareZero _ _).mpr rfl,
+    fun f g h => (extendedNormNonneg _).lt_of_ne (fun he => h ((meanSquareZero _ _).mp he.symm)),
     fun f g => ?_,fun f g k => ?_⟩
   · rw [p112_l14,p112_l14]
     simp_rw [norm_sub_rev (values f _) (values g _)]

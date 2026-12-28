@@ -36,7 +36,7 @@ abbrev FourierNormSqueeze := @p122_l20
 theorem p122_l31 (f : ℝ → ℂ) (N : ℕ) :
     PeriodicNorm (fourierSum N f) = Real.sqrt (coefficientEnergy N f) := by
   rw [← show PeriodicNorm (fourierSum N f)^2 = coefficientEnergy N f from
-    corollary_5_3_6_norm N (FourierTransform f),Real.sqrt_sq (p111_l43 _)]
+    corollary_5_3_6_norm N (FourierTransform f),Real.sqrt_sq (extendedNormNonneg _)]
 
 abbrev PartialFourierNorm := p122_l31
 
@@ -66,8 +66,8 @@ theorem p122_l47_corrected (hf : ContinuousPeriodic f) (hε : 0 < ε) :
   filter_upwards [p122_l20 hf hε] with N hN
   rw [← show PeriodicNorm (fourierSum N f)^2 = coefficientEnergy N f from
     corollary_5_3_6_norm N (FourierTransform f)]
-  exact ⟨pow_le_pow_left₀ (le_max_left ..) (max_le (p111_l43 _) hN.1) 2,
-    pow_le_pow_left₀ (p111_l43 _) hN.2 2⟩
+  exact ⟨pow_le_pow_left₀ (le_max_left ..) (max_le (extendedNormNonneg _) hN.1) 2,
+    pow_le_pow_left₀ (extendedNormNonneg _) hN.2 2⟩
 
 abbrev TruncatedEnergyBounds := @p122_l47_corrected
 
@@ -99,7 +99,7 @@ theorem p122_l59 (hf : ContinuousPeriodic f) :
   have hl : Tendsto (fun t => (max 0 (PeriodicNorm f - t))^2)
       (𝓝[>] (0:ℝ)) (𝓝 (PeriodicNorm f ^ 2)) := by
     have hc : Continuous (fun t => (max 0 (PeriodicNorm f - t))^2) := by fun_prop
-    simpa only [sub_zero,max_eq_right (p111_l43 _)] using
+    simpa only [sub_zero,max_eq_right (extendedNormNonneg _)] using
       (hc.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0:ℝ)))
   have hu : Tendsto (fun t => (PeriodicNorm f + t)^2)
       (𝓝[>] (0:ℝ)) (𝓝 (PeriodicNorm f ^ 2)) := by

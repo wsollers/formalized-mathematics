@@ -765,6 +765,8 @@ The root mean square formula (`p111_l33`, PDF 111) follows
 by identifying the self inner product with the real area of
 the squared modulus. Nonnegativity lets us square the root
 and recover both the area and the self inner product.
+The nonnegativity claim (`p111_l43`, PDF 111) follows directly
+from the root mean square formula on continuous periodic functions.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
