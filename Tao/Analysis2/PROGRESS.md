@@ -740,6 +740,10 @@ Hermitian symmetry in Lemma 5.2.5(a) (`lemma_5_2_5_a`, PDF 111)
 follows directly from Remark 5.2.4. Conjugation preserves the
 real area and negates the imaginary area, and swapping the
 arguments conjugates the integrand.
+The hint to Exercise 5.2.1 (`exercise_5_2_1_hint`, PDF 112)
+now uses the lower rectangle from Chapter 3. A nonzero periodic
+value gives a positive squared norm in [0,1), including at zero
+where continuity gives a rectangle extending to the right.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

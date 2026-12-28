@@ -18,8 +18,6 @@ theorem extendedInnerHermitian (first : ContinuousPeriodic f) (second : Continuo
   rw [periodicInnerExtension ⟨g, second⟩ ⟨f, first⟩, periodicInnerExtension ⟨f, first⟩ ⟨g, second⟩]
   exact lemma_5_2_5_a first second
 
-def squareIntegral (f : ℝ → ℂ) := ∫ t in (0:ℝ)..1, ‖f t‖^2
-
 theorem innerSelfIntegral (hf : Continuous f) :
     PeriodicInner f f = (squareIntegral f : ℂ) := by
   have he (t : ℝ) : f t * conj (f t) = ((‖f t‖^2:ℝ):ℂ) := by
@@ -30,17 +28,6 @@ theorem innerSelfIntegral (hf : Continuous f) :
 
 theorem squareIntegralNonneg (f : ℝ → ℂ) : 0 ≤ squareIntegral f :=
   intervalIntegral.integral_nonneg_of_forall zero_le_one (fun t => sq_nonneg ‖f t‖)
-
-theorem exercise_5_2_1_hint (hf : ContinuousPeriodic f) (hne : f ≠ 0) :
-    0 < squareIntegral f := by
-  obtain ⟨x,hx⟩ := Function.ne_iff.mp hne
-  obtain ⟨y,hy,he⟩ := p109_l09 0 hf.1 x
-  rw [zero_add] at hy
-  have hn : f y ≠ 0 := he ▸ (show f x ≠ 0 from hx)
-  exact intervalIntegral.integral_pos zero_lt_one (hf.2.norm.pow 2).continuousOn
-    (fun t _ => sq_nonneg _) ⟨y,⟨hy.1,hy.2.le⟩,pow_pos (norm_pos_iff.mpr hn) _⟩
-
-abbrev NonzeroPeriodicSquareIntegralPositive := @exercise_5_2_1_hint
 
 theorem lemma_5_2_5_b (hf : ContinuousPeriodic f) :
     (PeriodicInner f f).im = 0 ∧ 0 ≤ (PeriodicInner f f).re ∧

@@ -2008,9 +2008,16 @@ Riemann areas, reversing the order of the arguments conjugates
 their inner product. The same identity transfers to the extended
 integral whenever both functions are continuous and periodic.
 
-Use continuity of the squared modulus near a nonzero value to prove
-strict positivity of the integral, after translation into a fundamental
-interval. The real and imaginary parts state positivity without
+For the hint to Exercise 5.2.1 translate a nonzero value to y in
+[0,1). The squared modulus is continuous, so on a small closed
+interval around y clipped to [0,1] it exceeds half its value at y.
+Even at zero this interval has positive width. The rectangle of
+that height lies below the squared modulus, which is nonnegative
+elsewhere. Chapter 3 gives strict positivity of its Darboux area.
+The primitive comparison in `continuousComponentArea` identifies
+that area with `squareIntegral`.
+
+The real and imaginary parts state positivity without
 choosing an order on the complex plane. The squared sine wave
 integrates to one half by cancellation of the second harmonic.
 

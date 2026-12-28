@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter05.InnerProductArea
+import Tao.Analysis2.Chapter05.PositiveSquare
 import Tao.Analysis2.Chapter04.ExponentialSeries
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
