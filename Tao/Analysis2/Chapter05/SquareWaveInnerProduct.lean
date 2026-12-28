@@ -68,7 +68,7 @@ theorem squareWaveEnergy : PeriodicNorm squareWave ^ 2 = 1/2 := by
       simp [hl t ht]
     · intro t ht
       simp [hr t ht]
-  rw [PeriodicNorm,p111_l20,PeriodicInner,complexIntegralValue h,
+  rw [PeriodicNorm,PeriodicInner,complexIntegralValue h,
     ofReal_re,Real.sq_sqrt (by norm_num)]
 
 theorem waveErrorExpansion (hf : ContinuousPeriodic f) :

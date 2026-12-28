@@ -12,15 +12,19 @@ open Set Chapter04 Tao.Analysis1.Chapter11
 
 variable {f : ℝ → ℂ}
 
-def p111_l20 (f : ℝ → ℂ) := Real.sqrt (PeriodicInner f f).re
+/-- The extended norm used for the discontinuous square wave. -/
+def PeriodicNorm (f : ℝ → ℂ) := Real.sqrt (PeriodicInner f f).re
 
-abbrev PeriodicNorm := p111_l20
+theorem periodicNormExtension (f : ContinuousPeriodicFunction) :
+    PeriodicNorm f.val = ContinuousPeriodicNorm f := by
+  rw [PeriodicNorm, periodicInnerExtension f f]
+  rfl
 
 theorem p111_l33 (hf : ContinuousPeriodic f) :
     PeriodicNorm f = Real.sqrt (∫ t in (0:ℝ)..1, ‖f t‖^2) ∧
     PeriodicNorm f ^ 2 = squareIntegral f ∧
     (PeriodicInner f f) = ((PeriodicNorm f ^ 2 : ℝ) : ℂ) := by
-  rw [PeriodicNorm,p111_l20,innerSelfIntegral hf.2,Complex.ofReal_re,
+  rw [PeriodicNorm,innerSelfIntegral hf.2,Complex.ofReal_re,
     Real.sq_sqrt (squareIntegralNonneg _)]
   exact ⟨rfl,rfl,rfl⟩
 
@@ -87,7 +91,7 @@ theorem sineSquareIntegral : squareIntegral (sineWave 1) = 1/2 := by
 
 theorem p111_l66 : PeriodicNorm (sineWave 1) = 1 / Real.sqrt 2 := by
   have hc : ContinuousPeriodic (sineWave 1) := by simpa using (p109_l17 1).1
-  rw [PeriodicNorm,p111_l20,innerSelfIntegral hc.2,Complex.ofReal_re,sineSquareIntegral,
+  rw [PeriodicNorm,innerSelfIntegral hc.2,Complex.ofReal_re,sineSquareIntegral,
     Real.sqrt_div zero_le_one,Real.sqrt_one]
 
 abbrev SineWaveRootMeanSquare := p111_l66

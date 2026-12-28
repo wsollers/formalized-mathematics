@@ -2024,8 +2024,7 @@ identifies the real component of the self inner product with
 area dominates the zero area. If it vanishes, the hint gives a
 contradiction for every nonzero function. Conversely the zero
 function integrates to zero. The component formulation avoids
-choosing an order on the complex plane. The squared sine wave
-integrates to one half by cancellation of the second harmonic.
+choosing an order on the complex plane.
 
 For Lemma 5.2.5(c) distribute the conjugated factor over the sum
 and integrate each real and imaginary component. Multiplication
@@ -2044,6 +2043,17 @@ identities hold for every complex number, and the vanishing
 condition means equality to the zero function on the whole line.
 The extended integral only enters when transferring the laws for
 later applications.
+
+For the definition of the L² norm on PDF 111,
+`ContinuousPeriodicNorm` applies the real square root to the real
+part of the self inner product. Remark 5.2.4 identifies the
+integral of the conjugate product and Lemma 5.2.5(b) makes this
+integral real and nonnegative. The extension `PeriodicNorm`
+agrees by `periodicNormExtension`. This separate function also
+accepts the discontinuous square wave used on PDF 115.
+
+The squared sine wave integrates to one half by cancellation
+of the second harmonic.
 
 For Schwarz use the residual prescribed in Exercise 5.2.2. It is
 orthogonal to the second function. Simplifying its self inner product
