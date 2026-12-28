@@ -3452,3 +3452,14 @@ terms stay fixed. The linear term adds a t₀ to the horizontal
 translation. With this adjustment the new coordinates at t = 0
 agree with both original coordinates at t₀, and the correspondence
 holds for all remaining points as well.
+
+### §10.6.3 Example 3, PDF 111:13–22
+
+After shifting the initial parameter to zero, the horizontal
+coordinate there is b. Thus the origin condition forces b = 0.
+This argument applies to any nonzero scale with a point at the
+origin. For the descent graph the signed sine identity and the
+range of the tangent angle give φ = 0 at release, so the parameter
+2φ already starts at zero. The ordered pair in `descentCycloid`
+records depth first and horizontal displacement second. The
+preceding record and this one share line 13 at the sentence break.

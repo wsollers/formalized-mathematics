@@ -352,3 +352,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.DescentCoefficientObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.DescentCycloidCoordinates
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidScaleObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidParameterOrigin
+import Zorich.MathematicalAnalysis2.Chapter10.NormalizedDescentCycloid
