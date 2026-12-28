@@ -49,7 +49,7 @@ The scan and its extracts stay outside Git.
 | §10.5.5 Problems and exercises | 103 | 86 |
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 86–87 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 87–89 |
-| §10.6.3 Some examples through the normalized coordinates (10.92) | 106–111 | 89–94 |
+| §10.6.3 Some examples through the cusp at release | 106–111 | 89–94 |
 | §10.6.4 Problem 3(a), cited in Example 1 | 112 | 95 |
 | §10.6.4 Problem 5(a), needed in Example 3 | 112 | 95 |
 

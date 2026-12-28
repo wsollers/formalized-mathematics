@@ -3463,3 +3463,17 @@ range of the tangent angle give φ = 0 at release, so the parameter
 2φ already starts at zero. The ordered pair in `descentCycloid`
 records depth first and horizontal displacement second. The
 preceding record and this one share line 13 at the sentence break.
+
+### §10.6.3 Example 3, PDF 111:23–24
+
+The curve (10.92) is the sum of the center (a,at) of a rolling
+circle and its rotating radius (−a cos t,−a sin t). The descent
+follows a portion of this curve starting at t = 0. The two-sided
+cycloid has zero velocity there and second and third derivatives
+(a,0) and (0,a), giving the ordinary cusp criterion.
+
+The branches at t and −t have equal positive depth and opposite
+horizontal displacements for 0 < t < π. The mean value theorem
+applied to t − sin t bounds the absolute horizontal-to-depth
+secant ratio by |t| near release. The limit gives the vertical
+tangent independently of the vanishing velocity.
