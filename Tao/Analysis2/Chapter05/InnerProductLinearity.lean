@@ -1,6 +1,6 @@
 import Tao.Analysis2.Chapter05.PositiveSquare
 
-/-! Linearity of the periodic inner product, Lemma 5.2.5(c) on PDF 111.
+/-! Linearity of the periodic inner product, Lemma 5.2.5(c–d) on PDF 111.
 Use the real Darboux sum and scalar rules on both components. -/
 
 namespace Tao.Analysis2.Chapter05
@@ -40,5 +40,24 @@ theorem lemma_5_2_5_c (first : ContinuousPeriodic f) (second : ContinuousPeriodi
     exact (remark_5_2_4 first second).scale c
 
 abbrev PeriodicLinearFirst := @lemma_5_2_5_c
+
+open scoped ComplexConjugate
+
+/-- Swap the arguments, apply linearity, and conjugate back. -/
+theorem lemma_5_2_5_d (first : ContinuousPeriodic f) (second : ContinuousPeriodic g)
+    (third : ContinuousPeriodic h) (c : ℂ) :
+    ContinuousPeriodicInner ⟨f, first⟩ ⟨g + h, (lemma_5_1_5_b second third c).1⟩ =
+      ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩ +
+      ContinuousPeriodicInner ⟨f, first⟩ ⟨h, third⟩ ∧
+    ContinuousPeriodicInner ⟨f, first⟩ ⟨fun x => c * g x, (lemma_5_1_5_b second first c).2.2.2⟩ =
+      conj c * ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩ := by
+  constructor
+  · rw [lemma_5_2_5_a (lemma_5_1_5_b second third c).1 first,
+      (lemma_5_2_5_c second third first c).1, map_add,
+      ← lemma_5_2_5_a second first, ← lemma_5_2_5_a third first]
+  · rw [lemma_5_2_5_a (lemma_5_1_5_b second first c).2.2.2 first,
+      (lemma_5_2_5_c second first first c).2, map_mul, ← lemma_5_2_5_a second first]
+
+abbrev PeriodicAntilinearSecond := @lemma_5_2_5_d
 
 end Tao.Analysis2.Chapter05

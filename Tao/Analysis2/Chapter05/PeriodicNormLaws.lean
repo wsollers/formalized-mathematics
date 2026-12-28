@@ -30,7 +30,7 @@ theorem innerSumLeft (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
 theorem innerSumRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
     (hh : ContinuousPeriodic h) :
     PeriodicInner f (g+h) = PeriodicInner f g + PeriodicInner f h :=
-  (lemma_5_2_5_d hf hg hh 0).1
+  (extendedInnerAntilinear hf hg hh 0).1
 
 theorem innerScaleLeft (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (c : ℂ) :
     PeriodicInner (fun t => c * f t) g = c * PeriodicInner f g :=
@@ -38,7 +38,7 @@ theorem innerScaleLeft (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (
 
 theorem innerScaleRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (c : ℂ) :
     PeriodicInner f (fun t => c * g t) = conj c * PeriodicInner f g :=
-  (lemma_5_2_5_d hf hg hg c).2
+  (extendedInnerAntilinear hf hg hg c).2
 
 theorem lemma_5_2_7_a (hf : ContinuousPeriodic f) : PeriodicNorm f = 0 ↔ f = 0 := by
   have h := (extendedInnerPositive hf).2.2

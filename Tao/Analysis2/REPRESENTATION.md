@@ -2033,6 +2033,11 @@ by a complex number a + ib carries components u and v to
 au − bv and av + bu. Apply real scaling and addition to these
 expressions, then use uniqueness of the component areas.
 
+In Lemma 5.2.5(d) swap the arguments by Hermitian symmetry
+before applying (c). Conjugation distributes across the sum
+and across the product. Swapping the arguments back leaves
+the conjugate of the scalar outside the inner product.
+
 For Schwarz use the residual prescribed in Exercise 5.2.2. It is
 orthogonal to the second function. Simplifying its self inner product
 gives the required bound once the zero case has been separated.
