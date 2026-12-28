@@ -497,4 +497,51 @@ theorem proposition_A_2_15 {S : Set ℝ} (nonempty : S.Nonempty) :
     · exact isConnected_singleton
 abbrev ConnectedRealSubsets := @proposition_A_2_15 -- 242:19-47
 
+/-- Example A.2.16. In the discrete metric every point other
+than the center is at distance one. The two open unit balls
+separate the ball of radius two. -/
+theorem example_A_2_16 (unitDistance : ∀ x y : X, x ≠ y → dist x y = 1)
+    (a b : X) (distinct : a ≠ b) (pair : ∀ x : X, x = a ∨ x = b) :
+    Metric.ball a 2 = {a, b} ∧ Metric.ball a 1 = {a} ∧ Metric.ball b 1 = {b} ∧
+      DisconnectedNonempty (Metric.ball a 2) := by
+  have unit (x : X) : Metric.ball x 1 = {x} := by
+    ext y
+    rw [Metric.mem_ball, Set.mem_singleton_iff]
+    constructor
+    · intro near
+      by_contra different
+      rw [unitDistance y x different] at near
+      exact lt_irrefl _ near
+    · rintro rfl
+      rw [dist_self]
+      exact zero_lt_one
+  have entire : Metric.ball a 2 = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro y
+    rw [Metric.mem_ball]
+    by_cases equal : y = a
+    · rw [equal, dist_self]
+      exact zero_lt_two
+    · rw [unitDistance y a equal]
+      exact one_lt_two
+  have twoPoints : (Set.univ : Set X) = {a, b} := by
+    symm
+    apply Set.eq_univ_of_forall
+    intro x
+    rw [Set.mem_insert_iff, Set.mem_singleton_iff]
+    exact pair x
+  refine ⟨entire.trans twoPoints, unit a, unit b, ?_⟩
+  rw [entire]
+  letI : Nonempty X := ⟨a⟩
+  apply SpacePartition.mpr
+  refine ⟨Metric.ball a 1, Metric.ball b 1, (BallMarginAndClosedBall a zero_lt_one).1,
+    (BallMarginAndClosedBall b zero_lt_one).1, ?_, ⟨a, Metric.mem_ball_self zero_lt_one⟩,
+    ⟨b, Metric.mem_ball_self zero_lt_one⟩, ?_⟩
+  · rw [unit a, unit b]
+    apply Set.eq_empty_of_forall_notMem
+    rintro x ⟨first, second⟩
+    exact distinct ((Set.mem_singleton_iff.mp first).symm.trans (Set.mem_singleton_iff.mp second))
+  · rw [unit a, unit b, Set.singleton_union, twoPoints]
+abbrev DiscretePairBall := @example_A_2_16 -- 242:48-50
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

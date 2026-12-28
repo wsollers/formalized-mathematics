@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 112 | 175 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 113 | 174 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1851 | 426 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1852 | 425 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -973,6 +973,11 @@ The contact argument on p. 242 is stated separately in
 `δ`, it gives a common point `w` on the segment satisfying
 `z ≤ w < z + δ`. Proposition A.2.15 uses this result after
 handling equal endpoints directly.
+
+Example A.2.16 uses the discrete distance on a pair of
+distinct points. At radius two the ball is the entire pair.
+At radius one each ball is a singleton. By Proposition A.2.8
+both singletons are open, giving Lebl's disjoint open cover.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
