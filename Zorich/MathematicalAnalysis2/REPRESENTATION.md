@@ -3359,3 +3359,14 @@ travel-time functional, `p110_l10` first removes the constant
 positive scale factor, then uses Problem 5(a). The differential
 equation holds on (0,x₁], with a one-sided derivative at x₁.
 There is no assertion of differentiability at depth zero.
+
+### §10.6.3 Example 3, PDF 110:15–20
+
+The integration constant is the value of the ratio from the
+preceding equation at depth x₁. Its constancy on (0,x₁] follows
+by integrating on [x,x₁] for x > 0. Multiplication by √x gives
+two continuous functions which agree on a dense subset of [0,x₁].
+The resulting identity therefore includes the release point.
+The downward axis is the x-axis, so distinct vertical lines mean
+distinct prescribed values A and B of the horizontal coordinate.
+When c = 0 the slope vanishes, forcing A = B by integration.

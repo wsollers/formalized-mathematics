@@ -340,3 +340,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.SingularEulerEquation
 import Zorich.MathematicalAnalysis2.Chapter10.DescentTestDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.DescentExtremum
 import Zorich.MathematicalAnalysis2.Chapter10.DescentEulerEquation
+import Zorich.MathematicalAnalysis2.Chapter10.DescentFirstIntegral
