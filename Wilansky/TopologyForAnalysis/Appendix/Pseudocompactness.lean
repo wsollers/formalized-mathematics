@@ -11,7 +11,7 @@ open Set Filter Topology TopologicalSpace Chapter04 Chapter06 Chapter07 Chapter1
 variable {X Y I : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 private theorem noEscape (test : ∀ (f : C(X,ℝ)) (x : ℕ → X),
-    (∀ n, (n : ℝ) < f (x n)) → False) : Pseudocompact X := by
+    (∀ n : ℕ, (n : ℝ) < f (x n)) → False) : Pseudocompact X := by
   by_contra failure
   obtain ⟨f,unbounded⟩ := p212_l45 failure
   choose x high using fun n : ℕ => unbounded n
@@ -66,7 +66,7 @@ private theorem compactSliceBound (bounded : Pseudocompact X) (f : C(X × Y,ℝ)
   let slice : C(X × K,ℝ) := ⟨fun p => f (p.1,p.2.val),
     f.continuous.comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))⟩
   obtain ⟨b,upper⟩ := (p372_l34 bounded slice).1
-  exact ⟨b,fun x y hit => upper (mem_range_self (x,⟨y,hit⟩))⟩
+  exact ⟨b,fun x y hit => upper (mem_range_self (f := slice) (x,⟨y,hit⟩))⟩
 
 theorem p372_l36 [SeqCompactSpace Y] (bounded : Pseudocompact X) :
     Pseudocompact (X × Y) := by
