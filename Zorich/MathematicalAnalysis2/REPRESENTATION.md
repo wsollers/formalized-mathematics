@@ -3547,3 +3547,22 @@ less than 2π, while every later competitor has displacement per
 unit scale at least 2π. Thus the largest scale wins the comparison.
 The quantifiers range over all cycloid solutions of (10.92).
 This comparison makes no sufficiency claim for arbitrary tracks.
+
+PDF 111:32–44. Supplied solution of §10.6.4 Problem 1(a).
+Use the segment of §10.4 with real parameter t over either scalar
+field. The partial domains in Definition 1 of §10.5 ensure that the
+Taylor polynomial at x and the function on the segment are defined.
+Continuous differentiability through order n gives continuity of
+the error on the closed segment. Only the open segment needs the
+differential of order n+1 and its bound.
+
+For n = 0 the derivative along the line is f′(x+th) applied to h.
+At the next order differentiate the polynomial as in Theorem 1
+of §10.6. The derivative of the error is the Taylor error for f′
+one order lower, applied to h. The shift of operator spaces
+preserves norms and continuity. Apply the induction hypothesis
+to f′. To estimate its error at t, compare the increments on [0,t]
+with those of the corresponding real power function by §10.4
+Problem 1, using s = tu. Its derivative gives the inductive bound,
+and the initial error vanishes. Finally (10.28) supplies the
+factor ‖h‖. This argument also covers h = 0.

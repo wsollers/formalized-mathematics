@@ -122,6 +122,38 @@ theorem lastSlot {x : X} (n : ℕ) (member : x ∈ (definition_10_5_1 K U f (n +
   exact congrArg (fun B => ((evaluateTuple K (continuousLinearSubspace K X Y) n
     (fun _ => h)).val B).val z) (congrArg (fun F => F.representative x) maps)
 
+-- The same identification preserves the operator norm and continuity.
+-- These are the two hypotheses to transfer in §10.6.4, Problem 1.
+private theorem norm_identify {R S : DifferentialRange.{u} K} (same : R = S) (A : R.carrier) :
+    ‖identify same A‖ = ‖A‖ := by
+  subst S
+  rfl
+
+omit [NormedSpace K X] in
+private theorem continuous_identify {R S : DifferentialRange.{u} K} (same : R = S)
+    (F : X → R.carrier) (V : Set X) (regular : ContinuousOn F V) :
+    ContinuousOn (fun z => identify same (F z)) V := by
+  subst S
+  exact regular
+
+theorem norm_shift (n : ℕ) (x : X) :
+    let D := definition_10_5_1 K U f 1
+    ‖(definition_10_5_1 K D.domain D.representative n).representative x‖ =
+      ‖(definition_10_5_1 K U f (n + 1)).representative x‖ := by
+  obtain ⟨same, maps, _⟩ := shift K U f n
+  dsimp only
+  rw [← maps]
+  exact norm_identify K same _
+
+theorem continuous_shift (n : ℕ) {V : Set X}
+    (regular : ContinuousOn (definition_10_5_1 K U f (n + 1)).representative V) :
+    let D := definition_10_5_1 K U f 1
+    ContinuousOn (definition_10_5_1 K D.domain D.representative n).representative V := by
+  obtain ⟨same, maps, _⟩ := shift K U f n
+  dsimp only
+  rw [← maps]
+  exact continuous_identify K same _ _ regular
+
 end TaylorShift
 end
 end Zorich.MathematicalAnalysis2.Chapter10

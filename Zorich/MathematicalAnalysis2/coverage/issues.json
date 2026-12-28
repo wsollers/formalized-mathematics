@@ -227,6 +227,7 @@
     {"id":"p108_l37","pdf":[108,108],"printed":["91","91"],"lines":[37,37],"reason":"Transition from the Euler–Lagrange equation to individual examples."},
     {"id":"p109_l01","pdf":[109,109],"printed":["92","92"],"lines":[1,2],"reason":"Running head."},
     {"id":"p110_l01","pdf":[110,110],"printed":["93","93"],"lines":[1,2],"reason":"Running head above the displayed time integral."},
-    {"id":"p111_l01","pdf":[111,111],"printed":["94","94"],"lines":[1,2],"reason":"Running head."}
+    {"id":"p111_l01","pdf":[111,111],"printed":["94","94"],"lines":[1,2],"reason":"Running head."},
+    {"id":"p111_l31","pdf":[111,111],"printed":["94","94"],"lines":[31,31],"reason":"Section heading."}
   ]
 }
