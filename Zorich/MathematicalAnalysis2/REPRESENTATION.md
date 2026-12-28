@@ -3318,3 +3318,14 @@ and √(2gx). Thus the primitive of the time density, evaluated
 at the current depth, has derivative one in the interior.
 Continuity up to release and arrival gives the stated total time.
 The integral formula itself holds for every C¹ graph.
+
+PDF 110:5–9. Substitute (x,f(x),f′(x)) into
+L(u¹,u²,u³) = √((1 + (u³)²)/u¹). The result is the integrand
+under the integral sign in (10.85). The factor 1/√(2g) stays
+outside that integral. For g > 0, both multiplication and division
+by this factor preserve order, so a local extremum on the chosen
+class of tracks is unchanged by this normalization.
+
+The expression has a singularity at depth zero. The integral
+identity uses the convergence in (10.85). It does not assert
+regularity of L at the release point.

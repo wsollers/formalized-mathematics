@@ -328,3 +328,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.FrictionlessDescent
 import Zorich.MathematicalAnalysis2.Chapter10.DescentArcElement
 import Zorich.MathematicalAnalysis2.Chapter10.DescentTimeIntegral
 import Zorich.MathematicalAnalysis2.Chapter10.ElapsedDescentTime
+import Zorich.MathematicalAnalysis2.Chapter10.DescentLagrangian
