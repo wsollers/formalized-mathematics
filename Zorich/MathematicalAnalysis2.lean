@@ -356,3 +356,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.NormalizedDescentCycloid
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidSecants
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidCusp
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidEndpoint
+import Zorich.MathematicalAnalysis2.Chapter10.CycloidScales

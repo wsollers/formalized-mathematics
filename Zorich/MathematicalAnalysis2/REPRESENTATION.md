@@ -3487,3 +3487,17 @@ x₁(t − sin t) = B(1 − cos t). Substitution proves the converse.
 For an extremal represented by (10.92), the inverse arc parameter
 at the total length recovers x₁ and the endpoint condition gives B.
 The record shares line 24 with the preceding sentence on the cusp.
+
+### §10.6.3 Example 3, PDF 111:26–27
+
+The unit cycloid at t = 3π reaches (2,3π). To formalize the
+sketch, intersect the first arch with the ray through this point.
+The signed function 2(t − sin t) − 3π(1 − cos t) changes sign
+between π and 2π. At the intervening crossing the depth is
+strictly between zero and two. Scaling by 2/(1 − cos t) therefore
+gives a distinct cycloid with the required endpoint.
+
+This proves nonuniqueness in the parametric family (10.92).
+Both parameter intervals extend beyond the first depth maximum.
+No assertion of multiple minimizing graphs follows from the
+endpoint calculation.
