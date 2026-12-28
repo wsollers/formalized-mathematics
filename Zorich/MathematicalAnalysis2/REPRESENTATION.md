@@ -3298,3 +3298,23 @@ length √(1 + f′(x)²) |dx|. In the direction of increasing depth,
 dx ≥ 0, so this is the differential of accumulated arc length
 in (10.84). This orientation follows from the downward coordinate
 and the parametrization from 0 to x₁ on PDF 109:33–39.
+
+PDF 109:49–110:4. The scan shows (10.85) at the top of printed
+page 93 between the running head and the continuation on line 3.
+The OCR omits this display. Its factor 1/√(2g) comes from
+dividing the arc differential in (10.84) by the speed in (10.83).
+
+The integral on each initial segment converges because the
+graph speed is continuous and the weight x^(−1/2) is integrable.
+All pointwise divisions used in the integral comparison take
+place in the open interval. No value at release is needed.
+
+As a further check, parameterize a frictionless motion by time.
+The depth runs strictly increasingly from zero to the prescribed
+final value, expressing one forward traversal. The chain rule
+along y = f(x) gives the velocity components. The norm of that
+velocity equals both the arc speed times the rate of descent
+and √(2gx). Thus the primitive of the time density, evaluated
+at the current depth, has derivative one in the interior.
+Continuity up to release and arrival gives the stated total time.
+The integral formula itself holds for every C¹ graph.

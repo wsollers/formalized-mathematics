@@ -326,3 +326,5 @@ import Zorich.MathematicalAnalysis2.Chapter10.StraightExtremal
 import Zorich.MathematicalAnalysis2.Chapter10.ShortestGraph
 import Zorich.MathematicalAnalysis2.Chapter10.FrictionlessDescent
 import Zorich.MathematicalAnalysis2.Chapter10.DescentArcElement
+import Zorich.MathematicalAnalysis2.Chapter10.DescentTimeIntegral
+import Zorich.MathematicalAnalysis2.Chapter10.ElapsedDescentTime
