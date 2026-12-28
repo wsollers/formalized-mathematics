@@ -3,7 +3,8 @@
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2 and §10.6.3 through the descent Lagrangian
 (printed pp. 1–93, PDF 18:1–110:9). The next passage begins at PDF 110:10.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
-(printed p. 95, PDF 112:29–34).
+(printed p. 95, PDF 112:29–34), and Problem 5(a), needed in Example 3
+(printed p. 95, PDF 112:43–46).
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -57,7 +58,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples through the descent Lagrangian | 106–110 | 25 | 1 | 5 | 31 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–110, 112 | 900 | 25 | 50 | 975 |
+| §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
+| Cumulative | 18–110, 112 | 901 | 25 | 50 | 976 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1298,6 +1300,16 @@ checks it along a frictionless descent.
 [DescentLagrangian](Chapter10/DescentLagrangian.lean) identifies
 the integrand of §10.6.3, Example 3 (`p110_l05`), and verifies
 that extracting the constant in (10.85) preserves local extrema.
+
+§10.6.4 Problem 5(a) (`exercise_10_6_5_a`) justifies the singular
+Euler–Lagrange step of Example 3. `ReleaseSingularity.lean` proves
+the failure of continuity. `WeightedDescentIntegral.lean` and
+`WeightedFirstVariation.lean` derive the first variation.
+`ReleaseBoundary.lean` and `WeightedSlopeDerivative.lean` control
+the endpoint and the singular derivative. `DescentVariationByParts.lean`,
+`DescentVariations.lean` and `SingularEulerEquation.lean` rederive
+(10.79) and (10.80). `DescentTestDerivative.lean` and
+`DescentExtremum.lean` also give (10.80) at C¹ extrema.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

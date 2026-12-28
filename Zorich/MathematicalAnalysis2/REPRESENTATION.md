@@ -3329,3 +3329,23 @@ class of tracks is unchanged by this normalization.
 The expression has a singularity at depth zero. The integral
 identity uses the convergence in (10.85). It does not assert
 regularity of L at the release point.
+
+### §10.6.4 Problem 5(a), PDF 112:43–46
+
+The weight 1/√x defines a bounded integral operator on continuous
+functions. Its value at zero has no effect on the integral. Applying
+the chain rule to the smooth graph speed followed by this operator
+gives (10.78). For a C² curve write q for the velocity partial of
+graph length and p = q/√x. At positive depths p′ = r/(x√x), where
+r = xq′ − q/2 is continuous up to zero. A variation h vanishing at
+zero factors as xH with H continuous by the definition of h′(0).
+Thus ph tends to zero and p′h is integrable. Integrating the product
+derivative gives (10.79). Testing with x²g reduces (10.80) to
+Problem 3(a) for the continuous coefficient √x r. The equation is
+pointwise on (0,b], with the derivative taken from within at b.
+
+For an extremal with only C¹ regularity at release, take h′ equal
+to √x (q − c√x) with c chosen to make its integral zero. Stationarity
+gives zero for the integral of (q − c√x)². This supplies the same
+equation at positive depths without requiring a bounded second
+derivative at release.

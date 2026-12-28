@@ -51,6 +51,7 @@ The scan and its extracts stay outside Git.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 87–89 |
 | §10.6.3 Some examples through the descent Lagrangian | 106–110 | 89–93 |
 | §10.6.4 Problem 3(a), cited in Example 1 | 112 | 95 |
+| §10.6.4 Problem 5(a), needed in Example 3 | 112 | 95 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
