@@ -77,4 +77,32 @@ theorem disconnected_iff_exists_nontrivial_clopen (S : Set X) :
     intro connected
     exact ((ClopenCharacterization S).mp connected).2 V clopen |>.elim nonempty proper
 
+/-- Page 241, before Proposition A.2.13. For a cover of the whole space,
+nonempty traces are just nonempty sets, and an empty common
+trace means that the two open sets are disjoint. -/
+theorem p241_l18 [Nonempty X] :
+    DisconnectedNonempty (Set.univ : Set X) ↔
+      ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ U ∩ V = ∅ ∧
+        U.Nonempty ∧ V.Nonempty ∧ Set.univ = U ∪ V := by
+  constructor
+  · rintro ⟨nonempty, disconnected⟩
+    by_contra noPartition
+    apply disconnected
+    refine ⟨nonempty, ?_⟩
+    rintro U V openU openV cover ⟨x, _, inU⟩ ⟨y, _, inV⟩
+    by_contra noOverlap
+    have disjoint : U ∩ V = ∅ := by
+      apply Set.eq_empty_of_forall_notMem
+      intro z both
+      exact noOverlap ⟨z, Set.mem_univ _, both⟩
+    exact noPartition ⟨U, V, openU, openV, disjoint, ⟨x, inU⟩, ⟨y, inV⟩,
+      Set.Subset.antisymm cover (Set.subset_univ _)⟩
+  · rintro ⟨U, V, openU, openV, disjoint, ⟨x, inU⟩, ⟨y, inV⟩, cover⟩
+    refine ⟨Set.univ_nonempty, ?_⟩
+    intro connected
+    obtain ⟨z, _, both⟩ := connected.2 U V openU openV cover.subset
+      ⟨x, Set.mem_univ _, inU⟩ ⟨y, Set.mem_univ _, inV⟩
+    exact Set.nonempty_iff_ne_empty.mp ⟨z, both⟩ disjoint
+abbrev SpacePartition := @p241_l18 -- 241:18-21
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
