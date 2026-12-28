@@ -3566,3 +3566,10 @@ with those of the corresponding real power function by §10.4
 Problem 1, using s = tu. Its derivative gives the inductive bound,
 and the initial error vanishes. Finally (10.28) supplies the
 factor ‖h‖. This argument also covers h = 0.
+
+PDF 111:45–47. Supplied solution of §10.6.4 Problem 1(b).
+By part (a) the Taylor error is continuous at both endpoints.
+Its derivative norm in the interior is bounded by the derivative
+of s ↦ M ‖h‖ⁿ⁺¹ sⁿ⁺¹ / (n+1)!. Apply the comparison from
+§10.4 Problem 1 on the full unit interval. The comparison
+function vanishes at zero and takes the stated bound at one.

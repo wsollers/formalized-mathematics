@@ -169,5 +169,23 @@ theorem exercise_10_6_1_a (n : ℕ) (domain : IsOpen U)
 
 abbrev TaylorErrorDerivativeBound := @exercise_10_6_1_a
 
+-- PDF 111:45–47. Supplied solution to §10.6.4 Problem 1(b).
+-- At t = 1, the power comparison applies on the entire segment.
+theorem exercise_10_6_1_b (n : ℕ) (domain : IsOpen U)
+    (smooth : continuousOrder K U f n)
+    (contained : ∀ t ∈ Icc (0 : ℝ) 1, segmentPoint K x h t ∈ U)
+    (top : ∀ t ∈ Ioo (0 : ℝ) 1,
+      segmentPoint K x h t ∈ (definition_10_5_1 K U f (n + 1)).domain)
+    (bound : ∀ t ∈ Ioo (0 : ℝ) 1,
+      ‖(definition_10_5_1 K U f (n + 1)).representative (segmentPoint K x h t)‖ ≤ M) :
+    let g := segmentTaylorError K U f x h n
+    ‖g 1 - g 0‖ ≤ M / (n + 1).factorial * ‖h‖ ^ (n + 1) := by
+  letI := NormedSpace.restrictScalars ℝ K Y
+  obtain ⟨regular, estimate⟩ := exercise_10_6_1_a n domain smooth contained top bound
+  have endpoint := segmentPowerComparison regular estimate zero_lt_one le_rfl
+  simpa only [RCLike.ofReal_one, one_smul] using endpoint
+
+abbrev TaylorErrorIncrementBound := @exercise_10_6_1_b
+
 end
 end Zorich.MathematicalAnalysis2.Chapter10
