@@ -14,15 +14,27 @@ open Set Topology TopologicalSpace Cardinal Chapter06 Chapter08 Chapter12 Chapte
 open scoped Cardinal
 
 -- A branch is the set of codes of its successive initial segments, including their lengths.
-private theorem separatedBranches :
+open Filter in
+theorem separatedBranches :
     ∃ branches : Set ℕ → Set ℕ, (∀ a, (branches a).Infinite) ∧
-      Pairwise (fun a b => (branches a ∩ branches b).Finite) := by
+      Pairwise (fun a b => (branches a ∩ branches b).Finite) ∧
+      ∃ read : ℕ → Finset ℕ, ∀ a k, ∀ᶠ n in Filter.atTop, n ∈ branches a → (k ∈ read n ↔ k ∈ a) := by
   classical
   obtain ⟨code,unique⟩ := Countable.exists_injective_nat (ℕ × Finset ℕ)
   let part := fun (a : Set ℕ) (n : ℕ) => (Finset.range n).filter (· ∈ a)
   let label := fun a n => code (n,part a n)
   refine ⟨fun a => range (label a),fun a => infinite_range_of_injective
-    (fun _ _ same => congrArg Prod.fst (unique same)),?_⟩
+    (fun _ _ same => congrArg Prod.fst (unique same)),?_,fun n => (Function.invFun code n).2,?_⟩
+  swap
+  · intro a k
+    have avoids := ((finite_Iic k).image (label a)).eventually_cofinite_notMem
+    rw [Nat.cofinite_eq_atTop] at avoids
+    filter_upwards [avoids] with n outside
+    rintro ⟨m,rfl⟩
+    have later : k < m := lt_of_not_ge fun early => outside ⟨m,early,rfl⟩
+    rw [show Function.invFun code (label a m) = (m,part a m) from
+      Function.leftInverse_invFun unique _]
+    simp [part,later]
   intro a b different
   obtain ⟨k,disagree⟩ : ∃ k, ¬ (k ∈ a ↔ k ∈ b) := by
     by_contra! same
@@ -39,7 +51,7 @@ private theorem separatedBranches :
 
 theorem p379_l115 : ¬ SeparableSpace naturalBoundary := by
   intro separable
-  obtain ⟨branches,many,finite⟩ := separatedBranches
+  obtain ⟨branches,many,finite,_⟩ := separatedBranches
   have few : Countable (Set ℕ) := Pairwise.countable_of_isOpen_disjoint
     (s := fun a => tracePatch (branches a)) (fun _ _ ne => thinTrace (finite ne))
     (fun _ => openTracePatch _) (fun a => nonemptyTracePatch (many a))

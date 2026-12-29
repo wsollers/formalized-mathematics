@@ -3,6 +3,7 @@ import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Chapter08.SphereExamples
 import Wilansky.TopologyForAnalysis.Chapter14.ClopenOrder
 import Wilansky.TopologyForAnalysis.Chapter14.OrdinalExamples
+import Wilansky.TopologyForAnalysis.Chapter14.PlankEdges
 import Wilansky.TopologyForAnalysis.Chapter05.SmallSpaces
 
 noncomputable section
@@ -13,6 +14,12 @@ local notation "W₊" => ClosedOrdinalInterval
 local instance : LocallyCompactSpace W := p339_l50.1
 local instance : CompactSpace W₊ := p339_l36.1
 local instance : Nonempty W := ⟨ordinalZero⟩
+
+theorem p359_l96 : (∃! u : UniformSpace Plank,
+    u.toTopologicalSpace = (inferInstance : TopologicalSpace Plank)) ∧
+    ¬ CountablyCompactSpace Plank :=
+  ⟨problem_14_6_102,p342_l36⟩
+abbrev UniqueCompatibleUniformityWithoutCountableCompactness := p359_l96
 
 theorem p372_l76 : T35Space (W × ℝ) ∧ ¬ Realcompact (W × ℝ) ∧
     ¬ Chapter04.Pseudocompact (W × ℝ) := by

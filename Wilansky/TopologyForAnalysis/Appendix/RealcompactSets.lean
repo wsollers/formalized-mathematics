@@ -198,7 +198,7 @@ theorem p374_l42 [T35Space X] {R K : Set X} (real : Realcompact R) (compact : Is
   exact outside ⟨x.val,equal⟩
 abbrev RealcompactUnionWithCompact := @p374_l42
 
-private theorem realcompactOfInjection [T35Space X] [T35Space Y] (f : C(X,Y))
+theorem realcompactOfInjection [T35Space X] [T35Space Y] (f : C(X,Y))
     (injective : Function.Injective f)
     (hereditary : ∀ S : Set Y, Realcompact S) : Realcompact X := by
   have real : Realcompact Y := lemma_8_6_3 (hereditary univ)

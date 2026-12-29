@@ -380,7 +380,9 @@ import Wilansky.TopologyForAnalysis.Chapter14.Sequences
 import Wilansky.TopologyForAnalysis.Chapter14.SetArrows
 import Wilansky.TopologyForAnalysis.Chapter14.UniversalProducts
 import Wilansky.TopologyForAnalysis.Chapter14.ZeroSetSeparation
+import Wilansky.TopologyForAnalysis.Appendix.AlmostDisjoint
 import Wilansky.TopologyForAnalysis.Appendix.BaireProducts
+import Wilansky.TopologyForAnalysis.Appendix.BranchSpaces
 import Wilansky.TopologyForAnalysis.Appendix.CategoryTests
 import Wilansky.TopologyForAnalysis.Appendix.ClopenExtensions
 import Wilansky.TopologyForAnalysis.Appendix.ClopenNeighborhoods

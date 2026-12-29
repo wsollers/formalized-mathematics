@@ -634,6 +634,20 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- In Tables 7, 24, 26 and 38, `Psi s` has isolated natural-number
+  nodes and one tip for each member of an almost-disjoint family.
+  A neighborhood at a tip contains the tail of its branch. The binary
+  branches used in Table 31 admit continuous digit readings, which give
+  the realcompact example in Table 38. Extending the family by Zorn's
+  lemma gives the pseudocompact example instead: arbitrary new branches
+  need not admit those digit readings. The nodes in `p374_l80` are not
+  closed, so this argument does not settle `p374_l83`.
+- The ordinary deleted plank suffices for `p359_l96`, but its short
+  edge is not C*-embedded (Problem 14.6.3). For `p372_l70`, replace
+  the first factor by βℕ and retain only the original naturals over
+  the ordinal endpoint. The lower rows are dense and countably compact.
+  An extension on βℕ pulls back by the first projection; no extension
+  of an unbounded test is asserted.
 - Table 26 (printed p. 354, PDF 374) uses the Tychonoff setting of
   §8.6. In the paracompact entry, regularity is part of paracompactness
   and closed points give Hausdorff separation. In the inverse-image

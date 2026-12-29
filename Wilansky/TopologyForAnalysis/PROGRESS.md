@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 118 | 5 | 61 | 184 |
+| Tables 1–11, PDF 353–361 | 120 | 5 | 59 | 184 |
 | Tables 12–21, PDF 362–369 | 120 | 9 | 40 | 169 |
-| Tables 22–30, PDF 370–378 | 101 | 12 | 49 | 162 |
-| Tables 31–42, PDF 379–385 | 119 | 13 | 25 | 157 |
+| Tables 22–30, PDF 370–378 | 104 | 12 | 46 | 162 |
+| Tables 31–42, PDF 379–385 | 122 | 13 | 22 | 157 |
 | Notes 1–43, PDF 386–388 | 45 | 1 | 11 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 503 | 40 | 186 | 729 |
-| Cumulative | 4763 | 427 | 324 | 5514 |
+| Appendix, PDF 349–388, printed 329–368 | 511 | 40 | 178 | 729 |
+| Cumulative | 4771 | 427 | 316 | 5514 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 50 modules. The introduction, rotated
+The Appendix has 52 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -557,7 +557,24 @@ The remaining 641 table assertions and 53 independent note items,
 plus 22 separate refutations and 13 corrections, give 729 records.
 Introductory illustrations reuse the corresponding entries.
 
-Table 26 (printed p. 354, PDF 374) has twelve new supplied proofs,
+Eight further counterexamples are implemented pending the full Lean build.
+The [branch topology](Appendix/BranchSpaces.lean) gives two distinct
+[almost-disjoint examples](Appendix/AlmostDisjoint.lean). The maximal
+family is first countable and pseudocompact but not countably compact
+(Table 7, `p359_l81`). Its tips form a nonpseudocompact zero set
+(Table 24, `p372_l97`), and the tips and nodes are discrete realcompact
+pieces with nonrealcompact union (Table 26, `p374_l80`). Before maximal
+extension, the binary tree gives a nonnormal hereditarily realcompact
+space with a countable closed paracompact cover and all closed sets Gδ
+(Table 38, `p383_l53`, `p383_l57`, `p383_l79`).
+
+For Table 7, `p359_l96` [pairs the two existing plank results](Appendix/OrdinalExamples.lean)
+on uniqueness of the compatible uniformity and failure of countable
+compactness. The [modified plank](Appendix/CountabilityTransfers.lean)
+in Table 24 (`p372_l70`) instead has a closed C*-embedded copy of the
+naturals in a pseudocompact space.
+
+Table 26 (printed p. 354, PDF 374) also has twelve supplied proofs,
 counted here as implementations pending the full Lean build.
 [Realcompact subspaces](Appendix/RealcompactSets.lean) treats Baire
 and cozero sets (`p374_l11`, `p374_l61`), inverse images (`p374_l66`),
@@ -569,7 +586,8 @@ metrizable and complete Hausdorff uniform spaces (`p374_l39`, `p374_l21`,
 `p374_l35`, `p374_l52`). [Ordinal witnesses](Appendix/RealcompactOrdinals.lean)
 give a normal quotient (`p374_l78`) and a strict simple extension
 (`p374_l89`) that lose realcompactness. The bornological implication,
-the NS example and the two remaining union examples are still open.
+the NS example and the union of two **closed** realcompact subspaces
+are still open.
 
 [Metric covers](Appendix/MetricCovers.lean) supplies the Table 21
 proofs for perfect images and continuous closed open images (`p369_l22`,
@@ -764,7 +782,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,514 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 324 open records, 138 from the chapters and 186 from the Appendix.
+all 316 open records, 138 from the chapters and 178 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

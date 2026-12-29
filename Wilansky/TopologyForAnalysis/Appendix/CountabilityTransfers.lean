@@ -1,9 +1,11 @@
 import Wilansky.TopologyForAnalysis.Appendix.TopologyChanges
 import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
+import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Chapter07.SequentialProducts
 import Wilansky.TopologyForAnalysis.Chapter08.Extensions
 import Wilansky.TopologyForAnalysis.Chapter12.QuotientGroups
 import Wilansky.TopologyForAnalysis.Chapter12.VectorSpaces
+import Wilansky.TopologyForAnalysis.Chapter14.OrdinalIntervals
 import Mathlib.Data.Set.Pairwise.Lattice
 import Mathlib.Order.Zorn
 
@@ -68,6 +70,64 @@ theorem p372_l72 : Pseudocompact (Beta ℕ) ∧ IsOpen (range (eta (X := ℕ))) 
   refine ⟨p372_l08.1,?_,p372_l08.2.2⟩
   exact (etaOpen (X := ℕ)).isOpen_range
 abbrev OpenNaturalCopyNotPseudocompact := p372_l72
+
+section
+open OnePoint Chapter14
+local notation "W" => CountableOrdinals
+local instance : LocallyCompactSpace W := p339_l50.1
+local instance : NoncompactSpace W := not_compactSpace_iff.mp p339_l50.2.2
+
+-- Retain only the natural numbers in the last row of βℕ × W⁺.
+def trimmedPlank : Set (Beta ℕ × OnePoint W) :=
+  {p | p.2 = ∞ → p.1 ∈ range (eta (X := ℕ))}
+
+private theorem trimmedBounded : Pseudocompact trimmedPlank := by
+  let e := Prod.map (id : Beta ℕ → Beta ℕ) ((↑) : W → OnePoint W)
+  have inside : range e ⊆ trimmedPlank := by
+    rintro _ ⟨p,rfl⟩ equal
+    exact (OnePoint.coe_ne_infty p.2 equal).elim
+  have dense := liftDense inside (show DenseRange e from denseRange_id.prodMap OnePoint.denseRange_coe)
+  have regular : Continuous (liftTo inside) :=
+    (show Continuous e from continuous_id.prodMap OnePoint.continuous_coe).subtype_mk _
+  haveI := problem_14_5_11_a
+  haveI : CountablyCompactSpace (Beta ℕ × W) := p359_l13
+  intro f
+  obtain ⟨⟨b,upper⟩,⟨a,lower⟩⟩ := problem_7_1_114 (X := Beta ℕ × W) (f.comp ⟨_,regular⟩)
+  have bounds (p : trimmedPlank) : f p ∈ Icc a b := by
+    apply closure_minimal _ (isClosed_Icc.preimage f.continuous) (dense p)
+    rintro _ ⟨q,rfl⟩
+    exact ⟨lower (mem_range_self q),upper (mem_range_self q)⟩
+  exact ⟨⟨b,by rintro _ ⟨p,rfl⟩; exact (bounds p).2⟩,
+    ⟨a,by rintro _ ⟨p,rfl⟩; exact (bounds p).1⟩⟩
+
+theorem p372_l70 : T35Space trimmedPlank ∧ Pseudocompact trimmedPlank ∧
+    ∃ S : Set trimmedPlank, IsClosed S ∧ CStarEmbedded (Subtype.val : S → trimmedPlank) ∧
+      ¬ Pseudocompact S := by
+  let S := {p : trimmedPlank | p.val.2 = ∞}
+  let row (n : ℕ) : S := ⟨⟨(eta n,∞),fun _ => mem_range_self n⟩,rfl⟩
+  let proj : S → ↥(range (eta (X := ℕ))) := fun p => ⟨p.val.val.1,p.val.property p.property⟩
+  have regular : Continuous proj :=
+    (continuous_fst.comp (continuous_subtype_val.comp continuous_subtype_val)).subtype_mk _
+  have onto : Function.Surjective proj := by
+    rintro ⟨_,⟨n,rfl⟩⟩
+    exact ⟨row n,rfl⟩
+  have closed : IsClosed S :=
+    (isClosed_singleton (x := (∞ : OnePoint W))).preimage
+      (show Continuous (fun p : trimmedPlank => p.val.2) from continuous_subtype_val.snd)
+  refine ⟨inferInstance,trimmedBounded,S,closed,?_,
+    fun bounded => p372_l08.2.2 (problem_4_2_104 bounded regular onto)⟩
+  intro f bounded
+  let g : C(ℕ,ℝ) := ⟨f ∘ row,continuous_of_discreteTopology⟩
+  have sub : range g ⊆ range f := range_comp_subset_range row f
+  obtain ⟨G,agrees⟩ := example_8_5_2_b g ⟨bounded.1.mono sub,bounded.2.mono sub⟩
+  refine ⟨⟨fun p => G p.val.1,G.continuous.comp (continuous_fst.comp continuous_subtype_val)⟩,?_⟩
+  funext p
+  obtain ⟨n,same⟩ := p.val.property p.property
+  have eq : row n = p := Subtype.ext (Subtype.ext (Prod.ext same (Eq.symm p.property)))
+  rw [← eq]
+  exact congrFun agrees n
+abbrev ClosedBoundedRealExtensionSubspaceNeedNotBePseudocompact := p372_l70
+end
 
 theorem p379_l13 [PseudoMetrizableSpace X]
     (chainCondition : ∀ (S : Set X) (U : X → Set X), S.PairwiseDisjoint U →
