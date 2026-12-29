@@ -167,4 +167,15 @@ theorem lemma_5_2_7_a (periodic : ContinuousPeriodic f) :
 
 abbrev PeriodicNormDefinite := @lemma_5_2_7_a
 
+/-- Exercise 5.2.3, PDF 112. The lower bound is strict for nonzero functions. -/
+theorem exercise_5_2_3_bound (periodic : ContinuousPeriodic f) (nonzero : f ≠ 0) :
+    0 < ContinuousPeriodicNorm ⟨f, periodic⟩ ∧
+    ContinuousPeriodicNorm ⟨f, periodic⟩ ≤ PeriodicSup f := by
+  obtain ⟨nonnegative, upper⟩ := p111_l70 periodic
+  refine ⟨nonnegative.lt_of_ne ?_, upper⟩
+  intro vanishing
+  exact nonzero ((lemma_5_2_7_a periodic).mp vanishing.symm)
+
+abbrev PositiveRootMeanSquareBound := @exercise_5_2_3_bound
+
 end Tao.Analysis2.Chapter05

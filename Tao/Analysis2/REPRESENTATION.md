@@ -2141,6 +2141,9 @@ identity that motivates the terminology.
 
 ## §5.2 Prescribing norms and comparing metrics
 
+Exercise 5.2.3 takes the root mean square on the continuous
+periodic subspace itself. A zero value would force the underlying
+function to vanish identically by Lemma 5.2.7(a).
 For the converse in Exercise 5.2.3 a triangular function of radius
 r has integral r and peak one. Integrate the four affine pieces and
 use the matching endpoints to extend periodically. Apply the square

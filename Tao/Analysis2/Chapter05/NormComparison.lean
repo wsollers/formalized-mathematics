@@ -15,12 +15,6 @@ theorem extendedNormLeSup (periodic : ContinuousPeriodic f) :
   rw [periodicNormExtension ⟨f, periodic⟩]
   exact p111_l70 periodic
 
-theorem exercise_5_2_3_bound (hf : ContinuousPeriodic f) (hne : f ≠ 0) :
-    0 < PeriodicNorm f ∧ PeriodicNorm f ≤ PeriodicSup f :=
-  ⟨(extendedNormNonneg _).lt_of_ne (fun h => hne ((extendedNormDefinite hf).mp h.symm)),(extendedNormLeSup hf).2⟩
-
-abbrev PositiveRootMeanSquareBound := @exercise_5_2_3_bound
-
 theorem exercise_5_2_3_hint (ha : 0 < A) (hab : A ≤ B) :
     ∃ r c d : ℝ, TentFits (1/2) r ∧ 0 < c ∧ 0 ≤ d ∧ (A < B → 0 < d) ∧
       c+d*r = A^2 ∧ c+d = B^2 := by
