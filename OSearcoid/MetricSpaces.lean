@@ -151,6 +151,7 @@ import OSearcoid.MetricSpaces.Chapter12.Families
 import OSearcoid.MetricSpaces.Chapter12.Length
 import OSearcoid.MetricSpaces.Chapter12.LongPaths
 import OSearcoid.MetricSpaces.Chapter12.Minimizers
+import OSearcoid.MetricSpaces.Chapter12.Exterior
 import OSearcoid.MetricSpaces.Chapter12.Dimension
 import OSearcoid.MetricSpaces.Chapter12.Hyperplane
 import OSearcoid.MetricSpaces.Chapter12.PowerNorms

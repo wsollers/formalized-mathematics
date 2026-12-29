@@ -59,10 +59,10 @@ Counts refer to source items.
 | Chapter 11 exercises | 14 | 0 | 0 | 14 |
 | Chapter 11 independent selected-solution claims | 16 | 0 | 2 | 18 |
 | Chapter11, PDF 207–220 (printed 191–204), 305–306 (289–290) | 133 | 0 | 8 | 141 |
-| 12.1–12.11, including separate repairs | 151 | 2 | 8 | 161 |
+| 12.1–12.11, including separate repairs | 152 | 2 | 7 | 161 |
 | Chapter 12 exercises | 35 | 0 | 0 | 35 |
 | Chapter 12 independent selected-solution claims | 24 | 1 | 3 | 28 |
-| Chapter12, PDF 221–242 (printed 205–226), 306 (290) | 210 | 3 | 11 | 224 |
+| Chapter12, PDF 221–242 (printed 205–226), 306 (290) | 211 | 3 | 10 | 224 |
 | 13.1–13.6, including separate repairs | 156 | 9 | 3 | 168 |
 | Chapter 13 exercises | 24 | 0 | 0 | 24 |
 | Chapter 13 independent selected-solution claims | 15 | 0 | 1 | 16 |
@@ -76,7 +76,7 @@ Counts refer to source items.
 | B.17–B.19: cardinality, sequences and choice | 39 | 1 | 6 | 46 |
 | B.20–B.22: algebra, isomorphisms and dimension | 50 | 0 | 3 | 53 |
 | AppendixB, PDF 267–294 (printed 251–278) | 218 | 24 | 10 | 252 |
-| **Book total** | **2411** | **70** | **84** | **2565** |
+| **Book total** | **2412** | **70** | **83** | **2565** |
 
 ## Chapter 1
 
@@ -297,12 +297,16 @@ cover Q 12.2, 12.4, 12.9, 12.11, 12.12, 12.15, 12.16, 12.18, 12.20,
 
 The supplied proof of `p240_l53` (Example 12.11.4, printed p. 224)
 identifies the whole continuous dual at the conjugate exponent, not
-just an isometric subspace. It is pending verification in Actions.
+just an isometric subspace.
 
-Eleven items remain open, none a numbered exercise. The exterior-disc
-example has a rectifiable path and a strict shortening argument, but
-not the sharp infimum. The remaining ten
-items concern empty families, cover clearances, tolerance-dependent
+The supplied proof of `example_12_9_4_infimum` (printed p. 218) in
+[Exterior](Chapter12/Exterior.lean) bounds every crossing from below
+by successive ray crossings and approaches the bound with two segments
+and a circular arc. The earlier strict shortening proof deals separately
+with nonattainment.
+
+Ten items remain open, none a numbered exercise. They concern empty
+families, cover clearances, tolerance-dependent
 subsequences, the direction of a length bound, the endpoint exclusion
 and three claims in the Q 12.24 answer. Counterexamples and corrected
 claims are linked in `coverage/issues.json`. **Lean was not run and the
@@ -366,8 +370,8 @@ records. Chapter totals above already include the selected-solution items.
 | In-text question records | 89 | 1 | 2 | 92 |
 | Exercise records | 344 | 0 | 2 | 346 |
 | Independent selected-solution records | 210 | 1 | 17 | 228 |
-| Other records, including distinct repairs | 1768 | 68 | 63 | 1899 |
-| **Book total** | **2411** | **70** | **84** | **2565** |
+| Other records, including distinct repairs | 1769 | 68 | 62 | 1899 |
+| **Book total** | **2412** | **70** | **83** | **2565** |
 
 There are 42 numbered in-text questions and seven unnumbered tasks.
 Subparts and separate formulations account for the larger record count.
@@ -400,7 +404,7 @@ Q 4.24 needs inhabited factors for the projection implication. The answer
 to Q 8.8 at PDF 302:27–36 concerns a closed graph, not a closed range;
 `exercise_8_8_graph` does not close the original exercise. These are the
 only two open exercise records. The 17 open solution claims are separate
-from exercise status. All 84 open records are in [issues](coverage/issues.json)
+from exercise status. All 83 open records are in [issues](coverage/issues.json)
 with the obstructions and available repairs.
 
 No mathematical pages remain in this source pass.

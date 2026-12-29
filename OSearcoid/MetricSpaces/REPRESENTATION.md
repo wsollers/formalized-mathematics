@@ -400,6 +400,15 @@ the manifest. Helpers do not add coverage. These are uncompiled drafts.
   speed, a small interpolation toward the straight chord stays in
   the exterior by compactness and reduces the speed bound. This
   proves nonattainment without presupposing an exact infimum.
+- Example 12.9.4, printed p. 218 (PDF 234:15–28), gives the sharp
+  value without a proof. `example_12_9_4_infimum` takes `pathInfimum`
+  in the exterior subtype. Folding angles across the real axis allows
+  either route and any backtracking. The endpoint distances are at
+  least `√3` each; for angular steps `h` the intervening chords cost at
+  least `sin h` each. `Real.sin_ge_sub_cube` gives the limiting lower
+  bound. For the reverse inequality the two contact points move radially
+  to radius `r > 1`. The segments and arc have speed at most `r` over
+  total time `π/3 + 2√3`, so Q 12.15 applies after rescaling to `[0,1]`.
 - Normed dimension results use `RCLike` for the real and complex fields.
   `PowerNorm` uses a real exponent on ordinary `Fin n → ℝ` tuples, even
   below one; the supremum case uses the existing product norm. `Memℓp`
