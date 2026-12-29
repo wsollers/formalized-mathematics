@@ -2149,7 +2149,10 @@ r has integral r and peak one. Integrate the four affine pieces and
 use the matching endpoints to extend periodically. Apply the square
 root after an affine change of scale. For requested norms A and B use
 r = A²/(2B²), giving positive offset and, when A < B, positive
-slope. For A = B the constant profile works.
+slope. Subtracting c + dr = A² from c + d = B² gives
+d(1 − r) = B² − A². Since r ≤ 1/2, equality of the norms forces
+d = 0 for this tent. The hint’s positive slope applies when A < B.
+For A = B use the constant profile with c = A².
 
 Both metrics use `PeriodicMap`, the continuous periodic subspace
 of the bounded functions from §5.1. The map `values` extracts the

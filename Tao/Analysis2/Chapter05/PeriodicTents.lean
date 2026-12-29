@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.PeriodicNormLaws
+import Tao.Analysis2.Chapter05.TentParameters
 
 /-! Exercise 5.2.3 (PDF 112–113). Use nonnegative triangular functions
 of selectable width to realize arbitrarily small mean relative to the
@@ -9,11 +10,6 @@ namespace Tao.Analysis2.Chapter05
 noncomputable section
 
 open Set Chapter04 Tao.Analysis1.Chapter11
-
-structure TentFits (z r : ℝ) : Prop where
-  positive : 0 < r
-  left : r ≤ z
-  right : z + r ≤ 1
 
 variable {z r : ℝ}
 

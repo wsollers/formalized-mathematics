@@ -824,6 +824,9 @@ tending to zero and takes square roots for the converse.
 Exercise 5.2.3 (`exercise_5_2_3_bound`, PDF 112) combines the
 root mean square comparison with Lemma 5.2.7(a) to exclude
 equality at zero for a nonzero function.
+The supplied solution to the hint (`exercise_5_2_3_hint`,
+PDF 112–113) solves the two equations for the offset and
+slope in a separate module using only real arithmetic.
 Exercise 5.2.6(a) (`exercise_5_2_6_a`, PDF 113) uses the
 comparison of the two distances to carry uniform convergence
 to convergence in mean square with the same threshold.

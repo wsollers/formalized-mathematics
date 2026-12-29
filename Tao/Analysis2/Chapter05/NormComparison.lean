@@ -15,29 +15,6 @@ theorem extendedNormLeSup (periodic : ContinuousPeriodic f) :
   rw [periodicNormExtension ⟨f, periodic⟩]
   exact p111_l70 periodic
 
-theorem exercise_5_2_3_hint (ha : 0 < A) (hab : A ≤ B) :
-    ∃ r c d : ℝ, TentFits (1/2) r ∧ 0 < c ∧ 0 ≤ d ∧ (A < B → 0 < d) ∧
-      c+d*r = A^2 ∧ c+d = B^2 := by
-  have hb := ha.trans_le hab
-  let r := A^2 / (2 * B^2)
-  have hr : 0 < r := by unfold r; positivity
-  have hl : r ≤ 1/2 := by
-    unfold r
-    rw [div_le_iff₀ (show (0:ℝ) < 2 * B^2 by positivity)]
-    nlinarith [pow_le_pow_left₀ ha.le hab 2]
-  have hp : 0 < 1-r := by linarith
-  have he : r*B^2 = A^2/2 := by unfold r; field_simp
-  refine ⟨r,(A^2-r*B^2)/(1-r),(B^2-A^2)/(1-r),⟨hr,hl,by linarith⟩,
-    div_pos (by nlinarith [sq_pos_of_pos ha]) hp,
-    div_nonneg (sub_nonneg.mpr (pow_le_pow_left₀ ha.le hab 2)) hp.le,
-    fun h => div_pos (by nlinarith) hp,?_,?_⟩
-  · field_simp
-    ring
-  · field_simp
-    ring
-
-abbrev ChooseTentProfileParameters := @exercise_5_2_3_hint
-
 theorem exercise_5_2_3 (ha : 0 < A) (hab : A ≤ B) :
     ∃ f, ContinuousPeriodic f ∧ f ≠ 0 ∧ PeriodicNorm f = A ∧ PeriodicSup f = B := by
   obtain ⟨r,c,d,h,hc,hd,_,hA,hB⟩ := exercise_5_2_3_hint ha hab
