@@ -3573,3 +3573,11 @@ Its derivative norm in the interior is bounded by the derivative
 of s ↦ M ‖h‖ⁿ⁺¹ sⁿ⁺¹ / (n+1)!. Apply the comparison from
 §10.4 Problem 1 on the full unit interval. The comparison
 function vanishes at zero and takes the stated bound at one.
+
+PDF 111:48–52 and 56–58. In §10.6.4 Problem 1(c) the OCR
+interleaves the right side of the displayed bound with Problem
+1(d). The page image gives the factor M/(n+1)! multiplying
+‖h‖ⁿ⁺¹. For the supplied proof, use part (b) and evaluate the
+polynomial of Theorem 1 at zero and h. At zero every term of
+positive degree vanishes, so g(0) = 0. At the other endpoint
+g(1) is exactly the remainder on the left of the display.

@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-and §10.6.4 through Problem 1(b) (printed pp. 1–94, PDF 18:1–111:47).
-The next passage begins at PDF 111:48.
+and §10.6.4 through Problem 1(c) (printed pp. 1–94, PDF 18:1–111:52).
+The next passage begins at PDF 111:53.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
 (printed p. 95, PDF 112:29–34), and Problem 5(a), needed in Example 3
 (printed p. 95, PDF 112:43–46).
@@ -58,10 +58,10 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
-| §10.6.4 Through Problem 1(b) | 111 | 2 | 0 | 0 | 2 |
+| §10.6.4 Through Problem 1(c) | 111 | 3 | 0 | 0 | 3 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
 | §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–111, 112 | 920 | 25 | 52 | 997 |
+| Cumulative | 18–111, 112 | 921 | 25 | 52 | 998 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1395,6 +1395,11 @@ of the Taylor error on a segment. The supplied induction in
 
 §10.6.4 Problem 1(b) (`exercise_10_6_1_b`) in
 `SegmentTaylorError.lean` gives the endpoint increment bound.
+
+§10.6.4 Problem 1(c) (`exercise_10_6_1_c`) in
+`SegmentTaylorError.lean` gives the Taylor remainder estimate.
+The right side of the display occupies PDF 111:56–58 in the
+extracted text.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

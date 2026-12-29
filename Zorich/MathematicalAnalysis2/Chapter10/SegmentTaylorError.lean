@@ -187,5 +187,24 @@ theorem exercise_10_6_1_b (n : ℕ) (domain : IsOpen U)
 
 abbrev TaylorErrorIncrementBound := @exercise_10_6_1_b
 
+-- PDF 111:48–52, 56–58. Supplied solution to §10.6.4 Problem 1(c).
+-- The error vanishes at zero, and the other endpoint gives the
+-- remainder of the polynomial based at x with increment h.
+theorem exercise_10_6_1_c (n : ℕ) (domain : IsOpen U)
+    (smooth : continuousOrder K U f n)
+    (contained : ∀ t ∈ Icc (0 : ℝ) 1, segmentPoint K x h t ∈ U)
+    (top : ∀ t ∈ Ioo (0 : ℝ) 1,
+      segmentPoint K x h t ∈ (definition_10_5_1 K U f (n + 1)).domain)
+    (bound : ∀ t ∈ Ioo (0 : ℝ) 1,
+      ‖(definition_10_5_1 K U f (n + 1)).representative (segmentPoint K x h t)‖ ≤ M) :
+    ‖f (x + h) - taylorPolynomial K U f x n h‖ ≤
+      M / (n + 1).factorial * ‖h‖ ^ (n + 1) := by
+  have increment := exercise_10_6_1_b n domain smooth contained top bound
+  dsimp only at increment
+  rw [segmentTaylorError_zero, sub_zero] at increment
+  simpa only [segmentTaylorError, segmentPoint, RCLike.ofReal_one, one_smul] using increment
+
+abbrev TaylorFormulaWithBoundedRemainder := @exercise_10_6_1_c
+
 end
 end Zorich.MathematicalAnalysis2.Chapter10
