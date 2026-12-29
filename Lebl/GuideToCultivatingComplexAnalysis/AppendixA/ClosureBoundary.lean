@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
+import Mathlib.Topology.Connected.Basic
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -411,5 +412,26 @@ theorem exercise_A_2_15_b {S T : Set X} (openT : IsOpen T) (included : T ⊆ S) 
   rw [(InteriorAndFrontier S).1]
   exact ⟨included member, r, positive, ball.trans included⟩
 abbrev InteriorMaximality := @exercise_A_2_15_b -- 245:16-16
+
+/-- Exercise A.2.16(a), supplied proof. Any open set meeting
+the closure contains a ball about a point of the closure and so
+meets the original set. A separation would therefore restrict
+to one of the original set. -/
+theorem exercise_A_2_16_a {S : Set X} (connected : IsConnected S) :
+    IsConnected (closure S) := by
+  have included := (ClosureProperties S).2.1
+  have meets (U : Set X) (openU : IsOpen U) (touches : (closure S ∩ U).Nonempty) :
+      (S ∩ U).Nonempty := by
+    obtain ⟨x, nearby, member⟩ := touches
+    obtain ⟨r, positive, inside⟩ := (OpenAndClosedCriteria U).1.mp openU x member
+    obtain ⟨y, near, inSet⟩ := ApproachFromWithin.mp nearby r positive
+    exact ⟨y, inSet, inside near⟩
+  obtain ⟨x, member⟩ := connected.1
+  refine ⟨⟨x, included member⟩, ?_⟩
+  intro U V openU openV cover left right
+  obtain ⟨z, inSet, both⟩ := connected.2 U V openU openV (included.trans cover)
+    (meets U openU left) (meets V openV right)
+  exact ⟨z, included inSet, both⟩
+abbrev ClosureRemainsConnected := @exercise_A_2_16_a -- 245:17-18
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

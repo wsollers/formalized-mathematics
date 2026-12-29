@@ -37,9 +37,6 @@ theorem p244_l11 (A : Set X) : interior A = (closure Aᶜ)ᶜ :=
   interior_eq_compl_closure_compl
 abbrev InaccessibleFromOutside := @p244_l11 -- 244:11-13
 
-abbrev exercise_A_2_16_a := @exercise_7_2_11_a
-abbrev ClosureRemainsConnected := @exercise_A_2_16_a -- 245:17-18
-
 abbrev exercise_A_2_16_b := @exercise_7_2_11_b
 abbrev InteriorCanDisconnect := @exercise_A_2_16_b -- 245:19-20
 
