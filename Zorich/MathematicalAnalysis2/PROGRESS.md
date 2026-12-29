@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-and §10.6.4 through Problem 3(a) (printed pp. 1–95, PDF 18:1–112:34).
-The next passage begins at PDF 112:35.
+and §10.6.4 through Problem 3(b) (printed pp. 1–95, PDF 18:1–112:38).
+The next passage begins at PDF 112:39.
 The pass also covers §10.6.4 Problem 5(a), needed in Example 3
 (printed p. 95, PDF 112:43–46).
 Unreviewed material is outside the current counts.
@@ -57,9 +57,9 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
-| §10.6.4 Through Problem 3(a) | 111–112 | 11 | 0 | 2 | 13 |
+| §10.6.4 Through Problem 3(b) | 111–112 | 12 | 0 | 2 | 14 |
 | §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–112 | 928 | 25 | 54 | 1007 |
+| Cumulative | 18–112 | 929 | 25 | 54 | 1008 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1427,6 +1427,12 @@ symmetric coefficients. `InverseHigherDifferentials.lean` proves
 the corrected formula and records the failures of the original,
 including the polynomial example in `InverseDomainObstruction.lean`.
 Problem 3(a) was already proved for Example 1.
+
+§10.6.4 Problem 3(b) (`exercise_10_6_3_b`) uses the C²
+competitors in `TwiceDifferentiableVariations.lean`. The test
+functions in `CenteredVariationDerivative.lean` give the equation
+in `RestrictedEulerLagrange.lean` for a C¹ integrand, both for
+the C² norm and for the inherited C¹ norm.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

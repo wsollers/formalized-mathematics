@@ -3681,3 +3681,24 @@ The maps I − tM approach I. For every nonzero t the equation
 (I − tM)P = 1 is impossible by evaluation at 1/t. Thus I
 belongs to the domain but is not an interior point, as required
 for differentiability by Definition 1 of §10.3.
+
+PDF 112:35–38. Supplied solution of §10.6.4 Problem 3(b).
+Represent a C² curve as a pair (f,v) of C¹ curves with v = f′.
+The maximum product norm controls the three uniform norms
+of f, f′ and f″. The fixed endpoint conditions and v = f′
+define an affine space. Project to f to compute the differential
+of (10.72) by (10.78). At an extremum this gives stationarity
+for every C² variation with zero endpoints. An extremum on
+the same class for the C¹ norm also qualifies by continuity
+of this projection.
+
+Retain the C¹ integrand of (10.72). Write P and Q for the
+position and velocity partials along the curve. Take a primitive
+R of P using the construction in part (a). Integration by parts
+with the zero endpoint conditions gives ∫(Q−R)h′ = 0. For each
+test g of part (a) let h be the primitive of g minus its mean,
+starting at zero. Then h is C² with both endpoints zero.
+Thus Q−R minus its own mean integrates to zero against all
+such g. By part (a) it vanishes identically. Now Q = R + c
+has derivative P, one-sided at the endpoints, which proves
+(10.80) without requiring second partials of L.

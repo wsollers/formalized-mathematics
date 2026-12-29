@@ -50,7 +50,7 @@ The scan and its extracts stay outside Git.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 86–87 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 87–89 |
 | §10.6.3 Some examples | 106–111 | 89–94 |
-| §10.6.4 Through Problem 3(a) | 111–112 | 94–95 |
+| §10.6.4 Through Problem 3(b) | 111–112 | 94–95 |
 | §10.6.4 Problem 5(a), needed in Example 3 | 112 | 95 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
