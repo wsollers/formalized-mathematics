@@ -3908,3 +3908,21 @@ The half-arch t = π reaches (2r,B) in exactly this time.
 When B = 0, the line contains the starting point, whose
 distance is zero. The straight vertical segment gives a
 finite time for every positive drop on that line.
+
+PDF 113:23–24. Supplied solution of §10.6.4 Problem 6(b).
+Let X decrease to zero while the horizontal distance B stays
+positive. The increasing ratio (t − sin t)/(1 − cos t) = B/X
+forces the endpoint parameter t to approach 2π. Put
+k(t) = √(B/((t − sin t)g)). By (10.92) and the time computation
+in part (a), the distance is t k(t) and the free-fall time for
+the same drop is 2 sin(t/2) k(t). Since k′(2π) = 0, these two
+functions have opposite nonzero derivatives at 2π. Dividing
+their secant slopes proves that the time saved from the
+full-arch value √(2πB/g) is asymptotic to √(2X/g).
+
+When B = 0, fall straight down by x(t) = Xt² for 0 ≤ t ≤ 1.
+The time element is constant, giving √(2X/g). For the opposite
+bound choose the supporting line of part (a) through (X,0)
+with radius X cot θ/(2θ). Projection and the comparison at θ
+give the lower bound √((2X/g) cos θ/(sin θ/θ)), which tends
+to the free-fall time as θ decreases to zero.
