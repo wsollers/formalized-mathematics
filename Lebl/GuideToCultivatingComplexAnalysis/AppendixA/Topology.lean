@@ -16,9 +16,6 @@ theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 
-abbrev exercise_A_2_13 := @exercise_7_2_10
-abbrev CommonPointUnion := @exercise_A_2_13 -- 243:8-11
-
 abbrev definition_A_2_17 := @definition_7_2_18
 abbrev CloseByIntersection := @definition_A_2_17 -- 243:16-21
 

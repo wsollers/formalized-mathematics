@@ -607,4 +607,25 @@ theorem exercise_A_2_12 (x y : ℚ) (different : x ≠ y) :
     · rw [Set.union_comm, cover]
 abbrev RationalSeparation := @exercise_A_2_12 -- 243:5-7
 
+/-- Exercise A.2.13. Index the sequence from zero, with S 0
+as the first set. Whichever open set contains the common point,
+choose a member of the family meeting the other open set. Its
+connectedness supplies a point of overlap. -/
+theorem exercise_A_2_13 (S : ℕ → Set X) (connected : ∀ i, IsConnected (S i))
+    (x : X) (common : ∀ i, x ∈ S i) : IsConnected (⋃ i, S i) := by
+  have member : x ∈ ⋃ i, S i := Set.mem_iUnion.mpr ⟨0, common 0⟩
+  refine ⟨⟨x, member⟩, ?_⟩
+  rintro U V openU openV cover ⟨u, inUnionU, inU⟩ ⟨v, inUnionV, inV⟩
+  have overlap (i : ℕ) (first : (S i ∩ U).Nonempty) (second : (S i ∩ V).Nonempty) :
+      ((⋃ j, S j) ∩ (U ∩ V)).Nonempty := by
+    have covered := (Set.subset_iUnion S i).trans cover
+    obtain ⟨z, inSet, both⟩ := (connected i).2 U V openU openV covered first second
+    exact ⟨z, Set.mem_iUnion.mpr ⟨i, inSet⟩, both⟩
+  rcases cover member with first | second
+  · obtain ⟨i, inSet⟩ := Set.mem_iUnion.mp inUnionV
+    exact overlap i ⟨x, common i, first⟩ ⟨v, inSet, inV⟩
+  · obtain ⟨i, inSet⟩ := Set.mem_iUnion.mp inUnionU
+    exact overlap i ⟨u, inSet, inU⟩ ⟨x, common i, second⟩
+abbrev CommonPointUnion := @exercise_A_2_13 -- 243:8-11
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
