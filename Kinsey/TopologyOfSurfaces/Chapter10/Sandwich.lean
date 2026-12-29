@@ -109,9 +109,9 @@ theorem p213_l18_selector (h : A ⊆ closedBall 0 R) (hr : 0 < R) :
       ((zero x).symm.le.trans (increasing ha x lu))
 abbrev ContinuousSymmetricMedianSweep := @p213_l18_selector
 
-theorem theorem_10_13 (ha : IsCompact A) (hb : IsCompact B) (hc : IsCompact C) :
+private theorem bisectBounded (ha : IsBounded A) (hb : IsBounded B) (hc : IsBounded C) :
     ∃ p : Plane, halves A p ∧ halves B p ∧ halves C p := by
-  obtain ⟨R,hr,sub⟩ := (ha.union (hb.union hc)).isBounded.subset_ball_lt 0 0
+  obtain ⟨R,hr,sub⟩ := (ha.union (hb.union hc)).subset_ball_lt 0 0
   have h : A ∪ (B ∪ C) ⊆ closedBall 0 R := sub.trans ball_subset_closedBall
   obtain ⟨hA,hB,hC⟩ := (show A ⊆ closedBall 0 R ∧ B ⊆ closedBall 0 R ∧
       C ⊆ closedBall 0 R by simpa only [union_subset_iff] using h)
@@ -120,7 +120,21 @@ theorem theorem_10_13 (ha : IsCompact A) (hb : IsCompact B) (hc : IsCompact C) :
   obtain ⟨c,cc,oc,mc⟩ := p213_l18_selector hC hr
   obtain ⟨x,e,f⟩ := (p213_l22 a b c ca cb cc oa ob oc).2
   exact ⟨(x,R-2*R*a x),(ma x).2,by rw [e]; exact (mb x).2,by rw [f]; exact (mc x).2⟩
+
+theorem theorem_10_13 (ha : IsCompact A) (hb : IsCompact B) (hc : IsCompact C) :
+    ∃ p : Plane, halves A p ∧ halves B p ∧ halves C p :=
+  bisectBounded ha.isBounded hb.isBounded hc.isBounded
 abbrev SimultaneousThreeVolumeBisection := @theorem_10_13
+
+-- The preview asks for half of each ingredient, not half of every piece.
+theorem p012_l28 {I J K : Type*} [Finite I] [Finite J] [Finite K]
+    (bread : I → Set Space) (cheese : J → Set Space) (ham : K → Set Space)
+    (hb : ∀ i, IsBounded (bread i)) (hc : ∀ j, IsBounded (cheese j))
+    (hh : ∀ k, IsBounded (ham k)) :
+    ∃ p : Plane, halves (⋃ i, bread i) p ∧ halves (⋃ j, cheese j) p ∧
+      halves (⋃ k, ham k) p :=
+  bisectBounded (isBounded_iUnion.mpr hb) (isBounded_iUnion.mpr hc) (isBounded_iUnion.mpr hh)
+abbrev SliceCompositeIngredients := @p012_l28
 
 end
 end Kinsey.TopologyOfSurfaces.Chapter10

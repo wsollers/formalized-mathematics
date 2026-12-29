@@ -7,6 +7,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
 
 ## Chapter 1
 
+* The sandwich preview (`p012_l28`, printed 6, PDF 12, lines 28–31)
+  is made precise by the ingredient identification and volume convention
+  of Theorem 10.13 (printed 206, PDF 212). Each ingredient is the union
+  of its pieces, not a list of separate bisection constraints. The same
+  cut halves all three unions, with no connectedness or disjointness
+  assumption. This is ordinary volume, not an arbitrary atomic measure.
 * Indexed Euclidean point families use `Congruent` and `Similar`. Triangle
   area uses two lengths and the sine of the included angle. For whole sets
   the metric measures are Hausdorff measures (dimensions 1, 2, 3 include

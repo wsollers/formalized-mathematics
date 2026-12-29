@@ -8,7 +8,7 @@ and counterexamples, not aliases or internal lemmas.
 
 | Unit | PDF | Implemented | Referenced | Open | Total | Exercises |
 |---|---:|---:|---:|---:|---:|---|
-| Chapter01, §1.1 | 7–12 | 44 | 2 | 3 | 49 | 1/1 drafted |
+| Chapter01, §1.1 | 7–12 | 45 | 2 | 2 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 141 | 0 | 76 | 217 | 8/21 fully drafted, 2 partial |
@@ -20,17 +20,17 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter10, §§10.1–10.3 | 205–226 | 100 | 2 | 31 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1554 | 61 | 317 | 1932 | 174/218 as printed, 5 repaired, 19 partial, 20 outstanding |
+| Book | 7–261 | 1555 | 61 | 316 | 1932 | 174/218 as printed, 5 repaired, 19 partial, 20 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
 
 The literal exclusion of equal lengths for similar figures fails at scale
 one; both the counterexample and the precise scale qualification are drafted.
-Two application previews remain open: seven-colorability for arbitrary maps
-on a torus and simultaneous bisection for unspecified masses in three-space.
-The latter has a draft for ordinary volume on compact sets in Theorem 10.13,
-without any connectedness requirement.
+Seven-colorability for arbitrary maps on a torus remains open. The sandwich
+preview (`p012_l28`) uses the volume interpretation given just before and in
+Theorem 10.13. Its median argument needs only boundedness, so it also
+handles each ingredient as a finite union of bounded pieces.
 The full item and issue lists are in `coverage/`.
 
 Chapter 2 has 62 exercise records for Exercises 2.1–2.34, including the
@@ -226,7 +226,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 317 matching open issues and 84 exclusions
+1,932 distinct item IDs, 316 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.
