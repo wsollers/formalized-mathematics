@@ -96,12 +96,14 @@ private lemma zero_of_constant (g : ι → (ι → ℕ) → ZMod 2) (l : List ι
           unfold boundary
           rw [Finset.mul_sum]
           refine Finset.sum_congr rfl fun j hj => ?_
+          dsimp only
           rw [constant (move j 1 x) (upper j hj (by intro b; simp)),
             constant x (by intro b; simp), mul_sub]
         _ = 0 := by rw [closed_weight, mul_zero]
     · unfold boundary
       apply Finset.sum_eq_zero
       intro j hj
+      dsimp only
       rw [ih tail (move j 1 x) (s.erase j) (fun y h => constant y (upper j hj h)),
         ih tail x (s.erase j) (fun y h => constant y (lower j hj y h)), mul_zero, mul_zero,
         sub_self]
