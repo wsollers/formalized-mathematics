@@ -498,4 +498,22 @@ theorem exercise_A_2_16_b :
   exact (lt_asymm (show p.1 < 0 from left.1) right.1)
 abbrev InteriorCanDisconnect := @exercise_A_2_16_b -- 245:19-20
 
+/-- Exercise A.2.17, supplied proof. The interior is itself
+one of the open subsets in the union. Each open subset lies
+in the interior by Exercise A.2.15(b). -/
+theorem exercise_A_2_17 {S : Set X} :
+    interior S = ⋃₀ {T : Set X | IsOpen T ∧ T ⊆ S} := by
+  have inside : interior S ⊆ S := by
+    rw [(InteriorAndFrontier S).1]
+    exact fun _ member => member.1
+  have openInterior := (InteriorOpenBoundaryClosed S).1
+  ext x
+  rw [Set.mem_sUnion]
+  constructor
+  · intro member
+    exact ⟨interior S, ⟨openInterior, inside⟩, member⟩
+  · rintro ⟨T, ⟨openT, included⟩, member⟩
+    exact InteriorMaximality openT included member
+abbrev InteriorUnionFormula := @exercise_A_2_17 -- 245:21-21
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

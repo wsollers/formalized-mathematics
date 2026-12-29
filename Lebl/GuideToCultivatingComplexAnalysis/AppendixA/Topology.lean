@@ -1,11 +1,10 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ConnectedSets
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ClosureBoundary
-import Lebl.BasicAnalysis1.Chapter07.Bases
 import Mathlib.Analysis.Convex.PathConnected
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
-open Lebl.BasicAnalysis1.Chapter07 Set
+open Set
 open scoped Topology
 variable {X : Type*} [MetricSpace X]
 
@@ -36,8 +35,5 @@ abbrev RelativeClosedSupersetsContainOne := @p243_l33 -- 243:33-34
 theorem p244_l11 (A : Set X) : interior A = (closure Aᶜ)ᶜ :=
   interior_eq_compl_closure_compl
 abbrev InaccessibleFromOutside := @p244_l11 -- 244:11-13
-
-abbrev exercise_A_2_17 := @exercise_7_2_14
-abbrev InteriorUnionFormula := @exercise_A_2_17 -- 245:21-21
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
