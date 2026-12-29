@@ -872,6 +872,10 @@ of a trigonometric sum recovers the coefficients of Corollary 5.3.6.
 The integral formula (`p114_l45`, PDF 114) uses Remark 5.2.4
 for both component areas. The conjugate character contributes
 the printed exponent −2πinx.
+The real input case (`p114_l42`, PDF 114) now states both
+equalities of Definition 5.3.7 for every integer frequency.
+The proof applies the complex integral formula to the
+embedded continuous real function.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

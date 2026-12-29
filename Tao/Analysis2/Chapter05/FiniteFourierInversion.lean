@@ -30,12 +30,10 @@ theorem extendedCoefficientIntegral (f : ℝ → ℂ) (n : ℤ) :
   simp only [characterNeg]
   rfl
 
-theorem p114_l42 (f : ℝ → ℝ) (n : ℤ) :
+theorem extendedRealCoefficientIntegral (f : ℝ → ℝ) (n : ℤ) :
     FourierTransform (fun t => (f t:ℂ)) n =
       complexIntegral 0 1 (fun t => (f t:ℂ) * character (-n) t) :=
   extendedCoefficientIntegral _ _
-
-abbrev RealInputFourierCoefficient := p114_l42
 
 def fourierSum (N : ℕ) (f : ℝ → ℂ) := trigSum N (FourierTransform f)
 

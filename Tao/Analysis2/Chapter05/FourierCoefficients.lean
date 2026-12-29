@@ -54,6 +54,18 @@ theorem p114_l45 (f : ContinuousPeriodicFunction) (n : ℤ) :
 
 abbrev FourierCoefficientIntegral := p114_l45
 
+/-- PDF 114, lines 42–44. On the printed real domain, embed the
+input in the complex space before pairing with the character. -/
+theorem p114_l42 (f : RealPeriodicFunction) (n : ℤ) :
+    RealFourierTransform f n =
+      ContinuousPeriodicInner (complexifyPeriodic f) (characterFunction n) ∧
+    RealFourierTransform f n = complexDarbouxIntegral 0 1
+      (fun x => (f.val x : ℂ) * Chapter04.complexExp
+        (-2 * (Chapter04.firstSineZero : ℂ) * Complex.I * n * x)) :=
+  ⟨rfl, p114_l45 (complexifyPeriodic f) n⟩
+
+abbrev RealInputFourierCoefficient := p114_l42
+
 end
 
 end Tao.Analysis2.Chapter05
