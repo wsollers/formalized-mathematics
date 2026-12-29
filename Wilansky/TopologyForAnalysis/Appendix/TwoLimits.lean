@@ -80,4 +80,11 @@ theorem p362_l60 :
     p362_l50.2.2.2.2⟩
 abbrev CountableCompactKCWithGDeltaPointsNeedNotBeFirstCountable := p362_l60
 
+theorem p377_l21_counterexample : CompactSpace (OnePoint RationalCopy) ∧
+    IsGδ (diagonal (OnePoint RationalCopy)) ∧ ¬ SecondCountableTopology (OnePoint RationalCopy) := by
+  haveI := p362_l60.1
+  refine ⟨inferInstance,?_,fun _ => p362_l60.2.2.2.2 inferInstance⟩
+  simpa only [compl_compl] using (Set.to_countable ((diagonal (OnePoint RationalCopy))ᶜ)).isGδ_compl
+abbrev CompactGDeltaDiagonalWithoutCountableBasis := p377_l21_counterexample
+
 end Wilansky.TopologyForAnalysis.Appendix

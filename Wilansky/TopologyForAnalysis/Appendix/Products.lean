@@ -97,6 +97,27 @@ theorem p364_l42 (transitive : ∀ i, Homogeneous (spaces i)) :
   exact ⟨Homeomorph.piCongrRight move,funext carries⟩
 abbrev CoordinatewiseHomogeneity := @p364_l42
 
+theorem p376_l62 [Infinite ι] (noncompact : ∀ i, ¬ CompactSpace (spaces i)) :
+    ¬ SigmaCompactSpace (∀ i, spaces i) := by
+  intro cover
+  obtain ⟨K,compact,full⟩ := SigmaCompactSpace_iff_exists_compact_covering.mp cover
+  let indices := Infinite.natEmbedding ι
+  let rank := Function.invFun indices
+  have index : Function.LeftInverse rank indices := Function.leftInverse_invFun indices.injective
+  -- At the nth chosen coordinate avoid the entire projection of the nth compact set.
+  have avoids (i : ι) : ∃ x : spaces i, x ∉ Function.eval i '' K (rank i) := by
+    by_contra! covers
+    have projected : IsCompact (Function.eval i '' K (rank i)) :=
+      (compact (rank i)).image (continuous_apply i)
+    rw [eq_univ_of_forall covers] at projected
+    exact noncompact i (isCompact_univ_iff.mp projected)
+  choose point outside using avoids
+  obtain ⟨n,hit⟩ := iUnion_eq_univ_iff.mp full point
+  apply outside (indices n)
+  rw [index n]
+  exact ⟨point,hit,rfl⟩
+abbrev InfiniteProductOfNoncompactSpacesNotSigmaCompact := @p376_l62
+
 theorem p384_l50 [∀ i, TotallyDisconnectedSpace (spaces i)] :
     TotallyDisconnectedSpace (∀ i, spaces i) := by
   constructor

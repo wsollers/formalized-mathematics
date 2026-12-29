@@ -647,6 +647,26 @@ aliases do not count as extra source items.
   17 and 35 the two open copies supply arbitrarily small compact
   neighborhoods. In `p381_l76` and `p381_l76_a` the local hypotheses
   likewise require neighborhood bases, not just one neighborhood.
+- Table 21 (p. 349, PDF 369:28,33,35,54,56) concerns subspace covers,
+  not necessarily open covers. In `p369_l35` one countably compact
+  neighborhood per point suffices: every subset is Lindelöf, so those
+  neighborhoods are compact. Pairing the pieces makes the square
+  hereditarily Lindelöf too. Pulling its Gδ diagonal back to the compact
+  neighborhoods permits Problem 6.7.209. The separable case `p369_l33`
+  includes the repeated entry on line 56. Without separability the
+  discrete part of a one-point compactification can be uncountable.
+  Without Hausdorff separation the cofinite naturals refute line 54.
+- Table 24 (p. 352, PDF 372:76) uses `W × ℝ` in `p372_l76`: the first
+  projection has a continuous section at zero, and the second maps
+  onto the line. In Table 28 (p. 356, PDF 376:62), `p376_l62` allows
+  arbitrary infinite index types and varying factors. A noncompact
+  factor cannot be empty. A left inverse to the selected sequence of
+  indices assigns a compact projection to avoid at every coordinate.
+- Table 29 (p. 357, PDF 377:21) omits the T₂ hypothesis printed in
+  Problem 6.7.209 (pp. 119–120, PDF 139:63–140:4). The original
+  problem supplies the correction. In `p377_l21_counterexample` even
+  the whole square of the countable KC extension of ℚ is countable
+  and T₁, so every subset of that square is Gδ.
 - Table 38 (p. 363, PDF 383:62,74,76) uses `W × W₊`, not the deleted
   plank. The separation and C*-extension proofs apply to all countable
   closed subsets, including the countably infinite ones in the table.

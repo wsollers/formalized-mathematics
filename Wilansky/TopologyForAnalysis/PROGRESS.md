@@ -85,12 +85,12 @@ part of the [default build](../../BUILD.md).
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
 | Tables 1–11, PDF 353–361 | 118 | 5 | 61 | 184 |
-| Tables 12–21, PDF 362–369 | 107 | 9 | 50 | 166 |
-| Tables 22–30, PDF 370–378 | 78 | 12 | 69 | 159 |
+| Tables 12–21, PDF 362–369 | 112 | 9 | 48 | 169 |
+| Tables 22–30, PDF 370–378 | 81 | 12 | 67 | 160 |
 | Tables 31–42, PDF 379–385 | 108 | 13 | 33 | 154 |
 | Notes 1–43, PDF 386–388 | 42 | 1 | 12 | 55 |
-| Appendix, PDF 349–388, printed 329–368 | 453 | 40 | 225 | 718 |
-| Cumulative | 4713 | 427 | 363 | 5503 |
+| Appendix, PDF 349–388, printed 329–368 | 461 | 40 | 221 | 722 |
+| Cumulative | 4721 | 427 | 359 | 5507 |
 
 ## Chapter 1
 
@@ -549,13 +549,28 @@ beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Sixteen of those links point to canonical claims
+not add to the totals. Fifteen of those links point to canonical claims
 that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 15 separate refutations and nine corrections, give 718 records.
+plus 18 separate refutations and ten corrections, give 722 records.
 Introductory illustrations reuse the corresponding entries.
+
+[Countable bases](Appendix/CountableBases.lean) supplies the Table 21
+proofs for a countable cover by second countable subspaces (`p369_l35`)
+and by separable metrizable subspaces in the compact case (`p369_l33`).
+It uses the diagonal of the square rather than treating relatively open
+sets as ambient opens. Two metrizable pieces without separability
+(`p369_l28`) and compact metrizable pieces without Hausdorff separation
+(`p369_l54`) have [counterexamples](Appendix/CountableExamples.lean).
+The latter has a separate Hausdorff repair. The [Table 29 counterexample](Appendix/TwoLimits.lean)
+to `p377_l21` explains why Problem 6.7.209 requires Hausdorff separation.
+
+The supplied [Table 24 witness](Appendix/OrdinalExamples.lean) for
+`p372_l76` pairs the countable ordinals with the real line. In
+[Table 28](Appendix/Products.lean), `p376_l62` rules out a countable
+compact cover by avoiding a different projection for each member.
 
 [Note 33](Appendix/MapSubspaces.lean) has a supplied proof for sequences
 that may contain other remainder points (`p387_l59`). The existing
@@ -683,10 +698,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,503 distinct records,
+The [inventory](coverage/manifest.json) contains 5,507 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 363 open records, 138 from the chapters and 225 from the Appendix.
+all 359 open records, 138 from the chapters and 221 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

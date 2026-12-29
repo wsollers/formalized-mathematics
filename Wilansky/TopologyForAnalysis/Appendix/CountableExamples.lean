@@ -80,6 +80,39 @@ theorem p378_l46 : @T1Space ℕ .cofinite ∧ @LocallyCompactSpace ℕ .cofinite
   exact p067_l26 ℕ inferInstance
 abbrev CofiniteCompactLocallyCompactNotPseudometrizable := p378_l46
 
+theorem p369_l54_counterexample :
+    letI : TopologicalSpace ℕ := .cofinite
+    LocallyCompactSpace ℕ ∧ (⋃ n : ℕ, {n}) = (univ : Set ℕ) ∧
+      (∀ n : ℕ, IsCompact {n} ∧ MetrizableSpace (↥({n} : Set ℕ))) ∧ ¬ MetrizableSpace ℕ := by
+  letI : TopologicalSpace ℕ := .cofinite
+  haveI := p378_l46.1
+  refine ⟨p378_l46.2.1,eq_univ_of_forall fun n => mem_iUnion.mpr ⟨n,rfl⟩,?_,
+    fun _ => p378_l46.2.2.2 inferInstance⟩
+  intro n
+  haveI : Finite ({n} : Set ℕ) := (finite_singleton n).to_subtype
+  exact ⟨isCompact_singleton,inferInstance⟩
+abbrev CofiniteCompactMetricSingletonCoverNotMetrizable := p369_l54_counterexample
+
+theorem p369_l28_counterexample (X : Type*) [TopologicalSpace X] [Uncountable X]
+    [DiscreteTopology X] :
+    let D := range ((↑) : X → OnePoint X)
+    let F := ({OnePoint.infty} : Set (OnePoint X))
+    CompactSpace (OnePoint X) ∧ T2Space (OnePoint X) ∧ D ∪ F = univ ∧
+      MetrizableSpace D ∧ MetrizableSpace F ∧ ¬ MetrizableSpace (OnePoint X) := by
+  intro D F
+  haveI : DiscreteTopology D := isDiscrete_iff_discreteTopology.mp
+    (OnePoint.isOpenEmbedding_coe (X := X)).isInducing.isDiscrete_range
+  haveI : Finite F := (finite_singleton _).to_subtype
+  refine ⟨inferInstance,inferInstance,?_,inferInstance,inferInstance,fun metric => ?_⟩
+  · apply eq_univ_of_forall
+    intro z
+    induction z using OnePoint.rec with
+    | infty => exact Or.inr rfl
+    | coe x => exact Or.inl ⟨x,rfl⟩
+  haveI := Chapter10.problem_10_1_1.mp metric
+  exact (p095_l48 (X := X)).2 OnePoint.isOpenEmbedding_coe.isInducing.secondCountableTopology
+abbrev TwoMetricPiecesNeedNotMetrizeACompactHausdorffSpace := @p369_l28_counterexample
+
 section Progressions
 local instance : TopologicalSpace ℕ+ := ProgressionTopology
 local instance : T2Space ℕ+ := p092_l52

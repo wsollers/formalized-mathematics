@@ -14,6 +14,14 @@ local instance : LocallyCompactSpace W := p339_l50.1
 local instance : CompactSpace W₊ := p339_l36.1
 local instance : Nonempty W := ⟨ordinalZero⟩
 
+theorem p372_l76 : T35Space (W × ℝ) ∧ ¬ Realcompact (W × ℝ) ∧
+    ¬ Chapter04.Pseudocompact (W × ℝ) := by
+  refine ⟨inferInstance,fun real => p340_l25 ?_,fun bounded => Chapter04.problem_4_2_103_c ?_⟩
+  · exact lemma_8_6_3 real ⟨fun x => (x,0),continuous_id.prodMk continuous_const⟩
+      ⟨Prod.fst,continuous_fst⟩ (fun _ => rfl)
+  exact Chapter04.problem_4_2_104 bounded continuous_snd (fun y => ⟨(ordinalZero,y),rfl⟩)
+abbrev TychonoffProductNeitherRealcompactNorPseudocompact := p372_l76
+
 private theorem infiniteCompactCurve {X : Type*} [TopologicalSpace X]
     {curve : OnePoint ℕ → X} (regular : Continuous curve) (injective : Function.Injective curve) :
     ¬ Pseudofinite X := by
