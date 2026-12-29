@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 271 modules and the book aggregate is
+The build target for all 272 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 134 | 153 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 135 | 152 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1873 | 404 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1874 | 403 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1106,6 +1106,13 @@ interior itself as one of the included open sets. Conversely,
 each such open set lies in the interior by Exercise A.2.15(b).
 This completes the removal of the Basic Analysis I dependency
 from the Guide's §A.2 modules.
+
+Definition A.3.1 applies Definition A.1.10 to the range of
+the sequence. The same center and bound work for all terms
+and for every point of the range. In `IsSubsequence`, Lean
+index `i` denotes the Guide's term `i + 1`. Strict increase
+of the index map amounts to comparing each index to the
+next one, as on p. 246.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

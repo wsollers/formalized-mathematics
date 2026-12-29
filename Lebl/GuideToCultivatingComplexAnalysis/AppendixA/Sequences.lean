@@ -1,3 +1,4 @@
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.SequenceLimits
 import Lebl.BasicAnalysis1.Chapter07.OtherDistances
 
 noncomputable section
@@ -6,9 +7,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
-
-abbrev definition_A_3_1 := @definition_7_3_1
-abbrev BoundedRangeAndSubsequences := @definition_A_3_1 -- 245:24-246:6
 
 abbrev definition_A_3_2 := @definition_7_3_2
 abbrev LimitByTails := @definition_A_3_2 -- 246:9-15
