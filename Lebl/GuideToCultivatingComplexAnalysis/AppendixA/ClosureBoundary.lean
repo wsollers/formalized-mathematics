@@ -330,4 +330,16 @@ theorem proposition_A_2_26 {S : Set X} {x : X} :
       exact disjoint near (contains member)
 abbrev ApproachFromBothSides := @proposition_A_2_26 -- 244:35-46
 
+/-- Corollary A.2.27. Apply Proposition A.2.21 separately to
+the two sides of the criterion in Proposition A.2.26. -/
+theorem corollary_A_2_27 (S : Set X) : frontier S = closure S ∩ closure Sᶜ := by
+  ext x
+  rw [ApproachFromBothSides, Set.mem_inter_iff, ApproachFromWithin, ApproachFromWithin]
+  constructor
+  · intro both
+    exact ⟨fun r positive => (both r positive).1, fun r positive => (both r positive).2⟩
+  · rintro ⟨meetsSet, meetsComplement⟩ r positive
+    exact ⟨meetsSet r positive, meetsComplement r positive⟩
+abbrev FrontierIntersection := @corollary_A_2_27 -- 244:49-49
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
