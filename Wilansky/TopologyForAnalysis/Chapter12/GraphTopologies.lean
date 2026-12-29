@@ -8,19 +8,20 @@ open Set Topology TopologicalSpace Filter Chapter02
 theorem closedGraphOfHausdorffCommonOpens {X Y : Type*} [t : TopologicalSpace X]
     [s : TopologicalSpace Y] (e : X ≃ Y) (separated : @T2Space X (t ⊔ induced e s)) :
     Chapter06.ClosedGraph e := by
-  let common := t ⊔ induced e s
-  have first : @Continuous (X × Y) X _ common Prod.fst :=
-    continuous_le_rng le_sup_left (continuous_fst : Continuous (Prod.fst : X × Y → X))
-  have second : @Continuous (X × Y) X _ common (e.symm ∘ Prod.snd) := by
-    apply continuous_le_rng le_sup_right
+  -- Only the targets use the common opens; the product still uses t and s.
+  have first := continuous_le_rng (show t ≤ t ⊔ induced e s from le_sup_left)
+    (continuous_fst : Continuous (Prod.fst : X × Y → X))
+  have inverseProjection : @Continuous (X × Y) X _ (induced e s) (e.symm ∘ Prod.snd) := by
     apply continuous_induced_rng.mpr
     simpa [Function.comp_def] using (continuous_snd : Continuous (Prod.snd : X × Y → Y))
+  have second := continuous_le_rng (show induced e s ≤ t ⊔ induced e s from le_sup_right)
+    inverseProjection
   have description : Chapter06.Graph e = {p : X × Y | p.1 = e.symm p.2} := by
     ext p
     change p.2 = e p.1 ↔ p.1 = e.symm p.2
     exact ⟨fun h => by rw [h,e.symm_apply_apply],fun h => by rw [h,e.apply_symm_apply]⟩
   rw [Chapter06.ClosedGraph,Chapter06.p135_l45,description]
-  exact @isClosed_eq X (X × Y) common _ separated _ _ first second
+  exact @isClosed_eq X (X × Y) (t ⊔ induced e s) _ separated _ _ first second
 
 theorem problem_12_2_125 {G H : Type*}
     [Group G] [m : MetricSpace G] [IsTopologicalGroup G] [SeparableSpace G] [LocallyCompactSpace G]
