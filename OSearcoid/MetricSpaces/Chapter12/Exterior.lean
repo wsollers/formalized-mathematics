@@ -5,7 +5,7 @@ import Mathlib.Analysis.InnerProductSpace.Basic
 noncomputable section
 namespace OSearcoid.MetricSpaces.Chapter12
 open Set Filter Real
-open scoped Topology ENNReal NNReal
+open scoped Topology ENNReal NNReal InnerProductSpace
 
 -- Measure the angle from the negative real axis, folding either half-plane upwards.
 private def OnRay (z : ℂ) (a : ℝ) := z.re = -‖z‖ * cos a
@@ -229,14 +229,14 @@ private theorem exteriorRoute {r : ℝ} (larger : 1 < r) :
   have coord (x : ℝ) : (circlePoint x).re = cos x := by
     rw [circlePoint, mul_comm, Complex.exp_ofReal_mul_I_re]
   have first : Leg r (-2) (r • circlePoint a) (√3) := by
-    apply tangentLeg larger (by norm_num) (circleUnit a)
+    apply tangentLeg (z := -2) larger (by norm_num) (circleUnit a)
     norm_num [Complex.inner, Complex.mul_re, coord, a, cos_pi_sub, cos_pi_div_three]
   have last : Leg r 2 (r • circlePoint b) (√3) := by
-    apply tangentLeg larger (by norm_num) (circleUnit b)
+    apply tangentLeg (z := 2) larger (by norm_num) (circleUnit b)
     norm_num [Complex.inner, Complex.mul_re, coord, b, cos_pi_div_three]
   have arc : Leg r (r • circlePoint a) (r • circlePoint b) (π/3) := by
     refine ⟨by positivity, fun t => r • circlePoint (a-t), by simp,
-      by rw [show a - π/3 = b by unfold a b; ring], ?_, ?_⟩
+      by simp only [show a - π/3 = b by unfold a b; ring], ?_, ?_⟩
     · intro t _
       rwa [norm_smul, circleUnit, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith : 0 < r)]
     intro s t order
