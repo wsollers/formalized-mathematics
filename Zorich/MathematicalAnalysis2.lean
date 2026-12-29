@@ -47,6 +47,7 @@ import Zorich.MathematicalAnalysis2.Chapter09.GlobalContinuity
 import Zorich.MathematicalAnalysis2.Chapter09.HomeomorphismProblems
 import Zorich.MathematicalAnalysis2.Chapter09.HomeomorphismTypes
 import Zorich.MathematicalAnalysis2.Chapter09.PathProblems
+import Zorich.MathematicalAnalysis2.Chapter09.FixedPoint
 import Zorich.MathematicalAnalysis2.Chapter09.Contractions
 import Zorich.MathematicalAnalysis2.Chapter09.Picard
 import Zorich.MathematicalAnalysis2.Chapter09.ExponentialIteration
@@ -436,6 +437,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFunctionData
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitTranslation
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitSecondPartial
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitIteration
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFixedPoint
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

@@ -1,3 +1,4 @@
+import Zorich.MathematicalAnalysis2.Chapter09.FixedPoint
 import Zorich.MathematicalAnalysis2.Chapter09.MappingContinuity
 import Zorich.MathematicalAnalysis2.Chapter09.Category
 import Mathlib.Algebra.Order.Field.GeomSum
@@ -6,12 +7,10 @@ namespace Zorich.MathematicalAnalysis2.Chapter09
 noncomputable section
 open Set Filter Topology Function
 
--- PDF 51:20–29. Retain the strict bounds on the coefficient, but the
--- inequality between distances in (9.20) is non-strict.
-def definition_9_7_1 {X : Type*} (f : X → X) (a : X) := f a = a
-
 variable {X : Type*} [MetricSpace X] {f : X → X} {q : ℝ}
 
+-- PDF 51:22–29. Retain the strict bounds on the coefficient, but the
+-- inequality between distances in (9.20) is non-strict.
 def p051_l26 (f : X → X) (q : ℝ) :=
   0 < q ∧ q < 1 ∧ ∀ x y, dist (f x) (f y) ≤ q * dist x y
 
@@ -170,7 +169,6 @@ theorem p053_l07 [CompleteSpace X] [Nonempty X] [TopologicalSpace Ω] {t₀ : Ω
 
 end Stability
 
-abbrev FixedPointOfMapping := @definition_9_7_1
 abbrev ContractionWithCoefficient := @p051_l26
 abbrev ContractionMapping := @definition_9_7_2
 abbrev EmptyContractionHasNoFixedPoint := theorem_9_7_obstruction

@@ -3988,3 +3988,13 @@ resulting partial derivative is a continuous linear map Y → Z.
 The two inverse identities of §10.3 Example 6 imply that the
 equation F′ᵧ(0,0)(y − gₓ(y)) = F(x,y) specifies exactly one
 family on the two open balls.
+
+PDF 114:50–61. Formula (10.94) uses the fixed-point definition
+of §9.7 for the ambient expression gₓ, at arguments inside
+the specified balls. The identity in (10.93) recovers F(x,y)
+from the correction y − gₓ(y). Conversely the continuous
+linear inverse takes zero to zero. If V is contained in the
+second ball and gₓ maps V into V, equality of elements of V
+is equality of their values, so the same equivalence holds
+for the self-map of V. No existence of such V is assumed in
+the pointwise equivalence.
