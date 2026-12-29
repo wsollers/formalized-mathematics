@@ -1,3 +1,4 @@
+import Tao.Analysis2.Chapter05.CharacterFrequency
 import Tao.Analysis2.Chapter05.MeanSquareExamples
 import Tao.Analysis2.Chapter05.PeriodicNormLaws
 import Mathlib.Data.Int.Interval
@@ -13,10 +14,6 @@ noncomputable section
 
 open Chapter04
 open scoped ComplexConjugate
-
-def definition_5_3_1 (n : ℤ) := harmonic n
-
-abbrev character := definition_5_3_1
 
 theorem p113_l29 (n : ℤ) : ContinuousPeriodic (character n) := (p109_l17 n).2.2
 

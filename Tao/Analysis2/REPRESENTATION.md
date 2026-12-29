@@ -2218,6 +2218,12 @@ one. Each point eventually misses its support.
 
 ## §5.3 Trigonometric polynomials
 
+For Definition 5.3.1, `character n` specializes `harmonic` from
+Example 5.1.4. The identity `characterExponential` writes its
+value as exp(2πinx), with π the least positive sine zero of §4.7.
+Casting the integer n into the reals and then into the complex
+numbers gives the same value as the direct complex cast.
+
 Use an integer index and a natural cutoff for the finite symmetric
 band. Extend coefficients by zero for addition. For multiplication
 expand the two sums and add character frequencies in each product.
