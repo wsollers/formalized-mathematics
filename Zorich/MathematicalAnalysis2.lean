@@ -410,6 +410,9 @@ import Zorich.MathematicalAnalysis2.Chapter10.FirstArchTrace
 import Zorich.MathematicalAnalysis2.Chapter10.ParametrizedBrachistochrone
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidGraphRestriction
 import Zorich.MathematicalAnalysis2.Chapter10.BrachistochroneBeyondMaximum
+import Zorich.MathematicalAnalysis2.Chapter10.DeepestPointGraph
+import Zorich.MathematicalAnalysis2.Chapter10.DeepestPointInfimum
+import Zorich.MathematicalAnalysis2.Chapter10.BrachistochroneAtMaximum
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-and §10.6.4 through Problem 5(e) (printed pp. 1–96, PDF 18:1–113:9).
-The next passage begins at PDF 113:10.
+and §10.6.4 through Problem 5(f) (printed pp. 1–96, PDF 18:1–113:14).
+The next passage begins at PDF 113:15.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -55,8 +55,8 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
-| §10.6.4 Through Problem 5(e) | 111–113 | 18 | 0 | 2 | 20 |
-| Cumulative | 18–113 | 934 | 25 | 54 | 1013 |
+| §10.6.4 Through Problem 5(f) | 111–113 | 19 | 0 | 2 | 21 |
+| Cumulative | 18–113 | 935 | 25 | 54 | 1014 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1459,6 +1459,12 @@ the turning point without assuming a depth graph.
 as the endpoint. `BrachistochroneBeyondMaximum.lean` proves
 existence of a minimum and excludes a depth graph for every
 minimizing parametrization.
+
+§10.6.4 Problem 5(f) (`exercise_10_6_5_f`) uses the deepest
+point (2,π) of the unit cycloid. `BrachistochroneAtMaximum.lean`
+shows that the graph lacks a finite endpoint derivative and
+that (10.85) has an unattained infimum in the fixed-endpoint
+C¹ class.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

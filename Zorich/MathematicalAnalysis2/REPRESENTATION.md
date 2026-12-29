@@ -3842,3 +3842,21 @@ track. The parameters π − u and π + u for sufficiently small
 positive u then give the same x but different y, by the
 graph restriction proved for `p111_l27`. Thus no function
 of depth represents the minimizing curve.
+
+PDF 113:10–14. Supplied solution of §10.6.4 Problem 5(f).
+Take T = π and unit scale in (10.92). The minimum proved in
+part (d) has the graph y = arccos(1 − x) − sin(arccos(1 − x))
+on [0,2]. Part (e)'s image argument applies to every minimizing
+parametrization. At t = π the depth derivative is zero whereas
+the horizontal derivative is 2. The chain rule from the left
+therefore excludes a finite endpoint derivative of this graph.
+
+For (10.85) use the C¹ curves with the prescribed endpoint
+values 0 and π. Their times form a nonempty set bounded below,
+as seen from the straight segment and the nonnegative integrand.
+To exclude a minimum within that smaller class, apply the
+necessary graph equation independently. In (10.92) the final
+parameter t is twice an arctangent, hence t < π. Positive
+horizontal displacement forces t > 0. But first-arch uniqueness
+for (2,π) requires t = π. This contradiction rules out attainment
+of the greatest lower bound without having to evaluate it.
