@@ -438,6 +438,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.ImplicitTranslation
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitSecondPartial
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitIteration
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFixedPoint
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitIterationDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

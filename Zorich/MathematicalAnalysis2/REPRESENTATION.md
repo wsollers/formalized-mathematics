@@ -3998,3 +3998,14 @@ second ball and gₓ maps V into V, equality of elements of V
 is equality of their values, so the same equivalence holds
 for the self-map of V. No existence of such V is assumed in
 the pointwise equivalence.
+
+PDF 115:3–14. Step 3° announces the contraction estimate
+on lines 3–7. Formula (10.95) supplies its differential
+calculation. Fix x in the first ball and use the derivative
+of the slice established with (10.93). Apply the chain rule
+in §10.3 Example 3 to the composition with the constant
+inverse A⁻¹, where A = F′ᵧ(0,0). Subtracting this map from
+the identity negates the little-o remainder of (10.31).
+The resulting derivative I − A⁻¹ F′ᵧ(x,y) equals
+A⁻¹(A − F′ᵧ(x,y)) by the left inverse identity. The
+uniform norm and distance estimates are separate steps.

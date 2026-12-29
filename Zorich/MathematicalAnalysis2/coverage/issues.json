@@ -234,6 +234,7 @@
     {"id":"p112_l01","pdf":[112,112],"printed":["95","95"],"lines":[1,2],"reason":"Running head."},
     {"id":"p113_l01","pdf":[113,113],"printed":["96","96"],"lines":[1,2],"reason":"Running head above the continuation of Problem 5(d)."},
     {"id":"p113_l26","pdf":[113,113],"printed":["96","96"],"lines":[26,36],"reason":"Section heading and introduction announcing the contraction method. The proof below implements this method independently of Chapter 8."},
-    {"id":"p114_l62","pdf":[114,114],"printed":["97","97"],"lines":[62,63],"reason":"Footnote 5 spells out the continuous inverse in hypothesis 4. This is included in p114_l25 and the two inverse identities of formula_10_93."}
+    {"id":"p114_l62","pdf":[114,114],"printed":["97","97"],"lines":[62,63],"reason":"Footnote 5 spells out the continuous inverse in hypothesis 4. This is included in p114_l25 and the two inverse identities of formula_10_93."},
+    {"id":"p115_l01","pdf":[115,115],"printed":["98","98"],"lines":[1,2],"reason":"Running head and printed page number."}
   ]
 }
