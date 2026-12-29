@@ -827,6 +827,10 @@ equality at zero for a nonzero function.
 The supplied solution to the hint (`exercise_5_2_3_hint`,
 PDF 112–113) solves the two equations for the offset and
 slope in a separate module using only real arithmetic.
+The converse (`exercise_5_2_3`, PDF 112–113) now integrates
+the four pieces of the tent by the Darboux areas of §3.6 and
+the primitive rule from §4.1. It realizes the prescribed norms
+on the continuous periodic subspace.
 Exercise 5.2.6(a) (`exercise_5_2_6_a`, PDF 113) uses the
 comparison of the two distances to carry uniform convergence
 to convergence in mean square with the same threshold.

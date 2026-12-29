@@ -1,5 +1,6 @@
 import Tao.Analysis2.Chapter05.MeanSquareMetric
 import Tao.Analysis2.Chapter05.NormComparison
+import Tao.Analysis2.Chapter05.PeriodicNormLaws
 
 /-! Exercise 5.2.5 (PDF 113). Use the Riemann integral also for
 the discontinuous target. Dropping the right endpoint of each

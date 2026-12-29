@@ -2145,8 +2145,11 @@ Exercise 5.2.3 takes the root mean square on the continuous
 periodic subspace itself. A zero value would force the underlying
 function to vanish identically by Lemma 5.2.7(a).
 For the converse in Exercise 5.2.3 a triangular function of radius
-r has integral r and peak one. Integrate the four affine pieces and
-use the matching endpoints to extend periodically. Apply the square
+r has integral r and peak one. A quadratic primitive gives area r/2
+on each slope. The two outer intervals contribute zero, including
+when an interval is a singleton. Use `RiemannArea.sumAtCut` at each
+breakpoint to get the full area, then use the matching endpoint
+values to extend the function periodically. Apply the square
 root after an affine change of scale. For requested norms A and B use
 r = A²/(2B²), giving positive offset and, when A < B, positive
 slope. Subtracting c + dr = A² from c + d = B² gives

@@ -8,7 +8,7 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter11
+open Set Chapter03
 
 variable {c d z r : ℝ}
 
@@ -64,19 +64,20 @@ theorem tentProfileSup (h : TentFits z r) (c : ℝ) (hd : 0 ≤ d) :
   · have hh := periodicSupBound (tentProfileContinuous h c d) z
     rwa [tentProfilePeak h,Complex.norm_real,Real.norm_eq_abs,abs_of_nonneg (Real.sqrt_nonneg _)] at hh
 
-theorem tentProfileMean (h : TentFits z r) (hc : 0 ≤ c) (hd : 0 ≤ d) :
-    PeriodicNorm (tentProfile c d z r) = Real.sqrt (c + d*r) := by
-  have hf := tentProfileContinuous h c d
-  have hu := (RIcc (show (0:ℝ) ≤ 1 by norm_num) c).add ((tentArea h).scale d)
-  rw [sub_zero,mul_one] at hu
-  have hi : RI (Icc 0 1) (fun x => ‖tentProfile c d z r x‖^2) (c+d*r) := by
-    apply hu.congr
+theorem tentProfileMean (fits : TentFits z r) (offset : 0 ≤ c) (slope : 0 ≤ d) :
+    ContinuousPeriodicNorm ⟨tentProfile c d z r, tentProfileContinuous fits c d⟩ =
+      Real.sqrt (c + d * r) := by
+  have periodic := tentProfileContinuous fits c d
+  have transformed := (RiemannArea.constant zero_le_one c).add ((tentArea fits).scale d)
+  rw [sub_zero, mul_one] at transformed
+  have area : RiemannArea (fun x => ‖tentProfile c d z r x‖ ^ 2) 0 1 (c + d * r) := by
+    apply transformed.congr
     intro t ht
-    change c+d*tent z r t = ‖tentProfile c d z r t‖^2
-    rw [tentProfileFormula h _ _ ht,Complex.norm_real,Real.norm_eq_abs,sq_abs,
-      Real.sq_sqrt (add_nonneg hc (mul_nonneg hd (tentBounds h t).1))]
-  rw [(extendedNormFormula hf).1]
-  exact congrArg Real.sqrt ((continuousRealIntegral zero_le_one (hf.2.norm.pow 2)).unique hi)
+    change c + d * tent z r t = ‖tentProfile c d z r t‖ ^ 2
+    rw [tentProfileFormula fits _ _ ht, Complex.norm_real, Real.norm_eq_abs, sq_abs,
+      Real.sq_sqrt (add_nonneg offset (mul_nonneg slope (tentBounds fits t).1))]
+  rw [(p111_l33 periodic).1]
+  exact congrArg Real.sqrt ((squareIntegralArea periodic.2).lower.unique area.lower)
 
 end
 
