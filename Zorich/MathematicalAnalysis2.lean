@@ -419,6 +419,9 @@ import Zorich.MathematicalAnalysis2.Chapter10.SpatialDescent
 import Zorich.MathematicalAnalysis2.Chapter10.TransverseVelocity
 import Zorich.MathematicalAnalysis2.Chapter10.FastestSpaceTrack
 import Zorich.MathematicalAnalysis2.Chapter10.SmoothSpatialBrachistochrone
+import Zorich.MathematicalAnalysis2.Chapter10.BrachistochroneDistance
+import Zorich.MathematicalAnalysis2.Chapter10.FirstArchDistance
+import Zorich.MathematicalAnalysis2.Chapter10.VerticalLineDistance
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

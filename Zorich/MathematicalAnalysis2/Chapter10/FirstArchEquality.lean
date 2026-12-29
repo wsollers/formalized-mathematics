@@ -21,13 +21,13 @@ theorem differenceOnFirstArch (r : ℝ) {θ : ℝ} (inside : θ ∈ Ioo 0 π) :
   field_simp
   ring
 
--- PDF 112:53–113:5. Arriving before the first arch is impossible.
--- With offset equal to the purported time gain, the difference
--- would start strictly positive and end at zero.
-theorem noEarlierArrival (gravity : 0 < g) (radius : 0 < r)
+-- For Problem 5(d) and Problem 6(a) choose the offset so that the comparison
+-- angle reaches θ at the endpoint. A point on or beyond the
+-- supporting line cannot be reached any earlier.
+theorem supportTimeBound {θ : ℝ}
+    (gravity : 0 < g) (radius : 0 < r) (ordered : a ≤ b)
     (path : AdmissibleDescent g a b p) (origin : p a = (0,0))
-    (ordered : a ≤ b) {θ : ℝ} (inside : θ ∈ Ioo 0 π)
-    (finish : descentCycloid r (2 * θ) = p b) :
+    (inside : θ ∈ Ioo 0 π) (beyond : cycloidDifference r θ (p b) ≤ 0) :
     θ ≤ descentPhase g r a p b := by
   by_contra! early
   let δ := θ - descentPhase g r a p b
@@ -36,9 +36,21 @@ theorem noEarlierArrival (gravity : 0 < g) (radius : 0 < r)
   have compare := cycloidComparison gravity radius path
     (left_mem_Icc.mpr ordered) (right_mem_Icc.mpr ordered) ordered (δ := δ)
     (by rw [phaseStart, zero_add]; exact positive) (by rw [last]; exact inside.2)
-  rw [last, ← finish, differenceOnFirstArch r inside, phaseStart, zero_add, origin] at compare
-  simp only [cycloidDifference, zero_mul, sub_zero] at compare
-  exact (by positivity : 0 < 2 * r * δ).not_ge compare
+  rw [last, phaseStart, zero_add, origin] at compare
+  have start := compare.trans beyond
+  simp only [cycloidDifference, zero_mul, sub_zero] at start
+  exact (by positivity : 0 < 2 * r * δ).not_ge start
+
+-- PDF 112:53–113:5. Arriving before the first arch is impossible.
+-- With offset equal to the purported time gain, the difference
+-- would start strictly positive and end at zero.
+theorem noEarlierArrival (gravity : 0 < g) (radius : 0 < r)
+    (path : AdmissibleDescent g a b p) (origin : p a = (0,0))
+    (ordered : a ≤ b) {θ : ℝ} (inside : θ ∈ Ioo 0 π)
+    (finish : descentCycloid r (2 * θ) = p b) :
+    θ ≤ descentPhase g r a p b := by
+  apply supportTimeBound gravity radius ordered path origin inside
+  rw [← finish, differenceOnFirstArch r inside]
 
 -- The lower bound and monotonicity force equality at every
 -- intermediate parameter of a track attaining the first-arch time.

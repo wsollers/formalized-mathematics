@@ -8,15 +8,17 @@ variable {r T g : ℝ}
 
 -- PDF 112:53–113:5. The first arch from the calculation on
 -- PDF 111 is an admissible trial arc, even past its deepest point.
-theorem firstArchTrack (gravity : 0 < g) (radius : 0 < r)
-    (early : T ∈ Ioo 0 (2 * π)) :
+-- For Problem 6 also allow arrival at the level of release.
+-- Positivity of depth is needed only in the open time interval.
+theorem closedFirstArchTrack (gravity : 0 < g) (radius : 0 < r)
+    (early : T ∈ Ioc 0 (2 * π)) :
     AdmissibleDescent g 0 T (descentCycloid r) ∧
     descentTrackTime g 0 T (descentCycloid r) = T * √(r / g) := by
   have regular : ContDiff ℝ 1 (descentCycloid r) := by
     unfold descentCycloid
     fun_prop
   have positive (s : ℝ) (inside : s ∈ Ioo 0 T) : 0 < (descentCycloid r s).1 :=
-    mul_pos radius (firstArchDepthPositive ⟨inside.1, inside.2.trans early.2⟩)
+    mul_pos radius (firstArchDepthPositive ⟨inside.1, inside.2.trans_le early.2⟩)
   have density : EqOn (descentTimeElement g (descentCycloid r))
       (fun _ => √(r / g)) (uIoo 0 T) := by
     rw [uIoo_of_le early.1.le]
@@ -41,6 +43,12 @@ theorem firstArchTrack (gravity : 0 < g) (radius : 0 < r)
   · exact fun t _ => mul_nonneg radius.le (sub_nonneg.mpr (cos_le_one t))
   rw [descentTrackTime, intervalIntegral.integral_congr_uIoo density,
     intervalIntegral.integral_const, sub_zero, smul_eq_mul]
+
+theorem firstArchTrack (gravity : 0 < g) (radius : 0 < r)
+    (early : T ∈ Ioo 0 (2 * π)) :
+    AdmissibleDescent g 0 T (descentCycloid r) ∧
+    descentTrackTime g 0 T (descentCycloid r) = T * √(r / g) :=
+  closedFirstArchTrack gravity radius (Ioo_subset_Ioc_self early)
 
 -- Apply Problem 5(c) to a point of positive depth. It allows
 -- the competitor on its own interval, with the doubled tangent

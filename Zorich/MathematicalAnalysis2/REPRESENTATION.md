@@ -3888,3 +3888,23 @@ The horizontal coordinate increases strictly there. The theorem
 gives a continuous nondecreasing change from the original
 parameter onto the whole new interval, allowing pauses in the
 original parametrization.
+
+PDF 113:17–22. Supplied solution of §10.6.4 Problem 6(a).
+Orient each descent from the higher point as the problem
+allows movement from one point to the other. In the frame
+of Example 3 let X be the absolute difference in heights and
+B the horizontal distance. Take the infimum over the times
+of spatial tracks of Problem 5(g), admitting a zero interval
+for coincident points. For B > 0 the first arch attains this
+infimum at every X ≥ 0. At X = 0 use the entire arch ending
+at t = 2π. If it could be beaten, use an intermediate angle
+between the alleged arrival phase and π in the comparison
+of Problem 5(d), avoiding cotangent at the cusp.
+
+For B > 0 set r = B/π. At angle θ = π/2 the expression
+2rθ − X cot θ − B is zero at every depth X. Thus the same
+comparison gives the lower bound π√(r/g) on the entire line.
+The half-arch t = π reaches (2r,B) in exactly this time.
+When B = 0, the line contains the starting point, whose
+distance is zero. The straight vertical segment gives a
+finite time for every positive drop on that line.
