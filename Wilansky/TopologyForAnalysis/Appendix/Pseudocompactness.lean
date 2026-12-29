@@ -153,8 +153,11 @@ theorem p373_l14 [T35Space X] (meet : ∀ A B : Set X,
     exact large.not_ge (upper (mem_range_self
       (⟨x (indices (s n)),show f (x (indices (s n))) ∈ range (values ∘ s) from
         mem_range_self n⟩ : fiber s)))
-  obtain ⟨even,unboundedEven⟩ := split (fun n => 2*n) (by intro i j lt; omega)
-  obtain ⟨odd,unboundedOdd⟩ := split (fun n => 2*n+1) (by intro i j lt; omega)
+  have double : StrictMono (fun n : ℕ => 2*n) :=
+    fun _ _ lt => Nat.mul_lt_mul_of_pos_left lt (by decide : 0 < 2)
+  obtain ⟨even,unboundedEven⟩ := split (fun n => 2*n) double
+  obtain ⟨odd,unboundedOdd⟩ := split (fun n => 2*n+1)
+    (fun _ _ lt => Nat.succ_lt_succ (double lt))
   obtain ⟨_,⟨i,hi⟩,⟨j,hj⟩⟩ := meet _ _ even odd unboundedEven unboundedOdd
   have impossible : 2*i = 2*j+1 := ordered.injective (hi.trans hj.symm)
   omega
