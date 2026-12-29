@@ -3860,3 +3860,31 @@ parameter t is twice an arctangent, hence t < π. Positive
 horizontal displacement forces t > 0. But first-arch uniqueness
 for (2,π) requires t = π. This contradiction rules out attainment
 of the greatest lower bound without having to evaluate it.
+
+PDF 113:15–16. Supplied solution of §10.6.4 Problem 5(g).
+Use the frame and hypotheses of Example 3 (PDF 109:26–36).
+The second point is lower and off the vertical through the
+first. The third coordinate z measures displacement normal to
+their vertical plane. Extend the finite-time piecewise C¹
+competitors of part (c) to space. Projecting to (x,y) preserves
+depth. In (10.85) it removes the summand z′² from the squared
+speed, so finite time implies finite projected time. The
+first arch of part (d), with z = 0, gives a spatial minimum.
+
+For any minimum, the excess of elapsed time over projected
+elapsed time is nondecreasing and starts and ends at zero.
+Differentiation between the finite exceptional parameters
+forces z′ = 0. Continuity gives z = 0 everywhere. Thus part (d)
+applies to the projection, also a minimum.
+
+Formula (10.92) is C∞ in t, but its velocity vanishes at
+release. For a regular parametrization take s = 1 − cos(t/2),
+the arc length divided by 4r. Integrate the tangent from
+(10.88) in this parameter. The resulting velocity in the plane
+is 4r(1 − s, √(1 − (1 − s)²)). It is continuous and never
+zero, even at s = 0. The chain rule and the common initial
+point identify this primitive with (10.92) on the first arch.
+The horizontal coordinate increases strictly there. The theorem
+gives a continuous nondecreasing change from the original
+parameter onto the whole new interval, allowing pauses in the
+original parametrization.
