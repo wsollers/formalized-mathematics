@@ -56,4 +56,46 @@ theorem proposition_A_2_18 (S : Set X) :
     exact Set.mem_sInter.mp member S ⟨closed, Set.Subset.rfl⟩
 abbrev ClosureProperties := @proposition_A_2_18 -- 243:23-28
 
+/-- Example A.2.19. Every closed superset of (0,1) contains
+both endpoints, since a ball around either endpoint meets the
+open interval. The closed interval is itself such a superset. -/
+theorem example_A_2_19 :
+    closure (Set.Ioo (0 : ℝ) 1) = Set.Icc 0 1 ∧
+      ∀ T : Set ℝ, IsClosed T → Set.Ioo 0 1 ⊆ T → 0 ∈ T ∧ 1 ∈ T := by
+  have endpoints (T : Set ℝ) (closed : IsClosed T) (contains : Set.Ioo 0 1 ⊆ T) :
+      0 ∈ T ∧ 1 ∈ T := by
+    have outside := (OpenAndClosedCriteria T).2.mp closed
+    have balls := (OpenAndClosedCriteria Tᶜ).1.mp outside
+    constructor
+    · by_contra missing
+      obtain ⟨r, positive, disjoint⟩ := balls 0 missing
+      obtain ⟨t, above, below⟩ := exists_between (lt_min positive zero_lt_one)
+      have near : t ∈ Metric.ball 0 r := by
+        rw [(SymmetricIntervals 0 r).1, zero_sub, zero_add]
+        exact ⟨(neg_lt_zero.mpr positive).trans above, (lt_min_iff.mp below).1⟩
+      exact disjoint near (contains ⟨above, (lt_min_iff.mp below).2⟩)
+    · by_contra missing
+      obtain ⟨r, positive, disjoint⟩ := balls 1 missing
+      obtain ⟨t, above, below⟩ := exists_between (max_lt zero_lt_one (sub_lt_self 1 positive))
+      have near : t ∈ Metric.ball 1 r := by
+        rw [(SymmetricIntervals 1 r).1]
+        exact ⟨(max_lt_iff.mp above).2, below.trans (lt_add_of_pos_right _ positive)⟩
+      exact disjoint near (contains ⟨(max_lt_iff.mp above).1, below⟩)
+  refine ⟨?_, endpoints⟩
+  rw [CloseByIntersection]
+  apply Set.Subset.antisymm
+  · intro x member
+    have closed := (RealIntervalsAndRays (zero_lt_one : (0 : ℝ) < 1)).2.2.2.1
+    exact Set.mem_sInter.mp member (Set.Icc 0 1) ⟨closed, Set.Ioo_subset_Icc_self⟩
+  · rintro x ⟨lower, upper⟩
+    apply Set.mem_sInter.mpr
+    rintro T ⟨closed, contains⟩
+    obtain ⟨left, right⟩ := endpoints T closed contains
+    rcases lower.eq_or_lt with rfl | above
+    · exact left
+    rcases upper.eq_or_lt with rfl | below
+    · exact right
+    exact contains ⟨above, below⟩
+abbrev CloseOpenUnitInterval := @example_A_2_19 -- 243:29-30
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
