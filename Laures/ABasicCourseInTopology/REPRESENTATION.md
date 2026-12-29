@@ -256,6 +256,17 @@ Neither status indicates successful elaboration.
   nonzero integer power is its absolute value. `Nat.card` and subgroup
   index use zero for infinite cardinality; an equivalence with the coset
   set, not a numerical zero, describes the infinite case.
+- Examples 8.5.4 (PDF 182, printed 175, lines 17–29): `circleModel 0`
+  is `Wrap`, marked at zero. Positive powers are marked at one. The
+  supplied proof `example_8_5_4_circle` uses the winding isomorphism to
+  identify the marked images with the subgroups of multiples, then
+  lifts the coset isomorphism through the fiber functor. The printed
+  count includes zero; `p182_l24_corrected` restricts only the finite
+  count, and `p182_l24_counterexample` proves infinitude at zero.
+  In `example_8_5_4_symmetric`, membership of the three transpositions
+  and one three-cycle determines a subgroup. The three stabilizer
+  quotients are identified with the same action on `Fin 3`; this gives
+  rigidity directly, without using the subsequent Weyl group formula.
 - The Klein bottle here is the torus modulo a half-period translation
   and reflection of the second circle. The strip uses the corresponding
   involution of a cylinder. These quotient models do not assert a

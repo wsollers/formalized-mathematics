@@ -156,6 +156,8 @@ import Laures.ABasicCourseInTopology.Chapter08.FieldActions
 import Laures.ABasicCourseInTopology.Chapter08.Pointed
 import Laures.ABasicCourseInTopology.Chapter08.Correspondence
 import Laures.ABasicCourseInTopology.Chapter08.Counting
+import Laures.ABasicCourseInTopology.Chapter08.CircleCovers
+import Laures.ABasicCourseInTopology.Chapter08.SymmetricOrbits
 import Laures.ABasicCourseInTopology.Chapter08.Tori
 import Laures.ABasicCourseInTopology.Chapter08.SurfaceCharacters
 import Laures.ABasicCourseInTopology.Chapter08.Balloons

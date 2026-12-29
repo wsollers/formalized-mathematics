@@ -98,14 +98,15 @@ def isPermutationTable (u : SheetMap) := (∀ i, u i = i) ∨ (∀ i, u i = cycl
   (∀ i, u i = swapFirstTwo i) ∨ (∀ i, u i = swapLastTwo i) ∨ (∀ i, u i = threeEntryMap 2 1 0 i)
 instance (u : SheetMap) : Decidable (isPermutationTable u) := by unfold isPermutationTable; infer_instance
 
+theorem enumeratePermutations (p : Equiv.Perm SheetLabel) : isPermutationTable p := by
+  have exhaustive : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → isPermutationTable (threeEntryMap i j k) := by decide
+  rw [← reconstructTable p]
+  exact exhaustive _ _ _ (p.injective.ne (by decide)) (p.injective.ne (by decide))
+    (p.injective.ne (by decide))
+
 theorem p189_l07 (u v : Equiv.Perm SheetLabel)
     (kleinRelation : ∀ i, v (u (v i)) = u i) (noCommonFixedPoint : ∀ i, u i ≠ i ∨ v i ≠ i) :
     ∃ f : SheetMap, Function.Bijective f ∧ matchesStandardPair f u v := by
-  have enumerate (p : Equiv.Perm SheetLabel) : isPermutationTable p := by
-    have exhaustive : ∀ i j k, i ≠ j → j ≠ k → i ≠ k → isPermutationTable (threeEntryMap i j k) := by decide
-    rw [← reconstructTable p]
-    exact exhaustive _ _ _ (p.injective.ne (by decide)) (p.injective.ne (by decide))
-      (p.injective.ne (by decide))
   have classifyPairs (r s : SheetMap) (firstTable : isPermutationTable r) (secondTable : isPermutationTable s)
       (relation : ∀ i, s (r (s i)) = r i) (movesEveryLabel : ∀ i, r i ≠ i ∨ s i ≠ i) :
       matchesStandardPair id r s ∨ matchesStandardPair cycle r s ∨ matchesStandardPair inverseCycle r s ∨ matchesStandardPair swapFirstTwo r s ∨
@@ -114,7 +115,7 @@ theorem p189_l07 (u v : Equiv.Perm SheetLabel)
       rcases secondTable with column|column|column|column|column|column <;>
       rw [funext row,funext column] at relation movesEveryLabel ⊢ <;>
       revert relation movesEveryLabel <;> decide
-  rcases classifyPairs u v (enumerate u) (enumerate v) kleinRelation noCommonFixedPoint with
+  rcases classifyPairs u v (enumeratePermutations u) (enumeratePermutations v) kleinRelation noCommonFixedPoint with
     matchPair|matchPair|matchPair|matchPair|matchPair|matchPair <;>
     refine ⟨_,?_,matchPair⟩ <;> unfold Function.Bijective Function.Injective Function.Surjective <;> decide
 abbrev TwoTransitiveKleinTables := @p189_l07

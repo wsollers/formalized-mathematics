@@ -43,8 +43,8 @@ close a false original statement.
 | 8.2 | 13 | 1 | 0 | 14 |
 | 8.3 | 21 | 5 | 1 | 27 |
 | 8.4 | 26 | 1 | 0 | 27 |
-| 8.5 | 63 | 1 | 16 | 80 |
-| Chapter08, PDF 162–189, printed 155–182 | 186 | 13 | 22 | 221 |
+| 8.5 | 67 | 1 | 14 | 82 |
+| Chapter08, PDF 162–189, printed 155–182 | 190 | 13 | 20 | 223 |
 | 9.1 | 47 | 2 | 2 | 51 |
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 60 | 16 | 12 | 88 |
 | 11.3 (Outlook) | 40 | 15 | 8 | 63 |
 | Chapter11, PDF 224–242, printed 219–237 | 120 | 50 | 22 | 192 |
-| Book total | 1657 | 189 | 170 | 2016 |
+| Book total | 1661 | 189 | 168 | 2018 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -173,14 +173,21 @@ exercise records. Two geometric applications remain open:
   orbits, but the geometric surface group identification remains open
   in Chapter07.
 
-The other 20 open records concern the signed sheet count, the scope of
-the composition chart, complex regularity and branching, the Klein
-diagrams, circle and symmetric-group examples,
-the local and connectedness qualifications for quotient and universal
+Examples 8.5.4 (printed p. 175) now have supplied proofs for the circle
+(`example_8_5_4_circle`) and the symmetric group on three letters
+(`example_8_5_4_symmetric`). Winding gives the image subgroup of each
+circle model. The three point stabilizers give distinct but isomorphic
+orbits with trivial automorphisms. The finite arrow count `p182_l24`
+remains open as printed: the separate correction and counterexample
+distinguish positive target index from the real cover at index zero.
+
+The 18 open non-exercise records concern the signed sheet count, the
+scope of the composition chart, complex regularity and branching, the
+Klein diagrams, the zero-index count, the local and connectedness
+qualifications for quotient and universal
 covers, the four-valent tree, the spin and Poincaré sphere examples, and
 the precise category for the algebraic analogy. The ledger separates
 corrections and finite action calculations from their original claims.
-No elaboration or compilation was run.
 
 Chapter09 covers local products, structure groups and gluing, principal
 and associated bundles, discrete actions and monodromy, linear charts,
@@ -236,7 +243,7 @@ decomposition, the empty point resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 170 open items in
+Outlook. There is no next chapter. The 168 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 
