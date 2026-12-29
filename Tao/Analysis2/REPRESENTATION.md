@@ -2254,6 +2254,10 @@ polynomial itself. The opposite order in the coefficient formula
 calls for conjugate symmetry, leaving the sum of the products
 of each coefficient with its complex conjugate. Injectivity of
 the real embedding gives the real norm identity.
+For the full corollary identify the given function with its
+expansion in the continuous periodic subspace. The condition
+−N ≤ n ≤ N is exactly membership in `frequencyBand N`, and the
+two strict inequalities n > N or n < −N express its complement.
 
 Definition 5.3.7 prints a real input space. Its integral formula is
 proved for real functions embedded in the complex plane as well as

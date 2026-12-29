@@ -75,6 +75,31 @@ theorem corollary_5_3_6_norm (N : ℕ) (c : ℤ → ℂ) :
 
 abbrev FinitePlancherel := corollary_5_3_6_norm
 
+/-- Corollary 5.3.6, PDF 114. State the three identities for the
+given function, with the frequency inequalities as printed. -/
+theorem corollary_5_3_6 {f : ContinuousPeriodicFunction} (N : ℕ) (c : ℤ → ℂ)
+    (expansion : f.val = trigSum N c) :
+    (∀ n : ℤ, -(N : ℤ) ≤ n → n ≤ N →
+      c n = ContinuousPeriodicInner f (characterFunction n)) ∧
+    (∀ n : ℤ, n > N ∨ n < -(N : ℤ) →
+      0 = ContinuousPeriodicInner f (characterFunction n)) ∧
+    ContinuousPeriodicNorm f ^ 2 = ∑ n ∈ frequencyBand N, ‖c n‖ ^ 2 := by
+  have same : f = trigSumFunction N c := Subtype.ext expansion
+  rw [same]
+  refine ⟨?_, ?_, corollary_5_3_6_norm N c⟩
+  · intro n lower upper
+    have inside := inFrequencyBand.mpr ⟨lower, upper⟩
+    rw [corollary_5_3_6_coeff, truncated, if_pos inside]
+  · intro n outside
+    have omitted : n ∉ frequencyBand N := by
+      rw [inFrequencyBand]
+      omega
+    rw [corollary_5_3_6_coeff, truncated, if_neg omitted]
+
+abbrev TrigPolynomialInnerFormulas := @corollary_5_3_6
+abbrev exercise_5_3_3 := @corollary_5_3_6
+abbrev VerifyTrigPolynomialFormulas := @exercise_5_3_3
+
 end
 
 end Tao.Analysis2.Chapter05

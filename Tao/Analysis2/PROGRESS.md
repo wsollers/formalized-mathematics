@@ -862,6 +862,9 @@ For the norm identity (`corollary_5_3_6_norm`, PDF 114), the
 supplied proof follows the expansion in Exercise 5.3.3.
 Conjugate symmetry pairs each recovered coefficient with
 its complex conjugate.
+The complete Corollary 5.3.6 (`corollary_5_3_6`, PDF 114)
+combines both proofs for a specified expansion and gives
+the answer to Exercise 5.3.3 (`exercise_5_3_3`, PDF 116).
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

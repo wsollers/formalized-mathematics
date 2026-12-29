@@ -57,7 +57,13 @@ abbrev FiniteFourierEnergy := @p115_l27
 theorem remark_5_3_8_support (hf : TrigPolynomial f) :
     ∃ N, ∀ n ∉ frequencyBand N, FourierTransform f n = 0 := by
   obtain ⟨_,N,c,rfl⟩ := hf
-  exact ⟨N,fun n hn => ((corollary_5_3_6 N c rfl).2.1 n hn).symm⟩
+  refine ⟨N, ?_⟩
+  intro n outside
+  have beyond : n > N ∨ n < -(N : ℤ) := by
+    rw [inFrequencyBand] at outside
+    omega
+  have zero := (corollary_5_3_6 (f := trigSumFunction N c) N c rfl).2.1 n beyond
+  exact (periodicInnerExtension (trigSumFunction N c) (characterFunction n)).trans zero.symm
 
 abbrev FiniteFourierSupport := @remark_5_3_8_support
 

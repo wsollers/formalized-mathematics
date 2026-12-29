@@ -1,10 +1,8 @@
 import Tao.Analysis2.Chapter05.CharacterCoefficients
 import Tao.Analysis2.Chapter05.PeriodicNormLaws
 
-/-! Corollary 5.3.6 and Exercise 5.3.3 (PDF 114–116).
-Expand the inner product in its first argument. Against one character
-orthogonality isolates the coefficient. Against the polynomial itself
-the terms are the squared moduli of those coefficients. -/
+/-! Transfer the formulas in Corollary 5.3.6 to the extended
+inner product and norm used for Fourier series. -/
 
 namespace Tao.Analysis2.Chapter05
 
@@ -12,7 +10,7 @@ noncomputable section
 
 open scoped ComplexConjugate
 
-variable {f g : ℝ → ℂ}
+variable {g : ℝ → ℂ}
 
 /-- The extension to general inputs agrees on continuous characters. -/
 theorem extendedCharacterOrthonormal (n m : ℤ) :
@@ -54,19 +52,6 @@ theorem extendedTrigNormSquared (N : ℕ) (c : ℤ → ℂ) :
     PeriodicNorm (trigSum N c) ^ 2 = ∑ n ∈ frequencyBand N, ‖c n‖ ^ 2 := by
   exact (congrArg (· ^ 2) (periodicNormExtension (trigSumFunction N c))).trans
     (corollary_5_3_6_norm N c)
-
-theorem corollary_5_3_6 (N : ℕ) (c : ℤ → ℂ) (he : f = trigSum N c) :
-    (∀ n ∈ frequencyBand N, c n = PeriodicInner f (character n)) ∧
-    (∀ n ∉ frequencyBand N, 0 = PeriodicInner f (character n)) ∧
-    PeriodicNorm f ^ 2 = ∑ n ∈ frequencyBand N, ‖c n‖ ^ 2 := by
-  subst f
-  exact ⟨fun n hn => by rw [extendedTrigCoefficient,truncated,if_pos hn],
-    fun n hn => by rw [extendedTrigCoefficient,truncated,if_neg hn],
-    extendedTrigNormSquared N c⟩
-
-abbrev TrigPolynomialInnerFormulas := @corollary_5_3_6
-abbrev exercise_5_3_3 := @corollary_5_3_6
-abbrev VerifyTrigPolynomialFormulas := @exercise_5_3_3
 
 end
 
