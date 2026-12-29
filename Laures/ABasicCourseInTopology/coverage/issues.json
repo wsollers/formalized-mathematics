@@ -164,10 +164,9 @@
     {"id":"p239_l26","pdf":[239,239],"lines":[24,38],"issue":"Taking free groups a second time does not preserve even the zero object. The unnormalized complex on the groups themselves is separate from the normalized equivalence.","counterexample":"p239_l26_counterexample","correction":"p239_l21"},
     {"id":"p239_l45","pdf":[239,240],"lines":[45,6],"issue":"One needs the comparison of simplicial group homotopy with normalized homology and realization, including the group structure on components in degree zero."},
     {"id":"p241_l08","pdf":[241,241],"lines":[8,11],"issue":"The categorical equivalence on a component is not the edge-path theorem. An explicit group isomorphism from loop classes is still needed."},
-    {"id":"p241_l12","pdf":[241,241],"lines":[12,18],"issue":"Component labels and the equivalences on the full subgroupoids are available. The coproduct comparison for this representative family has not been assembled."},
     {"id":"p242_l10","pdf":[242,242],"lines":[10,11],"issue":"The empty source gives an empty realization; a contraction needs a choice of base vertex.","counterexample":"p242_l10_counterexample","correction":"p242_l10_corrected"},
     {"id":"p242_l28","pdf":[242,242],"lines":[27,30],"issue":"A chain of distinct regions with possible repetitions is not an arbitrary index tuple. Even the vertices disagree for a repeated singleton cover.","counterexample":"p242_l28_counterexample","correction":"p242_l28_corrected"},
-    {"id":"p242_l31","pdf":[242,242],"lines":[31,33],"issue":"The source does not specify the cover hypotheses, and the two nerve models differ. No precise good-cover hypothesis or comparison theorem is inferred from the citation alone."}
+    {"id":"p242_l31","pdf":[242,242],"lines":[31,33],"issue":"Allowing the empty finite index set makes the whole nonempty space terminal in the intersection poset. Even the open singleton cover of two discrete points fails the comparison for that nerve. The text does not specify the cover hypotheses or distinguish that poset from the ordered nerve; the example does not refute a good-cover theorem for the latter.","counterexample":"p242_l31_counterexample"}
   ],
   "exclusions": [
     {"pdf":[12,12],"lines":[3,9],"reason":"Introduction and notation; the limit criterion is inventoried with the sequence supplement."},

@@ -57,9 +57,9 @@ close a false original statement.
 | Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 109 |
 | 11.1 | 20 | 19 | 2 | 41 |
 | 11.2 | 60 | 16 | 12 | 88 |
-| 11.3 (Outlook) | 40 | 15 | 8 | 63 |
-| Chapter11, PDF 224–242, printed 219–237 | 120 | 50 | 22 | 192 |
-| Book total | 1661 | 189 | 168 | 2018 |
+| 11.3 (Outlook) | 43 | 15 | 7 | 65 |
+| Chapter11, PDF 224–242, printed 219–237 | 123 | 50 | 21 | 194 |
+| Book total | 1664 | 189 | 167 | 2020 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -230,20 +230,26 @@ and mapping-space supplements, and the Outlook. Exercises 171–175 have nine
 draft records, including the boundary description and homeomorphism for
 174 and the filtration, labels, pushout and realization for 175.
 
-Of the 22 open records in Chapter11, two concern the comparison of homotopy
+The new proof of the groupoid sum on printed p. 236 (`p241_l12`) splits
+the realization into the full subgroupoids and sums the homotopies from
+the representative automorphism groups. On p. 237, `p242_l31_poset` and
+`p242_l31_counterexample` isolate the empty intersection obstruction for
+the literal poset, not the ordered nerve. These drafts await Lean CI.
+
+Of the 21 open records in Chapter11, two concern the comparison of homotopy
 theories and existence in the generator presentation. Section 11.2 retains
 12: the topological cell-complex and separation arguments, two overbroad
 grid claims, four weak-equivalence claims, the printed horn test, the
 Serre comparison and its dimension mismatch, and recovery of the actual
-mapping space after realization. The eight Outlook gaps concern invariance
+mapping space after realization. The seven Outlook gaps concern invariance
 and homotopy computations for linearization, a second free-group operation
-in the chain formula, the groupoid fundamental group and coproduct
-decomposition, the empty point resolution, and two cover-nerve comparisons.
+in the chain formula, the groupoid fundamental group, the empty point
+resolution, and two cover-nerve comparisons.
 
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 168 open items in
+Outlook. There is no next chapter. The 167 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

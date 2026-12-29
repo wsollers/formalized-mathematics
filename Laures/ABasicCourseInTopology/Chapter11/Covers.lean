@@ -1,10 +1,11 @@
 import Laures.ABasicCourseInTopology.Chapter11.Resolutions
-import Laures.ABasicCourseInTopology.Chapter11.Nerves
+import Laures.ABasicCourseInTopology.Chapter11.Classifying
 import Mathlib.Tactic.FinCases
 
 noncomputable section
 namespace Laures.ABasicCourseInTopology.Chapter11
 open CategoryTheory Simplicial Opposite Topology Set
+open scoped ContinuousMap
 universe u
 variable {X J : Type u} [TopologicalSpace X] (cover : J → Set X)
 
@@ -118,5 +119,45 @@ theorem p242_l28_counterexample :
     equivalence.symm.injective (nerveEquiv.injective (unique _ _))
   exact Bool.false_ne_true.symm (congrArg (fun simplex => simplex.val 0) same)
 abbrev RepeatedCoverDistinguishesNerves := p242_l28_counterexample
+
+-- The empty family is finite and its intersection is the whole space.
+theorem p242_l31_poset [Nonempty X] :
+    Nonempty (Glued (nerve (IntersectionPoset cover)) ≃ₕ X) ↔ ContractibleSpace X := by
+  let whole : IntersectionPoset cover :=
+    ⟨univ, univ_nonempty, ∅, finite_empty, by simp [CoverIntersection, p242_l21]⟩
+  have terminal : Limits.IsTerminal whole :=
+    Limits.IsTerminal.ofUniqueHom (fun region => homOfLE (show region ≤ whole from
+      subset_univ region.val)) (fun _ _ => Subsingleton.elim _ _)
+  haveI : ContractibleSpace (Glued (nerve (IntersectionPoset cover))) :=
+    ContractibleFromExtremeObject whole (.inr ⟨terminal⟩)
+  constructor
+  · rintro ⟨equivalence⟩
+    exact equivalence.symm.contractibleSpace
+  intro contractible
+  obtain ⟨collapse⟩ := ContractibleSpace.hequiv_unit (Glued (nerve (IntersectionPoset cover)))
+  obtain ⟨other⟩ := ContractibleSpace.hequiv_unit X
+  exact ⟨collapse.trans other.symm⟩
+abbrev IntersectionPosetComparison := @p242_l31_poset
+
+theorem p242_l31_counterexample :
+    let U : Bool → Set Bool := fun i => {i}
+    (⋃ i, U i) = univ ∧ (∀ i, IsOpen (U i)) ∧
+    (∀ A : Set Bool, A.Nonempty → (CoverIntersection U A).Nonempty →
+      ContractibleSpace ↥(CoverIntersection U A)) ∧
+    ¬ Nonempty (Glued (nerve (IntersectionPoset U)) ≃ₕ Bool) := by
+  intro U
+  refine ⟨iUnion_eq_univ_iff.mpr (fun i => ⟨i,rfl⟩), fun _ => isOpen_discrete _, ?_, ?_⟩
+  · rintro A ⟨i,member⟩ ⟨x,hit⟩
+    haveI : Nonempty ↥(CoverIntersection U A) := ⟨⟨x,hit⟩⟩
+    have only (p : ↥(CoverIntersection U A)) : p.val = i :=
+      mem_iInter₂.mp p.property i member
+    haveI : Subsingleton ↥(CoverIntersection U A) :=
+      ⟨fun p q => Subtype.ext ((only p).trans (only q).symm)⟩
+    infer_instance
+  · intro equivalence
+    haveI := (p242_l31_poset U).mp equivalence
+    exact Bool.false_ne_true (Chapter06.PathPreservesDiscreteValue (ContinuousMap.id Bool)
+      (PathConnectedSpace.joined false true))
+abbrev SingletonCoverPosetCounterexample := p242_l31_counterexample
 
 end Laures.ABasicCourseInTopology.Chapter11

@@ -414,9 +414,17 @@ Neither status indicates successful elaboration.
   alternating complex. Linearization applies the free abelian functor
   **once**, to singular simplices. Classifying spaces use the categorical
   nerve followed by realization; groupoid component labels are isomorphism
-  classes. Fiber resolutions retain the topology of equal-image tuples.
+  classes. For the sum on printed p. 236 (PDF 241, lines 12–18), `p241_l12`
+  takes any section of the object-class quotient. Restricting a diagram
+  can change vertex zero but not its class. This gives a homeomorphism
+  before taking the sum of the component homotopy equivalences. `AsSmall`
+  lifts the single object to the arrow universe; forgetting the lifts is
+  an isomorphism on nerves. Fiber resolutions retain the topology of equal-image tuples.
   A contraction of the total relation requires a chosen vertex; the first
   positively weighted entry detects a stabilizer without a continuity
   assumption on that entry. `IntersectionPoset` uses regions, whereas
   `OrderedCoverNerve` remembers an ordered tuple of indices. They need
-  not agree even in degree zero.
+  not agree even in degree zero. On printed p. 237 (PDF 242, lines 26–33)
+  the empty family is finite. Its intersection is terminal for a nonempty
+  space (`p242_l31_poset`), even for the two-point open singleton cover
+  (`p242_l31_counterexample`). This is not a statement about the ordered nerve.
