@@ -37,9 +37,6 @@ theorem p244_l11 (A : Set X) : interior A = (closure Aᶜ)ᶜ :=
   interior_eq_compl_closure_compl
 abbrev InaccessibleFromOutside := @p244_l11 -- 244:11-13
 
-abbrev proposition_A_2_26 := @proposition_7_2_27
-abbrev ApproachFromBothSides := @proposition_A_2_26 -- 244:35-46
-
 abbrev corollary_A_2_27 := @corollary_7_2_28
 abbrev FrontierIntersection := @corollary_A_2_27 -- 244:49-49
 

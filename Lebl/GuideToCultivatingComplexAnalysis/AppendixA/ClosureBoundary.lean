@@ -294,4 +294,40 @@ theorem proposition_A_2_25 (S : Set X) :
   exact (ClosureProperties S).1.inter openInterior.isClosed_compl
 abbrev InteriorOpenBoundaryClosed := @proposition_A_2_25 -- 244:25-31
 
+/-- Proposition A.2.26. A ball about a boundary point meets S
+by Proposition A.2.21 and cannot lie in S. Conversely, outside
+the boundary some ball misses S or misses its complement. -/
+theorem proposition_A_2_26 {S : Set X} {x : X} :
+    x ∈ frontier S ↔ ∀ r > 0,
+      (Metric.ball x r ∩ S).Nonempty ∧ (Metric.ball x r ∩ Sᶜ).Nonempty := by
+  obtain ⟨inside, boundary⟩ := InteriorAndFrontier S
+  rw [boundary]
+  constructor
+  · rintro ⟨nearby, notInterior⟩ r positive
+    refine ⟨ApproachFromWithin.mp nearby r positive, ?_⟩
+    by_contra misses
+    have included : Metric.ball x r ⊆ S := by
+      intro z near
+      by_contra outside
+      exact misses ⟨z, near, outside⟩
+    rw [inside] at notInterior
+    exact notInterior ⟨included (Metric.mem_ball_self positive), r, positive, included⟩
+  · intro meetsBoth
+    by_contra missing
+    by_cases nearby : x ∈ closure S
+    · have member : x ∈ interior S := by
+        by_contra notInterior
+        exact missing ⟨nearby, notInterior⟩
+      rw [inside] at member
+      obtain ⟨_, r, positive, included⟩ := member
+      obtain ⟨z, near, outside⟩ := (meetsBoth r positive).2
+      exact outside (included near)
+    · obtain ⟨closed, contains, _⟩ := ClosureProperties S
+      have openComplement := (OpenAndClosedCriteria _).2.mp closed
+      obtain ⟨r, positive, disjoint⟩ :=
+        (OpenAndClosedCriteria _).1.mp openComplement x nearby
+      obtain ⟨z, near, member⟩ := (meetsBoth r positive).1
+      exact disjoint near (contains member)
+abbrev ApproachFromBothSides := @proposition_A_2_26 -- 244:35-46
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
