@@ -3639,3 +3639,15 @@ and let t tend to zero. Thus every repeated value is determined.
 By Proposition 1 of §10.5 each differential is symmetric. Apply
 part (a) to its difference from the corresponding symmetric
 coefficient to recover all tuples.
+
+PDF 112:16–19. Supplied solution of §10.6.4 Problem 2(c).
+Set α(h) equal to |h| on the rationals and to zero elsewhere.
+Then |α(h)| ≤ |h|, so it tends to zero. The real function
+f(h) = |h|ⁿ α(h) has the expansion in part (b) with all
+coefficients zero, hence even symmetric. At each positive
+rational q the value is positive, while the limit through
+irrationals is zero. An nth differential at zero for n > 1
+would imply a second differential there and therefore a first
+differential in a whole neighborhood of zero. By §10.3 this
+would give continuity at a positive rational in that neighborhood,
+a contradiction.

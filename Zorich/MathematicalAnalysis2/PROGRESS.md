@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-and §10.6.4 through Problem 2(b) (printed pp. 1–95, PDF 18:1–112:15).
-The next passage begins at PDF 112:16.
+and §10.6.4 through Problem 2(c) (printed pp. 1–95, PDF 18:1–112:19).
+The next passage begins at PDF 112:20.
 The pass also covers §10.6.4 Problem 3(a), cited in Example 1
 (printed p. 95, PDF 112:29–34), and Problem 5(a), needed in Example 3
 (printed p. 95, PDF 112:43–46).
@@ -58,10 +58,10 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
-| §10.6.4 Through Problem 2(b) | 111–112 | 7 | 0 | 1 | 8 |
+| §10.6.4 Through Problem 2(c) | 111–112 | 8 | 0 | 1 | 9 |
 | §10.6.4 Problem 3(a) | 112 | 1 | 0 | 0 | 1 |
 | §10.6.4 Problem 5(a) | 112 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–112 | 925 | 25 | 53 | 1003 |
+| Cumulative | 18–112 | 926 | 25 | 53 | 1004 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1416,6 +1416,10 @@ printed. `AlternatingTaylorCoefficient.lean` refutes the statement
 with the determinant. `TaylorCoefficientUniqueness.lean` proves
 uniqueness on repeated inputs and the corrected conclusion for
 symmetric multilinear coefficients.
+
+§10.6.4 Problem 2(c) (`exercise_10_6_2_c`) in
+`ExpansionWithoutHigherDifferential.lean` supplies a counterexample
+for each order greater than one, with every coefficient zero.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
