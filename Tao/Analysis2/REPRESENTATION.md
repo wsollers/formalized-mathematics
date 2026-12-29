@@ -2180,7 +2180,12 @@ zero by `meanSquareDistanceSquared`. In the other direction,
 continuity of the square root at zero and `p112_l14` recover
 the distance limit.
 
-The norm comparison immediately gives Exercise 5.2.6(a).
+For Exercise 5.2.6(a) apply the norm comparison to f − g.
+By the formula for the uniform distance this gives
+`meanSquareLeUniform`. Proposition 3.4.4 converts the hypothesis
+into convergence in the uniform metric. For each positive ε,
+the same index beyond which the uniform distances are at most
+ε also controls the mean square distances.
 
 ## §5.2 Failure of completeness and comparison of limits
 

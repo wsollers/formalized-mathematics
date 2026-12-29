@@ -821,6 +821,9 @@ for the metric laws. The comparison `compareSquaredDistances`
 puts the sum and integral of squared differences side by side.
 The convergence test (`p112_l28`, PDF 112) squares a distance
 tending to zero and takes square roots for the converse.
+Exercise 5.2.6(a) (`exercise_5_2_6_a`, PDF 113) uses the
+comparison of the two distances to carry uniform convergence
+to convergence in mean square with the same threshold.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
