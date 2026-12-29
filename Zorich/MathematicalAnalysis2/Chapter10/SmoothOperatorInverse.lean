@@ -18,7 +18,7 @@ private def repackageDerivative :
     ⟨⟨textbookOperator, fun _ _ => rfl⟩, fun _ _ => rfl⟩
   linear.mkContinuous 1 (fun L => by rw [one_mul]; exact (textbookOperatorNorm L).le)
 
-private theorem stagesOfSmooth {U : Set X} {f : X → Y} (domain : IsOpen U)
+theorem stagesOfSmooth {U : Set X} {f : X → Y} (domain : IsOpen U)
     (n : ℕ) (regular : ContDiffOn K n f U) : continuousStages K U n f := by
   induction n generalizing Y with
   | zero => rw [continuousStages]; exact regular.continuousOn

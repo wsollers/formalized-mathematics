@@ -3702,3 +3702,38 @@ Thus Q−R minus its own mean integrates to zero against all
 such g. By part (a) it vanishes identically. Now Q = R + c
 has derivative P, one-sided at the endpoints, which proves
 (10.80) without requiring second partials of L.
+
+PDF 112:39–42. Supplied solution of §10.6.4 Problem 4.
+Use the nonnegative radius as ordinate and the C¹ graphs of
+Example 1 with a < b and positive circle radii A and B.
+`RevolutionElement.lean` computes the two tangent vectors
+of (x, f cos θ, f sin θ). The area of their parallelogram
+integrated in θ gives 2πf√(1+f′²). No surface theory from a
+later chapter is needed.
+
+On the open set of positive profiles the first variation and
+the stationarity argument extracted from Problem 3(b) give
+p′ = s, where s = √(1+f′²) and p = ff′/s. Thus (f²−p²)′ = 0,
+so f/s = c > 0. Now p = cf′, and (arsinh f′)′ = 1/c.
+This proves f(x) = c cosh((x−d)/c), including at horizontal
+tangents, without assuming f twice differentiable. Since
+|p| < f and p′ ≥ 1, a separation b−a ≥ A+B precludes a minimum.
+
+To test global minimality, put D = b−a and vary T > 0. Let
+H(t) = (A sinh(T−t) + B sinh t)/sinh T, so H″ = H, H(0) = A,
+H(T) = B. Define E(T) = (D²/T + BH′(T) − AH′(0))/2.
+For k = D/T compare the area divided by 2π with the total
+increment E(T) of kx + H′(t)(f−H(t)/2) − k²t/2.
+Taking t(a) = 0 and q = t′ = s/f, with T = t(b), gives the
+lower bound E(T). The difference of the densities times 2q
+is (q(f−H))² + (f′−qH′)² + (1−qk)². Conversely for each
+T > 0 the positive graph H((x−a)/k) has area at most 2πE(T)
+by the square inequality. A minimizing catenary has T = D/c
+and coincides with this interpolant. Thus minimization of
+E on the positive half-line is an exact scalar selection test.
+
+If the radius vanishes anywhere, split the integral there and
+use s > |f′|. The two parts together give area strictly greater
+than π(A²+B²). Positive interpolants approach or improve upon
+this bound, since E(T) ≤ (A²+B²)/2 + (D²+A²+B²)/(2T). Hence
+even permitting contact with the axis leaves the answer unchanged.

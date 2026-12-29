@@ -6,26 +6,25 @@ open Set MeasureTheory
 
 variable {a b A B : ℝ} {L : LagrangianPoint → ℝ}
 
--- PDF 112:35–38. Supplied solution of §10.6.4 Problem 3(b).
--- Keep L of class C¹ as in (10.72). In place of differentiating
--- the continuous velocity partial Q in advance, integrate the
--- position partial P. Integration by parts then tests Q − ∫P.
-theorem exercise_10_6_3_b (ordered : a < b)
-    (smooth : definition_10_4_1 ℝ univ L) {p : curvePair a b}
-    (fixed : p ∈ twiceDifferentiableEndpointCurves ordered.le A B)
-    (extremum : affineExtremum (formula_10_71 a b L ∘ Prod.fst)
-      (twiceDifferentiableEndpointCurves ordered.le A B) p) :
+-- This part of the argument uses only stationarity against C²
+-- variations. Problem 4 also needs it for a C¹ meridian.
+theorem eulerLagrangeOfStationaryTests (ordered : a < b)
+    (smooth : definition_10_4_1 ℝ univ L) {f : differentiableCurves a b}
+    (stationaryTests : ∀ h : differentiableCurves a b, twiceContinuouslyDifferentiableCurve h →
+      curveIntegrand h.val.1 a = 0 → curveIntegrand h.val.1 b = 0 →
+      (∫ x in a..b, lagrangianPartial L (trajectory f x) 1 * curveIntegrand h.val.1 x +
+        lagrangianPartial L (trajectory f x) 2 * curveIntegrand h.val.2 x) = 0) :
     ∀ x ∈ Icc a b,
-      HasDerivWithinAt (velocityPartial L ∘ trajectory p.1)
-        (lagrangianPartial L (trajectory p.1 x) 1) (Icc a b) x ∧
-      lagrangianPartial L (trajectory p.1 x) 1 -
-        derivWithin (velocityPartial L ∘ trajectory p.1) (Icc a b) x = 0 := by
-  let P := fun x => lagrangianPartial L (trajectory p.1 x) 1
-  let Q := velocityPartial L ∘ trajectory p.1
+      HasDerivWithinAt (velocityPartial L ∘ trajectory f)
+        (lagrangianPartial L (trajectory f x) 1) (Icc a b) x ∧
+      lagrangianPartial L (trajectory f x) 1 -
+        derivWithin (velocityPartial L ∘ trajectory f) (Icc a b) x = 0 := by
+  let P := fun x => lagrangianPartial L (trajectory f x) 1
+  let Q := velocityPartial L ∘ trajectory f
   have position : ContinuousOn P (Icc a b) :=
-    (lagrangianPartial_continuous smooth 1).comp_continuousOn (trajectoryContinuous p.1)
+    (lagrangianPartial_continuous smooth 1).comp_continuousOn (trajectoryContinuous f)
   have velocity : ContinuousOn Q (Icc a b) :=
-    (lagrangianPartial_continuous smooth 2).comp_continuousOn (trajectoryContinuous p.1)
+    (lagrangianPartial_continuous smooth 2).comp_continuousOn (trajectoryContinuous f)
   -- The construction in part (a) gives a primitive R of P,
   -- continuous even at the endpoints.
   obtain ⟨_, R, _, _, _, continuous, rate⟩ := endpointTestFunction ordered position
@@ -35,8 +34,7 @@ theorem exercise_10_6_3_b (ordered : a < b)
   have tests (h : differentiableCurves a b) (regular : twiceContinuouslyDifferentiableCurve h)
       (left : curveIntegrand h.val.1 a = 0) (right : curveIntegrand h.val.1 b = 0) :
       (∫ x in a..b, (Q x - R x) * curveIntegrand h.val.2 x) = 0 := by
-    have stationary := stationaryTwiceDifferentiableVariation ordered.le smooth fixed extremum
-      h regular left right
+    have stationary := stationaryTests h regular left right
     have slope (x : ℝ) (member : x ∈ Icc a b) :
         HasDerivWithinAt (curveIntegrand h.val.1) (curveIntegrand h.val.2 x) (Icc a b) x := by
       rw [curveIntegrandAt _ member]
@@ -68,6 +66,23 @@ theorem exercise_10_6_3_b (ordered : a < b)
     exact fun y hy => sub_eq_iff_eq_add'.mp (constant y hy)
   exact ⟨derivative, sub_eq_zero.mpr
     (derivative.derivWithin (uniqueDiffOn_Icc ordered x member)).symm⟩
+
+-- PDF 112:35–38. Supplied solution of §10.6.4 Problem 3(b).
+-- Keep L of class C¹ as in (10.72). In place of differentiating
+-- the continuous velocity partial Q in advance, integrate the
+-- position partial P. Integration by parts then tests Q − ∫P.
+theorem exercise_10_6_3_b (ordered : a < b)
+    (smooth : definition_10_4_1 ℝ univ L) {p : curvePair a b}
+    (fixed : p ∈ twiceDifferentiableEndpointCurves ordered.le A B)
+    (extremum : affineExtremum (formula_10_71 a b L ∘ Prod.fst)
+      (twiceDifferentiableEndpointCurves ordered.le A B) p) :
+    ∀ x ∈ Icc a b,
+      HasDerivWithinAt (velocityPartial L ∘ trajectory p.1)
+        (lagrangianPartial L (trajectory p.1 x) 1) (Icc a b) x ∧
+      lagrangianPartial L (trajectory p.1 x) 1 -
+        derivWithin (velocityPartial L ∘ trajectory p.1) (Icc a b) x = 0 := by
+  exact eulerLagrangeOfStationaryTests ordered smooth
+    (stationaryTwiceDifferentiableVariation ordered.le smooth fixed extremum)
 
 abbrev EulerLagrangeForTwiceDifferentiableCompetitors := @exercise_10_6_3_b
 
