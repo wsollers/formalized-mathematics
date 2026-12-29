@@ -3798,3 +3798,37 @@ inequality for graph speed used in part (b) by the weight
 1/√x. The linear term integrates to zero since both graphs have
 the same horizontal displacement. This proves the minimum on
 each initial graph without a corner or a prescribed final slope.
+
+PDF 112:53–113:5. Supplied solution of §10.6.4 Problem 5(d).
+Use the parametrized tracks of part (c) in the coordinate
+system of Example 3. Take the trial cycloid (10.92) of scale r
+through the endpoint on its first arch, with final parameter
+T in (0,2π). Its time to parameter t is t√(r/g). By part (c),
+any initial arc of the minimizing track ending there takes at
+most T√(r/g). To justify continuing the calculation across
+a vertical turning point, compare the two tangent directions
+from (10.88) directly, without inverting the depth.
+
+Write θ for elapsed time divided by 2√(r/g), so the trial
+tangent angle equals θ. Compare any track (x,y) to the trial
+direction at angle α = θ+δ. The comparison quantity
+D = 2rα − x cot α − y vanishes on the trial arc with δ = 0.
+Whenever 0 < α < π it is nondecreasing along a competitor.
+Indeed, the speed law gives x′²+y′² = 8rx θ′². Project onto
+(cos α,sin α) and use 2r sin α + x/sin α ≥ √(8rx) to see
+D′ ≥ 0. Continuity joins the finitely many exceptional points.
+Arrival with θ < T/2 would give a contradiction by choosing
+δ = T/2 − θ at the endpoint. Then D starts at 2rδ > 0 and
+ends at zero. This also proves minimality of the first arch.
+
+For equal times let δ decrease to zero in the initial comparison.
+Clearing the sine first shows that zero elapsed time forces
+zero depth. Every nontrivial initial interval contains a point
+of positive depth. Thus θ > 0 after the start, and D with δ = 0
+is nonnegative and ends at zero. It vanishes throughout.
+On each remaining arc its increment as a function of δ has
+a minimum at zero, so x/sin² θ has the same value at the two
+ends. At the prescribed endpoint that value is 2r. Substitution
+in D = 0 gives y = r(2θ−sin 2θ). Hence t = 2θ gives (10.92)
+throughout, with a continuous nondecreasing parameter covering
+[0,T]. This argument uses no hypothesis on the sign of x′.
