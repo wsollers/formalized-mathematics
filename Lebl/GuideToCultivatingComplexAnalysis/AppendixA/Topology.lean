@@ -20,9 +20,6 @@ abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 theorem p243_l22 (A : Set X) : Dense A ↔ closure A = univ := dense_iff_closure_eq
 abbrev DensityByClosure := @p243_l22 -- 243:22-22
 
-abbrev proposition_A_2_18 := @proposition_7_2_19
-abbrev ClosureProperties := @proposition_A_2_18 -- 243:23-28
-
 abbrev example_A_2_19 := @example_7_2_20
 abbrev CloseOpenUnitInterval := @example_A_2_19 -- 243:29-30
 

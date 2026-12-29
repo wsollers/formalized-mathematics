@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 117 | 170 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 118 | 169 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1856 | 421 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1857 | 420 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1001,6 +1001,11 @@ supersets. To identify this set with Mathlib's closure, use
 its metric membership criterion. A ball disjoint from the
 set gives a closed superset missing its center. Conversely,
 a point outside a closed superset has such a ball.
+
+Proposition A.2.18 uses Lebl's intersection proof. The whole
+space belongs to the family of closed supersets. By Proposition
+A.2.7 their intersection is closed. It contains the original set
+and is contained in that set whenever the latter is closed.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
