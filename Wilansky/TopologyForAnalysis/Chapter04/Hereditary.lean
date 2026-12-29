@@ -127,10 +127,11 @@ def problem_4_1_8_a (x : X) : TopologicalSpace X where
     exact univ_subset_iff.mp ((opened U belongs inside) ▸ subset_sUnion_of_mem belongs)
 abbrev ExcludedPointTopology := @problem_4_1_8_a
 
-theorem problem_4_1_8_b (x : X) : @NormalSpace X (ExcludedPointTopology x) := by
-  letI := ExcludedPointTopology x
+theorem normalOfExcludedPoint {t : TopologicalSpace X} {x : X}
+    (coarser : ExcludedPointTopology x ≤ t) : @NormalSpace X t := by
+  letI := t
   have shrink (A : Set X) (closed : IsClosed A) (outside : x ∉ A) : A = ∅ := by
-    have full : Aᶜ = univ := closed.isOpen_compl outside
+    have full : Aᶜ = univ := coarser _ closed.isOpen_compl outside
     rw [← compl_compl A, full, compl_univ]
   constructor
   intro A B left right apart
@@ -139,6 +140,9 @@ theorem problem_4_1_8_b (x : X) : @NormalSpace X (ExcludedPointTopology x) := by
     exact ⟨univ,∅,isOpen_univ,isOpen_empty,subset_univ _,Subset.rfl,by simp⟩
   · rw [shrink A left inside]
     exact ⟨∅,univ,isOpen_empty,isOpen_univ,Subset.rfl,subset_univ _,by simp⟩
+
+theorem problem_4_1_8_b (x : X) : @NormalSpace X (ExcludedPointTopology x) :=
+  normalOfExcludedPoint (x := x) le_rfl
 abbrev ExcludedPointNormal := @problem_4_1_8_b
 
 abbrev p069_l43 (X : Type*) [TopologicalSpace X] := R0Space X

@@ -1,4 +1,6 @@
 import Wilansky.TopologyForAnalysis.Chapter05.CompactMaps
+import Wilansky.TopologyForAnalysis.Chapter06.QuotientTests
+import Wilansky.TopologyForAnalysis.Chapter10.BaseCodes
 import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Topology.Compactness.Lindelof
 import Mathlib.Topology.Compactness.CountablyCompact
@@ -131,5 +133,139 @@ theorem p382_l73 [T4Space X] (regular : Continuous f) (closed : IsClosedMap f)
   haveI := p383_l07 regular closed onto
   infer_instance
 abbrev OpenAndClosedImagesOfTFourAreTychonoff := @p382_l73
+
+open Chapter06 Chapter10
+
+private theorem firstCountableRationalExtension : @FirstCountableTopology ℝ rationalExtension := by
+  refine @FirstCountableTopology.mk ℝ rationalExtension fun x => ?_
+  unfold rationalExtension
+  by_cases member : x ∈ range ((↑) : ℚ → ℝ)
+  · rw [p111_l31 member]
+    infer_instance
+  rw [p111_l37 member]
+  infer_instance
+
+theorem p378_l54 : @T2Space ℝ rationalExtension ∧ ¬ @PseudoMetrizableSpace ℝ rationalExtension ∧
+    ∃ (M : Type) (_ : MetricSpace M) (q : M → ℝ), Continuous[inferInstance,rationalExtension] q ∧
+      @IsOpenMap M ℝ inferInstance rationalExtension q ∧ Function.Surjective q := by
+  letI := rationalExtension
+  haveI := p111_l42.1
+  haveI := firstCountableRationalExtension
+  obtain ⟨q,continuous,opened,onto⟩ := problem_10_1_201 (X := ℝ)
+  refine ⟨p111_l42.1,?_,BaseCode ℝ,inferInstance,q,continuous,opened,onto⟩
+  intro pseudo
+  letI := pseudoMetrizableSpacePseudoMetric ℝ
+  exact p111_l42.2 inferInstance
+abbrev OpenMetricImageHausdorffNotPseudometrizable := p378_l54
+
+theorem p378_l71 : @T2Space ℝ rationalExtension ∧ ¬ @PseudoMetrizableSpace ℝ rationalExtension ∧
+    ∃ (M : Type) (_ : MetricSpace M) (q : M → ℝ),
+      @IsQuotientMap M ℝ inferInstance rationalExtension q := by
+  obtain ⟨hausdorff,failure,M,metric,q,continuous,opened,onto⟩ := p378_l54
+  exact ⟨hausdorff,failure,M,metric,q,theorem_6_5_1 continuous opened onto⟩
+abbrev MetricQuotientHausdorffNotPseudometrizable := p378_l71
+
+theorem p370_l23 : ¬ @NormalSpace ℝ rationalExtension ∧
+    ∃ (M : Type) (_ : TopologicalSpace M) (q : M → ℝ),
+      NormalSpace M ∧ @IsQuotientMap M ℝ inferInstance rationalExtension q := by
+  obtain ⟨hausdorff,_,M,metric,q,quotient⟩ := p378_l71
+  refine ⟨?_,M,inferInstance,q,inferInstance,quotient⟩
+  letI := rationalExtension
+  exact fun _ => p111_l42.2 inferInstance
+abbrev NormalSpaceCanHaveNonnormalQuotient := p370_l23
+
+theorem p382_l17 : @T2Space ℝ rationalExtension ∧ ¬ @T3Space ℝ rationalExtension ∧
+    ∃ (M : Type) (_ : TopologicalSpace M) (q : M → ℝ),
+      T35Space M ∧ @IsQuotientMap M ℝ inferInstance rationalExtension q := by
+  obtain ⟨hausdorff,_,M,metric,q,quotient⟩ := p378_l71
+  refine ⟨hausdorff,?_,M,inferInstance,q,inferInstance,quotient⟩
+  letI := rationalExtension
+  exact fun _ => p111_l42.2 inferInstance
+abbrev TychonoffQuotientHausdorffNotRegular := p382_l17
+
+theorem p382_l81 : @T2Space ℝ rationalExtension ∧ ¬ @T35Space ℝ rationalExtension ∧
+    ∃ (M : Type) (_ : TopologicalSpace M) (q : M → ℝ),
+      T35Space M ∧ @IsQuotientMap M ℝ inferInstance rationalExtension q := by
+  letI := rationalExtension
+  exact ⟨p382_l17.1,fun _ => p382_l17.2.1 inferInstance,p382_l17.2.2⟩
+abbrev TychonoffQuotientHausdorffNotTychonoff := p382_l81
+
+theorem p382_l53 : ¬ @T3Space ℝ rationalExtension ∧ ∀ x y : ℝ, x ≠ y →
+    ∃ A ∈ @nhds ℝ rationalExtension x, ∃ B ∈ @nhds ℝ rationalExtension y,
+      IsClosed[rationalExtension] A ∧ IsClosed[rationalExtension] B ∧ Disjoint A B := by
+  refine ⟨p382_l17.2.1,?_⟩
+  intro x y different
+  obtain ⟨U,V,left,right,first,second,apart⟩ := t2_separation different
+  obtain ⟨A,nearA,closedA,insideA⟩ := exists_mem_nhds_isClosed_subset (left.mem_nhds first)
+  obtain ⟨B,nearB,closedB,insideB⟩ := exists_mem_nhds_isClosed_subset (right.mem_nhds second)
+  have finer : rationalExtension ≤ (inferInstance : TopologicalSpace ℝ) := inf_le_left
+  exact ⟨A,nhds_mono finer nearA,B,nhds_mono finer nearB,closedA.mono finer,closedB.mono finer,
+    apart.mono insideA insideB⟩
+abbrev DisjointClosedNeighborhoodsDoNotGiveRegularity := p382_l53
+
+private theorem collapseClosed {S : Set X} (closed : IsClosed S) :
+    IsClosedMap (ClassProjection (collapse S)) := by
+  let q := ClassProjection (collapse S)
+  intro A closedA
+  apply (problem_6_5_4 (p125_l13 (collapse S)) _).mpr
+  change IsClosed (q ⁻¹' (q '' A))
+  -- Saturating a closed set adds the collapsed fiber exactly when the set meets it.
+  by_cases meets : (A ∩ S).Nonempty
+  · obtain ⟨a,inA,inS⟩ := meets
+    have saturation : q ⁻¹' (q '' A) = A ∪ S := by
+      ext x
+      constructor
+      · rintro ⟨y,member,same⟩
+        rcases Quotient.exact same with rfl | both
+        · exact Or.inl member
+        exact Or.inr both.2
+      rintro (member | hit)
+      · exact mem_image_of_mem q member
+      exact ⟨a,inA,Quotient.sound (.inr ⟨inS,hit⟩)⟩
+    rw [saturation]
+    exact closedA.union closed
+  have saturation : q ⁻¹' (q '' A) = A := by
+    refine Subset.antisymm ?_ (subset_preimage_image q A)
+    rintro x ⟨y,member,same⟩
+    rcases Quotient.exact same with rfl | both
+    · exact member
+    exact False.elim (meets ⟨y,member,both.1⟩)
+  rw [saturation]
+  exact closedA
+
+theorem p381_l47 : ∃ (A B : Type) (_ : TopologicalSpace A) (_ : TopologicalSpace B) (q : A → B),
+    T2Space A ∧ Continuous q ∧ IsClosedMap q ∧ Function.Surjective q ∧ ¬ T2Space B := by
+  letI := rationalExtension
+  have witness : ∃ S : Set ℝ, IsClosed S ∧ ¬ T2Space (ClassSpace (collapse S)) := by
+    by_contra! separated
+    apply p111_l42.2
+    apply RegularSpace.of_exists_mem_nhds_isClosed_subset
+    intro x N near
+    obtain ⟨U,inside,opened,hit⟩ := mem_nhds_iff.mp near
+    rcases (Uᶜ).eq_empty_or_nonempty with empty | ⟨y,miss⟩
+    · rw [compl_empty_iff.mp empty] at inside
+      exact ⟨univ,Filter.univ_mem,isClosed_univ,inside⟩
+    haveI := separated Uᶜ opened.isClosed_compl
+    let q := ClassProjection (collapse Uᶜ)
+    have different : q x ≠ q y := by
+      intro same
+      rcases Quotient.exact same with rfl | both
+      · exact miss hit
+      exact both.1 hit
+    obtain ⟨V,W,left,right,first,second,apart⟩ := t2_separation different
+    have cont : Continuous q := (p125_l13 (collapse Uᶜ)).continuous
+    have nearV : q ⁻¹' V ∈ 𝓝 x := (left.preimage cont).mem_nhds first
+    refine ⟨q ⁻¹' Wᶜ,Filter.mem_of_superset nearV
+      (fun _ h => disjoint_left.mp apart h),right.isClosed_compl.preimage cont,?_⟩
+    intro z outside
+    apply inside
+    by_contra absent
+    have equal : q z = q y := Quotient.sound (.inr ⟨absent,miss⟩)
+    exact outside (equal.symm ▸ second)
+  obtain ⟨S,closed,failure⟩ := witness
+  have quotient := p125_l13 (collapse S)
+  exact ⟨ℝ,ClassSpace (collapse S),rationalExtension,inferInstance,ClassProjection (collapse S),
+    p111_l42.1,quotient.continuous,collapseClosed closed,quotient.surjective,failure⟩
+abbrev ClosedContinuousHausdorffImageNeedNotBeHausdorff := p381_l47
 
 end Wilansky.TopologyForAnalysis.Appendix

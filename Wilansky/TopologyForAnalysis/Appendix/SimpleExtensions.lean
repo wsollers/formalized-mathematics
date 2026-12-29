@@ -1,5 +1,7 @@
 import Wilansky.TopologyForAnalysis.Appendix.Images
+import Wilansky.TopologyForAnalysis.Chapter05.CompactExamples
 import Wilansky.TopologyForAnalysis.Chapter05.CompactMaps
+import Wilansky.TopologyForAnalysis.Chapter05.Countability
 import Wilansky.TopologyForAnalysis.Chapter06.SimpleExtensions
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
@@ -120,6 +122,128 @@ theorem p355_l105 : CompactSpace (OnePoint ℕ) ∧
   obtain ⟨_,hit,⟨n,rfl⟩⟩ := dense_iff_inter_open.mp dense _ opened (singleton_nonempty _)
   exact OnePoint.coe_ne_infty n hit
 abbrev OpeningTheLimitOfACompactSequenceDestroysCompactness := p355_l105
+
+open Chapter04 Chapter05
+
+private theorem compactOfExcludedPoint {t : TopologicalSpace X} {x : X}
+    (coarser : ExcludedPointTopology x ≤ t) : @CompactSpace X t := by
+  letI := t
+  apply isCompact_univ_iff.mp
+  apply isCompact_of_finite_subcover
+  intro ι U opened cover
+  obtain ⟨i,hit⟩ := mem_iUnion.mp (cover (mem_univ x))
+  have full : U i = univ := coarser _ (opened i) hit
+  exact ⟨{i},fun y _ => mem_iUnion₂.mpr ⟨i,Finset.mem_singleton_self i,by rw [full]; trivial⟩⟩
+
+private theorem oneGenerator {S : Set X} {x : X} (miss : x ∉ S) :
+    ExcludedPointTopology x ≤ generateFrom {S} := by
+  apply le_generateFrom
+  intro U member
+  rw [mem_singleton_iff.mp member]
+  exact fun hit => False.elim (miss hit)
+
+private theorem openingExcludedPoint (x : X) :
+    @DiscreteTopology X (SimpleExtension (ExcludedPointTopology x) {x}) := by
+  letI := SimpleExtension (ExcludedPointTopology x) {x}
+  apply discreteTopology_iff_isOpen_singleton.mpr
+  intro y
+  by_cases same : x = y
+  · subst y
+    exact extraOpen _ _
+  exact (inf_le_left : SimpleExtension (ExcludedPointTopology x) {x} ≤ ExcludedPointTopology x)
+    _ (fun hit => False.elim (same hit))
+
+theorem p359_l88 : @CountablyCompactSpace ℝ (ExcludedPointTopology 0) ∧
+    ¬ @CountablyCompactSpace ℝ (SimpleExtension (ExcludedPointTopology 0) {0}) := by
+  constructor
+  · letI := ExcludedPointTopology (0 : ℝ)
+    haveI := compactOfExcludedPoint (x := (0 : ℝ)) le_rfl
+    infer_instance
+  letI := SimpleExtension (ExcludedPointTopology (0 : ℝ)) {0}
+  haveI := openingExcludedPoint (0 : ℝ)
+  exact problem_5_4_13
+abbrev OpeningExcludedPointLosesCountableCompactness := p359_l88
+
+theorem p359_l73 : ∃ t u : TopologicalSpace ℝ, @CountablyCompactSpace ℝ t ∧
+    @CountablyCompactSpace ℝ u ∧ ¬ @CountablyCompactSpace ℝ (t ⊓ u) := by
+  refine ⟨ExcludedPointTopology 0,generateFrom {{0}},p359_l88.1,?_,p359_l88.2⟩
+  letI : TopologicalSpace ℝ := generateFrom {{0}}
+  haveI := compactOfExcludedPoint (oneGenerator (show (1 : ℝ) ∉ ({0} : Set ℝ) from one_ne_zero))
+  infer_instance
+abbrev JoinCanLoseCountableCompactness := p359_l73
+
+theorem p366_l91 : @LindelofSpace ℝ (ExcludedPointTopology 0) ∧
+    ¬ @LindelofSpace ℝ (SimpleExtension (ExcludedPointTopology 0) {0}) := by
+  constructor
+  · letI := ExcludedPointTopology (0 : ℝ)
+    haveI := compactOfExcludedPoint (x := (0 : ℝ)) le_rfl
+    infer_instance
+  letI := SimpleExtension (ExcludedPointTopology (0 : ℝ)) {0}
+  haveI := openingExcludedPoint (0 : ℝ)
+  exact problem_5_3_5
+abbrev OpeningExcludedPointLosesLindelof := p366_l91
+
+theorem p366_l28 : ∃ t u : TopologicalSpace ℝ, @LindelofSpace ℝ t ∧
+    @LindelofSpace ℝ u ∧ ¬ @LindelofSpace ℝ (t ⊓ u) := by
+  refine ⟨ExcludedPointTopology 0,generateFrom {{0}},p366_l91.1,?_,p366_l91.2⟩
+  letI : TopologicalSpace ℝ := generateFrom {{0}}
+  haveI := compactOfExcludedPoint (oneGenerator (show (1 : ℝ) ∉ ({0} : Set ℝ) from one_ne_zero))
+  infer_instance
+abbrev JoinCanLoseLindelof := p366_l28
+
+theorem p367_l61 : ∃ t u : TopologicalSpace ℝ, @LocallyCompactSpace ℝ t ∧
+    @CompactSpace ℝ u ∧ ¬ @LocallyCompactSpace ℝ (t ⊓ u) := by
+  obtain ⟨x,irrational⟩ := dense_irrational.nonempty
+  exact ⟨inferInstance,generateFrom {range ((↑) : ℚ → ℝ)},inferInstance,
+    compactOfExcludedPoint (oneGenerator (x := x) irrational),p111_l59⟩
+abbrev LocallyCompactJoinedWithCompactCanLoseLocalCompactness := p367_l61
+
+theorem p370_l19 : ∃ t u : TopologicalSpace ℝ, @NormalSpace ℝ t ∧
+    @NormalSpace ℝ u ∧ ¬ @NormalSpace ℝ (t ⊓ u) := by
+  obtain ⟨x,irrational⟩ := dense_irrational.nonempty
+  refine ⟨inferInstance,generateFrom {range ((↑) : ℚ → ℝ)},inferInstance,
+    normalOfExcludedPoint (oneGenerator (x := x) irrational),?_⟩
+  letI := rationalExtension
+  haveI := p111_l42.1
+  exact fun _ => p111_l42.2 inferInstance
+abbrev JoinCanLoseNormality := p370_l19
+
+theorem p370_l27 : ∃ (t : TopologicalSpace ℕ) (S : Set ℕ),
+    @NormalSpace ℕ t ∧ IsClosed[t] S ∧ ¬ @NormalSpace ℕ (SimpleExtension t S) := by
+  -- Every nonempty closed set contains zero. Splitting it off exposes a cofinite space.
+  let t := ExcludedPointTopology (0 : ℕ) ⊔ .cofinite
+  have closed : IsClosed[t] {0} := by
+    refine (@isOpen_compl_iff ℕ {0} t).mp ⟨fun h => False.elim (h rfl),fun _ => ?_⟩
+    rw [compl_compl]
+    exact finite_singleton 0
+  refine ⟨t,{0},normalOfExcludedPoint (x := 0) le_sup_left,closed,?_⟩
+  letI := SimpleExtension t {0}
+  have point {a : ℕ} (ne : a ≠ 0) : IsClosed {a} := by
+    have old : IsOpen[t] ({0,a} : Set ℕ)ᶜ := by
+      refine ⟨fun h => False.elim (h (Or.inl rfl)),fun _ => ?_⟩
+      rw [compl_compl]
+      exact (finite_singleton a).insert 0
+    rw [← isOpen_compl_iff,show ({a} : Set ℕ)ᶜ = {0} ∪ ({0,a} : Set ℕ)ᶜ by
+      ext y; simp; grind]
+    exact (extraOpen t {0}).union ((inf_le_left : SimpleExtension t {0} ≤ t) _ old)
+  have large {a : ℕ} (ne : a ≠ 0) {U : Set ℕ} (opened : IsOpen U) (hit : a ∈ U) :
+      Uᶜ.Finite := by
+    have near := opened.mem_nhds hit
+    rw [p111_l37 (original := t) (show a ∉ ({0} : Set ℕ) from ne)] at near
+    obtain ⟨V,inside,ordinary,member⟩ := (@mem_nhds_iff ℕ t _ _).mp near
+    have cofinite : IsOpen[.cofinite] V := (le_sup_right : TopologicalSpace.cofinite ≤ t) _ ordinary
+    have small : Vᶜ.Finite := cofinite ⟨a,member⟩
+    exact small.subset (compl_subset_compl.mpr inside)
+  intro normal
+  obtain ⟨U,V,left,right,first,second,apart⟩ := normal_separation
+    (point (by decide : (1 : ℕ) ≠ 0)) (point (by decide : (2 : ℕ) ≠ 0))
+    (disjoint_singleton.mpr (by decide))
+  apply (infinite_univ (α := ℕ))
+  apply ((large (by decide : (1 : ℕ) ≠ 0) left (first rfl)).union
+    (large (by decide : (2 : ℕ) ≠ 0) right (second rfl))).subset
+  intro n _
+  exact (em (n ∈ U)).elim (fun h => Or.inr (disjoint_left.mp apart h)) Or.inl
+abbrev OpeningAClosedPointCanDestroyNormality := p370_l27
 
 theorem p375_l67_counterexample :
     Dense (univ : Set ℝ) ∧ @RegularSpace ℝ (SimpleExtension inferInstance univ) := by

@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 112 | 5 | 67 | 184 |
-| Tables 12–21, PDF 362–369 | 103 | 9 | 54 | 166 |
-| Tables 22–30, PDF 370–378 | 73 | 12 | 74 | 159 |
-| Tables 31–42, PDF 379–385 | 98 | 13 | 43 | 154 |
+| Tables 1–11, PDF 353–361 | 114 | 5 | 65 | 184 |
+| Tables 12–21, PDF 362–369 | 106 | 9 | 51 | 166 |
+| Tables 22–30, PDF 370–378 | 78 | 12 | 69 | 159 |
+| Tables 31–42, PDF 379–385 | 102 | 13 | 39 | 154 |
 | Notes 1–43, PDF 386–388 | 41 | 1 | 13 | 55 |
-| Appendix, PDF 349–388, printed 329–368 | 427 | 40 | 251 | 718 |
-| Cumulative | 4687 | 427 | 389 | 5503 |
+| Appendix, PDF 349–388, printed 329–368 | 441 | 40 | 237 | 718 |
+| Cumulative | 4701 | 427 | 375 | 5503 |
 
 ## Chapter 1
 
@@ -557,6 +557,19 @@ The remaining 641 table assertions and 53 independent note items,
 plus 15 separate refutations and nine corrections, give 718 records.
 Introductory illustrations reuse the corresponding entries.
 
+[Simple extensions](Appendix/SimpleExtensions.lean) supplies counterexamples
+for Tables 7 and 18 by opening the excluded point (`p359_l73`, `p359_l88`,
+`p366_l28`, `p366_l91`). Opening the rationals gives the joins in Tables
+19 and 22 (`p367_l61`, `p370_l19`). Opening a closed singleton in a
+coarser cofinite topology exposes two inseparable closed points (`p370_l27`).
+
+[Images](Appendix/Images.lean) uses the neighborhood codes of Problem
+10.1.201 for the rational extension. The supplied open metric image and
+quotient proofs cover Tables 22, 30, 36 and 37 (`p370_l23`, `p378_l54`,
+`p378_l71`, `p382_l17`, `p382_l81`). Ordinary closed neighborhoods still
+separate distinct points (`p382_l53`). Collapsing a closed set instead
+gives a closed image failing Hausdorff separation in Table 35 (`p381_l47`).
+
 [Open closure tests](Appendix/OpenClosureTests.lean) supplies proofs of the local
 argument and the two bounded extension tests in Table 10 (`p361_l27`,
 `p361_l38`, `p361_l42`). In Tables 9 and 11 an infinite compact Hausdorff
@@ -656,7 +669,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,503 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 389 open records, 138 from the chapters and 251 from the Appendix.
+all 375 open records, 138 from the chapters and 237 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

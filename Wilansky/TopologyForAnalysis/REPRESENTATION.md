@@ -705,6 +705,15 @@ aliases do not count as extra source items.
   intersections. Table 11 uses the Tychonoff P-space convention of its
   Gillman–Jerison reference. Table 32 makes no separation assumption:
   a term lying in every neighborhood of a cluster point need not equal it.
+- The joins in Tables 7, 18, 19 and 22 are `t ⊓ u` in Mathlib order.
+  Adjoining a single open set is the join with the topology generated
+  by that set. A point outside the generator has only the whole space
+  as an open neighborhood, giving compactness and normality of that
+  second topology without a closed-point assumption.
+- In Tables 22, 30, 35–37 the rational extension is the line with the
+  rationals made open, not the line refined by all countable deletions.
+  For Table 35 the map goes *out of* this line, collapsing a closed set;
+  the other quotient examples map *onto* it from the metric code space.
 - Tables 12 and 30 use the integer span of a countable dense sequence
   in the real power (`p362_l46`, `p378_l49`). Taking closures of a base
   at zero works because the span is dense and the ambient power regular.
