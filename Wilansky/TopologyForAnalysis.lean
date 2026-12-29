@@ -407,7 +407,9 @@ import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
 import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
 import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces
 import Wilansky.TopologyForAnalysis.Appendix.NeighborhoodCriteria
+import Wilansky.TopologyForAnalysis.Appendix.OpenClosureTests
 import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
+import Wilansky.TopologyForAnalysis.Appendix.PPoints
 import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions

@@ -68,23 +68,27 @@ theorem problem_6_2_205_b : ¬ @NormalSpace ℝ refinedReal := by
   exact problem_6_2_205_a inferInstance
 abbrev CocountableRefinementNotNormal := problem_6_2_205_b
 
-theorem problem_6_2_205_c : @LindelofSpace ℝ refinedReal := by
-  refine @LindelofSpace.mk ℝ refinedReal
-    (@isLindelof_of_countable_subcover ℝ refinedReal univ ?_)
+theorem refinedRealLindelof (S : Set ℝ) : @IsLindelof ℝ refinedReal S := by
+  refine @isLindelof_of_countable_subcover ℝ refinedReal S ?_
   intro ι U opened cover
-  choose index member using fun x => mem_iUnion.mp (cover (mem_univ x))
+  choose index member using fun x : S => mem_iUnion.mp (cover x.property)
   choose V ordinary contains few using fun x =>
     ordinaryPatch (@IsOpen.mem_nhds ℝ refinedReal _ _ (opened (index x)) (member x))
-  obtain ⟨J,small,reduced⟩ := (isLindelof_univ (X := ℝ)).elim_countable_subcover V ordinary
-    (fun x _ => mem_iUnion.mpr ⟨x,contains x⟩)
+  obtain ⟨J,small,reduced⟩ := (HereditarilyLindelofSpace.isLindelof S).elim_countable_subcover
+    V ordinary (fun x hx => mem_iUnion.mpr ⟨⟨x,hx⟩,contains ⟨x,hx⟩⟩)
   let missed := ⋃ x ∈ J, V x \ U (index x)
   have sparse : missed.Countable := small.biUnion fun x _ => few x
-  refine ⟨index '' (J ∪ missed),(small.union sparse).image index,fun y _ => ?_⟩
-  obtain ⟨x,chosen,inPatch⟩ := mem_iUnion₂.mp (reduced (mem_univ y))
+  let residual := (Subtype.val : S → ℝ) ⁻¹' missed
+  have fewLeft : residual.Countable := sparse.preimage Subtype.val_injective.injOn
+  refine ⟨index '' (J ∪ residual),(small.union fewLeft).image index,fun y hy => ?_⟩
+  obtain ⟨x,chosen,inPatch⟩ := mem_iUnion₂.mp (reduced hy)
   by_cases belongs : y ∈ U (index x)
   · exact mem_iUnion₂.mpr ⟨_,mem_image_of_mem index (Or.inl chosen),belongs⟩
-  have skipped : y ∈ missed := mem_iUnion₂.mpr ⟨x,chosen,inPatch,belongs⟩
-  exact mem_iUnion₂.mpr ⟨_,mem_image_of_mem index (Or.inr skipped),member y⟩
+  have skipped : (⟨y,hy⟩ : S) ∈ residual := mem_iUnion₂.mpr ⟨x,chosen,inPatch,belongs⟩
+  exact mem_iUnion₂.mpr ⟨_,mem_image_of_mem index (Or.inr skipped),member ⟨y,hy⟩⟩
+
+theorem problem_6_2_205_c : @LindelofSpace ℝ refinedReal :=
+  @LindelofSpace.mk ℝ refinedReal (refinedRealLindelof univ)
 abbrev CocountableRefinementLindelof := problem_6_2_205_c
 
 variable {X : Type*} [t : TopologicalSpace X]

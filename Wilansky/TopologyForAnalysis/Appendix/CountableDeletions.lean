@@ -80,6 +80,32 @@ theorem p379_l92 : @T2Space ℝ refinedReal ∧
   exact p379_l99 ℝ (problem_5_3_8_a (show refinedReal ≤ CocountableTopology ℝ from inf_le_left))
 abbrev CountableDiscreteSubspacesDoNotEnsureSeparability := p379_l92
 
+theorem p379_l67 : @HereditarilyLindelofSpace ℝ refinedReal ∧ @T2Space ℝ refinedReal ∧
+    ¬ @SeparableSpace ℝ refinedReal :=
+  ⟨@HereditarilyLindelofSpace.mk ℝ refinedReal (fun S _ => refinedRealLindelof S),
+    p379_l92.1,p379_l92.2.2.2.2⟩
+abbrev HereditarilyLindelofHausdorffNonseparableLine := p379_l67
+
+theorem p379_l11 :
+    (∀ {ι : Type*} (U : ι → Set ℝ), Pairwise (fun i j => Disjoint (U i) (U j)) →
+      (∀ i, IsOpen[refinedReal] (U i)) → (∀ i, (U i).Nonempty) → Countable ι) ∧
+    ¬ @SeparableSpace ℝ refinedReal := by
+  refine ⟨?_,p379_l67.2.2⟩
+  letI := refinedReal
+  haveI := p379_l67.1
+  intro ι U apart opened inhabited
+  obtain ⟨J,few,cover⟩ := (HereditarilyLindelofSpace.isLindelof (⋃ i, U i)).elim_countable_subcover
+    U opened Subset.rfl
+  apply countable_univ_iff.mp
+  apply few.mono
+  intro i _
+  obtain ⟨x,hit⟩ := inhabited i
+  obtain ⟨j,chosen,also⟩ := mem_iUnion₂.mp (cover (mem_iUnion.mpr ⟨i,hit⟩))
+  have same : i = j := Classical.byContradiction fun different =>
+    disjoint_left.mp (apart different) hit also
+  exact same.symm ▸ chosen
+abbrev CountableChainConditionWithoutSeparability := @p379_l11
+
 theorem p366_l105 (X : Type*) : @LindelofSpace X (CocountableTopology X) := by
   letI := CocountableTopology X
   refine ⟨isLindelof_of_countable_subcover ?_⟩

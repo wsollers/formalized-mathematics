@@ -1,8 +1,12 @@
 import Wilansky.TopologyForAnalysis.Chapter08.Remainders
+import Wilansky.TopologyForAnalysis.Chapter10.Finiteness
 import Wilansky.TopologyForAnalysis.Chapter12.Duality
 import Wilansky.TopologyForAnalysis.Chapter12.VectorExamples
 import Mathlib.Analysis.LocallyConvex.WeakSpace
+import Mathlib.Analysis.Normed.Module.DoubleDual
+import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Topology.NatEmbedding
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
@@ -53,6 +57,111 @@ theorem p386_l47 :
   apply Subtype.ext
   rw [← congrFun (coordinate test) z,← congrFun (coordinate test) w,same]
 abbrev StoneCechEmbedsInWeakStarEvaluationDisc := @p386_l47
+
+def NormReflexive (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Prop :=
+  Function.Surjective (NormedSpace.inclusionInDoubleDual ℝ E)
+
+theorem p356_l39 {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (reflexive : NormReflexive E) : CompleteSpace E := by
+  let j := NormedSpace.inclusionInDoubleDualLi (E := E) ℝ
+  exact (j.isometry.isUniformInducing.completeSpace_congr reflexive).mpr inferInstance
+abbrev ReflexiveNormedSpaceComplete := @p356_l39
+
+theorem p361_l61 [FiniteDimensional ℝ (X →ᵇ ℝ)] : Finite X := by
+  by_contra! infinite
+  obtain ⟨U,many,opened,apart⟩ := exists_seq_infinite_isOpen_pairwise_disjoint X
+  choose x hit using fun n => (many n).nonempty
+  obtain ⟨f,peak,supported,bounds⟩ := Chapter10.p212_l12 opened hit
+  let bump := fun n => asBoundedReal (⟨fun y => ⟨f n y,bounds n y⟩,
+    (f n).continuous.subtype_mk _⟩ : C(X,unitInterval))
+  let sample : (X →ᵇ ℝ) →ₗ[ℝ] (ℕ → ℝ) :=
+    { toFun := fun g n => g (x n)
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  have basis : sample ∘ bump = fun n => Pi.single n (1 : ℝ) := by
+    funext n m
+    change f n (x m) = Pi.single n (1 : ℝ) m
+    by_cases same : m = n
+    · subst m
+      simpa using peak n
+    rw [Pi.single_eq_of_ne same]
+    exact Classical.byContradiction fun active =>
+      disjoint_left.mp (apart same) (hit m) (supported n active)
+  have independent : LinearIndependent ℝ bump := by
+    apply LinearIndependent.of_comp sample
+    rw [basis]
+    exact Pi.linearIndependent_single_one ℕ ℝ
+  exact Module.Finite.not_linearIndependent_of_infinite _ independent
+abbrev FiniteDimensionalBoundedFunctionsForceFiniteness := @p361_l61
+
+theorem p361_l62 (reflexive : NormReflexive (X →ᵇ ℝ)) : Finite X := by
+  classical
+  obtain ⟨H,_,agrees⟩ := p386_l47 (X := X)
+  let E := X →ᵇ ℝ
+  let D := DualUnitDisc (StrongDual ℝ E)
+  haveI : CompactSpace D := isCompact_iff_compactSpace.mp theorem_12_4_2.1
+  haveI : DiscreteTopology (Beta X) := by
+    apply discreteTopology_iff_isOpen_singleton.mpr
+    intro z
+    -- Interpolate the complement of a singleton on every finite sample of βX.
+    let target := fun y : Beta X => if y = z then (0 : ℝ) else 1
+    let value := fun (y : Beta X) (b : D) => b.val (H y).val.toStrongDual
+    let fits := fun S : Finset (Beta X) => {b : D | ∀ y ∈ S, value y b = target y}
+    have closed (S) : IsClosed (fits S) := by
+      simp only [fits,setOf_forall]
+      exact isClosed_iInter fun y => isClosed_iInter fun _ =>
+        isClosed_eq ((WeakDual.eval_continuous (H y).val.toStrongDual).comp
+          continuous_subtype_val) continuous_const
+    have directed : Directed (· ⊇ ·) fits := by
+      intro S T
+      exact ⟨S ∪ T,fun _ h y hy => h y (Finset.mem_union_left _ hy),
+        fun _ h y hy => h y (Finset.mem_union_right _ hy)⟩
+    have possible (S : Finset (Beta X)) : (fits S).Nonempty := by
+      obtain ⟨g,zero,one,bounds⟩ := Chapter04.p081_l08 (isClosed_singleton (x := z))
+        (S.erase z).finite_toSet.isClosed (disjoint_singleton_left.mpr (by simp))
+      let f := asBoundedReal (⟨fun x : X => ⟨g (eta x),bounds (eta x)⟩,
+        (g.continuous.comp etaContinuous).subtype_mk _⟩ : C(X,unitInterval))
+      have small : ‖f‖ ≤ 1 := by
+        apply (BoundedContinuousFunction.norm_le zero_le_one).mpr
+        intro x
+        change ‖g (eta x)‖ ≤ 1
+        rw [Real.norm_eq_abs,abs_of_nonneg (bounds _).1]
+        exact (bounds _).2
+      have same : (fun y => (H y).val f) = g := by
+        apply Continuous.ext_on etaDense
+          ((WeakDual.eval_continuous f).comp (continuous_subtype_val.comp H.continuous)) g.continuous
+        rintro _ ⟨x,rfl⟩
+        exact agrees x f
+      let b := NormedSpace.inclusionInDoubleDual ℝ E f
+      have member : b.toWeakDual ∈ D := by
+        change dist b 0 ≤ 1
+        rw [dist_zero_right]
+        exact (NormedSpace.double_dual_bound ℝ E f).trans small
+      refine ⟨⟨b.toWeakDual,member⟩,fun y hy => ?_⟩
+      change (H y).val f = target y
+      rw [congrFun same y]
+      by_cases eq : y = z
+      · subst y
+        exact (show g z = 0 from zero rfl).trans (if_pos rfl).symm
+      exact (show g y = 1 from one (Finset.mem_erase.mpr ⟨eq,hy⟩)).trans (if_neg eq).symm
+    obtain ⟨b,all⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
+      fits directed possible (fun S => (closed S).isCompact) closed
+    obtain ⟨f,represents⟩ := reflexive b.val.toStrongDual
+    have formula (y : Beta X) : (H y).val f = target y := by
+      change NormedSpace.inclusionInDoubleDual ℝ E f (H y).val.toStrongDual = target y
+      rw [represents]
+      exact mem_iInter.mp all {y} y (Finset.mem_singleton_self y)
+    have singleton : ({z} : Set (Beta X)) = (fun y => (H y).val f) ⁻¹' ({1}ᶜ : Set ℝ) := by
+      ext y
+      change y = z ↔ (H y).val f ≠ 1
+      rw [formula]
+      by_cases eq : y = z <;> simp [target,eq]
+    rw [singleton]
+    exact isOpen_compl_singleton.preimage
+      ((WeakDual.eval_continuous f).comp (continuous_subtype_val.comp H.continuous))
+  haveI : Finite (Beta X) := finite_of_compact_of_discrete
+  exact Finite.of_injective eta etaEmbedding.injective
+abbrev ReflexiveBoundedFunctionsForceFiniteness := @p361_l62
 
 theorem p354_l87 [SeparableSpace (X →ᵇ ℝ)] : CompactSpace X := by
   obtain ⟨_,embedding,_⟩ := p386_l47 (X := X)

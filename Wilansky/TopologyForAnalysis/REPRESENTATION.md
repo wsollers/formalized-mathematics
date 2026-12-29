@@ -691,6 +691,20 @@ aliases do not count as extra source items.
   selected slices above successive integer thresholds sum to a finite
   sum on each compact subset. This argument needs no separation of the
   other pseudocompact factor, so it also handles the sequential case.
+- In Tables 4 and 11 `NormReflexive` means that the canonical map to
+  the continuous strong bidual is onto, without assuming completeness.
+  `C*(X)` uses the supremum norm on bounded continuous real functions.
+  For `p361_l62` finite interpolation is on βX, not just on X. The
+  weak-star compact unit disc used for interpolation is in the bidual;
+  the evaluation map from Note 15 takes values in the dual.
+- Table 10 uses an extremally disconnected neighborhood, not necessarily
+  open. For both C*-embedding criteria the same test domain is open and
+  dense: remove the frontier of the given open set. Tables 9 and 11 use
+  hereditary extremal disconnectedness on the copy of βℕ minus ℕ.
+- A `PPoint` has a neighborhood filter closed under countable
+  intersections. Table 11 uses the Tychonoff P-space convention of its
+  Gillman–Jerison reference. Table 32 makes no separation assumption:
+  a term lying in every neighborhood of a cluster point need not equal it.
 - Tables 12 and 30 use the integer span of a countable dense sequence
   in the real power (`p362_l46`, `p378_l49`). Taking closures of a base
   at zero works because the span is dense and the ambient power regular.
