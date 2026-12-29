@@ -3651,3 +3651,33 @@ would imply a second differential there and therefore a first
 differential in a whole neighborhood of zero. By §10.3 this
 would give continuity at a positive rational in that neighborhood,
 a contradiction.
+
+PDF 112:20–28. Supplied solution of §10.6.4 Problem 2(d).
+For A from X to Y, its inverse B goes from Y to X. Work first
+on any open subset of the invertible operators. For C = (A+h)⁻¹
+use C = B − BhC, the recursion underlying (10.36). When
+‖B‖ ‖h‖ ≤ 1/2 this gives ‖C‖ ≤ 2‖B‖. Truncating the geometric
+sum after degree n leaves (−Bh)ⁿ⁺¹ C, hence an error of order
+o(‖h‖ⁿ). This finite argument needs no completeness.
+
+The linear term is h ↦ −BhB as in (10.33). If inversion is Cⁿ,
+both occurrences of B in this operator depend Cⁿ on A by
+continuous bilinear composition. This proves the next order,
+starting with continuity from the first derivative. Transport
+these derivatives to Definition 1 of §10.5 by the operator norm
+identity of §10.2 and the remainder in (10.31).
+
+Sum the signed ordered product over all permutations. Swapping
+inputs reindexes the sum. On repeated inputs it has n! equal
+terms, so division by n! gives exactly the coefficient in (10.36).
+Parts (a) and (b) identify this symmetric map with the differential.
+The two permutations at order two already rule out the printed
+product on the real line with A and both directions the identity.
+
+Completeness of X makes the inversion domain open by §10.3
+Proposition 2. Without this hypothesis take the polynomial
+space of §10.2 Problem 5 and M multiplication by the variable.
+The maps I − tM approach I. For every nonzero t the equation
+(I − tM)P = 1 is impossible by evaluation at 1/t. Thus I
+belongs to the domain but is not an interior point, as required
+for differentiability by Definition 1 of §10.3.
