@@ -86,11 +86,11 @@ part of the [default build](../../BUILD.md).
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
 | Tables 1–11, PDF 353–361 | 118 | 5 | 61 | 184 |
 | Tables 12–21, PDF 362–369 | 114 | 9 | 46 | 169 |
-| Tables 22–30, PDF 370–378 | 81 | 12 | 67 | 160 |
-| Tables 31–42, PDF 379–385 | 113 | 13 | 30 | 156 |
+| Tables 22–30, PDF 370–378 | 84 | 12 | 64 | 160 |
+| Tables 31–42, PDF 379–385 | 119 | 13 | 25 | 157 |
 | Notes 1–43, PDF 386–388 | 45 | 1 | 11 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 471 | 40 | 215 | 726 |
-| Cumulative | 4731 | 427 | 353 | 5511 |
+| Appendix, PDF 349–388, printed 329–368 | 480 | 40 | 207 | 727 |
+| Cumulative | 4740 | 427 | 345 | 5512 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 45 modules. The introduction, rotated
+The Appendix has 46 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -554,8 +554,22 @@ that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 20 separate refutations and 12 corrections, give 726 records.
+plus 21 separate refutations and 12 corrections, give 727 records.
 Introductory illustrations reuse the corresponding entries.
+
+[Separation tests](Appendix/SeparationTests.lean) extracts the normality
+argument from Problem 10.3.202 for Table 22 (`p370_l85`) and applies
+the same simultaneous separation to a point and a closed set for
+Table 27 (`p375_l43`). Neither proof needs disjoint pieces or closed
+points. The discontinuous real automorphism in Problem 12.2.126 gives
+the examples in Tables 27 and 35 (`p375_l53`, `p381_l53`).
+The same closed-graph argument with the Banach
+inverse mapping theorem gives `p381_l94`. A supplied grid with two ends
+gives the strictly decreasing Hausdorff sequence (`p381_l78`). The supplied
+Table 36 proofs shrink a neighborhood using a locally finite refinement
+(`p382_l34`) or a compact frontier (`p382_l38`). The doubled limit from
+Note 28 refutes the unrestricted compact-frontier reading of Table 42
+(`p385_l49`), which remains open.
 
 [Compact tests](Appendix/CompactTests.lean) supplies two Table 16 proofs.
 For Čech completeness (`p365_l08`), shrinking the Gδ presentation
@@ -705,8 +719,8 @@ point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
 two implications from closed-compact cobases, local connectedness of an
 open union, regularity under a possibly trivial simple extension and
-the two vector-space claims above, as well as the quotient presentation
-and the finite-dimensional reading of FD.
+the two vector-space claims above, as well as the quotient presentation,
+the compact-frontier implication and the finite-dimensional reading of FD.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
@@ -719,10 +733,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,511 distinct records,
+The [inventory](coverage/manifest.json) contains 5,512 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 353 open records, 138 from the chapters and 215 from the Appendix.
+all 345 open records, 138 from the chapters and 207 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

@@ -254,8 +254,11 @@ theorem p370_l19 : ∃ t u : TopologicalSpace ℝ, @NormalSpace ℝ t ∧
   refine ⟨inferInstance,generateFrom {range ((↑) : ℚ → ℝ)},inferInstance,
     normalOfExcludedPoint (oneGenerator (x := x) irrational),?_⟩
   letI := rationalExtension
-  haveI := p111_l42.1
-  exact fun _ => p111_l42.2 inferInstance
+  change ¬ NormalSpace ℝ
+  intro normal
+  have points : T1Space ℝ := Chapter04.problem_4_1_2.2.2.1 p111_l42.1
+  have four : T4Space ℝ := Chapter04.p069_l04.mpr ⟨normal,points⟩
+  exact p111_l42.2 (Chapter04.problem_4_1_2.1 four).toRegularSpace
 abbrev JoinCanLoseNormality := p370_l19
 
 theorem p370_l27 : ∃ (t : TopologicalSpace ℕ) (S : Set ℕ),

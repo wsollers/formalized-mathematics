@@ -4,6 +4,24 @@ noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter12
 open Set Topology TopologicalSpace Filter Chapter02
 
+-- Identify the two carriers before intersecting their families of opens.
+theorem closedGraphOfHausdorffCommonOpens {X Y : Type*} [t : TopologicalSpace X]
+    [s : TopologicalSpace Y] (e : X ≃ Y) (separated : @T2Space X (t ⊔ induced e s)) :
+    Chapter06.ClosedGraph e := by
+  let common := t ⊔ induced e s
+  have first : @Continuous (X × Y) X _ common Prod.fst :=
+    continuous_le_rng le_sup_left continuous_fst
+  have second : @Continuous (X × Y) X _ common (e.symm ∘ Prod.snd) := by
+    apply continuous_le_rng le_sup_right
+    apply continuous_induced_rng.mpr
+    simpa [Function.comp_def] using (continuous_snd : Continuous (Prod.snd : X × Y → Y))
+  have description : Chapter06.Graph e = {p : X × Y | p.1 = e.symm p.2} := by
+    ext p
+    change p.2 = e p.1 ↔ p.1 = e.symm p.2
+    exact ⟨fun h => by rw [h,e.symm_apply_apply],fun h => by rw [h,e.apply_symm_apply]⟩
+  rw [Chapter06.ClosedGraph,Chapter06.p135_l45,description]
+  exact @isClosed_eq X (X × Y) common _ separated _ _ first second
+
 theorem problem_12_2_125 {G H : Type*}
     [Group G] [m : MetricSpace G] [IsTopologicalGroup G] [SeparableSpace G] [LocallyCompactSpace G]
     [Group H] [n : MetricSpace H] [IsTopologicalGroup H] [SeparableSpace H] [LocallyCompactSpace H]
@@ -24,18 +42,7 @@ theorem problem_12_2_125 {G H : Type*}
     have separated : @T2Space G join := by
       letI := join
       exact IsTopologicalGroup.t2Space_iff_one_closed.mpr closedUnit
-    have first : @Continuous (G × H) G _ join Prod.fst :=
-      continuous_le_rng le_sup_left continuous_fst
-    have second : @Continuous (G × H) G _ join (e.symm ∘ Prod.snd) := by
-      apply continuous_le_rng le_sup_right
-      apply continuous_induced_rng.mpr
-      simpa [Function.comp_def] using (continuous_snd : Continuous (Prod.snd : G × H → H))
-    have description : Chapter06.Graph e = {p : G × H | p.1 = e.symm p.2} := by
-      ext p
-      change p.2 = e p.1 ↔ p.1 = e.symm p.2
-      exact ⟨fun h => by rw [h,e.symm_apply_apply],fun h => by rw [h,e.apply_symm_apply]⟩
-    rw [Chapter06.ClosedGraph,Chapter06.p135_l45,description]
-    exact @isClosed_eq G (G × H) join _ separated _ _ first second
+    exact closedGraphOfHausdorffCommonOpens e.toEquiv separated
   have regular := problem_12_2_122 e.toMonoidHom closed
   have openE := problem_12_2_117_a (f := e.toMonoidHom) regular e.surjective
   exact different (show IsEmbedding e from

@@ -52,10 +52,34 @@ private theorem simultaneousOpen {U : ∀ i, Set (pieces i)} (opened : ∀ i, Is
     (closed i).isClosedMap_subtype_val _ (opened i).isClosed_compl).isOpen_compl
 
 include closed cover in
+theorem separatedNhdsOfFiniteClosedCover {A B : Set X}
+    (separate : ∀ i, SeparatedNhds ((Subtype.val : pieces i → X) ⁻¹' A)
+      (Subtype.val ⁻¹' B)) : SeparatedNhds A B := by
+  unfold SeparatedNhds at separate
+  choose U V first second contains includes disjoint using separate
+  refine ⟨_,_,simultaneousOpen pieces closed first,simultaneousOpen pieces closed second,
+    fun _ member => (simultaneousIff pieces).mpr fun i _ => contains i member,
+    fun _ member => (simultaneousIff pieces).mpr fun i _ => includes i member, disjoint_left.mpr ?_⟩
+  intro x inLeft inRight
+  obtain ⟨i,hit⟩ := cover x
+  exact disjoint_left.mp (disjoint i) ((simultaneousIff pieces).mp inLeft i hit)
+    ((simultaneousIff pieces).mp inRight i hit)
+
+include closed cover in
+theorem normalSpaceOfFiniteClosedCover (normal : ∀ i, NormalSpace (pieces i)) :
+    NormalSpace X := by
+  haveI := normal
+  constructor
+  intro A B left right apart
+  apply separatedNhdsOfFiniteClosedCover pieces closed cover
+  intro i
+  exact normal_separation (left.preimage continuous_subtype_val) (right.preimage continuous_subtype_val)
+    (Disjoint.preimage _ apart)
+
+include closed cover in
 private theorem regularUnion (regular : ∀ i, RegularSpace (pieces i))
     (normal : ∀ i, NormalSpace (pieces i)) : RegularSpace X := by
   haveI := regular
-  haveI := normal
   haveI : R0Space X := by
     constructor
     constructor
@@ -66,21 +90,7 @@ private theorem regularUnion (regular : ∀ i, RegularSpace (pieces i))
     have inducing : IsInducing (Subtype.val : pieces i → X) := IsEmbedding.subtypeVal.isInducing
     have relative : (⟨x,hit⟩ : pieces i) ⤳ ⟨y,inside⟩ := inducing.specializes_iff.mp specializes
     exact inducing.specializes_iff.mpr relative.symm
-  haveI : NormalSpace X := by
-    constructor
-    intro A B left right apart
-    have separate (i : ι) : ∃ U V : Set (pieces i), IsOpen U ∧ IsOpen V ∧
-        Subtype.val ⁻¹' A ⊆ U ∧ Subtype.val ⁻¹' B ⊆ V ∧ Disjoint U V := by
-      exact normal_separation (left.preimage continuous_subtype_val) (right.preimage continuous_subtype_val)
-        (Disjoint.preimage _ apart)
-    choose U V first second contains includes disjoint using separate
-    refine ⟨_,_,simultaneousOpen pieces closed first,simultaneousOpen pieces closed second,
-      fun _ member => (simultaneousIff pieces).mpr fun i _ => contains i member,
-      fun _ member => (simultaneousIff pieces).mpr fun i _ => includes i member, disjoint_left.mpr ?_⟩
-    intro x inLeft inRight
-    obtain ⟨i,hit⟩ := cover x
-    exact disjoint_left.mp (disjoint i) ((simultaneousIff pieces).mp inLeft i hit)
-      ((simultaneousIff pieces).mp inRight i hit)
+  haveI := normalSpaceOfFiniteClosedCover pieces closed cover normal
   infer_instance
 
 include closed cover in

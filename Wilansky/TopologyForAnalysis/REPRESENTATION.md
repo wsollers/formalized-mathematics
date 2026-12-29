@@ -645,6 +645,28 @@ aliases do not count as extra source items.
   of compact subspaces works for Hausdorff spaces passing the compact
   test. In the counterexample only the whole space is open around the
   extra point, yet the open complement fails that test.
+- In Tables 22 and 27 (PDF 370:85 and 375:43), the finite closed
+  cover can overlap. The complement of the union of the relative
+  closed complements gives the simultaneous open set from Chapter 10.
+  For regularity the singleton trace can be empty or a singleton;
+  compactness of that trace uses no separation axiom.
+- In Tables 27 and 35 (PDF 375:53 and 381:53,78,94), intersection
+  means common opens. A decreasing sequence of open families therefore
+  gives a `StrictMono` sequence in Lean's reverse order. At stage `n`
+  the first end sees tails in rows `i < n`; the other end sees entire
+  late rows. For complete real norms the two copies are identified by
+  a linear equivalence. Distinctness concerns the induced topologies,
+  not just different norm values.
+- Table 36 (PDF 382:34,38) uses the countable open-cover refinement
+  convention of Table 7, with no regularity assumed. The key (PDF
+  350) expands LpK as locally peripherally compact. The proof only
+  needs arbitrarily small neighborhoods with compact boundary, not
+  necessarily open ones. The counterexample satisfies the stronger
+  open-neighborhood condition `CompactFrontierBasis`.
+  The Hausdorff hypothesis is printed here but not in Table 42 (PDF
+  385:49). Under this reading the latter fails: Note 28's doubled limit
+  has relatively compact neighborhoods, hence compact frontiers after
+  taking interiors, and clopen sets cannot separate the two limits.
 - Table 40 (p. 364, PDF 384:41,44) uses `StronglyZeroDimensional` for
   clopen separation of completely separated pairs, not merely a clopen
   base. The clopen set extends by its characteristic map to `Fin 2`.

@@ -416,6 +416,7 @@ import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
 import Wilansky.TopologyForAnalysis.Appendix.Separability
 import Wilansky.TopologyForAnalysis.Appendix.Separation
+import Wilansky.TopologyForAnalysis.Appendix.SeparationTests
 import Wilansky.TopologyForAnalysis.Appendix.SequencesAndClosure
 import Wilansky.TopologyForAnalysis.Appendix.SimpleExtensions
 import Wilansky.TopologyForAnalysis.Appendix.SparseGroups
