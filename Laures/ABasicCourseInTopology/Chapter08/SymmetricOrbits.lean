@@ -80,11 +80,13 @@ theorem distinct : Function.Injective fixing := by
   intro i j equal
   exact onlyFixedLetter j i fun g member => show g ∈ fixing i by rw [equal]; exact member
 
+private def permuteLetter (g : G) (i : SheetLabel) : SheetLabel := g i
+
 def letters : Actions G where
   obj _ := SheetLabel
-  map g := ↾(fun i => (g : G) • i)
-  map_id _ := ConcreteCategory.hom_ext _ _ fun i => one_smul G i
-  map_comp g k := ConcreteCategory.hom_ext _ _ fun i => mul_smul (k : G) g i
+  map g := ↾(permuteLetter g)
+  map_id _ := ConcreteCategory.hom_ext _ _ fun _ => rfl
+  map_comp _ _ := ConcreteCategory.hom_ext _ _ fun _ => rfl
 
 def labelOrbit (i : SheetLabel) : cosets (fixing i) ≅ letters := by
   let identify := Equiv.ofBijective (ofQuotientStabilizer G i)
