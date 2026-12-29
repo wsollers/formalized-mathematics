@@ -82,9 +82,9 @@ theorem distinct : Function.Injective fixing := by
 
 def letters : Actions G where
   obj _ := SheetLabel
-  map g := ↾(fun i => (g : G) i)
-  map_id _ := rfl
-  map_comp _ _ := rfl
+  map g := ↾(fun i => (g : G) • i)
+  map_id _ := ConcreteCategory.hom_ext _ _ fun i => one_smul G i
+  map_comp g k := ConcreteCategory.hom_ext _ _ fun i => mul_smul (k : G) g i
 
 def labelOrbit (i : SheetLabel) : cosets (fixing i) ≅ letters := by
   let identify := Equiv.ofBijective (ofQuotientStabilizer G i)

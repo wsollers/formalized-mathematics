@@ -50,7 +50,8 @@ theorem circleModelImage (n : ℕ) :
     rw [trivial]
     apply eq_bot_iff.mpr
     rintro _ ⟨loop,rfl⟩
-    have unique : loop = 1 := Subsingleton.elim (loop : FundamentalGroup ℝ 0) 1
+    have trivialLoops : Subsingleton (FundamentalGroup ℝ 0) := inferInstance
+    have unique : loop = 1 := trivialLoops.elim loop 1
     rw [unique,map_one]
     exact Subgroup.one_mem _
   | succ n =>
