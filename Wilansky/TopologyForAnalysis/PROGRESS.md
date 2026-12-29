@@ -85,12 +85,12 @@ part of the [default build](../../BUILD.md).
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
 | Tables 1–11, PDF 353–361 | 120 | 5 | 59 | 184 |
-| Tables 12–21, PDF 362–369 | 122 | 9 | 38 | 169 |
+| Tables 12–21, PDF 362–369 | 126 | 9 | 34 | 169 |
 | Tables 22–30, PDF 370–378 | 109 | 12 | 43 | 164 |
 | Tables 31–42, PDF 379–385 | 122 | 13 | 22 | 157 |
-| Notes 1–43, PDF 386–388 | 45 | 1 | 11 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 518 | 40 | 173 | 731 |
-| Cumulative | 4778 | 427 | 311 | 5516 |
+| Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
+| Appendix, PDF 349–388, printed 329–368 | 524 | 40 | 167 | 731 |
+| Cumulative | 4784 | 427 | 305 | 5516 |
 
 ## Chapter 1
 
@@ -542,20 +542,30 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 52 modules. The introduction, rotated
+The Appendix has 53 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Fifteen of those links point to canonical claims
+not add to the totals. Thirteen of those links point to canonical claims
 that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
 plus 23 separate refutations and 14 corrections, give 731 records.
 Introductory illustrations reuse the corresponding entries.
+
+Six Stone–Čech arguments are implemented pending the full Lean build.
+[Table 20](Appendix/BetaConnectedness.lean) supplies proofs by finite
+component covers (`p368_l07`), connected open traces (`p368_l24`) and
+reciprocal sine oscillation (`p368_l38`, `p368_l43`). The dense-subspace
+claim in Note 13 (`p386_l37`) uses a quotient map. The pointwise claim
+(`p386_l36`) remains open in the direction from β to the source.
+[Note 32](Appendix/MapSubspaces.lean) follows the book's extension
+argument for the punctured remainder (`p387_l55`), not the further
+compactness inference under CH (`p387_l54`).
 
 Five covering arguments are implemented pending the full Lean build.
 [Compact-open tests](Appendix/CompactFactors.lean) give Lindelöfness
@@ -781,7 +791,7 @@ and the finite-dimensional reading of FD.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
-and Stone–Čech remainders. The 11 independent note gaps are in Notes
+and Stone–Čech remainders. The nine independent note gaps are in Notes
 4, 8, 13, 14, 18, 32, 36 and 41. The last of these is the direction
 from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 
@@ -793,7 +803,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,516 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 311 open records, 138 from the chapters and 173 from the Appendix.
+all 305 open records, 138 from the chapters and 167 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

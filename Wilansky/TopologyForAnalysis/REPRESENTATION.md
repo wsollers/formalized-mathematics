@@ -634,6 +634,16 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- In Table 20 and Note 13, connected neighborhoods need not be open
+  (§5.2). Global local connectedness supplies connected open refinements
+  at every point. Their traces on the original copy are connected by
+  bounded extension, not by density alone. At a single point,
+  `connectedNeighborhoodsInBeta` gives ascent by taking closures;
+  it does not assert the reverse implication.
+- In Note 32, `naturalBoundary` is the remainder of βℕ, not the whole
+  compactification. The same point is deleted from each space. The
+  identification of the full remainder with the compactification of
+  its puncture commutes with the inclusion and uses no CH assumption.
 - In Tables 7, 24, 26 and 38, `Psi s` has isolated natural-number
   nodes and one tip for each member of an almost-disjoint family.
   A neighborhood at a tip contains the tail of its branch. The binary
