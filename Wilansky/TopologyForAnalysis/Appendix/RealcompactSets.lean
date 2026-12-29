@@ -41,6 +41,7 @@ private theorem bairePatch {S : Set X}
     simp only [mem_iUnion]
     exact exists_congr fun n => agree n y (mem_iInter.mp member n)
 
+open scoped MeasureTheory in
 theorem p374_l11 [T35Space X] (real : Realcompact X) {S : Set X}
     (baire : MeasurableSet[MeasurableSpace.generateFrom {A : Set X | IsContinuousZeroSet A}] S) :
     Realcompact S := by
@@ -152,7 +153,8 @@ private theorem cutOffTest (h : C(X,ℝ)) (f : C(↥{x | h x < 1},ℝ)) :
     · exact onU.continuousAt ((isOpen_lt h.continuous continuous_const).mem_nhds hit)
     apply (continuousAt_const (y := (0 : ℝ))).congr_of_eventuallyEq
     have near : ∀ᶠ y in 𝓝 x, 3/4 < h y :=
-      (isOpen_lt continuous_const h.continuous).mem_nhds (by linarith)
+      (isOpen_lt continuous_const h.continuous).mem_nhds
+        (show 3/4 < h x from lt_of_lt_of_le (by norm_num) (le_of_not_gt hit))
     filter_upwards [near] with y large
     have zero : weight y = 0 := max_eq_right ((min_le_left _ _).trans (by linarith))
     simp [test,zero]
@@ -227,7 +229,7 @@ theorem p374_l49 {X : Type*} {t s : TopologicalSpace X}
     (hereditary : ∀ S : Set X, @Realcompact S (.induced Subtype.val s)) :
     @Realcompact X t :=
   @realcompactOfInjection X X t s fine original
-    ⟨id,continuous_id_iff_le.mpr finer⟩ Function.injective_id hereditary
+    (@ContinuousMap.mk X X t s id (continuous_id_iff_le.mpr finer)) Function.injective_id hereditary
 abbrev TychonoffRefinementOfHereditarilyRealcompact := @p374_l49
 
 end Wilansky.TopologyForAnalysis.Appendix

@@ -8,7 +8,6 @@ open Set Topology TopologicalSpace Ordinal Cardinal Chapter04 Chapter06 Chapter0
 open scoped Cardinal
 local notation "W" => CountableOrdinals
 local notation "W₊" => ClosedOrdinalInterval
-local notation "D" => (ω₁ : Ordinal.{0}).ToType
 
 -- The index of a finite point is an actual index. Its compact summand
 -- already contains every limit in the open fibre over that index.
@@ -41,9 +40,11 @@ private theorem realcompactSum {I : Type} [TopologicalSpace I] [DiscreteTopology
 theorem p374_l78 : T4Space W ∧ ¬ Realcompact W ∧
     ∃ (X : Type 1) (_ : TopologicalSpace X), T35Space X ∧ Realcompact X ∧
       ∃ q : X → W, IsQuotientMap q := by
+  let D := (ω₁ : Ordinal.{0}).ToType
   letI : TopologicalSpace D := ⊥
   haveI : DiscreteTopology D := ⟨rfl⟩
   have real : Realcompact D := problem_8_6_111 (by
+    unfold D
     rw [mk_toType,Ordinal.card_omega]
     exact aleph_one_le_continuum)
   let bound : D ≃o W := Ordinal.ToType.mk.symm
@@ -73,17 +74,16 @@ theorem p374_l89 : Realcompact W₊ ∧
     @T35Space W₊ (SimpleExtension inferInstance {endpoint}) ∧
     ¬ @Realcompact W₊ (SimpleExtension inferInstance {endpoint}) := by
   haveI : CompactSpace W₊ := p339_l36.1
-  let finer := SimpleExtension (inferInstance : TopologicalSpace W₊) {endpoint}
-  have separated : @T35Space W₊ finer :=
-    @T35Space.mk W₊ finer (problem_4_1_4_a inf_le_left (inferInstance : T0Space W₊))
+  have separated : @T35Space W₊ (SimpleExtension inferInstance {endpoint}) :=
+    @T35Space.mk W₊ _ (problem_4_1_4_a inf_le_left (inferInstance : T0Space W₊))
       (p357_l26 isClosed_singleton)
   refine ⟨p180_l53,lt_of_le_of_ne inf_le_left (fun same => p340_l03 (p111_l23.mp same)),
     separated,fun real => p340_l25 ?_⟩
-  have outside : @Realcompact ↥({endpoint}ᶜ : Set W₊) (induced Subtype.val finer) := by
-    letI := finer
+  have outside : @Realcompact ↥({endpoint}ᶜ : Set W₊)
+      (induced Subtype.val (SimpleExtension inferInstance {endpoint})) := by
+    letI := SimpleExtension (inferInstance : TopologicalSpace W₊) {endpoint}
     haveI := separated
     exact problem_8_6_110 real (extraOpen _ _).isClosed_compl
-  unfold finer at outside
   rw [extensionComplementTrace] at outside
   have realRange : Realcompact (range includeOrdinal) := by
     rw [includeOrdinalRange]

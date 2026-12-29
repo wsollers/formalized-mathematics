@@ -141,7 +141,7 @@ theorem p374_l52 {M : Type*} [space : UniformSpace M] [T2Space M] [CompleteSpace
     have tests : @MeetsZeroFamilies M d.toUniformSpace.toTopologicalSpace v := by
       intro f large
       exact meets (fun s => ⟨f s,continuous_le_dom (UniformSpace.toTopologicalSpace_mono coarser)
-        (f s).continuous⟩) large
+        (@ContinuousMap.continuous M ℝ d.toUniformSpace.toTopologicalSpace _ (f s))⟩) large
     exact ((@cauchy_iff M d.toUniformSpace _).mp (@smallCells M d v size tests)).2 U contains
   obtain ⟨x,converges⟩ := CompleteSpace.complete small
   have same : upsilonMap x = z :=
