@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 114 | 5 | 65 | 184 |
-| Tables 12–21, PDF 362–369 | 106 | 9 | 51 | 166 |
+| Tables 1–11, PDF 353–361 | 118 | 5 | 61 | 184 |
+| Tables 12–21, PDF 362–369 | 107 | 9 | 50 | 166 |
 | Tables 22–30, PDF 370–378 | 78 | 12 | 69 | 159 |
-| Tables 31–42, PDF 379–385 | 102 | 13 | 39 | 154 |
-| Notes 1–43, PDF 386–388 | 41 | 1 | 13 | 55 |
-| Appendix, PDF 349–388, printed 329–368 | 441 | 40 | 237 | 718 |
-| Cumulative | 4701 | 427 | 375 | 5503 |
+| Tables 31–42, PDF 379–385 | 108 | 13 | 33 | 154 |
+| Notes 1–43, PDF 386–388 | 42 | 1 | 12 | 55 |
+| Appendix, PDF 349–388, printed 329–368 | 453 | 40 | 225 | 718 |
+| Cumulative | 4713 | 427 | 363 | 5503 |
 
 ## Chapter 1
 
@@ -557,6 +557,23 @@ The remaining 641 table assertions and 53 independent note items,
 plus 15 separate refutations and nine corrections, give 718 records.
 Introductory illustrations reuse the corresponding entries.
 
+[Note 33](Appendix/MapSubspaces.lean) has a supplied proof for sequences
+that may contain other remainder points (`p387_l59`). The existing
+puncture criterion then gives both Table 7 entries (`p359_l63`,
+`p359_l116`). In Table 3 a [simple extension](Appendix/SimpleExtensions.lean)
+of the square of βℕ is absolutely closed and countably compact but
+not compact (`p354_l92`).
+
+[Doubling a remainder point](Appendix/DoubledLimit.lean) supplies the
+unique-limit counterexamples in Tables 3, 17 and 35 (`p354_l106`,
+`p365_l74`, `p381_l67`). In the positive direction, the supplied
+[separation argument](Appendix/Separation.lean) closes convergent tails
+with their limits and proves both local compactness variants of Table 35
+(`p381_l76`, `p381_l76_a`). For Table 38 the [ordinal product](Appendix/OrdinalExamples.lean)
+already proved nonnormal is countably compact (`p383_l62`). Compactness
+of its countable closed sets gives the separation and extension examples
+(`p383_l74`, `p383_l76`).
+
 [Simple extensions](Appendix/SimpleExtensions.lean) supplies counterexamples
 for Tables 7 and 18 by opening the excluded point (`p359_l73`, `p359_l88`,
 `p366_l28`, `p366_l91`). Opening the rationals gives the joins in Tables
@@ -657,8 +674,8 @@ the two vector-space claims above.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
-and Stone–Čech remainders. The 13 independent note gaps are in Notes
-4, 8, 13, 14, 18, 32, 33, 36 and 41. The last of these is the direction
+and Stone–Čech remainders. The 12 independent note gaps are in Notes
+4, 8, 13, 14, 18, 32, 36 and 41. The last of these is the direction
 from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 
 ## Book reconciliation
@@ -669,7 +686,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,503 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 375 open records, 138 from the chapters and 237 from the Appendix.
+all 363 open records, 138 from the chapters and 225 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

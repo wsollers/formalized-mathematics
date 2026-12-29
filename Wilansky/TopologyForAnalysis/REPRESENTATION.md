@@ -634,6 +634,22 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Note 33 (printed p. 367, PDF 387:59–62) allows a sequence anywhere
+  in the punctured compactification. For `p387_l59` the intermediate
+  space is the range of the map from `X ⊕ ℕ` listing the original copy
+  and the terms. The argument does not need total disconnectedness,
+  but the statement retains it. Table 7 specializes this to the rational
+  line as a subspace of the reals.
+- Table 3 (p. 334, PDF 354:92,106) uses two different constructions.
+  The simple extension opens the complement of a punctured slice in
+  βℕ × βℕ. The unique-limit example instead doubles a remainder point
+  of βℕ, not the limit of an ordinary convergent sequence. In Tables
+  17 and 35 the two open copies supply arbitrarily small compact
+  neighborhoods. In `p381_l76` and `p381_l76_a` the local hypotheses
+  likewise require neighborhood bases, not just one neighborhood.
+- Table 38 (p. 363, PDF 383:62,74,76) uses `W × W₊`, not the deleted
+  plank. The separation and C*-extension proofs apply to all countable
+  closed subsets, including the countably infinite ones in the table.
 - Lowercase `i` means invertible: for every nonempty open `G` a
   self-homeomorphism sends its complement into `G`. It need not be
   an involution. In the Ryeburn entries the bar over `G` denotes

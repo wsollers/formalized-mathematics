@@ -129,6 +129,60 @@ theorem p385_l27 [SequentialSpace X] (closed : ∀ K : Set X, IsSeqCompact K →
   | coe n => exact avoids (n + cutoff) (Nat.le_add_left _ _) equal
 abbrev ClosedSequentiallyCompactSetsGiveUniqueLimits := @p385_l27
 
+private theorem closedCountablyCompactOfUnique [SequentialSpace X] (unique : UniqueSequences X)
+    {K : Set X} (small : IsCountablyCompact K) : IsClosed K := by
+  haveI := problem_4_1_117_b unique
+  haveI : SecondCountableTopology (OnePoint ℕ) := Chapter10.problem_10_1_112_basis p363_l60
+  apply isSeqClosed_iff_isClosed.mp
+  intro u x inside limit
+  obtain ⟨y,member,cluster⟩ := small.seq_clusterPt u (.of_forall inside)
+  by_cases same : x = y
+  · exact same.symm ▸ member
+  obtain ⟨cutoff,avoids⟩ := eventually_atTop.mp
+    (limit.eventually (eventually_mem_set.mpr
+      (isOpen_compl_singleton.mem_nhds (show x ∈ ({y}ᶜ : Set X) from same))))
+  -- A tail with its limit is sequentially compact, hence closed by uniqueness.
+  let tail : OnePoint ℕ → X := fun p => p.elim x (fun n => u (n + cutoff))
+  have regular : Continuous tail :=
+    (OnePoint.continuous_iff_from_nat tail).mpr (limit.comp (tendsto_add_atTop_nat cutoff))
+  have closed : IsClosed (range tail) := by
+    apply isSeqClosed_iff_isClosed.mp
+    intro v z hits converges
+    obtain ⟨w,inRange,indices,rising,second⟩ :=
+      (IsSeqCompact.range regular.seqContinuous) (.of_forall hits)
+    exact (unique (v ∘ indices) w z second (converges.comp rising.tendsto_atTop)) ▸ inRange
+  have adherent : y ∈ closure (range tail) := by
+    apply mem_closure_iff_nhds.mpr
+    intro U near
+    obtain ⟨n,later,hit⟩ := frequently_atTop.mp
+      (mapClusterPt_iff_frequently.mp cluster U near) cutoff
+    exact ⟨u n,hit,((n - cutoff : ℕ) : OnePoint ℕ),congrArg u (Nat.sub_add_cancel later)⟩
+  obtain ⟨p,equal⟩ := closed.closure_subset adherent
+  induction p using OnePoint.rec with
+  | infty => exact (same equal).elim
+  | coe n => exact (avoids (n + cutoff) (Nat.le_add_left _ _) equal).elim
+
+theorem p381_l76 [SequentialSpace X] (unique : UniqueSequences X)
+    (localBase : ∀ x : X, ∀ U ∈ 𝓝 x, ∃ K ∈ 𝓝 x, K ⊆ U ∧ IsCountablyCompact K) :
+    T2Space X := by
+  haveI := problem_4_1_117_b unique
+  haveI : RegularSpace X := by
+    apply RegularSpace.of_exists_mem_nhds_isClosed_subset
+    intro x U near
+    obtain ⟨K,around,inside,small⟩ := localBase x U near
+    exact ⟨K,around,closedCountablyCompactOfUnique unique small,inside⟩
+  infer_instance
+abbrev SequentialUniqueLimitsWithCountablyCompactBasesGiveHausdorff := @p381_l76
+
+theorem p381_l76_a [SequentialSpace X] (unique : UniqueSequences X)
+    (localBase : ∀ x : X, ∀ U ∈ 𝓝 x, ∃ K ∈ 𝓝 x, K ⊆ U ∧ IsSeqCompact K) :
+    T2Space X := by
+  apply p381_l76 unique
+  intro x U near
+  obtain ⟨K,around,inside,small⟩ := localBase x U near
+  exact ⟨K,around,inside,small.isCountablyCompact⟩
+abbrev SequentialUniqueLimitsWithSeqCompactBasesGiveHausdorff := @p381_l76_a
+
 theorem p385_l56 (basis : ZeroDimensional X) (S : Set X) : ZeroDimensional S := by
   apply clopenLocalTest.mpr
   intro x U inside opened

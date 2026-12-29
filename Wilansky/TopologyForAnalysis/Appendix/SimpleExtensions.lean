@@ -1,8 +1,10 @@
 import Wilansky.TopologyForAnalysis.Appendix.Images
+import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
 import Wilansky.TopologyForAnalysis.Chapter05.CompactExamples
 import Wilansky.TopologyForAnalysis.Chapter05.CompactMaps
 import Wilansky.TopologyForAnalysis.Chapter05.Countability
 import Wilansky.TopologyForAnalysis.Chapter06.SimpleExtensions
+import Wilansky.TopologyForAnalysis.Chapter08.AbsoluteClosedness
 import Mathlib.Topology.Compactification.OnePoint.Basic
 
 noncomputable section
@@ -43,6 +45,30 @@ theorem p359_l51 [CountablyCompactSpace X] (small : IsCountablyCompact Sᶜ) :
   exact extensionCluster family (CountablyCompactSpace.isCountablyCompact_univ supported)
     fun nonemptyPart => small inf_le_right
 abbrev CountablyCompactSimpleExtensionFromCountablyCompactComplement := @p359_l51
+
+open Chapter08 in
+theorem p354_l92 : ∃ t : TopologicalSpace (Beta ℕ × Beta ℕ),
+    @AbsolutelyClosed.{0,0} _ t ∧ @CountablyCompactSpace _ t ∧ ¬ @CompactSpace _ t := by
+  obtain ⟨z,outside⟩ := betaNatOutside
+  -- Remove a punctured horizontal slice. Its complement is dense but not open.
+  let slice : Beta ℕ → Beta ℕ × Beta ℕ := fun a => (a,z)
+  have regular : Continuous slice := continuous_id.prodMk continuous_const
+  let S := (slice '' ({z}ᶜ : Set (Beta ℕ)))ᶜ
+  have dense : Dense S := by
+    refine Dense.mono ?_ ((etaDense (X := ℕ)).prodMap (etaDense (X := ℕ)))
+    rintro _ ⟨⟨i,j⟩,rfl⟩ ⟨a,_,equal⟩
+    exact outside ⟨j,(congrArg Prod.snd equal).symm⟩
+  have small : IsCountablyCompact Sᶜ := by
+    rw [show Sᶜ = slice '' ({z}ᶜ : Set (Beta ℕ)) from compl_compl _]
+    exact (p386_l30 (countable_singleton z)).image regular
+  refine ⟨SimpleExtension inferInstance S,problem_8_3_207_absolute dense,p359_l51 small,?_⟩
+  intro compact
+  have opened : IsOpen S := p111_l23.mp (Chapter05.p104_l14 inf_le_left compact inferInstance)
+  have near : slice ⁻¹' S ∈ 𝓝 z :=
+    (opened.preimage regular).mem_nhds (by simp [S,slice])
+  obtain ⟨_,hit,n,rfl⟩ := mem_closure_iff_nhds.mp (etaDense z) _ near
+  exact hit ⟨eta n,fun equal => outside ⟨n,equal⟩,rfl⟩
+abbrev AbsolutelyClosedCountablyCompactNoncompactExtension := p354_l92
 
 theorem p366_l56 [LindelofSpace X] (small : IsLindelof Sᶜ) :
     @LindelofSpace X (SimpleExtension original S) := by

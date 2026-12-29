@@ -44,6 +44,37 @@ theorem p364_l19 : ∃ S : Set (ℝ → ℝ), ¬ SeparableSpace S := by
   exact Chapter06.problem_6_7_201_d (chart.surjective.denseRange.separableSpace chart.continuous)
 abbrev RealPowerNotHereditarilySeparable := p364_l19
 
+theorem p387_l59 {X : Type*} [TopologicalSpace X] [T35Space X] [SigmaCompactSpace X]
+    [TotallyDisconnectedSpace (Beta X)] {z : Beta X} (outside : z ∉ range eta) :
+    IsSeqClosed ({z}ᶜ : Set (Beta X)) := by
+  intro u y inside limit
+  change y ≠ z
+  intro equal
+  subst y
+  -- Adjoin just the terms. This intermediate space is still sigma compact
+  -- and has the same Stone–Čech compactification, even for terms in the remainder.
+  let points : X ⊕ ℕ → Beta X := Sum.elim eta u
+  let D := range points
+  have contains : range eta ⊆ D := by
+    rintro _ ⟨a,rfl⟩
+    exact ⟨Sum.inl a,rfl⟩
+  have missing : z ∉ D := by
+    rintro ⟨a | n,equal⟩
+    · exact outside ⟨a,equal⟩
+    exact inside n equal
+  have regular : Continuous points := etaContinuous.sumElim continuous_of_discreteTopology
+  haveI : SigmaCompactSpace D := isSigmaCompact_iff_sigmaCompactSpace.mp (isSigmaCompact_range regular)
+  haveI : NormalSpace D := theorem_5_3_5.1
+  obtain ⟨h,agrees⟩ := (example_8_5_3 contains).2.2
+  have remainder : h z ∉ range eta := by
+    rintro ⟨a,equal⟩
+    have same : a.val = z := h.injective ((congrFun agrees a).trans equal)
+    exact missing (same ▸ a.property)
+  let terms : ℕ → D := fun n => ⟨u n,Sum.inr n,rfl⟩
+  apply theorem_8_3_2_b remainder terms
+  exact ((h.continuous.tendsto z).comp limit).congr' (.of_forall fun n => congrFun agrees (terms n))
+abbrev RemainderPunctureSequentiallyClosed := @p387_l59
+
 theorem p387_l60 {X : Type*} [TopologicalSpace X] [CompactSpace X]
     {x : X} (closed : IsSeqClosed ({x}ᶜ : Set X)) :
     IsCountablyCompact ({x}ᶜ : Set X) := by
@@ -60,6 +91,20 @@ theorem p387_l60 {X : Type*} [TopologicalSpace X] [CompactSpace X]
     tendsto_atTop_mono (fun n => Nat.le_add_right n start) tendsto_id
   exact closed (fun n => after _ (Nat.le_add_left start n)) (limit.comp later) rfl
 abbrev SequentiallyClosedPunctureOfCompactSpaceCountablyCompact := @p387_l60
+
+theorem p359_l63 {X : Type*} [TopologicalSpace X] [T35Space X] [SigmaCompactSpace X]
+    [TotallyDisconnectedSpace (Beta X)] {z : Beta X} (outside : z ∉ range eta) :
+    IsCountablyCompact ({z}ᶜ : Set (Beta X)) :=
+  p387_l60 (p387_l59 outside)
+abbrev CountablyCompactPuncturedStoneCech := @p359_l63
+
+theorem p359_l116 {z : Beta RationalCopy} (outside : z ∉ range eta) :
+    IsCountablyCompact ({z}ᶜ : Set (Beta RationalCopy)) := by
+  haveI : Countable RationalCopy := (countable_range ((↑) : ℚ → ℝ)).to_subtype
+  haveI := problem_8_1_112_c.1
+  haveI : TotallyDisconnectedSpace (Beta RationalCopy) := problem_8_3_109_total
+  exact p359_l63 outside
+abbrev CountablyCompactPuncturedBetaRationals := @p359_l116
 
 theorem p387_l41 :
     letI : TopologicalSpace (Option ↥ReciprocalSpace) := DuplicatedPointTopology tip

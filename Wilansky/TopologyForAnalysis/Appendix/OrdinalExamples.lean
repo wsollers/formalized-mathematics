@@ -1,4 +1,5 @@
 import Wilansky.TopologyForAnalysis.Appendix.Separation
+import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Chapter08.SphereExamples
 import Wilansky.TopologyForAnalysis.Chapter14.ClopenOrder
 import Wilansky.TopologyForAnalysis.Chapter14.OrdinalExamples
@@ -106,6 +107,31 @@ theorem p383_l46 : ¬ T4Space (W × W₊) := by
     (mem_Iic.mp (upper (show y ∈ includeOrdinal ⁻¹' (slice ⁻¹' V)ᶜ from
       Set.disjoint_left.mp disjoint inU)))
 abbrev OrdinalProductFailsNormalSeparation := p383_l46
+
+theorem p383_l62 :
+    T35Space (W × W₊) ∧ CountablyCompactSpace (W × W₊) ∧ ¬ T4Space (W × W₊) := by
+  haveI := p340_l17
+  haveI := problem_14_5_11_b
+  exact ⟨inferInstance,p359_l13,p383_l46⟩
+abbrev CountablyCompactTychonoffOrdinalProductNotNormal := p383_l62
+
+private theorem compactOrdinalSubset {K : Set (W × W₊)} (small : K.Countable)
+    (closed : IsClosed K) : IsCompact K :=
+  Chapter07.problem_7_1_104_iii.mp p383_l62.2.1 K small closed
+
+theorem p383_l74 : T35Space (W × W₊) ∧ ¬ T4Space (W × W₊) ∧
+    ∀ K : Set (W × W₊), K.Countable → IsClosed K →
+      ∀ A : Set (W × W₊), IsClosed A → Disjoint A K → Chapter04.CompletelySeparated A K :=
+  ⟨p383_l62.1,p383_l46,fun _ small closed _ other =>
+    problem_8_3_5 other (compactOrdinalSubset small closed)⟩
+abbrev SeparatingCountableClosedSetsDoesNotGiveNormality := p383_l74
+
+theorem p383_l76 : T35Space (W × W₊) ∧ ¬ T4Space (W × W₊) ∧
+    ∀ K : Set (W × W₊), K.Countable → IsClosed K →
+      CStarEmbedded (Subtype.val : K → W × W₊) :=
+  ⟨p383_l62.1,p383_l46,fun _ small closed =>
+    example_8_5_2_a (corollary_8_5_1 (compactOrdinalSubset small closed))⟩
+abbrev ExtendingFromCountableClosedSetsDoesNotGiveNormality := p383_l76
 
 theorem p383_l86 :
     (LocallyCompactSpace W ∧ T4Space W) ∧ (CompactSpace W₊ ∧ T2Space W₊) ∧
