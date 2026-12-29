@@ -188,4 +188,57 @@ theorem definition_A_2_22 (S : Set X) :
     exact ⟨Metric.ball x r, ⟨openBall, inside⟩, Metric.mem_ball_self positive⟩
 abbrev InteriorAndFrontier := @definition_A_2_22 -- 244:14-20
 
+/-- Example A.2.23, supplied proof. Closing (0,1] adds zero
+by Example A.2.19. Its interior loses one since each ball
+about one reaches further to the right. -/
+theorem example_A_2_23 :
+    closure (Set.Ioc (0 : ℝ) 1) = Set.Icc 0 1 ∧
+    interior (Set.Ioc (0 : ℝ) 1) = Set.Ioo 0 1 ∧
+    frontier (Set.Ioc (0 : ℝ) 1) = {0, 1} := by
+  have intervals := RealIntervalsAndRays (zero_lt_one : (0 : ℝ) < 1)
+  have included : Set.Ioo (0 : ℝ) 1 ⊆ Set.Ioc 0 1 := fun _ h => ⟨h.1, h.2.le⟩
+  have outer : closure (Set.Ioc (0 : ℝ) 1) = Set.Icc 0 1 := by
+    rw [CloseByIntersection]
+    apply Set.Subset.antisymm
+    · intro x member
+      exact Set.mem_sInter.mp member (Set.Icc 0 1)
+        ⟨intervals.2.2.2.1, fun _ h => ⟨h.1.le, h.2⟩⟩
+    · rintro x ⟨lower, upper⟩
+      apply Set.mem_sInter.mpr
+      rintro T ⟨closed, contains⟩
+      rcases lower.eq_or_lt with rfl | positive
+      · exact (CloseOpenUnitInterval.2 T closed (included.trans contains)).1
+      exact contains ⟨positive, upper⟩
+  obtain ⟨inside, boundary⟩ := InteriorAndFrontier (Set.Ioc (0 : ℝ) 1)
+  have inner : interior (Set.Ioc (0 : ℝ) 1) = Set.Ioo 0 1 := by
+    rw [inside]
+    ext x
+    constructor
+    · rintro ⟨⟨positive, upper⟩, r, radius, ball⟩
+      refine ⟨positive, ?_⟩
+      rcases upper.eq_or_lt with rfl | below
+      · obtain ⟨t, above, near⟩ := exists_between (lt_add_of_pos_right (1 : ℝ) radius)
+        rw [(SymmetricIntervals 1 r).1] at ball
+        exact (above.not_ge (ball ⟨(sub_lt_self 1 radius).trans above, near⟩).2).elim
+      exact below
+    · intro member
+      obtain ⟨r, positive, ball⟩ := (OpenAndClosedCriteria _).1.mp intervals.1 x member
+      exact ⟨included member, r, positive, ball.trans included⟩
+  refine ⟨outer, inner, ?_⟩
+  rw [boundary, outer, inner]
+  ext x
+  constructor
+  · rintro ⟨⟨lower, upper⟩, outside⟩
+    rcases lower.eq_or_lt with left | positive
+    · exact Or.inl left.symm
+    rcases upper.eq_or_lt with right | below
+    · exact Or.inr right
+    exact (outside ⟨positive, below⟩).elim
+  · rintro (rfl | endpoint)
+    · simp
+    change x = 1 at endpoint
+    rw [endpoint]
+    simp
+abbrev HalfOpenEndpoints := @example_A_2_23 -- 244:21-22
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
