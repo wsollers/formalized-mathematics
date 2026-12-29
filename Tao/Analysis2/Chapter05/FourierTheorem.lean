@@ -34,7 +34,7 @@ theorem partialSumPeriodic (N : ℕ) (f : ℝ → ℂ) : ContinuousPeriodic (fou
 theorem p120_l36 (hf : ContinuousPeriodic f) (hn : n ∈ frequencyBand N) :
     PeriodicInner (f - fourierSum N f) (character n) = 0 := by
   rw [innerDifferenceLeft hf (partialSumPeriodic ..) (p113_l29 n),fourierSum,
-    corollary_5_3_6_coeff,truncated,if_pos hn,FourierTransform,definition_5_3_7,sub_self]
+    extendedTrigCoefficient,truncated,if_pos hn,FourierTransform,definition_5_3_7,sub_self]
 
 abbrev FourierResidualAgainstCharacter := @p120_l36
 

@@ -2242,8 +2242,13 @@ the second character subtracts its frequency. At difference zero
 the constant integrand has area one. Otherwise the exponential
 primitive has equal endpoint values. Uniqueness of both component
 areas identifies the resulting number with the inner product.
-Expanding against a single character recovers the coefficients and
-expanding against the polynomial itself gives the energy identity.
+For Corollary 5.3.6, `trigSumFunction` carries the finite sum
+together with its continuity and periodicity. Induction on the
+finite set of frequencies gives the expansion against any
+continuous periodic function. Against a single character only
+the matching frequency contributes. The function `truncated`
+records both the recovered coefficient and zero outside the band.
+Expanding against the polynomial itself gives the energy identity.
 
 Definition 5.3.7 prints a real input space. Its integral formula is
 proved for real functions embedded in the complex plane as well as

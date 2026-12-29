@@ -854,6 +854,10 @@ The supplied proof of Lemma 5.3.5 (`lemma_5_3_5`, PDF 114)
 also solves Exercise 5.3.2 on PDF 115. Subtracting the two
 frequencies reduces the inner product to the area of one
 character. Example 5.2.6 gives its unit norm.
+For Corollary 5.3.6 (`corollary_5_3_6_coeff`, PDF 114),
+the supplied expansion applies linearity to one frequency
+at a time. Orthogonality isolates the coefficient, or gives
+zero when the frequency lies outside the sum.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

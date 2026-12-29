@@ -40,7 +40,7 @@ theorem p115_l03 {N M : ℕ} {c : ℤ → ℂ} (h : N ≤ M) (he : f = trigSum N
     fourierSum M f = f := by
   have ht : FourierTransform f = truncated N c := by
     subst f
-    exact funext (corollary_5_3_6_coeff N c)
+    exact funext (extendedTrigCoefficient N c)
   rw [fourierSum,ht,padTrigSum h c,← he]
 
 abbrev FiniteFourierInversion := @p115_l03

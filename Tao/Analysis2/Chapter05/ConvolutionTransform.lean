@@ -18,7 +18,7 @@ theorem exercise_5_5_3_polynomial (hf : ContinuousPeriodic f) (N : ℕ) (c : ℤ
   subst P
   rw [p117_l18 hf]
   unfold FourierTransform definition_5_3_7
-  rw [corollary_5_3_6_coeff,corollary_5_3_6_coeff]
+  rw [extendedTrigCoefficient,extendedTrigCoefficient]
   unfold truncated
   split <;> simp
 

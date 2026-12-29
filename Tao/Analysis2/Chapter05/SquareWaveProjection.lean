@@ -37,7 +37,7 @@ theorem waveProjection (h : M ≤ N) (c : ℤ → ℂ) :
   apply Finset.sum_congr rfl
   intro n hn
   rw [map_mul,extendedInnerHermitian hs (p113_l29 n),starRingEnd_self_apply,
-    fourierSum,corollary_5_3_6_coeff,truncated,if_pos (bandMonotone h hn)]
+    fourierSum,extendedTrigCoefficient,truncated,if_pos (bandMonotone h hn)]
 
 theorem periodicDifferenceSquare (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     PeriodicNorm (f-g)^2 = PeriodicNorm f ^ 2 + PeriodicNorm g ^ 2 - 2 * (PeriodicInner f g).re := by
