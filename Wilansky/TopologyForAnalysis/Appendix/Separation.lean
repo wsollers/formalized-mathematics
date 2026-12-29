@@ -149,7 +149,7 @@ private theorem closedCountablyCompactOfUnique [SequentialSpace X] (unique : Uni
     apply isSeqClosed_iff_isClosed.mp
     intro v z hits converges
     obtain ⟨w,inRange,indices,rising,second⟩ :=
-      (IsSeqCompact.range regular.seqContinuous) (.of_forall hits)
+      (IsSeqCompact.range regular.seqContinuous) hits
     exact (unique (v ∘ indices) w z second (converges.comp rising.tendsto_atTop)) ▸ inRange
   have adherent : y ∈ closure (range tail) := by
     apply mem_closure_iff_nhds.mpr
