@@ -40,11 +40,11 @@ The source pass produced unverified drafts. `Vasudeva` is now part of the
 | 3.7 | 32 | 1 | 2 | 35 |
 | 3.8 | 72 | 3 | 6 | 81 |
 | Chapter03, PDF 110–162, printed 103–155 | 222 | 18 | 13 | 253 |
-| 4.1 | 52 | 8 | 3 | 63 |
+| 4.1 | 53 | 8 | 2 | 63 |
 | 4.2 | 11 | 3 | 1 | 15 |
 | 4.3 | 15 | 2 | 0 | 17 |
 | 4.4 | 18 | 1 | 1 | 20 |
-| Chapter04, PDF 163–176, printed 156–169 | 96 | 14 | 5 | 115 |
+| Chapter04, PDF 163–176, printed 156–169 | 97 | 14 | 4 | 115 |
 | 5.1 (including introduction) | 38 | 15 | 1 | 54 |
 | 5.2 | 12 | 9 | 1 | 22 |
 | 5.3 | 12 | 4 | 1 | 17 |
@@ -58,7 +58,7 @@ The source pass produced unverified drafts. `Vasudeva` is now part of the
 | 6.4 | 17 | 1 | 0 | 18 |
 | 6.5 | 23 | 4 | 1 | 28 |
 | Chapter06, PDF 208–224, printed 201–217 | 102 | 17 | 5 | 124 |
-| Book, PDF 8–224, printed 1–217 | 1183 | 107 | 58 | 1348 |
+| Book, PDF 8–224, printed 1–217 | 1184 | 107 | 57 | 1348 |
 
 ## Chapter 0
 
@@ -164,12 +164,13 @@ subset, irrational cut, affine path of continuous functions, infinitely
 many detours in the punctured plane, radial projection and the rotation
 homeomorphism.
 
-Five items remain open. Four have separate refutations and repairs:
+Four items remain open, each with a separate refutation and repair:
 the clopen set and the indexing family must be nonempty, the fan ball
-must avoid the vertex, and Exercise 4 needs distinct points. The general
-finite-dimensional Brouwer fixed-point assertion in Remark 4.1.12(ii)
-has no draft proof. **Lean was not run and the proofs remain unverified.**
-No elaboration, compilation or tests were run.
+must avoid the vertex, and Exercise 4 needs distinct points. For Brouwer's
+fixed-point theorem in Remark 4.1.12(ii) (`remark_4_1_12_ii`), the book
+omits the higher-dimensional proof. The supplied proof uses a cubical
+parity calculation and radial projection in every finite dimension.
+The counts describe proof scripts, not CI results.
 
 ## Chapter 5
 
@@ -249,11 +250,10 @@ is not a separately numbered definition in the source.
   implication of 3.8.18 and 5.6.9. Two additional inline exercises in
   Chapter 1 (`p042_l08`, `p044_l25`) bring the manifest's `exercise`
   count to 162.
-- **Gaps:** the 58 open records match `coverage/issues.json`. Of these,
-  57 link to counterexamples; 56 also link to corrections. The broad
+- **Gaps:** all 57 open records in `coverage/issues.json` link to
+  counterexamples; 56 also link to corrections. The broad
   pointwise nonmetrizability claim `p051_l01` has no general replacement.
-  The remaining proof gap is the higher-dimensional fixed-point result
-  in Remark 4.1.12(ii). The 28 resolved notes and 36 exclusions are not
+  The 29 resolved notes and 36 exclusions are not
   additional manifest records.
 
 **Next:** no further chapter pages. PDF 225–229 is reference material.

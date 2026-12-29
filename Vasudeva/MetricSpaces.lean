@@ -69,6 +69,8 @@ import Vasudeva.MetricSpaces.Chapter03.BaireLimits
 import Vasudeva.MetricSpaces.Chapter03.EquationExercises
 import Vasudeva.MetricSpaces.Chapter04.Separations
 import Vasudeva.MetricSpaces.Chapter04.ContinuousTests
+import Vasudeva.MetricSpaces.Chapter04.CubeParity
+import Vasudeva.MetricSpaces.Chapter04.FixedPoint
 import Vasudeva.MetricSpaces.Chapter04.Components
 import Vasudeva.MetricSpaces.Chapter04.Fan
 import Vasudeva.MetricSpaces.Chapter04.LocalFan

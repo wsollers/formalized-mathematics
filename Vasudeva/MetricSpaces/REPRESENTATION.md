@@ -218,6 +218,17 @@ constructions and private lemmas are not extra inventory items.
   The discrete two values are `false` and `true`. Point components use
   `connectedComponent`, and components inside a set use
   `connectedComponentIn`. The finite chain is indexed from 1 through `n`.
+- **Remark 4.1.12(ii)** (printed 161, PDF 168, lines 4–7).
+  `remark_4_1_12_ii` uses `ContinuousOn` and `MapsTo` on the closed
+  unit ball of `EuclideanSpace ℝ (Fin n)`. The supplied proof composes
+  with the radial retraction `y ↦ (max 1 ‖y‖)⁻¹ • y` and uses the
+  coordinate test of Example 3.1.13(i) on the surrounding sup-norm cube.
+  `CubeParity.mixed_cell` sums successive labeled face differences
+  modulo two. Each face of codimension two occurs twice; telescoping
+  leaves total weight one. A cell with nonzero weight has both labels
+  in every coordinate. Opposite boundary faces have prescribed labels
+  even when displacement vanishes. Uniform continuity on a sufficiently
+  fine grid then contradicts a positive minimum displacement.
 - **4.1–4.2.** Plane graphs use real coordinate pairs with the product
   topology. For numerical radii `fanBall` pulls the Euclidean ball back
   along `Complex.equivRealProdCLM.symm`. Spoke `n` has slope `1/(n+1)`;
