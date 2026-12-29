@@ -432,6 +432,8 @@ import Zorich.MathematicalAnalysis2.Chapter10.SharpTimeSupports
 import Zorich.MathematicalAnalysis2.Chapter10.SplitCotangents
 import Zorich.MathematicalAnalysis2.Chapter10.TimeSupportTriangle
 import Zorich.MathematicalAnalysis2.Chapter10.BrachistochroneTimeMetric
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFunctionData
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitTranslation
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

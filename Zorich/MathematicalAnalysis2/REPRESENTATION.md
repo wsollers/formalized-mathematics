@@ -3954,3 +3954,23 @@ even when the middle point is above or below both ends.
 Add the horizontal triangle inequality, multiply by 2θ and
 use the two support bounds at α, β. The result is at most
 gs(s+t) + gt(s+t) = g(s+t)². Sharpness now gives d ≤ s+t.
+
+PDF 113:37–114:30. Step 1° of the general implicit function
+theorem. Write W as a product of open balls. The equation
+and its derivative use ambient representatives, as in (10.50)
+and (10.51). At each point of W the derivative satisfies
+Definition 2 of §10.3 with precisely the admissible increments
+of (10.31). Since W is open, continuity at its center depends
+only on W. Hypothesis 3 concerns the full derivative at every
+point and its continuity at the center. Restricting to (0,k)
+gives the second partial operator in hypothesis 4. As required
+by footnote 5 on printed p. 97, its inverse is continuous.
+
+For translation by q, send the center p to p − q and replace
+F(h) by F(q + h). The same remainder works because the two
+sets of admissible increments coincide. Pull both neighborhoods
+back by addition and replace f(x) by f(q₁ + x) − q₂. This
+preserves the graph equivalence, the center value and continuity.
+The inverse translation gives the converse. The reduction holds
+for real or complex normed spaces. Completeness of Y is reserved
+for the closed ball in the fixed-point argument.

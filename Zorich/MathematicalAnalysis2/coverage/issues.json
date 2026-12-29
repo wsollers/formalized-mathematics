@@ -232,6 +232,7 @@
     {"id":"p111_l01","pdf":[111,111],"printed":["94","94"],"lines":[1,2],"reason":"Running head."},
     {"id":"p111_l31","pdf":[111,111],"printed":["94","94"],"lines":[31,31],"reason":"Section heading."},
     {"id":"p112_l01","pdf":[112,112],"printed":["95","95"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p113_l01","pdf":[113,113],"printed":["96","96"],"lines":[1,2],"reason":"Running head above the continuation of Problem 5(d)."}
+    {"id":"p113_l01","pdf":[113,113],"printed":["96","96"],"lines":[1,2],"reason":"Running head above the continuation of Problem 5(d)."},
+    {"id":"p113_l26","pdf":[113,113],"printed":["96","96"],"lines":[26,36],"reason":"Section heading and introduction announcing the contraction method. The proof below implements this method independently of Chapter 8."}
   ]
 }
