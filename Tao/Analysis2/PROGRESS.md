@@ -865,6 +865,10 @@ its complex conjugate.
 The complete Corollary 5.3.6 (`corollary_5_3_6`, PDF 114)
 combines both proofs for a specified expansion and gives
 the answer to Exercise 5.3.3 (`exercise_5_3_3`, PDF 116).
+Definition 5.3.7 (`definition_5_3_7`, PDF 114) now uses the
+printed real input space. The supplied inclusion in the complex
+space preserves continuity and period one. The complex transform
+of a trigonometric sum recovers the coefficients of Corollary 5.3.6.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

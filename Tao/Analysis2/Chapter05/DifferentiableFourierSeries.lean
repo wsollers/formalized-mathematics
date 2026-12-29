@@ -16,7 +16,7 @@ variable {f g : ℝ → ℂ} {x : ℝ} {a : ℂ}
 
 theorem shiftedCoefficient (g : ℝ → ℂ) (n : ℤ) :
     FourierTransform (character 1 * g) n = FourierTransform g (n-1) := by
-  unfold FourierTransform definition_5_3_7 PeriodicInner
+  unfold FourierTransform PeriodicInner
   congr 1
   funext t
   rw [Pi.mul_apply,← characterNeg,← characterNeg,
@@ -28,7 +28,7 @@ theorem constantCoefficient (b : ℂ) (n : ℤ) :
   have he : (fun _ : ℝ => b) = fun t => b * character 0 t := by
     funext t
     simp [characterZero]
-  rw [he,FourierTransform,definition_5_3_7,innerScaleLeft (p113_l29 0) (p113_l29 n) b,
+  rw [he,FourierTransform,innerScaleLeft (p113_l29 0) (p113_l29 n) b,
     (extendedCharacterOrthonormal 0 n).1]
   split <;> simp
 

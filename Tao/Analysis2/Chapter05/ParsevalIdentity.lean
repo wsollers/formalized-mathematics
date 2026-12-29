@@ -26,7 +26,7 @@ theorem polarizationPeriodic (hf : ContinuousPeriodic f) (hg : ContinuousPeriodi
 theorem polarizationCoefficients (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (n : ℤ) :
     (‖FourierTransform (f+g) n‖^2 - ‖FourierTransform (f-g) n‖^2) / 4 =
       (FourierTransform f n * conj (FourierTransform g n)).re := by
-  unfold FourierTransform definition_5_3_7
+  unfold FourierTransform
   rw [innerSumLeft hf hg (p113_l29 n),innerDifferenceLeft hf hg (p113_l29 n),
     Complex.sq_norm,Complex.sq_norm,Complex.normSq_apply,Complex.normSq_apply,add_re,add_im,sub_re,sub_im,mul_re,conj_re,conj_im]
   ring

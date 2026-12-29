@@ -2259,9 +2259,15 @@ expansion in the continuous periodic subspace. The condition
 −N ≤ n ≤ N is exactly membership in `frequencyBand N`, and the
 two strict inequalities n > N or n < −N express its complement.
 
-Definition 5.3.7 prints a real input space. Its integral formula is
-proved for real functions embedded in the complex plane as well as
-for the complex input used throughout the surrounding discussion.
+Definition 5.3.7 prints the real input space C(ℝ/ℤ; ℝ).
+`RealPeriodicFunction` requires continuity and period one.
+`complexifyPeriodic` preserves both properties under the real
+embedding. The printed `RealFourierTransform` is the restriction
+of `ContinuousFourierTransform`, the same pairing on C(ℝ/ℤ; ℂ)
+used in the surrounding discussion. The extension `FourierTransform`
+accepts the discontinuous square wave on PDF 115. The equalities
+`fourierTransformExtension` and `realFourierTransformExtension`
+identify its restrictions to both continuous spaces.
 The doubly infinite sums use symmetric truncations as on PDF 120.
 For a polynomial, all larger truncations agree exactly with the
 original function and its squared norm, respectively.

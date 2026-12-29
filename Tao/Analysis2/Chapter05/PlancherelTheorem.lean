@@ -48,7 +48,7 @@ theorem p122_l47_counterexample :
     limsup (fun N => coefficientEnergy N 0) atTop < (PeriodicNorm 0 - 1)^2 := by
   have hz : ContinuousPeriodic (0:ℝ → ℂ) := p109_l18 0
   have he (n : ℤ) : FourierTransform 0 n = 0 := by
-    rw [FourierTransform,definition_5_3_7,periodicInnerBridge hz.2 (p113_l29 n).2]
+    rw [FourierTransform,periodicInnerBridge hz.2 (p113_l29 n).2]
     simp
   have ht (N : ℕ) : coefficientEnergy N 0 = 0 := by simp [coefficientEnergy,he]
   have hl : limsup (fun N => coefficientEnergy N 0) atTop = 0 :=

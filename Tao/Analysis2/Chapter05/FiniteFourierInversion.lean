@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.FiniteFourierCoefficients
+import Tao.Analysis2.Chapter05.FourierCoefficients
 
 /-! Definition 5.3.7 and Remark 5.3.8 (PDF 114–115).
 Embed the real functions in the displayed definition into the complex
@@ -13,9 +14,16 @@ open Chapter01 Chapter03 Filter Topology
 
 variable {f : ℝ → ℂ}
 
-def definition_5_3_7 (f : ℝ → ℂ) (n : ℤ) := PeriodicInner f (character n)
+/-- Extension of the transform to the discontinuous examples on PDF 115. -/
+def FourierTransform (f : ℝ → ℂ) (n : ℤ) := PeriodicInner f (character n)
 
-abbrev FourierTransform := definition_5_3_7
+theorem fourierTransformExtension (f : ContinuousPeriodicFunction) :
+    FourierTransform f.val = ContinuousFourierTransform f :=
+  funext fun n => periodicInnerExtension f (characterFunction n)
+
+theorem realFourierTransformExtension (f : RealPeriodicFunction) :
+    FourierTransform (fun x => (f.val x : ℂ)) = RealFourierTransform f :=
+  fourierTransformExtension (complexifyPeriodic f)
 
 theorem p114_l45 (f : ℝ → ℂ) (n : ℤ) :
     FourierTransform f n = complexIntegral 0 1 (fun t => f t * character (-n) t) := by

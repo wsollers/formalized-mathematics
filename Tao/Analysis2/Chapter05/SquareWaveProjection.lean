@@ -26,7 +26,7 @@ theorem waveInnerSum (N : ℕ) (c : ℤ → ℂ) :
     (fun n _ => (hi n).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl
   intro n _
-  rw [intervalIntegral.integral_const_mul,FourierTransform,definition_5_3_7,
+  rw [intervalIntegral.integral_const_mul,FourierTransform,
     PeriodicInner,complexIntegralValue (squareWaveMaskInner (p113_l29 n).2)]
 
 theorem waveProjection (h : M ≤ N) (c : ℤ → ℂ) :

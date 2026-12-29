@@ -19,7 +19,7 @@ theorem coefficientDifference (f g : PeriodicMap) (n : ℤ) :
     PeriodicDistance f g := by
   have h := differenceContinuous f g
   rw [dist_eq_norm]
-  unfold FourierTransform definition_5_3_7
+  unfold FourierTransform
   rw [← innerDifferenceLeft (f := values f) (g := values g) f.property g.property (p113_l29 n)]
   have hu := extendedCauchySchwarz h (p113_l29 n)
   rw [(extendedCharacterOrthonormal n n).2,mul_one] at hu
