@@ -1,5 +1,4 @@
-import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
-import Mathlib.Topology.Connected.Basic
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ConnectedSets
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -433,5 +432,70 @@ theorem exercise_A_2_16_a {S : Set X} (connected : IsConnected S) :
     (meets U openU left) (meets V openV right)
   exact ⟨z, included inSet, both⟩
 abbrev ClosureRemainsConnected := @exercise_A_2_16_a -- 245:17-18
+
+/-- Exercise A.2.16(b), supplied counterexample following the
+planar hint. Opposite closed quadrants meet at the origin.
+Their union has interior points on both sides of the vertical
+axis but none on the axis itself. -/
+theorem exercise_A_2_16_b :
+    ∃ S : Set (ℝ × ℝ), IsConnected S ∧ DisconnectedNonempty (interior S) := by
+  let lower := Set.Iic (0 : ℝ)
+  let upper := Set.Ici (0 : ℝ)
+  let S := (lower ×ˢ lower) ∪ (upper ×ˢ upper)
+  have zero : (0 : ℝ) ≤ 0 := le_rfl
+  have lowerConnected : IsConnected lower :=
+    (ConnectedRealSubsets (show lower.Nonempty from ⟨0, zero⟩)).mpr
+      (.inl (.inr (.inr (.inl ⟨0, .inl rfl⟩))))
+  have upperConnected : IsConnected upper :=
+    (ConnectedRealSubsets (show upper.Nonempty from ⟨0, zero⟩)).mpr
+      (.inl (.inr (.inl ⟨0, .inl rfl⟩)))
+  have connected : IsConnected S :=
+    IsConnected.union ⟨(0, 0), ⟨zero, zero⟩, ⟨zero, zero⟩⟩
+      (lowerConnected.prod lowerConnected) (upperConnected.prod upperConnected)
+  have below : (-1 : ℝ) < 0 := neg_one_lt_zero
+  have above : (0 : ℝ) < 1 := zero_lt_one
+  have negative : ((-1, -1) : ℝ × ℝ) ∈ interior S := by
+    have inside : Set.Iio (0 : ℝ) ×ˢ Set.Iio (0 : ℝ) ⊆ S :=
+      fun p h => .inl ⟨(show p.1 < 0 from h.1).le, (show p.2 < 0 from h.2).le⟩
+    exact InteriorMaximality (isOpen_Iio.prod isOpen_Iio) inside
+      ⟨below, below⟩
+  have positive : ((1, 1) : ℝ × ℝ) ∈ interior S := by
+    have inside : Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ) ⊆ S :=
+      fun p h => .inr ⟨(show 0 < p.1 from h.1).le, (show 0 < p.2 from h.2).le⟩
+    exact InteriorMaximality (isOpen_Ioi.prod isOpen_Ioi) inside ⟨above, above⟩
+  have axis (y : ℝ) : (0, y) ∉ interior S := by
+    rw [(InteriorAndFrontier S).1]
+    rintro ⟨_, r, radius, included⟩
+    have half := half_pos radius
+    have small := half_lt_self radius
+    by_cases nonnegative : 0 ≤ y
+    · have near : (-(r / 2), y + r / 2) ∈ Metric.ball ((0, y) : ℝ × ℝ) r := by
+        rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
+        exact max_lt (by simpa [abs_of_pos half] using small)
+          (by simpa [abs_of_pos half] using small)
+      rcases included near with left | right
+      · exact (add_pos_of_nonneg_of_pos nonnegative half).not_ge left.2
+      · exact (neg_lt_zero.mpr half).not_ge right.1
+    · have near : (r / 2, y) ∈ Metric.ball ((0, y) : ℝ × ℝ) r := by
+        rw [Metric.mem_ball, Prod.dist_eq, Real.dist_eq, Real.dist_eq]
+        exact max_lt (by simpa [abs_of_pos half] using small) (by simpa using radius)
+      rcases included near with left | right
+      · exact half.not_ge left.1
+      · exact nonnegative right.2
+  refine ⟨S, connected, ⟨(-1, -1), negative⟩, ?_⟩
+  intro joined
+  let west := Set.Iio (0 : ℝ) ×ˢ (Set.univ : Set ℝ)
+  let east := Set.Ioi (0 : ℝ) ×ˢ (Set.univ : Set ℝ)
+  have cover : interior S ⊆ west ∪ east := by
+    rintro ⟨x, y⟩ member
+    rcases lt_trichotomy x 0 with left | rfl | right
+    · exact .inl ⟨left, trivial⟩
+    · exact (axis y member).elim
+    · exact .inr ⟨right, trivial⟩
+  obtain ⟨p, _, left, right⟩ := joined.2 west east (isOpen_Iio.prod isOpen_univ)
+    (isOpen_Ioi.prod isOpen_univ) cover ⟨(-1, -1), negative, below, trivial⟩
+    ⟨(1, 1), positive, above, trivial⟩
+  exact (lt_asymm (show p.1 < 0 from left.1) right.1)
+abbrev InteriorCanDisconnect := @exercise_A_2_16_b -- 245:19-20
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
