@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 123 | 164 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 124 | 163 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1862 | 415 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1863 | 414 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1037,6 +1037,13 @@ to force zero into each closed superset of `(0,1]`. Every
 ball about one extends past it, while every point strictly
 between zero and one has an included ball. Subtracting the
 interior from the closure leaves both endpoints.
+
+In Example A.2.24 every unit ball contains only its center.
+The supplied proof uses this at a point of the closure to
+force equality with the singleton's point, and at that point
+to show it is interior. The boundary is empty. The printed
+pair is a special case since the proof works for any space
+whose distinct points are at distance one.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

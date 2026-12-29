@@ -241,4 +241,34 @@ theorem example_A_2_23 :
     simp
 abbrev HalfOpenEndpoints := @example_A_2_23 -- 244:21-22
 
+/-- Example A.2.24, supplied proof. In the printed pair and
+indeed in any discrete metric space, no unit ball reaches a
+point other than its center. -/
+theorem example_A_2_24 (unitDistance : ∀ x y : X, x ≠ y → dist x y = 1) (x : X) :
+    closure {x} = {x} ∧ interior {x} = {x} ∧ frontier {x} = ∅ := by
+  have isolated (center : X) : Metric.ball center 1 ⊆ {center} := by
+    intro y near
+    rw [Metric.mem_ball] at near
+    rw [Set.mem_singleton_iff]
+    by_contra different
+    rw [unitDistance y center different] at near
+    exact lt_irrefl _ near
+  have outer : closure {x} = {x} := by
+    apply Set.Subset.antisymm _ (ClosureProperties {x}).2.1
+    intro y member
+    obtain ⟨z, near, equal⟩ := ApproachFromWithin.mp member 1 zero_lt_one
+    have same := Set.mem_singleton_iff.mp (isolated y near)
+    exact Set.mem_singleton_iff.mpr (same.symm.trans (Set.mem_singleton_iff.mp equal))
+  obtain ⟨inside, boundary⟩ := InteriorAndFrontier {x}
+  have inner : interior {x} = {x} := by
+    rw [inside]
+    ext y
+    constructor
+    · exact fun member => member.1
+    · rintro (rfl : y = x)
+      exact ⟨rfl, 1, zero_lt_one, isolated y⟩
+  refine ⟨outer, inner, ?_⟩
+  rw [boundary, outer, inner, Set.sdiff_self]
+abbrev SingletonInDiscretePair := @example_A_2_24 -- 244:23-24
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
