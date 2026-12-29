@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ConnectedSets
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ClosureBoundary
 import Lebl.BasicAnalysis1.Chapter07.Bases
 import Mathlib.Analysis.Convex.PathConnected
 
@@ -15,9 +16,6 @@ abbrev PathsSufficeForConnectivity := @p241_l09 -- 241:9-11
 theorem p241_l10 (S : Set ℝ) (h : S.OrdConnected) (n : S.Nonempty) :
     IsPathConnected S := (convex_iff_ordConnected.mpr h).isPathConnected n
 abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
-
-abbrev definition_A_2_17 := @definition_7_2_18
-abbrev CloseByIntersection := @definition_A_2_17 -- 243:16-21
 
 theorem p243_l22 (A : Set X) : Dense A ↔ closure A = univ := dense_iff_closure_eq
 abbrev DensityByClosure := @p243_l22 -- 243:22-22

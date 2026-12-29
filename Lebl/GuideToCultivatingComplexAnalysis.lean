@@ -252,6 +252,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.SquareSummable
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Distances
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ConnectedSets
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ClosureBoundary
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Topology
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Compact
