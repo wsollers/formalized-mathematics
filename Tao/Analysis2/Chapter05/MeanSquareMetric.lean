@@ -10,21 +10,6 @@ noncomputable section
 
 open Set Filter Topology Chapter01 Chapter03
 
-theorem meanSquareZero (f g : PeriodicMap) : MeanSquareDistance f g = 0 ↔ f = g := by
-  rw [meanSquareDistanceExtension,extendedNormDefinite (differenceContinuous f g),sub_eq_zero]
-  exact ⟨fun h => Subtype.ext (Subtype.ext h),fun h => congrArg values h⟩
-
-theorem exercise_5_2_4 : MetricLaws MeanSquareDistance := by
-  refine ⟨fun _ _ => p111_l43 _,fun f => (meanSquareZero _ _).mpr rfl,
-    fun f g h => (p111_l43 _).lt_of_ne (fun he => h ((meanSquareZero _ _).mp he.symm)),
-    fun f g => ?_,fun f g k => ?_⟩
-  · rw [p112_l14,p112_l14]
-    simp_rw [norm_sub_rev (values f _) (values g _)]
-  · simp only [meanSquareDistanceExtension]
-    have h := extendedTriangle (differenceContinuous f g) (differenceContinuous g k)
-    rwa [sub_add_sub_cancel] at h
-
-abbrev MeanSquareMetricLaws := exercise_5_2_4
 abbrev remark_5_2_8 := exercise_5_2_4
 abbrev MeanSquareIsMetric := remark_5_2_8
 

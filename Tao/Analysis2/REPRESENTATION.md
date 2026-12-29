@@ -2160,7 +2160,15 @@ f − g. The squared distance is the integral of |f(x) − g(x)|²
 over [0,1]. The lemma `meanSquareDistanceArea` gives both real
 Darboux bounds for that value. The integral of
 the squared modulus plays the role of the sum of coordinate squares
-in Euclidean distance. The norm comparison immediately gives
+in Euclidean distance.
+
+For Exercise 5.2.4, nondegeneracy of the norm and Remark 1.1.3
+give the diagonal and strict positivity laws. Reversing the
+difference preserves its pointwise modulus, hence the distance.
+As in Exercise 1.1.6, write f − h as (f − g) + (g − h) and use
+the norm triangle inequality on these two differences.
+
+The norm comparison immediately gives
 Exercise 5.2.6(a).
 
 ## §5.2 Failure of completeness and comparison of limits
