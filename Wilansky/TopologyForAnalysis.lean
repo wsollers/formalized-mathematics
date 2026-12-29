@@ -414,6 +414,9 @@ import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
 import Wilansky.TopologyForAnalysis.Appendix.PPoints
 import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
+import Wilansky.TopologyForAnalysis.Appendix.RealcompactCovers
+import Wilansky.TopologyForAnalysis.Appendix.RealcompactOrdinals
+import Wilansky.TopologyForAnalysis.Appendix.RealcompactSets
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
 import Wilansky.TopologyForAnalysis.Appendix.Separability
 import Wilansky.TopologyForAnalysis.Appendix.Separation

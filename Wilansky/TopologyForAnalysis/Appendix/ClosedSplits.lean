@@ -11,6 +11,13 @@ open Set Filter Topology TopologicalSpace Chapter04 Chapter06 Chapter10
 universe u
 variable {X : Type u} [original : TopologicalSpace X] {S : Set X}
 
+theorem extensionComplementTrace (S : Set X) :
+    induced (Subtype.val : ↥(Sᶜ) → X) (SimpleExtension original S) =
+      induced Subtype.val original := by
+  simp [SimpleExtension,example_6_2_2,induced_inf,induced_generateFrom_eq,
+    show (Subtype.val : ↥(Sᶜ) → X) ⁻¹' S = ∅ by ext; simp]
+  exact le_generateFrom fun _ member => (mem_singleton_iff.mp member).symm ▸ isOpen_empty
+
 private theorem splitTransfer (property : (Y : Type u) → [TopologicalSpace Y] → Prop)
     (closed : IsClosed S) (left : property S) (right : property ↥(Sᶜ))
     (glue : ∀ (Y : Type u) [TopologicalSpace Y] (pieces : Bool → Set Y),
@@ -36,12 +43,7 @@ private theorem splitTransfer (property : (Y : Type u) → [TopologicalSpace Y] 
     · exact (different rfl).elim
   · rintro (_ | _)
     · change @property ↥(Sᶜ) (induced Subtype.val (SimpleExtension original S))
-      have trace : induced (Subtype.val : ↥(Sᶜ) → X) (SimpleExtension original S) =
-          induced Subtype.val original := by
-        simp [SimpleExtension,example_6_2_2,induced_inf,induced_generateFrom_eq,
-          show (Subtype.val : ↥(Sᶜ) → X) ⁻¹' S = ∅ by ext; simp]
-        exact le_generateFrom fun _ member => (mem_singleton_iff.mp member).symm ▸ isOpen_empty
-      rw [trace]
+      rw [extensionComplementTrace]
       exact right
     · change @property S (induced Subtype.val (SimpleExtension original S))
       rw [extensionTrace]
