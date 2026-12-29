@@ -2153,7 +2153,12 @@ of the bounded functions from §5.1. The map `values` extracts the
 underlying complex function. Lemma 5.1.5(b) supplies continuity
 and periodicity of the pointwise difference. Its root mean square
 defines `MeanSquareDistance`. On this difference the extended
-norm agrees by `meanSquareDistanceExtension`. The integral of
+norm agrees by `meanSquareDistanceExtension`.
+
+For PDF 112 lines 14–23 the norm formula applies directly to
+f − g. The squared distance is the integral of |f(x) − g(x)|²
+over [0,1]. The lemma `meanSquareDistanceArea` gives both real
+Darboux bounds for that value. The integral of
 the squared modulus plays the role of the sum of coordinate squares
 in Euclidean distance. The norm comparison immediately gives
 Exercise 5.2.6(a).

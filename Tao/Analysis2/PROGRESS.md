@@ -810,6 +810,9 @@ gives the Pythagorean identity for each orthogonal pair.
 The L² distance (`p112_l13`, PDF 112) uses the original periodic
 subspace. Lemma 5.1.5(b) shows that the pointwise difference
 is in the domain of the root mean square.
+For `p112_l14` (PDF 112), applying the norm formula to the
+difference gives the displayed square root and identifies
+the squared distance with the Darboux area of the squared error.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

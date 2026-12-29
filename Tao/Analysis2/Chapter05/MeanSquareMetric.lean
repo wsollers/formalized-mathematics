@@ -10,13 +10,6 @@ noncomputable section
 
 open Set Filter Topology Chapter01 Chapter03
 
-theorem p112_l14 (f g : PeriodicMap) :
-    MeanSquareDistance f g =
-      Real.sqrt (∫ t in (0:ℝ)..1, ‖values f t - values g t‖^2) :=
-  (meanSquareDistanceExtension f g).trans (extendedNormFormula (differenceContinuous f g)).1
-
-abbrev DistanceByIntegratedSquare := p112_l14
-
 theorem meanSquareZero (f g : PeriodicMap) : MeanSquareDistance f g = 0 ↔ f = g := by
   rw [meanSquareDistanceExtension,extendedNormDefinite (differenceContinuous f g),sub_eq_zero]
   exact ⟨fun h => Subtype.ext (Subtype.ext h),fun h => congrArg values h⟩
@@ -34,11 +27,6 @@ theorem exercise_5_2_4 : MetricLaws MeanSquareDistance := by
 abbrev MeanSquareMetricLaws := exercise_5_2_4
 abbrev remark_5_2_8 := exercise_5_2_4
 abbrev MeanSquareIsMetric := remark_5_2_8
-
-theorem meanSquareDistanceSquared (f g : PeriodicMap) :
-    MeanSquareDistance f g ^ 2 = squareIntegral (values f - values g) :=
-  (congrArg (fun r : ℝ => r ^ 2) (meanSquareDistanceExtension f g)).trans
-    (extendedNormFormula (differenceContinuous f g)).2.1
 
 theorem p112_l28 (F : ℕ → PeriodicMap) (f : PeriodicMap) :
     ConvergesIn MeanSquareDistance 1 F f ↔
