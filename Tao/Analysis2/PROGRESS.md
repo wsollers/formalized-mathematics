@@ -816,6 +816,9 @@ the squared distance with the Darboux area of the squared error.
 Exercise 5.2.4 (`exercise_5_2_4`, PDF 113) verifies the metric
 axioms from the norm laws, applying the triangle inequality to
 the successive differences as in Exercise 1.1.6.
+Remark 5.2.8 (`remark_5_2_8`, PDF 112) invokes Exercise 5.2.4
+for the metric laws. The comparison `compareSquaredDistances`
+puts the sum and integral of squared differences side by side.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

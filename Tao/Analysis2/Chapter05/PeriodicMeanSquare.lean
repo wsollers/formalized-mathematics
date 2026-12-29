@@ -61,6 +61,21 @@ theorem exercise_5_2_4 : Chapter01.MetricLaws MeanSquareDistance := by
 
 abbrev MeanSquareMetricLaws := exercise_5_2_4
 
+/-- Remark 5.2.8, PDF 112. Exercise 5.2.4 supplies the metric laws. -/
+theorem remark_5_2_8 : Chapter01.MetricLaws MeanSquareDistance := exercise_5_2_4
+
+abbrev MeanSquareIsMetric := remark_5_2_8
+
+/-- Compare the squared distances. A sum over coordinates in ℝⁿ
+corresponds to a Darboux integral over one period. -/
+theorem compareSquaredDistances {n : ℕ} (x y : Chapter01.Coordinates n) (f g : PeriodicMap) :
+    Chapter01.euclideanDistance x y ^ 2 = (∑ i, |x i - y i| ^ 2) ∧
+    Chapter03.RiemannArea (fun t => ‖values f t - values g t‖ ^ 2)
+      0 1 (MeanSquareDistance f g ^ 2) := by
+  refine ⟨?_, meanSquareDistanceArea f g⟩
+  simp only [Chapter01.euclideanDistance, sq_abs]
+  exact Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg (x i - y i))
+
 end
 
 end Tao.Analysis2.Chapter05

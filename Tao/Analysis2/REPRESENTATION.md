@@ -2158,15 +2158,20 @@ norm agrees by `meanSquareDistanceExtension`.
 For PDF 112 lines 14–23 the norm formula applies directly to
 f − g. The squared distance is the integral of |f(x) − g(x)|²
 over [0,1]. The lemma `meanSquareDistanceArea` gives both real
-Darboux bounds for that value. The integral of
-the squared modulus plays the role of the sum of coordinate squares
-in Euclidean distance.
+Darboux bounds for that value.
 
 For Exercise 5.2.4, nondegeneracy of the norm and Remark 1.1.3
 give the diagonal and strict positivity laws. Reversing the
 difference preserves its pointwise modulus, hence the distance.
 As in Exercise 1.1.6, write f − h as (f − g) + (g − h) and use
 the norm triangle inequality on these two differences.
+
+Remark 5.2.8 invokes Exercise 5.2.4 for the metric laws. To
+compare with the Euclidean metric of Example 1.1.6, square
+both distances. The finite-dimensional formula sums the squares
+of the absolute coordinate differences. The periodic formula
+integrates the squared modulus of the pointwise difference over
+[0,1]. The lemma `compareSquaredDistances` exhibits both formulas.
 
 The norm comparison immediately gives
 Exercise 5.2.6(a).

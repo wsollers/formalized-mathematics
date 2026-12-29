@@ -10,9 +10,6 @@ noncomputable section
 
 open Set Filter Topology Chapter01 Chapter03
 
-abbrev remark_5_2_8 := exercise_5_2_4
-abbrev MeanSquareIsMetric := remark_5_2_8
-
 theorem p112_l28 (F : ℕ → PeriodicMap) (f : PeriodicMap) :
     ConvergesIn MeanSquareDistance 1 F f ↔
     Tendsto (fun n => ∫ t in (0:ℝ)..1, ‖values (F n) t - values f t‖^2) atTop (𝓝 0) := by
