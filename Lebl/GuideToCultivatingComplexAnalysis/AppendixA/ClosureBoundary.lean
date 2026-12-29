@@ -365,4 +365,24 @@ theorem exercise_A_2_14_a {S : Set X} : IsClosed S ↔ frontier S ⊆ S := by
     exact closedClosure
 abbrev BoundaryInsideClosedSet := @exercise_A_2_14_a -- 245:11-12
 
+/-- Exercise A.2.14(b), supplied proof. The intersection in
+Corollary A.2.27 exchanges factors on passing to the complement.
+Apply part (a) to that complement. -/
+theorem exercise_A_2_14_b {S : Set X} : IsOpen S ↔ frontier S ∩ S = ∅ := by
+  have sameBoundary : frontier Sᶜ = frontier S := by
+    rw [FrontierIntersection, FrontierIntersection, compl_compl, Set.inter_comm]
+  have complement : IsOpen S ↔ IsClosed Sᶜ := by
+    rw [(OpenAndClosedCriteria Sᶜ).2, compl_compl]
+  rw [complement, BoundaryInsideClosedSet, sameBoundary]
+  constructor
+  · intro outside
+    apply Set.eq_empty_of_forall_notMem
+    rintro x ⟨boundary, member⟩
+    exact outside boundary member
+  · intro empty x boundary member
+    have both : x ∈ frontier S ∩ S := ⟨boundary, member⟩
+    rw [empty] at both
+    exact both
+abbrev BoundaryOutsideOpenSet := @exercise_A_2_14_b -- 245:13-13
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
