@@ -365,6 +365,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.CycloidArchComparison
 import Zorich.MathematicalAnalysis2.Chapter10.PreferredCycloidScale
 import Zorich.MathematicalAnalysis2.Chapter10.SegmentTaylorError
 import Zorich.MathematicalAnalysis2.Chapter10.PolynomialOnComponents
+import Zorich.MathematicalAnalysis2.Chapter10.SymmetricDiagonal
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidGraphRestriction
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas

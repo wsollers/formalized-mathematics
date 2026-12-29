@@ -228,6 +228,7 @@
     {"id":"p109_l01","pdf":[109,109],"printed":["92","92"],"lines":[1,2],"reason":"Running head."},
     {"id":"p110_l01","pdf":[110,110],"printed":["93","93"],"lines":[1,2],"reason":"Running head above the displayed time integral."},
     {"id":"p111_l01","pdf":[111,111],"printed":["94","94"],"lines":[1,2],"reason":"Running head."},
-    {"id":"p111_l31","pdf":[111,111],"printed":["94","94"],"lines":[31,31],"reason":"Section heading."}
+    {"id":"p111_l31","pdf":[111,111],"printed":["94","94"],"lines":[31,31],"reason":"Section heading."},
+    {"id":"p112_l01","pdf":[112,112],"printed":["95","95"],"lines":[1,2],"reason":"Running head."}
   ]
 }

@@ -3601,3 +3601,16 @@ at v = 0. This proves polynomiality of degree at most n on
 each component, allowing different coefficients on disjoint
 components. For instance a function may be constant with
 different values on two disjoint open intervals.
+
+PDF 112:3–7. Supplied solution of §10.6.4 Problem 2(a).
+Fix a tuple and restrict each input of A to the span of that
+tuple. The restriction retains symmetry and has zero diagonal.
+By §10.2 Problem 1(b) it is continuous since the span has finite
+dimension. Use the argument of PDF 105:9–11 over either the real
+or complex field. Differentiate the diagonal at x. The resulting
+operator is n times A with its last input free and all others
+equal to x. Since the original diagonal was identically zero,
+so is this operator. Induction on the number of repeated slots
+and cancellation of the positive integer factor give zero on
+the prescribed tuple. For zero slots the sole tuple is itself
+a repeated input.
