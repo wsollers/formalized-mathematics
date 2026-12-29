@@ -161,6 +161,7 @@ abbrev OpenMetricImageHausdorffNotPseudometrizable := p378_l54
 theorem p378_l71 : @T2Space ℝ rationalExtension ∧ ¬ @PseudoMetrizableSpace ℝ rationalExtension ∧
     ∃ (M : Type) (_ : MetricSpace M) (q : M → ℝ),
       @IsQuotientMap M ℝ inferInstance rationalExtension q := by
+  letI := rationalExtension
   obtain ⟨hausdorff,failure,M,metric,q,continuous,opened,onto⟩ := p378_l54
   exact ⟨hausdorff,failure,M,metric,q,theorem_6_5_1 continuous opened onto⟩
 abbrev MetricQuotientHausdorffNotPseudometrizable := p378_l71
