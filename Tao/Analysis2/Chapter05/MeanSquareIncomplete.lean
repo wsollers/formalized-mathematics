@@ -9,12 +9,12 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Chapter01 Filter Topology Set Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter11
+open Chapter01 Chapter03 Filter Topology Set
 
-def smallWidth (n : ℕ) := unitFrac (n+3)
+def smallWidth (n : ℕ) : ℝ := 1 / ((↑(n+3) : ℝ) + 1)
 
 theorem widthBounds (n : ℕ) : 0 < smallWidth n ∧ smallWidth n ≤ 1/4 := by
-  unfold smallWidth unitFrac
+  unfold smallWidth
   constructor
   · positivity
   · apply one_div_le_one_div_of_le (by norm_num)
@@ -22,7 +22,7 @@ theorem widthBounds (n : ℕ) : 0 < smallWidth n ∧ smallWidth n ≤ 1/4 := by
     linarith [(Nat.cast_nonneg (α := ℝ) n)]
 
 theorem widthLimit : Tendsto smallWidth atTop (𝓝 0) :=
-  proposition_6_1_11.comp (tendsto_atTop_mono (f := fun n : ℕ => n)
+  (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).comp (tendsto_atTop_mono (f := fun n : ℕ => n)
     (fun n => show n ≤ n+3 by omega) tendsto_id)
 
 def continuousRamps (n : ℕ) : PeriodicMap :=
@@ -39,7 +39,7 @@ theorem rampConvergence :
 theorem exercise_5_2_5 :
     Periodic 1 squareWave ∧ ¬Continuous squareWave ∧
     ∃ (F : ℕ → PeriodicMap) (e : ℕ → ℝ),
-      (∀ n, RI (Icc 0 1) (squaredError (values (F n)) squareWave) (e n)) ∧
+      (∀ n, RiemannArea (squaredError (values (F n)) squareWave) 0 1 (e n)) ∧
       Tendsto e atTop (𝓝 0) := by
   refine ⟨example_5_1_4_square.1,fun h => p109_l18_square.1 h.continuousAt,
     continuousRamps,_,fun n => waveErrorIntegral (continuousRamps n).property.2,rampConvergence⟩

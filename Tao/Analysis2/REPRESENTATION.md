@@ -2198,10 +2198,15 @@ the same index beyond which the uniform distances are at most
 
 ## §5.2 Failure of completeness and comparison of limits
 
-For the discontinuous square wave integrate the squared error on
-each half-open half-period, then put back the final singleton.
-The ramp approximation differs on two intervals of shrinking width
-and at the final endpoint. Its squared error tends to zero. Squaring
+For the discontinuous square wave, `halfPeriodArea` joins lower
+and upper step functions from the two half-periods. At the jump
+use the bound from the second half. At 1 use the actual endpoint
+value. Both changes preserve the step areas because only open
+cells contribute. Thus the two closed-interval Darboux areas of
+the continuous pieces add up to the squared error integral.
+The ramps differ from the target on two intervals of width δ and
+at the endpoint. Each interval contributes at most δ, and the
+endpoint contributes zero. Taking δ = 1/(n + 4) gives convergence. Squaring
 the triangle estimate proves the approximants are Cauchy. A continuous
 limit would have zero error, although its midpoint value forces a
 strictly positive contribution from at least one half-period.

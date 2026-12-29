@@ -73,23 +73,27 @@ theorem squareWaveEnergy : PeriodicNorm squareWave ^ 2 = 1/2 := by
 
 theorem waveErrorExpansion (hf : ContinuousPeriodic f) :
     waveError f = 1/2 + PeriodicNorm f ^ 2 - 2 * (PeriodicInner squareWave f).re := by
-  obtain ⟨hl,hr⟩ := example_5_1_4_square.2 0
-  rw [Int.cast_zero,zero_add] at hl
-  rw [Int.cast_zero,zero_add,zero_add] at hr
-  have h₁ : RI (Icc 0 (1/2)) (fun _ => 1) (1/2) := by
-    simpa using RIcc (show (0:ℝ) ≤ 1/2 by norm_num) 1
-  have hw : RI (Icc 0 1) (fun t => (squareWave t).re) (1/2) :=
-    squareWaveMask h₁ (fun t ht => by simp [hl t ht]) (fun t ht => by simp [hr t ht])
-  have hm := squareWaveMaskInner hf.2
-  rw [PeriodicInner,complexIntegralValue hm]
-  have hq := (extendedInnerProductArea hf hf).1
-  rw [(extendedNormFormula hf).2.2,ofReal_re] at hq
-  apply (waveErrorIntegral hf.2).unique
-  rw [sub_eq_add_neg,← neg_mul]
-  apply ((hw.add hq).add (hm.1.scale (-2))).congr
-  intro t ht
-  have he : squareWave t = 1 ∨ squareWave t = 0 := by unfold squareWave; split <;> simp
-  rcases he with he|he <;> simp [squaredError,he,Complex.sq_norm,Complex.normSq_apply]
+  have firstHalf : (0 : ℝ) ≤ 1/2 := by norm_num
+  have firstEnergy := continuousComponentArea (u := fun t => ‖f t‖ ^ 2)
+    firstHalf (hf.2.norm.pow 2)
+  have totalEnergy := squareIntegralArea hf.2
+  have splitEnergy := totalEnergy.sumAtCut firstEnergy (rightErrorIntegral hf.2)
+  have realPart := (continuousComplexArea firstHalf
+    (show Continuous (fun t => conj (f t)) from hf.2.star)).1
+  rw [Chapter03.ClosedIntervalArea, if_pos firstHalf] at realPart
+  have constantArea : Chapter03.RiemannArea (fun _ => 1) 0 (1/2) (1/2) := by
+    simpa using Chapter03.RiemannArea.constant firstHalf 1
+  have expanded := (constantArea.add firstEnergy).add (realPart.scale (-2))
+  have leftArea := leftErrorIntegral hf.2
+  have expandedError : Chapter03.RiemannArea (fun t => ‖f t - 1‖ ^ 2) 0 (1/2)
+      (1/2 + (∫ t in (0:ℝ)..(1/2), ‖f t‖ ^ 2) +
+        -2 * (∫ t in (0:ℝ)..(1/2), conj (f t)).re) := by
+    apply expanded.congr
+    intro t _
+    simp [Complex.sq_norm, Complex.normSq_apply]
+    ring
+  rw [waveError, PeriodicInner, complexIntegralValue (squareWaveMaskInner hf.2),
+    (extendedNormFormula hf).2.1, ← splitEnergy, leftArea.lower.unique expandedError.lower]
   ring
 
 end

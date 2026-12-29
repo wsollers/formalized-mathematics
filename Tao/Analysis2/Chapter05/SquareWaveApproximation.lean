@@ -9,7 +9,7 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Set Tao.Analysis1.Chapter11
+open Set Chapter03
 
 variable {δ : ℝ}
 
@@ -44,38 +44,39 @@ theorem rampFormula (hδ : 0 < δ) {x : ℝ} (hx : x ∈ Icc (0:ℝ) 1) :
     rampWave δ x = (rampLevel δ x:ℂ) :=
   periodizeOnClosed (f := fun t => (rampLevel δ t:ℂ)) (rampEnds hδ) hx
 
-theorem rampRightError (hδ : 0 < δ) : rightError (rampWave δ) = 0 := by
-  have hc := rightErrorIntegral (rampPeriodic hδ).2
-  have hu := RIcc (show (1:ℝ)/2 ≤ 1 by norm_num) 0
-  rw [zero_mul] at hu
-  apply hc.unique
-  apply hu.congr
-  intro x hx
-  simp only [rampFormula hδ ⟨by linarith [hx.1],hx.2⟩,rampLow hδ (.inr hx.1),
-    Complex.ofReal_zero,norm_zero,ne_eq,OfNat.ofNat_ne_zero,not_false_eq_true,zero_pow]
+theorem rampRightError (positive : 0 < δ) : rightError (rampWave δ) = 0 := by
+  have actual := rightErrorIntegral (rampPeriodic positive).2
+  have zero : RiemannArea (fun t => ‖rampWave δ t‖ ^ 2) (1/2) 1 0 := by
+    apply (RiemannArea.zero (by norm_num : (1:ℝ)/2 ≤ 1)).congr
+    intro x hx
+    simp [rampFormula positive ⟨by linarith [hx.1], hx.2⟩, rampLow positive (.inr hx.1)]
+  exact actual.lower.unique zero.lower
 
-theorem rampErrorBound (hδ : 0 < δ) (hs : δ ≤ 1/4) :
-    waveError (rampWave δ) ≤ 2*δ := by
-  rw [waveError,rampRightError hδ,add_zero]
-  have h := leftErrorIntegral (rampPeriodic hδ).2
-  have hu (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) : ‖rampWave δ x - 1‖^2 ≤ 1 := by
-    rw [rampFormula hδ hx,← Complex.ofReal_one,← Complex.ofReal_sub,
-      Complex.norm_real,Real.norm_eq_abs,sq_abs]
-    obtain ⟨hl,hr⟩ := rampBounds δ x
+theorem rampErrorBound (positive : 0 < δ) (narrow : δ ≤ 1/4) :
+    waveError (rampWave δ) ≤ 2 * δ := by
+  rw [waveError, rampRightError positive, add_zero]
+  have periodic := rampPeriodic positive
+  have high := leftErrorIntegral periodic.2
+  have bounded (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) : ‖rampWave δ x - 1‖ ^ 2 ≤ 1 := by
+    rw [rampFormula positive hx, ← Complex.ofReal_one, ← Complex.ofReal_sub,
+      Complex.norm_real, Real.norm_eq_abs, sq_abs]
+    obtain ⟨lower, upper⟩ := rampBounds δ x
     nlinarith
-  have hl := h.restrict boxCC (Icc_subset_Icc le_rfl (show δ ≤ 1/2 by linarith))
-  have hr := h.restrict boxCC (Icc_subset_Icc (show 0 ≤ 1/2-δ by linarith) le_rfl)
-  have hl' := hl.mono (RIcc hδ.le 1) (fun x hx => hu x ⟨hx.1,by linarith [hx.2]⟩)
-  have hr' := hr.mono (RIcc (show 1/2-δ ≤ 1/2 by linarith) 1)
-    (fun x hx => hu x ⟨by linarith [hx.1],by linarith [hx.2]⟩)
-  have hm : RI (Icc δ (1/2-δ)) (fun t => ‖rampWave δ t - 1‖^2) 0 := by
-    have hz := RIcc (show δ ≤ 1/2-δ by linarith) 0
-    rw [zero_mul] at hz
-    apply hz.congr
+  have continuous : Continuous (fun x => ‖rampWave δ x - 1‖ ^ 2) :=
+    (periodic.2.sub continuous_const).norm.pow 2
+  have first := continuousComponentArea positive.le continuous
+  have last := continuousComponentArea (show 1/2-δ ≤ 1/2 by linarith) continuous
+  have firstBound := first.mono (RiemannArea.constant positive.le 1)
+    (fun x hx => bounded x ⟨hx.1, by linarith [hx.2]⟩)
+  have lastBound := last.mono (RiemannArea.constant last.ordered 1)
+    (fun x hx => bounded x ⟨by linarith [hx.1], by linarith [hx.2]⟩)
+  have middle : RiemannArea (fun t => ‖rampWave δ t - 1‖ ^ 2) δ (1/2-δ) 0 := by
+    apply (RiemannArea.zero (show δ ≤ 1/2-δ by linarith)).congr
     intro t ht
-    have hf := rampFormula hδ (x := t) ⟨by linarith [ht.1],by linarith [ht.2]⟩
-    simp [hf,rampHigh hδ ht]
-  have he := h.unique ((RI.append hl hm hδ.le (by linarith)).append hr (by linarith) (by linarith))
+    have formula := rampFormula positive (x := t) ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    simp [formula, rampHigh positive ht]
+  have prefixArea := continuousComponentArea (show (0:ℝ) ≤ 1/2-δ by linarith) continuous
+  rw [← high.sumAtCut prefixArea last, ← prefixArea.sumAtCut first middle]
   linarith
 
 end

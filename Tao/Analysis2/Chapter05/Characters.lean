@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.MeanSquareExamples
+import Tao.Analysis2.Chapter05.PeriodicNormLaws
 import Mathlib.Data.Int.Interval
 
 /-! Definitions 5.3.1 and 5.3.2 (PDF 113). Index the symmetric

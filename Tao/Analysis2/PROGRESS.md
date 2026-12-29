@@ -831,6 +831,10 @@ The converse (`exercise_5_2_3`, PDF 112–113) now integrates
 the four pieces of the tent by the Darboux areas of §3.6 and
 the primitive rule from §4.1. It realizes the prescribed norms
 on the continuous periodic subspace.
+The supplied proof of Exercise 5.2.5 (`exercise_5_2_5`, PDF 113)
+joins the two Darboux integrals for the discontinuous square
+wave error. The two ramps have width 1/(n + 4), so their total
+squared error is at most 2/(n + 4).
 Exercise 5.2.6(a) (`exercise_5_2_6_a`, PDF 113) uses the
 comparison of the two distances to carry uniform convergence
 to convergence in mean square with the same threshold.

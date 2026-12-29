@@ -9,7 +9,7 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Filter Topology Set Tao.Analysis1.Chapter11
+open Filter Topology Set Chapter03
 
 theorem wavePolynomialApproximation {ε : ℝ} (hε : 0 < ε) :
     ∃ M : ℕ, ∃ c : ℤ → ℂ, waveError (trigSum M c) < ε := by
@@ -37,7 +37,7 @@ theorem waveMeanSquareLimit :
   exact (waveProjectionBest hN c).trans_lt hc
 
 theorem p115_l44_inversion :
-    ∃ e : ℕ → ℝ, (∀ N, RI (Icc 0 1) (squaredError (fourierSum N squareWave) squareWave) (e N)) ∧
+    ∃ e : ℕ → ℝ, (∀ N, RiemannArea (squaredError (fourierSum N squareWave) squareWave) 0 1 (e N)) ∧
       Tendsto e atTop (𝓝 0) :=
   ⟨_,fun N => waveErrorIntegral (partialSumPeriodic N squareWave).2,waveMeanSquareLimit⟩
 
