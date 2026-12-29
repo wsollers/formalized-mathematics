@@ -24,7 +24,7 @@ theorem p117_l05 (hf : ContinuousPeriodic f) (n : ℤ) :
     PeriodicConvolution f (character n) = characterTerm (FourierTransform f n) n := by
   funext x
   have hc : Continuous (fun t => f t * character (-n) t) := hf.2.mul (p113_l29 (-n)).2
-  rw [periodicConvolutionBridge hf.2 (p113_l29 n).2,characterTerm,p114_l45,
+  rw [periodicConvolutionBridge hf.2 (p113_l29 n).2,characterTerm,extendedCoefficientIntegral,
     complexIntegralBridge zero_le_one hc,← intervalIntegral.integral_mul_const]
   simp only [translatedCharacter n x,mul_assoc]
 

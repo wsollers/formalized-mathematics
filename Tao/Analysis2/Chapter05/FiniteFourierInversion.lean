@@ -25,17 +25,15 @@ theorem realFourierTransformExtension (f : RealPeriodicFunction) :
     FourierTransform (fun x => (f.val x : ℂ)) = RealFourierTransform f :=
   fourierTransformExtension (complexifyPeriodic f)
 
-theorem p114_l45 (f : ℝ → ℂ) (n : ℤ) :
+theorem extendedCoefficientIntegral (f : ℝ → ℂ) (n : ℤ) :
     FourierTransform f n = complexIntegral 0 1 (fun t => f t * character (-n) t) := by
   simp only [characterNeg]
   rfl
 
-abbrev FourierCoefficientIntegral := p114_l45
-
 theorem p114_l42 (f : ℝ → ℝ) (n : ℤ) :
     FourierTransform (fun t => (f t:ℂ)) n =
       complexIntegral 0 1 (fun t => (f t:ℂ) * character (-n) t) :=
-  p114_l45 _ _
+  extendedCoefficientIntegral _ _
 
 abbrev RealInputFourierCoefficient := p114_l42
 

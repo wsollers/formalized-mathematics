@@ -24,7 +24,7 @@ theorem derivativePeriodic (hf : ContinuousPeriodic f) (hd : ∀ x, HasDerivAt f
 
 theorem transformIntegral (hc : Continuous f) (n : ℤ) :
     FourierTransform f n = ∫ t in (0:ℝ)..1, f t * character (-n) t := by
-  rw [p114_l45,complexIntegralBridge zero_le_one
+  rw [extendedCoefficientIntegral,complexIntegralBridge zero_le_one
     (show Continuous (fun t => f t * character (-n) t) from hc.mul (p113_l29 _).2)]
 
 theorem exercise_5_5_4 (hf : ContinuousPeriodic f) (hd : ∀ x, HasDerivAt f (g x) x)

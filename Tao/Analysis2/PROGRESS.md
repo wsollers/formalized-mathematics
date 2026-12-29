@@ -869,6 +869,9 @@ Definition 5.3.7 (`definition_5_3_7`, PDF 114) now uses the
 printed real input space. The supplied inclusion in the complex
 space preserves continuity and period one. The complex transform
 of a trigonometric sum recovers the coefficients of Corollary 5.3.6.
+The integral formula (`p114_l45`, PDF 114) uses Remark 5.2.4
+for both component areas. The conjugate character contributes
+the printed exponent −2πinx.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

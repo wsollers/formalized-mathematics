@@ -30,6 +30,30 @@ theorem transformOfTrigSum (N : ℕ) (c : ℤ → ℂ) :
     ContinuousFourierTransform (trigSumFunction N c) = truncated N c :=
   funext (corollary_5_3_6_coeff N c)
 
+/-- In the second slot of the inner product the character is
+conjugated. Remark 5.2.4 supplies both component areas. -/
+theorem fourierCharacterArea (f : ContinuousPeriodicFunction) (n : ℤ) :
+    ComplexArea 0 1 (fun x => f.val x * character (-n) x)
+      (ContinuousFourierTransform f n) := by
+  simp only [characterNeg]
+  exact remark_5_2_4 f.property (p113_l29 n)
+
+/-- PDF 114, lines 45–49. Write the negative frequency with the
+exponent −2πinx in the printed order. -/
+theorem p114_l45 (f : ContinuousPeriodicFunction) (n : ℤ) :
+    ContinuousFourierTransform f n = complexDarbouxIntegral 0 1
+      (fun x => f.val x * Chapter04.complexExp
+        (-2 * (Chapter04.firstSineZero : ℂ) * Complex.I * n * x)) := by
+  have negativeFrequency (x : ℝ) : character (-n) x = Chapter04.complexExp
+      (-2 * (Chapter04.firstSineZero : ℂ) * Complex.I * n * x) := by
+    rw [characterExponential, Int.cast_neg]
+    congr 1
+    ring
+  simp_rw [← negativeFrequency]
+  exact (fourierCharacterArea f n).value.symm
+
+abbrev FourierCoefficientIntegral := p114_l45
+
 end
 
 end Tao.Analysis2.Chapter05

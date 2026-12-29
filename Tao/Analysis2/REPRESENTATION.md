@@ -2268,6 +2268,10 @@ used in the surrounding discussion. The extension `FourierTransform`
 accepts the discontinuous square wave on PDF 115. The equalities
 `fourierTransformExtension` and `realFourierTransformExtension`
 identify its restrictions to both continuous spaces.
+For the integral in Definition 5.3.7, `fourierCharacterArea`
+supplies real and imaginary Darboux integrals over [0,1].
+Conjugating the second character replaces n by −n, so the
+formula for the character gives exactly exp(−2πinx).
 The doubly infinite sums use symmetric truncations as on PDF 120.
 For a polynomial, all larger truncations agree exactly with the
 original function and its squared norm, respectively.
