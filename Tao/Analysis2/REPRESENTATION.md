@@ -2173,8 +2173,14 @@ of the absolute coordinate differences. The periodic formula
 integrates the squared modulus of the pointwise difference over
 [0,1]. The lemma `compareSquaredDistances` exhibits both formulas.
 
-The norm comparison immediately gives
-Exercise 5.2.6(a).
+For PDF 112 lines 28–34 the metric criterion from Chapter 3
+says that convergence means the distances tend to zero.
+Squaring gives convergence of the integrated squared errors to
+zero by `meanSquareDistanceSquared`. In the other direction,
+continuity of the square root at zero and `p112_l14` recover
+the distance limit.
+
+The norm comparison immediately gives Exercise 5.2.6(a).
 
 ## §5.2 Failure of completeness and comparison of limits
 

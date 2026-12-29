@@ -76,6 +76,27 @@ theorem compareSquaredDistances {n : ℕ} (x y : Chapter01.Coordinates n) (f g :
   simp only [Chapter01.euclideanDistance, sq_abs]
   exact Real.sq_sqrt (Finset.sum_nonneg fun i _ => sq_nonneg (x i - y i))
 
+open Filter Topology Chapter01 Chapter03
+
+/-- PDF 112. Distance tends to zero exactly when the integrated
+squared error tends to zero. -/
+theorem p112_l28 (sequence : ℕ → PeriodicMap) (limit : PeriodicMap) :
+    ConvergesIn MeanSquareDistance 1 sequence limit ↔
+      Tendsto (fun n => ∫ x in (0 : ℝ)..1, ‖values (sequence n) x - values limit x‖ ^ 2)
+        atTop (𝓝 0) := by
+  rw [(p053_l03 remark_5_2_8 sequence limit).1]
+  constructor
+  · intro distanceLimit
+    have squared := distanceLimit.pow 2
+    rw [zero_pow (by decide : 2 ≠ 0)] at squared
+    simp_rw [meanSquareDistanceSquared] at squared
+    exact squared
+  · intro errorLimit
+    simp_rw [p112_l14]
+    simpa only [Real.sqrt_zero] using errorLimit.sqrt
+
+abbrev IntegratedSquareConvergence := p112_l28
+
 end
 
 end Tao.Analysis2.Chapter05
