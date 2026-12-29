@@ -146,4 +146,21 @@ theorem exercise_5_2_2 :
 
 abbrev VerifyPeriodicNormLaws := exercise_5_2_2
 
+/-- PDF 112. Orthogonality is defined on the domain of the inner product. -/
+def p112_l11 (f g : ContinuousPeriodicFunction) : Prop := ContinuousPeriodicInner f g = 0
+
+abbrev PeriodicOrthogonal := p112_l11
+
+theorem PeriodicOrthogonal.symm {f g : ContinuousPeriodicFunction}
+    (orthogonal : PeriodicOrthogonal f g) : PeriodicOrthogonal g f := by
+  change ContinuousPeriodicInner g f = 0
+  rw [lemma_5_2_5_a f.property g.property, show ContinuousPeriodicInner f g = 0 from orthogonal,
+    map_zero]
+
+theorem PeriodicOrthogonal.pythagoras {f g : ContinuousPeriodicFunction}
+    (orthogonal : PeriodicOrthogonal f g) :
+    ContinuousPeriodicNorm ⟨f.val + g.val, sumPeriodic f.property g.property⟩ ^ 2 =
+      ContinuousPeriodicNorm f ^ 2 + ContinuousPeriodicNorm g ^ 2 :=
+  lemma_5_2_7_d f.property g.property orthogonal
+
 end Tao.Analysis2.Chapter05

@@ -10,10 +10,6 @@ noncomputable section
 
 open Set Filter Topology Chapter01 Chapter03
 
-def p112_l11 (f g : ℝ → ℂ) := PeriodicInner f g = 0
-
-abbrev PeriodicOrthogonal := p112_l11
-
 abbrev PeriodicMap := ↥periodicSubspace
 abbrev values (f : PeriodicMap) : ℝ → ℂ := f.val.val
 

@@ -2133,6 +2133,12 @@ orthogonality, and the homogeneity law includes every complex
 scalar. The proof combines (a) through (e) on the original
 continuous periodic domain.
 
+The relation `PeriodicOrthogonal` on PDF 112 means that the
+inner product of the two continuous periodic functions is zero.
+Reversing their order conjugates zero, so the relation is
+symmetric. Applying Lemma 5.2.7(d) gives the Pythagorean
+identity that motivates the terminology.
+
 ## §5.2 Prescribing norms and comparing metrics
 
 For the converse in Exercise 5.2.3 a triangular function of radius
