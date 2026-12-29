@@ -3926,3 +3926,31 @@ bound choose the supporting line of part (a) through (X,0)
 with radius X cot θ/(2θ). Projection and the comparison at θ
 give the lower bound √((2X/g) cos θ/(sin θ/θ)), which tends
 to the free-fall time as θ decreases to zero.
+
+PDF 113:25. Supplied solution of §10.6.4 Problem 6(c).
+Use one vertical coordinate and two Euclidean horizontal
+coordinates. As in part (a) orient the descent from the higher
+end. Write X for the absolute difference of levels and B for
+the horizontal separation. Then symmetry is immediate. Parts
+(a) and (b) give positivity away from the diagonal.
+
+For every 0 < θ < π the comparison of part (a) gives
+2θ(B + X cot θ) ≤ gd². Indeed, if B + X cot θ > 0, take
+2rθ = B + X cot θ and use the lower time bound 2θ√(r/g).
+These inequalities determine gd² as their least upper bound.
+For X,B > 0 choose θ equal to half the parameter of arrival
+in (10.92). For B = 0 take θ ↓ 0 as in part (b). For X = 0
+take θ ↑ π and use the full arch.
+
+For two legs with positive times s,t let α = θs/(s+t),
+β = θt/(s+t). If X,Y,Z are the vertical distances along the
+two legs and the direct route respectively, then
+Z cot θ ≤ X cot α + Y cot β. To see this, multiply the three
+nonnegative differences X + Z − Y, Y + Z − X, X + Y − Z by
+cot α − cot θ, cot β − cot θ, cot α + cot β respectively
+and add. All three multipliers are positive by the sine
+addition and subtraction formulas. This proves the estimate
+even when the middle point is above or below both ends.
+Add the horizontal triangle inequality, multiply by 2θ and
+use the two support bounds at α, β. The result is at most
+gs(s+t) + gt(s+t) = g(s+t)². Sharpness now gives d ≤ s+t.

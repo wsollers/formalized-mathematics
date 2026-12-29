@@ -23,14 +23,15 @@ theorem spatialTravelTimesNonnegative (g X B : ℝ) :
   exact intervalIntegral.integral_nonneg ordered (fun _ _ =>
     div_nonneg (sqrt_nonneg _) (sqrt_nonneg _))
 
-theorem coincidentDescent (g : ℝ) : brachistochroneDistance g 0 0 = 0 := by
+theorem coincidentTimeAvailable (g : ℝ) : 0 ∈ spatialTravelTimes g 0 0 := by
   have trivial : AdmissibleDescent g 0 0 0 :=
     ⟨continuousOn_const, fun _ _ => le_rfl, ⟨∅, finite_empty, fun _ h =>
       False.elim ((lt_irrefl _) (h.1.trans h.2))⟩, by simp⟩
   have point : 0 ∈ descendingTracks g 0 0 (0,0) (0,0) := ⟨trivial, rfl, rfl⟩
-  have zero : 0 ∈ spatialTravelTimes g 0 0 :=
-    ⟨0, 0, le_rfl, 0, 0, (planarCompetitor point).1, by simp [spatialDescentTime]⟩
-  exact IsLeast.csInf_eq ⟨zero, spatialTravelTimesNonnegative g 0 0⟩
+  exact ⟨0, 0, le_rfl, 0, 0, (planarCompetitor point).1, by simp [spatialDescentTime]⟩
+
+theorem coincidentDescent (g : ℝ) : brachistochroneDistance g 0 0 = 0 :=
+  IsLeast.csInf_eq ⟨coincidentTimeAvailable g, spatialTravelTimesNonnegative g 0 0⟩
 
 -- For a line through P₀ even a nonzero vertical drop admits
 -- a competitor. Thus no convention for the infimum of the

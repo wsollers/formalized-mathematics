@@ -38,13 +38,10 @@ theorem freeFallTimeAvailable (gravity : 0 < g) (down : 0 < X) :
   rw [descentTrackTime, intervalIntegral.integral_congr_uIoo density]
   simp
 
--- Use the supporting line of 6(a) through (X,0), then let
--- its angle decrease to zero. This proves the lower bound
--- for arbitrary spatial competitors without monotone depth.
-theorem freeFallDistance (gravity : 0 < g) (down : 0 < X) :
-    brachistochroneDistance g X 0 = √(2 * X / g) := by
-  refine IsLeast.csInf_eq ⟨freeFallTimeAvailable gravity down, lowerBoundByProjection ?_⟩
-  rintro a b p ordered ⟨path, start, finish⟩
+-- In the vertical limit the factor θ cot θ tends to one.
+-- This is used again for the support inequalities in part (c).
+theorem phaseCotangentLimit :
+    Tendsto (fun θ : ℝ => cos θ / (sin θ / θ)) (𝓝[>] 0) (𝓝 1) := by
   have sine : Tendsto (fun θ : ℝ => sin θ / θ) (𝓝[>] 0) (𝓝 1) := by
     have slope := (hasDerivAt_sin 0).tendsto_slope.mono_left (nhdsGT_le_nhdsNE 0)
     rw [cos_zero] at slope
@@ -53,10 +50,21 @@ theorem freeFallDistance (gravity : 0 < g) (down : 0 < X) :
   have cosine : Tendsto cos (𝓝[>] 0) (𝓝 1) := by
     simpa using ((continuous_cos.tendsto 0).mono_left
       (nhdsWithin_le_nhds : 𝓝[>] (0 : ℝ) ≤ 𝓝 0))
+  have ratio := cosine.div sine one_ne_zero
+  rw [div_one] at ratio
+  exact ratio
+
+-- Use the supporting line of 6(a) through (X,0), then let
+-- its angle decrease to zero. This proves the lower bound
+-- for arbitrary spatial competitors without monotone depth.
+theorem freeFallDistance (gravity : 0 < g) (down : 0 < X) :
+    brachistochroneDistance g X 0 = √(2 * X / g) := by
+  refine IsLeast.csInf_eq ⟨freeFallTimeAvailable gravity down, lowerBoundByProjection ?_⟩
+  rintro a b p ordered ⟨path, start, finish⟩
   have limit : Tendsto (fun θ => √(2 * X / g * (cos θ / (sin θ / θ)))) (𝓝[>] 0)
       (𝓝 (√(2 * X / g))) := by
     simpa using ((tendsto_const_nhds (x := 2 * X / g)).mul
-      (cosine.div sine one_ne_zero)).sqrt
+      phaseCotangentLimit).sqrt
   apply le_of_tendsto limit
   filter_upwards [self_mem_nhdsWithin, mem_nhdsWithin_of_mem_nhds (gt_mem_nhds pi_div_two_pos)]
     with θ positive small

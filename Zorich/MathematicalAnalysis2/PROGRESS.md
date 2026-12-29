@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-and §10.6.4 through Problem 6(b) (printed pp. 1–96, PDF 18:1–113:24).
-The next passage begins at PDF 113:25.
+and §10.6.4 through Problem 6(c) (printed pp. 1–96, PDF 18:1–113:25).
+The next passage begins at PDF 113:26.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -55,8 +55,8 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
-| §10.6.4 Through Problem 6(b) | 111–113 | 22 | 0 | 2 | 24 |
-| Cumulative | 18–113 | 938 | 25 | 54 | 1017 |
+| §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
+| Cumulative | 18–113 | 939 | 25 | 54 | 1018 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1481,6 +1481,11 @@ line at horizontal separation B.
 limiting time and the leading square-root correction as
 the endpoint rises. `BrachistochroneAsymptotics.lean` also
 covers the vertical line through the release point.
+
+§10.6.4 Problem 6(c) (`exercise_10_6_6_c`) completes the
+section. `BrachistochroneTimeMetric.lean` proves the three
+metric axioms of §9.1 in space, using the symmetric choice
+of direction from part (a).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
