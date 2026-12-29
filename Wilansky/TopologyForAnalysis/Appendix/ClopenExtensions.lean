@@ -49,11 +49,13 @@ theorem p384_l41 [T35Space X] (strong : StronglyZeroDimensional X) :
   obtain ⟨V,both,left,right⟩ := strong A B separated
   obtain ⟨W,clopen,trace⟩ := extendClopen (e := eta) (fun g => lemma_8_3_2 g) both
   have lower : Wᶜ ⊆ f ⁻¹' Ici (1/3) := boundClopen etaDense clopen.compl
-    (isClosed_Ici.preimage f.continuous) fun x outside =>
-      le_of_not_gt fun small => outside ((trace x).mpr (left small.le))
+    (isClosed_Ici.preimage f.continuous) fun x outside => by
+      change 1/3 ≤ f (eta x)
+      exact le_of_not_gt fun small => outside ((trace x).mpr (left small.le))
   have upper : W ⊆ f ⁻¹' Iic (2/3) := boundClopen etaDense clopen
-    (isClosed_Iic.preimage f.continuous) fun x hit =>
-      le_of_not_gt fun large => right large.le ((trace x).mp hit)
+    (isClosed_Iic.preimage f.continuous) fun x hit => by
+      change f (eta x) ≤ 2/3
+      exact le_of_not_gt fun large => right large.le ((trace x).mp hit)
   refine ⟨W,clopen,?_,fun y hit => ?_⟩
   · by_contra outside
     have bad : (1:ℝ)/3 ≤ 0 := (show 1/3 ≤ f z from lower outside).trans_eq (zero rfl)
@@ -123,7 +125,7 @@ theorem p385_l61_counterexample :
   · change FiniteDimensional ℝ (Submodule.span ℝ (range f))
     infer_instance
   · haveI := problem_5_2_111_a basis
-    exact (p088_l62.mpr (inferInstanceAs (PreconnectedSpace unitInterval))) p360_l25
+    exact (p088_l62 (X := unitInterval)).mpr inferInstance p360_l25
 abbrev FiniteDimensionalRealRangeDoesNotForceClopenBasis := p385_l61_counterexample
 
 theorem p385_l61_corrected [CompactSpace X] [T2Space X]

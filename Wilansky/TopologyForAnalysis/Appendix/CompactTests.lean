@@ -342,8 +342,8 @@ theorem p386_l38_corrected {Z : Type u} [TopologicalSpace Z] [T2Space Z]
     constructor
     rintro ⟨K,x⟩ U near
     haveI : CompactSpace ↥K.val := isCompact_iff_compactSpace.mp K.property
-    have chart : Continuous (Sigma.mk K : ↥K.val → A) := continuous_sigmaMk
-    have opened : IsOpenMap (Sigma.mk K : ↥K.val → A) := isOpenMap_sigmaMk
+    have chart := continuous_sigmaMk («σ» := fun L : pieces => ↥L.val) (i := K)
+    have opened := isOpenMap_sigmaMk («σ» := fun L : pieces => ↥L.val) (i := K)
     obtain ⟨L,around,inside,small⟩ := local_compact_nhds (chart.continuousAt near)
     exact ⟨_,opened.image_mem_nhds around,image_subset_iff.mpr inside,small.image chart⟩
   have regular : Continuous q := continuous_sigma_iff.mpr fun _ => continuous_subtype_val
