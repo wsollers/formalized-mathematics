@@ -25,16 +25,13 @@ theorem p243_l33 :
     ∀ E : Set (Ioi (0 : ℝ)), IsClosed E → Subtype.val ⁻¹' Ioo 0 1 ⊆ E →
       (⟨1, mem_Ioi.mpr (zero_lt_one (α := ℝ))⟩ : Ioi (0 : ℝ)) ∈ E := by
   constructor
-  · rw [← example_7_2_21]
+  · rw [← CloseInsidePositiveRay]
     exact isClosed_closure
   intro E c h
   apply closure_minimal h c
-  rw [example_7_2_21]
+  rw [CloseInsidePositiveRay]
   exact ⟨zero_lt_one, le_rfl⟩
 abbrev RelativeClosedSupersetsContainOne := @p243_l33 -- 243:33-34
-
-abbrev proposition_A_2_21 := @proposition_7_2_22
-abbrev ApproachFromWithin := @proposition_A_2_21 -- 243:37-244:10
 
 theorem p244_l11 (A : Set X) : interior A = (closure Aᶜ)ᶜ :=
   interior_eq_compl_closure_compl

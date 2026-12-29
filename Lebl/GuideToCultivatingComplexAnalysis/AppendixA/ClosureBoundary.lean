@@ -44,7 +44,7 @@ theorem proposition_A_2_18 (S : Set X) :
     apply Set.mem_sInter.mpr
     intro T inFamily
     exact inFamily.2 member
-  rw [CloseByIntersection S]
+  unfold closure
   refine ⟨?_, contains, ?_⟩
   · change IsClosed (⋂₀ family)
     rw [Set.sInter_eq_iInter]
@@ -141,5 +141,32 @@ theorem example_A_2_20 :
       exact same.symm ▸ forced T closedT contains
     exact contains ⟨positive, below⟩
 abbrev CloseInsidePositiveRay := @example_A_2_20 -- 243:31-34
+
+/-- Proposition A.2.21. Both contrapositives. Outside the closure
+there is a ball in its complement. Conversely, the complement of
+a ball missing S is a closed superset of S excluding the center. -/
+theorem proposition_A_2_21 {S : Set X} {x : X} :
+    x ∈ closure S ↔ ∀ r > 0, (Metric.ball x r ∩ S).Nonempty := by
+  have outside (missing : x ∉ closure S) :
+      ¬ ∀ r > 0, (Metric.ball x r ∩ S).Nonempty := by
+    obtain ⟨closed, contains, _⟩ := ClosureProperties S
+    have openComplement := (OpenAndClosedCriteria _).2.mp closed
+    obtain ⟨r, positive, disjoint⟩ :=
+      (OpenAndClosedCriteria _).1.mp openComplement x missing
+    intro meets
+    obtain ⟨y, near, member⟩ := meets r positive
+    exact disjoint near (contains member)
+  have misses (failure : ¬ ∀ r > 0, (Metric.ball x r ∩ S).Nonempty) :
+      x ∉ closure S := by
+    obtain ⟨r, fails⟩ := not_forall.mp failure
+    obtain ⟨positive, empty⟩ := Classical.not_imp.mp fails
+    have contains : S ⊆ (Metric.ball x r)ᶜ := by
+      intro y member near
+      exact empty ⟨y, near, member⟩
+    have closed := (BallMarginAndClosedBall x positive).1.isClosed_compl
+    intro member
+    exact Set.mem_sInter.mp member _ ⟨closed, contains⟩ (Metric.mem_ball_self positive)
+  exact not_iff_not.mp ⟨outside, misses⟩
+abbrev ApproachFromWithin := @proposition_A_2_21 -- 243:37-244:10
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
