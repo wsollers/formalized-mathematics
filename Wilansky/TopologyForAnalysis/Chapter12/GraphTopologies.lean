@@ -10,7 +10,7 @@ theorem closedGraphOfHausdorffCommonOpens {X Y : Type*} [t : TopologicalSpace X]
     Chapter06.ClosedGraph e := by
   let common := t ⊔ induced e s
   have first : @Continuous (X × Y) X _ common Prod.fst :=
-    continuous_le_rng le_sup_left continuous_fst
+    continuous_le_rng le_sup_left (continuous_fst : Continuous (Prod.fst : X × Y → X))
   have second : @Continuous (X × Y) X _ common (e.symm ∘ Prod.snd) := by
     apply continuous_le_rng le_sup_right
     apply continuous_induced_rng.mpr

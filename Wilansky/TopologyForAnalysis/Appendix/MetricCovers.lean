@@ -154,9 +154,9 @@ theorem p369_l18 [MetrizableSpace X] {f : X → Y} (continuous : Continuous f)
       have same : f z.val = y := hit
       exact (z.property (same.symm ▸ isolated)).trans (congrArg rep same)
     exact Set.Subsingleton.isCompact fun z hz w hw => Subtype.ext ((unique z hz).trans (unique w hw).symm)
-  · obtain ⟨x,rfl⟩ := onto y
+  · rw [← sectionEq y] at isolated ⊢
     exact sealed.isClosedEmbedding_subtypeVal.isCompact_preimage
-      (compactNonisolatedFiber continuous closed opened x isolated)
+      (compactNonisolatedFiber continuous closed opened (rep y) isolated)
 abbrev ClosedOpenContinuousImagesOfMetricSpacesMetrizable := @p369_l18
 
 theorem p369_l37 (pieces : ι → Set X) (closed : ∀ i, IsClosed (pieces i))
