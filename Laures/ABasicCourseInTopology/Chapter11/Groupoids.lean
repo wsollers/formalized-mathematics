@@ -166,7 +166,7 @@ private def componentSum : Glued (nerve G) ≃ₜ (Σ c, componentSpaces rep c) 
     apply (ContinuousOnSimplices _).mpr
     intro degree diagram
     let c := Quotient.mk (objectClasses G) (diagram.obj 0)
-    exact (continuous_sigmaMk (σ := componentSpaces rep) (i := c)).comp
+    exact (continuous_sigmaMk («σ» := componentSpaces rep) (i := c)).comp
       (chart (X := nerve (IsomorphicTo (rep c)).FullSubcategory)
         (componentDiagram rep represents diagram c rfl)).continuous
   continuous_invFun := continuous_sigma fun c =>
@@ -182,7 +182,7 @@ variable {J : Type u} {X Y : J → Type u} [∀ j, TopologicalSpace (X j)]
 private def sumMap (f : ∀ j, C(X j,Y j)) : C((Σ j, X j), (Σ j, Y j)) where
   toFun point := ⟨point.1, f point.1 point.2⟩
   continuous_toFun := continuous_sigma fun j =>
-    (continuous_sigmaMk (σ := Y) (i := j)).comp (f j).continuous
+    (continuous_sigmaMk («σ» := Y) (i := j)).comp (f j).continuous
 
 private lemma sumInverse (f : ∀ j, C(X j,Y j)) (g : ∀ j, C(Y j,X j))
     (inverse : ∀ j, ((g j).comp (f j)).Homotopic (ContinuousMap.id (X j))) :
@@ -197,7 +197,7 @@ private lemma sumInverse (f : ∀ j, C(X j,Y j)) (g : ∀ j, C(Y j,X j))
   let exchange : I × (Σ j, X j) ≃ₜ (Σ j, X j × I) :=
     (Homeomorph.prodComm _ _).trans Homeomorph.sigmaProdDistrib
   rw [exchange.symm.isQuotientMap.continuous_iff]
-  exact continuous_sigma fun j => (continuous_sigmaMk (σ := X) (i := j)).comp
+  exact continuous_sigma fun j => (continuous_sigmaMk («σ» := X) (i := j)).comp
     ((H j).toContinuousMap.continuous.comp continuous_swap)
 
 private def sumEquivalence (e : ∀ j, X j ≃ₕ Y j) : (Σ j, X j) ≃ₕ (Σ j, Y j) where
