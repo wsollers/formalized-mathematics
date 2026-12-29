@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through the translation to the origin (printed pp. 1–97, PDF 18:1–114:30).
-The next passage begins at PDF 114:31.
+§10.6.4, and §10.7 through (10.93) (printed pp. 1–97, PDF 18:1–114:49).
+The next passage begins at PDF 114:50.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through the translation to the origin | 113–114 | 1 | 0 | 0 | 1 |
-| Cumulative | 18–114 | 940 | 25 | 54 | 1019 |
+| §10.7 Through (10.93) | 113–114 | 2 | 0 | 0 | 2 |
+| Cumulative | 18–114 | 941 | 25 | 54 | 1020 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1494,6 +1494,11 @@ four local graph conditions. `ImplicitTranslation.lean` proves
 the reduction to the origin (`p114_l25`). This counts the
 reduction only. The existence proof continues with (10.93)
 and the contraction argument.
+
+§10.7 formula (10.93) (`formula_10_93`) constructs the
+auxiliary family. `ImplicitSecondPartial.lean` restricts the
+total differential to the second variable. `ImplicitIteration.lean`
+proves that the correction on the indicated balls is unique.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

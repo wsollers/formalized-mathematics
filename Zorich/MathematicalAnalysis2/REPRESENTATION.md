@@ -3974,3 +3974,17 @@ preserves the graph equivalence, the center value and continuity.
 The inverse translation gives the converse. The reduction holds
 for real or complex normed spaces. Completeness of Y is reserved
 for the closed ball in the fixed-point argument.
+
+PDF 114:31–49. Formula (10.93) uses the inverse at the
+origin supplied by hypothesis 4 and footnote 5. The isolated
+letter S after x ∈ on line 34 is read as X, the space specified
+in the theorem and in the explicit description of the first
+ball on lines 46–49. The output is in Y. No assertion that the
+ball maps into itself is used here.
+
+As in §10.3 Proposition 3, restrict (10.31) to (0,k). Its norm
+is ‖k‖, so the restricted remainder is still little-o. The
+resulting partial derivative is a continuous linear map Y → Z.
+The two inverse identities of §10.3 Example 6 imply that the
+equation F′ᵧ(0,0)(y − gₓ(y)) = F(x,y) specifies exactly one
+family on the two open balls.
