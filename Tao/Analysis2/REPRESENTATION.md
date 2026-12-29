@@ -2127,6 +2127,12 @@ c itself. Their product is |c|², so the result is |c|²‖f‖₂².
 Both quantities before squaring are nonnegative, giving the
 identity even when c or f is zero.
 
+Exercise 5.2.2 states all five conclusions of Lemma 5.2.7
+with their separate quantifiers. Only Pythagoras assumes
+orthogonality, and the homogeneity law includes every complex
+scalar. The proof combines (a) through (e) on the original
+continuous periodic domain.
+
 ## §5.2 Prescribing norms and comparing metrics
 
 For the converse in Exercise 5.2.3 a triangular function of radius

@@ -802,6 +802,8 @@ Pythagoras’ identity.
 Lemma 5.2.7(e) (`lemma_5_2_7_e`, PDF 112) gives homogeneity
 for all complex scalars by applying the two scalar identities
 of Lemma 5.2.5 and comparing nonnegative roots.
+Exercise 5.2.2 (`exercise_5_2_2`, PDF 112) now combines all five
+laws as a single theorem on the continuous periodic domain.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

@@ -124,4 +124,26 @@ theorem lemma_5_2_7_e (periodic : ContinuousPeriodic f) (c : ℂ) :
 
 abbrev PeriodicHomogeneous := @lemma_5_2_7_e
 
+/-- Exercise 5.2.2, PDF 112. Combine the five norm laws on
+the space of continuous periodic functions in the printed order. -/
+theorem exercise_5_2_2 :
+    (∀ {f : ℝ → ℂ} (periodic : ContinuousPeriodic f),
+      ContinuousPeriodicNorm ⟨f, periodic⟩ = 0 ↔ f = 0) ∧
+    (∀ {f g : ℝ → ℂ} (first : ContinuousPeriodic f) (second : ContinuousPeriodic g),
+      ‖ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩‖ ≤
+        ContinuousPeriodicNorm ⟨f, first⟩ * ContinuousPeriodicNorm ⟨g, second⟩) ∧
+    (∀ {f g : ℝ → ℂ} (first : ContinuousPeriodic f) (second : ContinuousPeriodic g),
+      ContinuousPeriodicNorm ⟨f + g, sumPeriodic first second⟩ ≤
+        ContinuousPeriodicNorm ⟨f, first⟩ + ContinuousPeriodicNorm ⟨g, second⟩) ∧
+    (∀ {f g : ℝ → ℂ} (first : ContinuousPeriodic f) (second : ContinuousPeriodic g),
+      ContinuousPeriodicInner ⟨f, first⟩ ⟨g, second⟩ = 0 →
+      ContinuousPeriodicNorm ⟨f + g, sumPeriodic first second⟩ ^ 2 =
+        ContinuousPeriodicNorm ⟨f, first⟩ ^ 2 + ContinuousPeriodicNorm ⟨g, second⟩ ^ 2) ∧
+    (∀ {f : ℝ → ℂ} (periodic : ContinuousPeriodic f) (c : ℂ),
+      ContinuousPeriodicNorm ⟨fun x => c * f x, scalePeriodic c periodic⟩ =
+        ‖c‖ * ContinuousPeriodicNorm ⟨f, periodic⟩) :=
+  ⟨@lemma_5_2_7_a, @lemma_5_2_7_b, @lemma_5_2_7_c, @lemma_5_2_7_d, @lemma_5_2_7_e⟩
+
+abbrev VerifyPeriodicNormLaws := exercise_5_2_2
+
 end Tao.Analysis2.Chapter05

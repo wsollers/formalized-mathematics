@@ -1,9 +1,7 @@
 import Tao.Analysis2.Chapter05.PeriodicNorm
 
-/-! Lemma 5.2.7 and Exercise 5.2.2 (PDF 111–112).
-Apply positivity to the prescribed linear combination, first
-showing its inner product with the second function is zero.
-Use the resulting Schwarz bound for the cross term of a sum. -/
+/-! Transfer the norm laws proved in ContinuousNormLaws to
+the extended integral for the subsequent applications. -/
 
 namespace Tao.Analysis2.Chapter05
 
@@ -78,10 +76,6 @@ theorem extendedHomogeneous (periodic : ContinuousPeriodic f) (c : ℂ) :
   rw [periodicNormExtension ⟨fun x => c * f x, scalePeriodic c periodic⟩,
     periodicNormExtension ⟨f, periodic⟩]
   exact lemma_5_2_7_e periodic c
-
-abbrev exercise_5_2_2 := And.intro (@extendedNormDefinite) (And.intro (@extendedCauchySchwarz)
-  (And.intro (@extendedTriangle) (And.intro (@extendedPythagoras) (@extendedHomogeneous))))
-abbrev VerifyPeriodicNormLaws := exercise_5_2_2
 
 end
 
