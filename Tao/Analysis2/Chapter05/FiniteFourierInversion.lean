@@ -47,7 +47,7 @@ abbrev FiniteFourierInversion := @p115_l03
 
 theorem p115_l27 {N M : ℕ} {c : ℤ → ℂ} (h : N ≤ M) (he : f = trigSum N c) :
     coefficientEnergy M f = PeriodicNorm f ^ 2 := by
-  have hs := corollary_5_3_6_norm M (FourierTransform f)
+  have hs := extendedTrigNormSquared M (FourierTransform f)
   change PeriodicNorm (fourierSum M f) ^ 2 = coefficientEnergy M f at hs
   rw [p115_l03 h he] at hs
   exact hs.symm

@@ -53,6 +53,28 @@ theorem corollary_5_3_6_coeff (N : ℕ) (c : ℤ → ℂ) (n : ℤ) :
 
 abbrev RecoverTrigCoefficients := corollary_5_3_6_coeff
 
+open scoped ComplexConjugate
+
+/-- Corollary 5.3.6, PDF 114. Use the expansion suggested in Exercise
+5.3.3. Swapping the inner product conjugates the recovered coefficient. -/
+theorem corollary_5_3_6_norm (N : ℕ) (c : ℤ → ℂ) :
+    ContinuousPeriodicNorm (trigSumFunction N c) ^ 2 =
+      ∑ n ∈ frequencyBand N, ‖c n‖ ^ 2 := by
+  have self : ContinuousPeriodicInner (trigSumFunction N c) (trigSumFunction N c) =
+      ((ContinuousPeriodicNorm (trigSumFunction N c) ^ 2 : ℝ) : ℂ) :=
+    (p111_l33 (periodicTrigSum N c)).2.2
+  apply Complex.ofReal_injective
+  rw [← self, continuousInnerTrigSum, Complex.ofReal_sum]
+  apply Finset.sum_congr rfl
+  intro n inside
+  have swap : ContinuousPeriodicInner (characterFunction n) (trigSumFunction N c) =
+      conj (ContinuousPeriodicInner (trigSumFunction N c) (characterFunction n)) :=
+    lemma_5_2_5_a (periodicTrigSum N c) (p113_l29 n)
+  rw [swap, corollary_5_3_6_coeff, truncated, if_pos inside,
+    Complex.sq_norm, Complex.normSq_eq_conj_mul_self, mul_comm]
+
+abbrev FinitePlancherel := corollary_5_3_6_norm
+
 end
 
 end Tao.Analysis2.Chapter05

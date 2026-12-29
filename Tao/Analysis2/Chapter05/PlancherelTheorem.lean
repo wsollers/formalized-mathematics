@@ -38,7 +38,7 @@ abbrev FourierNormSqueeze := @p122_l20
 theorem p122_l31 (f : ℝ → ℂ) (N : ℕ) :
     PeriodicNorm (fourierSum N f) = Real.sqrt (coefficientEnergy N f) := by
   rw [← show PeriodicNorm (fourierSum N f)^2 = coefficientEnergy N f from
-    corollary_5_3_6_norm N (FourierTransform f),Real.sqrt_sq (extendedNormNonneg _)]
+    extendedTrigNormSquared N (FourierTransform f),Real.sqrt_sq (extendedNormNonneg _)]
 
 abbrev PartialFourierNorm := p122_l31
 
@@ -67,7 +67,7 @@ theorem p122_l47_corrected (hf : ContinuousPeriodic f) (hε : 0 < ε) :
       coefficientEnergy N f ≤ (PeriodicNorm f + ε)^2 := by
   filter_upwards [p122_l20 hf hε] with N hN
   rw [← show PeriodicNorm (fourierSum N f)^2 = coefficientEnergy N f from
-    corollary_5_3_6_norm N (FourierTransform f)]
+    extendedTrigNormSquared N (FourierTransform f)]
   exact ⟨pow_le_pow_left₀ (le_max_left ..) (max_le (extendedNormNonneg _) hN.1) 2,
     pow_le_pow_left₀ (extendedNormNonneg _) hN.2 2⟩
 

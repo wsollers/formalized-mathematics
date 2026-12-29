@@ -48,7 +48,7 @@ theorem p115_l44_plancherel :
   apply symmetricNonnegative (fun _ => sq_nonneg _)
   have ht := waveMeanSquareLimit.const_sub (1/2)
   simp only [partialWaveError,sub_sub_cancel,sub_zero] at ht
-  simp only [fourierSum,corollary_5_3_6_norm] at ht
+  simp only [fourierSum,extendedTrigNormSquared] at ht
   rw [squareWaveEnergy]
   exact ht
 

@@ -50,17 +50,10 @@ theorem extendedTrigCoefficient (N : ℕ) (c : ℤ → ℂ) (n : ℤ) :
   (periodicInnerExtension (trigSumFunction N c) (characterFunction n)).trans
     (corollary_5_3_6_coeff N c n)
 
-theorem corollary_5_3_6_norm (N : ℕ) (c : ℤ → ℂ) :
+theorem extendedTrigNormSquared (N : ℕ) (c : ℤ → ℂ) :
     PeriodicNorm (trigSum N c) ^ 2 = ∑ n ∈ frequencyBand N, ‖c n‖ ^ 2 := by
-  have hf := periodicTrigSum N c
-  apply Complex.ofReal_injective
-  rw [← (extendedNormFormula hf).2.2,innerTrigSum N c hf,Complex.ofReal_sum]
-  apply Finset.sum_congr rfl
-  intro n hn
-  rw [extendedInnerHermitian hf (p113_l29 n),extendedTrigCoefficient,truncated,if_pos hn,
-    Complex.sq_norm,Complex.normSq_eq_conj_mul_self,mul_comm]
-
-abbrev FinitePlancherel := corollary_5_3_6_norm
+  exact (congrArg (· ^ 2) (periodicNormExtension (trigSumFunction N c))).trans
+    (corollary_5_3_6_norm N c)
 
 theorem corollary_5_3_6 (N : ℕ) (c : ℤ → ℂ) (he : f = trigSum N c) :
     (∀ n ∈ frequencyBand N, c n = PeriodicInner f (character n)) ∧
@@ -69,7 +62,7 @@ theorem corollary_5_3_6 (N : ℕ) (c : ℤ → ℂ) (he : f = trigSum N c) :
   subst f
   exact ⟨fun n hn => by rw [extendedTrigCoefficient,truncated,if_pos hn],
     fun n hn => by rw [extendedTrigCoefficient,truncated,if_neg hn],
-    corollary_5_3_6_norm N c⟩
+    extendedTrigNormSquared N c⟩
 
 abbrev TrigPolynomialInnerFormulas := @corollary_5_3_6
 abbrev exercise_5_3_3 := @corollary_5_3_6

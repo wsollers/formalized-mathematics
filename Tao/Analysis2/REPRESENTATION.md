@@ -2248,7 +2248,12 @@ finite set of frequencies gives the expansion against any
 continuous periodic function. Against a single character only
 the matching frequency contributes. The function `truncated`
 records both the recovered coefficient and zero outside the band.
-Expanding against the polynomial itself gives the energy identity.
+For the energy identity of Corollary 5.3.6, use the self inner
+product from PDF 111. Expand the first argument against the
+polynomial itself. The opposite order in the coefficient formula
+calls for conjugate symmetry, leaving the sum of the products
+of each coefficient with its complex conjugate. Injectivity of
+the real embedding gives the real norm identity.
 
 Definition 5.3.7 prints a real input space. Its integral formula is
 proved for real functions embedded in the complex plane as well as

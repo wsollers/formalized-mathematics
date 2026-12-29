@@ -858,6 +858,10 @@ For Corollary 5.3.6 (`corollary_5_3_6_coeff`, PDF 114),
 the supplied expansion applies linearity to one frequency
 at a time. Orthogonality isolates the coefficient, or gives
 zero when the frequency lies outside the sum.
+For the norm identity (`corollary_5_3_6_norm`, PDF 114), the
+supplied proof follows the expansion in Exercise 5.3.3.
+Conjugate symmetry pairs each recovered coefficient with
+its complex conjugate.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
