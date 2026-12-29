@@ -15,10 +15,6 @@ noncomputable section
 open Chapter04
 open scoped ComplexConjugate
 
-theorem p113_l29 (n : ℤ) : ContinuousPeriodic (character n) := (p109_l17 n).2.2
-
-abbrev ContinuousPeriodicCharacter := p113_l29
-
 theorem characterZero : character 0 = 1 := by
   funext t
   simp [character,definition_5_3_1,harmonic,imaginaryExp,angle,complexExpZero]

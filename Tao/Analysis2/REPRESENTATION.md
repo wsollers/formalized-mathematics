@@ -2223,6 +2223,9 @@ Example 5.1.4. The identity `characterExponential` writes its
 value as exp(2πinx), with π the least positive sine zero of §4.7.
 Casting the integer n into the reals and then into the complex
 numbers gives the same value as the direct complex cast.
+The membership assertion on PDF 113 means period one and
+continuity on ℝ, as in §5.1. Period one need not be the least
+period, so this also includes the constant character at n = 0.
 
 Use an integer index and a natural cutoff for the finite symmetric
 band. Extend coefficients by zero for addition. For multiplication

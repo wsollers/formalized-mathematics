@@ -843,6 +843,9 @@ Definition 5.3.1 (`definition_5_3_1`, PDF 113) specializes
 the harmonics of Example 5.1.4 to integer frequencies.
 The supplied identity `characterExponential` verifies the
 printed formula using the exponential from §4.6.
+The membership claim (`p113_l29`, PDF 113) now uses
+Example 5.1.4 for period one and the continuity of the
+harmonics on PDF 109.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
