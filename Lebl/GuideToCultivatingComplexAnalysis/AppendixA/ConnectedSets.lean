@@ -1,5 +1,7 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Balls
 import Mathlib.Data.Nat.Prime.Defs
+import Mathlib.NumberTheory.Real.Irrational
+import Mathlib.Topology.Instances.Rat
 import Mathlib.Topology.Connected.Basic
 
 noncomputable section
@@ -574,5 +576,35 @@ theorem exercise_A_2_11 [Nonempty X] [DiscreteTopology X] :
     rw [whole]
     exact isConnected_singleton
 abbrev DiscreteConnectivity := @exercise_A_2_11 -- 243:3-4
+
+/-- Exercise A.2.12. Separate the two rational points by an
+irrational cut. The open rays on either side pull back to
+open sets in ℚ, and no rational point lies on the cut. -/
+theorem exercise_A_2_12 (x y : ℚ) (different : x ≠ y) :
+    ∃ U V : Set ℚ, IsOpen U ∧ IsOpen V ∧ x ∈ U ∧ y ∈ V ∧
+      U ∩ V = ∅ ∧ U ∪ V = Set.univ := by
+  have ordered (a b : ℚ) (before : a < b) :
+      ∃ U V : Set ℚ, IsOpen U ∧ IsOpen V ∧ a ∈ U ∧ b ∈ V ∧
+        U ∩ V = ∅ ∧ U ∪ V = Set.univ := by
+    have realOrder : (a : ℝ) < (b : ℝ) := Rat.cast_lt.mpr before
+    obtain ⟨cut, irrational, left, right⟩ := exists_irrational_btwn realOrder
+    have lower := (RealIntervalsAndRays left).2.2.1
+    have upper := (RealIntervalsAndRays right).2.1
+    refine ⟨((↑) : ℚ → ℝ) ⁻¹' Set.Iio cut, ((↑) : ℚ → ℝ) ⁻¹' Set.Ioi cut,
+      lower.preimage Rat.continuous_coe_real, upper.preimage Rat.continuous_coe_real,
+      Set.mem_Iio.mpr left, Set.mem_Ioi.mpr right, ?_, ?_⟩
+    · apply Set.eq_empty_of_forall_notMem
+      rintro q ⟨below, above⟩
+      exact lt_asymm (show (q : ℝ) < cut from below) above
+    · apply Set.eq_univ_of_forall
+      intro q
+      exact lt_or_gt_of_ne (irrational.ne_rat q).symm
+  rcases lt_or_gt_of_ne different with before | after
+  · exact ordered x y before
+  · obtain ⟨U, V, openU, openV, first, second, disjoint, cover⟩ := ordered y x after
+    refine ⟨V, U, openV, openU, second, first, ?_, ?_⟩
+    · rw [Set.inter_comm, disjoint]
+    · rw [Set.union_comm, cover]
+abbrev RationalSeparation := @exercise_A_2_12 -- 243:5-7
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
