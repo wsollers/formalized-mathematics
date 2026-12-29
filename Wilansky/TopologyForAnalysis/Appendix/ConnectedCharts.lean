@@ -25,20 +25,13 @@ private def layer (charts : X → Set X) (start : X) : ℕ → Set X
   | 0 => {start}
   | n + 1 => ⋃ x ∈ layer charts start n, neighbors charts x
 
-theorem p379_l41 [PreconnectedSpace X] [MetrizableSpace X]
-    (localBasis : ∀ x : X, ∃ U ∈ 𝓝 x, SecondCountableTopology U) : SeparableSpace X := by
-  classical
-  letI := metrizableSpaceMetric X
+theorem countableChartSubcover [PreconnectedSpace X] (charts : X → Set X)
+    (opened : ∀ x, IsOpen (charts x)) (cover : ⋃ x, charts x = univ)
+    (fewNeighbors : ∀ x, {y | (charts x ∩ charts y).Nonempty}.Countable) :
+    ∃ J : Set X, J.Countable ∧ ⋃ i : J, charts i = univ := by
   cases isEmpty_or_nonempty X with
-  | inl empty => exact ⟨⟨∅,countable_empty,fun x => isEmptyElim x⟩⟩
+  | inl empty => exact ⟨∅,countable_empty,eq_univ_of_forall fun x => isEmptyElim x⟩
   | inr inhabited =>
-    choose U near small using localBasis
-    obtain ⟨charts,opened,cover,finite,inside⟩ :=
-      precise_refinement (fun x => interior (U x)) (fun _ => isOpen_interior)
-        (eq_univ_of_forall fun x => mem_iUnion.mpr ⟨x,mem_interior_iff_mem_nhds.mpr (near x)⟩)
-    haveI countableChart (x : X) : SecondCountableTopology (charts x) := by
-      haveI := small x
-      exact (IsEmbedding.inclusion ((inside x).trans interior_subset)).secondCountableTopology
     obtain ⟨point⟩ := inhabited
     obtain ⟨start,member⟩ := iUnion_eq_univ_iff.mp cover point
     let reached := ⋃ n, layer charts start n
@@ -47,7 +40,7 @@ theorem p379_l41 [PreconnectedSpace X] [MetrizableSpace X]
       intro n
       induction n with
       | zero => exact countable_singleton _
-      | succ n previous => exact previous.biUnion fun x _ => countableNeighbors opened finite x
+      | succ n previous => exact previous.biUnion fun x _ => fewNeighbors x
     let region := ⋃ i : reached, charts i
     have closed : IsClosed region := by
       apply isOpen_compl_iff.mp
@@ -65,10 +58,25 @@ theorem p379_l41 [PreconnectedSpace X] [MetrizableSpace X]
     have full := (isClopen_iff.mp (show IsClopen region from
       ⟨closed,isOpen_iUnion fun i : reached => opened i⟩)).resolve_left
         (Set.nonempty_iff_ne_empty.mp ⟨point,hit⟩)
-    letI : Countable reached := few.to_subtype
-    haveI : SecondCountableTopology X := secondCountableTopology_of_countable_cover
-      (U := fun i : reached => charts i) (fun i => opened i) full
-    infer_instance
+    exact ⟨reached,few,full⟩
+
+theorem p379_l41 [PreconnectedSpace X] [MetrizableSpace X]
+    (localBasis : ∀ x : X, ∃ U ∈ 𝓝 x, SecondCountableTopology U) : SeparableSpace X := by
+  classical
+  letI := metrizableSpaceMetric X
+  choose U near small using localBasis
+  obtain ⟨charts,opened,cover,finite,inside⟩ :=
+    precise_refinement (fun x => interior (U x)) (fun _ => isOpen_interior)
+      (eq_univ_of_forall fun x => mem_iUnion.mpr ⟨x,mem_interior_iff_mem_nhds.mpr (near x)⟩)
+  haveI countableChart (x : X) : SecondCountableTopology (charts x) := by
+    haveI := small x
+    exact (IsEmbedding.inclusion ((inside x).trans interior_subset)).secondCountableTopology
+  obtain ⟨J,few,full⟩ := countableChartSubcover charts opened cover
+    (fun x => countableNeighbors opened finite x)
+  letI : Countable J := few.to_subtype
+  haveI : SecondCountableTopology X := secondCountableTopology_of_countable_cover
+    (U := fun i : J => charts i) (fun i => opened i) full
+  infer_instance
 abbrev ConnectedMetrizableSpaceWithLocalCountableBasesIsSeparable := @p379_l41
 
 theorem p379_l36 [PreconnectedSpace X] [MetrizableSpace X] [LocallyCompactSpace X] :

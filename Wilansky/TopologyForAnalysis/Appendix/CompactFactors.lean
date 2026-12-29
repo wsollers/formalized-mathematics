@@ -1,5 +1,6 @@
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
 import Wilansky.TopologyForAnalysis.Appendix.Images
+import Wilansky.TopologyForAnalysis.Chapter06.Products
 import Wilansky.TopologyForAnalysis.Chapter08.BetaSubsets
 import Wilansky.TopologyForAnalysis.Chapter08.NaturalRemainder
 import Wilansky.TopologyForAnalysis.Chapter14.OpenClosures
@@ -39,9 +40,12 @@ theorem p371_l32 {ι : Type*} (spaces : ι → Type*) [∀ i, TopologicalSpace (
   haveI : ∀ i : {i // ¬ exceptional i}, CompactSpace (spaces i.val) :=
     fun i => not_not.mp i.property
   haveI : ∀ i : {i // ¬ exceptional i}, T2Space (spaces i.val) := fun i => inferInstance
-  letI := metrizableSpaceMetric (∀ i : {i // exceptional i}, spaces i.val)
-  have product := p371_l35 (M := ∀ i : {i // exceptional i}, spaces i.val)
-    (Y := ∀ i : {i // ¬ exceptional i}, spaces i.val)
+  haveI : MetrizableSpace (∀ i : {i // exceptional i}, spaces i.val) :=
+    Chapter06.theorem_6_4_2_b (A := fun i : {i // exceptional i} => spaces i.val)
+  have product : RegularParacompact ((∀ i : {i // exceptional i}, spaces i.val) ×
+      (∀ i : {i // ¬ exceptional i}, spaces i.val)) := by
+    letI := metrizableSpaceMetric (∀ i : {i // exceptional i}, spaces i.val)
+    exact p371_l35
   haveI := product.1
   exact ⟨split.isEmbedding.isInducing.regularSpace,split.paracompactSpace_iff.mpr product.2⟩
 abbrev MetrizableFactorsWithCountablyManyNoncompactParacompact := @p371_l32
@@ -55,6 +59,57 @@ abbrev HausdorffParacompactTimesCompactHausdorffNormal := @p383_l20
 theorem p383_l18 {M : Type*} [MetricSpace M] [CompactSpace Y] [T2Space Y] :
     T4Space (M × Y) := p383_l20 p338_l24
 abbrev MetricTimesCompactHausdorffNormal := @p383_l18
+
+private theorem lindelofFromCountableTests {Z : Type*} [t : TopologicalSpace Z]
+    {tests : Set (Set Z)} (few : tests.Countable) (finer : generateFrom tests ≤ t) :
+    LindelofSpace Z := by
+  letI : TopologicalSpace Z := generateFrom tests
+  haveI : SecondCountableTopology Z := problem_5_3_6.mpr ⟨tests,few,rfl⟩
+  exact @problem_5_3_8_b Z (generateFrom tests) t finer inferInstance
+
+-- The basic rectangles give a network, not necessarily a compact-open basis.
+theorem p366_l64 {M N : Type*} [MetricSpace M] [MetricSpace N]
+    [SeparableSpace M] [SeparableSpace N] : LindelofSpace C(M,N) := by
+  haveI := (theorem_5_3_1 M).mp inferInstance
+  haveI := (theorem_5_3_1 N).mp inferInstance
+  let test := fun (A : Set M) (B : Set N) => {g : C(M,N) | MapsTo g A B}
+  let tests := image2 test (countableBasis M) (countableBasis N)
+  have few : tests.Countable :=
+    (countable_countableBasis M).image2 (countable_countableBasis N) test
+  apply lindelofFromCountableTests few
+  rw [ContinuousMap.compactOpen_eq]
+  apply le_generateFrom
+  rintro _ ⟨K,compact,U,opened,rfl⟩
+  letI : TopologicalSpace C(M,N) := generateFrom tests
+  apply isOpen_iff_forall_mem_open.mpr
+  intro f hit
+  have maps : MapsTo f K U := hit
+  let pairs := {p : Set M × Set N | p.1 ∈ countableBasis M ∧ p.2 ∈ countableBasis N ∧
+    MapsTo f p.1 p.2 ∧ p.2 ⊆ U}
+  have cover : K ⊆ ⋃ p : pairs, p.val.1 := by
+    intro x member
+    obtain ⟨B,basicB,inside,small⟩ :=
+      (isBasis_countableBasis N).exists_subset_of_mem_open (maps member) opened
+    obtain ⟨A,basicA,around,sends⟩ := (isBasis_countableBasis M).exists_subset_of_mem_open
+      (show x ∈ f ⁻¹' B from inside) ((isOpen_of_mem_countableBasis basicB).preimage f.continuous)
+    exact mem_iUnion.mpr ⟨⟨(A,B),basicA,basicB,sends,small⟩,around⟩
+  obtain ⟨F,covers⟩ := (show IsCompact K from compact).elim_finite_subcover
+    (fun p : pairs => p.val.1) (fun p => isOpen_of_mem_countableBasis p.property.1) cover
+  refine ⟨⋂ p ∈ F, test p.val.1 p.val.2,?_,isOpen_biInter_finset ?_,?_⟩
+  · intro g all x member
+    obtain ⟨p,chosen,inside⟩ := mem_iUnion₂.mp (covers member)
+    have sends : MapsTo g p.val.1 p.val.2 := mem_iInter₂.mp all p chosen
+    exact p.property.2.2.2 (sends inside)
+  · intro p _
+    exact isOpen_generateFrom_of_mem (mem_image2_of_mem p.property.1 p.property.2.1)
+  · exact mem_iInter₂.mpr fun p _ => p.property.2.2.1
+abbrev CompactOpenSeparableMetricLindelof := @p366_l64
+
+theorem p371_l55 {M N : Type*} [MetricSpace M] [MetricSpace N]
+    [SeparableSpace M] [SeparableSpace N] : RegularParacompact C(M,N) := by
+  haveI : LindelofSpace C(M,N) := p366_l64
+  exact p338_l26
+abbrev CompactOpenSeparableMetricParacompact := @p371_l55
 
 theorem p377_l23 {M : Type*} [MetricSpace M] [CompactSpace M] [SecondCountableTopology Y] :
     SecondCountableTopology C(M,Y) := inferInstance

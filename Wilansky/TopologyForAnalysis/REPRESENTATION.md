@@ -745,6 +745,17 @@ aliases do not count as extra source items.
   stars give a neighborhood base at every point; the covers need not
   be nested. Local separability needs just one separable neighborhood
   at each point.
+- In Tables 18 and 23 (PDF 366:64, 371:55) the tests sending a basic
+  open set into a basic open set need not be compact-open neighborhoods.
+  They generate a finer second countable topology. The identity onto
+  the compact-open space transfers Lindelöfness, not second countability.
+- Uniform local compactness (PDF 371:49, 376:58) means that the compact
+  subsets form a uniform cover: one entourage works at every point.
+  The auxiliary metric space identifies points at semidistance zero;
+  this matters for the metrizable-image hypothesis in Table 18 (PDF
+  366:46). Table 23 (PDF 371:62) says only that diagonal neighborhoods
+  form a uniformity. Problem 11.1.109(a) shows why the corrected
+  assertion also requires that it induce the given topology.
 - In Table 23 (PDF 371:20,32,53,58) the Fσ pieces need not be locally
   finite. Closed neighborhoods in the ambient space cut off later
   refinements. In the product test the set of noncompact indices may

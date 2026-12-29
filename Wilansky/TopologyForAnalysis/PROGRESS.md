@@ -85,12 +85,12 @@ part of the [default build](../../BUILD.md).
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
 | Tables 1–11, PDF 353–361 | 120 | 5 | 59 | 184 |
-| Tables 12–21, PDF 362–369 | 120 | 9 | 40 | 169 |
-| Tables 22–30, PDF 370–378 | 104 | 12 | 46 | 162 |
+| Tables 12–21, PDF 362–369 | 122 | 9 | 38 | 169 |
+| Tables 22–30, PDF 370–378 | 109 | 12 | 43 | 164 |
 | Tables 31–42, PDF 379–385 | 122 | 13 | 22 | 157 |
 | Notes 1–43, PDF 386–388 | 45 | 1 | 11 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 511 | 40 | 178 | 729 |
-| Cumulative | 4771 | 427 | 316 | 5514 |
+| Appendix, PDF 349–388, printed 329–368 | 518 | 40 | 173 | 731 |
+| Cumulative | 4778 | 427 | 311 | 5516 |
 
 ## Chapter 1
 
@@ -554,8 +554,19 @@ that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 22 separate refutations and 13 corrections, give 729 records.
+plus 23 separate refutations and 14 corrections, give 731 records.
 Introductory illustrations reuse the corresponding entries.
+
+Five covering arguments are implemented pending the full Lean build.
+[Compact-open tests](Appendix/CompactFactors.lean) give Lindelöfness
+and paracompactness in Tables 18 and 23 (`p366_l64`, `p371_l55`).
+[Metric quotients](Appendix/MetricCovers.lean) reduce a single cover
+to a metrizable image (`p366_l46`) and give locally finite open covers
+with compact closures (`p371_l49`). The [connected-chart argument](Appendix/ConnectedCharts.lean)
+from `p379_l41` then gives σ-compactness in Table 28 (`p376_l58`).
+The even-cover test (`p371_l62`) remains open as printed. The
+excluded-point pair refutes it; the compatible-uniformity correction
+combines two Chapter 14 results.
 
 Eight further counterexamples are implemented pending the full Lean build.
 The [branch topology](Appendix/BranchSpaces.lean) gives two distinct
@@ -779,10 +790,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,514 distinct records,
+The [inventory](coverage/manifest.json) contains 5,516 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 316 open records, 138 from the chapters and 178 from the Appendix.
+all 311 open records, 138 from the chapters and 173 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

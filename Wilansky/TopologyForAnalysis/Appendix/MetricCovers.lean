@@ -1,6 +1,8 @@
+import Wilansky.TopologyForAnalysis.Appendix.ConnectedCharts
 import Wilansky.TopologyForAnalysis.Appendix.CountableCovers
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Chapter10.ClosedUnions
+import Wilansky.TopologyForAnalysis.Chapter14.FineCompleteness
 import Mathlib.Topology.Compactness.LocallyFinite
 
 noncomputable section
@@ -237,6 +239,127 @@ theorem p371_l53 (pieces : ι → Set X) (closed : ∀ i, IsClosed (pieces i))
     (para : ∀ i, RegularParacompact (pieces i)) : RegularParacompact X :=
   paracompactOfLocallyFiniteClosedCover pieces closed (iUnion_eq_univ_iff.mp cover) sparse para
 abbrev LocallyFiniteClosedParacompactCover := @p371_l53
+
+section UniformCovers
+open Chapter05 Chapter11 Chapter14
+open scoped Uniformity
+universe u
+
+-- One gauge suffices for a given cover. Take its metric quotient before
+-- using a hypothesis about metrizable images rather than semimetric ones.
+private theorem metricCover {Z : Type u} [v : UniformSpace Z] {C : Set (Set Z)}
+    (uniform : UniformCover C) :
+    ∃ (M : Type u) (_ : MetricSpace M) (f : Z → M) (W : Z → Set M),
+      Continuous f ∧ Function.Surjective f ∧ (∀ x, IsOpen (W x)) ∧
+      (⋃ x, W x) = univ ∧ ∀ x, ∃ A ∈ C, f ⁻¹' W x ⊆ A := by
+  obtain ⟨V,entourage,refines⟩ := uniform
+  obtain ⟨d,weaker,member⟩ := lemma_11_5_2 entourage
+  let gauge : Gauge v := ⟨d,weaker⟩
+  let project : Z → GaugeCopy gauge := fun x => x
+  have cont : Continuous project :=
+    (continuous_apply gauge).comp theorem_11_5_3.uniformContinuous.continuous
+  let f := SeparationQuotient.mk ∘ project
+  have onto : Function.Surjective f :=
+    SeparationQuotient.surjective_mk.comp (show Function.Surjective project from fun x => ⟨x,rfl⟩)
+  obtain ⟨ε,positive,small⟩ := (@example_11_1_1 Z d).mem_iff.mp member
+  refine ⟨SeparationQuotient (GaugeCopy gauge),inferInstance,f,fun x => ball (f x) ε,
+    SeparationQuotient.continuous_mk.comp cont,onto,fun _ => isOpen_ball,
+    iUnion_eq_univ_iff.mpr ?_,?_⟩
+  · intro y
+    obtain ⟨x,rfl⟩ := onto y
+    exact ⟨x,mem_ball_self positive⟩
+  · intro x
+    obtain ⟨A,belongs,inside⟩ := refines x
+    refine ⟨A,belongs,fun y hit => inside (small ?_)⟩
+    have near : dist (project y) (project x) < ε :=
+      (SeparationQuotient.dist_mk (project y) (project x)).symm.trans_lt (mem_ball.mp hit)
+    exact (dist_comm (project x) (project y)).trans_lt near
+
+theorem p366_l46 {Z : Type u} [TopologicalSpace Z] (para : RegularParacompact Z)
+    (images : ∀ (M : Type u) [MetricSpace M] (f : Z → M),
+      Continuous f → Function.Surjective f → SeparableSpace M) : LindelofSpace Z := by
+  apply isLindelof_univ_iff.mp
+  apply isLindelof_of_countable_subcover
+  intro I U opened cover
+  obtain ⟨M,metric,f,W,cont,onto,openW,full,refines⟩ :=
+    metricCover (v := LargestUniformity para) (corollary_14_4_2 para (C := range U)
+      (by rintro _ ⟨i,rfl⟩; exact opened i) (by rw [sUnion_range,univ_subset_iff.mp cover]))
+  haveI : SecondCountableTopology M := (theorem_5_3_1 M).mp (images M f cont onto)
+  obtain ⟨J,few,covers⟩ := theorem_5_3_2 W openW (univ_subset_iff.mpr full)
+  have parent (x : Z) : ∃ i, f ⁻¹' W x ⊆ U i := by
+    obtain ⟨_,⟨i,rfl⟩,inside⟩ := refines x
+    exact ⟨i,inside⟩
+  choose i inside using parent
+  refine ⟨i '' J,few.image i,fun z _ => ?_⟩
+  obtain ⟨x,selected,hit⟩ := mem_iUnion₂.mp (covers (mem_univ (f z)))
+  exact mem_iUnion₂.mpr ⟨i x,mem_image_of_mem i selected,inside x hit⟩
+abbrev SeparableMetricImagesOfParacompactGiveLindelof := @p366_l46
+
+private theorem compactCharts {Z : Type*} [UniformSpace Z]
+    (uniform : UniformCover {K : Set Z | IsCompact K}) :
+    ∃ V : Z → Set Z, (∀ x, IsOpen (V x)) ∧ (⋃ x, V x) = univ ∧
+      LocallyFinite V ∧ ∀ x, IsCompact (closure (V x)) := by
+  obtain ⟨M,metric,f,W,cont,_,openW,full,refines⟩ := metricCover uniform
+  obtain ⟨V,opened,cover,finite,inside⟩ := precise_refinement W openW full
+  refine ⟨fun x => f ⁻¹' V x,fun x => (opened x).preimage cont,
+    by rw [← preimage_iUnion,cover,preimage_univ],finite.preimage_continuous cont,?_⟩
+  intro x
+  obtain ⟨K,compact,small⟩ := refines x
+  exact (show IsCompact K from compact).closure_of_subset ((preimage_mono (inside x)).trans small)
+
+theorem p371_l49 {Z : Type*} [UniformSpace Z]
+    (uniform : UniformCover {K : Set Z | IsCompact K}) : RegularParacompact Z := by
+  obtain ⟨V,_,cover,finite,compact⟩ := compactCharts uniform
+  have full : ⋃ x, closure (V x) = univ := by
+    apply iUnion_eq_univ_iff.mpr
+    intro z
+    obtain ⟨x,hit⟩ := iUnion_eq_univ_iff.mp cover z
+    exact ⟨x,subset_closure hit⟩
+  refine p371_l53 (fun x => closure (V x)) (fun _ => isClosed_closure) full finite.closure ?_
+  intro x
+  haveI := isCompact_iff_compactSpace.mp (compact x)
+  exact problem_10_2_122
+abbrev UniformlyLocallyCompactParacompact := @p371_l49
+
+theorem p376_l58 {Z : Type*} [UniformSpace Z] [PreconnectedSpace Z]
+    (uniform : UniformCover {K : Set Z | IsCompact K}) : SigmaCompactSpace Z := by
+  obtain ⟨V,opened,cover,finite,compact⟩ := compactCharts uniform
+  have near (x : Z) : {y | (V x ∩ V y).Nonempty}.Countable := by
+    apply (finite.finite_nonempty_inter_compact (compact x)).countable.mono
+    rintro y ⟨z,first,second⟩
+    exact ⟨z,second,subset_closure first⟩
+  obtain ⟨J,few,full⟩ := countableChartSubcover V opened cover near
+  haveI : Countable J := few.to_subtype
+  apply SigmaCompactSpace.of_countable (range fun i : J => closure (V i)) (countable_range _)
+  · rintro _ ⟨i,rfl⟩
+    exact compact i
+  · rw [sUnion_range]
+    apply iUnion_eq_univ_iff.mpr
+    intro z
+    obtain ⟨i,hit⟩ := iUnion_eq_univ_iff.mp full z
+    exact ⟨i,subset_closure hit⟩
+abbrev ConnectedUniformlyLocallyCompactSigmaCompact := @p376_l58
+
+theorem p371_l62_counterexample :
+    letI := Chapter04.ExcludedPointTopology false
+    UniformityLaws (DiagonalFilter Bool) ∧
+      (∀ C : Set (Set Bool), (∀ A ∈ C, IsOpen A) → ⋃₀ C = univ → EvenCover C) ∧
+      ¬ RegularParacompact Bool := by
+  letI := Chapter04.ExcludedPointTopology false
+  obtain ⟨laws,_,_,notRegular⟩ := problem_11_1_109_a
+  refine ⟨laws,?_,fun para => notRegular para.1⟩
+  intro C opened cover
+  obtain ⟨A,member,hit⟩ := mem_sUnion.mp (show false ∈ ⋃₀ C by rw [cover]; trivial)
+  have full : A = univ := opened A member hit
+  exact ⟨univ,univ_mem,fun _ => ⟨A,member,by rw [full]; exact subset_univ _⟩⟩
+abbrev EvenCoversDoNotEnsureDiagonalCompatibility := p371_l62_counterexample
+
+theorem p371_l62_corrected {Z : Type*} [UniformSpace Z] (diagonal : 𝓤 Z = DiagonalFilter Z)
+    (even : ∀ C : Set (Set Z), (∀ A ∈ C, IsOpen A) → ⋃₀ C = univ → EvenCover C) :
+    RegularParacompact Z :=
+  p338_l32 fun C opened cover => (p336_l38 diagonal C).mpr (even C opened cover)
+abbrev CompatibleDiagonalUniformityAndEvenCoversGiveParacompactness := @p371_l62_corrected
+end UniformCovers
 
 private theorem shrinkInParacompact [RegularSpace X] [ParacompactSpace X]
     {F U : Set X} (closed : IsClosed F) (opened : IsOpen U) (inside : F ⊆ U) :
