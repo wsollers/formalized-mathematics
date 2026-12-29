@@ -3614,3 +3614,28 @@ so is this operator. Induction on the number of repeated slots
 and cancellation of the positive integer factor give zero on
 the prescribed tuple. For zero slots the sole tuple is itself
 a repeated input.
+
+PDF 112:8–15. Problem 2(b) omits the symmetry hypothesis from
+part (a). Even continuous coefficients need not be determined by
+their diagonal values. On the real plane the zero function admits
+an exact quadratic expansion with L₂ equal to the determinant,
+whose value on the two coordinate vectors is one. Its actual
+second differential is zero by §10.5 Problem 4.
+
+Supplied solution with symmetry restored. Use order n+1 to
+cover every positive order in Definition 1 of §10.5. The family
+of coefficients has a map on the empty tuple at order zero.
+Entries beyond the specified order are unused. The printed
+remainder is scalar multiplication of α(h) by ‖h‖ⁿ⁺¹, with
+the real scalar embedded in the field. The expansion holds
+near zero, and the limit of α uses nonzero increments.
+
+Subtract Theorem 1 of §10.6 and put h = tv for fixed v.
+By multilinearity the difference is a polynomial in t of order
+at most n+1 and is little-o of tⁿ⁺¹. Removing its highest term
+gives a polynomial little-o of tⁿ. Induction forces the lower
+coefficients to vanish. Divide by the last power for nonzero t
+and let t tend to zero. Thus every repeated value is determined.
+By Proposition 1 of §10.5 each differential is symmetric. Apply
+part (a) to its difference from the corresponding symmetric
+coefficient to recover all tuples.
