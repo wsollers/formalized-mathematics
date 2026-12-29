@@ -2276,6 +2276,11 @@ In `p114_l42` the real periodic input retains its continuity
 and period when embedded. Its Fourier coefficient is complex,
 and only f(x) needs the real inclusion in the displayed integral.
 The doubly infinite sums use symmetric truncations as on PDF 120.
+For PDF 115, lines 3–14, `continuousFourierSum` with the original
+cutoff N gives the displayed finite sum. The calculation works
+for every M ≥ N. The additional `HasSum` statement uses all
+finite subsets of ℤ. Every subset containing the original band
+gives exactly f, so the choice of summation order is immaterial.
 For a polynomial, all larger truncations agree exactly with the
 original function and its squared norm, respectively.
 

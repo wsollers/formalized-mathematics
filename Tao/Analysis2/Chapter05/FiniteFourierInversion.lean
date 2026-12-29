@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter05.FiniteFourierCoefficients
-import Tao.Analysis2.Chapter05.FourierCoefficients
+import Tao.Analysis2.Chapter05.PolynomialFourierSeries
 
 /-! Definition 5.3.7 and Remark 5.3.8 (PDF 114–115).
 Embed the real functions in the displayed definition into the complex
@@ -40,20 +40,19 @@ def fourierSum (N : ℕ) (f : ℝ → ℂ) := trigSum N (FourierTransform f)
 def coefficientEnergy (N : ℕ) (f : ℝ → ℂ) :=
   ∑ n ∈ frequencyBand N, ‖FourierTransform f n‖ ^ 2
 
-theorem p115_l03 {N M : ℕ} {c : ℤ → ℂ} (h : N ≤ M) (he : f = trigSum N c) :
-    fourierSum M f = f := by
-  have ht : FourierTransform f = truncated N c := by
-    subst f
-    exact funext (extendedTrigCoefficient N c)
-  rw [fourierSum,ht,padTrigSum h c,← he]
-
-abbrev FiniteFourierInversion := @p115_l03
+theorem extendedFourierSumExact {N M : ℕ} {c : ℤ → ℂ} (large : N ≤ M)
+    (expansion : f = trigSum N c) : fourierSum M f = f := by
+  subst f
+  have agreement : FourierTransform (trigSum N c) = ContinuousFourierTransform (trigSumFunction N c) :=
+    fourierTransformExtension (trigSumFunction N c)
+  rw [fourierSum, agreement]
+  exact (p115_l03 (f := trigSumFunction N c) rfl).1 M large
 
 theorem p115_l27 {N M : ℕ} {c : ℤ → ℂ} (h : N ≤ M) (he : f = trigSum N c) :
     coefficientEnergy M f = PeriodicNorm f ^ 2 := by
   have hs := extendedTrigNormSquared M (FourierTransform f)
   change PeriodicNorm (fourierSum M f) ^ 2 = coefficientEnergy M f at hs
-  rw [p115_l03 h he] at hs
+  rw [extendedFourierSumExact h he] at hs
   exact hs.symm
 
 abbrev FiniteFourierEnergy := @p115_l27
@@ -74,7 +73,7 @@ abbrev FiniteFourierSupport := @remark_5_3_8_support
 theorem remark_5_3_8 (hf : TrigPolynomial f) :
     ∃ N, ∀ M ≥ N, fourierSum M f = f ∧ coefficientEnergy M f = PeriodicNorm f ^ 2 := by
   obtain ⟨_,N,c,he⟩ := hf
-  exact ⟨N,fun _ h => ⟨p115_l03 h he,p115_l27 h he⟩⟩
+  exact ⟨N,fun _ h => ⟨extendedFourierSumExact h he,p115_l27 h he⟩⟩
 
 abbrev ExactFourierStabilization := @remark_5_3_8
 
