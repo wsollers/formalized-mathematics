@@ -13,22 +13,14 @@ variable {X ι : Type*} [TopologicalSpace X]
 
 theorem p370_l85 [Finite ι] (pieces : ι → Set X) (closed : ∀ i, IsClosed (pieces i))
     (cover : ⋃ i, pieces i = univ) (normal : ∀ i, NormalSpace (pieces i)) : NormalSpace X :=
-  normalSpaceOfFiniteClosedCover pieces closed (iUnion_eq_univ_iff.mp cover) normal
+  normalSpaceOfLocallyFiniteClosedCover pieces closed (iUnion_eq_univ_iff.mp cover)
+    (example_10_2_4_finite _) normal
 abbrev NormalityOfFiniteClosedCover := @p370_l85
 
 theorem p375_l43 [Finite ι] (pieces : ι → Set X) (closed : ∀ i, IsClosed (pieces i))
-    (cover : ⋃ i, pieces i = univ) (regular : ∀ i, RegularSpace (pieces i)) : RegularSpace X := by
-  haveI := regular
-  constructor
-  intro F x closedF outside
-  have apart : Disjoint ({x} : Set X) F := disjoint_singleton_left.mpr outside
-  have separated : SeparatedNhds {x} F := by
-    apply separatedNhdsOfFiniteClosedCover pieces closed (iUnion_eq_univ_iff.mp cover)
-    intro i
-    exact SeparatedNhds.of_isCompact_isClosed
-      ((finite_singleton x).preimage (Subtype.val_injective (p := (· ∈ pieces i))).injOn).isCompact
-      (closedF.preimage continuous_subtype_val) (apart.preimage _)
-  simpa only [nhdsSet_singleton] using separated.disjoint_nhdsSet.symm
+    (cover : ⋃ i, pieces i = univ) (regular : ∀ i, RegularSpace (pieces i)) : RegularSpace X :=
+  regularSpaceOfLocallyFiniteClosedCover pieces closed (iUnion_eq_univ_iff.mp cover)
+    (example_10_2_4_finite _) regular
 abbrev RegularityOfFiniteClosedCover := @p375_l43
 
 theorem p381_l53 :

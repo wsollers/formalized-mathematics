@@ -5,6 +5,7 @@ import Wilansky.TopologyForAnalysis.Chapter08.NaturalRemainder
 import Wilansky.TopologyForAnalysis.Chapter14.OpenClosures
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 import Mathlib.Analysis.Convex.TotallyBounded
+import Mathlib.Topology.Homeomorph.Lemmas
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
@@ -26,6 +27,24 @@ abbrev RegularParacompactTimesCompactHausdorff := @p371_l37
 theorem p371_l35 {M : Type*} [MetricSpace M] [CompactSpace Y] [T2Space Y] :
     RegularParacompact (M × Y) := p371_l37 p338_l24
 abbrev MetricTimesCompactHausdorffParacompact := @p371_l35
+
+theorem p371_l32 {ι : Type*} (spaces : ι → Type*) [∀ i, TopologicalSpace (spaces i)]
+    [metric : ∀ i, MetrizableSpace (spaces i)]
+    (few : {i | ¬ CompactSpace (spaces i)}.Countable) : RegularParacompact (∀ i, spaces i) := by
+  classical
+  let exceptional := fun i => ¬ CompactSpace (spaces i)
+  let split := Homeomorph.piEquivPiSubtypeProd exceptional spaces
+  haveI : Countable {i // exceptional i} := few.to_subtype
+  haveI : ∀ i : {i // exceptional i}, MetrizableSpace (spaces i.val) := fun i => metric i.val
+  haveI : ∀ i : {i // ¬ exceptional i}, CompactSpace (spaces i.val) :=
+    fun i => not_not.mp i.property
+  haveI : ∀ i : {i // ¬ exceptional i}, T2Space (spaces i.val) := fun i => inferInstance
+  letI := metrizableSpaceMetric (∀ i : {i // exceptional i}, spaces i.val)
+  have product := p371_l35 (M := ∀ i : {i // exceptional i}, spaces i.val)
+    (Y := ∀ i : {i // ¬ exceptional i}, spaces i.val)
+  haveI := product.1
+  exact ⟨split.isEmbedding.isInducing.regularSpace,split.paracompactSpace_iff.mpr product.2⟩
+abbrev MetrizableFactorsWithCountablyManyNoncompactParacompact := @p371_l32
 
 theorem p383_l20 [T2Space X] [CompactSpace Y] [T2Space Y]
     (paracompact : RegularParacompact X) : T4Space (X × Y) := by

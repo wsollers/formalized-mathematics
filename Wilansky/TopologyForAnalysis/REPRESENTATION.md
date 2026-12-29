@@ -700,6 +700,23 @@ aliases do not count as extra source items.
   includes the repeated entry on line 56. Without separability the
   discrete part of a one-point compactification can be uncountable.
   Without Hausdorff separation the cofinite naturals refute line 54.
+- Table 21 (PDF 369:18,22,37,42,45,47) uses arbitrary compatible metrics
+  on the closed pieces, with no agreement on overlaps. At each scale
+  the finite patterns of incident closed sets give a locally finite
+  open layer. For a perfect image the same argument uses the images of
+  small closed sets and a uniform tube about the compact fiber. In the
+  closed open case only isolated values may have noncompact fibers.
+  A Moore space is regular T₁ with a sequence of open covers whose
+  stars give a neighborhood base at every point; the covers need not
+  be nested. Local separability needs just one separable neighborhood
+  at each point.
+- In Table 23 (PDF 371:20,32,53,58) the Fσ pieces need not be locally
+  finite. Closed neighborhoods in the ambient space cut off later
+  refinements. In the product test the set of noncompact indices may
+  be empty. Perfectness in Problem 7.1.209 requires continuity,
+  closedness and compact fibers, not regularity of the domain. The
+  refinement property pulls back, but regularity in Problem 10.2.122
+  does not. The regular-domain correction is separate from the claim.
 - Table 24 (p. 352, PDF 372:76) uses `W × ℝ` in `p372_l76`: the first
   projection has a continuous section at zero, and the second maps
   onto the line. In Table 28 (p. 356, PDF 376:62), `p376_l62` allows

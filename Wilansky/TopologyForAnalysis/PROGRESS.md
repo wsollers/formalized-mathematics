@@ -85,12 +85,12 @@ part of the [default build](../../BUILD.md).
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
 | Tables 1–11, PDF 353–361 | 118 | 5 | 61 | 184 |
-| Tables 12–21, PDF 362–369 | 114 | 9 | 46 | 169 |
-| Tables 22–30, PDF 370–378 | 84 | 12 | 64 | 160 |
+| Tables 12–21, PDF 362–369 | 120 | 9 | 40 | 169 |
+| Tables 22–30, PDF 370–378 | 89 | 12 | 61 | 162 |
 | Tables 31–42, PDF 379–385 | 119 | 13 | 25 | 157 |
 | Notes 1–43, PDF 386–388 | 45 | 1 | 11 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 480 | 40 | 207 | 727 |
-| Cumulative | 4740 | 427 | 345 | 5512 |
+| Appendix, PDF 349–388, printed 329–368 | 491 | 40 | 198 | 729 |
+| Cumulative | 4751 | 427 | 336 | 5514 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 46 modules. The introduction, rotated
+The Appendix has 47 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -554,8 +554,21 @@ that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 21 separate refutations and 12 corrections, give 727 records.
+plus 22 separate refutations and 13 corrections, give 729 records.
 Introductory illustrations reuse the corresponding entries.
+
+[Metric covers](Appendix/MetricCovers.lean) supplies the Table 21
+proofs for perfect images and continuous closed open images (`p369_l22`,
+`p369_l18`). The [closed-cover argument](Chapter10/ClosedUnions.lean)
+of Problem 10.3.202 now works for locally finite covers (`p369_l37`).
+This gives the local metrization test (`p369_l42`) and its open-image
+application (`p369_l47`). Refining a development instead gives the Moore
+space result (`p369_l45`). For Table 23, the same module proves the
+Fσ and locally finite closed-cover results (`p371_l20`, `p371_l53`).
+[Compact factors](Appendix/CompactFactors.lean) splits the product in
+`p371_l32` into its metrizable and compact parts. The perfect-preimage
+claim `p371_l58` remains open: the excluded-point pair refutes the
+unrestricted statement, and a separate proof assumes a regular domain.
 
 [Separation tests](Appendix/SeparationTests.lean) extracts the normality
 argument from Problem 10.3.202 for Table 22 (`p370_l85`) and applies
@@ -720,7 +733,8 @@ source, four countable compactness tests, two compact-coherence tests,
 two implications from closed-compact cobases, local connectedness of an
 open union, regularity under a possibly trivial simple extension and
 the two vector-space claims above, as well as the quotient presentation,
-the compact-frontier implication and the finite-dimensional reading of FD.
+the compact-frontier implication, the perfect-preimage implication
+and the finite-dimensional reading of FD.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
@@ -733,10 +747,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,512 distinct records,
+The [inventory](coverage/manifest.json) contains 5,514 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 345 open records, 138 from the chapters and 207 from the Appendix.
+all 336 open records, 138 from the chapters and 198 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
