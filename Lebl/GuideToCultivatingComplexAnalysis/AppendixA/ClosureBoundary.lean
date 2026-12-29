@@ -342,4 +342,27 @@ theorem corollary_A_2_27 (S : Set X) : frontier S = closure S ∩ closure Sᶜ :
     exact ⟨meetsSet r positive, meetsComplement r positive⟩
 abbrev FrontierIntersection := @corollary_A_2_27 -- 244:49-49
 
+/-- Exercise A.2.14(a), supplied proof. Every boundary point
+lies in the closure. Conversely, each point of the closure is
+either an interior point or a boundary point. -/
+theorem exercise_A_2_14_a {S : Set X} : IsClosed S ↔ frontier S ⊆ S := by
+  obtain ⟨closedClosure, contains, fixed⟩ := ClosureProperties S
+  obtain ⟨inside, boundary⟩ := InteriorAndFrontier S
+  rw [boundary]
+  constructor
+  · intro closed
+    rw [fixed closed]
+    exact fun _ member => member.1
+  · intro containsBoundary
+    have same : closure S = S := by
+      apply Set.Subset.antisymm _ contains
+      intro x member
+      by_cases interiorPoint : x ∈ interior S
+      · rw [inside] at interiorPoint
+        exact interiorPoint.1
+      exact containsBoundary ⟨member, interiorPoint⟩
+    rw [same] at closedClosure
+    exact closedClosure
+abbrev BoundaryInsideClosedSet := @exercise_A_2_14_a -- 245:11-12
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
