@@ -387,6 +387,13 @@ import Zorich.MathematicalAnalysis2.Chapter10.AxisContact
 import Zorich.MathematicalAnalysis2.Chapter10.CatenaryMeridian
 import Zorich.MathematicalAnalysis2.Chapter10.RevolutionElement
 import Zorich.MathematicalAnalysis2.Chapter10.MinimumAreaMeridian
+import Zorich.MathematicalAnalysis2.Chapter10.MovingDescentTime
+import Zorich.MathematicalAnalysis2.Chapter10.MovingTrackTranslation
+import Zorich.MathematicalAnalysis2.Chapter10.MovingDescentVariation
+import Zorich.MathematicalAnalysis2.Chapter10.MovingDescentEquation
+import Zorich.MathematicalAnalysis2.Chapter10.MovingDescentMinimum
+import Zorich.MathematicalAnalysis2.Chapter10.MovingCycloid
+import Zorich.MathematicalAnalysis2.Chapter10.MovingBrachistochrone
 import Zorich.MathematicalAnalysis2.Chapter10.CycloidGraphRestriction
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas

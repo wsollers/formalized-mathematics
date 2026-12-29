@@ -39,7 +39,7 @@ theorem formula_10_85 (gravity : 0 < g) (down : 0 < x₁) (f : differentiableCur
 
 -- PDF 109:45–49. Along the graph dy/dt = f′(x) dx/dt.
 -- Applying the arc element to the velocity gives ds/dt.
-private theorem speedAlongGraph (motion : FrictionlessMotion g T x y vx vy)
+theorem speedAlongGraph (motion : FrictionlessMotion g T x y vx vy)
     (graph : EqOn y (curveIntegrand f.val.1 ∘ x) (Icc 0 T))
     (forward : StrictMonoOn x (Icc 0 T)) {t : ℝ}
     (interior : t ∈ Ioo 0 T) (depth : x t ∈ Ioo 0 x₁) :

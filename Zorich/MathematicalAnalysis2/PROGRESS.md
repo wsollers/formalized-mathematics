@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-and §10.6.4 through Problem 5(a) (printed pp. 1–95, PDF 18:1–112:46).
-The next passage begins at PDF 112:47.
+and §10.6.4 through Problem 5(b) (printed pp. 1–95, PDF 18:1–112:49).
+The next passage begins at PDF 112:50.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -55,8 +55,8 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
-| §10.6.4 Through Problem 5(a) | 111–112 | 14 | 0 | 2 | 16 |
-| Cumulative | 18–112 | 930 | 25 | 54 | 1009 |
+| §10.6.4 Through Problem 5(b) | 111–112 | 15 | 0 | 2 | 17 |
+| Cumulative | 18–112 | 931 | 25 | 54 | 1010 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1436,6 +1436,12 @@ meridian's catenary equation and both endpoint conditions in
 `CatenaryMeridian.lean`. The global comparison in
 `MinimumAreaMeridian.lean` selects the minimizing branch or
 rules out attainment. It includes profiles touching the axis.
+
+§10.6.4 Problem 5(b) (`exercise_10_6_5_b`) treats nonzero
+initial speed in `MovingBrachistochrone.lean`. The time elements
+agree after a vertical translation even for parametrized tracks
+whose depth turns around. In the graph class the modified
+first integral characterizes the strict minimum.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

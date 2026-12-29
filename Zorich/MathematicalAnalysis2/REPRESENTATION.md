@@ -3737,3 +3737,34 @@ use s > |f′|. The two parts together give area strictly greater
 than π(A²+B²). Positive interpolants approach or improve upon
 this bound, since E(T) ≤ (A²+B²)/2 + (D²+A²+B²)/(2T). Hence
 even permitting contact with the axis leaves the answer unchanged.
+
+PDF 112:47–49. Supplied solution of §10.6.4 Problem 5(b).
+As in Example 3, x increases downward. Let u > 0 be the
+magnitude of the initial velocity along the frictionless pipe.
+The normal reaction does no work. The energy balance used
+for (10.83) gives speed √(u²+2gx), so the level of zero speed
+is h = u²/(2g) above the starting point. In `MovingTrackTranslation.lean`
+the change X = x+h preserves the arc element and converts the
+time density to ds/√(2gX) on the translated track. This compares
+any family of parametrized tracks with finite time. The translated
+starting point lies at X = h. The result does not adjoin an arc
+from rest to the given path.
+
+For increasing depth, `MovingDescentTime.lean` checks (10.85)
+with this speed against the elapsed time of the motion. Repeat
+the factorization of part (a) with continuous weight 1/√(u²+2gx).
+By the centered tests of Problem 3(b) the weighted slope
+f′/√((1+f′²)(u²+2gx)) is constant. Its derivative vanishes
+even at release. Hence sin φ = c√(x+h) with c nonzero for
+distinct horizontal coordinates. The initial slope cannot be
+zero, whereas (10.86) forces zero initial slope from rest.
+
+Use the same signed tangent angle and corrected primitive as
+in (10.89)–(10.91). For t = 2φ and R = 1/(2c²), the coordinates
+are x = R(1−cos t)−h and y = R(t−sin t)+d. Subtract the initial
+value of the primitive to determine d, since t starts away
+from zero. In the C¹ graph class of Example 3 these stationary
+profiles are strict global minima. The tangent-line inequality
+for √(1+f′²) is strict wherever a competitor changes slope,
+and the linear term integrates to zero by the fixed endpoints.
+No graph existence claim for arbitrary endpoint data is needed.
