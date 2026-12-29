@@ -3581,3 +3581,23 @@ interleaves the right side of the displayed bound with Problem
 polynomial of Theorem 1 at zero and h. At zero every term of
 positive degree vanishes, so g(0) = 0. At the other endpoint
 g(1) is exactly the remainder on the left of the display.
+
+PDF 111:53–55, 59. Supplied answer to §10.6.4 Problem 1(d).
+At every point of U the existence of the differential of order n+1
+already gives continuity of the differential of order n, by the
+definition of iterated differentials and the continuity of a
+differentiable mapping. Put M = 0 in part (c) to get equality
+on segments in U.
+
+A connected component of U is open since every point lies in
+a ball contained in U and such a ball is connected. To reach
+all points on a component, use induction on n. At order zero
+apply §10.4 Problem 4(b). For the next order the induction
+hypothesis gives the exact Taylor polynomial for f′. By the
+differentiation step of §10.6 Theorem 1, the difference between
+f(x+v) and its Taylor polynomial has zero differential on the
+component translated by −x. It is constant there and vanishes
+at v = 0. This proves polynomiality of degree at most n on
+each component, allowing different coefficients on disjoint
+components. For instance a function may be constant with
+different values on two disjoint open intervals.
