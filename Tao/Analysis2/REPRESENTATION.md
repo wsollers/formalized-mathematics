@@ -2227,8 +2227,14 @@ The membership assertion on PDF 113 means period one and
 continuity on ℝ, as in §5.1. Period one need not be the least
 period, so this also includes the constant character at n = 0.
 
-Use an integer index and a natural cutoff for the finite symmetric
-band. Extend coefficients by zero for addition. For multiplication
+Definition 5.3.2 uses integer frequencies and a natural cutoff.
+In `trigPolynomialFiniteExpansion`, the cutoff is equivalently
+a nonnegative integer N and the coefficients are defined only
+on the integers from −N to N. Restriction and extension by zero
+preserve the sum at every point. The reverse implication also
+checks continuity and period one by finite addition and scaling.
+
+Extend coefficients by zero for addition. For multiplication
 expand the two sums and add character frequencies in each product.
 Conjugation subtracts frequencies in the inner product. The integral
 of each nonconstant character vanishes by the exponential primitive.

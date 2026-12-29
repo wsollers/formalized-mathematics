@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.Characters
+import Tao.Analysis2.Chapter05.PeriodicNormLaws
 
 /-! Lemma 5.3.5 and Exercise 5.3.2 (PDF 114–115).
 Products against conjugates subtract frequencies. Evaluate the

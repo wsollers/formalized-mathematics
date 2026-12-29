@@ -1,6 +1,5 @@
 import Tao.Analysis2.Chapter05.CharacterFrequency
 import Tao.Analysis2.Chapter05.MeanSquareExamples
-import Tao.Analysis2.Chapter05.PeriodicNormLaws
 import Mathlib.Data.Int.Interval
 
 /-! Definitions 5.3.1 and 5.3.2 (PDF 113). Index the symmetric
@@ -70,6 +69,30 @@ theorem trigSumAt (N : ℕ) (c : ℤ → ℂ) (x : ℝ) :
     trigSum N c x = ∑ n ∈ frequencyBand N, c n * character n x := by
   rw [trigSum,Finset.sum_apply]
   rfl
+
+/-- Definition 5.3.2, PDF 113. The printed list has coefficients only
+at the integers from −N to N. Restrict to this interval in one direction
+and extend by zero in the other. -/
+theorem trigPolynomialFiniteExpansion (f : ℝ → ℂ) :
+    TrigPolynomial f ↔ ∃ N : ℤ, 0 ≤ N ∧
+      ∃ c : ↥(Finset.Icc (-N) N) → ℂ, ∀ x : ℝ,
+        f x = ∑ n ∈ (Finset.Icc (-N) N).attach, c n * character n.val x := by
+  constructor
+  · rintro ⟨_, cutoff, coefficients, rfl⟩
+    refine ⟨cutoff, Int.natCast_nonneg _, fun n => coefficients n.val, fun x => ?_⟩
+    rw [trigSumAt]
+    exact (Finset.sum_attach (frequencyBand cutoff)
+      (fun n => coefficients n * character n x)).symm
+  · rintro ⟨N, nonnegative, coefficients, expansion⟩
+    let extended (n : ℤ) := if inside : n ∈ Finset.Icc (-N) N then coefficients ⟨n, inside⟩ else 0
+    have same : f = trigSum N.toNat extended := by
+      funext x
+      rw [expansion, trigSumAt, frequencyBand, Int.toNat_of_nonneg nonnegative,
+        ← Finset.sum_attach (Finset.Icc (-N) N) (fun n => extended n * character n x)]
+      apply Finset.sum_congr rfl
+      intro n _
+      simp only [extended, dif_pos n.property]
+    exact same.symm ▸ trigSumPolynomial N.toNat extended
 
 end
 
