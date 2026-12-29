@@ -37,9 +37,6 @@ theorem p244_l11 (A : Set X) : interior A = (closure Aᶜ)ᶜ :=
   interior_eq_compl_closure_compl
 abbrev InaccessibleFromOutside := @p244_l11 -- 244:11-13
 
-abbrev exercise_A_2_15_a := @exercise_7_2_8_a
-abbrev InteriorFixedPoints := @exercise_A_2_15_a -- 245:14-15
-
 abbrev exercise_A_2_15_b := @exercise_7_2_8_b
 abbrev InteriorMaximality := @exercise_A_2_15_b -- 245:16-16
 

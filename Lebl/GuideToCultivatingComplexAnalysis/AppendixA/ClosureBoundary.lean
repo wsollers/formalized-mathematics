@@ -385,4 +385,21 @@ theorem exercise_A_2_14_b {S : Set X} : IsOpen S ↔ frontier S ∩ S = ∅ := b
     exact both
 abbrev BoundaryOutsideOpenSet := @exercise_A_2_14_b -- 245:13-13
 
+/-- Exercise A.2.15(a), supplied proof. Each point of an open
+set has a ball inside the set, and every interior is open. -/
+theorem exercise_A_2_15_a {S : Set X} : IsOpen S ↔ interior S = S := by
+  constructor
+  · intro openSet
+    rw [(InteriorAndFrontier S).1]
+    ext x
+    constructor
+    · exact fun member => member.1
+    · intro member
+      exact ⟨member, (OpenAndClosedCriteria S).1.mp openSet x member⟩
+  · intro same
+    have openInterior := (InteriorOpenBoundaryClosed S).1
+    rw [same] at openInterior
+    exact openInterior
+abbrev InteriorFixedPoints := @exercise_A_2_15_a -- 245:14-15
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
