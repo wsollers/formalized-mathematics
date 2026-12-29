@@ -1,3 +1,4 @@
+import Wilansky.TopologyForAnalysis.Appendix.CompactTests
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
 import Wilansky.TopologyForAnalysis.Chapter05.CompactExamples
@@ -160,6 +161,29 @@ private theorem compactOfExcludedPoint {t : TopologicalSpace X} {x : X}
   obtain ⟨i,hit⟩ := mem_iUnion.mp (cover (mem_univ x))
   have full : U i = univ := coarser _ (opened i) hit
   exact ⟨{i},fun y _ => mem_iUnion₂.mpr ⟨i,Finset.mem_singleton_self i,by rw [full]; trivial⟩⟩
+
+universe u
+
+open Chapter08 in
+theorem p386_l38_counterexample :
+    ∃ (Y : Type) (_ : TopologicalSpace Y), CompactlyCoherentSpace Y ∧
+      ¬ ∃ (A : Type u) (_ : TopologicalSpace A), LocallyCompactSpace A ∧ T2Space A ∧
+        ∃ q : A → Y, IsQuotientMap q := by
+  letI := Chapter02.CocountableTopology ℝ
+  letI := excludedExtension ℝ
+  haveI : CompactSpace (Option ℝ) := compactOfExcludedPoint (x := none)
+    (fun _ opened hit => problem_8_1_1_hint opened hit)
+  refine ⟨Option ℝ,inferInstance,problem_8_1_118_a,?_⟩
+  rintro ⟨A,top,locally,separated,q,quotient⟩
+  -- The original cocountable line is open, but it fails the compact test.
+  have opened : IsOpen (range (some : ℝ → Option ℝ)) := by
+    have full : (some : ℝ → Option ℝ) ⁻¹' range some = univ :=
+      eq_univ_of_forall fun x => mem_range_self x
+    exact ⟨by rw [full]; exact isOpen_univ,fun _ => full⟩
+  haveI := (p386_l40 quotient (Or.inl opened)).2.2
+  let back := (problem_8_1_1 (X := ℝ)).1.toHomeomorph.symm
+  exact problem_8_1_115_b (p365_l29 (theorem_6_5_1 back.continuous back.isOpenMap back.surjective))
+abbrev CompactExcludedExtensionHasNoLocallyCompactHausdorffPresentation := @p386_l38_counterexample
 
 private theorem oneGenerator {S : Set X} {x : X} (miss : x ∉ S) :
     ExcludedPointTopology x ≤ generateFrom {S} := by

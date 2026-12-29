@@ -382,6 +382,7 @@ import Wilansky.TopologyForAnalysis.Chapter14.UniversalProducts
 import Wilansky.TopologyForAnalysis.Chapter14.ZeroSetSeparation
 import Wilansky.TopologyForAnalysis.Appendix.BaireProducts
 import Wilansky.TopologyForAnalysis.Appendix.CategoryTests
+import Wilansky.TopologyForAnalysis.Appendix.ClopenExtensions
 import Wilansky.TopologyForAnalysis.Appendix.ClopenNeighborhoods
 import Wilansky.TopologyForAnalysis.Appendix.ClosedCompactCobases
 import Wilansky.TopologyForAnalysis.Appendix.ClosedSplits

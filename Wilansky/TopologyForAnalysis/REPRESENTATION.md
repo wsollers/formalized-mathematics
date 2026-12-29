@@ -634,6 +634,28 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Table 16 (printed p. 345, PDF 365:8,35) uses the Gδ embedding of
+  Problem 8.4.105 for Čech completeness and the compact-subspace test
+  of Problem 8.1.115 for k-spaces. The sequence in `p365_l08` need not
+  converge to the chosen closure point. Compactness supplies a cluster
+  point in the intersection of the closed neighborhoods.
+- Note 14 (p. 366, PDF 386:38–42) separates existence of a quotient
+  presentation (`p386_l38`) from restriction of a given presentation
+  (`p386_l40`). The former requires a correction: the disjoint union
+  of compact subspaces works for Hausdorff spaces passing the compact
+  test. In the counterexample only the whole space is open around the
+  extra point, yet the open complement fails that test.
+- Table 40 (p. 364, PDF 384:41,44) uses `StronglyZeroDimensional` for
+  clopen separation of completely separated pairs, not merely a clopen
+  base. The clopen set extends by its characteristic map to `Fin 2`.
+  In Table 42 (p. 365, PDF 385:59) the intermediate subspace is the
+  original copy together with the particular point under consideration.
+  The clopen bases on different enlargements need not agree.
+- Table 42 (p. 365, PDF 385:61) prints **FD**. The key (p. 331, PDF
+  351) distinguishes finite dimensional from finite. The counterexample
+  tests dimension of the real linear span of the range. The separate
+  correction asks for finite image and uses the uniform metric on
+  `C(X,ℝ)` for compact Hausdorff `X`. Neither resolves the ambiguity.
 - Note 33 (printed p. 367, PDF 387:59–62) allows a sequence anywhere
   in the punctured compactification. For `p387_l59` the intermediate
   space is the range of the map from `X ⊕ ℕ` listing the original copy

@@ -85,12 +85,12 @@ part of the [default build](../../BUILD.md).
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
 | Tables 1–11, PDF 353–361 | 118 | 5 | 61 | 184 |
-| Tables 12–21, PDF 362–369 | 112 | 9 | 48 | 169 |
+| Tables 12–21, PDF 362–369 | 114 | 9 | 46 | 169 |
 | Tables 22–30, PDF 370–378 | 81 | 12 | 67 | 160 |
-| Tables 31–42, PDF 379–385 | 108 | 13 | 33 | 154 |
-| Notes 1–43, PDF 386–388 | 42 | 1 | 12 | 55 |
-| Appendix, PDF 349–388, printed 329–368 | 461 | 40 | 221 | 722 |
-| Cumulative | 4721 | 427 | 359 | 5507 |
+| Tables 31–42, PDF 379–385 | 113 | 13 | 30 | 156 |
+| Notes 1–43, PDF 386–388 | 45 | 1 | 11 | 57 |
+| Appendix, PDF 349–388, printed 329–368 | 471 | 40 | 215 | 726 |
+| Cumulative | 4731 | 427 | 353 | 5511 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 44 modules. The introduction, rotated
+The Appendix has 45 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -554,8 +554,28 @@ that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 18 separate refutations and ten corrections, give 722 records.
+plus 20 separate refutations and 12 corrections, give 726 records.
 Introductory illustrations reuse the corresponding entries.
+
+[Compact tests](Appendix/CompactTests.lean) supplies two Table 16 proofs.
+For Čech completeness (`p365_l08`), shrinking the Gδ presentation
+traps the cluster points of a sequence in a compact subset of the
+original space. For the product with a locally compact Hausdorff factor
+(`p365_l35`), projection along a compact neighborhood gives the open
+rectangle. Note 14's restriction argument (`p386_l40`) works for any
+given locally compact Hausdorff presentation. The disjoint union of
+compact subspaces gives one for Hausdorff k-spaces, but the
+[excluded-point extension](Appendix/SimpleExtensions.lean) of the
+cocountable line refutes the unrestricted `p386_l38`.
+
+[Clopen extensions](Appendix/ClopenExtensions.lean) supplies the Table 40
+proofs for strong zero-dimensionality (`p384_l41`) and for separable
+metrizable spaces with a clopen base (`p384_l44`). The latter uses
+the general retraction construction from Problem 4.2.207. The one-point
+test in Table 42 (`p385_l59`) extends each chosen clopen neighborhood
+separately, completing Note 27's argument. The finite-valued approximation
+proof and the interval counterexample are separate from the ambiguous
+FD assertion (`p385_l61`).
 
 [Countable bases](Appendix/CountableBases.lean) supplies the Table 21
 proofs for a countable cover by second countable subspaces (`p369_l35`)
@@ -685,11 +705,12 @@ point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
 two implications from closed-compact cobases, local connectedness of an
 open union, regularity under a possibly trivial simple extension and
-the two vector-space claims above.
+the two vector-space claims above, as well as the quotient presentation
+and the finite-dimensional reading of FD.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
-and Stone–Čech remainders. The 12 independent note gaps are in Notes
+and Stone–Čech remainders. The 11 independent note gaps are in Notes
 4, 8, 13, 14, 18, 32, 36 and 41. The last of these is the direction
 from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 
@@ -698,10 +719,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,507 distinct records,
+The [inventory](coverage/manifest.json) contains 5,511 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 359 open records, 138 from the chapters and 221 from the Appendix.
+all 353 open records, 138 from the chapters and 215 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
