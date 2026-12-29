@@ -3832,3 +3832,13 @@ ends. At the prescribed endpoint that value is 2r. Substitution
 in D = 0 gives y = r(2θ−sin 2θ). Hence t = 2θ gives (10.92)
 throughout, with a continuous nondecreasing parameter covering
 [0,T]. This argument uses no hypothesis on the sign of x′.
+
+PDF 113:6–9. Supplied solution of §10.6.4 Problem 5(e).
+Choose the endpoint (2,3π) used to illustrate the scale
+ambiguity of Example 3. The larger scale in `p111_l26` places
+the endpoint at π < T < 2π. Part (d) both proves minimality
+of this first arch and fixes its image for every minimizing
+track. The parameters π − u and π + u for sufficiently small
+positive u then give the same x but different y, by the
+graph restriction proved for `p111_l27`. Thus no function
+of depth represents the minimizing curve.
