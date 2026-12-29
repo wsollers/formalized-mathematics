@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 119 | 168 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 120 | 167 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1858 | 419 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1859 | 418 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1012,6 +1012,11 @@ the complement of the closed superset. At zero, choose a point
 strictly between zero and `min(r,1)`. At one, choose a point
 strictly between `max(0,1−r)` and one. Each choice gives a
 contradiction. Intersecting the closed supersets gives `[0,1]`.
+
+Example A.2.20 works in the positive ray. The complement of
+`(0,1]` is relatively open by Proposition A.2.10. A relative
+ball about one still meets `(0,1)`, so every closed superset
+contains one. Their intersection is exactly `(0,1]`.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

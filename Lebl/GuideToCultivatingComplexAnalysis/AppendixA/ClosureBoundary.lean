@@ -98,4 +98,48 @@ theorem example_A_2_19 :
     exact contains ⟨above, below⟩
 abbrev CloseOpenUnitInterval := @example_A_2_19 -- 243:29-30
 
+/-- Example A.2.20. In the positive ray the complement of (0,1]
+is the trace of the open ray (1,∞). A relative ball at one
+still meets (0,1), so no closed superset can omit one. -/
+theorem example_A_2_20 :
+    closure (Subtype.val ⁻¹' Set.Ioo 0 1 : Set (Set.Ioi (0 : ℝ))) =
+      Subtype.val ⁻¹' Set.Ioc 0 1 := by
+  let ray := Set.Ioi (0 : ℝ)
+  let interval := (Subtype.val : ray → ℝ) ⁻¹' Set.Ioo 0 1
+  let candidate := (Subtype.val : ray → ℝ) ⁻¹' Set.Ioc 0 1
+  have closed : IsClosed candidate := by
+    apply (OpenAndClosedCriteria _).2.mpr
+    apply (RelativeOpenness ray _).mpr
+    refine ⟨Set.Ioi 1, (RealIntervalsAndRays (one_lt_two : (1 : ℝ) < 2)).2.1, ?_⟩
+    ext x
+    change 1 < x.val ↔ ¬ (0 < x.val ∧ x.val ≤ 1)
+    have positive : 0 < x.val := x.property
+    rw [and_iff_right positive, not_le]
+  let endpoint : ray := ⟨1, (zero_lt_one : (0 : ℝ) < 1)⟩
+  have forced (T : Set ray) (closedT : IsClosed T) (contains : interval ⊆ T) :
+      endpoint ∈ T := by
+    by_contra missing
+    have outside := (OpenAndClosedCriteria T).2.mp closedT
+    obtain ⟨r, positive, disjoint⟩ := (OpenAndClosedCriteria Tᶜ).1.mp outside endpoint missing
+    obtain ⟨t, above, below⟩ := exists_between (max_lt zero_lt_one (sub_lt_self 1 positive))
+    let point : ray := ⟨t, (max_lt_iff.mp above).1⟩
+    have near : point ∈ Metric.ball endpoint r := by
+      rw [Metric.mem_ball, Subtype.dist_eq]
+      change dist t (1 : ℝ) < r
+      rw [← Metric.mem_ball, (SymmetricIntervals 1 r).1]
+      exact ⟨(max_lt_iff.mp above).2, below.trans (lt_add_of_pos_right _ positive)⟩
+    exact disjoint near (contains ⟨point.property, below⟩)
+  rw [CloseByIntersection]
+  apply Set.Subset.antisymm
+  · intro x member
+    exact Set.mem_sInter.mp member candidate ⟨closed, fun _ h => ⟨h.1, h.2.le⟩⟩
+  · rintro x ⟨positive, upper⟩
+    apply Set.mem_sInter.mpr
+    rintro T ⟨closedT, contains⟩
+    rcases upper.eq_or_lt with equal | below
+    · have same : x = endpoint := Subtype.ext equal
+      exact same.symm ▸ forced T closedT contains
+    exact contains ⟨positive, below⟩
+abbrev CloseInsidePositiveRay := @example_A_2_20 -- 243:31-34
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

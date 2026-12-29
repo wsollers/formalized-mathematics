@@ -20,9 +20,6 @@ abbrev RealIntervalPaths := @p241_l10 -- 241:9-10
 theorem p243_l22 (A : Set X) : Dense A ↔ closure A = univ := dense_iff_closure_eq
 abbrev DensityByClosure := @p243_l22 -- 243:22-22
 
-abbrev example_A_2_20 := @example_7_2_21
-abbrev CloseInsidePositiveRay := @example_A_2_20 -- 243:31-34
-
 theorem p243_l33 :
     IsClosed (Subtype.val ⁻¹' Ioc 0 1 : Set (Ioi (0 : ℝ))) ∧
     ∀ E : Set (Ioi (0 : ℝ)), IsClosed E → Subtype.val ⁻¹' Ioo 0 1 ⊆ E →
