@@ -402,4 +402,14 @@ theorem exercise_A_2_15_a {S : Set X} : IsOpen S ↔ interior S = S := by
     exact openInterior
 abbrev InteriorFixedPoints := @exercise_A_2_15_a -- 245:14-15
 
+/-- Exercise A.2.15(b), supplied proof. The same ball that
+witnesses openness at a point of T lies in S as well. -/
+theorem exercise_A_2_15_b {S T : Set X} (openT : IsOpen T) (included : T ⊆ S) :
+    T ⊆ interior S := by
+  intro x member
+  obtain ⟨r, positive, ball⟩ := (OpenAndClosedCriteria T).1.mp openT x member
+  rw [(InteriorAndFrontier S).1]
+  exact ⟨included member, r, positive, ball.trans included⟩
+abbrev InteriorMaximality := @exercise_A_2_15_b -- 245:16-16
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
