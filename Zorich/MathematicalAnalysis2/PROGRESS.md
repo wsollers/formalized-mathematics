@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-and §10.6.4 through Problem 5(b) (printed pp. 1–95, PDF 18:1–112:49).
-The next passage begins at PDF 112:50.
+and §10.6.4 through Problem 5(c) (printed pp. 1–95, PDF 18:1–112:52).
+The next passage begins at PDF 112:53.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -55,8 +55,8 @@ Unreviewed material is outside the current counts.
 | §10.6.1 Taylor’s formula for mappings | 103–104 | 1 | 1 | 0 | 2 |
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
-| §10.6.4 Through Problem 5(b) | 111–112 | 15 | 0 | 2 | 17 |
-| Cumulative | 18–112 | 931 | 25 | 54 | 1010 |
+| §10.6.4 Through Problem 5(c) | 111–112 | 16 | 0 | 2 | 18 |
+| Cumulative | 18–112 | 932 | 25 | 54 | 1011 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1442,6 +1442,11 @@ initial speed in `MovingBrachistochrone.lean`. The time elements
 agree after a vertical translation even for parametrized tracks
 whose depth turns around. In the graph class the modified
 first integral characterizes the strict minimum.
+
+§10.6.4 Problem 5(c) (`exercise_10_6_5_c`) proves minimality
+of every initial arc in `InitialBrachistochroneArc.lean`.
+The proof compares travel times under replacement of a
+parametrized arc and treats the C¹ graph class separately.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

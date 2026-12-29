@@ -3768,3 +3768,33 @@ profiles are strict global minima. The tangent-line inequality
 for √(1+f′²) is strict wherever a competitor changes slope,
 and the linear term integrates to zero by the fixed endpoints.
 No graph existence claim for arbitrary endpoint data is needed.
+
+PDF 112:50–52. Supplied solution of §10.6.4 Problem 5(c).
+Keep the original release level in the speed law (10.83).
+On a parametrized track the time density is the length of
+the derivative vector divided by √(2gx). Allow continuous
+tracks with finite time and nonnegative depth, C¹ and at
+positive depth except at finitely many parameter values.
+The exceptional set accommodates isolated instants at the
+release level and corners. The graph representation gives
+precisely (10.85), as checked in `GraphAsDescentTrack.lean`.
+
+Split at any occurrence of P. An increasing affine parameter
+change puts a competing arc on the initial parameter interval
+without changing travel time. Join it at P to the original
+final arc. Continuity at P is preserved, and adding the join
+to the exceptional set preserves piecewise regularity. The
+density is unchanged off the join on each corresponding arc.
+Both total times therefore include the very same final time,
+which cancels. At the initial parameter itself the elapsed
+time is zero and every competitor has nonnegative time.
+
+The C¹ graph problem of Example 3 needs a separate check,
+since matching positions at P does not match slopes.
+`InitialDescentGraph.lean` restricts the function and its
+derivative together. The weighted velocity partial from part
+(a) stays constant for positive depth. Multiply the tangent-line
+inequality for graph speed used in part (b) by the weight
+1/√x. The linear term integrates to zero since both graphs have
+the same horizontal displacement. This proves the minimum on
+each initial graph without a corner or a prescribed final slope.

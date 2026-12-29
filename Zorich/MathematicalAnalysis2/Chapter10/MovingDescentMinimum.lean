@@ -24,7 +24,7 @@ theorem graphSpeedStrictSupport {p q : ℝ} (different : p ≠ q) :
   nlinarith
 
 -- Each admissible slope integrates to the same displacement.
-private theorem horizontalDisplacement (ordered : 0 < b)
+theorem horizontalDisplacement (ordered : 0 < b)
     (fixed : f ∈ fixedEndpointCurves ordered.le A B) :
     (∫ x in (0 : ℝ)..b, curveIntegrand f.val.2 x) = B - A := by
   have slope (x : ℝ) (member : x ∈ Ioo 0 b) :
