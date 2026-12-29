@@ -4009,3 +4009,14 @@ the identity negates the little-o remainder of (10.31).
 The resulting derivative I − A⁻¹ F′ᵧ(x,y) equals
 A⁻¹(A − F′ᵧ(x,y)) by the left inverse identity. The
 uniform norm and distance estimates are separate steps.
+
+PDF 115:15–24. The scan has ≤ in the composition estimate
+and < before 1/2. The restriction argument of (10.54) on
+the binary product gives ‖Aᵧ − Bᵧ‖ ≤ ‖A − B‖ by testing
+on (0,k). Hypothesis 3 therefore gives continuity of the
+second partial derivative at the center. Multiply the norm
+of its difference from the center value by the finite norm
+of the fixed inverse. The resulting scalar function vanishes
+at the origin. Choose γ below both original radii and inside
+the neighborhood where the product is less than 1/2. Apply
+the norm estimate of §10.2 to the composition in (10.95).

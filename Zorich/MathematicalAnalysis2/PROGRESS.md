@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through (10.95) (printed pp. 1–98, PDF 18:1–115:14).
-The next passage begins at PDF 115:15.
+§10.6.4, and §10.7 through (10.96) (printed pp. 1–98, PDF 18:1–115:24).
+The next passage begins at PDF 115:25.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through (10.95) | 113–115 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–115 | 943 | 25 | 54 | 1022 |
+| §10.7 Through (10.96) | 113–115 | 5 | 0 | 0 | 5 |
+| Cumulative | 18–115 | 944 | 25 | 54 | 1023 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1511,6 +1511,11 @@ of the other volume. This move adds no coverage record.
 the iteration with the parameter fixed. The two expressions
 for the derivative in `ImplicitIterationDerivative.lean` hold
 throughout the original pair of balls.
+
+§10.7 formula (10.96) (`formula_10_96`) bounds the norm
+of the derivative by a product strictly below 1/2.
+`ImplicitDerivativeBound.lean` obtains a single radius for
+both variables using only continuity at the center.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
