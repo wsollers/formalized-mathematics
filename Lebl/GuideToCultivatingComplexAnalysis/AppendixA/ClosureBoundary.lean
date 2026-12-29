@@ -271,4 +271,27 @@ theorem example_A_2_24 (unitDistance : ∀ x y : X, x ≠ y → dist x y = 1) (x
   rw [boundary, outer, inner, Set.sdiff_self]
 abbrev SingletonInDiscretePair := @example_A_2_24 -- 244:23-24
 
+/-- Proposition A.2.25. Each point of an included ball has a
+smaller ball inside it. Thus the whole first ball lies in the
+interior. The boundary is an intersection of two closed sets. -/
+theorem proposition_A_2_25 (S : Set X) :
+    IsOpen (interior S) ∧ IsClosed (frontier S) := by
+  obtain ⟨inside, boundary⟩ := InteriorAndFrontier S
+  have openInterior : IsOpen (interior S) := by
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro x member
+    rw [inside] at member
+    obtain ⟨_, r, positive, included⟩ := member
+    refine ⟨r, positive, ?_⟩
+    intro z near
+    have openBall := (BallMarginAndClosedBall x positive).1
+    obtain ⟨s, radius, smaller⟩ := (OpenAndClosedCriteria _).1.mp openBall z near
+    rw [inside]
+    exact ⟨included near, s, radius, smaller.trans included⟩
+  refine ⟨openInterior, ?_⟩
+  rw [boundary]
+  change IsClosed (closure S ∩ (interior S)ᶜ)
+  exact (ClosureProperties S).1.inter openInterior.isClosed_compl
+abbrev InteriorOpenBoundaryClosed := @proposition_A_2_25 -- 244:25-31
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

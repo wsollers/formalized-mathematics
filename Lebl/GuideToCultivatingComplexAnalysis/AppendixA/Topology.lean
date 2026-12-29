@@ -37,9 +37,6 @@ theorem p244_l11 (A : Set X) : interior A = (closure Aᶜ)ᶜ :=
   interior_eq_compl_closure_compl
 abbrev InaccessibleFromOutside := @p244_l11 -- 244:11-13
 
-abbrev proposition_A_2_25 := @proposition_7_2_26
-abbrev InteriorOpenBoundaryClosed := @proposition_A_2_25 -- 244:25-31
-
 abbrev proposition_A_2_26 := @proposition_7_2_27
 abbrev ApproachFromBothSides := @proposition_A_2_26 -- 244:35-46
 
