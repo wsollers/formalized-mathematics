@@ -2236,8 +2236,12 @@ checks continuity and period one by finite addition and scaling.
 
 Extend coefficients by zero for addition. For multiplication
 expand the two sums and add character frequencies in each product.
-Conjugation subtracts frequencies in the inner product. The integral
-of each nonconstant character vanishes by the exponential primitive.
+For Lemma 5.3.5, `characterFunction` puts each character in
+the continuous periodic space of Definition 5.2.1. Conjugating
+the second character subtracts its frequency. At difference zero
+the constant integrand has area one. Otherwise the exponential
+primitive has equal endpoint values. Uniqueness of both component
+areas identifies the resulting number with the inner product.
 Expanding against a single character recovers the coefficients and
 expanding against the polynomial itself gives the energy identity.
 

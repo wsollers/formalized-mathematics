@@ -850,6 +850,10 @@ Definition 5.3.2 (`definition_5_3_2`, PDF 113) has a supplied
 equivalence with the finite list of coefficients indexed from
 −N to N in the text. Finite sums of characters are continuous
 and periodic by Lemma 5.1.5(b).
+The supplied proof of Lemma 5.3.5 (`lemma_5_3_5`, PDF 114)
+also solves Exercise 5.3.2 on PDF 115. Subtracting the two
+frequencies reduces the inner product to the area of one
+character. Example 5.2.6 gives its unit norm.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

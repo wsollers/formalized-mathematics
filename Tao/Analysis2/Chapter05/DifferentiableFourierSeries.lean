@@ -29,7 +29,7 @@ theorem constantCoefficient (b : ℂ) (n : ℤ) :
     funext t
     simp [characterZero]
   rw [he,FourierTransform,definition_5_3_7,innerScaleLeft (p113_l29 0) (p113_l29 n) b,
-    (lemma_5_3_5 0 n).1]
+    (extendedCharacterOrthonormal 0 n).1]
   split <;> simp
 
 theorem characterTelescoping (A : ℤ → ℂ) (N : ℕ) :

@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.CharacterOrthogonality
+import Tao.Analysis2.Chapter05.PeriodicNormLaws
 import Tao.Analysis2.Chapter05.TrigPolynomialAlgebra
 
 /-! Corollary 5.3.6 and Exercise 5.3.3 (PDF 114–116).
@@ -13,6 +14,13 @@ noncomputable section
 open scoped ComplexConjugate
 
 variable {f g : ℝ → ℂ}
+
+/-- The extension to general inputs agrees on continuous characters. -/
+theorem extendedCharacterOrthonormal (n m : ℤ) :
+    PeriodicInner (character n) (character m) = (if n = m then 1 else 0) ∧
+    PeriodicNorm (character n) = 1 :=
+  ⟨(periodicInnerExtension (characterFunction n) (characterFunction m)).trans (lemma_5_3_5 n m).1,
+   (periodicNormExtension (characterFunction n)).trans (lemma_5_3_5 n m).2⟩
 
 theorem innerFiniteSum {ι : Type*} (s : Finset ι) (F : ι → ℝ → ℂ)
     (hF : ∀ i ∈ s, ContinuousPeriodic (F i)) (hg : ContinuousPeriodic g) :
@@ -43,13 +51,13 @@ theorem corollary_5_3_6_coeff (N : ℕ) (c : ℤ → ℂ) (n : ℤ) :
   rw [innerTrigSum N c (p113_l29 n),truncated]
   by_cases hn : n ∈ frequencyBand N
   · rw [if_pos hn,Finset.sum_eq_single_of_mem n hn]
-    · simp [(lemma_5_3_5 n n).1]
+    · simp [(extendedCharacterOrthonormal n n).1]
     · intro m _ hm
-      simp [(lemma_5_3_5 m n).1,hm]
+      simp [(extendedCharacterOrthonormal m n).1,hm]
   · rw [if_neg hn]
     exact Finset.sum_eq_zero (fun m hm => by
       have h : m ≠ n := fun he => hn (he ▸ hm)
-      simp [(lemma_5_3_5 m n).1,h])
+      simp [(extendedCharacterOrthonormal m n).1,h])
 
 abbrev RecoverTrigCoefficients := corollary_5_3_6_coeff
 
