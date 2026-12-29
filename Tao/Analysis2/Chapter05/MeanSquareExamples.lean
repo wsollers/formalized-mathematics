@@ -14,6 +14,7 @@ def periodicZero : PeriodicMap := asPeriodic (p109_l18 0)
 
 theorem meanSquareToZero (f : PeriodicMap) :
     MeanSquareDistance f periodicZero = PeriodicNorm (values f) := by
+  rw [meanSquareDistanceExtension]
   change PeriodicNorm (values f - 0) = _
   rw [sub_zero]
 

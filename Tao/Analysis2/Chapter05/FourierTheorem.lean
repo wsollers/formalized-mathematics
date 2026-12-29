@@ -80,7 +80,7 @@ theorem theorem_5_5_1 (hf : ContinuousPeriodic f) :
   intro ε hε
   obtain ⟨P,⟨hp,M,c,rfl⟩,he⟩ := theorem_5_4_1 hf hε
   refine ⟨M+1,by omega,fun N hN => ?_⟩
-  rw [exercise_5_2_4.symm]
+  rw [exercise_5_2_4.symm,meanSquareDistanceExtension]
   exact (p120_l51 hf (show M ≤ N by omega) c).trans
     ((extendedNormLeSup (subPeriodic hf hp)).2.trans he)
 
@@ -89,7 +89,7 @@ abbrev FourierTheorem := @theorem_5_5_1
 theorem p120_l17 (hf : ContinuousPeriodic f) :
     Tendsto (fun N => PeriodicNorm (f-fourierSum N f)) atTop (𝓝 0) := by
   have h := (p053_l03 exercise_5_2_4 ..).1.mp (theorem_5_5_1 hf)
-  simp_rw [exercise_5_2_4.symm _ (asPeriodic hf)] at h
+  simp_rw [exercise_5_2_4.symm _ (asPeriodic hf),meanSquareDistanceExtension] at h
   exact h
 
 abbrev FourierRootMeanSquareLimit := @p120_l17

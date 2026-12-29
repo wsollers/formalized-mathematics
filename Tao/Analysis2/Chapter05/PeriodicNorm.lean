@@ -18,6 +18,10 @@ theorem periodicNormExtension (f : ContinuousPeriodicFunction) :
   rw [PeriodicNorm, periodicInnerExtension f f]
   rfl
 
+theorem meanSquareDistanceExtension (f g : PeriodicMap) :
+    MeanSquareDistance f g = PeriodicNorm (values f - values g) :=
+  (periodicNormExtension ⟨values f - values g, differenceContinuous f g⟩).symm
+
 theorem extendedNormFormula (periodic : ContinuousPeriodic f) :
     PeriodicNorm f = Real.sqrt (∫ t in (0 : ℝ)..1, ‖f t‖ ^ 2) ∧
     PeriodicNorm f ^ 2 = squareIntegral f ∧

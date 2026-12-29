@@ -2148,8 +2148,12 @@ root after an affine change of scale. For requested norms A and B use
 r = A²/(2B²), giving positive offset and, when A < B, positive
 slope. For A = B the constant profile works.
 
-The two metrics have exactly the same carrier. For the second
-metric use the root mean square of the difference. The integral of
+Both metrics use `PeriodicMap`, the continuous periodic subspace
+of the bounded functions from §5.1. The map `values` extracts the
+underlying complex function. Lemma 5.1.5(b) supplies continuity
+and periodicity of the pointwise difference. Its root mean square
+defines `MeanSquareDistance`. On this difference the extended
+norm agrees by `meanSquareDistanceExtension`. The integral of
 the squared modulus plays the role of the sum of coordinate squares
 in Euclidean distance. The norm comparison immediately gives
 Exercise 5.2.6(a).

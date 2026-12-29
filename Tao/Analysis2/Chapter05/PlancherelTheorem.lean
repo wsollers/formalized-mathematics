@@ -19,8 +19,10 @@ theorem reversePeriodicTriangle (hf : ContinuousPeriodic f) (hg : ContinuousPeri
   rw [sub_add_cancel] at hl
   have hr := extendedTriangle (subPeriodic hg hf) hf
   rw [sub_add_cancel] at hr
-  have he : PeriodicNorm (g-f) = PeriodicNorm (f-g) :=
-    exercise_5_2_4.symm (asPeriodic hg) (asPeriodic hf)
+  have he : PeriodicNorm (g-f) = PeriodicNorm (f-g) := by
+    have symmetry := exercise_5_2_4.symm (asPeriodic hg) (asPeriodic hf)
+    rw [meanSquareDistanceExtension, meanSquareDistanceExtension] at symmetry
+    exact symmetry
   rw [he] at hr
   exact ⟨by linarith,by linarith⟩
 

@@ -20,6 +20,7 @@ theorem wavePolynomialApproximation {ε : ℝ} (hε : 0 < ε) :
   obtain ⟨M,hM⟩ := (((p120_l17 hf).pow 2).eventually
     (gt_mem_nhds (show (0:ℝ)^2 < ε/4 by rw [zero_pow (by decide)]; positivity))).exists
   have h := (compareWaveErrors F (partialFourierMap (values F) M)).2
+  rw [meanSquareDistanceExtension] at h
   change waveError (fourierSum M (values F)) ≤
     2 * PeriodicNorm (values F - fourierSum M (values F))^2 + 2 * waveError (values F) at h
   change waveError (values F) < ε/4 at hn

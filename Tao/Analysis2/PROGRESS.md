@@ -807,6 +807,9 @@ laws as a single theorem on the continuous periodic domain.
 Orthogonality (`p112_l11`, PDF 112) now uses exactly that domain.
 Hermitian symmetry makes the relation symmetric and Lemma 5.2.7(d)
 gives the Pythagorean identity for each orthogonal pair.
+The L² distance (`p112_l13`, PDF 112) uses the original periodic
+subspace. Lemma 5.1.5(b) shows that the pointwise difference
+is in the domain of the root mean square.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
