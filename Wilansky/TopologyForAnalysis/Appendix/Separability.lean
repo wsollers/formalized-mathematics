@@ -29,7 +29,7 @@ private theorem separatedBranches :
     exact different (Set.ext same)
   apply ((finite_Iic k).image (label a)).subset
   rintro _ ⟨⟨n,rfl⟩,⟨m,equal⟩⟩
-  refine ⟨n,le_of_not_gt fun later => ?_,rfl⟩
+  refine ⟨n,mem_Iic.mpr (le_of_not_gt fun later => ?_),rfl⟩
   have lengths : m = n := congrArg Prod.fst (unique equal)
   subst m
   have same : part b n = part a n := congrArg Prod.snd (unique equal)
@@ -97,14 +97,16 @@ theorem p379_l96 :
       LocallyConvexSpace.induced f,
       (problem_6_3_102_a f onto).separableSpace_of_isInducing (IsInducing.induced f)⟩
   refine ⟨WeakBy left,WeakBy right,good left (fun x => ⟨(x,0),rfl⟩),
-    good right (fun x => ⟨(x,0),by simp [right,left]⟩),?_⟩
+    good right (fun x => ⟨(x,0),show x + (0 : ℝ → ℝ) = x from add_zero x⟩),?_⟩
   letI : TopologicalSpace E := WeakBy left ⊓ WeakBy right
   intro separable
   -- Only the join sees both coordinates, and hence their difference.
   have first : Continuous left := continuous_iff_le_induced.mpr inf_le_left
   have second : Continuous right := continuous_iff_le_induced.mpr inf_le_right
   have difference : Continuous (fun p : E => p.2.val) := by
-    simpa [right,left] using second.sub first
+    have continuous := second.sub first
+    change Continuous (fun p : E => p.1 + p.2.val - p.1) at continuous
+    simpa only [add_sub_cancel_left] using continuous
   have onto : Function.Surjective (fun p : E => p.2) := fun v => ⟨(0,v),rfl⟩
   exact p379_l83.2.2.2.2 (onto.denseRange.separableSpace
     (difference.subtype_mk fun p => p.2.property))

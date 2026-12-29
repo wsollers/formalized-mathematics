@@ -77,7 +77,7 @@ theorem p362_l56 : FirstCountableTopology Rows ∧
     obtain ⟨N,tail⟩ := (openRows _).mp closed.isOpen_compl i missing
     apply ((finite_Iio N).image (leaf i)).subset
     rintro _ ⟨⟨n,rfl⟩,present⟩
-    refine ⟨n,lt_of_not_ge fun later => ?_,rfl⟩
+    refine ⟨n,mem_Iio.mpr (lt_of_not_ge fun later => ?_),rfl⟩
     obtain ⟨⟨j,p⟩,hit,same⟩ := not_not.mp present
     induction p using OnePoint.rec with
     | infty => exact (Option.noConfusion (show none = some (i,n) from same))
@@ -109,7 +109,8 @@ theorem p362_l73 :
     let coordinates := fun i : ℝ => WeakBy (Function.eval i : (ℝ → ℝ) → ℝ)
     (∀ i, @FirstCountableTopology (ℝ → ℝ) (coordinates i)) ∧
       ¬ @FirstCountableTopology (ℝ → ℝ) (⨅ i, coordinates i) := by
-  refine ⟨fun i => firstCountableTopology_induced _ ℝ (Function.eval i),?_⟩
+  refine ⟨fun i => firstCountableTopology_induced (ℝ → ℝ) ℝ
+    (Function.eval i : (ℝ → ℝ) → ℝ),?_⟩
   change ¬ FirstCountableTopology (ℝ → ℝ)
   intro first
   exact p111_l16.2 (problem_6_4_6_b (A := fun _ : ℝ => ℝ))
