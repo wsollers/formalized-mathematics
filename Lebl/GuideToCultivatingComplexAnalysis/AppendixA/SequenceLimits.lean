@@ -35,4 +35,32 @@ theorem definition_A_3_1 (u : ℕ → X) :
       exact ⟨indices, strictMono_nat_of_lt_succ successive, funext terms⟩
 abbrev BoundedRangeAndSubsequences := @definition_A_3_1 -- 245:24-246:6
 
+/-- Convergence in the metric topology, with indices tending
+to infinity. -/
+abbrev SequenceLimit (u : ℕ → X) (p : X) : Prop :=
+  Filter.Tendsto u Filter.atTop (nhds p)
+
+/-- The tail condition on p. 246, written with the distance
+as a parameter so the same sequence can be tested in two metrics. -/
+def LimitByDistance {Y : Type*} (distance : Y → Y → ℝ) (u : ℕ → Y) (p : Y) : Prop :=
+  ∀ ε > 0, ∃ M : ℕ, ∀ n ≥ M, distance (u n) p < ε
+
+/-- Definition A.3.2. Each positive tolerance gives a ball at
+the proposed limit. Conversely, each neighborhood contains
+such a ball and hence contains the corresponding tail. -/
+theorem definition_A_3_2 {u : ℕ → X} {p : X} :
+    SequenceLimit u p ↔ LimitByDistance dist u p := by
+  rw [SequenceLimit, Filter.tendsto_def]
+  constructor
+  · intro converges ε positive
+    obtain ⟨M, tail⟩ := Filter.mem_atTop_sets.mp
+      (converges (Metric.ball p ε) (Metric.ball_mem_nhds p positive))
+    exact ⟨M, fun n later => Metric.mem_ball.mp (tail n later)⟩
+  · intro condition U neighborhood
+    obtain ⟨ε, positive, inside⟩ := Metric.mem_nhds_iff.mp neighborhood
+    obtain ⟨M, tail⟩ := condition ε positive
+    apply Filter.mem_atTop_sets.mpr
+    exact ⟨M, fun n later => inside (Metric.mem_ball.mpr (tail n later))⟩
+abbrev LimitByTails := @definition_A_3_2 -- 246:9-15
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

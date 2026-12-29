@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev definition_A_3_2 := @definition_7_3_2
-abbrev LimitByTails := @definition_A_3_2 -- 246:9-15
-
 abbrev p246_l16 := @p274_l36
 abbrev ExistenceOfLimit := @p246_l16 -- 246:16-17
 
