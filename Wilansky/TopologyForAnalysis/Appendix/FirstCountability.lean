@@ -80,7 +80,7 @@ theorem p362_l56 : FirstCountableTopology Rows ∧
     refine ⟨n,mem_Iio.mpr (lt_of_not_ge fun later => ?_),rfl⟩
     obtain ⟨⟨j,p⟩,hit,same⟩ := not_not.mp present
     induction p using OnePoint.rec with
-    | infty => exact (Option.noConfusion (show none = some (i,n) from same))
+    | infty => cases (show none = some (i,n) from same)
     | coe m =>
       have equal : (j,m) = (i,n) := Option.some.inj same
       obtain ⟨rfl,rfl⟩ := Prod.mk.inj equal

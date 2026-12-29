@@ -79,7 +79,7 @@ theorem refinedRealLindelof (S : Set ℝ) : @IsLindelof ℝ refinedReal S := by
   let missed := ⋃ x ∈ J, V x \ U (index x)
   have sparse : missed.Countable := small.biUnion fun x _ => few x
   let residual := (Subtype.val : S → ℝ) ⁻¹' missed
-  have fewLeft : residual.Countable := sparse.preimage Subtype.val_injective.injOn
+  have fewLeft : residual.Countable := sparse.preimage Subtype.val_injective
   refine ⟨index '' (J ∪ residual),(small.union fewLeft).image index,fun y hy => ?_⟩
   obtain ⟨x,chosen,inPatch⟩ := mem_iUnion₂.mp (reduced hy)
   by_cases belongs : y ∈ U (index x)

@@ -80,7 +80,7 @@ theorem p361_l61 [FiniteDimensional ℝ (X →ᵇ ℝ)] : Finite X := by
       map_smul' := fun _ _ => rfl }
   have basis : sample ∘ bump = fun n => Pi.single n (1 : ℝ) := by
     funext n m
-    change f n (x m) = Pi.single n (1 : ℝ) m
+    change f n (x m) = (Pi.single n (1 : ℝ) : ℕ → ℝ) m
     by_cases same : m = n
     · subst m
       simpa using peak n
@@ -135,8 +135,7 @@ theorem p361_l62 (reflexive : NormReflexive (X →ᵇ ℝ)) : Finite X := by
       let b := NormedSpace.inclusionInDoubleDual ℝ E f
       have member : b.toWeakDual ∈ D := by
         change dist b 0 ≤ 1
-        rw [dist_zero_right]
-        exact (NormedSpace.double_dual_bound ℝ E f).trans small
+        exact (dist_zero_right b).trans_le ((NormedSpace.double_dual_bound ℝ E f).trans small)
       refine ⟨⟨b.toWeakDual,member⟩,fun y hy => ?_⟩
       change (H y).val f = target y
       rw [congrFun same y]
