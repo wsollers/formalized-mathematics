@@ -634,6 +634,15 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Table 19 compares two topologies on one carrier. The identity goes
+  from the finer to the original topology. Its extension can take a
+  new point to an original point; only inclusion of the target
+  remainder in the image of the source remainder is used.
+- Table 24 takes the closure of the same open set in two different
+  spaces, X and its realcompactification. In the two augmentation
+  entries, density of S in the remainder means S lies outside the
+  original copy and its ambient closure contains the entire remainder.
+  The augmented space carries the subspace topology of βX.
 - In Table 20 and Note 13, connected neighborhoods need not be open
   (§5.2). Global local connectedness supplies connected open refinements
   at every point. Their traces on the original copy are connected by

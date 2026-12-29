@@ -85,12 +85,12 @@ part of the [default build](../../BUILD.md).
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
 | Tables 1–11, PDF 353–361 | 120 | 5 | 59 | 184 |
-| Tables 12–21, PDF 362–369 | 126 | 9 | 34 | 169 |
-| Tables 22–30, PDF 370–378 | 109 | 12 | 43 | 164 |
+| Tables 12–21, PDF 362–369 | 129 | 9 | 31 | 169 |
+| Tables 22–30, PDF 370–378 | 112 | 12 | 40 | 164 |
 | Tables 31–42, PDF 379–385 | 122 | 13 | 22 | 157 |
 | Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 524 | 40 | 167 | 731 |
-| Cumulative | 4784 | 427 | 305 | 5516 |
+| Appendix, PDF 349–388, printed 329–368 | 530 | 40 | 161 | 731 |
+| Cumulative | 4790 | 427 | 299 | 5516 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 53 modules. The introduction, rotated
+The Appendix has 54 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -556,6 +556,16 @@ that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
 plus 23 separate refutations and 14 corrections, give 731 records.
 Introductory illustrations reuse the corresponding entries.
+
+Six supplied proofs in Tables 18, 19 and 24 await the full Lean build.
+The [cylinder subbase](Appendix/CompactFactors.lean) gives countable
+reduction without Lindelöfness (`p366_l99`). [Collapsing the naturals](Appendix/Images.lean)
+gives a closed image of the line with no compact neighborhood at the
+collapsed point (`p367_l52`). [Compactification comparisons](Appendix/BetaCompactness.lean)
+transfer a finite remainder to a coarser topology (`p367_l50`) and
+use interpolation on an open set to test its closure (`p372_l55`).
+The dense remainder augmentation holds for locally compact spaces
+(`p372_l58`) but fails for the rationals (`p372_l85`).
 
 Six Stone–Čech arguments are implemented pending the full Lean build.
 [Table 20](Appendix/BetaConnectedness.lean) supplies proofs by finite
@@ -803,7 +813,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,516 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 305 open records, 138 from the chapters and 167 from the Appendix.
+all 299 open records, 138 from the chapters and 161 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

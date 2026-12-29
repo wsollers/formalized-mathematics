@@ -1,3 +1,4 @@
+import Wilansky.TopologyForAnalysis.Chapter05.CompactExamples
 import Wilansky.TopologyForAnalysis.Chapter05.CompactMaps
 import Wilansky.TopologyForAnalysis.Chapter06.QuotientTests
 import Wilansky.TopologyForAnalysis.Chapter10.BaseCodes
@@ -233,6 +234,58 @@ private theorem collapseClosed {S : Set X} (closed : IsClosed S) :
     exact False.elim (meets ⟨y,member,both.1⟩)
   rw [saturation]
   exact closedA
+
+theorem p367_l52 : ∃ (Y : Type) (_ : TopologicalSpace Y) (q : ℝ → Y),
+    Continuous q ∧ IsClosedMap q ∧ Function.Surjective q ∧ ¬ LocallyCompactSpace Y := by
+  let S := range ((↑) : ℕ → ℝ)
+  let q := ClassProjection (collapse S)
+  have quotient : IsQuotientMap q := p125_l13 (collapse S)
+  have closed : IsClosedMap q := collapseClosed Nat.isClosedEmbedding_coe_real.isClosed_range
+  refine ⟨_,inferInstance,q,quotient.continuous,closed,quotient.surjective,fun localSpace => ?_⟩
+  obtain ⟨K,near,_,compact⟩ := local_compact_nhds (univ_mem : univ ∈ 𝓝 (q 0))
+  -- A neighborhood of the collapsed class contains a separate point just
+  -- to the right of each natural number.
+  have pick (n : ℕ) : ∃ y : ℝ, (n : ℝ) < y ∧ y < (n : ℝ) + 1 ∧ q y ∈ K := by
+    have same : q (n : ℝ) = q 0 :=
+      Quotient.sound (.inr ⟨mem_range_self n,⟨0,Nat.cast_zero⟩⟩)
+    have around : q ⁻¹' K ∈ 𝓝 (n : ℝ) :=
+      quotient.continuous.continuousAt (by rw [same]; exact near)
+    obtain ⟨a,b,⟨left,right⟩,inside⟩ := mem_nhds_iff_exists_Ioo_subset.mp around
+    obtain ⟨y,above,below⟩ := exists_between (lt_min right (lt_add_one (n : ℝ)))
+    exact ⟨y,above,(lt_min_iff.mp below).2,inside ⟨left.trans above,(lt_min_iff.mp below).1⟩⟩
+  choose y above below hit using pick
+  have ordered : StrictMono y := strictMono_nat_of_lt_succ fun n =>
+    (below n).trans (by simpa only [Nat.cast_succ] using above (n+1))
+  have outside (n : ℕ) : y n ∉ S := by
+    rintro ⟨m,equal⟩
+    have first : (n : ℝ) < m := (above n).trans_eq equal.symm
+    have last : (m : ℝ) < ((n+1 : ℕ) : ℝ) := by rw [equal,Nat.cast_succ]; exact below n
+    have : n < m := by exact_mod_cast first
+    exact (Nat.not_lt_of_ge (Nat.succ_le_of_lt this)) (by exact_mod_cast last)
+  have closedY : IsClosedMap y := by
+    intro A _
+    apply isClosed_of_closure_subset
+    intro x adherent
+    obtain ⟨N,large⟩ := exists_nat_gt (x + 1)
+    have finite : (Iio (x+1) ∩ y '' A).Finite := by
+      refine ((finite_Iio N).image y).subset ?_
+      rintro _ ⟨small,n,_,rfl⟩
+      exact ⟨n,mem_Iio.mpr (by exact_mod_cast ((above n).trans (mem_Iio.mp small)).trans large),rfl⟩
+    exact (finite.isClosed.closure_subset
+      (isOpen_Iio.inter_closure ⟨lt_add_one x,adherent⟩)).2
+  have embedded : IsClosedEmbedding (q ∘ y) := by
+    refine IsClosedEmbedding.of_continuous_injective_isClosedMap continuous_of_discreteTopology
+      ?_ (closed.comp closedY)
+    intro n m equal
+    rcases Quotient.exact (show q (y n) = q (y m) from equal) with same | both
+    · exact ordered.injective same
+    exact (outside n both.1).elim
+  have small : IsCompact (range (q ∘ y)) :=
+    compact.of_isClosed_subset embedded.isClosed_range (range_subset_iff.mpr hit)
+  haveI : CompactSpace ℕ := isCompact_univ_iff.mp
+    (embedded.isEmbedding.isCompact_iff.mpr (by rw [image_univ]; exact small))
+  exact Chapter05.problem_5_4_13 (X := ℕ) inferInstance
+abbrev ClosedImageOfLineNotLocallyCompact := p367_l52
 
 theorem p381_l47 : ∃ (A B : Type) (_ : TopologicalSpace A) (_ : TopologicalSpace B) (q : A → B),
     T2Space A ∧ Continuous q ∧ IsClosedMap q ∧ Function.Surjective q ∧ ¬ T2Space B := by

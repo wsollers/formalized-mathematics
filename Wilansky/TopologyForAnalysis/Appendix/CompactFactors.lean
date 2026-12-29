@@ -19,6 +19,37 @@ theorem p355_l88 {basis : Set (Set X)} (generates : topology = generateFrom basi
   compactSpace_generateFrom generates reduces
 abbrev CompactnessBySubbasicCovers := @p355_l88
 
+theorem p366_l99 : ∃ B : Set (Set (ℝ → ℕ)), Subbase B ∧
+    (∀ cover ⊆ B, ⋃₀ cover = univ →
+      ∃ part ⊆ cover, part.Countable ∧ ⋃₀ part = univ) ∧ ¬ LindelofSpace (ℝ → ℕ) := by
+  let strip (i : ℝ) (n : ℕ) := {f : ℝ → ℕ | f i = n}
+  let B := {U | ∃ i n, U = strip i n}
+  refine ⟨B,(theorem_2_6_3 B).mpr ⟨?_,?_⟩,?_,fun _ =>
+    Chapter06.problem_6_7_202 (theorem_5_3_5 (X := ℝ → ℕ)).1⟩
+  · rintro _ ⟨i,n,rfl⟩
+    exact (isOpen_discrete ({n} : Set ℕ)).preimage (continuous_apply i)
+  · intro f U near
+    obtain ⟨S,finite,inside⟩ := Chapter06.p119_l36 near
+    refine ⟨(fun i => strip i (f i)) '' S,finite.image _,?_,mem_sInter.mpr ?_,?_⟩
+    · rintro _ ⟨i,_,rfl⟩
+      exact ⟨i,f i,rfl⟩
+    · rintro _ ⟨i,_,rfl⟩
+      rfl
+    · exact fun g hit => inside g fun i member =>
+        mem_sInter.mp hit _ (mem_image_of_mem (fun j => strip j (f j)) member)
+  · intro cover basic covers
+    -- Otherwise the omitted values, chosen independently, avoid the entire cover.
+    have full : ∃ i, ∀ n, strip i n ∈ cover := by
+      by_contra! missing
+      choose f avoids using missing
+      obtain ⟨U,member,hit⟩ := mem_sUnion.mp (show f ∈ ⋃₀ cover by rw [covers]; trivial)
+      obtain ⟨i,n,rfl⟩ := basic member
+      exact avoids i ((show f i = n from hit).symm ▸ member)
+    obtain ⟨i,allValues⟩ := full
+    exact ⟨range (strip i),range_subset_iff.mpr allValues,countable_range _,
+      eq_univ_of_forall fun f => mem_sUnion.mpr ⟨_,mem_range_self (f := strip i) (f i),rfl⟩⟩
+abbrev CountableSubbasicReductionWithoutLindelof := p366_l99
+
 theorem p371_l37 [CompactSpace Y] [T2Space Y] (paracompact : RegularParacompact X) :
     RegularParacompact (X × Y) := by
   obtain ⟨regular, refinements⟩ := paracompact

@@ -382,6 +382,7 @@ import Wilansky.TopologyForAnalysis.Chapter14.UniversalProducts
 import Wilansky.TopologyForAnalysis.Chapter14.ZeroSetSeparation
 import Wilansky.TopologyForAnalysis.Appendix.AlmostDisjoint
 import Wilansky.TopologyForAnalysis.Appendix.BaireProducts
+import Wilansky.TopologyForAnalysis.Appendix.BetaCompactness
 import Wilansky.TopologyForAnalysis.Appendix.BetaConnectedness
 import Wilansky.TopologyForAnalysis.Appendix.BranchSpaces
 import Wilansky.TopologyForAnalysis.Appendix.CategoryTests
