@@ -169,4 +169,23 @@ theorem proposition_A_2_21 {S : Set X} {x : X} :
   exact not_iff_not.mp ⟨outside, misses⟩
 abbrev ApproachFromWithin := @proposition_A_2_21 -- 243:37-244:10
 
+/-- Definition A.2.22. Any open subset containing x supplies a
+ball at x. Conversely, the ball itself is an open subset containing
+x. The boundary is the closure with the interior removed. -/
+theorem definition_A_2_22 (S : Set X) :
+    interior S = {x | x ∈ S ∧ ∃ r > 0, Metric.ball x r ⊆ S} ∧
+      frontier S = closure S \ interior S := by
+  refine ⟨?_, rfl⟩
+  ext x
+  unfold interior
+  rw [Set.mem_sUnion]
+  constructor
+  · rintro ⟨U, ⟨openU, inside⟩, member⟩
+    obtain ⟨r, positive, ball⟩ := (OpenAndClosedCriteria U).1.mp openU x member
+    exact ⟨inside member, r, positive, ball.trans inside⟩
+  · rintro ⟨_, r, positive, inside⟩
+    have openBall := (BallMarginAndClosedBall x positive).1
+    exact ⟨Metric.ball x r, ⟨openBall, inside⟩, Metric.mem_ball_self positive⟩
+abbrev InteriorAndFrontier := @definition_A_2_22 -- 244:14-20
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

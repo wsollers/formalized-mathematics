@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 121 | 166 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 122 | 165 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1860 | 417 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1861 | 416 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1025,6 +1025,12 @@ excluding its center. Here and in Proposition A.2.18 the
 intersection of closed supersets is the definition of
 closure, so neither proof needs the metric criterion used
 for the separate comparison at Definition A.2.17.
+
+For Definition A.2.22, an open subset containing the point
+supplies an included ball by Definition A.2.4. Conversely,
+such a ball is itself open by Proposition A.2.8 and contains
+its center. The boundary formula agrees with the definition
+of `frontier`.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
