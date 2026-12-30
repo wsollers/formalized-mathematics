@@ -2314,6 +2314,12 @@ Exercise 5.2.6(a) then applies to both sequences on the unit period.
 
 ## §5.4 Periodic convolution and uniform approximation
 
+Definition 5.4.2 restricts the product formula `PeriodicConvolution`
+to the pair of continuous periodic functions in the source.
+For each fixed x, the integrand t ↦ f(t)g(x−t) is continuous,
+so the two Darboux areas of Remark 5.2.2 exist. Their unique
+complex value agrees with the interval integral used in estimates.
+
 The convolution integral runs over one period. For continuity use
 boundedness and the uniform continuity obtained by translating nearby
 arguments into one compact interval. For commutativity substitute a

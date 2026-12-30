@@ -1,6 +1,7 @@
 import Tao.Analysis2.Chapter05.FiniteFourierInversion
+import Tao.Analysis2.Chapter05.UnitConvolution
 
-/-! Definition 5.4.2, Remark 5.4.3 and the first part of Lemma 5.4.4
+/-! Remark 5.4.3 and the first part of Lemma 5.4.4
 (PDF 116, 119–120). Transport a pair of nearby points into a common
 compact interval. Apply uniform continuity of one factor and boundedness
 of the other under the integral. -/
@@ -12,11 +13,6 @@ noncomputable section
 open Set Filter Topology
 
 variable {f g : ℝ → ℂ}
-
-def definition_5_4_2 (f g : ℝ → ℂ) (x : ℝ) :=
-  complexIntegral 0 1 (fun t => f t * g (x-t))
-
-abbrev PeriodicConvolution := definition_5_4_2
 
 theorem exercise_5_4_1 (hf : Periodic 1 f)
     (hs : ∃ a b : ℝ, ∀ x ∉ Icc a b, f x = 0) : f = 0 := by
@@ -52,14 +48,6 @@ theorem p118_l68 (hf : ContinuousPeriodic f) : UniformContinuous f := by
 
 abbrev UniformContinuityOfPeriodicFunctions := @p118_l68
 
-theorem convolutionIntegrand (hf : Continuous f) (hg : Continuous g) (x : ℝ) :
-    Continuous (fun t => f t * g (x-t)) :=
-  hf.mul (hg.comp (continuous_const.sub continuous_id))
-
-theorem periodicConvolutionBridge (hf : Continuous f) (hg : Continuous g) (x : ℝ) :
-    PeriodicConvolution f g x = ∫ t in (0:ℝ)..1, f t * g (x-t) :=
-  complexIntegralBridge zero_le_one (convolutionIntegrand hf hg x)
-
 theorem exercise_5_4_2_hint (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     UniformContinuous (PeriodicConvolution f g) := by
   obtain ⟨M,hM,hm⟩ := lemma_5_1_5_a hf
@@ -85,7 +73,7 @@ abbrev ConvolutionUniformEstimate := @exercise_5_4_2_hint
 theorem lemma_5_4_4_a (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     ContinuousPeriodic (PeriodicConvolution f g) := by
   refine ⟨⟨zero_lt_one,fun x => ?_⟩,(exercise_5_4_2_hint hf hg).continuous⟩
-  unfold PeriodicConvolution definition_5_4_2
+  unfold PeriodicConvolution
   congr 1
   funext t
   rw [show x+1-t = x-t+1 by ring,hg.1.2]

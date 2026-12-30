@@ -1,0 +1,41 @@
+import Tao.Analysis2.Chapter05.ComplexArea
+
+/-! Definition 5.4.2, PDF 116. For each x take the complex
+Riemann integral over the closed unit interval. -/
+
+namespace Tao.Analysis2.Chapter05
+
+noncomputable section
+
+/-- The formula on the underlying functions, used when continuity
+and periodicity are supplied as separate hypotheses. -/
+def PeriodicConvolution (f g : ℝ → ℂ) (x : ℝ) : ℂ :=
+  complexDarbouxIntegral 0 1 (fun t => f t * g (x - t))
+
+def definition_5_4_2 (f g : ContinuousPeriodicFunction) : ℝ → ℂ :=
+  PeriodicConvolution f.val g.val
+
+abbrev ContinuousPeriodicConvolution := definition_5_4_2
+
+variable {f g : ℝ → ℂ}
+
+theorem convolutionIntegrand (hf : Continuous f) (hg : Continuous g) (x : ℝ) :
+    Continuous (fun t => f t * g (x - t)) :=
+  hf.mul (hg.comp (continuous_const.sub continuous_id))
+
+theorem periodicConvolutionBridge (hf : Continuous f) (hg : Continuous g) (x : ℝ) :
+    PeriodicConvolution f g x = ∫ t in (0 : ℝ)..1, f t * g (x - t) :=
+  (continuousComplexArea zero_le_one (convolutionIntegrand hf hg x)).value
+
+/-- Both components of the product have Darboux integrals. Thus the
+integral in Definition 5.4.2 exists at every real argument. -/
+theorem periodicConvolutionArea (f g : ContinuousPeriodicFunction) (x : ℝ) :
+    ComplexArea 0 1 (fun t => f.val t * g.val (x - t))
+      (ContinuousPeriodicConvolution f g x) := by
+  unfold ContinuousPeriodicConvolution definition_5_4_2
+  rw [periodicConvolutionBridge f.property.2 g.property.2]
+  exact continuousComplexArea zero_le_one (convolutionIntegrand f.property.2 g.property.2 x)
+
+end
+
+end Tao.Analysis2.Chapter05
