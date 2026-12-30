@@ -4276,3 +4276,19 @@ derivatives identifies its matrix at the base point with J,
 hence the determinant test supplies invertibility. Inscribe
 an open rectangle in the domain, restrict the graph using
 continuity at x₀ and apply the general proposition.
+
+PDF 120:49–121:8. The left side is computed at x, the
+two factors on the right at (x,f(x)). Each matrix entry
+is the derivative on a standard coordinate line. Use the
+linear term of (10.101), identify the matrix of the inverse
+by its left inverse identity and preserve the order of the
+factors in passing from composition to multiplication.
+
+The pointwise calculation `implicitJacobianAt` requires
+only a local zero graph, continuity of f at x, a differential
+of F at (x,f(x)) and an invertible second partial there.
+For the neighborhood assertion, (10.101) concerns positive
+differentiability order. Apply the preceding smoothness
+result in every order k+1 and use openness of the invertible
+operators along the graph. Continuity alone in order zero
+would give no first derivative to represent.

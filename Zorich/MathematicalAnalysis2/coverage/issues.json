@@ -244,6 +244,7 @@
     {"id":"p116_l01","pdf":[116,116],"printed":["99","99"],"lines":[1,2],"reason":"Running head and printed page number."},
     {"id":"p118_l01","pdf":[118,118],"printed":["101","101"],"lines":[1,2],"reason":"Printed page number and running head."},
     {"id":"p119_l01","pdf":[119,119],"printed":["102","102"],"lines":[1,2],"reason":"Running head and printed page number."},
-    {"id":"p120_l01","pdf":[120,120],"printed":["103","103"],"lines":[1,2],"reason":"Running head and printed page number."}
+    {"id":"p120_l01","pdf":[120,120],"printed":["103","103"],"lines":[1,2],"reason":"Running head and printed page number."},
+    {"id":"p121_l01","pdf":[121,121],"printed":["104","104"],"lines":[1,2],"reason":"Printed page number and running head."}
   ]
 }

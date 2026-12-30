@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through regularity of the coordinate solution (printed pp. 1–103, PDF 18:1–120:48).
-The next passage begins at PDF 120:49.
+§10.6.4, and §10.7 through the implicit Jacobian formula (printed pp. 1–104, PDF 18:1–121:8).
+The next passage begins at PDF 121:9.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through regularity of the coordinate solution | 113–120 | 29 | 2 | 5 | 36 |
-| Cumulative | 18–120 | 969 | 26 | 59 | 1054 |
+| §10.7 Through the implicit Jacobian formula | 113–121 | 30 | 2 | 5 | 37 |
+| Cumulative | 18–121 | 970 | 26 | 59 | 1055 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1613,6 +1613,12 @@ by changing one coordinate at a time.
 holds for all finite orders k. The proof identifies the
 matrix of scalar partials with the second partial derivative
 for positive k and compares fixed points for k = 0.
+
+§10.7 The Jacobian formula (`p120_l49`) specializes
+(10.101) to the two rectangular arrays of scalar partials
+and the square matrix to be inverted. Both maps are
+differentiable and the square matrix is nonsingular
+throughout the parameter neighborhood in the proof.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
