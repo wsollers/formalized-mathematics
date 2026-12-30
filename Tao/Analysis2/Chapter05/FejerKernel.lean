@@ -50,11 +50,29 @@ theorem p118_l34 {N : ℕ} (hN : 0 < N) (x : ℝ) :
 
 abbrev FejerKernelNonnegative := @p118_l34
 
-theorem p118_l35 (N : ℕ) : complexIntegral 0 1 (FejerKernel N) = 1 := by
-  have he := extendedTrigCoefficient N (fejerWeight N) 0
-  have hz : (0:ℤ) ∈ frequencyBand N := inFrequencyBand.mpr (by omega)
-  rw [truncated,if_pos hz,PeriodicInner,characterZero] at he
-  simpa [FejerKernel,p117_l45,fejerWeight] using he
+/-- PDF 118, lines 34–56. Integrate the finite expansion term
+by term. Only the coefficient of the constant character survives. -/
+theorem p118_l35 (N : ℕ) : ComplexArea 0 1 (FejerKernel N) 1 := by
+  let term := fun n : ℤ => characterTerm (fejerWeight N n) n
+  let mass := fun n : ℤ => fejerWeight N n * (if n = 0 then 1 else 0)
+  have integrate (s : Finset ℤ) :
+      ComplexArea 0 1 (∑ n ∈ s, term n) (∑ n ∈ s, mass n) := by
+    induction s using Finset.induction_on with
+    | empty =>
+      simpa using continuousComplexArea zero_le_one
+        (show Continuous (0 : ℝ → ℂ) from continuous_const)
+    | @insert n s absent prior =>
+      rw [Finset.sum_insert absent, Finset.sum_insert absent]
+      exact ((characterIntegral n).scale (fejerWeight N n)).add prior
+  have containsZero : (0 : ℤ) ∈ frequencyBand N := inFrequencyBand.mpr (by omega)
+  have area := integrate (frequencyBand N)
+  have one : ∑ n ∈ frequencyBand N, mass n = 1 := by
+    rw [Finset.sum_eq_single_of_mem 0 containsZero]
+    · simp [mass, fejerWeight]
+    · intro n _ nonzero
+      simp [mass, nonzero]
+  rw [one] at area
+  exact area
 
 abbrev FejerKernelMass := p118_l35
 

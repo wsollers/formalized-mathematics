@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.PeriodicApproximation
+import Tao.Analysis2.Chapter05.FiniteFourierInversion
 
 /-! Theorem 5.5.1 (PDF 120). The Fourier residual is orthogonal
 to every character in the finite band, hence to every linear

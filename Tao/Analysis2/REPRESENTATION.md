@@ -2373,7 +2373,13 @@ Expand the squared character sum against its conjugate. The last
 row and column add one term for each frequency in the preceding band,
 giving the triangular Fejér weights. For nonintegral arguments telescope
 and factor at half angles. At integer arguments sum ones directly.
-The constant coefficient gives mass one. The closed tail estimate
+For `p118_l35`, finite additivity and scalar linearity give the
+displayed sum of the weighted character integrals. The integral
+of e₀ is one. All other terms vanish by the character calculation
+in Lemma 5.3.5. The identity holds for every printed N ≥ 1.
+Lean also gives one at N = 0 because division by zero gives
+zero, a convention unused in the approximation argument.
+The closed tail estimate
 includes both endpoints, with strict slack in the choice of cutoff.
 
 For the approximation theorem split the weighted error at δ and 1−δ.

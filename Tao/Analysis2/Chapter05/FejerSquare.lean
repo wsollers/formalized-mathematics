@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter05.FiniteFourierInversion
+import Tao.Analysis2.Chapter05.CharacterOrthogonality
 
 /-! PDF 117–118. Expand a squared character sum as a product with
 its conjugate. Passing from N to N+1 adds the next row and column
