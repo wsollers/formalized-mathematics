@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev example_A_3_9 := @example_7_3_10
-abbrev RealAndImaginaryLimits := @example_A_3_9 -- 248:79-82
-
 abbrev p248_l83 := @p278_l52
 abbrev MaximumDistanceAttained := @p248_l83 -- 248:83-89
 

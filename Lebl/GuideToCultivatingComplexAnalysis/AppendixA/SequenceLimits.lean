@@ -689,4 +689,27 @@ theorem p247_l70 {n : ℕ} (u : ℕ → RealCoordinates n) :
   exact ⟨WithLp.toLp 2 t, LimitTupleCoordinates.mpr ht⟩
 abbrev AssembleCoordinateLimits := @p247_l70 -- 247:70-248:20
 
+/-- Example A.3.9. The complex plane has the Euclidean
+distance in the two coordinates used in Proposition A.3.8. -/
+theorem example_A_3_9 {u : ℕ → ℂ} {p : ℂ} :
+    SequenceLimit u p ↔
+      SequenceLimit (fun j => (u j).re) p.re ∧ SequenceLimit (fun j => (u j).im) p.im := by
+  let coordinates (z : ℂ) : RealCoordinates 2 := WithLp.toLp 2 ![z.re, z.im]
+  have preserve (z w : ℂ) : dist z w = dist (coordinates z) (coordinates w) := by
+    rw [PlaneMetricInCoordinates.2, (EuclideanDistanceFormula 2).2, Fin.sum_univ_two]
+    rfl
+  have identify : SequenceLimit u p ↔
+      SequenceLimit (fun j => coordinates (u j)) (coordinates p) := by
+    rw [LimitByTails, LimitByTails]
+    simp only [LimitByDistance, preserve]
+  rw [identify, LimitTupleCoordinates]
+  constructor
+  · intro limits
+    exact ⟨limits 0, limits 1⟩
+  · rintro ⟨realPart, imaginaryPart⟩ i
+    fin_cases i
+    · exact realPart
+    · exact imaginaryPart
+abbrev RealAndImaginaryLimits := @example_A_3_9 -- 248:79-82
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
