@@ -583,4 +583,39 @@ theorem exercise_A_3_8_c (u : ℕ → ℝ) (p : ℝ) :
     exact forward.tendsto.comp ordinary
 abbrev OrdinaryLimitsAreFiniteLimits := @exercise_A_3_8_c -- 247:64-65
 
+/-- Exercise A.3.9, supplied proof. If a tolerance fails on
+every tail, recursively choose later and later terms failing
+that same tolerance. No subsequence of those terms can
+converge to the proposed point. -/
+theorem exercise_A_3_9 {u : ℕ → X} {p : X} :
+    SequenceLimit u p ↔ ∀ indices : ℕ → ℕ, StrictMono indices →
+      ∃ further : ℕ → ℕ, StrictMono further ∧ SequenceLimit (u ∘ indices ∘ further) p := by
+  constructor
+  · intro converges indices increasing
+    refine ⟨id, strictMono_id, ?_⟩
+    exact (SubsequencesAndFiniteShifts u p).1 converges (u ∘ indices) ⟨indices, increasing, rfl⟩
+  · intro refineEvery
+    apply LimitByTails.mpr
+    intro ε positive
+    by_contra noTail
+    have missed (M : ℕ) : ∃ n ≥ M, ε ≤ dist (u n) p := by
+      have failure : ¬ ∀ n ≥ M, dist (u n) p < ε := fun tail => noTail ⟨M, tail⟩
+      obtain ⟨n, bad⟩ := not_forall.mp failure
+      obtain ⟨later, far⟩ := Classical.not_imp.mp bad
+      exact ⟨n, later, le_of_not_gt far⟩
+    choose next later far using missed
+    let indices : ℕ → ℕ := Nat.rec (next 0) (fun _ previous => next (previous + 1))
+    have increasing : StrictMono indices := by
+      apply strictMono_nat_of_lt_succ
+      intro n
+      exact later (indices n + 1)
+    have outside (n : ℕ) : ε ≤ dist (u (indices n)) p := by
+      cases n with
+      | zero => exact far 0
+      | succ n => exact far (indices n + 1)
+    obtain ⟨further, _, converges⟩ := refineEvery indices increasing
+    obtain ⟨M, close⟩ := LimitByTails.mp converges ε positive
+    exact (outside (further M)).not_gt (close M le_rfl)
+abbrev AllSubsequencesHaveFurtherLimits := @exercise_A_3_9 -- 247:66-68
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
