@@ -98,7 +98,11 @@ theorem p365_l44 : MetrizableSpace (ℕ → ℕ) ∧ CompactlyCoherentSpace (ℕ
   rintro _ ⟨m,rfl⟩
   refine ⟨mem_range_self m,fun member => ?_⟩
   let f := fun k : ℕ => if k = n then m else 0
-  have inU : f ∈ U := controls f (fun k used => if_neg (fun eq => fresh (eq ▸ used)))
+  have inU : f ∈ U := by
+    apply controls
+    intro k used
+    have other : k ≠ n := fun eq => fresh (eq ▸ used)
+    exact if_neg other
   have avoids : (f,leaf n m) ∈ avoidsChoices := inside ⟨inU,member⟩
   exact avoids n (by simp [f])
 abbrev MetrizableTimesHausdorffKSpaceCanFailCompactTests := p365_l44

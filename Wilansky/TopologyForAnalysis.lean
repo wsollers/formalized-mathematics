@@ -94,6 +94,7 @@ import Wilansky.TopologyForAnalysis.Chapter05.CountableCovers
 import Wilansky.TopologyForAnalysis.Chapter05.TangentDisks
 import Wilansky.TopologyForAnalysis.Chapter05.Compactness
 import Wilansky.TopologyForAnalysis.Chapter05.CompactMaps
+import Wilansky.TopologyForAnalysis.Chapter05.MinimalHausdorff
 import Wilansky.TopologyForAnalysis.Chapter05.LocalCompactness
 import Wilansky.TopologyForAnalysis.Chapter05.LocalObstructions
 import Wilansky.TopologyForAnalysis.Chapter05.CompactificationExamples
@@ -397,6 +398,7 @@ import Wilansky.TopologyForAnalysis.Appendix.CompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.CompactFactors
 import Wilansky.TopologyForAnalysis.Appendix.CompactTests
 import Wilansky.TopologyForAnalysis.Appendix.CompatibleMetrics
+import Wilansky.TopologyForAnalysis.Appendix.ConvexMetrics
 import Wilansky.TopologyForAnalysis.Appendix.CompleteSums
 import Wilansky.TopologyForAnalysis.Appendix.ConnectedCharts
 import Wilansky.TopologyForAnalysis.Appendix.ConnectedProducts
@@ -420,6 +422,7 @@ import Wilansky.TopologyForAnalysis.Appendix.Inversions
 import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
 import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
 import Wilansky.TopologyForAnalysis.Appendix.LocalGroups
+import Wilansky.TopologyForAnalysis.Appendix.LocalMetrics
 import Wilansky.TopologyForAnalysis.Appendix.LongLine
 import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces
 import Wilansky.TopologyForAnalysis.Appendix.MetricCovers

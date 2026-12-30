@@ -27,7 +27,7 @@ private theorem compactWitnessAt (hereditary : ∀ S : Set X, CompactlyCoherentS
     exact closure_minimal inside sealed near
   rw [CompactlyCoherentSpace.isClosed_iff trace] at fails
   obtain ⟨L,failure⟩ := not_forall.mp fails
-  obtain ⟨compact,notClosed⟩ := not_imp.mp failure
+  obtain ⟨compact,notClosed⟩ := Classical.not_imp.mp failure
   let K := (Subtype.val : S → X) '' L
   refine ⟨K,compact.image continuous_subtype_val,?_,?_⟩
   · rintro _ ⟨z,_,rfl⟩

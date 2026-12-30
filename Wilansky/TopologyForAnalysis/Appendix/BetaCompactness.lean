@@ -165,4 +165,96 @@ theorem p372_l85 : ∃ S : Set (Beta RationalCopy), S ⊆ (range eta)ᶜ ∧
   exact member.2 zero
 abbrev DenseRemainderAugmentationCanFail := p372_l85
 
+open Cardinal
+open scoped Cardinal
+
+-- Separate two points of βℕ by extending their distinguishing coordinate
+-- from the selected points. Closedness keeps the boundary out of X.
+private theorem largeBoundary {Y : Type} [TopologicalSpace Y] [T35Space Y]
+    (failure : ¬ Pseudocompact Y) : 2 ^ 𝔠 ≤ #((range (eta (X := Y)))ᶜ : Set (Beta Y)) := by
+  obtain ⟨U,opened,inhabited,discrete,apart⟩ := problem_10_2_110 failure
+  choose x hit using inhabited
+  have finite := discreteFinite discrete
+  have singles : LocallyFinite (fun n => ({x n} : Set Y)) :=
+    finite.subset fun n => singleton_subset_iff.mpr (hit n)
+  have closed : IsClosed (range x) := by
+    rw [← iUnion_singleton_eq_range]
+    exact singles.isClosed_iUnion fun _ => isClosed_singleton
+  have real : CEmbedded x := by
+    intro g
+    obtain ⟨G,agrees⟩ := p212_l14 finite opened apart hit g
+    exact ⟨G,funext agrees⟩
+  let j : C(ℕ,Beta Y) := ⟨eta ∘ x,continuous_of_discreteTopology⟩
+  obtain ⟨F,agrees⟩ := lemma_8_3_2 j
+  have injective : Function.Injective F := by
+    intro z w equal
+    apply Subtype.ext
+    funext test
+    obtain ⟨g,extendsTest⟩ := extendInterval (example_8_5_2_a real) test
+    have coordinate : (fun p : Beta ℕ => (F p).val g) = fun p => p.val test := by
+      apply etaDense.equalizer
+        ((continuous_apply g).comp (continuous_subtype_val.comp F.continuous))
+        ((continuous_apply test).comp continuous_subtype_val)
+      funext n
+      change (F (eta n)).val g = test n
+      rw [show F (eta n) = eta (x n) from congrFun agrees n]
+      exact congrFun extendsTest n
+    exact (congrFun coordinate z).symm.trans
+      ((congrArg (fun y : Beta Y => y.val g) equal).trans (congrFun coordinate w))
+  let D := (range (eta (X := ℕ)))ᶜ
+  let E := (range (eta (X := Y)))ᶜ
+  have outside (p : D) : F p.val ∈ E := by
+    rintro ⟨y,equal⟩
+    have near : eta y ∈ closure (eta '' range x) := by
+      rw [← range_comp,← extensionRange F (show F ∘ eta = eta ∘ x from agrees),equal]
+      exact mem_range_self _
+    have member : y ∈ closure (range x) := by
+      rw [etaEmbedding.closure_eq_preimage_closure_image]
+      exact near
+    obtain ⟨n,rfl⟩ := closed.closure_eq ▸ member
+    exact p.property ⟨n,injective ((congrFun agrees n).trans equal)⟩
+  have count : #(range (eta (X := ℕ))) < 2 ^ 𝔠 :=
+    mk_range_le.trans_lt (by rw [mk_nat]; exact aleph0_lt_continuum.trans (Cardinal.cantor 𝔠))
+  have large : 2 ^ 𝔠 ≤ #D := by
+    by_contra! small
+    have impossible := Cardinal.add_lt_of_lt
+      (aleph0_le_continuum.trans (Cardinal.cantor 𝔠).le) count small
+    rw [show #(range (eta (X := ℕ))) + #D = 2 ^ 𝔠 from
+      (mk_sum_compl _).trans problem_8_3_108] at impossible
+    exact lt_irrefl _ impossible
+  exact large.trans (mk_le_of_injective (f := fun p : D => (⟨F p.val,outside p⟩ : E))
+    fun _ _ same => Subtype.ext (injective (congrArg Subtype.val same)))
+
+-- Passing to the range of the unbounded test avoids assuming the
+-- original evaluation map is an embedding.
+theorem p373_l09 {Y : Type*} [TopologicalSpace Y]
+    (small : #((range (eta (X := Y)))ᶜ : Set (Beta Y)) < 2 ^ 𝔠) : Pseudocompact Y := by
+  by_contra failure
+  obtain ⟨f,unbounded⟩ := p212_l45 failure
+  have escapes : ¬ Pseudocompact (range f) := by
+    intro bounded
+    obtain ⟨b,upper⟩ := (bounded ⟨Subtype.val,continuous_subtype_val⟩).1
+    obtain ⟨y,high⟩ := unbounded b
+    exact high.not_ge (upper (mem_range_self (⟨f y,mem_range_self y⟩ : range f)))
+  let g : Y → range f := fun y => ⟨f y,mem_range_self y⟩
+  let j : C(Y,Beta (range f)) := ⟨eta ∘ g,etaContinuous.comp (f.continuous.subtype_mk _)⟩
+  let F := extendCompact j
+  have dense : DenseRange j := by
+    have onto : Function.Surjective g := by rintro ⟨_,y,rfl⟩; exact ⟨y,rfl⟩
+    change DenseRange (eta ∘ g)
+    rw [DenseRange,range_comp,onto.range_eq,image_univ]
+    exact etaDense
+  have covers : (range (eta (X := range f)))ᶜ ⊆ F '' (range eta)ᶜ := by
+    intro z outside
+    obtain ⟨p,rfl⟩ := ontoOfDense F dense (funext (extendCompact_eta j)) z
+    refine ⟨p,?_,rfl⟩
+    rintro ⟨y,rfl⟩
+    exact outside ⟨g y,(extendCompact_eta j y).symm⟩
+  have bound := (largeBoundary escapes).trans (mk_le_mk_of_subset covers)
+  have lifted := (Cardinal.lift_le.mpr bound).trans (mk_image_le_lift (f := F)
+    (s := (range (eta (X := Y)))ᶜ))
+  rw [lift_power,lift_ofNat,lift_continuum,lift_uzero] at lifted
+  exact small.not_ge lifted
+abbrev SmallStoneCechRemainderForcesPseudocompactness := @p373_l09
+
 end Wilansky.TopologyForAnalysis.Appendix

@@ -6,7 +6,7 @@ import Mathlib.Analysis.LocallyConvex.WeakDual
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Topology TopologicalSpace Chapter12
-open scoped BoundedContinuousFunction RealInnerProductSpace
+open scoped BoundedContinuousFunction
 
 private theorem hilbertReflexive (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] : NormReflexive H := by
@@ -19,7 +19,7 @@ private theorem hilbertReflexive (H : Type*) [NormedAddCommGroup H]
       cont := F.continuous.comp R.continuous }
   refine ⟨R.symm pull,ContinuousLinearMap.ext fun g => ?_⟩
   obtain ⟨y,rfl⟩ := R.surjective g
-  change ⟪y,R.symm pull⟫_ℝ = pull y
+  change inner ℝ y (R.symm pull) = pull y
   rw [real_inner_comm]
   exact InnerProductSpace.toDual_symm_apply
 
@@ -76,7 +76,7 @@ private theorem totalFamilyDense {E : Type*} [NormedAddCommGroup E] [NormedSpace
     SeparableSpace (WeakDual ℝ E) := by
   let S := Submodule.span ℝ (range d)
   haveI : LocallyConvexSpace ℝ (WeakDual ℝ E) :=
-    inferInstanceAs (LocallyConvexSpace ℝ (WeakBilin (topDualPairing ℝ E)))
+    WeakBilin.locallyConvexSpace (B := topDualPairing ℝ E)
   have dense : Dense (S : Set (WeakDual ℝ E)) := by
     intro f
     by_contra outside

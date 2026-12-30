@@ -4,6 +4,13 @@ Albert Wilansky, *Topology for Analysis* (1970). The source pass produced
 unverified drafts. Counts describe the source inventory. Wilansky is now
 part of the [default build](../../BUILD.md).
 
+The [full Lean build of `dbdf2d5c`](https://github.com/wsollers/formalized-mathematics/actions/runs/52680870871)
+passed, including the Wilansky root. References below to uncompiled
+drafts describe the original source pass, not the status of that revision.
+The ten supplied proofs described below for §5.4, Tables 3, 16, 19,
+24, 31 and 42 and Note 41 are included in the implementation counts
+but await confirmation by the full Lean build.
+
 | Scope | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|
 | 1.1 | 61 | 16 | 1 | 78 |
@@ -30,8 +37,8 @@ part of the [default build](../../BUILD.md).
 | 5.1 | 51 | 0 | 2 | 53 |
 | 5.2 | 130 | 1 | 0 | 131 |
 | 5.3 | 66 | 3 | 1 | 70 |
-| 5.4 | 143 | 1 | 3 | 147 |
-| Chapter05, PDF 85–108, printed 65–88 | 390 | 5 | 6 | 401 |
+| 5.4 | 144 | 1 | 2 | 147 |
+| Chapter05, PDF 85–108, printed 65–88 | 391 | 5 | 5 | 401 |
 | 6.1 (introduction) | 0 | 0 | 0 | 0 |
 | 6.2 | 65 | 0 | 0 | 65 |
 | 6.3 | 26 | 5 | 0 | 31 |
@@ -84,13 +91,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
-| Tables 1–11, PDF 353–361 | 157 | 5 | 31 | 193 |
-| Tables 12–21, PDF 362–369 | 135 | 9 | 25 | 169 |
-| Tables 22–30, PDF 370–378 | 125 | 12 | 27 | 164 |
-| Tables 31–42, PDF 379–385 | 125 | 13 | 19 | 157 |
-| Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 589 | 40 | 111 | 740 |
-| Cumulative | 4852 | 427 | 247 | 5526 |
+| Tables 1–11, PDF 353–361 | 158 | 5 | 30 | 193 |
+| Tables 12–21, PDF 362–369 | 137 | 9 | 23 | 169 |
+| Tables 22–30, PDF 370–378 | 126 | 12 | 26 | 164 |
+| Tables 31–42, PDF 379–385 | 129 | 13 | 15 | 157 |
+| Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
+| Appendix, PDF 349–388, printed 329–368 | 598 | 40 | 102 | 740 |
+| Cumulative | 4862 | 427 | 237 | 5526 |
 
 ## Chapter 1
 
@@ -223,7 +230,7 @@ give the individual obstructions.
 
 Inspected the 24 rendered pages. Locators use extraction-order lines,
 following the mathematical bodies where problem numbers are detached.
-The 27 modules are **uncompiled, unverified Lean drafts**. The inventory
+The chapter now has 28 modules. The inventory
 covers 112 numbered problems: 39 ordinary, 46 in the 100 series and 27
 in the 200 series. The 183 records of kind `problem` comprise 180
 implemented and three open items. Definitions, notes, hints, counterexamples
@@ -241,13 +248,20 @@ exclude nontrivial clopen sets after reuniting the two halves. This gives
 233 connected topologies (`p095_l28_four`), of which 146 are T0
 (`p095_l28_four_tzero`).
 
-Six items remain open:
+The supplied [two-ended example](Chapter05/MinimalHausdorff.lean)
+in §5.4 (`p104_l28`, also Table 3) separates the two arms of each
+late row. In any coarser Hausdorff topology, separation from the ends
+and compactness of finitely many early rows recover all the original
+neighborhoods. No finite subcover can cover all the row limits in the
+exhibited cover.
+
+Five items remain open:
 
 - §5.1: the ambient knot obstruction, and Problem 208 without
   surjectivity. The latter has counterexample and corrected drafts.
 - §5.3: Example 3's unconditional countability inference. The drafts
   give the strict continuum bound, and countability under CH.
-- §5.4: a noncompact minimal Hausdorff example. Problems 107 and 208(b)
+- §5.4: Problems 107 and 208(b)
   have separate counterexamples and corrections for the empty set and
   singleton space respectively.
 
@@ -322,7 +336,7 @@ Twelve items remain open:
 
 The 30 pages use extraction-order locators, including continuations where
 the scan groups labels separately from their questions. The 48 modules
-include the new [Bohr model](Chapter08/Bohr.lean), pending CI. All 178 numbered problems
+include the [Bohr model](Chapter08/Bohr.lean). All 178 numbered problems
 are inventoried: 45 ordinary, 109 in the 100 series and 24 in the 200
 series. Of 259 records of kind `problem`, 238 are implemented, eight
 referenced and thirteen open. Notes, definitions, refutations and repairs
@@ -551,14 +565,14 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 66 modules. The introduction, rotated
+The Appendix has 72 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Twelve of those links point to canonical claims
+not add to the totals. Eleven of those table links point to canonical claims
 that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
@@ -566,7 +580,27 @@ The remaining 641 table assertions and 53 independent note items,
 plus 27 separate refutations and 19 corrections, give 740 records.
 Introductory illustrations reuse the corresponding entries.
 
-Six supplied proofs in Tables 18, 19 and 24 await the full Lean build.
+The supplied [metric convexity argument](Appendix/ConvexMetrics.lean)
+for Table 3 (`p355_l83`) constructs intermediate distances before
+extending the radii of compact balls. In Table 19, [clipped distance
+profiles](Appendix/LocalMetrics.lean) put a countable family of escaping
+sequences in one compact slice (`p367_l33`). In Table 24 the
+[small-remainder test](Appendix/BetaCompactness.lean) uses interpolation
+on a closed sequence in the range of an unbounded function (`p373_l09`).
+
+In Table 16, [Baire space times a fan](Appendix/FanProduct.lean)
+fails the compact test (`p365_l44`). For [Note 41](Appendix/HereditaryK.lean),
+disjoint open traces give a convergent sequence from a compact witness
+(`p388_l05_a`). In Table 42, [localization at a minimal prime](Appendix/MinimalPrimes.lean)
+gives a clopen basis (`p385_l63`).
+
+Three supplied Table 31 examples separate separability from that of
+the [Stone–Čech compactification of a group](Appendix/SparseGroups.lean)
+(`p379_l08`), from σ-compactness in the [weak topology of a reflexive
+space](Appendix/WeakSeparability.lean) (`p379_l73`, Note 22), and from
+separability of the weak-star dual (`p379_l90`).
+
+Six supplied proofs address Tables 18, 19 and 24.
 The [cylinder subbase](Appendix/CompactFactors.lean) gives countable
 reduction without Lindelöfness (`p366_l99`). [Collapsing the naturals](Appendix/Images.lean)
 gives a closed image of the line with no compact neighborhood at the
@@ -576,7 +610,7 @@ use interpolation on an open set to test its closure (`p372_l55`).
 The dense remainder augmentation holds for locally compact spaces
 (`p372_l58`) but fails for the rationals (`p372_l85`).
 
-Six Stone–Čech arguments are implemented pending the full Lean build.
+Six Stone–Čech arguments are implemented.
 [Table 20](Appendix/BetaConnectedness.lean) supplies proofs by finite
 component covers (`p368_l07`), connected open traces (`p368_l24`) and
 reciprocal sine oscillation (`p368_l38`, `p368_l43`). The dense-subspace
@@ -586,7 +620,7 @@ claim in Note 13 (`p386_l37`) uses a quotient map. The pointwise claim
 argument for the punctured remainder (`p387_l55`), not the further
 compactness inference under CH (`p387_l54`).
 
-Five covering arguments are implemented pending the full Lean build.
+Five covering arguments are implemented.
 [Compact-open tests](Appendix/CompactFactors.lean) give Lindelöfness
 and paracompactness in Tables 18 and 23 (`p366_l64`, `p371_l55`).
 [Metric quotients](Appendix/MetricCovers.lean) reduce a single cover
@@ -597,7 +631,7 @@ The even-cover test (`p371_l62`) remains open as printed. The
 excluded-point pair refutes it; the compatible-uniformity correction
 combines two Chapter 14 results.
 
-Eight further counterexamples are implemented pending the full Lean build.
+Eight further counterexamples are implemented.
 The [branch topology](Appendix/BranchSpaces.lean) gives two distinct
 [almost-disjoint examples](Appendix/AlmostDisjoint.lean). The maximal
 family is first countable and pseudocompact but not countably compact
@@ -614,8 +648,7 @@ compactness. The [modified plank](Appendix/CountabilityTransfers.lean)
 in Table 24 (`p372_l70`) instead has a closed C*-embedded copy of the
 naturals in a pseudocompact space.
 
-Table 26 (printed p. 354, PDF 374) also has twelve supplied proofs,
-counted here as implementations pending the full Lean build.
+Table 26 (printed p. 354, PDF 374) also has twelve supplied proofs.
 [Realcompact subspaces](Appendix/RealcompactSets.lean) treats Baire
 and cozero sets (`p374_l11`, `p374_l61`), inverse images (`p374_l66`),
 countable closed covers in normal spaces (`p374_l64`), adjoining a
@@ -819,8 +852,7 @@ Table 5 separation proof using an open-set indicator (`p357_l47`) and
 the Table 6 interval argument for derivatives (`p358_l49`), using
 Darboux's intermediate-value property rather than continuity.
 
-Thirteen further implementations are included in the inventory pending
-the full Lean build. In Tables 2 and 3, [filter limits](Appendix/MinimalFilters.lean)
+In Tables 2 and 3, [filter limits](Appendix/MinimalFilters.lean)
 give supplied proofs of second category for countably infinite minimal
 Hausdorff and minimal T3 spaces (`p354_l09`, `p354_l19`) and of compactness
 under minimal Hausdorffness and T2½ (`p355_l31`).
@@ -841,8 +873,7 @@ proof samples order intervals and cut endpoints (`p364_l15`).
 [Table 18](Appendix/SimpleExtensions.lean) reuses the countably compact
 noncompact simple extension to rule out Lindelöfness (`p366_l09`).
 
-Twelve supplied proofs are recorded pending the full Lean build. The
-[long line](Appendix/LongLine.lean) in Tables 3, 7, 21, 28 and 31 has
+The [long line](Appendix/LongLine.lean) in Tables 3, 7, 21, 28 and 31 has
 no last point, but every sequence lies in a compact interval (`p355_l121`,
 `p359_l105`). This rules out metrizability and σ-compactness (`p369_l84`,
 `p376_l22`). Coding cuts in countable bands bounds the cardinality by
@@ -863,8 +894,7 @@ to separate semiregularity from regularity (`p382_l46`). In Table 40,
 ±1, so even their closed convex hull cannot distinguish two points of
 a connected subset (`p384_l61`).
 
-Ten further Appendix claims have supplied proofs pending the full Lean
-build. [Finite sequences](Appendix/FiniteSequences.lean) give a strict
+[Finite sequences](Appendix/FiniteSequences.lean) give a strict
 LF space which is neither Baire nor metrizable (`p353_l92`, `p369_l92`)
 and show that neither bornologicity nor countably infinite dimension with
 local convexity implies pseudometrizability (`p378_l51`, `p378_l63`).
@@ -880,8 +910,8 @@ restoring completeness (`p355_l27`). The Table 4 correction
 the fixed-distance claim refuted by Problem 9.1.208.
 
 The [step-function compactum](Appendix/StepFunctions.lean) supplies three
-proofs in Tables 29 and 30 (`p377_l46`, `p377_l57`, `p378_l56`), pending
-the full Lean build. Its countable dense set meets every nonempty open
+proofs in Tables 29 and 30 (`p377_l46`, `p377_l57`, `p378_l56`).
+Its countable dense set meets every nonempty open
 set, but every real cut requires a different basic neighborhood.
 [Table 3](Appendix/TableConsequences.lean) has a separate refutation and
 repair for `p355_l66`: the zero subgroup leaves the line noncompact,
@@ -889,7 +919,7 @@ while any positive period gives a compact interval of representatives.
 Table 24 (`p373_l20`) reuses the [singleton-factor counterexample](Chapter08/RealComparisons.lean)
 from Chapter 8. Neither false original is counted as proved.
 
-Two more supplied proofs await CI. In Table 12, a [compact subgroup](Appendix/LocalGroups.lean)
+In Table 12, a [compact subgroup](Appendix/LocalGroups.lean)
 of countable character lets one lift a local base from that subgroup
 to the group (`p362_l27`). In Table 24, the [ideal of functions vanishing
 on a tail](Appendix/RealFunctionTests.lean) of an unbounded function lies
@@ -909,9 +939,8 @@ and the finite-dimensional reading of FD.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
-and Stone–Čech remainders. The nine independent note gaps are in Notes
-4, 8, 13, 14, 18, 32, 36 and 41. The last of these is the direction
-from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
+and Stone–Čech remainders. The eight independent note gaps are in Notes
+4, 8, 13, 14, 18, 32 and 36.
 
 ## Book reconciliation
 
@@ -921,7 +950,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,526 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 247 open records, 136 from the chapters and 111 from the Appendix.
+all 237 open records, 135 from the chapters and 102 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
