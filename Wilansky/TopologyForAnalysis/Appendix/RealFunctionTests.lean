@@ -1,5 +1,6 @@
 import Wilansky.TopologyForAnalysis.Chapter04.FunctionalSeparation
 import Wilansky.TopologyForAnalysis.Chapter04.PointwiseLimits
+import Wilansky.TopologyForAnalysis.Chapter04.Tower
 import Wilansky.TopologyForAnalysis.Chapter05.Connectedness
 import Mathlib.Analysis.Calculus.Darboux
 
@@ -31,6 +32,13 @@ theorem p357_l47 {X : Type*} [TopologicalSpace X]
     exact EReal.coe_le_coe_iff.mp bound
   · rintro _ rfl; exact le_rfl
 abbrev LowerSemicontinuousSupremaForceCompleteRegularity := @p357_l47
+
+theorem p357_l50 : @T3Space Tower.Point Tower.topology ∧
+    ¬ @CompletelyRegularSpace Tower.Point Tower.topology := by
+  letI := Tower.topology
+  haveI : T3Space Tower.Point := p081_l31_t3.1
+  exact ⟨inferInstance,fun regular => p081_l31_t3.2 (p081_l13.mpr ⟨regular,inferInstance⟩)⟩
+abbrev RegularTowerNotCompletelyRegular := p357_l50
 
 theorem p358_l49 {f : ℝ → ℝ} (smooth : Differentiable ℝ f)
     {S : Set ℝ} (connected : IsPreconnected S) : IsPreconnected (deriv f '' S) := by

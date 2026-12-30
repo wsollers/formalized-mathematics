@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 130 | 5 | 49 | 184 |
-| Tables 12–21, PDF 362–369 | 129 | 9 | 31 | 169 |
+| Tables 1–11, PDF 353–361 | 141 | 5 | 38 | 184 |
+| Tables 12–21, PDF 362–369 | 131 | 9 | 29 | 169 |
 | Tables 22–30, PDF 370–378 | 112 | 12 | 40 | 164 |
 | Tables 31–42, PDF 379–385 | 122 | 13 | 22 | 157 |
 | Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 540 | 40 | 151 | 731 |
-| Cumulative | 4800 | 427 | 289 | 5516 |
+| Appendix, PDF 349–388, printed 329–368 | 553 | 40 | 138 | 731 |
+| Cumulative | 4813 | 427 | 276 | 5516 |
 
 ## Chapter 1
 
@@ -542,7 +542,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 54 modules. The introduction, rotated
+The Appendix has 59 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -810,6 +810,28 @@ Table 5 separation proof using an open-set indicator (`p357_l47`) and
 the Table 6 interval argument for derivatives (`p358_l49`), using
 Darboux's intermediate-value property rather than continuity.
 
+Thirteen further implementations are included in the inventory pending
+the full Lean build. In Tables 2 and 3, [filter limits](Appendix/MinimalFilters.lean)
+give supplied proofs of second category for countably infinite minimal
+Hausdorff and minimal T3 spaces (`p354_l09`, `p354_l19`) and of compactness
+under minimal Hausdorffness and T2½ (`p355_l31`).
+[Identifying a remainder point](Appendix/MinimalCompactness.lean) gives
+compactness for minimal Tychonoff, T4 and locally compact Hausdorff spaces
+(`p355_l29_a`, `p355_l29_b`, `p355_l29_c`). The completely regular minimal
+T3 case (`p355_l33`) follows from the Tychonoff case.
+
+In [Table 4](Appendix/CompleteSums.lean), the incomplete sequentially
+complete uniformity of Problem 11.4.2 retains the real line's countable
+base (`p356_l74`). The supplied proof for Note 4 (`p356_l75`) uses finite
+interpolation on the naturals with one remainder point. It does not
+settle the separate bornological or barrel claims. [Table 5](Appendix/RealFunctionTests.lean)
+reuses the Chapter 4 tower (`p357_l50`). A new point receiving a sequence
+without a cluster point proves the [Table 7](Appendix/CountableTests.lean)
+absolute sequential closedness test (`p359_l07`). The [Table 14](Appendix/CountableWitnesses.lean)
+proof samples order intervals and cut endpoints (`p364_l15`).
+[Table 18](Appendix/SimpleExtensions.lean) reuses the countably compact
+noncompact simple extension to rule out Lindelöfness (`p366_l09`).
+
 The refutations concern the hemicompact k-space claim above, the
 point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
@@ -833,7 +855,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,516 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 289 open records, 138 from the chapters and 151 from the Appendix.
+all 276 open records, 138 from the chapters and 138 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

@@ -414,6 +414,8 @@ import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
 import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
 import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces
 import Wilansky.TopologyForAnalysis.Appendix.MetricCovers
+import Wilansky.TopologyForAnalysis.Appendix.MinimalCompactness
+import Wilansky.TopologyForAnalysis.Appendix.MinimalFilters
 import Wilansky.TopologyForAnalysis.Appendix.NeighborhoodCriteria
 import Wilansky.TopologyForAnalysis.Appendix.OpenClosureTests
 import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples

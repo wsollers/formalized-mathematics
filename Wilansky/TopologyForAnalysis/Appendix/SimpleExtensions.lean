@@ -71,6 +71,13 @@ theorem p354_l92 : ∃ t : TopologicalSpace (Beta ℕ × Beta ℕ),
   exact hit ⟨eta n,fun equal => outside ⟨n,equal⟩,rfl⟩
 abbrev AbsolutelyClosedCountablyCompactNoncompactExtension := p354_l92
 
+open Chapter08 in
+theorem p366_l09 : ∃ t : TopologicalSpace (Beta ℕ × Beta ℕ),
+    @AbsolutelyClosed.{0,0} _ t ∧ ¬ @LindelofSpace _ t := by
+  obtain ⟨t,absolute,countable,noncompact⟩ := p354_l92
+  exact ⟨t,absolute,fun lindelof => noncompact (@Chapter05.theorem_5_4_1 _ t lindelof countable)⟩
+abbrev AbsolutelyClosedHausdorffNeedNotBeLindelof := p366_l09
+
 theorem p366_l56 [LindelofSpace X] (small : IsLindelof Sᶜ) :
     @LindelofSpace X (SimpleExtension original S) := by
   apply (@isLindelof_univ_iff X (SimpleExtension original S)).mp

@@ -21,40 +21,52 @@ theorem problem_8_3_206_ac (absolute : AbsolutelyClosed.{u,u} X) :
   fun _ _ _ e embedding _ _ => absolute.2 _ e embedding
 abbrev AbsoluteClosednessTestsOnePointSuperspaces := @problem_8_3_206_ac
 
-theorem problem_8_3_206_cb [T2Space X] (test : closedInOneMorePoint X) :
-    openBasesCluster X := by
-  intro B base opened
-  by_contra! fails
-  let F := BaseFilter base
-  letI : TopologicalSpace (Option X) := specialPoint X (· ∈ F) univ_mem
+def filterExtension (F : Filter X) : TopologicalSpace (Option X) :=
+  specialPoint X (· ∈ F) univ_mem
     (fun _ _ => inter_mem) (fun _ _ inside near => mem_of_superset near inside)
-  have embedding : IsEmbedding (some : X → Option X) := specialEmbedding _ _ _ _
+
+theorem filterExtensionHausdorff [T2Space X] (F : Filter X)
+    (escapes : ∀ x, ∃ U ∈ F, IsOpen U ∧ x ∉ closure U) :
+    @T2Space (Option X) (filterExtension F) := by
+  letI := filterExtension F
   have lift (U : Set X) (regular : IsOpen U) : IsOpen (some '' U) :=
     ⟨by rwa [preimage_image_eq U (Option.some_injective X)],by simp⟩
   have separate (x : X) : ∃ U V : Set (Option X), IsOpen U ∧ IsOpen V ∧
       none ∈ U ∧ some x ∈ V ∧ Disjoint U V := by
-    obtain ⟨S,member,away⟩ := fails x
+    obtain ⟨S,member,opened,away⟩ := escapes x
     have trace : some ⁻¹' insert none (some '' S) = S := by
       ext y
       simp
     refine ⟨insert none (some '' S),some '' (closure S)ᶜ,
-      ⟨by rw [trace]; exact opened S member,fun _ => ⟨S,member,trace.ge⟩⟩,
+      ⟨by rw [trace]; exact opened,fun _ => mem_of_superset member trace.ge⟩,
       lift _ isClosed_closure.isOpen_compl,mem_insert _ _,mem_image_of_mem _ away,?_⟩
     apply disjoint_left.mpr
     rintro _ hit ⟨y,missing,rfl⟩
     have inside : y ∈ S := by simpa using hit
     exact missing (subset_closure inside)
+  constructor
+  rintro (_|x) (_|y) different
+  · exact (different rfl).elim
+  · exact separate y
+  · obtain ⟨U,V,first,second,left,right,apart⟩ := separate x
+    exact ⟨V,U,second,first,right,left,apart.symm⟩
+  · obtain ⟨U,V,first,second,left,right,apart⟩ :=
+      t2_separation (show x ≠ y from fun same => different (congrArg some same))
+    exact ⟨_,_,lift U first,lift V second,mem_image_of_mem _ left,mem_image_of_mem _ right,
+      disjoint_image_of_injective (Option.some_injective X) apart⟩
+
+theorem problem_8_3_206_cb [T2Space X] (test : closedInOneMorePoint X) :
+    openBasesCluster X := by
+  intro B base opened
+  by_contra! fails
+  let F := BaseFilter base
+  letI := filterExtension F
+  have embedding : IsEmbedding (some : X → Option X) := specialEmbedding _ _ _ _
   haveI : T2Space (Option X) := by
-    constructor
-    rintro (_|x) (_|y) different
-    · exact (different rfl).elim
-    · exact separate y
-    · obtain ⟨U,V,first,second,left,right,apart⟩ := separate x
-      exact ⟨V,U,second,first,right,left,apart.symm⟩
-    · obtain ⟨U,V,first,second,left,right,apart⟩ :=
-        t2_separation (show x ≠ y from fun same => different (congrArg some same))
-      exact ⟨_,_,lift U first,lift V second,mem_image_of_mem _ left,mem_image_of_mem _ right,
-        disjoint_image_of_injective (Option.some_injective X) apart⟩
+    apply filterExtensionHausdorff F
+    intro x
+    obtain ⟨S,member,away⟩ := fails x
+    exact ⟨S,⟨S,member,Subset.rfl⟩,opened S member,away⟩
   have closed := test _ _ embedding none (by ext y; cases y <;> simp)
   obtain ⟨S,member,inside⟩ := closed.isOpen_compl.2 (by simp)
   obtain ⟨x,hit⟩ := base.nonempty _ member

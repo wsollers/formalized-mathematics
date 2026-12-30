@@ -1,8 +1,12 @@
 import Wilansky.TopologyForAnalysis.Chapter03.ArithmeticExamples
+import Wilansky.TopologyForAnalysis.Chapter08.NaturalRemainder
 import Wilansky.TopologyForAnalysis.Chapter08.Retracts
+import Wilansky.TopologyForAnalysis.Chapter08.ZeroFamilies
 import Wilansky.TopologyForAnalysis.Chapter09.Transfers
 import Wilansky.TopologyForAnalysis.Chapter11.Initial
+import Wilansky.TopologyForAnalysis.Chapter11.RealTests
 import Wilansky.TopologyForAnalysis.Chapter12.Products
+import Wilansky.TopologyForAnalysis.Chapter13.UniformTests
 import Mathlib.Topology.Algebra.GroupCompletion
 
 noncomputable section
@@ -33,6 +37,65 @@ theorem p356_l12 {E : Type*} [AddCommGroup E] [UniformSpace E] [IsUniformAddGrou
   rw [sum]
   exact (closed.add_right_of_isCompact (compact.image (Completion.continuous_coe E))).isComplete
 abbrev CompletePlusCompactIsComplete := @p356_l12
+
+theorem p356_l74 : ∃ u : UniformSpace ℝ,
+    @SecondCountableTopology ℝ u.toTopologicalSpace ∧
+    @SequentialCompleteness ℝ u ∧ ¬ @CompleteSpace ℝ u := by
+  obtain ⟨same,sequential,incomplete⟩ := problem_11_4_2_c
+  exact ⟨BetaUniformity ℝ,by rw [same]; exact Chapter05.p095_l47,sequential,incomplete⟩
+abbrev SecondCountableSequentiallyCompleteButIncomplete := p356_l74
+
+-- On a pseudofinite space compact tests see only finitely many values.
+-- Interpolate the characteristic function of the added point on each test.
+theorem p356_l75 : ∃ (X : Type) (_ : TopologicalSpace X),
+    T35Space X ∧ Realcompact X ∧ ¬ CompleteSpace C(X,ℝ) := by
+  classical
+  obtain ⟨z,outside⟩ := betaNatOutside
+  let X := ↥(AddedNaturalPoint z)
+  haveI : Countable X := (problem_8_3_103_count z).to_subtype
+  refine ⟨X,inferInstance,inferInstance,theorem_8_6_3,fun complete => ?_⟩
+  let p : X := added z
+  let h (x : X) : ℝ := if x = p then 1 else 0
+  have interpolate (S : Finset X) : ∃ f : C(X,ℝ), ∀ x ∈ S, f x = h x := by
+    obtain ⟨f,zero,one,_⟩ := problem_8_3_5 (S.erase p).finite_toSet.isClosed
+      (isCompact_singleton (x := p)) (disjoint_singleton_right.mpr (by simp))
+    refine ⟨f,fun x member => ?_⟩
+    by_cases same : x = p
+    · rw [show h x = 1 from if_pos same]
+      exact one same
+    · rw [show h x = 0 from if_neg same]
+      exact zero (Finset.mem_erase.mpr ⟨same,member⟩)
+  choose f agrees using interpolate
+  -- Finite subsets ordered by inclusion direct this net.
+  have small : CauchySeq f := by
+    apply cauchySeq_iff_tendsto.mpr
+    intro U entourage
+    obtain ⟨K,V,compact,near,inside⟩ :=
+      (ContinuousMap.mem_compactConvergence_entourage_iff _).mp entourage
+    have finite := problem_8_3_103_b outside K compact
+    change ∀ᶠ pair : Finset X × Finset X in atTop, (f pair.1,f pair.2) ∈ U
+    refine eventually_atTop.mpr ⟨(finite.toFinset,finite.toFinset),fun pair larger => ?_⟩
+    apply inside
+    intro x member
+    have hit := finite.mem_toFinset.mpr member
+    change (f pair.1 x,f pair.2 x) ∈ V
+    rw [agrees _ x (larger.1 hit),agrees _ x (larger.2 hit)]
+    exact refl_mem_uniformity near
+  obtain ⟨g,limit⟩ : ∃ g, Tendsto f atTop (𝓝 g) := complete.complete small
+  have values (x : X) : g x = h x := by
+    apply tendsto_nhds_unique (((continuous_eval_const x).tendsto g).comp limit)
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ge_atTop ({x} : Finset X)] with S large
+    exact (agrees S x (large (Finset.mem_singleton_self _))).symm
+  have dense : DenseRange (naturalIn z) := liftDense (subset_insert z _) etaDense
+  have vanish : ⇑g = fun _ => (0 : ℝ) := by
+    apply dense.equalizer g.continuous continuous_const
+    funext n
+    have different : naturalIn z n ≠ p := fun same => outside ⟨n,congrArg Subtype.val same⟩
+    exact (values _).trans (if_neg different)
+  have atPoint : g p = 1 := (values p).trans (if_pos rfl)
+  exact zero_ne_one ((congrFun vanish p).symm.trans atPoint)
+abbrev RealcompactSourceWithIncompleteCompactOpenSpace := p356_l75
 
 theorem p356_l77 : ∃ A B : Set ℝ, IsComplete A ∧ IsComplete B ∧ ¬ IsComplete (A+B) := by
   obtain ⟨A,B,left,right,different⟩ := Chapter12.problem_12_1_22

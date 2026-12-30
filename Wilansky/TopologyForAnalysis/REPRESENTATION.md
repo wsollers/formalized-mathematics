@@ -634,6 +634,18 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- In Tables 2 and 3 minimality compares topologies on the same carrier.
+  Lean's `t ≤ s` means that `s` is coarser. In the T2½ row only
+  Hausdorffness must survive coarsening; in the completely regular T3
+  row the comparison class is T3. The minimal T3 category conclusion
+  uses the empty-space convention of Chapter 9.
+- In Table 4 and Note 4, completeness of the real function space uses
+  uniform convergence on compact sets. The interpolants form a net
+  indexed by finite subsets ordered by inclusion, not a sequence of
+  functions indexed by points.
+- In Table 7 absolute sequential closedness tests the embedded copy in
+  Hausdorff superspaces. The proof needs only the universe of the
+  original space: the extension has carrier `Option X`.
 - Table 19 compares two topologies on one carrier. The identity goes
   from the finer to the original topology. Its extension can take a
   new point to an original point; only inclusion of the target

@@ -1,10 +1,41 @@
 import Wilansky.TopologyForAnalysis.Appendix.Witnesses
+import Wilansky.TopologyForAnalysis.Chapter08.AbsoluteClosedness
 import Wilansky.TopologyForAnalysis.Chapter08.SeparationTests
 import Wilansky.TopologyForAnalysis.Chapter08.Boundedness
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Topology TopologicalSpace Chapter04 Chapter05 Chapter07 Chapter08
+universe u
+
+open Filter in
+theorem p359_l07 {X : Type u} [TopologicalSpace X] [T3Space X]
+    (absolute : ∀ (Y : Type u) [TopologicalSpace Y] [T2Space Y] (e : X → Y),
+      IsEmbedding e → IsSeqClosed (range e)) : CountablyCompactSpace X := by
+  apply theorem_7_1_2_ii.mpr
+  intro sequence
+  by_contra! fails
+  let F := Filter.map sequence atTop
+  letI := filterExtension F
+  haveI : T2Space (Option X) := by
+    apply filterExtensionHausdorff F
+    intro x
+    have misses := mt (lemma_7_1_1 (x := x) sequence).mpr (fails x)
+    obtain ⟨U,bad⟩ := not_forall.mp misses
+    obtain ⟨near,rare⟩ := Classical.not_imp.mp bad
+    obtain ⟨K,around,closed,inside⟩ := exists_mem_nhds_isClosed_subset near
+    have tail : Uᶜ ∈ F := not_frequently.mp rare
+    refine ⟨Kᶜ,mem_of_superset tail (compl_subset_compl.mpr inside),closed.isOpen_compl,?_⟩
+    rw [closure_compl]
+    exact fun miss => miss (mem_interior_iff_mem_nhds.mpr around)
+  have embedding : IsEmbedding (some : X → Option X) := specialEmbedding _ _ _ _
+  have limit : Tendsto (some ∘ sequence) atTop (𝓝 none) :=
+    tendsto_nhds.mpr fun _ opened hit => opened.2 hit
+  have absent : none ∉ range (some : X → Option X) := by simp
+  have inside (n : ℕ) : (some ∘ sequence) n ∈ range (some : X → Option X) :=
+    mem_range_self (sequence n)
+  exact absent (absolute _ _ embedding inside limit)
+abbrev AbsolutelySequentiallyClosedRegularHausdorffCountablyCompact := @p359_l07
 
 private def lowerNaturals : TopologicalSpace ℕ where
   IsOpen U := ∀ m n : ℕ, m ≤ n → n ∈ U → m ∈ U
