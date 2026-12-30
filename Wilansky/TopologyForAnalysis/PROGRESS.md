@@ -7,9 +7,9 @@ part of the [default build](../../BUILD.md).
 The [full Lean build of `dbdf2d5c`](https://github.com/wsollers/formalized-mathematics/actions/runs/52680870871)
 passed, including the Wilansky root. References below to uncompiled
 drafts describe the original source pass, not the status of that revision.
-The ten supplied proofs described below for §5.4, Tables 3, 16, 19,
-24, 31 and 42 and Note 41 are included in the implementation counts
-but await confirmation by the full Lean build.
+The ten supplied proofs for §5.4, Tables 3, 16, 19, 24, 31 and 42 and
+Note 41 and the six product results for §7.4 and Table 24 are included
+in the implementation counts but await confirmation by the full Lean build.
 
 | Scope | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|
@@ -50,8 +50,8 @@ but await confirmation by the full Lean build.
 | 7.1 | 82 | 7 | 1 | 90 |
 | 7.2 | 36 | 6 | 2 | 44 |
 | 7.3 | 52 | 5 | 4 | 61 |
-| 7.4 | 30 | 0 | 5 | 35 |
-| Chapter07, PDF 141–156, printed 121–136 | 200 | 18 | 12 | 230 |
+| 7.4 | 33 | 0 | 2 | 35 |
+| Chapter07, PDF 141–156, printed 121–136 | 203 | 18 | 9 | 230 |
 | 8.1 | 106 | 9 | 4 | 119 |
 | 8.2 | 31 | 0 | 2 | 33 |
 | 8.3 | 87 | 1 | 2 | 90 |
@@ -93,11 +93,11 @@ but await confirmation by the full Lean build.
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
 | Tables 1–11, PDF 353–361 | 158 | 5 | 30 | 193 |
 | Tables 12–21, PDF 362–369 | 137 | 9 | 23 | 169 |
-| Tables 22–30, PDF 370–378 | 126 | 12 | 26 | 164 |
+| Tables 22–30, PDF 370–378 | 129 | 12 | 23 | 164 |
 | Tables 31–42, PDF 379–385 | 129 | 13 | 15 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 598 | 40 | 102 | 740 |
-| Cumulative | 4862 | 427 | 237 | 5526 |
+| Appendix, PDF 349–388, printed 329–368 | 601 | 40 | 99 | 740 |
+| Cumulative | 4868 | 427 | 231 | 5526 |
 
 ## Chapter 1
 
@@ -303,7 +303,7 @@ Seven items remain open:
 
 Inspected the 16 rendered pages. Locators use extraction-order lines,
 following the mathematical bodies rather than detached problem numbers.
-The 23 modules are **uncompiled, unverified Lean drafts**. All 104
+The chapter now has 25 modules. All 104
 numbered problems are inventoried: 25 ordinary, 42 in the 100 series
 and 37 in the 200 series. The 124 records of kind `problem` comprise
 113 implemented, four referenced and seven open. Definitions, hints,
@@ -316,7 +316,15 @@ claims, refutations and repairs are separate.
 | 7.3 | 1–4 | 101–103, 201–218 |
 | 7.4 | 1–2 | 101–110, 201–203 |
 
-Twelve items remain open:
+The supplied [power construction](Chapter07/PowerThresholds.lean)
+proves the two-factor failure (`p154_l12`) and addresses both thresholds
+in the Frolík remark (`p155_l09`, `p155_l09_infinite`). Wilansky cites
+the result without a proof. The [joint limit argument](Chapter07/JointLimits.lean)
+uses later results from Chapters 8, 10 and 14 to choose simultaneous
+limits in βℕ. Below the threshold a tag is always unused. At the
+threshold, nonempty open cylinders form a locally finite sequence.
+
+Nine items remain open:
 
 - §7.1 Problem 12 needs a nontrivial sequence condition; constant
   sequences otherwise suffice even in an infinite discrete space.
@@ -327,8 +335,6 @@ Twelve items remain open:
   must distinguish a full transversal from its potentially empty trace.
 - §7.4 Problem 108 needs inhabited factors. This and the seven preceding
   qualifications have separate counterexamples and corrected drafts.
-  The two-factor failure for countable compactness and the finite and
-  infinite power thresholds in the Frolík remark are not proved here.
   The assertion equating the ultrafilter lemma with full choice over
   a choice-free foundation is not justified by the classical proofs.
 
@@ -565,20 +571,25 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 72 modules. The introduction, rotated
+The Appendix has 73 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Eleven of those table links point to canonical claims
-that remain open, including the Hilbert cube, products of countably
-compact spaces, and the weak Banach example. Distinct consequences
+not add to the totals. Ten of those table links point to canonical claims
+that remain open, including the Hilbert cube and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
 plus 27 separate refutations and 19 corrections, give 740 records.
 Introductory illustrations reuse the corresponding entries.
+
+The supplied [Table 24 product examples](Appendix/ProductFailures.lean)
+use the §7.4 construction at thresholds two, three and ℵ₀ (`p372_l73`,
+`p372_l88`, `p372_l93`). All factors can be equal. The smaller powers
+are countably compact, while each failing product has a continuous
+real function unbounded above.
 
 The supplied [metric convexity argument](Appendix/ConvexMetrics.lean)
 for Table 3 (`p355_l83`) constructs intermediate distances before
@@ -950,7 +961,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,526 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 237 open records, 135 from the chapters and 102 from the Appendix.
+all 231 open records, 132 from the chapters and 99 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

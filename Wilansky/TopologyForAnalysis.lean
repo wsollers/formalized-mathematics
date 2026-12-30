@@ -152,6 +152,8 @@ import Wilansky.TopologyForAnalysis.Chapter07.UniversalNets
 import Wilansky.TopologyForAnalysis.Chapter07.Weston
 import Wilansky.TopologyForAnalysis.Chapter07.Products
 import Wilansky.TopologyForAnalysis.Chapter07.SequentialProducts
+import Wilansky.TopologyForAnalysis.Chapter07.JointLimits
+import Wilansky.TopologyForAnalysis.Chapter07.PowerThresholds
 import Wilansky.TopologyForAnalysis.Chapter07.ThinCubes
 import Wilansky.TopologyForAnalysis.Chapter07.ChoiceProduct
 import Wilansky.TopologyForAnalysis.Chapter07.LocalProducts
@@ -434,6 +436,7 @@ import Wilansky.TopologyForAnalysis.Appendix.OpenClosureTests
 import Wilansky.TopologyForAnalysis.Appendix.OrderedBases
 import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
 import Wilansky.TopologyForAnalysis.Appendix.PPoints
+import Wilansky.TopologyForAnalysis.Appendix.ProductFailures
 import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
 import Wilansky.TopologyForAnalysis.Appendix.RealFunctionTests

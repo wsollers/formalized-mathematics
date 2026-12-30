@@ -356,6 +356,15 @@ aliases do not count as extra source items.
   encode all subsets of the naturals, obstructing subsequence convergence.
   No sequential obstruction alone is used to disprove countable compactness.
   Local compactness of products requires inhabited factors for necessity.
+- In the Frolík remark, `¬ Nonempty (I ↪ J)` expresses that the exponent
+  `J` is smaller than the threshold `I`, including the empty power. The
+  supplied construction takes `I` to be `Fin n` for positive `n` or `ℕ`.
+  Its points are pairs in `OnePoint ℕ × Beta ℕ`. Each remainder point
+  is omitted above one tag; all natural points and the entire fibre at
+  infinity remain. For a finite family of sequences the same proper
+  filter gives all coordinate limits, not just unrelated cluster points.
+  At the threshold the open cylinders force a common value in every
+  tagged fibre, hence a natural point, which isolation rules out.
 - Subseries use Boolean masks indexed from zero; the first ternary term
   is `2 / 3`. The classification uses continuous maps on the mask space
   with independent additive increments. Sawteeth are continuous real
