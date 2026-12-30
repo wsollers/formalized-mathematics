@@ -4,8 +4,10 @@ import Wilansky.TopologyForAnalysis.Chapter07.Countable
 import Wilansky.TopologyForAnalysis.Chapter07.TotalBoundedness
 import Wilansky.TopologyForAnalysis.Chapter08.Boundedness
 import Wilansky.TopologyForAnalysis.Chapter04.BoundedFunctions
+import Wilansky.TopologyForAnalysis.Chapter11.Extension
+import Wilansky.TopologyForAnalysis.Appendix.Separability
 import Mathlib.Order.Filter.AtTopBot.Finset
-import Mathlib.Topology.Algebra.IsUniformGroup.Defs
+import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Instances.ZMod
 import Mathlib.Data.ZMod.Basic
@@ -248,5 +250,41 @@ theorem p370_l35 : IsTopologicalAddGroup boundedRows ∧ T2Space boundedRows ∧
   refine ⟨inferInstance,inferInstance,sparseUniform sparseIncluded,fun normal => ?_⟩
   exact p359_l86.2 (Chapter08.problem_8_5_103_corrected.mp p359_l86.1)
 abbrev UniformRealTestsDoNotForceGroupNormality := p370_l35
+
+open Chapter08 Cardinal in
+theorem p379_l08 : IsTopologicalAddGroup sparseGroup ∧ T2Space sparseGroup ∧
+    SeparableSpace (Beta sparseGroup) ∧ ¬ SeparableSpace sparseGroup := by
+  haveI : SeparableSpace RowCube := p379_l43 (A := fun _ : ℕ × ℝ => ZMod 2)
+    (by simp [mk_prod,mk_real,aleph0_mul_continuum])
+  -- The product uniformity on the subgroup is its group uniformity.
+  letI : UniformSpace RowCube := IsTopologicalAddGroup.rightUniformSpace RowCube
+  haveI : IsUniformAddGroup RowCube := isUniformAddGroup_of_addCommGroup
+  have extension : CStarEmbedded (Subtype.val : sparseGroup → RowCube) := by
+    intro f _
+    have uniform := sparseUniform (G := sparseGroup) le_rfl f
+    rw [IsUniformAddGroup.rightUniformSpace_eq (G := ↥sparseGroup)] at uniform
+    obtain ⟨F,regular,agrees⟩ := Chapter11.p234_l25 sparseDense uniform
+    exact ⟨⟨F,regular.continuous⟩,funext agrees⟩
+  obtain ⟨h,_⟩ := theorem_8_5_2 ⟨p172_l05 sparseDense,inferInstance⟩ extension
+  refine ⟨inferInstance,inferInstance,h.surjective.denseRange.separableSpace h.continuous,?_⟩
+  intro separable
+  obtain ⟨D,few,dense⟩ := exists_countable_dense sparseGroup
+  have small : (⋃ g ∈ D, {i | g.val i ≠ 0}).Countable :=
+    few.biUnion fun g _ => g.property
+  obtain ⟨i,unused⟩ : ∃ i, i ∉ ⋃ g ∈ D, {i | g.val i ≠ 0} := by
+    by_contra! full
+    exact not_countable_univ (small.mono fun i _ => full i)
+  have fixed : ∀ g : sparseGroup, g.val i = 0 := by
+    have regular : Continuous (fun g : sparseGroup => g.val i) :=
+      (continuous_apply i).comp continuous_subtype_val
+    exact fun g => closure_minimal (t := {g : sparseGroup | g.val i = 0})
+      (fun d hit => Classical.byContradiction fun ne => unused (mem_iUnion₂.mpr ⟨d,hit,ne⟩))
+      (isClosed_eq regular continuous_const) (dense g)
+  have impossible : (1 : ZMod 2) = 0 :=
+    closure_minimal (t := {g : RowCube | g i = 0})
+      (fun g hit => fixed ⟨g,hit⟩) (isClosed_eq (continuous_apply i) continuous_const)
+      (sparseDense (fun _ => 1))
+  exact one_ne_zero impossible
+abbrev NonseparableGroupWithSeparableStoneCech := p379_l08
 
 end Wilansky.TopologyForAnalysis.Appendix

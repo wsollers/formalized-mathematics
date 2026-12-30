@@ -411,8 +411,10 @@ import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
 import Wilansky.TopologyForAnalysis.Appendix.Decompositions
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
+import Wilansky.TopologyForAnalysis.Appendix.FanProduct
 import Wilansky.TopologyForAnalysis.Appendix.FiniteSequences
 import Wilansky.TopologyForAnalysis.Appendix.FirstCountability
+import Wilansky.TopologyForAnalysis.Appendix.HereditaryK
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Appendix.Inversions
 import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
@@ -423,6 +425,7 @@ import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces
 import Wilansky.TopologyForAnalysis.Appendix.MetricCovers
 import Wilansky.TopologyForAnalysis.Appendix.MinimalCompactness
 import Wilansky.TopologyForAnalysis.Appendix.MinimalFilters
+import Wilansky.TopologyForAnalysis.Appendix.MinimalPrimes
 import Wilansky.TopologyForAnalysis.Appendix.NeighborhoodCriteria
 import Wilansky.TopologyForAnalysis.Appendix.OpenClosureTests
 import Wilansky.TopologyForAnalysis.Appendix.OrderedBases
@@ -447,4 +450,5 @@ import Wilansky.TopologyForAnalysis.Appendix.TopologyChanges
 import Wilansky.TopologyForAnalysis.Appendix.TwoLimits
 import Wilansky.TopologyForAnalysis.Appendix.VectorCategory
 import Wilansky.TopologyForAnalysis.Appendix.WeakEvaluations
+import Wilansky.TopologyForAnalysis.Appendix.WeakSeparability
 import Wilansky.TopologyForAnalysis.Appendix.Witnesses
