@@ -118,6 +118,30 @@ theorem p115_l15 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f
 
 abbrev PolynomialFourierConvergence := @p115_l15
 
+open Chapter04
+
+/-- PDF 115, lines 21–26. Evaluate at x and use the exponential
+formula for each character. This gives the bilateral series and its
+symmetric partial sums at the same point. -/
+theorem p115_l22 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f.val) (x : ℝ) :
+    HasSum (fun n : ℤ => ContinuousFourierTransform f n *
+      complexExp (2 * (firstSineZero : ℂ) * Complex.I * n * x)) (f.val x) ∧
+    Tendsto (fun M => ∑ n ∈ frequencyBand M, ContinuousFourierTransform f n *
+      complexExp (2 * (firstSineZero : ℂ) * Complex.I * n * x)) atTop (𝓝 (f.val x)) := by
+  simp_rw [← characterExponential]
+  constructor
+  · obtain ⟨_, N, c, expansion⟩ := polynomial
+    have series : Tendsto (fun s : Finset ℤ =>
+        ∑ n ∈ s, characterTerm (ContinuousFourierTransform f n) n) atTop (𝓝 f.val) :=
+      (p115_l03 (f := f) expansion).2
+    have evaluated := tendsto_pi_nhds.mp series x
+    simp only [Finset.sum_apply, characterTerm] at evaluated
+    exact evaluated
+  · simp_rw [← trigSumAt]
+    exact convergenceBridge.mp ((p115_l15 (f := f) polynomial).2 x)
+
+abbrev PolynomialPointwiseFourierSeries := @p115_l22
+
 end
 
 end Tao.Analysis2.Chapter05

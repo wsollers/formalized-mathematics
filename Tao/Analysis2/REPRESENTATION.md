@@ -2299,6 +2299,9 @@ of the transform with the character inner products in the
 bilateral sum. The uniform error is exactly zero after the
 original cutoff. Taking N + 1 as the threshold meets the
 positive-index convention of §3.2 even for N = 0.
+In `p115_l22`, evaluate finite sums of functions at x before
+passing to the limit. The character formula of Definition 5.3.1
+identifies every factor with the exponential on PDF 115.
 
 ## §5.4 Periodic convolution and uniform approximation
 

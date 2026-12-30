@@ -81,14 +81,6 @@ theorem extendedPolynomialConvergence (polynomial : TrigPolynomial f) :
   simp only [fourierSum, agreement]
   exact p115_l15 (f := ⟨f, polynomial.1⟩) polynomial
 
-theorem p115_l22 (hf : TrigPolynomial f) (x : ℝ) :
-    Tendsto (fun N => ∑ n ∈ frequencyBand N, FourierTransform f n * character n x)
-      atTop (𝓝 (f x)) := by
-  simp_rw [← trigSumAt]
-  exact convergenceBridge.mp ((extendedPolynomialConvergence hf).2 x)
-
-abbrev PolynomialPointwiseFourierSeries := @p115_l22
-
 theorem p115_l28 (hf : TrigPolynomial f) :
     Tendsto (fun M => coefficientEnergy M f) atTop (𝓝 (PeriodicNorm f ^ 2)) := by
   obtain ⟨N,hN⟩ := extendedFourierStabilization hf
