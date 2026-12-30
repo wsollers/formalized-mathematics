@@ -1,4 +1,3 @@
-import Tao.Analysis2.Chapter05.PeriodicApproximation
 import Tao.Analysis2.Chapter05.FiniteFourierInversion
 import Tao.Analysis2.Chapter05.FourierProjection
 
@@ -33,29 +32,19 @@ theorem innerDifferenceRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodi
 theorem partialSumPeriodic (N : ℕ) (f : ℝ → ℂ) : ContinuousPeriodic (fourierSum N f) :=
   periodicTrigSum ..
 
-theorem extendedProjectionErrorBound (hf : ContinuousPeriodic f) (h : M ≤ N)
-    (c : ℤ → ℂ) {ε : ℝ} (uniform : PeriodicSup (f - trigSum M c) ≤ ε) :
-    PeriodicNorm (f - fourierSum N f) ≤ ε := by
+theorem extendedFourierConvergence (hf : ContinuousPeriodic f) :
+    ConvergesIn MeanSquareDistance 1 (partialFourierMap f) (asPeriodic hf) := by
   have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
     fourierTransformExtension ⟨f, hf⟩
-  have bound := projectionErrorBound ⟨f, hf⟩ h c uniform
-  rw [← periodicNormExtension] at bound
-  rw [fourierSum, agreement]
-  exact bound
-
-theorem theorem_5_5_1 (hf : ContinuousPeriodic f) :
-    ConvergesIn MeanSquareDistance 1 (partialFourierMap f) (asPeriodic hf) := by
-  intro ε hε
-  obtain ⟨P,⟨_,M,c,rfl⟩,he⟩ := theorem_5_4_1 hf hε
-  refine ⟨M+1,by omega,fun N hN => ?_⟩
-  rw [exercise_5_2_4.symm,meanSquareDistanceExtension]
-  exact extendedProjectionErrorBound hf (show M ≤ N by omega) c he
-
-abbrev FourierTheorem := @theorem_5_5_1
+  have sums : partialFourierMap f = continuousPartialFourierMap ⟨f, hf⟩ := by
+    funext N
+    exact Subtype.ext (Subtype.ext (congrArg (trigSum N) agreement))
+  rw [sums]
+  exact theorem_5_5_1 ⟨f, hf⟩
 
 theorem p120_l17 (hf : ContinuousPeriodic f) :
     Tendsto (fun N => PeriodicNorm (f-fourierSum N f)) atTop (𝓝 0) := by
-  have h := (p053_l03 exercise_5_2_4 ..).1.mp (theorem_5_5_1 hf)
+  have h := (p053_l03 exercise_5_2_4 ..).1.mp (extendedFourierConvergence hf)
   simp_rw [exercise_5_2_4.symm _ (asPeriodic hf),meanSquareDistanceExtension] at h
   exact h
 

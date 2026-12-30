@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.PolynomialFourierSeries
+import Tao.Analysis2.Chapter05.PeriodicApproximation
 
 /-! PDF 120, proof of Theorem 5.5.1. Pair the residual with a
 character in the band and expand the finite sum by linearity. -/
@@ -110,6 +111,20 @@ theorem projectionErrorBound (f : ContinuousPeriodicFunction) {M N : ℕ}
     ContinuousPeriodicNorm (projectionResidual N f) ≤ ε := by
   let comparison := periodicDifference f (trigSumFunction M c)
   exact (p120_l51 f included c).trans ((p111_l70 comparison.property).2.trans uniform)
+
+/-- Theorem 5.5.1, PDF 120. Use one uniformly approximating
+polynomial for every cutoff larger than its degree. -/
+theorem theorem_5_5_1 (f : ContinuousPeriodicFunction) :
+    Chapter01.ConvergesIn MeanSquareDistance 1 (continuousPartialFourierMap f)
+      (asPeriodic f.property) := by
+  intro ε positive
+  obtain ⟨P, ⟨_, M, c, expansion⟩, uniform⟩ := theorem_5_4_1 f.property positive
+  rw [expansion] at uniform
+  refine ⟨M + 1, by omega, fun N large => ?_⟩
+  rw [exercise_5_2_4.symm]
+  exact projectionErrorBound f (show M ≤ N by omega) c uniform
+
+abbrev FourierTheorem := theorem_5_5_1
 
 end
 

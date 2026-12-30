@@ -88,7 +88,7 @@ theorem p121_l44 (hf : ContinuousPeriodic f) {F : PeriodicMap}
     (ht : UniformLimitIn dist (fun N => fourierSum N f) (values F)) :
     F = asPeriodic hf := by
   have hm := exercise_5_2_6_a (partialFourierMap f) F ht
-  exact proposition_1_1_20 exercise_5_2_4 hm (theorem_5_5_1 hf)
+  exact proposition_1_1_20 exercise_5_2_4 hm (extendedFourierConvergence hf)
 
 abbrev IdentifyFourierUniformLimit := @p121_l44
 

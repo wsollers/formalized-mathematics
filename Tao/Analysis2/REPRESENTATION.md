@@ -2407,6 +2407,11 @@ In `p120_l51`, omit the nonnegative square of the second norm
 and use nonnegativity of the comparison norm to pass from
 squares to norms. As on PDF 120, the uniform bound ε implies
 the same bound for the root mean square by `p111_l70`.
+In Theorem 5.5.1, fix the polynomial from Theorem 5.4.1
+before choosing the Fourier cutoff. If its expansion uses
+frequencies from −M to M, then M+1 is a positive threshold
+even for a constant polynomial. Symmetry of the metric allows
+the error to be written in the order f−Fₙ of PDF 120.
 
 For absolute convergence apply the
 M-test estimate to the combined positive and negative tails.
