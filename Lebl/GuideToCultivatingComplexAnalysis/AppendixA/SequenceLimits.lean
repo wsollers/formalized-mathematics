@@ -280,4 +280,45 @@ theorem example_A_3_7 {a b : ℝ} (u : ℕ → IntervalFunctions a b) (f : Inter
     exact estimate.le
 abbrev UniformConvergenceCriterion := @example_A_3_7 -- 247:9-13
 
+/-- The real distance in Exercise A.3.4, truncated at one. -/
+def truncatedDistance (x y : ℝ) : ℝ := min 1 |x - y|
+
+open scoped NNReal in
+/-- Exercise A.3.4(a), supplied proof using Exercise A.1.2.
+If either summand reaches one, that summand alone suffices
+after truncation. Otherwise neither summand changes. -/
+theorem exercise_A_3_4_a : MetricConditions truncatedDistance := by
+  let truncate (t : ℝ≥0) : ℝ := min 1 (t : ℝ)
+  have increasing : Monotone truncate := by
+    intro s t ordered
+    exact min_le_min le_rfl (show (s : ℝ) ≤ t from ordered)
+  have nonnegative (t : ℝ≥0) : 0 ≤ truncate t := le_min zero_le_one t.property
+  have zero (t : ℝ≥0) : truncate t = 0 ↔ t = 0 := by
+    by_cases large : 1 ≤ (t : ℝ)
+    · have positive : 0 < (t : ℝ) := zero_lt_one.trans_le large
+      have different : t ≠ 0 := by
+        intro equal
+        rw [equal] at positive
+        exact lt_irrefl _ positive
+      simp [truncate, min_eq_left large, different]
+    · rw [show truncate t = (t : ℝ) from min_eq_right (le_of_not_ge large)]
+      exact NNReal.coe_eq_zero
+  have subadditive (s t : ℝ≥0) : truncate (s + t) ≤ truncate s + truncate t := by
+    have bound : truncate (s + t) ≤ 1 := min_le_left _ _
+    rcases le_total 1 (s : ℝ) with large | small
+    · have same : truncate s = 1 := min_eq_left large
+      rw [same]
+      exact bound.trans (le_add_of_nonneg_right (nonnegative t))
+    rcases le_total 1 (t : ℝ) with large | small'
+    · have same : truncate t = 1 := min_eq_left large
+      rw [same]
+      exact bound.trans (le_add_of_nonneg_left (nonnegative s))
+    unfold truncate
+    rw [min_eq_right small, min_eq_right small', NNReal.coe_add]
+    exact min_le_right _ _
+  have metric := TransformDistance (X := ℝ) increasing nonnegative zero subadditive
+  change MetricConditions (fun x y : ℝ => min 1 |x - y|)
+  simpa only [truncate, coe_nndist, Real.dist_eq] using metric
+abbrev TruncatedRealMetric := @exercise_A_3_4_a -- 247:14-19
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
