@@ -155,4 +155,33 @@ theorem proposition_A_3_3 {u : ℕ → X} {p q : X}
   exact lt_irrefl _ (close _ (dist_pos.mpr (Ne.symm different)))
 abbrev UniqueMetricLimit := @proposition_A_3_3 -- 246:31-38
 
+/-- Proposition A.3.4, supplied solution of Exercise A.3.1.
+The tail lies within distance one of the limit. Enlarge the
+radius successively to include all the earlier terms. -/
+theorem proposition_A_3_4 {u : ℕ → X} {p : X} (converges : SequenceLimit u p) :
+    BoundedAboutSomePoint (Set.range u) := by
+  obtain ⟨M, tail⟩ := LimitByTails.mp converges 1 zero_lt_one
+  have finiteBound (m : ℕ) : ∃ B : ℝ, 1 ≤ B ∧ ∀ i < m, dist p (u i) ≤ B := by
+    induction m with
+    | zero => exact ⟨1, le_rfl, fun i early => (Nat.not_lt_zero i early).elim⟩
+    | succ m previous =>
+      obtain ⟨B, one, bound⟩ := previous
+      refine ⟨max B (dist p (u m)), one.trans (le_max_left _ _), ?_⟩
+      intro i early
+      rcases (Nat.le_of_lt_succ early).eq_or_lt with rfl | earlier
+      · exact le_max_right _ _
+      exact (bound i earlier).trans (le_max_left _ _)
+  obtain ⟨B, one, bound⟩ := finiteBound M
+  apply (BoundedRangeAndSubsequences u).1.mpr
+  refine ⟨p, B, ?_⟩
+  intro i
+  rcases lt_or_ge i M with early | late
+  · exact bound i early
+  rw [dist_comm]
+  exact (tail i late).le.trans one
+abbrev LimitGivesBound := @proposition_A_3_4 -- 246:40-40
+
+abbrev exercise_A_3_1 := @LimitGivesBound
+abbrev BoundConvergentSequence := @exercise_A_3_1 -- 247:3-4
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
