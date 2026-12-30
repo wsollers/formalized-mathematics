@@ -136,4 +136,23 @@ theorem p246_l30 :
       exact (div_lt_one (zero_lt_one.trans larger)).mpr larger
 abbrev TailStartingAtSeven := @p246_l30 -- 246:18-30
 
+/-- Proposition A.3.3. At a common index, both distances are
+less than half the tolerance. Thus the distance between the
+two limits is less than every positive tolerance. -/
+theorem proposition_A_3_3 {u : ℕ → X} {p q : X}
+    (first : SequenceLimit u p) (second : SequenceLimit u q) : p = q := by
+  have close (ε : ℝ) (positive : 0 < ε) : dist q p < ε := by
+    obtain ⟨M, nearFirst⟩ := LimitByTails.mp first (ε / 2) (half_pos positive)
+    obtain ⟨N, nearSecond⟩ := LimitByTails.mp second (ε / 2) (half_pos positive)
+    let n := max M N
+    calc
+      dist q p ≤ dist q (u n) + dist (u n) p := dist_triangle q (u n) p
+      _ < ε / 2 + ε / 2 := by
+        rw [dist_comm q (u n)]
+        exact add_lt_add (nearSecond n (le_max_right M N)) (nearFirst n (le_max_left M N))
+      _ = ε := add_halves ε
+  by_contra different
+  exact lt_irrefl _ (close _ (dist_pos.mpr (Ne.symm different)))
+abbrev UniqueMetricLimit := @proposition_A_3_3 -- 246:31-38
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

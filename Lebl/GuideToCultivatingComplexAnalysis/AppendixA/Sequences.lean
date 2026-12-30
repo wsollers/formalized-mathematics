@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev proposition_A_3_3 := @proposition_7_3_3
-abbrev UniqueMetricLimit := @proposition_A_3_3 -- 246:31-38
-
 abbrev proposition_A_3_4 := @proposition_7_3_4
 abbrev LimitGivesBound := @proposition_A_3_4 -- 246:40-40
 
