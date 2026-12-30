@@ -2289,6 +2289,11 @@ of f, as required for the finite Plancherel identity.
 In Remark 5.3.8 the support is contained in the integer interval
 from −N to N. The containment allows coefficients to vanish
 even at the endpoints. Thus N can be any cutoff in an expansion.
+The equality of each partial sum with f holds as an equality of
+functions, so the cutoff is independent of the argument. The
+Plancherel series has scalar terms. Its eventual equality with
+the squared norm also gives equality when viewed as a series of
+constant functions.
 
 ## §5.4 Periodic convolution and uniform approximation
 

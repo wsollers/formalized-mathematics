@@ -67,17 +67,16 @@ theorem extendedFourierSupport (polynomial : TrigPolynomial f) :
   rw [agreement]
   exact remark_5_3_8_support (f := ⟨f, polynomial.1⟩) polynomial
 
-theorem remark_5_3_8 (hf : TrigPolynomial f) :
+theorem extendedFourierStabilization (polynomial : TrigPolynomial f) :
     ∃ N, ∀ M ≥ N, fourierSum M f = f ∧ coefficientEnergy M f = PeriodicNorm f ^ 2 := by
-  obtain ⟨_,N,c,he⟩ := hf
-  exact ⟨N,fun _ h => ⟨extendedFourierSumExact h he,extendedEnergyExact h he⟩⟩
-
-abbrev ExactFourierStabilization := @remark_5_3_8
+  obtain ⟨_, N, c, expansion⟩ := polynomial
+  exact ⟨N, fun _ large =>
+    ⟨extendedFourierSumExact large expansion, extendedEnergyExact large expansion⟩⟩
 
 theorem p115_l15 (hf : TrigPolynomial f) :
     UniformLimitIn dist (fun N => fourierSum N f) f ∧
     PointwiseIn dist (fun N => fourierSum N f) f := by
-  obtain ⟨N,hN⟩ := remark_5_3_8 hf
+  obtain ⟨N,hN⟩ := extendedFourierStabilization hf
   suffices h : UniformLimitIn dist (fun M => fourierSum M f) f from
     ⟨h,exercise_3_2_2_a (distLaws ℂ) h⟩
   intro ε hε
@@ -97,7 +96,7 @@ abbrev PolynomialPointwiseFourierSeries := @p115_l22
 
 theorem p115_l28 (hf : TrigPolynomial f) :
     Tendsto (fun M => coefficientEnergy M f) atTop (𝓝 (PeriodicNorm f ^ 2)) := by
-  obtain ⟨N,hN⟩ := remark_5_3_8 hf
+  obtain ⟨N,hN⟩ := extendedFourierStabilization hf
   exact tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N,fun m hm => (hN m hm).2.symm⟩)
 
 abbrev PolynomialPlancherelFormula := @p115_l28

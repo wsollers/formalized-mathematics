@@ -81,6 +81,18 @@ theorem remark_5_3_8_support {f : ContinuousPeriodicFunction} (polynomial : Trig
 
 abbrev FiniteFourierSupport := @remark_5_3_8_support
 
+/-- Remark 5.3.8, PDF 115. The same N works for both sums,
+independently of the argument of the polynomial. -/
+theorem remark_5_3_8 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f.val) :
+    ∃ N, ∀ M ≥ N, continuousFourierSum M f = f.val ∧
+      continuousCoefficientEnergy M f = ContinuousPeriodicNorm f ^ 2 := by
+  obtain ⟨_, N, c, expansion⟩ := polynomial
+  have inversion := (p115_l03 (f := f) expansion).1
+  refine ⟨N, fun M large => ?_⟩
+  exact ⟨inversion M large, p115_l27 (f := f) large expansion⟩
+
+abbrev ExactFourierStabilization := @remark_5_3_8
+
 end
 
 end Tao.Analysis2.Chapter05
