@@ -430,4 +430,35 @@ theorem exercise_A_3_7 (n : ℕ) :
   exact ⟨lower i, upper i⟩
 abbrev CountableDenseEuclideanSet := @exercise_A_3_7 -- 247:30-32
 
+/-- Density in Exercise A.3.7, by the shrinking balls used in
+Proposition A.3.12. Choose one point of the set in each ball
+about the proposed limit. Conversely, any such convergent
+sequence supplies a point of the set in every ball. -/
+theorem p247_l30 {s : Set X} :
+    Dense s ↔ ∀ p : X, ∃ u : ℕ → X, (∀ n, u n ∈ s) ∧ SequenceLimit u p := by
+  constructor
+  · intro dense p
+    have choosePoint (n : ℕ) : ∃ x ∈ s, dist x p < 1 / ((n : ℝ) + 1) := by
+      have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) n) zero_lt_one
+      obtain ⟨x, near, member⟩ :=
+        ApproachFromWithin.mp (dense p) _ (one_div_pos.mpr denominator)
+      exact ⟨x, member, Metric.mem_ball.mp near⟩
+    choose u member near using choosePoint
+    refine ⟨u, member, LimitByTails.mpr ?_⟩
+    intro ε positive
+    obtain ⟨M, small⟩ := exists_nat_one_div_lt positive
+    refine ⟨M, ?_⟩
+    intro n later
+    have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) M) zero_lt_one
+    have bound := one_div_le_one_div_of_le denominator
+      (add_le_add_left (Nat.cast_le.mpr later) 1)
+    exact ((near n).trans_le bound).trans small
+  · intro sequences p
+    obtain ⟨u, member, converges⟩ := sequences p
+    apply ApproachFromWithin.mpr
+    intro r positive
+    obtain ⟨M, tail⟩ := LimitByTails.mp converges r positive
+    exact ⟨u M, Metric.mem_ball.mpr (tail M le_rfl), member M⟩
+abbrev DensityBySequences := @p247_l30 -- 247:30-31
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
