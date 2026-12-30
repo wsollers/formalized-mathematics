@@ -336,7 +336,18 @@ Neither status indicates successful elaboration.
   including `d = 0`. Bundle lifting uses finitely many moving time fronts
   subordinate to chart neighborhoods. The boundary restriction proof uses
   radial exit onto the bottom and sides and keeps the parameter fixed.
-  Higher groups use Chapter07's relative cubical classes. `LatitudeSphere`
+  For relative lifting the supplied proof starts at that radial exit,
+  increases its denominator from the exit radius to one and reads the
+  lift at time one minus the radius. This time is zero on every prescribed
+  face. It neither assumes uniqueness nor proves the ambient homeomorphism
+  in Figure 9.4 or the literal inclusion in Remark 9.5.2.
+- Higher groups use Chapter07's relative cubical classes, with the
+  constant class distinguished even in degree zero. The connecting map
+  lifts in the first coordinate; multiplication uses a transverse one.
+  The top of a prefix-path lift lies in the actual endpoint fiber,
+  identified with based loops by Corollary 9.5.8. Evaluation recovers
+  the original cube, so injectivity in degree zero does not rely on
+  a kernel argument for pointed sets. `LatitudeSphere`
   separates the suspension height from the remaining Euclidean coordinates;
   the radial extension is continuous even at the poles.
 

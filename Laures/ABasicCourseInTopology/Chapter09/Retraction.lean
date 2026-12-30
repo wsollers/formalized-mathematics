@@ -46,6 +46,16 @@ lemma radiusContinuous : Continuous (radius (N := N)) := by
   apply Continuous.finset_sup'_apply
   rintro (_|index) _ <;> unfold faceWeight <;> fun_prop
 
+lemma radiusOnHorn {pair : I × (N → I)} (member : pair ∈ horn N) : radius pair = 1 := by
+  apply le_antisymm (radiusBounds pair).2
+  rcases member with bottom|⟨index,edge⟩
+  · simpa [faceWeight,bottom] using weightBound pair none
+  · rcases edge with low|high
+    · simpa [faceWeight,low] using weightBound pair (some index)
+    · have bound := weightBound pair (some index)
+      norm_num [faceWeight,high] at bound
+      exact bound
+
 def rescaleTime (pair : I × (N → I)) : I :=
   ⟨2 - (2 - pair.1.val) / radius pair,by
     obtain ⟨positive,bounded⟩ := radiusBounds pair
@@ -107,15 +117,7 @@ theorem figure_9_5 (N : Type) [Fintype N] :
         change (1 + (2 * (pair.2 index).val - 1) / radius pair) / 2 = 0
         rw [lower,neg_div,div_self positive.ne']; norm_num
   · intro pair member
-    have onFace : radius pair = 1 := by
-      apply le_antisymm (radiusBounds pair).2
-      rcases member with bottom|⟨index,edge⟩
-      · simpa [faceWeight,bottom] using weightBound pair none
-      · rcases edge with low|high
-        · simpa [faceWeight,low] using weightBound pair (some index)
-        · have bound := weightBound pair (some index)
-          norm_num [faceWeight,high] at bound
-          exact bound
+    have onFace := radiusOnHorn member
     apply Prod.ext
     · apply Subtype.ext
       change 2 - (2 - pair.1.val) / radius pair = pair.1.val

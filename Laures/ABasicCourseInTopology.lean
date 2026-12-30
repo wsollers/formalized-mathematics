@@ -182,8 +182,12 @@ import Laures.ABasicCourseInTopology.Chapter09.ProjectiveTangents
 import Laures.ABasicCourseInTopology.Chapter09.Fibrations
 import Laures.ABasicCourseInTopology.Chapter09.BundleLifting
 import Laures.ABasicCourseInTopology.Chapter09.Retraction
+import Laures.ABasicCourseInTopology.Chapter09.RelativeLifting
 import Laures.ABasicCourseInTopology.Chapter09.MappingFibrations
 import Laures.ABasicCourseInTopology.Chapter09.HigherGroups
+import Laures.ABasicCourseInTopology.Chapter09.Connecting
+import Laures.ABasicCourseInTopology.Chapter09.Exactness
+import Laures.ABasicCourseInTopology.Chapter09.FibrationSequence
 import Laures.ABasicCourseInTopology.Chapter09.Suspension
 import Laures.ABasicCourseInTopology.Chapter10.Sections
 import Laures.ABasicCourseInTopology.Chapter10.Limits

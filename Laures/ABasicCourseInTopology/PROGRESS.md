@@ -49,8 +49,8 @@ close a false original statement.
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
 | 9.4 | 25 | 3 | 11 | 39 |
-| 9.5 | 24 | 0 | 28 | 52 |
-| Chapter09, PDF 190–212, printed 183–205 | 138 | 13 | 44 | 195 |
+| 9.5 | 32 | 0 | 20 | 52 |
+| Chapter09, PDF 190–212, printed 183–205 | 146 | 13 | 36 | 195 |
 | 10.1 | 26 | 8 | 2 | 36 |
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 60 | 16 | 12 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 123 | 50 | 21 | 194 |
-| Book total | 1664 | 189 | 167 | 2020 |
+| Book total | 1672 | 189 | 159 | 2020 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -202,13 +202,21 @@ third homotopy groups.
 The supplied proofs on printed p. 198 (`p205_l06`, `p205_l06_tensor`,
 `p205_l06_dual`, `p205_l06_hom`, `p205_l07`) construct direct sums,
 tensor products, duals, Hom-bundles and exterior powers by gluing frames.
-The other 43 open items include continuity of inverse families, Klein
-bundle nontriviality, the frame projection and universal-cover functor,
-orientability and bundle classification, relative lifting and the
-long exact sequence, cofibrations, sphere computations, stabilization
+
+On printed pp. 203–204 the drafts for the fibration sequence
+(`theorem_9_5_9`) construct the connecting map and compare its lifts
+(`p210_l08`, `figure_9_6`), check pullback naturality (`p210_l10`) and
+prove exactness at the fiber, total space and base (`p210_l18`,
+`p210_l19`, `figure_9_7`). For the based path fibration (`example_9_5_10`),
+prefix paths also give injectivity at the pointed-set end. These eight
+records await Lean CI.
+
+The other 35 open items besides Exercise 160 include continuity of inverse
+families, Klein bundle nontriviality, the frame projection and universal-cover functor,
+orientability and bundle classification, the cube homeomorphism and
+local-to-global lifting, cofibrations, sphere computations, stabilization
 and the nine stable stems. The ledger distinguishes ill-typed printed
-formulas from corrections and counterexamples. No elaboration or
-compilation was run.
+formulas from corrections and counterexamples.
 
 Chapter10 covers descent on open sets, stalks and étalé realization, the
 sheaf equivalence, geometric sheafification and inverse image, and the
@@ -249,7 +257,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 167 open items in
+Outlook. There is no next chapter. The 159 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 
