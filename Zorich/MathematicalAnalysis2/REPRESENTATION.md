@@ -4302,3 +4302,15 @@ the preceding Jacobian identity. Each derivative in the
 row is the ordinary derivative on a coordinate line at
 parameter zero. The row on the left is evaluated at x,
 and the scalar and row on the right at (x,f(x)).
+
+PDF 121:30–37. The one-dimensional dependent space and
+target are both ℝ. Keep the parameter space general, which
+includes every ℝᵐ in (10.105). For the second partial B
+write b = B(1). Injectivity gives b ≠ 0 and the right inverse
+identity gives B⁻¹(t) = t/b. Hold h₁ fixed in the first
+partial and vary both partials along (h₂,f′h₂). The first
+variation is applied to h₁ and multiplied by b. The second
+variation is a scalar operator and is read at 1. Substituting
+both divisions in the corrected (10.102) and putting them over
+the denominator b² gives the printed minus sign and order of
+terms. No exchange of mixed partials is needed.
