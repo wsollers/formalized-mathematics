@@ -83,7 +83,12 @@ theorem lemma_5_4_6 (hε : 0 < ε) (hδ : 0 < δ) (hs : δ < 1/2) :
   obtain ⟨N,hN⟩ := exists_nat_gt (1 / (ε * Real.sin (firstSineZero*δ)^2))
   have hpos : 0 < (N:ℝ) := lt_trans (by positivity) hN
   have hn : 0 < N := by exact_mod_cast hpos
-  refine ⟨FejerKernel N,p117_l58 N,hε,hδ,hs,(p117_l58 N).1,p118_l34 hn,p118_l35 N,
+  have continuous := (p117_l58 N).1.2
+  have mass := p118_l35 N
+  rw [complexIntegralBridge zero_le_one continuous] at mass
+  have area := continuousComplexArea zero_le_one continuous
+  rw [mass] at area
+  refine ⟨FejerKernel N,p117_l58 N,hε,hδ,hs,(p117_l58 N).1,p118_l34 hn,area,
     fun x hl hu => ?_⟩
   obtain ⟨h₁,h₂⟩ := p118_l56 hn hδ hs hl hu
   refine (h₁.trans h₂).trans_lt ?_

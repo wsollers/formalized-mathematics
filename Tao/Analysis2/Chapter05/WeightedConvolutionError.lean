@@ -9,28 +9,9 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Set MeasureTheory Tao.Analysis1.Chapter11
+open Set MeasureTheory
 
 variable {f P : ℝ → ℂ} {ε δ M : ℝ}
-
-theorem kernelContinuous (hp : PeriodicApproximateIdentity ε δ P) :
-    ContinuousPeriodic P := hp.2.2.2.1
-
-theorem kernelNonneg (hp : PeriodicApproximateIdentity ε δ P) (x : ℝ) : 0 ≤ (P x).re :=
-  (hp.2.2.2.2.1 x).2
-
-theorem kernelNorm (hp : PeriodicApproximateIdentity ε δ P) (x : ℝ) : ‖P x‖ = (P x).re := by
-  have he : P x = ((P x).re:ℂ) := Complex.ext rfl (hp.2.2.2.2.1 x).1
-  exact (congrArg (fun z : ℂ => ‖z‖) he).trans (Complex.norm_of_nonneg (kernelNonneg hp x))
-
-theorem kernelMass (hp : PeriodicApproximateIdentity ε δ P) :
-    (∫ y in (0:ℝ)..1, (P y).re) = 1 := by
-  have hc := (kernelContinuous hp).2
-  have he := hp.2.2.2.2.2.1
-  rw [complexIntegralBridge zero_le_one hc] at he
-  have h := continuousComplexIntegral zero_le_one hc
-  rw [he] at h
-  exact (continuousRealIntegral zero_le_one (Complex.continuous_re.comp hc)).unique h.1
 
 def weightedError (f P : ℝ → ℂ) (x y : ℝ) := ‖f x - f (x-y)‖ * (P y).re
 
@@ -44,8 +25,7 @@ theorem weightedContinuous (hf : ContinuousPeriodic f) (hp : ContinuousPeriodic 
 theorem p119_l03 (hf : ContinuousPeriodic f) (hp : PeriodicApproximateIdentity ε δ P)
     (x : ℝ) : ‖f x - PeriodicConvolution f P x‖ ≤ ∫ y in (0:ℝ)..1, weightedError f P x y := by
   have hc := kernelContinuous hp
-  have he := hp.2.2.2.2.2.1
-  rw [complexIntegralBridge zero_le_one hc.2] at he
+  have he := kernelComplexMass hp
   have hv : f x = ∫ y in (0:ℝ)..1, P y * f x := by
     rw [intervalIntegral.integral_mul_const,he,one_mul]
   rw [lemma_5_4_4_b hf hc,periodicConvolutionBridge hc.2 hf.2]

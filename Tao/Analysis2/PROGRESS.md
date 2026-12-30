@@ -922,6 +922,9 @@ Fourier coefficient by exponential addition and scalar
 linearity of the two Darboux integrals.
 The finite sum formula `p117_l18` proves the two displayed
 equalities on PDF 117 by bilinearity and the character identity.
+Definition 5.4.5 now specifies the unit mass by the two Darboux
+areas. The real mass used in the error estimates follows from
+uniqueness of the real component integral.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

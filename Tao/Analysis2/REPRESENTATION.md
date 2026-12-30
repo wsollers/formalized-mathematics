@@ -2363,6 +2363,12 @@ the symmetric finite sum. Scalar linearity extracts each cₙ
 before the character identity gives the coefficient f̂(n)cₙ.
 This includes N = 0.
 
+Definition 5.4.5 takes a complex-valued function. Nonnegativity
+requires a zero imaginary part and a nonnegative real part,
+so the norm equals the real part. Unit mass means that the
+two component areas on [0,1] are 1 and 0 respectively.
+The strict bound applies on the closed region δ ≤ |x| ≤ 1−δ.
+
 Expand the squared character sum against its conjugate. The last
 row and column add one term for each frequency in the preceding band,
 giving the triangular Fejér weights. For nonintegral arguments telescope

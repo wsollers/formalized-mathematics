@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.FejerSquare
+import Tao.Analysis2.Chapter05.PeriodicApproximateIdentity
 
 /-! PDF 117–118. Normalize the triangular sum. The squared sum
 identity gives reality and nonnegativity. Its constant coefficient
@@ -7,13 +8,6 @@ gives the integral. -/
 namespace Tao.Analysis2.Chapter05
 
 noncomputable section
-
-def definition_5_4_5 (ε δ : ℝ) (f : ℝ → ℂ) :=
-  0 < ε ∧ 0 < δ ∧ δ < 1/2 ∧ ContinuousPeriodic f ∧
-    (∀ x, (f x).im = 0 ∧ 0 ≤ (f x).re) ∧ complexIntegral 0 1 f = 1 ∧
-    ∀ x, δ ≤ |x| → |x| ≤ 1-δ → (f x).re < ε
-
-abbrev PeriodicApproximateIdentity := definition_5_4_5
 
 def fejerWeight (N : ℕ) (n : ℤ) : ℂ := 1 - (n.natAbs:ℂ) / N
 
