@@ -882,6 +882,9 @@ proves the bilateral series identity since all extra terms vanish.
 For the finite energy identity (`p115_l27`, PDF 115), apply
 Corollary 5.3.6 to each of these exact partial sums and use
 equality in the continuous periodic space.
+The support assertion in Remark 5.3.8 (`remark_5_3_8_support`,
+PDF 115) now bounds the support by the specific interval in
+the given expansion, using the vanishing in Corollary 5.3.6.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

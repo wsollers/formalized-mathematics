@@ -57,6 +57,30 @@ theorem p115_l27 {f : ContinuousPeriodicFunction} {N M : ℕ} {c : ℤ → ℂ}
 
 abbrev FiniteFourierEnergy := @p115_l27
 
+/-- With a specified expansion, every nonzero coefficient occurs
+in that very interval, even if some of its terms happen to vanish. -/
+theorem supportWithinExpansion {f : ContinuousPeriodicFunction} {N : ℕ} {c : ℤ → ℂ}
+    (expansion : f.val = trigSum N c) :
+    Function.support (ContinuousFourierTransform f) ⊆ (frequencyBand N : Set ℤ) := by
+  intro n nonzero
+  change n ∈ frequencyBand N
+  by_contra outside
+  have beyond : n > N ∨ n < -(N : ℤ) := by
+    rw [inFrequencyBand] at outside
+    omega
+  exact nonzero ((corollary_5_3_6 (f := f) N c expansion).2.1 n beyond).symm
+
+/-- Remark 5.3.8, PDF 115. A polynomial has only finitely many
+nonzero Fourier coefficients. -/
+theorem remark_5_3_8_support {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f.val) :
+    ∃ N, ∀ n ∉ frequencyBand N, ContinuousFourierTransform f n = 0 := by
+  obtain ⟨_, N, c, expansion⟩ := polynomial
+  refine ⟨N, fun n outside => ?_⟩
+  by_contra nonzero
+  exact outside (supportWithinExpansion (f := f) expansion nonzero)
+
+abbrev FiniteFourierSupport := @remark_5_3_8_support
+
 end
 
 end Tao.Analysis2.Chapter05

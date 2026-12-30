@@ -60,18 +60,12 @@ theorem extendedEnergyExact {N M : ℕ} {c : ℤ → ℂ} (large : N ≤ M)
   exact (p115_l27 (f := trigSumFunction N c) (c := c) large rfl).trans
     (congrArg (· ^ 2) (periodicNormExtension (trigSumFunction N c))).symm
 
-theorem remark_5_3_8_support (hf : TrigPolynomial f) :
+theorem extendedFourierSupport (polynomial : TrigPolynomial f) :
     ∃ N, ∀ n ∉ frequencyBand N, FourierTransform f n = 0 := by
-  obtain ⟨_,N,c,rfl⟩ := hf
-  refine ⟨N, ?_⟩
-  intro n outside
-  have beyond : n > N ∨ n < -(N : ℤ) := by
-    rw [inFrequencyBand] at outside
-    omega
-  have zero := (corollary_5_3_6 (f := trigSumFunction N c) N c rfl).2.1 n beyond
-  exact (periodicInnerExtension (trigSumFunction N c) (characterFunction n)).trans zero.symm
-
-abbrev FiniteFourierSupport := @remark_5_3_8_support
+  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, polynomial.1⟩ :=
+    fourierTransformExtension ⟨f, polynomial.1⟩
+  rw [agreement]
+  exact remark_5_3_8_support (f := ⟨f, polynomial.1⟩) polynomial
 
 theorem remark_5_3_8 (hf : TrigPolynomial f) :
     ∃ N, ∀ M ≥ N, fourierSum M f = f ∧ coefficientEnergy M f = PeriodicNorm f ^ 2 := by

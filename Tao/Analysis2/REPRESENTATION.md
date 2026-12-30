@@ -2286,6 +2286,9 @@ moduli over the same symmetric frequency interval. When M ≥ N,
 the corresponding sum of characters represents f in the continuous
 periodic space. Its squared norm is therefore the squared norm
 of f, as required for the finite Plancherel identity.
+In Remark 5.3.8 the support is contained in the integer interval
+from −N to N. The containment allows coefficients to vanish
+even at the endpoints. Thus N can be any cutoff in an expansion.
 
 ## §5.4 Periodic convolution and uniform approximation
 
