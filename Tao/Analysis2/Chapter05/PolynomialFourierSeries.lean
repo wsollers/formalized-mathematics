@@ -39,6 +39,24 @@ theorem p115_l03 {f : ContinuousPeriodicFunction} {N : ℕ} {c : ℤ → ℂ}
 
 abbrev FiniteFourierInversion := @p115_l03
 
+def continuousCoefficientEnergy (M : ℕ) (f : ContinuousPeriodicFunction) : ℝ :=
+  ∑ n ∈ frequencyBand M, ‖ContinuousFourierTransform f n‖ ^ 2
+
+/-- PDF 115, lines 27–34. The finite Plancherel identity applied to
+any sufficiently large partial sum already gives the squared norm of f. -/
+theorem p115_l27 {f : ContinuousPeriodicFunction} {N M : ℕ} {c : ℤ → ℂ}
+    (large : N ≤ M) (expansion : f.val = trigSum N c) :
+    continuousCoefficientEnergy M f = ContinuousPeriodicNorm f ^ 2 := by
+  have same : trigSumFunction M (ContinuousFourierTransform f) = f :=
+    Subtype.ext ((p115_l03 expansion).1 M large)
+  calc
+    continuousCoefficientEnergy M f =
+        ContinuousPeriodicNorm (trigSumFunction M (ContinuousFourierTransform f)) ^ 2 :=
+      (corollary_5_3_6_norm M (ContinuousFourierTransform f)).symm
+    _ = ContinuousPeriodicNorm f ^ 2 := by rw [same]
+
+abbrev FiniteFourierEnergy := @p115_l27
+
 end
 
 end Tao.Analysis2.Chapter05

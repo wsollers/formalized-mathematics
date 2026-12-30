@@ -2281,8 +2281,11 @@ cutoff N gives the displayed finite sum. The calculation works
 for every M ≥ N. The additional `HasSum` statement uses all
 finite subsets of ℤ. Every subset containing the original band
 gives exactly f, so the choice of summation order is immaterial.
-For a polynomial, all larger truncations agree exactly with the
-original function and its squared norm, respectively.
+For a polynomial, `continuousCoefficientEnergy` sums the squared
+moduli over the same symmetric frequency interval. When M ≥ N,
+the corresponding sum of characters represents f in the continuous
+periodic space. Its squared norm is therefore the squared norm
+of f, as required for the finite Plancherel identity.
 
 ## §5.4 Periodic convolution and uniform approximation
 
