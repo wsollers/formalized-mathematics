@@ -33,28 +33,20 @@ theorem innerDifferenceRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodi
 theorem partialSumPeriodic (N : ℕ) (f : ℝ → ℂ) : ContinuousPeriodic (fourierSum N f) :=
   periodicTrigSum ..
 
-theorem extendedProjectionOrthogonal (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
-    PeriodicInner (f - fourierSum N f) (fourierSum N f - trigSum M c) = 0 := by
-  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
-    fourierTransformExtension ⟨f, hf⟩
-  rw [fourierSum, agreement]
-  exact (periodicInnerExtension (projectionResidual N ⟨f, hf⟩)
-    (periodicDifference (continuousProjection N ⟨f, hf⟩) (trigSumFunction M c))).trans
-      (p120_l43 ⟨f, hf⟩ h c)
-
-theorem p120_l46 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
+theorem extendedProjectionPythagoras (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicNorm (f-trigSum M c)^2 = PeriodicNorm (f-fourierSum N f)^2 +
       PeriodicNorm (fourierSum N f-trigSum M c)^2 := by
-  have ht := extendedPythagoras (subPeriodic hf (partialSumPeriodic N f))
-    (subPeriodic (partialSumPeriodic N f) (periodicTrigSum M c)) (extendedProjectionOrthogonal hf h c)
-  rwa [sub_add_sub_cancel] at ht
-
-abbrev FourierProjectionPythagoras := @p120_l46
+  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
+    fourierTransformExtension ⟨f, hf⟩
+  have squares := p120_l46 ⟨f, hf⟩ h c
+  simp only [← periodicNormExtension] at squares
+  rw [fourierSum, agreement]
+  exact squares
 
 theorem p120_l51 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicNorm (f-fourierSum N f) ≤ PeriodicNorm (f-trigSum M c) := by
   apply le_of_sq_le_sq _ (extendedNormNonneg _)
-  rw [p120_l46 hf h c]
+  rw [extendedProjectionPythagoras hf h c]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
 abbrev FourierProjectionBestApproximation := @p120_l51

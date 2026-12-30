@@ -935,6 +935,8 @@ the coefficient of each character in the frequency interval.
 For `p120_l43`, extending the comparison polynomial by zero
 gives a single expansion of the difference in that interval.
 Each term has zero inner product with the residual.
+The identity `p120_l46` applies Lemma 5.2.7(d) to the two
+orthogonal differences and adds them back to obtain f−P.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

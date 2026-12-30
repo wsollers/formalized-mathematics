@@ -71,6 +71,25 @@ theorem p120_l43 (f : ContinuousPeriodicFunction) {M N : ℕ}
 
 abbrev FourierProjectionOrthogonal := @p120_l43
 
+/-- PDF 120, lines 45–49. The comparison error is the sum
+of the residual and the difference of the two polynomials. -/
+theorem p120_l46 (f : ContinuousPeriodicFunction) {M N : ℕ}
+    (included : M ≤ N) (c : ℤ → ℂ) :
+    ContinuousPeriodicNorm (periodicDifference f (trigSumFunction M c)) ^ 2 =
+      ContinuousPeriodicNorm (projectionResidual N f) ^ 2 +
+      ContinuousPeriodicNorm (periodicDifference (continuousProjection N f)
+        (trigSumFunction M c)) ^ 2 := by
+  let residual := projectionResidual N f
+  let difference := periodicDifference (continuousProjection N f) (trigSumFunction M c)
+  have split : (⟨residual.val + difference.val, sumPeriodic residual.property
+      difference.property⟩ : ContinuousPeriodicFunction) =
+      periodicDifference f (trigSumFunction M c) :=
+    Subtype.ext (sub_add_sub_cancel f.val (continuousProjection N f).val (trigSum M c))
+  have squares := lemma_5_2_7_d residual.property difference.property (p120_l43 f included c)
+  rwa [split] at squares
+
+abbrev FourierProjectionPythagoras := @p120_l46
+
 end
 
 end Tao.Analysis2.Chapter05
