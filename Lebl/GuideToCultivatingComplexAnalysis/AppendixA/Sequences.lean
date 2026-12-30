@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev exercise_A_3_8_a := @exercise_7_3_10_a
-abbrev MetricWithInfiniteEndpoints := @exercise_A_3_8_a -- 247:61-61
-
 abbrev exercise_A_3_8_b := @exercise_7_3_10_b
 abbrev EscapeToUpperEndpoint := @exercise_A_3_8_b -- 247:62-63
 

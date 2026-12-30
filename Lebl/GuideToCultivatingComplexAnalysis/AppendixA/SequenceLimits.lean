@@ -489,4 +489,48 @@ theorem p247_l33 (x y : ℝ) :
     norm_num
 abbrev ExtendedLineDistanceCases := @p247_l33 -- 247:33-60
 
+/-- A finite point has compressed coordinate strictly between
+the two endpoints. The positive gap gives the inverse formula. -/
+lemma compressedGap (x : ℝ) :
+    1 - |compressReal x| = 1 / (1 + |x|) ∧ |compressReal x| < 1 := by
+  have positive : 0 < 1 + |x| := add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg x)
+  have gap : 1 - |compressReal x| = 1 / (1 + |x|) := by
+    rw [compressReal, abs_div, abs_of_pos positive]
+    calc
+      _ = (1 + |x|) / (1 + |x|) - |x| / (1 + |x|) := by rw [div_self positive.ne']
+      _ = _ := by rw [← sub_div, add_sub_cancel_right]
+  refine ⟨gap, sub_pos.mp ?_⟩
+  rw [gap]
+  exact one_div_pos.mpr positive
+
+lemma recoverCompressed (x : ℝ) : compressReal x / (1 - |compressReal x|) = x := by
+  have positive : 0 < 1 + |x| := add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg x)
+  rw [(compressedGap x).1, compressReal, div_div_div_cancel_right₀ positive.ne', div_one]
+
+/-- Exercise A.3.8(a), supplied proof. Recover finite points
+by dividing each coordinate by its gap from the nearer endpoint.
+The two endpoints recover the two infinities. This makes the
+coordinate map injective, so Example A.1.2 gives a metric. -/
+theorem exercise_A_3_8_a : MetricConditions extendedDistance := by
+  let recover (t : ℝ) : EReal :=
+    if t = -1 then ⊥ else if t = 1 then ⊤ else ↑(t / (1 - |t|))
+  have inverse : Function.LeftInverse recover extendedCoordinate := by
+    intro z
+    induction z using EReal.rec with
+    | bot => simp [extendedCoordinate, recover]
+    | top => norm_num [extendedCoordinate, recover]
+    | coe x =>
+      obtain ⟨lower, upper⟩ := abs_lt.mp (compressedGap x).2
+      change recover (compressReal x) = ↑x
+      simp only [recover, if_neg lower.ne', if_neg upper.ne, recoverCompressed]
+  obtain ⟨nonnegative, separate, symmetric, triangle⟩ := RealLineMetric
+  refine ⟨fun x y => nonnegative (extendedCoordinate x) (extendedCoordinate y), ?_, ?_, ?_⟩
+  · intro x y
+    exact (separate (extendedCoordinate x) (extendedCoordinate y)).trans inverse.injective.eq_iff
+  · intro x y
+    exact symmetric (extendedCoordinate x) (extendedCoordinate y)
+  · intro x y z
+    exact triangle (extendedCoordinate x) (extendedCoordinate y) (extendedCoordinate z)
+abbrev MetricWithInfiniteEndpoints := @exercise_A_3_8_a -- 247:61-61
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
