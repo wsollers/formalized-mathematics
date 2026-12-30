@@ -10,6 +10,27 @@ private def completeOrBounded (X : Type*) (m : MetricSpace X) :=
   letI := m.toPseudoMetricSpace.toBornology
   CompleteSpace X ∨ Bornology.IsBounded (univ : Set X)
 
+-- Only the topology on X is fixed here, so the pullback is the sole metric.
+private theorem badPullback {X Y : Type*} [t : TopologicalSpace X] [MetricSpace Y]
+    {g : X → Y} (embedded : IsEmbedding g) {v : ℕ → X} (small : CauchySeq (g ∘ v))
+    (missing : ∀ x, ¬ Tendsto v atTop (𝓝 x)) (large : ¬ Bornology.IsBounded (range g)) :
+    ∃ m : MetricSpace X, m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace = t ∧
+      ¬ completeOrBounded X m := by
+  letI m := embedded.comapMetricSpace g
+  have iso : Isometry g := fun _ _ => rfl
+  refine ⟨m,rfl,?_⟩
+  unfold completeOrBounded
+  rintro (complete | bounded)
+  · have pulled : CauchySeq v := by
+      change Cauchy (Filter.map v atTop)
+      rw [← iso.isUniformInducing.cauchy_map_iff,Filter.map_map]
+      exact small
+    obtain ⟨x,limit⟩ := cauchySeq_tendsto_of_complete pulled
+    exact missing x limit
+  apply large
+  rw [← image_univ]
+  exact iso.lipschitz.isBounded_image bounded
+
 -- Make one subsequence escape to infinity in a new coordinate, while
 -- a disjoint subsequence stays Cauchy and still has no limit.
 private theorem unboundedIncomplete {X : Type*} [original : MetricSpace X]
@@ -53,33 +74,26 @@ private theorem unboundedIncomplete {X : Type*} [original : MetricSpace X]
     simp [label]
   let graph := fun x : X => (x,f x)
   have embedded : IsEmbedding graph := isEmbedding_graph f.continuous
-  have old := Metric.cauchySeq_iff.mp (cauchy.comp_injective inj)
-  let m := embedded.comapMetricSpace graph
-  have distance (x y : X) : @dist X m.toPseudoMetricSpace.toDist x y =
-      max (@dist X original.toPseudoMetricSpace.toDist x y) (dist (f x) (f y)) :=
-    Prod.dist_eq (x := graph x) (y := graph y)
-  refine ⟨m,rfl,?_⟩
-  letI := m
-  unfold completeOrBounded
-  rintro (complete | bounded)
-  · have stillSmall : CauchySeq v := by
-      apply Metric.cauchySeq_iff.mpr
-      intro ε pos
-      obtain ⟨N,tail⟩ := old ε pos
-      refine ⟨N,fun i hi j hj => ?_⟩
-      rw [distance,zero,zero,dist_self]
-      exact max_lt (tail i hi j hj) pos
-    obtain ⟨x,limit⟩ := cauchySeq_tendsto_of_complete stillSmall
+  refine badPullback embedded (v := v) ?_ ?_ ?_
+  · have second : CauchySeq (fun n => f (v n)) := by
+      rw [show (fun n => f (v n)) = (fun _ => 0) from funext zero]
+      exact cauchySeq_const 0
+    exact (cauchy.comp_injective inj).prodMk second
+  · intro x limit
     have cofinal : Tendsto index atTop atTop := by
       rw [← Nat.cofinite_eq_atTop]
       exact inj.tendsto_cofinite
     exact missing x (tendsto_nhds_of_cauchySeq_of_subseq cauchy cofinal limit)
-  obtain ⟨C,upper⟩ := Metric.isBounded_iff.mp bounded
+  intro bounded
+  have projected : Bornology.IsBounded (range ⇑f) := by
+    apply bounded.image_snd.subset
+    rintro _ ⟨x,rfl⟩
+    exact ⟨graph x,mem_range_self x,rfl⟩
+  obtain ⟨C,upper⟩ := Metric.isBounded_range_iff.mp projected
   obtain ⟨n,larger⟩ := exists_nat_gt C
-  have bound := upper (x := (e (2*n+1)).val) (mem_univ _) (y := (e 0).val) (mem_univ _)
-  rw [distance,value,value] at bound
+  have far := upper (e (2*n+1)).val (e 0).val
+  rw [value,value] at far
   have odd : label (2*n+1) = ((2*n+1 : ℕ) : ℝ) := if_neg (by omega)
-  have far := (le_max_right _ _).trans bound
   rw [odd,show label 0 = 0 from rfl,Real.dist_eq,sub_zero,abs_of_nonneg (by positivity)] at far
   push_cast at far
   linarith

@@ -50,7 +50,7 @@ private theorem nonclosedPair : ¬ IsClosed (range twoFrequencies) := by
   have onto : Function.Surjective orbit := fun y => closedOrbit.closure_subset (dense y)
   have small : (Ico (0 : ℝ) (0 + 1)).Countable :=
     ((AddCircle.equivIco (1 : ℝ) 0).surjective.comp onto).countable
-  exact (by norm_num : ¬ (0 + 1 : ℝ) ≤ 0) (Real.Ico_countable_iff.mp small)
+  exact (by norm_num : ¬ (0 + 1 : ℝ) ≤ 0) (Cardinal.Real.Ico_countable_iff.mp small)
 
 theorem p372_l79 : IsTopologicalAddGroup BohrLine ∧ T2Space BohrLine ∧
     TotallyBounded (univ : Set BohrLine) ∧ ¬ Pseudocompact BohrLine := by
