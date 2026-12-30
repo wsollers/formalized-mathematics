@@ -14,15 +14,6 @@ open Set Filter Topology
 
 variable {f g : ℝ → ℂ}
 
-theorem exercise_5_4_1 (hf : Periodic 1 f)
-    (hs : ∃ a b : ℝ, ∀ x ∉ Icc a b, f x = 0) : f = 0 := by
-  obtain ⟨a,b,hs⟩ := hs
-  funext x
-  obtain ⟨k,hk⟩ := exists_int_gt (b-x)
-  rw [← p108_l29 hf k x,hs _ (fun hx => by linarith [hx.2])]
-  rfl
-
-abbrev CompactPeriodicVanishes := @exercise_5_4_1
 abbrev remark_5_4_3 := @exercise_5_4_1
 abbrev SeparateConvolutionDomains := @remark_5_4_3
 

@@ -36,6 +36,21 @@ theorem periodicConvolutionArea (f g : ContinuousPeriodicFunction) (x : ℝ) :
   rw [periodicConvolutionBridge f.property.2 g.property.2]
   exact continuousComplexArea zero_le_one (convolutionIntegrand f.property.2 g.property.2 x)
 
+/-- Exercise 5.4.1, PDF 119. A sufficiently large integer translate
+of any point lies strictly to the right of the supporting interval. -/
+theorem exercise_5_4_1 (periodic : Periodic 1 f)
+    (supported : ∃ a b : ℝ, ∀ x ∉ Set.Icc a b, f x = 0) : f = 0 := by
+  obtain ⟨a, b, vanishes⟩ := supported
+  funext x
+  obtain ⟨k, large⟩ := exists_int_gt (b - x)
+  have beyond : b < x + k := by
+    rw [add_comm]
+    exact sub_lt_iff_lt_add.mp large
+  have outside : x + k ∉ Set.Icc a b := fun inside => beyond.not_ge inside.2
+  exact (p108_l29 periodic k x).symm.trans (vanishes _ outside)
+
+abbrev CompactPeriodicVanishes := @exercise_5_4_1
+
 end
 
 end Tao.Analysis2.Chapter05

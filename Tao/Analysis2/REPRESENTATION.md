@@ -2320,6 +2320,11 @@ For each fixed x, the integrand t ↦ f(t)g(x−t) is continuous,
 so the two Darboux areas of Remark 5.2.2 exist. Their unique
 complex value agrees with the interval integral used in estimates.
 
+Exercise 5.4.1 uses the supporting interval in Definition 3.8.4
+with complex zero as the value outside it. Given x, choose an
+integer k > b−x. Then f(x) = f(x+k) = 0, even at an endpoint
+of the support.
+
 The convolution integral runs over one period. For continuity use
 boundedness and the uniform continuity obtained by translating nearby
 arguments into one compact interval. For commutativity substitute a
