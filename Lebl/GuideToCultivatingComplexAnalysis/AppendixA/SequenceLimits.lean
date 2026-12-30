@@ -533,4 +533,27 @@ theorem exercise_A_3_8_a : MetricConditions extendedDistance := by
     exact triangle (extendedCoordinate x) (extendedCoordinate y) (extendedCoordinate z)
 abbrev MetricWithInfiniteEndpoints := @exercise_A_3_8_a -- 247:61-61
 
+/-- Exercise A.3.8(b), supplied proof. Once the real terms
+are nonnegative, their distance to the upper endpoint is
+the reciprocal of one plus the term. Choose a threshold
+making that reciprocal smaller than the tolerance. -/
+theorem exercise_A_3_8_b (u : ℕ → ℝ) (escapes : ∀ M : ℝ, ∃ N : ℕ, ∀ n ≥ N, M ≤ u n) :
+    LimitByDistance extendedDistance (fun n => (u n : EReal)) ⊤ := by
+  intro ε positive
+  obtain ⟨k, small⟩ := exists_nat_one_div_lt positive
+  obtain ⟨N, large⟩ := escapes k
+  refine ⟨N, ?_⟩
+  intro n later
+  have lower := large n later
+  have nonnegative := (Nat.cast_nonneg k).trans lower
+  have sign : 0 ≤ compressReal (u n) :=
+    div_nonneg nonnegative (add_nonneg zero_le_one (abs_nonneg _))
+  obtain ⟨gap, below⟩ := compressedGap (u n)
+  rw [abs_of_nonneg sign] at gap below
+  change |compressReal (u n) - 1| < ε
+  rw [abs_sub_comm, abs_of_pos (sub_pos.mpr below), gap, abs_of_nonneg nonnegative, add_comm]
+  have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) k) zero_lt_one
+  exact lt_of_le_of_lt (one_div_le_one_div_of_le denominator (add_le_add_left lower 1)) small
+abbrev EscapeToUpperEndpoint := @exercise_A_3_8_b -- 247:62-63
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
