@@ -447,6 +447,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.ImplicitCenterEstimate
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitInvariantBall
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitBallFixedPoint
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFunctionTheorem
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFunctionContinuity
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

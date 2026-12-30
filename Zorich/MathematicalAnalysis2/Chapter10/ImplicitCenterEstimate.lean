@@ -13,7 +13,7 @@ variable {α β : ℝ} {F : X × Y → Z} {D : X × Y → (X × Y) →L[K] Z}
 -- displacement of its center. The inverse is fixed. Multiply its
 -- norm by the continuous residual norm before choosing δ, so the
 -- argument also works when the inverse has norm zero.
-theorem formula_10_98 (data : ImplicitHypotheses 0 α β F D) {γ : ℝ} :
+theorem formula_10_98 (data : ImplicitIterationData α β F D) {γ : ℝ} :
     ∀ ε ∈ Ioo (0 : ℝ) γ, ∃ δ ∈ Ioo (0 : ℝ) γ, ∀ x ∈ ball (0 : X) δ,
       ‖implicitIteration data x 0‖ = ‖implicitInverse data (F (x,0))‖ ∧
       ‖implicitInverse data (F (x,0))‖ ≤ ‖implicitInverse data‖ * ‖F (x,0)‖ ∧

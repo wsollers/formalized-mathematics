@@ -12,7 +12,7 @@ variable {p : X × Y} {α β : ℝ} {F : X × Y → Z} {D : X × Y → (X × Y) 
 -- PDF 116:12–17. Fix the two neighborhoods once. In their
 -- product the solutions of F(x,y) = 0 coincide with the fixed
 -- points of gₓ by (10.94), so uniqueness gives the graph.
-theorem implicitGraphAtOrigin (data : ImplicitHypotheses 0 α β F D) :
+theorem implicitGraphAtOriginOfContinuousPartial (data : ImplicitIterationData α β F D) :
     ImplicitGraph 0 α β F := by
   obtain ⟨γ, positive, smaller, fixedPoints⟩ := p116_l03 data
   obtain ⟨first, second⟩ := lt_min_iff.mp smaller
@@ -47,6 +47,18 @@ theorem implicitGraphAtOrigin (data : ImplicitHypotheses 0 α β F D) :
   have same := unique x original y (ball_subset_closedBall member) isFixed
   rw [← center, ← same]
   exact lt_of_lt_of_le close (min_le_right _ _)
+
+-- The original hypotheses supply these data by the restriction
+-- estimate used in (10.96).
+omit [CompleteSpace Y] in
+theorem ImplicitHypotheses.iterationData (data : ImplicitHypotheses 0 α β F D) :
+    ImplicitIterationData α β F D :=
+  ⟨data.firstRadius, data.secondRadius, data.vanishes, data.continuous,
+    data.derivative, data.secondPartialContinuous, data.invertible⟩
+
+theorem implicitGraphAtOrigin (data : ImplicitHypotheses 0 α β F D) :
+    ImplicitGraph 0 α β F :=
+  implicitGraphAtOriginOfContinuousPartial data.iterationData
 
 -- PDF 113:37–116:24. Step 1 translates the data and restores
 -- both neighborhoods, the graph, its value and continuity.

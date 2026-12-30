@@ -16,7 +16,7 @@ open Chapter09
 -- Applying F′ᵧ(0,0) to the correction recovers F(x,y) by
 -- (10.93). Conversely, the inverse sends a zero residual
 -- to the zero correction.
-theorem formula_10_94 (data : ImplicitHypotheses 0 α β F D)
+theorem formula_10_94 (data : ImplicitIterationData α β F D)
     {x : X} (first : x ∈ ball (0 : X) α) {y : Y} (second : y ∈ ball (0 : Y) β) :
     definition_9_7_1 (implicitIteration data x) y ↔ F (x,y) = 0 := by
   constructor
@@ -33,7 +33,7 @@ theorem formula_10_94 (data : ImplicitHypotheses 0 α β F D)
 -- On a subset V mapped into itself, §9.7 applies to the
 -- restriction V → V. Its fixed points are exactly the zeros
 -- in V, with the same values of the parameter x.
-theorem restrictedImplicitFixedPoint (data : ImplicitHypotheses 0 α β F D)
+theorem restrictedImplicitFixedPoint (data : ImplicitIterationData α β F D)
     {x : X} (first : x ∈ ball (0 : X) α)
     {V : Set Y} (inside : V ⊆ ball (0 : Y) β)
     (invariant : MapsTo (implicitIteration data x) V V) (y : V) :

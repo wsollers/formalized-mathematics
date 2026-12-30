@@ -35,7 +35,7 @@ theorem ImplicitHypotheses.secondPartialContinuous {p : X × Y}
 -- PDF 115:15–24. Multiply the continuous norm difference by
 -- the fixed inverse norm. It vanishes at the origin, so the
 -- same γ works for all x and y in the smaller product of balls.
-theorem implicitDerivativeSmall (data : ImplicitHypotheses 0 α β F D)
+theorem implicitDerivativeSmall (data : ImplicitIterationData α β F D)
     {ε : ℝ} (tolerance : 0 < ε) :
     ∃ γ : ℝ, 0 < γ ∧ γ < min α β ∧
       ∀ x ∈ ball (0 : X) γ, ∀ y ∈ ball (0 : Y) γ,
@@ -64,7 +64,7 @@ theorem implicitDerivativeSmall (data : ImplicitHypotheses 0 α β F D)
       exact max_lt (lt_trans hx close) (lt_trans hy close)
     exact near member
 
-theorem formula_10_96 (data : ImplicitHypotheses 0 α β F D) :
+theorem formula_10_96 (data : ImplicitIterationData α β F D) :
     ∃ γ : ℝ, 0 < γ ∧ γ < min α β ∧
       ∀ x ∈ ball (0 : X) γ, ∀ y ∈ ball (0 : Y) γ,
         let bound := ‖implicitInverse data‖ *

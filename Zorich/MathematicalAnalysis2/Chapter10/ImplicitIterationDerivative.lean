@@ -13,7 +13,7 @@ variable {α β : ℝ} {F : X × Y → Z} {D : X × Y → (X × Y) →L[K] Z}
 -- PDF 115:7–14. Keep x fixed. Differentiate the slice of F
 -- from (10.93), then apply the chain rule with the continuous
 -- linear inverse at the origin. This inverse is independent of y.
-theorem implicitCorrectionDerivative (data : ImplicitHypotheses 0 α β F D)
+theorem implicitCorrectionDerivative (data : ImplicitIterationData α β F D)
     {x : X} (first : x ∈ ball (0 : X) α) {y : Y} (second : y ∈ ball (0 : Y) β) :
     definition_10_3_2 (ball (0 : Y) β) (fun u => implicitInverse data (F (x,u))) y
       (textbookOperator ((implicitInverse data).comp (secondPartialOperator (D (x,y))))) := by
@@ -26,14 +26,14 @@ theorem implicitCorrectionDerivative (data : ImplicitHypotheses 0 α β F D)
   rw [chain] at derivative
   exact derivative
 
-def implicitIterationDerivative (data : ImplicitHypotheses 0 α β F D) (x : X) (y : Y) :
+def implicitIterationDerivative (data : ImplicitIterationData α β F D) (x : X) (y : Y) :
     Y →L[K] Y :=
   ContinuousLinearMap.id K Y - (implicitInverse data).comp (secondPartialOperator (D (x,y)))
 
 -- PDF 115:7–14. Subtract the correction from the identity.
 -- Then replace the identity by the inverse times F′ᵧ(0,0).
 -- Factoring out the inverse leaves a difference of partials.
-theorem formula_10_95 (data : ImplicitHypotheses 0 α β F D)
+theorem formula_10_95 (data : ImplicitIterationData α β F D)
     {x : X} (first : x ∈ ball (0 : X) α) {y : Y} (second : y ∈ ball (0 : Y) β) :
     definition_10_3_2 (ball (0 : Y) β) (implicitIteration data x) y
       (textbookOperator (implicitIterationDerivative data x y)) ∧

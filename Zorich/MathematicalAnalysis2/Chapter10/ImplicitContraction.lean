@@ -42,7 +42,7 @@ private theorem segmentInZeroBall (K : Type*) [RCLike K] [NormedSpace K Y]
 -- PDF 115:25–32. Leave room below 1/2 when choosing γ in
 -- (10.96), since taking the supremum can lose strictness.
 -- Apply (10.46) to gₓ on the segment joining y₁ and y₂.
-theorem formula_10_97_corrected (data : ImplicitHypotheses 0 α β F D) :
+theorem formula_10_97_corrected (data : ImplicitIterationData α β F D) :
     ∃ γ : ℝ, 0 < γ ∧ γ < min α β ∧
       ∀ x ∈ ball (0 : X) γ, ∀ y₁ ∈ ball (0 : Y) γ, ∀ y₂ ∈ ball (0 : Y) γ,
         ∃ d : ∀ t ∈ Ioo (0 : ℝ) 1, definition_10_3_1 (ball (0 : Y) β)

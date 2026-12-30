@@ -12,7 +12,7 @@ variable {α β : ℝ} {F : X × Y → Z} {D : X × Y → (X × Y) →L[K] Z}
 -- PDF 116:3–11. The closed ball is complete and contains zero.
 -- Restrict gₓ to that ball before applying §9.7. Its fixed point
 -- belongs to the open ball because (10.99) puts every image there.
-theorem p116_l03 (data : ImplicitHypotheses 0 α β F D) :
+theorem p116_l03 (data : ImplicitIterationData α β F D) :
     ∃ γ : ℝ, 0 < γ ∧ γ < min α β ∧
       ∀ ε ∈ Ioo (0 : ℝ) γ, ∃ δ ∈ Ioo (0 : ℝ) γ, ∀ x ∈ ball (0 : X) δ,
         ∃ y ∈ ball (0 : Y) ε, definition_9_7_1 (implicitIteration data x) y ∧

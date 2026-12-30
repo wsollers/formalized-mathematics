@@ -32,7 +32,7 @@ theorem p115_l52_corrected {g : Y → Y} {ε : ℝ} {y : Y} (inside : y ∈ clos
 -- PDF 115:33–42, 50–55. Keep γ from (10.97) fixed while varying
 -- the smaller ball. Each gₓ carries its closed ball into the open
 -- ball of the same radius, so also into the closed ball itself.
-theorem formula_10_99 (data : ImplicitHypotheses 0 α β F D) :
+theorem formula_10_99 (data : ImplicitIterationData α β F D) :
     ∃ γ : ℝ, 0 < γ ∧ γ < min α β ∧
       (∀ x ∈ ball (0 : X) γ, ∀ y₁ ∈ ball (0 : Y) γ, ∀ y₂ ∈ ball (0 : Y) γ,
         ‖implicitIteration data x y₁ - implicitIteration data x y₂‖ ≤

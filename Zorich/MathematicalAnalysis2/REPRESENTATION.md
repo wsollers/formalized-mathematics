@@ -4087,3 +4087,24 @@ point belongs to the original ball, so uniqueness identifies
 it with the original value there. This proves continuity at
 the origin without changing the selected function. Translating
 back restores all four conclusions at the original base point.
+
+PDF 116:25–46. Extension 1 assumes continuity of F and F′ᵧ
+on a neighborhood. The brief argument on lines 39–41 needs
+care because hypothesis 3 includes continuity of the total
+derivative at the original point. Its continuity at other
+points is unnecessary. In the construction of (10.93)–(10.99)
+the total expansion is used throughout the rectangle, while
+(10.96) uses continuity only of the second partial derivative
+at the center. The structure `ImplicitIterationData` records
+these facts. The original hypotheses imply them by restriction
+to the second axis.
+
+For a nearby graph point the inverse exists by §10.3 Example 6
+and Proposition 2. Translate to that point and restrict the
+expansion and its remainder to a smaller rectangle inside W.
+Repeat the same construction with the stated continuity of
+F and F′ᵧ. The translated solution is continuous at the new
+center. Its values stay in the original target neighborhood
+for parameters sufficiently close to that center. Property 2′
+then gives equality with the original function near the new
+center. This establishes the extension as stated.

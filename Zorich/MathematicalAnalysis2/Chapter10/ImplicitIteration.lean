@@ -11,24 +11,24 @@ variable {α β : ℝ} {F : X × Y → Z} {D : X × Y → (X × Y) →L[K] Z}
 
 -- PDF 114:31–49 and footnote 5. After translation use the
 -- same continuous inverse at the origin for every x and y.
-def implicitInverse (data : ImplicitHypotheses 0 α β F D) : Z →L[K] Y :=
+def implicitInverse (data : ImplicitIterationData α β F D) : Z →L[K] Y :=
   example_10_3_6 ⟨secondPartialOperator (D 0), data.invertible⟩
 
-theorem implicitInverseLaws (data : ImplicitHypotheses 0 α β F D) :
+theorem implicitInverseLaws (data : ImplicitIterationData α β F D) :
     Function.LeftInverse (implicitInverse data) (secondPartialOperator (D 0)) ∧
     Function.RightInverse (implicitInverse data) (secondPartialOperator (D 0)) :=
   operatorInverse_spec data.invertible
 
 -- Use an ambient expression for increments. The family in
 -- (10.93) is its restriction to the indicated pair of balls.
-def implicitIteration (data : ImplicitHypotheses 0 α β F D) (x : X) (y : Y) : Y :=
+def implicitIteration (data : ImplicitIterationData α β F D) (x : X) (y : Y) : Y :=
   y - implicitInverse data (F (x,y))
 
 -- The partial operator comes from the differential of the
 -- slice. For fixed x, the correction y − gₓ(y) is the unique
 -- vector sent to F(x,y) by F′ᵧ(0,0). Thus gₓ takes values in
 -- Y and is unambiguous on the entire ball of radius β.
-theorem formula_10_93 (data : ImplicitHypotheses 0 α β F D) :
+theorem formula_10_93 (data : ImplicitIterationData α β F D) :
     let A := secondPartialOperator (D 0)
     let family : ball (0 : X) α → ball (0 : Y) β → Y :=
       fun x y => implicitIteration data x y
