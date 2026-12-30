@@ -4020,3 +4020,15 @@ of the fixed inverse. The resulting scalar function vanishes
 at the origin. Choose γ below both original radii and inside
 the neighborhood where the product is less than 1/2. Apply
 the norm estimate of §10.2 to the composition in (10.95).
+
+PDF 115:25–32. The scan gives ≤ before the supremum and <
+before half the distance. The strict sign fails at coincident
+endpoints. In the finite increment theorem the open segment
+is parametrized by 0 < t < 1, which also allows a constant
+path. The entire segment lies in the smaller ball by the
+triangle inequality. On taking a supremum a pointwise
+strict bound can become an equality. Use the continuity
+argument of (10.96) with tolerance 1/4 to leave room below
+1/2. The supremum is then finite and at most 1/4. Multiplying
+by the distance yields the weak bound for every pair and
+the strict bound for distinct endpoints.
