@@ -321,4 +321,30 @@ theorem exercise_A_3_4_a : MetricConditions truncatedDistance := by
   simpa only [truncate, coe_nndist, Real.dist_eq] using metric
 abbrev TruncatedRealMetric := @exercise_A_3_4_a -- 247:14-19
 
+/-- Exercise A.3.4(b), supplied proof. Test a truncated limit
+at the smaller of one and the requested tolerance. On that tail
+the minimum must come from the ordinary distance. -/
+theorem exercise_A_3_4_b {u : ℕ → ℝ} {p : ℝ} :
+    LimitByDistance truncatedDistance u p ↔ SequenceLimit u p := by
+  rw [LimitByTails]
+  constructor
+  · intro truncated ε positive
+    obtain ⟨M, tail⟩ := truncated (min 1 ε) (lt_min zero_lt_one positive)
+    refine ⟨M, ?_⟩
+    intro n later
+    have close := tail n later
+    unfold truncatedDistance at close
+    rcases min_lt_iff.mp close with impossible | ordinary
+    · exact ((min_le_left 1 ε).not_gt impossible).elim
+    rw [Real.dist_eq]
+    exact lt_of_lt_of_le ordinary (min_le_right _ _)
+  · intro ordinary ε positive
+    obtain ⟨M, tail⟩ := ordinary ε positive
+    refine ⟨M, ?_⟩
+    intro n later
+    have close := tail n later
+    rw [Real.dist_eq] at close
+    exact lt_of_le_of_lt (min_le_right 1 _) close
+abbrev TruncationPreservesLimits := @exercise_A_3_4_b -- 247:20-21
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
