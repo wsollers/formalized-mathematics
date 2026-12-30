@@ -8,14 +8,8 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev proposition_A_3_5 := @proposition_7_3_5
-abbrev VanishingUpperBound := @proposition_A_3_5 -- 246:41-47
-
 abbrev proposition_A_3_6 := @proposition_7_3_6
 abbrev SubsequencesAndFiniteShifts := @proposition_A_3_6 -- 246:48-51
-
-abbrev exercise_A_3_2 := @exercise_7_3_4
-abbrev CharacterizeByErrorSequence := @exercise_A_3_2 -- 247:5-6
 
 abbrev exercise_A_3_3 := @exercise_7_3_12
 abbrev ProveBothTailRules := @exercise_A_3_3 -- 247:7-8

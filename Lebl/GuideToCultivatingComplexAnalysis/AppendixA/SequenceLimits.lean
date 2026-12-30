@@ -184,4 +184,34 @@ abbrev LimitGivesBound := @proposition_A_3_4 -- 246:40-40
 abbrev exercise_A_3_1 := @LimitGivesBound
 abbrev BoundConvergentSequence := @exercise_A_3_1 -- 247:3-4
 
+/-- Proposition A.3.5, supplied solution of Exercise A.3.2.
+The distances themselves give the required sequence. Conversely,
+a tail on which the upper bound is close to zero also puts
+the original sequence close to p. -/
+theorem proposition_A_3_5 {u : ℕ → X} {p : X} :
+    SequenceLimit u p ↔ ∃ a : ℕ → ℝ, (∀ n, dist (u n) p ≤ a n) ∧ SequenceLimit a 0 := by
+  constructor
+  · intro converges
+    refine ⟨fun n => dist (u n) p, fun _ => le_rfl, LimitByTails.mpr ?_⟩
+    intro ε positive
+    obtain ⟨M, tail⟩ := LimitByTails.mp converges ε positive
+    refine ⟨M, ?_⟩
+    intro n later
+    change dist (dist (u n) p) 0 < ε
+    rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg]
+    exact tail n later
+  · rintro ⟨a, bound, vanishes⟩
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, tail⟩ := LimitByTails.mp vanishes ε positive
+    refine ⟨M, ?_⟩
+    intro n later
+    have small := tail n later
+    rw [Real.dist_eq, sub_zero] at small
+    exact lt_of_le_of_lt ((bound n).trans (le_abs_self _)) small
+abbrev VanishingUpperBound := @proposition_A_3_5 -- 246:41-47
+
+abbrev exercise_A_3_2 := @VanishingUpperBound
+abbrev CharacterizeByErrorSequence := @exercise_A_3_2 -- 247:5-6
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
