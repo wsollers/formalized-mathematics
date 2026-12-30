@@ -79,18 +79,18 @@ part of the [default build](../../BUILD.md).
 | 14.1 | 60 | 9 | 2 | 71 |
 | 14.2 | 30 | 1 | 0 | 31 |
 | 14.3 | 91 | 27 | 7 | 125 |
-| 14.4 | 41 | 6 | 2 | 49 |
+| 14.4 | 42 | 6 | 1 | 49 |
 | 14.5 | 49 | 0 | 1 | 50 |
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
-| Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 149 | 5 | 31 | 185 |
-| Tables 12–21, PDF 362–369 | 134 | 9 | 26 | 169 |
-| Tables 22–30, PDF 370–378 | 121 | 12 | 31 | 164 |
+| Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
+| Tables 1–11, PDF 353–361 | 157 | 5 | 31 | 193 |
+| Tables 12–21, PDF 362–369 | 135 | 9 | 25 | 169 |
+| Tables 22–30, PDF 370–378 | 125 | 12 | 27 | 164 |
 | Tables 31–42, PDF 379–385 | 125 | 13 | 19 | 157 |
 | Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 576 | 40 | 116 | 732 |
-| Cumulative | 4838 | 427 | 253 | 5518 |
+| Appendix, PDF 349–388, printed 329–368 | 589 | 40 | 111 | 740 |
+| Cumulative | 4852 | 427 | 247 | 5526 |
 
 ## Chapter 1
 
@@ -508,7 +508,7 @@ See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage
 
 ## Chapter 14
 
-The 30 modules are **uncompiled, unverified Lean drafts**. All seven
+The 31 modules include **unverified Lean drafts**. All seven
 sections are inventoried. The last mathematical note is on PDF 345;
 346–348 are blank. Locators use the numbered text layer and follow
 problem bodies rather than detached number columns. The 112 numbered
@@ -537,15 +537,21 @@ Ten literal assertions have separate refutation drafts:
 - §14.5: zero is isolated but not a successor (103).
 - §14.7: normality alone does not force closed points (Example 3).
 
-Five further claims remain open: Kelley's Banach representation, Corson's
-complete diagonal example, the group uniformity comparison in 14.4.105,
+The supplied [group uniformity argument](Chapter14/GroupTests.lean)
+for 14.4.105 (`p339_l14`) uses bounded peaks on a discrete family of
+open sets. Outside the pseudocompact case, a single translation bound
+controls a countable intersection of neighborhoods. Applying this to
+truncations removes the boundedness restriction. The proof awaits CI.
+
+Four further claims remain open: Kelley's Banach representation, Corson's
+complete diagonal example,
 weak Banach nonnormality, and the final interval-product consistency note.
 See the [inventory](coverage/manifest.json) and
 [issues and exclusions](coverage/issues.json).
 
 ## Appendix
 
-The Appendix has 64 modules. The introduction, rotated
+The Appendix has 66 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -557,7 +563,7 @@ that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 23 separate refutations and 15 corrections, give 732 records.
+plus 27 separate refutations and 19 corrections, give 740 records.
 Introductory illustrations reuse the corresponding entries.
 
 Six supplied proofs in Tables 18, 19 and 24 await the full Lean build.
@@ -873,6 +879,25 @@ restoring completeness (`p355_l27`). The Table 4 correction
 `p356_l09_compatible` concerns a choice of distance; it does not close
 the fixed-distance claim refuted by Problem 9.1.208.
 
+The [step-function compactum](Appendix/StepFunctions.lean) supplies three
+proofs in Tables 29 and 30 (`p377_l46`, `p377_l57`, `p378_l56`), pending
+the full Lean build. Its countable dense set meets every nonempty open
+set, but every real cut requires a different basic neighborhood.
+[Table 3](Appendix/TableConsequences.lean) has a separate refutation and
+repair for `p355_l66`: the zero subgroup leaves the line noncompact,
+while any positive period gives a compact interval of representatives.
+Table 24 (`p373_l20`) reuses the [singleton-factor counterexample](Chapter08/RealComparisons.lean)
+from Chapter 8. Neither false original is counted as proved.
+
+Two more supplied proofs await CI. In Table 12, a [compact subgroup](Appendix/LocalGroups.lean)
+of countable character lets one lift a local base from that subgroup
+to the group (`p362_l27`). In Table 24, the [ideal of functions vanishing
+on a tail](Appendix/RealFunctionTests.lean) of an unbounded function lies
+in a maximal ideal that cannot be real (`p373_l16`). The group tests
+in Tables 3, 7 and 9 (`p355_l07`, `p359_l55`, `p360_l50`) have separate
+refutations without separation and proofs under Hausdorff hypotheses.
+The original three entries remain open.
+
 The refutations concern the hemicompact k-space claim above, the
 point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
@@ -893,10 +918,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,518 distinct records,
+The [inventory](coverage/manifest.json) contains 5,526 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 253 open records, 137 from the chapters and 116 from the Appendix.
+all 247 open records, 136 from the chapters and 111 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

@@ -361,6 +361,7 @@ import Wilansky.TopologyForAnalysis.Chapter14.EvenCovers
 import Wilansky.TopologyForAnalysis.Chapter14.FineCompleteness
 import Wilansky.TopologyForAnalysis.Chapter14.FineExamples
 import Wilansky.TopologyForAnalysis.Chapter14.Gleason
+import Wilansky.TopologyForAnalysis.Chapter14.GroupTests
 import Wilansky.TopologyForAnalysis.Chapter14.HausdorffArrows
 import Wilansky.TopologyForAnalysis.Chapter14.LeftAdjoints
 import Wilansky.TopologyForAnalysis.Chapter14.Minimal
@@ -416,6 +417,7 @@ import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Appendix.Inversions
 import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
 import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
+import Wilansky.TopologyForAnalysis.Appendix.LocalGroups
 import Wilansky.TopologyForAnalysis.Appendix.LongLine
 import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces
 import Wilansky.TopologyForAnalysis.Appendix.MetricCovers
@@ -439,6 +441,7 @@ import Wilansky.TopologyForAnalysis.Appendix.SeparationTests
 import Wilansky.TopologyForAnalysis.Appendix.SequencesAndClosure
 import Wilansky.TopologyForAnalysis.Appendix.SimpleExtensions
 import Wilansky.TopologyForAnalysis.Appendix.SparseGroups
+import Wilansky.TopologyForAnalysis.Appendix.StepFunctions
 import Wilansky.TopologyForAnalysis.Appendix.TableConsequences
 import Wilansky.TopologyForAnalysis.Appendix.TopologyChanges
 import Wilansky.TopologyForAnalysis.Appendix.TwoLimits

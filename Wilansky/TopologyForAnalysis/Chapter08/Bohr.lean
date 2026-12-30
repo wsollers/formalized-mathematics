@@ -53,9 +53,11 @@ theorem injectiveLine : Function.Injective (canonical ℝ) := by
   intro x nonzero
   refine ⟨frequency (x⁻¹ * (1/2)),?_⟩
   change (↑(x * (x⁻¹ * (1/2))) : UnitAddCircle) ≠ 0
-  rw [mul_inv_cancel_left₀ nonzero,
-    AddCircle.coe_eq_zero_iff_of_mem_Ico (show (1/2 : ℝ) ∈ Ico 0 1 by constructor <;> norm_num)]
-  norm_num
+  rw [mul_inv_cancel_left₀ nonzero]
+  intro zero
+  have := (AddCircle.coe_eq_zero_iff_of_mem_Ico
+    (show (1/2 : ℝ) ∈ Ico 0 1 by constructor <;> norm_num)).mp zero
+  norm_num at this
 
 theorem notEmbeddingLine : ¬ IsEmbedding (canonical ℝ) := by
   intro embedding

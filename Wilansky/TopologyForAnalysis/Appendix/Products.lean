@@ -106,8 +106,8 @@ theorem p359_l44 (size : #ι ≤ ℵ₁) (spaces : ι → Type*) [∀ i, Topolog
     · exact (spec j).1.trans (inf_le_right.trans (iInf_le (fun k : Iio j => F k.val) ⟨i,earlier⟩))
     exact le_rfl
   have valid (i : ι) : (F i).NeBot ∧ ∃ x, Tendsto (fun n => s n i) (F i) (𝓝 x) := by
-    refine founded.wf.induction i ?_
-    intro k earlier
+    induction i using founded.wf.induction
+    rename_i k earlier
     haveI : Countable (Iio k) :=
       ((Cardinal.countable_iff_lt_aleph_one _).mpr ((small k).trans_le size)).to_subtype
     haveI : ∀ j : Iio k, (F j.val).IsCountablyGenerated := fun j => (spec j.val).2.1

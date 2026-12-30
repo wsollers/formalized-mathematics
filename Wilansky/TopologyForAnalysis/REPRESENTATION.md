@@ -656,6 +656,26 @@ aliases do not count as extra source items.
 - Table 30 uses a local base at the identity ordered by inclusion.
   The group in Table 24 (`p372_l81`) is abelian, so the right uniformity
   used in the statement agrees with the left one.
+- Tables 29 and 30 use the pointwise closure of the functions
+  `t · 1_[q,∞)` for rational `q` and `0 ≤ t ≤ 1` (`p377_l46`,
+  `p377_l57`, `p378_l56`). This is a supplied example. The countable
+  set of coordinates determining one function can depend on that
+  function; it is not a countable list for the whole space.
+- Table 3 (`p355_l66`) allows the zero subgroup. The corrected criterion
+  concerns compactness alone: a nonzero subgroup need not be closed.
+- Tables 3, 7 and 9 do not silently add Hausdorffness to a group. On
+  the integer plane with topology induced by the first projection,
+  real tests are constant on fibers. The unit fiber is compact and
+  contained in every unit neighborhood. Table 7's separate Hausdorff
+  correction uses a totally bounded unit neighborhood. In Table 12
+  the compact subgroup is not assumed normal; the proof of the
+  corrected Table 9 statement uses a space of cosets, not a quotient
+  group. The scalar tests in §14.4 and the corrections concern either
+  one-sided group uniformity, not an arbitrary compatible uniformity.
+- In Table 24 (`p373_l16`), a maximal ideal of `C(X,ℝ)` is real if every
+  residue class is represented by a constant. There is no requirement
+  that the ideal be closed in a function-space topology.
+  Closedness instead controls separation of the quotient.
 - In Tables 2 and 3 minimality compares topologies on the same carrier.
   Lean's `t ≤ s` means that `s` is coarser. In the T2½ row only
   Hausdorffness must survive coarsening; in the completely regular T3

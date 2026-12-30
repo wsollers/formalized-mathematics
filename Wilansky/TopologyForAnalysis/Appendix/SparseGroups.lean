@@ -174,9 +174,8 @@ private theorem finiteControl {G : AddSubgroup RowCube} (includes : sparseGroup 
       Nat.rec (motive := fun _ => Finset (ℕ × ℝ)) ∅ (fun _ s => s ∪ T s)
     have grows : Monotone S := monotone_nat_of_le_succ fun n => Finset.subset_union_left
     have same (i : ℕ × ℝ) : ∀ᶠ n in atTop, (x (S n)).val i = (y (S n)).val i := by
-      by_cases appears : ∃ n, i ∈ S n
-      · obtain ⟨n,hit⟩ := appears
-        exact (eventually_ge_atTop n).mono fun k le => agree _ i (grows le hit)
+      rcases Classical.em (∃ n : ℕ, i ∈ S n) with ⟨n,hit⟩ | appears
+      · exact (eventually_ge_atTop n).mono fun k le => agree (S k) i (grows le hit)
       exact .of_forall fun n => by
         have outside : i ∉ T (S n) := fun hit =>
           appears ⟨n+1,Finset.mem_union_right _ hit⟩
@@ -185,7 +184,7 @@ private theorem finiteControl {G : AddSubgroup RowCube} (includes : sparseGroup 
       apply (T (S n)).countable_toSet.mono
       exact fun i changed => Classical.byContradiction fun outside =>
         changed (supported _ i outside).1
-    obtain ⟨z,hz,k,rising,limit⟩ := sparseSequences (fun n => (x (S n)).val) small
+    obtain ⟨z,hz,k,rising,limit⟩ := sparseSequences (x := fun n => (x (S n)).val) small
     let p : G := ⟨z,includes hz⟩
     have first : Tendsto (fun n => x (S (k n))) atTop (𝓝 p) := tendsto_subtype_rng.mpr limit
     have second : Tendsto (fun n => y (S (k n))) atTop (𝓝 p) := by

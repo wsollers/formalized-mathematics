@@ -129,7 +129,7 @@ theorem p382_l46 : ∃ t : TopologicalSpace (Option (ℕ × ℝ)),
         rw [preimage_compl,preimage_image_eq K (Option.some_injective _)]
         intro y late member
         have same : y.1 = m := (inside member).2.1
-        exact Nat.not_succ_le_self m (same ▸ (show m+1 ≤ y.1 from late.1))
+        exact Nat.not_succ_le_self m ((show m+1 ≤ y.1 from late.1).trans_eq same)
       have around : IsOpen (some '' interior K) :=
         ⟨by rw [preimage_image_eq _ (Option.some_injective _)]; exact isOpen_interior,by simp⟩
       refine ⟨_,problem_4_1_107_a lifted,interior_maximal (image_mono interior_subset) around

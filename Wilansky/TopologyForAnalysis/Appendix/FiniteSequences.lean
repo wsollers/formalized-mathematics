@@ -1,6 +1,7 @@
 import Wilansky.TopologyForAnalysis.Appendix.VectorCategory
 import Wilansky.TopologyForAnalysis.Chapter12.VectorConstructions
 import Mathlib.Analysis.LocallyConvex.AbsConvexOpen
+import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Finsupp.Supported
 import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 
@@ -97,6 +98,7 @@ private theorem limitSpace : StrictLF Space := by
     exact fun i hit => Finset.le_sup (f := id) (show i ∈ x.support from hit)
   · intro n
     haveI := finiteStage n
+    haveI : Module.Free ℝ (stage n) := Module.Free.of_divisionRing ℝ (stage n)
     let chart := (Module.finBasis ℝ (stage n)).equivFunL
     refine ⟨(stage n).closed_of_finiteDimensional,
       chart.toHomeomorph.isEmbedding.metrizableSpace,?_⟩

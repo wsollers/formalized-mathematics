@@ -115,7 +115,7 @@ private theorem countableBand (a : W) : (Icc (west a) (east a)).Countable := by
     exact Cardinal.lt_omega_iff_card_lt.mp (mem_Iio.mp (nextOrdinal a).property)
   have small : (Iic a).Countable := (initial.preimage
     (Subtype.val_injective : Function.Injective (Subtype.val : W → Ordinal))).mono
-      fun x h => mem_Iio.mpr (Order.lt_succ_of_le (show x.val ≤ a.val from mem_Iic.mp h))
+      fun x h => (show x.val ≤ a.val from mem_Iic.mp h).trans_lt (Order.lt_succ a.val)
   have rows := small.prod (countable_univ : (univ : Set ℚ).Countable)
   let left : W × ℚ → LongBlocks := fun p => Sum.inlₗ (toDual (toLex p))
   let right : W × ℚ → LongBlocks := fun p => Sum.inrₗ (toLex p)
@@ -123,8 +123,12 @@ private theorem countableBand (a : W) : (Icc (west a) (east a)).Countable := by
     mem_Iic.mpr (Prod.Lex.monotone_fst _ _ below)
   apply ((rows.image left).union (rows.image right)).mono
   rw [Set.subset_def,Lex.forall,Sum.forall]
-  exact ⟨fun t h => Or.inl ⟨ofLex (ofDual t),⟨first (Sum.Lex.inl_le_inl_iff.mp h.1),trivial⟩,rfl⟩,
-    fun t h => Or.inr ⟨ofLex t,⟨first (Sum.Lex.inr_le_inr_iff.mp h.2),trivial⟩,rfl⟩⟩
+  constructor
+  · intro t h
+    have below : toDual (toLex (a,(0 : ℚ))) ≤ t := Sum.Lex.inl_le_inl_iff.mp h.1
+    exact Or.inl ⟨ofLex (ofDual t),⟨first (p := ofDual t) below,trivial⟩,rfl⟩
+  · intro t h
+    exact Or.inr ⟨ofLex t,⟨first (p := t) (Sum.Lex.inr_le_inr_iff.mp h.2),trivial⟩,rfl⟩
 
 -- The ordinal bound and the lower trace in that countable band determine a cut.
 private theorem longLineSize : #LongLine ≤ 𝔠 := by

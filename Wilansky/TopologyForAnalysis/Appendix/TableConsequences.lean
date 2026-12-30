@@ -6,7 +6,9 @@ import Wilansky.TopologyForAnalysis.Chapter09.Pseudocomplete
 import Wilansky.TopologyForAnalysis.Chapter09.Residual
 import Wilansky.TopologyForAnalysis.Chapter11.Completion
 import Wilansky.TopologyForAnalysis.Chapter12.GroupExamples
+import Wilansky.TopologyForAnalysis.Chapter12.QuotientGroups
 import Wilansky.TopologyForAnalysis.Chapter13.CompactMetrization
+import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Topology.UniformSpace.CompactConvergence
 
 noncomputable section
@@ -22,6 +24,44 @@ theorem p355_l37 {X : Type*} [UniformSpace X] (complete : Chapter11.NeumannCompl
     (bounded : TotallyBounded (univ : Set X)) : CompactSpace X :=
   isCompact_univ_iff.mp (complete univ isClosed_univ bounded)
 abbrev NeumannCompleteTotallyBoundedSpacesCompact := @p355_l37
+
+theorem p355_l66_counterexample : IsClosed ((⊥ : AddSubgroup ℝ) : Set ℝ) ∧
+    ¬ CompactSpace (ℝ ⧸ (⊥ : AddSubgroup ℝ)) := by
+  refine ⟨isClosed_singleton,fun compact => ?_⟩
+  let e : (ℝ ⧸ (⊥ : AddSubgroup ℝ)) ≃+ ℝ := QuotientAddGroup.quotientBot
+  have cont : Continuous e := by
+    apply (QuotientAddGroup.isQuotientMap_mk (⊥ : AddSubgroup ℝ)).continuous_iff.mpr
+    exact continuous_id
+  exact not_compactSpace_iff.mpr (inferInstanceAs (NoncompactSpace ℝ))
+    (e.surjective.compactSpace cont)
+abbrev ZeroSubgroupLeavesTheNoncompactRealLine := p355_l66_counterexample
+
+-- Any positive period suffices; no least period or closedness is needed.
+theorem p355_l66_corrected (H : AddSubgroup ℝ) : CompactSpace (ℝ ⧸ H) ↔ H ≠ ⊥ := by
+  constructor
+  · rintro compact rfl
+    exact p355_l66_counterexample.2 compact
+  intro nontrivial
+  obtain ⟨x,member,nonzero⟩ := SetLike.exists_of_lt (bot_lt_iff_ne_bot.mpr nontrivial)
+  obtain ⟨a,positive,period⟩ : ∃ a : ℝ, 0 < a ∧ a ∈ H := by
+    rcases lt_or_gt_of_ne (show x ≠ 0 by simpa using nonzero) with neg | pos
+    · exact ⟨-x,neg_pos.mpr neg,H.neg_mem member⟩
+    exact ⟨x,pos,member⟩
+  let q := (QuotientAddGroup.mk : ℝ → ℝ ⧸ H)
+  have cover : q '' Icc 0 a = univ := by
+    apply eq_univ_of_forall
+    intro z
+    obtain ⟨y,rfl⟩ := QuotientAddGroup.mk_surjective z
+    refine ⟨y - ⌊y / a⌋ * a,⟨Int.sub_floor_div_mul_nonneg y positive,
+      (Int.sub_floor_div_mul_lt y positive).le⟩,?_⟩
+    apply Eq.symm
+    apply QuotientAddGroup.eq_iff_sub_mem.mpr
+    rw [sub_sub_cancel,← zsmul_eq_mul]
+    exact H.zsmul_mem period _
+  apply isCompact_univ_iff.mp
+  rw [← cover]
+  exact isCompact_Icc.image QuotientAddGroup.continuous_mk
+abbrev RealQuotientCompactExactlyForNonzeroSubgroups := p355_l66_corrected
 
 theorem p356_l28 {X : Type*} [UniformSpace X] (complete : Chapter11.NeumannComplete X)
     (bounded : TotallyBounded (univ : Set X)) : CompleteSpace X := by

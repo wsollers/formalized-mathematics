@@ -12,9 +12,10 @@ private def completeOrBounded (X : Type*) (m : MetricSpace X) :=
 
 -- Make one subsequence escape to infinity in a new coordinate, while
 -- a disjoint subsequence stays Cauchy and still has no limit.
-private theorem unboundedIncomplete {X : Type*} [MetricSpace X] (failure : ¬ CompleteSpace X) :
+private theorem unboundedIncomplete {X : Type*} [original : MetricSpace X]
+    (failure : ¬ CompleteSpace X) :
     ∃ m : MetricSpace X, m.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
-      ‹TopologicalSpace X› ∧ ¬ completeOrBounded X m := by
+      original.toUniformSpace.toTopologicalSpace ∧ ¬ completeOrBounded X m := by
   rw [theorem_9_1_3_sequences] at failure
   push Not at failure
   obtain ⟨u,small,missing⟩ := failure
@@ -52,11 +53,12 @@ private theorem unboundedIncomplete {X : Type*} [MetricSpace X] (failure : ¬ Co
     simp [label]
   let graph := fun x : X => (x,f x)
   have embedded : IsEmbedding graph := isEmbedding_graph f.continuous
+  have old := Metric.cauchySeq_iff.mp (cauchy.comp_injective inj)
   let m := embedded.comapMetricSpace graph
   have distance (x y : X) : @dist X m.toPseudoMetricSpace.toDist x y =
-      max (dist x y) (dist (f x) (f y)) := rfl
+      max (@dist X original.toPseudoMetricSpace.toDist x y) (dist (f x) (f y)) :=
+    Prod.dist_eq (x := graph x) (y := graph y)
   refine ⟨m,rfl,?_⟩
-  have old := Metric.cauchySeq_iff.mp (cauchy.comp_injective inj)
   letI := m
   unfold completeOrBounded
   rintro (complete | bounded)
@@ -94,32 +96,32 @@ theorem p355_l27 {X : Type*} [t : TopologicalSpace X] [MetrizableSpace X]
   have compatible : (asSpace law).toUniformSpace.toTopologicalSpace = t :=
     (@p035_l32 X (asSpace law)).symm.trans
       (same.symm.trans (@p035_l32 X original.toPseudoMetricSpace))
-  letI := asSpace law
-  haveI : T0Space X := by
-    change @T0Space X (asSpace law).toUniformSpace.toTopologicalSpace
+  have sep : @T0Space X (asSpace law).toUniformSpace.toTopologicalSpace := by
     rw [compatible]
     exact separated
-  letI := MetricSpace.ofT0PseudoMetricSpace X
-  obtain ⟨m,agrees,bad⟩ := unboundedIncomplete incomplete
+  let metric := @MetricSpace.ofT0PseudoMetricSpace X (asSpace law) sep
+  obtain ⟨m,agrees,bad⟩ := @unboundedIncomplete X metric incomplete
   exact bad (test m (agrees.trans compatible))
 abbrev CompleteOrBoundedForEveryMetricForcesCompactness := @p355_l27
 
--- The separation quotient remembers the topology up to indistinguishable
--- points. Pull back its *new* complete metric, not the original distance.
-theorem p356_l09_quotient {X : Type*} [PseudoMetricSpace X]
-    (complete : CechComplete (SeparationQuotient X)) : TopologicallyComplete X := by
-  haveI : IsCompletelyMetrizableSpace (SeparationQuotient X) :=
-    problem_9_1_208_corrected.mpr complete
-  let q := (SeparationQuotient.mk : X → SeparationQuotient X)
-  have induces : IsInducing q := SeparationQuotient.isInducing_mk
-  have onto : Function.Surjective q := SeparationQuotient.surjective_mk
-  letI := completelyMetrizableMetric (SeparationQuotient X)
-  haveI := complete_completelyMetrizableMetric (SeparationQuotient X)
+private theorem pullbackComplete {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
+    [CompleteSpace Y] (q : X → Y) (induces : IsInducing q) (onto : Function.Surjective q) :
+    TopologicallyComplete X := by
   letI := induces.comapPseudoMetricSpace
   have preserves : Isometry q := fun _ _ => rfl
   haveI : CompleteSpace X :=
     (preserves.isUniformInducing.completeSpace_congr onto).mpr inferInstance
   infer_instance
+
+-- Pull back the quotient's new complete metric, not its original distance.
+theorem p356_l09_quotient {X : Type*} [PseudoMetricSpace X]
+    (complete : CechComplete (SeparationQuotient X)) : TopologicallyComplete X := by
+  haveI : IsCompletelyMetrizableSpace (SeparationQuotient X) :=
+    problem_9_1_208_corrected.mpr complete
+  exact @pullbackComplete X (SeparationQuotient X) _
+    (completelyMetrizableMetric (SeparationQuotient X))
+    (complete_completelyMetrizableMetric (SeparationQuotient X)) SeparationQuotient.mk
+    SeparationQuotient.isInducing_mk SeparationQuotient.surjective_mk
 abbrev CechCompleteSeparationQuotientGivesCompletePseudometric := @p356_l09_quotient
 
 theorem p356_l09_compatible {X : Type*} [PseudoMetricSpace X]
