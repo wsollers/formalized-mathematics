@@ -4142,3 +4142,23 @@ the composition. This yields a continuous field of operators.
 By uniqueness it represents (10.51), and the norm identity
 of §10.2 preserves operator distances. The result is continuous
 differentiability in Definition 1 of §10.4.
+
+PDF 118:19–36. At order zero, continuity of F alone does not
+supply the extra hypothesis of Extension 1 on the second partial.
+For this base case compare the two fixed points as in §9.7.
+On one ball the translated fixed points lie in the range of the
+uniform estimate (10.97). Evaluating the map for parameter t at
+the old value f(x) bounds half the distance between f(t) and f(x)
+by ‖B F(t,f(x))‖, with B the inverse at the original center. The
+bound tends to zero. This proves continuity throughout the ball.
+
+Shrink the ball so that the second partial remains invertible
+along the graph. Use the recursive form of the classes in §10.5.
+The operator derivative is the linear term in (10.31), with the
+same norm in both representations. For order n + 1 the graph
+has order n by induction. The total derivative of F has order n
+and composition with the two coordinate inclusions gives the two
+partials. Along the graph, inversion preserves order n by §10.6.4
+Problem 2(d). Operator composition and negation preserve it too.
+Thus (10.101) gives a derivative of order n. At n = 0 this is
+the continuous derivative argument of Extension 3.

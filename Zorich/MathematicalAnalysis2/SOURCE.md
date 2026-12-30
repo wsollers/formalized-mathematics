@@ -51,7 +51,7 @@ The scan and its extracts stay outside Git.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 87–89 |
 | §10.6.3 Some examples | 106–111 | 89–94 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 94–96 |
-| §10.7 Through Extension 3 | 113–118 | 96–101 |
+| §10.7 Through the smoothness proposition | 113–118 | 96–101 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

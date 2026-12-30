@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through Extension 3 (printed pp. 1–101, PDF 18:1–118:18).
-The next passage begins at PDF 118:19.
+§10.6.4, and §10.7 through the smoothness proposition (printed pp. 1–101, PDF 18:1–118:36).
+The next passage begins at PDF 118:37.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through Extension 3 | 113–118 | 16 | 2 | 2 | 20 |
-| Cumulative | 18–118 | 956 | 26 | 56 | 1038 |
+| §10.7 Through the smoothness proposition | 113–118 | 17 | 2 | 2 | 21 |
+| Cumulative | 18–118 | 957 | 26 | 56 | 1039 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1564,6 +1564,11 @@ preliminary estimate and its rearrangement. Formula (10.100)
 differentiability on a smaller ball in the sense of §10.4.
 Formula (10.101) (`formula_10_101`) refers to the pointwise
 identity proved on that ball.
+
+§10.7 Proposition (`proposition_10_7`) proves local membership
+in C⁽ᵏ⁾ by induction on k. The order-zero case uses the uniform
+contraction estimate. The induction step uses smooth inversion
+and (10.101) on a fixed smaller ball.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
