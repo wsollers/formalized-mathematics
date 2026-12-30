@@ -21,7 +21,7 @@ Unreviewed material is outside the current counts.
 | §9.3.3 Problems and exercises | 35 | 11 | 0 | 1 | 12 |
 | §9.4 Connected topological spaces | 36–37 | 9 | 0 | 0 | 9 |
 | §9.4.1 Problems and exercises | 37 | 20 | 0 | 2 | 22 |
-| §9.5.1 Basic definitions and examples | 38–41 | 34 | 3 | 0 | 37 |
+| §9.5.1 Basic definitions and examples | 38–41 | 35 | 2 | 0 | 37 |
 | §9.5.2 The completion of a metric space | 41–44 | 49 | 0 | 2 | 51 |
 | §9.5.3 Problems and exercises | 44–45 | 13 | 0 | 1 | 14 |
 | §9.6.1 The limit of a mapping | 45–47 | 14 | 0 | 0 | 14 |
@@ -29,7 +29,7 @@ Unreviewed material is outside the current counts.
 | §9.6.3 Problems and exercises | 50–51 | 18 | 0 | 1 | 19 |
 | §9.7 The contraction mapping principle | 51–56 | 59 | 0 | 6 | 65 |
 | §9.7.1 Problems and exercises | 57 | 11 | 0 | 4 | 15 |
-| Chapter 9 | 18–57 | 491 | 6 | 25 | 522 |
+| Chapter 9 | 18–57 | 492 | 5 | 25 | 522 |
 | §10.1.1 Some examples of vector spaces in analysis | 58–59 | 14 | 1 | 1 | 16 |
 | §10.1.2 Norms in vector spaces | 59–61 | 41 | 0 | 0 | 41 |
 | §10.1.3 Inner products in vector spaces | 62–64 | 37 | 0 | 0 | 37 |
@@ -57,7 +57,7 @@ Unreviewed material is outside the current counts.
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
 | §10.7 Through (10.99) | 113–115 | 11 | 0 | 2 | 13 |
-| Cumulative | 18–115 | 950 | 25 | 56 | 1031 |
+| Cumulative | 18–115 | 951 | 24 | 56 | 1031 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -177,8 +177,11 @@ Problem 5 relates Volume I path connectedness to §9.4
 connectedness and uses the full graph of Problem 4 in all
 dimensions greater than one.
 
-Section 9.5.1 uses the numerical Cauchy criterion and sequential
-completeness from Volume I. The reciprocal sequence witnesses
+Section 9.5.1 Definition 3 (`definition_9_5_3`) now has a local
+proof in `SequentialCompleteness.lean` relating the sequential
+definition to completeness of filters. The preceding sequence
+definitions moved there unchanged. Example 1 still uses the
+numerical Cauchy criterion from Volume I. The reciprocal sequence witnesses
 incompleteness after zero is removed. The coordinatewise proof
 covers the maximum and every finite power metric.
 

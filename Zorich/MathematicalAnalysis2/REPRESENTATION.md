@@ -484,8 +484,17 @@ the set reachable from a fixed point and its complement open.
 In Definition 1 the tail indices are strictly larger than the
 threshold. As in Volume I, slot zero holds the first term.
 Definition 2 uses the distance with the proposed limit first.
-The sequential completeness criterion in Volume I (p437_l51)
-gives Definition 3. Example 1 invokes the numerical criterion
+Definition 3 (PDF 38:19–20) expresses completeness by convergence
+of Cauchy sequences. The supplied proof that this agrees with
+Lean's filter condition applies completeness to the sequence
+filter in one direction. Conversely, in a Cauchy filter choose
+sets of diameter bounded by 1/(n+1) and a point of each set.
+Each pair of sets intersects, so the triangle inequality gives
+Definition 1 for the chosen sequence. Its limit also attracts
+the filter since an entire sufficiently small set lies in any
+given ball about the limit. The rational-axis example uses the
+Euclidean case of Example 3 for completeness of the plane.
+Example 1 invokes the numerical criterion
 from Volume I Theorem 3.1.4. The triangle inequality with half
 the tolerance gives the converse in any metric space.
 

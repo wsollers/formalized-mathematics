@@ -6,7 +6,6 @@ import Mathlib.Topology.Sequences
 namespace Zorich.MathematicalAnalysis2.Chapter09
 noncomputable section
 open Set Filter Topology
-open Zorich.MathematicalAnalysis1.Chapter07
 
 variable {X Y Z : Type*} [MetricSpace X] [MetricSpace Y] [MetricSpace Z]
 
@@ -43,16 +42,16 @@ theorem example_9_5_7 : ¬ CompleteSpace ℚ := by
 
 -- PDF 41:28–29. The image misses every point off the first axis
 -- even after taking its closure.
-def rationalAxis (q : ℚ) : Point 2 := (q : ℝ) • EuclideanSpace.single 0 (1 : ℝ)
+def rationalAxis (q : ℚ) : EuclideanSpace ℝ (Fin 2) := (q : ℝ) • EuclideanSpace.single 0 (1 : ℝ)
 
-theorem p041_l28 : CompleteSpace (Point 2) ∧ Isometry rationalAxis ∧
+theorem p041_l28 : CompleteSpace (EuclideanSpace ℝ (Fin 2)) ∧ Isometry rationalAxis ∧
     ¬ DenseRange rationalAxis := by
-  refine ⟨p437_l52 2,isometry_iff_dist_eq.mpr ?_,?_⟩
+  refine ⟨(example_9_5_3 2 2).2, isometry_iff_dist_eq.mpr ?_, ?_⟩
   · intro a b
     rw [Rat.dist_eq]
     simp [rationalAxis,dist_eq_norm,← sub_smul,norm_smul]
   intro dense
-  have coordinate : Continuous (fun x : Point 2 => x 1) :=
+  have coordinate : Continuous (fun x : EuclideanSpace ℝ (Fin 2) => x 1) :=
     (EuclideanSpace.proj (𝕜 := ℝ) (1 : Fin 2)).continuous
   have vanishes := dense.equalizer coordinate
     (continuous_const (y := (0 : ℝ))) (by
@@ -108,7 +107,8 @@ theorem p042_l05 (h : definition_9_5_6 X Y) (k : definition_9_5_6 Y Z) :
   h.elim fun e => k.elim fun f => ⟨e.trans f⟩
 
 -- PDF 42:8–11. Restrict the plane motion realizing congruence.
-theorem example_9_5_8 (A B : Set (Point 2)) (motion : Point 2 ≃ᵢ Point 2)
+theorem example_9_5_8 (A B : Set (EuclideanSpace ℝ (Fin 2)))
+    (motion : EuclideanSpace ℝ (Fin 2) ≃ᵢ EuclideanSpace ℝ (Fin 2))
     (onto : motion '' A = B) : definition_9_5_6 A B := by
   subst B
   let f : A → motion '' A := fun a => ⟨motion a, a, a.property, rfl⟩

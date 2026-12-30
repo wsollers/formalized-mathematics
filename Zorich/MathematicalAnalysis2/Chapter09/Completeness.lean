@@ -1,6 +1,6 @@
 import Zorich.MathematicalAnalysis2.Chapter09.Coordinates
 import Zorich.MathematicalAnalysis1.Chapter03.Existence
-import Zorich.MathematicalAnalysis1.Chapter07.Limits
+import Zorich.MathematicalAnalysis2.Chapter09.SequentialCompleteness
 
 namespace Zorich.MathematicalAnalysis2.Chapter09
 noncomputable section
@@ -9,31 +9,6 @@ open scoped ENNReal
 open Zorich.MathematicalAnalysis1
 
 variable {X : Type*} [MetricSpace X]
-
--- PDF 38:10–12. Shift the threshold by one for the strict tails.
-theorem definition_9_5_1 (x : ℕ → X) :
-    CauchySeq x ↔ ∀ ε > 0, ∃ N, ∀ m > N, ∀ n > N, dist (x m) (x n) < ε := by
-  rw [Metric.cauchySeq_iff]
-  constructor
-  · intro cauchy ε positive
-    obtain ⟨N,small⟩ := cauchy ε positive
-    exact ⟨N,fun m hm n hn => small m hm.le n hn.le⟩
-  intro cauchy ε positive
-  obtain ⟨N,small⟩ := cauchy ε positive
-  exact ⟨N+1,fun m hm n hn => small m hm n hn⟩
-
--- PDF 38:13–17. The book places the proposed limit first.
-theorem definition_9_5_2 (x : ℕ → X) (a : X) :
-    Tendsto x atTop (𝓝 a) ↔ Tendsto (fun n => dist a (x n)) atTop (𝓝 0) := by
-  simp_rw [dist_comm a]
-  exact tendsto_iff_dist_tendsto_zero
-
-def p038_l17 (x : ℕ → X) := ∃ a, Tendsto x atTop (𝓝 a)
-
--- PDF 38:19–20. Use the sequential characterization from Volume I.
-theorem definition_9_5_3 (X : Type*) [MetricSpace X] :
-    CompleteSpace X ↔ ∀ x : ℕ → X, CauchySeq x → p038_l17 x :=
-  Chapter07.p437_l51 X
 
 -- PDF 38:21–23. Apply the numerical Cauchy criterion.
 theorem example_9_5_1 : CompleteSpace ℝ :=
@@ -99,10 +74,6 @@ theorem example_9_5_3 (n : ℕ) (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     exact ⟨limit,tendsto_pi_nhds.mpr tends⟩
   exact ⟨maximum,(PiLp.uniformEquiv p (fun _ : Fin n => ℝ)).completeSpace_iff.mpr maximum⟩
 
-abbrev FundamentalMetricSequence := @definition_9_5_1
-abbrev DistanceFromLimit := @definition_9_5_2
-abbrev ConvergentMetricSequence := @p038_l17
-abbrev CompleteMetricSpace := @definition_9_5_3
 abbrev CompleteRealLine := example_9_5_1
 abbrev ConvergentIsCauchy := @p038_l24
 abbrev MetricCauchyCriterion := @p038_l26
