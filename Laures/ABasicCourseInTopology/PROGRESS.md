@@ -48,18 +48,18 @@ close a false original statement.
 | 9.1 | 47 | 2 | 2 | 51 |
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
-| 9.4 | 25 | 3 | 11 | 39 |
+| 9.4 | 26 | 3 | 10 | 39 |
 | 9.5 | 32 | 0 | 20 | 52 |
-| Chapter09, PDF 190–212, printed 183–205 | 146 | 13 | 36 | 195 |
+| Chapter09, PDF 190–212, printed 183–205 | 147 | 13 | 35 | 195 |
 | 10.1 | 26 | 8 | 2 | 36 |
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
 | Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 109 |
 | 11.1 | 20 | 19 | 2 | 41 |
-| 11.2 | 60 | 16 | 12 | 88 |
+| 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
-| Chapter11, PDF 224–242, printed 219–237 | 123 | 50 | 21 | 194 |
-| Book total | 1672 | 189 | 159 | 2020 |
+| Chapter11, PDF 224–242, printed 219–237 | 125 | 50 | 19 | 194 |
+| Book total | 1675 | 189 | 156 | 2020 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -199,6 +199,9 @@ modulus issue recorded separately. Exercise 160 remains open: vanishing
 of the higher circle groups alone does not identify the Hopf map on
 third homotopy groups.
 
+The supplied proof on printed p. 197 (`p204_l16`) transports addition and
+scalar multiplication along a chart at each point. Linear transitions
+make all the original charts linear for the resulting fiber structures.
 The supplied proofs on printed p. 198 (`p205_l06`, `p205_l06_tensor`,
 `p205_l06_dual`, `p205_l06_hom`, `p205_l07`) construct direct sums,
 tensor products, duals, Hom-bundles and exterior powers by gluing frames.
@@ -211,7 +214,7 @@ prove exactness at the fiber, total space and base (`p210_l18`,
 prefix paths also give injectivity at the pointed-set end. These eight
 records await Lean CI.
 
-The other 35 open items besides Exercise 160 include continuity of inverse
+The other 34 open items besides Exercise 160 include continuity of inverse
 families, Klein bundle nontriviality, the frame projection and universal-cover functor,
 orientability and bundle classification, the cube homeomorphism and
 local-to-global lifting, cofibrations, sphere computations, stabilization
@@ -244,10 +247,16 @@ the representative automorphism groups. On p. 237, `p242_l31_poset` and
 `p242_l31_counterexample` isolate the empty intersection obstruction for
 the literal poset, not the ordered nerve. These drafts await Lean CI.
 
-Of the 21 open records in Chapter11, two concern the comparison of homotopy
+Two supplied proofs on printed p. 231 address weak equivalences. For
+`p236_l04` a moving base point traces a path along which the cubical
+extension transports loops and relative homotopies. For `p236_l07` the
+two branches of the sine space account for all components, and every
+positive-dimensional based cube contracts inside its own branch.
+
+Of the 19 open records in Chapter11, two concern the comparison of homotopy
 theories and existence in the generator presentation. Section 11.2 retains
-12: the topological cell-complex and separation arguments, two overbroad
-grid claims, four weak-equivalence claims, the printed horn test, the
+10: the topological cell-complex and separation arguments, two overbroad
+grid claims, two weak-equivalence claims, the printed horn test, the
 Serre comparison and its dimension mismatch, and recovery of the actual
 mapping space after realization. The seven Outlook gaps concern invariance
 and homotopy computations for linearization, a second free-group operation
@@ -257,7 +266,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 159 open items in
+Outlook. There is no next chapter. The 156 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

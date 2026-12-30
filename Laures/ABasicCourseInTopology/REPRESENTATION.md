@@ -317,7 +317,10 @@ Neither status indicates successful elaboration.
   of two complex coordinates, compared with the real four-dimensional model.
 - For vector bundles the topology on the dependent sum is a parameter,
   not necessarily the coproduct topology. Linear charts use bases, with all
-  choices off the open region immaterial. A field of bases is a frame of
+  choices off the open region immaterial. In `p204_l16` each input chart
+  is just a family of bijections. Transport from any covering chart gives
+  a single module structure per fiber for which all the original charts
+  are basis coordinates on their domains. A field of bases is a frame of
   sections precisely when every column is continuous. The variable-rank
   example uses the coproduct over a discrete index set. The tautological
   total space uses the ambient `n` coordinates. Projective tangent charts
@@ -421,6 +424,12 @@ Neither status indicates successful elaboration.
   equivalence reuses Chapter09's `AcyclicMap`, with components separate
   from positive degrees. `ParameterizedMappingSet` uses product families
   even when the source is not locally compact.
+- In `p236_l04` the inverse homotopies need not preserve the mark. One
+  extra cube coordinate compares two motions with the same boundary
+  track. In `p236_l07` the discrete zero-sphere is `Bool`; the two images
+  are arbitrary points of the vertical line and the positive graph. The
+  contraction uses a coordinate on one branch, not a continuous map
+  selecting branches on the entire connected space.
 - The Outlook distinguishes normalized Dold–Kan from the unnormalized
   alternating complex. Linearization applies the free abelian functor
   **once**, to singular simplices. Classifying spaces use the categorical

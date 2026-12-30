@@ -1,5 +1,6 @@
 import Laures.ABasicCourseInTopology.Chapter09.Atlases
 import Laures.ABasicCourseInTopology.Chapter05.Matrices
+import Mathlib.Algebra.Module.TransferInstance
 import Mathlib.LinearAlgebra.Matrix.Basis
 import Mathlib.Topology.Instances.Matrix
 
@@ -159,4 +160,55 @@ theorem p205_l37 (flat : FlatAtlasExists V K k) : FixedRankVectorBundle V K k :=
 abbrev ForgetFlatStructure := @p205_l37
 
 end LinearCoordinates
+
+-- The fibers initially have no algebraic structure. A coordinate system
+-- is just a bijection, with no conditions outside its chart's open set.
+theorem p204_l16 {B ι : Type*} [TopologicalSpace B] (V : B → Type*)
+    [TopologicalSpace (Σ b, V b)] (region : ι → Set B)
+    (coord : ι → (b : B) → V b ≃ (Fin k → K))
+    (projection : Continuous (Sigma.fst : (Σ b, V b) → B))
+    (opened : ∀ i, IsOpen (region i)) (cover : ∀ b, ∃ i, b ∈ region i)
+    (read : ∀ i, ContinuousOn (fun z : Σ b, V b => coord i z.1 z.2) (Sigma.fst ⁻¹' region i))
+    (write : ∀ i, ContinuousOn (fun z : B × (Fin k → K) =>
+      (⟨z.1,(coord i z.1).symm z.2⟩ : Σ b, V b)) (Prod.fst ⁻¹' region i))
+    (changeOfChart : ∀ i j b, b ∈ region i ∩ region j →
+      ∃ e : (Fin k → K) ≃ₗ[K] (Fin k → K), ∀ v, e (coord i b v) = coord j b v) :
+    ∃ addition : ∀ b, AddCommGroup (V b),
+      letI := addition
+      ∃ scalar : ∀ b, Module K (V b),
+        letI := scalar
+        FixedRankVectorBundle V K k ∧
+          ∀ i, ∃ frame : FrameField V K k, FrameChart V frame (region i) ∧
+            ∀ b ∈ region i, ∀ v, (frame b).equivFun v = coord i b v := by
+  classical
+  choose index inside using cover
+  let origin (b : B) := coord (index b) b
+  letI addition : ∀ b, AddCommGroup (V b) := fun b => (origin b).addCommGroup
+  letI scalar : ∀ b, Module K (V b) := fun b => (origin b).module K
+  have charts (i : ι) : ∃ frame : FrameField V K k, FrameChart V frame (region i) ∧
+      ∀ b ∈ region i, ∀ v, (frame b).equivFun v = coord i b v := by
+    have linear (b : B) : ∃ e : V b ≃ₗ[K] (Fin k → K), b ∈ region i → ∀ v, e v = coord i b v := by
+      by_cases member : b ∈ region i
+      · obtain ⟨transition,agrees⟩ := changeOfChart (index b) i b ⟨inside b,member⟩
+        exact ⟨((origin b).linearEquiv K).trans transition,fun _ => agrees⟩
+      · exact ⟨(origin b).linearEquiv K,fun h => (member h).elim⟩
+    choose e agrees using linear
+    let frame : FrameField V K k := fun b => Basis.ofEquivFun (e b)
+    have reads (b : B) (h : b ∈ region i) (v : V b) : (frame b).equivFun v = coord i b v := by
+      unfold frame
+      rw [Basis.equivFun_ofEquivFun]
+      exact agrees b h v
+    refine ⟨frame,⟨(read i).congr ?_,(write i).congr ?_⟩,reads⟩
+    · exact fun z h => reads z.1 h z.2
+    · rintro ⟨b,v⟩ h
+      refine congrArg (fun w : V b => (⟨b,w⟩ : Σ b, V b)) ?_
+      apply (coord i b).injective
+      rw [← reads b h ((frame b).equivFun.symm v),LinearEquiv.apply_symm_apply,
+        Equiv.apply_symm_apply]
+  refine ⟨addition,scalar,⟨projection,?_⟩,charts⟩
+  intro b
+  obtain ⟨frame,chart,_⟩ := charts (index b)
+  exact ⟨region (index b),opened _,inside b,frame,chart⟩
+abbrev TransportFiberOperations := @p204_l16
+
 end Laures.ABasicCourseInTopology.Chapter09
