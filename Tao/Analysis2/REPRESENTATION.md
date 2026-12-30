@@ -2357,6 +2357,11 @@ For `p117_l05`, split eₙ(x−y) as e₋ₙ(y)eₙ(x) by the exponential
 addition formula. At fixed x the factor eₙ(x) is constant.
 Pulling it out by the complex scalar rule in §5.2 leaves the
 negative-frequency integral of Definition 5.3.7.
+For `p117_l18`, the reference to part (iii) means part (c)
+of Lemma 5.4.4. Additivity distributes convolution through
+the symmetric finite sum. Scalar linearity extracts each cₙ
+before the character identity gives the coefficient f̂(n)cₙ.
+This includes N = 0.
 
 Expand the squared character sum against its conjugate. The last
 row and column add one term for each frequency in the preceding band,

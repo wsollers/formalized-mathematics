@@ -1,5 +1,4 @@
 import Tao.Analysis2.Chapter05.ConvolutionCharacters
-import Tao.Analysis2.Chapter05.FiniteFourierInversion
 
 /-! PDF 117. Extend the character identity by finite linearity
 to every trigonometric polynomial. -/
@@ -27,20 +26,28 @@ theorem convolutionFiniteSum {ι : Type*} (s : Finset ι) (F : ι → ℝ → �
     rw [Finset.sum_insert ha,Finset.sum_insert ha,convolutionAddRight hf
       (hF _ (Finset.mem_insert_self ..)) (periodicFiniteSum s F h),ih h]
 
-theorem p117_l18 (hf : ContinuousPeriodic f) (N : ℕ) (c : ℤ → ℂ) :
-    PeriodicConvolution f (trigSum N c) = trigSum N (fun n => FourierTransform f n * c n) := by
-  unfold trigSum
-  rw [convolutionFiniteSum (frequencyBand N) (fun n => characterTerm (c n) n)
-    hf (fun n _ => scalePeriodic (c n) (p113_l29 n))]
-  apply Finset.sum_congr rfl
-  intro n _
-  unfold characterTerm
-  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
-    fourierTransformExtension ⟨f, hf⟩
-  rw [convolutionScaleRight hf (p113_l29 n), p117_l05 hf, agreement]
-  funext x
-  unfold characterTerm
-  ring
+/-- PDF 117, lines 18–29. Distribute the convolution through
+the finite expansion, then evaluate it on each character. -/
+theorem p117_l18 (periodic : ContinuousPeriodic f) (N : ℕ) (c : ℤ → ℂ) :
+    PeriodicConvolution f (trigSum N c) =
+      trigSum N (fun n => ContinuousFourierTransform ⟨f, periodic⟩ n * c n) := by
+  calc
+    PeriodicConvolution f (trigSum N c) =
+        ∑ n ∈ frequencyBand N, PeriodicConvolution f (characterTerm (c n) n) :=
+      convolutionFiniteSum (frequencyBand N) (fun n => characterTerm (c n) n)
+        periodic (fun n _ => scalePeriodic (c n) (p113_l29 n))
+    _ = ∑ n ∈ frequencyBand N, fun x => c n * PeriodicConvolution f (character n) x := by
+      apply Finset.sum_congr rfl
+      intro n _
+      exact convolutionScaleRight periodic (p113_l29 n) (c n)
+    _ = trigSum N (fun n => ContinuousFourierTransform ⟨f, periodic⟩ n * c n) := by
+      unfold trigSum
+      apply Finset.sum_congr rfl
+      intro n _
+      rw [p117_l05 periodic]
+      funext x
+      unfold characterTerm
+      ring
 
 abbrev ConvolutionScalesCoefficients := @p117_l18
 

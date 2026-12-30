@@ -16,7 +16,7 @@ theorem exercise_5_5_3_polynomial (hf : ContinuousPeriodic f) (N : ℕ) (c : ℤ
     FourierTransform (PeriodicConvolution f P) n = FourierTransform f n * truncated N c n ∧
     FourierTransform (PeriodicConvolution f P) n = FourierTransform f n * FourierTransform P n := by
   subst P
-  rw [p117_l18 hf]
+  rw [p117_l18 hf, ← fourierTransformExtension ⟨f, hf⟩]
   unfold FourierTransform
   rw [extendedTrigCoefficient,extendedTrigCoefficient]
   unfold truncated
