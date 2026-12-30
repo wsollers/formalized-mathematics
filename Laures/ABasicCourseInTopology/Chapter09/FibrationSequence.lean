@@ -81,9 +81,12 @@ def connectingHom (fibration : SerreFibration p) (x : X) (n : ℕ) :
     obtain ⟨first⟩ := markedLiftExists fibration x f
     obtain ⟨last⟩ := markedLiftExists fibration x g
     have product := HomotopyGroup.mul_spec (i := (0 : Fin (n+1)).succ) (p := f) (q := g)
-    rw [product,connectingOfLift fibration (pairedLift 0 last first),pairedTop,
-      connectingOfLift fibration first,connectingOfLift fibration last]
-    exact (p142_l33 n (markedPoint p x) first.top last.top).symm
+    refine (congrArg (ConnectingMap fibration x (n+1)) product).trans ?_
+    refine (connectingOfLift fibration (pairedLift 0 last first)).trans ?_
+    refine (congrArg Quotient.mk' (pairedTop 0 last first)).trans ?_
+    refine (p142_l33 n (markedPoint p x) first.top last.top).symm.trans ?_
+    exact congrArg₂ (fun u v : HigherGroup (n+1) (markedPoint p x) => u * v)
+      (connectingOfLift fibration first).symm (connectingOfLift fibration last).symm
 
 theorem theorem_9_5_9 (fibration : SerreFibration p) (x : X) (n : ℕ) :
     let i := inducedMap (fiberInclusion p x) (markedPoint p x) n
@@ -131,10 +134,11 @@ private def prefixLift (base : X) (loop : ↥(GenLoop (Fin (n+1)) X base)) :
     · exact .inl (.inl (show z.1 * t = 0 by rw [bottom,zero_mul]))
     · exact .inr edge
 
-private lemma prefixTop (base : X) (loop : ↥(GenLoop (Fin (n+1)) X base)) (t : I) (z : Box n) :
-    ((prefixLift base loop).top.val z).val.val t = loop.val ((splitBox n).symm (t,z)) := by
-  change loop.val ((splitBox n).symm (1 * t,z)) = _
+private lemma prefixTop (base : X) (loop : ↥(GenLoop (Fin (n+1)) X base)) (z : Box (n+1)) :
+    ((prefixLift base loop).top.val (splitBox n z).2).val.val (splitBox n z).1 = loop.val z := by
+  change loop.val ((splitBox n).symm (1 * (splitBox n z).1,(splitBox n z).2)) = _
   rw [one_mul]
+  exact congrArg loop.val ((splitBox n).symm_apply_apply z)
 
 theorem example_9_5_10 (base : X) (n : ℕ) :
     Function.Bijective (ConnectingMap (corollary_9_5_8 base).1 (stationary base) n) := by
@@ -152,7 +156,8 @@ theorem example_9_5_10 (base : X) (n : ℕ) :
       (H (s,(splitBox n z).2)).val.val (splitBox n z).1
     have start (z : Box (n+1)) : read 0 z = a.val z := by
       unfold read
-      rw [H.apply_zero,prefixTop,Prod.mk.eta,Homeomorph.symm_apply_apply]
+      rw [H.apply_zero]
+      exact prefixTop base a z
     apply Quotient.sound
     change GenLoop.Homotopic a b
     refine ⟨{ toFun := fun u => read u.1 u.2
@@ -166,7 +171,8 @@ theorem example_9_5_10 (base : X) (n : ℕ) :
         (continuous_fst.prodMk hs.snd)).subtype_val.subtype_val.prodMk hs.fst)
     · intro z
       unfold read
-      rw [H.apply_one,prefixTop,Prod.mk.eta,Homeomorph.symm_apply_apply]
+      rw [H.apply_one]
+      exact prefixTop base b z
     · intro s z edge
       change read s z = a.val z
       have faces := boxEdge (splitBox n z)
@@ -181,10 +187,11 @@ theorem example_9_5_10 (base : X) (n : ℕ) :
         rw [high]
         exact (H (s,(splitBox n z).2)).property
       · unfold read
-        rw [H.eq_fst s side,prefixTop,Prod.mk.eta,Homeomorph.symm_apply_apply]
+        rw [H.eq_fst s side]
+        exact prefixTop base a z
   · intro c
-    haveI := example_9_5_10_vanishing base n
-    exact (p210_l18 fibration (stationary base) c).mpr (Subsingleton.elim _ _)
+    obtain ⟨unique⟩ := example_9_5_10_vanishing base n
+    exact (p210_l18 fibration (stationary base) c).mpr (unique _ _)
 abbrev BasedPathConnectingBijection := @example_9_5_10
 
 def basedPathConnectingIso (base : X) (n : ℕ) :
