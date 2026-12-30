@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.BoundedSets
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -250,5 +251,33 @@ abbrev SubsequencesAndFiniteShifts := @proposition_A_3_6 -- 246:48-51
 
 abbrev exercise_A_3_3 := @SubsequencesAndFiniteShifts
 abbrev ProveBothTailRules := @exercise_A_3_3 -- 247:7-8
+
+/-- Example A.3.7, supplied proof using the supremum distance
+of Example A.1.6 and the simultaneous estimate of Definition B.1.2.
+In the reverse direction take half the tolerance before taking
+the supremum, since that last step need only give a weak bound. -/
+theorem example_A_3_7 {a b : ℝ} (u : ℕ → IntervalFunctions a b) (f : IntervalFunctions a b) :
+    SequenceLimit u f ↔ TendstoUniformly (fun n x => u n x) f Filter.atTop := by
+  rw [LimitByTails, Metric.tendstoUniformly_iff]
+  constructor
+  · intro converges ε positive
+    obtain ⟨N, close⟩ := converges ε positive
+    apply Filter.eventually_atTop.mpr
+    refine ⟨N, ?_⟩
+    intro n later x
+    rw [dist_comm, Real.dist_eq]
+    exact lt_of_le_of_lt ((BoundedAbsoluteDifference (u n) f).2 x) (close n later)
+  · intro uniform ε positive
+    obtain ⟨N, close⟩ := Filter.eventually_atTop.mp (uniform (ε / 2) (half_pos positive))
+    refine ⟨N, ?_⟩
+    intro n later
+    rw [((SegmentSupDistance a b).2 (u n) f).1]
+    apply lt_of_le_of_lt _ (half_lt_self positive)
+    apply Real.iSup_le _ (half_pos positive).le
+    intro x
+    have estimate := close n later x
+    rw [dist_comm, Real.dist_eq] at estimate
+    exact estimate.le
+abbrev UniformConvergenceCriterion := @example_A_3_7 -- 247:9-13
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev example_A_3_7 := @example_7_3_7
-abbrev UniformConvergenceCriterion := @example_A_3_7 -- 247:9-13
-
 abbrev exercise_A_3_4_a := @exercise_7_3_2_a
 abbrev TruncatedRealMetric := @exercise_A_3_4_a -- 247:14-19
 
