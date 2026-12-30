@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev exercise_A_3_8_c := @exercise_7_3_10_c
-abbrev OrdinaryLimitsAreFiniteLimits := @exercise_A_3_8_c -- 247:64-65
-
 abbrev exercise_A_3_9 := @exercise_7_3_13
 abbrev AllSubsequencesHaveFurtherLimits := @exercise_A_3_9 -- 247:66-68
 

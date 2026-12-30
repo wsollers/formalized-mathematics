@@ -556,4 +556,31 @@ theorem exercise_A_3_8_b (u : ℕ → ℝ) (escapes : ∀ M : ℝ, ∃ N : ℕ, 
   exact lt_of_le_of_lt (one_div_le_one_div_of_le denominator (add_le_add_left lower 1)) small
 abbrev EscapeToUpperEndpoint := @exercise_A_3_8_b -- 247:62-63
 
+/-- Exercise A.3.8(c), supplied proof. In real coordinates
+the distance criterion is ordinary convergence. Use the real
+quotient limit law in both directions. The inverse denominator
+is nonzero at each finite image by part (a). -/
+theorem exercise_A_3_8_c (u : ℕ → ℝ) (p : ℝ) :
+    LimitByDistance extendedDistance (fun n => (u n : EReal)) (p : EReal) ↔
+      SequenceLimit u p := by
+  have criterion :
+      LimitByDistance extendedDistance (fun n => (u n : EReal)) (p : EReal) ↔
+        SequenceLimit (fun n => compressReal (u n)) (compressReal p) := by
+    rw [LimitByTails]
+    simp only [LimitByDistance, Real.dist_eq, extendedDistance, extendedCoordinate, EReal.rec_coe]
+  rw [criterion]
+  constructor
+  · intro compressed
+    have positive := sub_pos.mpr (compressedGap p).2
+    have inverse : ContinuousAt (fun t : ℝ => t / (1 - |t|)) (compressReal p) :=
+      continuousAt_id.div (continuousAt_const.sub continuousAt_id.abs) positive.ne'
+    have recovered := inverse.tendsto.comp compressed
+    simpa only [Function.comp_def, recoverCompressed] using recovered
+  · intro ordinary
+    have positive : 0 < 1 + |p| := add_pos_of_pos_of_nonneg zero_lt_one (abs_nonneg _)
+    have forward : ContinuousAt compressReal p :=
+      continuousAt_id.div (continuousAt_const.add continuousAt_id.abs) positive.ne'
+    exact forward.tendsto.comp ordinary
+abbrev OrdinaryLimitsAreFiniteLimits := @exercise_A_3_8_c -- 247:64-65
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
