@@ -63,4 +63,35 @@ theorem definition_A_3_2 {u : ℕ → X} {p : X} :
     exact ⟨M, fun n later => inside (Metric.mem_ball.mpr (tail n later))⟩
 abbrev LimitByTails := @definition_A_3_2 -- 246:9-15
 
+/-- A convergent sequence has a limit in the ambient space.
+The negation of this condition is divergence. -/
+def p246_l16 (u : ℕ → X) : Prop := ∃ p, SequenceLimit u p
+
+/-- Supplied explanation of divergence on p. 246. For each
+proposed limit there is one positive tolerance that fails
+on every tail. -/
+theorem divergence_iff_every_tail_fails (u : ℕ → X) :
+    ¬ p246_l16 u ↔ ∀ p : X, ∃ ε : ℝ, 0 < ε ∧
+      ∀ M : ℕ, ∃ n ≥ M, ε ≤ dist (u n) p := by
+  constructor
+  · intro diverges p
+    have fails : ¬ LimitByDistance dist u p :=
+      fun condition => diverges ⟨p, LimitByTails.mpr condition⟩
+    unfold LimitByDistance at fails
+    obtain ⟨ε, obstruction⟩ := not_forall.mp fails
+    obtain ⟨positive, noTail⟩ := Classical.not_imp.mp obstruction
+    refine ⟨ε, positive, ?_⟩
+    intro M
+    have failure : ¬ ∀ n ≥ M, dist (u n) p < ε :=
+      fun tail => noTail ⟨M, tail⟩
+    obtain ⟨n, bad⟩ := not_forall.mp failure
+    obtain ⟨later, far⟩ := Classical.not_imp.mp bad
+    exact ⟨n, later, le_of_not_gt far⟩
+  · rintro failures ⟨p, converges⟩
+    obtain ⟨ε, positive, misses⟩ := failures p
+    obtain ⟨M, close⟩ := LimitByTails.mp converges ε positive
+    obtain ⟨n, later, far⟩ := misses M
+    exact far.not_gt (close n later)
+abbrev ExistenceOfLimit := @p246_l16 -- 246:16-17
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
