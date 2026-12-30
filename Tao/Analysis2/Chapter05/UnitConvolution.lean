@@ -74,6 +74,48 @@ theorem remark_5_4_3 {L : ℝ} (periodic : Periodic L f)
 
 abbrev SeparateConvolutionDomains := @remark_5_4_3
 
+open Chapter01 Chapter02 Set
+
+/-- PDF 118, proof of Theorem 5.4.1. Translate a nearby pair by
+the same integer so that both points fall in the compact interval. -/
+theorem p118_l68 (periodic : ContinuousPeriodic f) : UniformContinuous f := by
+  let interval := Icc (-1 : ℝ) 2
+  have compact : CompactIn (dist : interval → interval → ℝ) :=
+    (compactBridge _).mpr isCompact_Icc
+  have restriction : ContinuousIn dist dist (fun x : interval => f x) :=
+    continuousBridge.mpr (periodic.2.comp continuous_subtype_val)
+  have uniform := (theorem_2_3_5 (distLaws _) (distLaws ℂ) compact _).mp restriction
+  apply uniformBridge.mp
+  intro ε positive
+  obtain ⟨radius, radiusPositive, estimate⟩ := uniform ε positive
+  refine ⟨min radius 1, lt_min radiusPositive zero_lt_one, fun x y close => ?_⟩
+  obtain ⟨withinRadius, withinOne⟩ := lt_min_iff.mp close
+  have lower := Int.fract_nonneg x
+  have upper := Int.fract_lt_one x
+  rw [Int.fract] at lower upper
+  rw [Real.dist_eq, abs_lt] at withinOne
+  have first : x - ⌊x⌋ ∈ interval := ⟨by linarith, by linarith⟩
+  have second : y - ⌊x⌋ ∈ interval := ⟨by linarith, by linarith⟩
+  have translated : dist (x - (⌊x⌋ : ℝ)) (y - ⌊x⌋) < radius := by
+    rwa [dist_sub_right]
+  rw [← p108_l29 periodic.1 (-⌊x⌋) x, ← p108_l29 periodic.1 (-⌊x⌋) y,
+    Int.cast_neg, ← sub_eq_add_neg, ← sub_eq_add_neg]
+  exact estimate ⟨_, first⟩ ⟨_, second⟩ translated
+
+abbrev UniformContinuityOfPeriodicFunctions := @p118_l68
+
+/-- Take a smaller radius for the two non-strict inequalities in
+the printed proof and for the kernel's restriction δ < 1/2. -/
+theorem periodicClosedModulus (periodic : ContinuousPeriodic f) {ε : ℝ} (positive : 0 < ε) :
+    ∃ δ > 0, δ < 1/2 ∧ ∀ x y, |x - y| ≤ δ → ‖f x - f y‖ ≤ ε := by
+  obtain ⟨radius, radiusPositive, close⟩ := uniformBridge.mpr (p118_l68 periodic) ε positive
+  obtain ⟨δ, small, bound⟩ := exists_between
+    (show 0 < min radius (1/2 : ℝ) from lt_min radiusPositive (by norm_num))
+  obtain ⟨within, narrow⟩ := lt_min_iff.mp bound
+  refine ⟨δ, small, narrow, fun x y near => ?_⟩
+  rw [← dist_eq_norm]
+  exact (close x y (by rw [Real.dist_eq]; exact near.trans_lt within)).le
+
 end
 
 end Tao.Analysis2.Chapter05

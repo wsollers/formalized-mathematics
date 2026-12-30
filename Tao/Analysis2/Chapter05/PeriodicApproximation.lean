@@ -72,12 +72,8 @@ theorem theorem_5_4_1 (hf : ContinuousPeriodic f) (hε : 0 < ε) :
   obtain ⟨M,hM,hb⟩ := lemma_5_1_5_a hf
   let η := ε/(2*M+2)
   have hη : 0 < η := by unfold η; positivity
-  obtain ⟨r,hr,hu⟩ := Metric.uniformContinuous_iff.mp (p118_l68 hf) η hη
-  obtain ⟨δ,hδ,h⟩ := exists_between (show 0 < min r (1/2:ℝ) from lt_min hr (by norm_num))
-  obtain ⟨P,hP,hp⟩ := lemma_5_4_6 hη hδ (lt_min_iff.mp h).2
-  have ht (x y : ℝ) (hx : |x-y| ≤ δ) : ‖f x - f y‖ ≤ η := by
-    rw [← dist_eq_norm]
-    exact (hu (show dist x y < r by rw [Real.dist_eq]; exact hx.trans_lt (lt_min_iff.mp h).1)).le
+  obtain ⟨δ, positive, narrow, ht⟩ := periodicClosedModulus hf hη
+  obtain ⟨P, hP, hp⟩ := lemma_5_4_6 hη positive narrow
   refine ⟨PeriodicConvolution f P,p117_l30 hf hP,(p119_l95 hf hp hM hb ht).trans_eq ?_⟩
   exact mul_div_cancel₀ _ (by positivity)
 

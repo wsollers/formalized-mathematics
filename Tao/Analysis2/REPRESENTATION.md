@@ -2332,6 +2332,12 @@ yL gives a function with period one supported on [a/L,b/L].
 Exercise 5.4.1 shows this function vanishes. Evaluating at
 y = x/L recovers f(x).
 
+For `p118_l68`, apply Theorem 2.3.5 on [−1,2]. When |x−y| < 1,
+subtracting the integer part of x places both arguments in that
+interval without changing their distance or function values.
+Take δ strictly below both the uniform continuity radius and
+1/2 to use |x−y| ≤ δ as in the proof on PDF 118.
+
 The convolution integral runs over one period. For continuity use
 boundedness and the uniform continuity obtained by translating nearby
 arguments into one compact interval. For commutativity substitute a

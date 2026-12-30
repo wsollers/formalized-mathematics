@@ -910,6 +910,9 @@ Exercise 5.4.1 (PDF 119) uses the integer translation identity
 of §5.1 to prove vanishing without any continuity hypothesis.
 Remark 5.4.3 (PDF 116) now covers an arbitrary positive period
 by rescaling the support interval and applying that exercise.
+The uniform continuity argument on PDF 118 (`p118_l68`) uses
+Theorem 2.3.5 and an integer translation. Its closed estimate
+now supplies the radius in Theorem 5.4.1 directly.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

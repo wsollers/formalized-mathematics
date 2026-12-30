@@ -2,8 +2,7 @@ import Tao.Analysis2.Chapter05.FiniteFourierInversion
 import Tao.Analysis2.Chapter05.UnitConvolution
 
 /-! The first part of Lemma 5.4.4
-(PDF 116, 118, 120). Transport a pair of nearby points into a common
-compact interval. Apply uniform continuity of one factor and boundedness
+(PDF 116, 120). Apply uniform continuity of one factor and boundedness
 of the other under the integral. -/
 
 namespace Tao.Analysis2.Chapter05
@@ -13,28 +12,6 @@ noncomputable section
 open Set Filter Topology
 
 variable {f g : ℝ → ℂ}
-
-theorem p118_l68 (hf : ContinuousPeriodic f) : UniformContinuous f := by
-  have hu := isCompact_Icc.uniformContinuousOn_of_continuous
-    (hf.2.continuousOn : ContinuousOn f (Icc (-1:ℝ) 2))
-  apply Metric.uniformContinuous_iff.mpr
-  intro ε hε
-  obtain ⟨δ,hδ,hh⟩ := Metric.uniformContinuousOn_iff.mp hu ε hε
-  refine ⟨min δ 1,lt_min hδ zero_lt_one,?_⟩
-  intro x y h
-  obtain ⟨hd,h₁⟩ := lt_min_iff.mp h
-  have hl := Int.fract_nonneg x
-  have hr := Int.fract_lt_one x
-  rw [Int.fract] at hl hr
-  rw [Real.dist_eq,abs_lt] at h₁
-  have hx : x - ⌊x⌋ ∈ Icc (-1:ℝ) 2 := ⟨by linarith,by linarith⟩
-  have hy : y - ⌊x⌋ ∈ Icc (-1:ℝ) 2 := ⟨by linarith,by linarith⟩
-  have ht := hh _ hx _ hy (by rw [dist_sub_right]; exact hd)
-  rw [← p108_l29 hf.1 (-⌊x⌋) x,← p108_l29 hf.1 (-⌊x⌋) y,Int.cast_neg,← sub_eq_add_neg,
-    ← sub_eq_add_neg]
-  exact ht
-
-abbrev UniformContinuityOfPeriodicFunctions := @p118_l68
 
 theorem exercise_5_4_2_hint (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     UniformContinuous (PeriodicConvolution f g) := by
