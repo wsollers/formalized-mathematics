@@ -89,13 +89,14 @@ theorem p354_l117 : @T0Space ℕ initialSegments ∧
         tauto
       have same : V = Iic n := by
         ext m
-        exact ⟨fun member => le_of_not_gt fun later => pair.2 (down _ m later member),
-          fun le => down m n le pair.1⟩
+        exact ⟨fun member => mem_Iic.mpr (le_of_not_gt fun later =>
+          pair.2 (down (n+1) m (Nat.succ_le_of_lt later) member)),
+          fun le => down m n (mem_Iic.mp le) pair.1⟩
       exact same ▸ opened
     apply le_antisymm _ weaker
     intro V opened
     apply (@isOpen_iff_forall_mem_open ℕ t V).mpr
-    exact fun n hit => ⟨Iic n,fun m le => opened m n le hit,forced n,le_rfl⟩
+    exact fun n hit => ⟨Iic n,fun m le => opened m n le hit,forced n,mem_Iic.mpr le_rfl⟩
   · intro compact
     exact problem_8_5_103_counterexample.2.2 (@p100_l53 ℕ initialSegments compact).1
 abbrev MinimalKolmogorovNeedNotBeCompact := p354_l117

@@ -2,8 +2,10 @@ import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Chapter04.IrrationalRetract
 import Wilansky.TopologyForAnalysis.Chapter08.Extensions
 import Wilansky.TopologyForAnalysis.Chapter10.Separable
+import Mathlib.Analysis.Convex.Extreme
 import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.Topology.ContinuousMap.Compact
+import Mathlib.Topology.Separation.Lemmas
 import Mathlib.Topology.UnitInterval
 
 noncomputable section
@@ -97,6 +99,77 @@ theorem p384_l44 [SeparableSpace X] [MetrizableSpace X] (basis : ZeroDimensional
     fun x hit eq => zero_ne_one ((show g x = 0 from eq).symm.trans
       ((agrees x (right x hit)).trans (one hit)))⟩
 abbrev SeparableMetrizableClopenBasisGivesTotallyDisconnectedBeta := @p384_l44
+
+def realUnitDisc (X : Type*) [TopologicalSpace X] [CompactSpace X] :=
+  {f : C(X,ℝ) | ‖f‖ ≤ 1}
+
+private theorem extremeSign [CompactSpace X] {f : C(X,ℝ)}
+    (extreme : f ∈ (realUnitDisc X).extremePoints ℝ) (x : X) : |f x| = 1 := by
+  -- The continuous slack can be added and subtracted without leaving the disc.
+  let g : C(X,ℝ) := ⟨fun y => 1 - |f y|,continuous_const.sub f.continuous.abs⟩
+  have bound (y : X) : |f y| ≤ 1 := by
+    rw [← Real.norm_eq_abs]
+    exact (f.norm_coe_le_norm y).trans extreme.1
+  have plus : f + g ∈ realUnitDisc X := by
+    apply (ContinuousMap.norm_le _ zero_le_one).mpr
+    intro y
+    rw [Real.norm_eq_abs]
+    change |f y + (1 - |f y|)| ≤ 1
+    rw [abs_le]
+    constructor <;> linarith [bound y,le_abs_self (f y),neg_le_abs (f y)]
+  have minus : f - g ∈ realUnitDisc X := by
+    apply (ContinuousMap.norm_le _ zero_le_one).mpr
+    intro y
+    rw [Real.norm_eq_abs]
+    change |f y - (1 - |f y|)| ≤ 1
+    rw [abs_le]
+    constructor <;> linarith [bound y,le_abs_self (f y),neg_le_abs (f y)]
+  have middle : f ∈ openSegment ℝ (f + g) (f - g) := by
+    refine ⟨1/2,1/2,by norm_num,by norm_num,by norm_num,?_⟩
+    ext y
+    simp only [ContinuousMap.add_apply,ContinuousMap.smul_apply,ContinuousMap.sub_apply,smul_eq_mul]
+    ring
+  have equal := congrArg (fun h : C(X,ℝ) => h x) (extreme.2 plus minus middle)
+  change f x + (1 - |f x|) = f x at equal
+  linarith
+
+theorem p384_l61 {X : Type*} [MetricSpace X] [CompactSpace X] [Nontrivial X]
+    (spans : realUnitDisc X = convexHull ℝ ((realUnitDisc X).extremePoints ℝ) ∨
+      realUnitDisc X = closure (convexHull ℝ ((realUnitDisc X).extremePoints ℝ))) :
+    TotallyDisconnectedSpace X := by
+  constructor
+  intro S _ connected x hx y hy
+  by_contra different
+  let equal := {f : C(X,ℝ) | f x = f y}
+  have contains : (realUnitDisc X).extremePoints ℝ ⊆ equal := by
+    intro f extreme
+    have signs : f '' S ⊆ ({1,-1} : Set ℝ) := by
+      rintro _ ⟨z,_,rfl⟩
+      exact (abs_eq (zero_le_one' ℝ)).mp (extremeSign extreme z)
+    exact ((countable_singleton (-1 : ℝ)).insert 1).isTotallyDisconnected _ signs
+      (connected.image _ f.continuous.continuousOn) (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
+  have stable : Convex ℝ equal := by
+    intro f hf g hg a b _ _ _
+    change f x = f y at hf
+    change g x = g y at hg
+    change (a • f + b • g) x = (a • f + b • g) y
+    simp only [ContinuousMap.add_apply,ContinuousMap.smul_apply,hf,hg]
+  have all : realUnitDisc X ⊆ equal := by
+    have hull := convexHull_min contains stable
+    rcases spans with exactHull | closedHull
+    · exact exactHull.le.trans hull
+    have closed : IsClosed equal := isClosed_eq (continuous_eval_const x) (continuous_eval_const y)
+    exact closedHull.le.trans (closure_minimal hull closed)
+  obtain ⟨f,zero,one,bounds⟩ := theorem_4_2_11 isClosed_singleton isClosed_singleton
+    (disjoint_singleton.mpr different)
+  have member : f ∈ realUnitDisc X := by
+    apply (ContinuousMap.norm_le _ zero_le_one).mpr
+    intro z
+    rw [Real.norm_eq_abs,abs_of_nonneg (bounds z).1]
+    exact (bounds z).2
+  exact zero_ne_one ((show f x = 0 from zero rfl).symm.trans
+    ((show f x = f y from all member).trans (show f y = 1 from one rfl)))
+abbrev ExtremePointGenerationForcesTotalDisconnection := @p384_l61
 
 theorem p385_l59 [T35Space X]
     (basis : ∀ t : Beta X, ZeroDimensional ↥(insert t (range eta))) :

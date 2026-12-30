@@ -1,5 +1,7 @@
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
+import Wilansky.TopologyForAnalysis.Chapter06.NonnormalPowers
 import Wilansky.TopologyForAnalysis.Chapter06.Suprema
+import Wilansky.TopologyForAnalysis.Chapter07.Countable
 import Wilansky.TopologyForAnalysis.Chapter08.LocalProperties
 import Wilansky.TopologyForAnalysis.Chapter10.ClosedUnions
 import Wilansky.TopologyForAnalysis.Chapter12.Duality
@@ -10,6 +12,21 @@ namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Filter Topology TopologicalSpace Chapter02 Chapter03 Chapter05 Chapter06 Chapter08 Chapter10 Chapter12
 
 variable {X ι : Type*} [TopologicalSpace X]
+
+theorem p370_l70 [Uncountable ι] (spaces : ι → Type*) [∀ i, TopologicalSpace (spaces i)]
+    [∀ i, T1Space (spaces i)] (failure : ∀ i, ¬ CountablyCompactSpace (spaces i)) :
+    ¬ NormalSpace (∀ i, spaces i) := by
+  have copy (i : ι) : ∃ f : ℕ → spaces i, IsClosedEmbedding f := by
+    obtain ⟨S,_,large,closed,discrete⟩ := Chapter07.problem_7_1_116_hint (failure i)
+    let e := Set.Infinite.natEmbedding S large
+    have embeds : IsClosedEmbedding (e : ℕ → S) :=
+      .of_continuous_injective_isClosedMap continuous_of_discreteTopology e.injective
+        (fun _ _ => isClosed_discrete _)
+    exact ⟨_,closed.isClosedEmbedding_subtypeVal.comp embeds⟩
+  choose f embeds using copy
+  intro normal
+  exact uncountablePowerNotNormal ι (IsClosedEmbedding.piMap embeds).normalSpace
+abbrev UncountableProductOfNoncountablyCompactTOneSpacesNotNormal := @p370_l70
 
 theorem p370_l85 [Finite ι] (pieces : ι → Set X) (closed : ∀ i, IsClosed (pieces i))
     (cover : ⋃ i, pieces i = univ) (normal : ∀ i, NormalSpace (pieces i)) : NormalSpace X :=

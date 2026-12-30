@@ -33,7 +33,7 @@ private theorem keepsHausdorff [T2Space X] (F : Filter X) (p : X)
     rintro x (first | second) both
     · exact disjoint_left.mp apart first both.1
     · exact both.2 (subset_closure second)
-  constructor
+  refine @T2Space.mk X (admitLimit F p) ?_
   intro x y different
   by_cases first : x = p
   · subst x
@@ -66,14 +66,14 @@ theorem p355_l31 [T25Space X]
   have unique {x y : X} (a : candidate x) (b : candidate y) : x = y := by
     by_contra different
     obtain ⟨U,first,V,second,apart⟩ := exists_nhds_disjoint_closure different
-    obtain ⟨_,left,right⟩ := nonempty_of_mem
+    obtain ⟨_,left,right⟩ := Filter.nonempty_of_mem
       (show closure U ∩ closure V ∈ F from inter_mem (a U first) (b V second))
     exact disjoint_left.mp apart left right
   obtain ⟨p,only⟩ : ∃ p, ∀ x, candidate x → x = p := by
     by_cases possible : ∃ x, candidate x
     · obtain ⟨x,hit⟩ := possible
       exact ⟨x,fun _ other => unique other hit⟩
-    obtain ⟨x,_⟩ := nonempty_of_mem (show (univ : Set X) ∈ F from univ_mem)
+    obtain ⟨x,_⟩ := Filter.nonempty_of_mem (show (univ : Set X) ∈ F from univ_mem)
     exact ⟨x,fun y hit => (possible ⟨y,hit⟩).elim⟩
   refine ⟨p,forcedLimit (minimal (admitLimit F p) (fun _ h => h.1)
     (keepsHausdorff F p ?_))⟩
@@ -129,7 +129,7 @@ theorem p354_l09 [Countable X] [Infinite X] [T2Space X]
   obtain ⟨F,basis⟩ := nestedFilter decreasing (fun n => (chain n).property.2)
   have escapes (x : X) : ∃ W ∈ F, IsOpen W ∧ x ∉ closure W := by
     obtain ⟨n,rfl⟩ := onto x
-    exact ⟨V (n+1),(basis _).mpr ⟨n+1,Subset.rfl⟩,(chain _).property.1,misses n (chain n)⟩
+    exact ⟨V (n+1),(basis _).mpr ⟨n+1,Subset.rfl⟩,(chain (n+1)).property.1,misses n (chain n)⟩
   let p := points 0
   have limit : F ≤ 𝓝 p := forcedLimit (minimal (admitLimit F p) (fun _ h => h.1)
     (keepsHausdorff F p fun y _ => escapes y))
@@ -157,43 +157,46 @@ theorem p354_l19 [T3Space X]
     by_contra! all
     exact empty ⟨x,mem_iInter.mpr fun n => nested n (all (n+1))⟩
   obtain ⟨p,_⟩ := (chosen 0).2
-  let s := admitLimit F p
-  have separated : @T2Space X s := by
-    apply keepsHausdorff
+  have separated : @T2Space X (admitLimit F p) := by
+    refine keepsHausdorff F p ?_
     intro x _
     obtain ⟨n,miss⟩ := escapes x
     exact ⟨_,large n,(chosen n).1,miss⟩
-  have regular : @RegularSpace X s := by
-    apply (@theorem_4_1_3 X s).mpr
+  have regular : @RegularSpace X (admitLimit F p) := by
+    apply (@theorem_4_1_3 X (admitLimit F p)).mpr
     intro x
     refine ⟨fun _ member => member.1,?_⟩
     intro U near
-    obtain ⟨A,inside,opened,hit⟩ := (@mem_nhds_iff X s _ _).mp near
+    obtain ⟨A,inside,opened,hit⟩ := (@mem_nhds_iff X (admitLimit F p) _ _).mp near
     have old : IsOpen A := opened.1
     by_cases same : x = p
     · subst x
       obtain ⟨n,tail⟩ := (basis A).mp (opened.2 hit)
       obtain ⟨K,around,closed,smaller⟩ := exists_mem_nhds_isClosed_subset (old.mem_nhds hit)
       -- Add the next closed tail to a closed neighborhood of p.
-      refine ⟨K ∪ closure (V (n+1)),⟨(@mem_nhds_iff X s _ _).mpr ?_,
-        (@isOpen_compl_iff X _ s).mp ?_⟩,(union_subset smaller ((nested n).trans tail)).trans inside⟩
+      refine ⟨K ∪ closure (V (n+1)),⟨(@mem_nhds_iff X (admitLimit F p) _ _).mpr ?_,
+        (@isOpen_compl_iff X _ (admitLimit F p)).mp ?_⟩,
+        (union_subset smaller ((nested n).trans tail)).trans inside⟩
       · exact ⟨interior K ∪ V (n+1),union_subset_union interior_subset subset_closure,
-          ⟨isOpen_interior.union (chosen _).1,fun _ => mem_of_superset (large _) subset_union_right⟩,
+          ⟨isOpen_interior.union (chosen (n+1)).1,fun _ =>
+            mem_of_superset (large (n+1)) subset_union_right⟩,
           .inl (mem_interior_iff_mem_nhds.mpr around)⟩
       · exact ⟨(closed.union isClosed_closure).isOpen_compl,fun miss =>
           (miss (.inl (mem_of_mem_nhds around))).elim⟩
     · obtain ⟨n,miss⟩ := escapes x
       obtain ⟨K,around,closed,smaller⟩ := exists_mem_nhds_isClosed_subset
         (inter_mem (old.mem_nhds hit) (isClosed_closure.isOpen_compl.mem_nhds miss))
-      refine ⟨K,⟨(@mem_nhds_iff X s _ _).mpr ?_,(@isOpen_compl_iff X K s).mp ?_⟩,
+      refine ⟨K,⟨(@mem_nhds_iff X (admitLimit F p) _ _).mpr ?_,
+        (@isOpen_compl_iff X K (admitLimit F p)).mp ?_⟩,
         (smaller.trans inter_subset_left).trans inside⟩
       · exact ⟨interior K ∩ {p}ᶜ,inter_subset_left.trans interior_subset,
           ⟨isOpen_interior.inter isOpen_compl_singleton,fun h => (h.2 rfl).elim⟩,
           mem_interior_iff_mem_nhds.mpr around,same⟩
       · exact ⟨closed.isOpen_compl,fun _ => mem_of_superset (large n)
           fun _ member inK => (smaller inK).2 (subset_closure member)⟩
-  have limit : F ≤ 𝓝 p := forcedLimit (minimal s (fun _ h => h.1)
-    ((@p068_l63 X s).mpr ⟨regular,(@p066_l07 X s).2.2.2.1 separated⟩))
+  have limit : F ≤ 𝓝 p := forcedLimit (minimal (admitLimit F p) (fun _ h => h.1)
+    ((@p068_l63 X (admitLimit F p)).mpr
+      ⟨regular,(@p066_l07 X (admitLimit F p)).2.2.2.1 separated⟩))
   obtain ⟨n,miss⟩ := escapes p
   obtain ⟨k,inside⟩ := (basis _).mp
     (inter_mem (large n) (limit (isClosed_closure.isOpen_compl.mem_nhds miss)))

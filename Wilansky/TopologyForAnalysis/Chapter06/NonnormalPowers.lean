@@ -30,11 +30,17 @@ private theorem denseColorings : ∃ d : ℕ → ℝ → ℕ, DenseRange d := by
     mem_iInter.mp selected ⟨x,listed⟩
   exact Nat.floor_eq_on_Ico _ _ (Ioo_subset_Ico_self bounds)
 
+variable {I : Type*}
+
 -- A countable family of cylinders dense in U controls its closure.
-private theorem countableControl {U : Set (ℝ → ℕ)} (opened : IsOpen U) :
-    ∃ S : Set ℝ, S.Countable ∧ ∀ a ∈ U, ∀ b : ℝ → ℕ, (∀ i ∈ S, a i = b i) → b ∈ closure U := by
+private theorem countableControl (index : I ↪ ℝ) {U : Set (I → ℕ)} (opened : IsOpen U) :
+    ∃ S : Set I, S.Countable ∧ ∀ a ∈ U, ∀ b : I → ℕ, (∀ i ∈ S, a i = b i) → b ∈ closure U := by
   classical
-  obtain ⟨d,dense⟩ := denseColorings
+  obtain ⟨colorings,full⟩ := denseColorings
+  let restrict := fun f : ℝ → ℕ => f ∘ index
+  have onto : Surjective restrict := index.injective.surjective_comp_right
+  let d := restrict ∘ colorings
+  have dense : DenseRange d := onto.denseRange.comp full (continuous_pi fun i => continuous_apply (index i))
   let J := {n : ℕ // d n ∈ U}
   choose K finite forces using fun n : J => p119_l36 (opened.mem_nhds n.property)
   refine ⟨⋃ n, K n,countable_iUnion fun n => (finite n).countable,
@@ -42,12 +48,12 @@ private theorem countableControl {U : Set (ℝ → ℕ)} (opened : IsOpen U) :
   intro V near
   obtain ⟨T,finiteT,sufficesForV⟩ := p119_l36 near
   haveI : Finite T := finiteT.to_subtype
-  let W (i : T) : Set (ℝ → ℕ) := {f | f i.val = a i.val}
+  let W (i : T) : Set (I → ℕ) := {f | f i.val = a i.val}
   have cylinder : IsOpen (⋂ i, W i) := isOpen_iInter_of_finite fun i =>
-    (isOpen_discrete {a i.val}).preimage (continuous_apply (A := fun _ : ℝ => ℕ) i.val)
+    (isOpen_discrete {a i.val}).preimage (continuous_apply (A := fun _ : I => ℕ) i.val)
   obtain ⟨n,inU,matchT⟩ := dense.exists_mem_open (opened.inter cylinder)
     ⟨a,member,mem_iInter.mpr fun _ => rfl⟩
-  let z (i : ℝ) := if i ∈ T then b i else d n i
+  let z (i : I) := if i ∈ T then b i else d n i
   refine ⟨z,sufficesForV z (fun i belongs => if_pos belongs),forces ⟨n,inU⟩ z ?_⟩
   intro i controlled
   by_cases belongs : i ∈ T
@@ -56,35 +62,35 @@ private theorem countableControl {U : Set (ℝ → ℕ)} (opened : IsOpen U) :
       (agree i (mem_iUnion.mpr ⟨⟨n,inU⟩,controlled⟩))).symm
   exact if_neg belongs
 
-private abbrev Labels := ℝ ⊕ (ℝ × ℝ)
+private abbrev Labels (I : Type*) := I ⊕ (I × I)
 
 -- The first block colors the vertices. Every monochromatic edge has a prescribed mark.
-private def marked (e : Labels ≃ ℝ) (c : ℕ) : Set (ℝ → ℕ) :=
-  {f | ∀ i j : ℝ, i ≠ j → f (e (.inl i)) = f (e (.inl j)) → f (e (.inr (i,j))) = c}
+private def marked (e : Labels I ≃ I) (c : ℕ) : Set (I → ℕ) :=
+  {f | ∀ i j : I, i ≠ j → f (e (.inl i)) = f (e (.inl j)) → f (e (.inr (i,j))) = c}
 
-private theorem markedClosed (e : Labels ≃ ℝ) (c : ℕ) : IsClosed (marked e c) := by
+private theorem markedClosed (e : Labels I ≃ I) (c : ℕ) : IsClosed (marked e c) := by
   apply isOpen_compl_iff.mp
   apply isOpen_iff_mem_nhds.mpr
   intro f absent
-  change ¬ ∀ i j : ℝ, i ≠ j → f (e (.inl i)) = f (e (.inl j)) → f (e (.inr (i,j))) = c at absent
+  change ¬ ∀ i j : I, i ≠ j → f (e (.inl i)) = f (e (.inl j)) → f (e (.inr (i,j))) = c at absent
   push Not at absent
   obtain ⟨i,j,distinct,equal,different⟩ := absent
-  have fixed (x : ℝ) : ∀ᶠ g : ℝ → ℕ in 𝓝 f, g x = f x :=
+  have fixed (x : I) : ∀ᶠ g : I → ℕ in 𝓝 f, g x = f x :=
     ((isOpen_discrete {f x}).preimage
-      (continuous_apply (A := fun _ : ℝ => ℕ) x)).mem_nhds (x := f) rfl
+      (continuous_apply (A := fun _ : I => ℕ) x)).mem_nhds (x := f) rfl
   filter_upwards [fixed (e (.inl i)),fixed (e (.inl j)),fixed (e (.inr (i,j)))]
     with g left right edge
   intro satisfies
   exact different (edge.symm.trans (satisfies i j distinct (left.trans (equal.trans right.symm))))
 
-private theorem simultaneousMarks (e : Labels ≃ ℝ) {S : Set ℝ} (small : S.Countable) :
+private theorem simultaneousMarks (e : Labels I ≃ I) {S : Set I} (small : S.Countable) :
     ∃ a ∈ marked e 0, ∃ b ∈ marked e 1, ∀ i ∈ S, a i = b i := by
   classical
-  let first := fun r : ℝ => Sum.elim id Prod.fst (e.symm r)
-  let second := fun r : ℝ => Sum.elim id Prod.snd (e.symm r)
+  let first := fun r : I => Sum.elim id Prod.fst (e.symm r)
+  let second := fun r : I => Sum.elim id Prod.snd (e.symm r)
   obtain ⟨color,injective⟩ := countable_iff_exists_injOn.mp
     ((small.image first).union (small.image second))
-  let label (c : ℕ) : Labels → ℕ
+  let label (c : ℕ) : Labels I → ℕ
     | .inl i => color i
     | .inr (i,j) => if i ≠ j ∧ color i = color j then c else 0
   have valid (c : ℕ) : label c ∘ e.symm ∈ marked e c := by
@@ -102,24 +108,41 @@ private theorem simultaneousMarks (e : Labels ≃ ℝ) {S : Set ℝ} (small : S.
         (Or.inr ⟨r,listed,by simp [second,index]⟩) same)
     simp [index,label,impossible]
 
-theorem problem_6_7_202 : ¬ NormalSpace (ℝ → ℕ) := by
+private theorem markedPowerNotNormal [Uncountable I] (index : I ↪ ℝ) :
+    ¬ NormalSpace (I → ℕ) := by
   intro normal
-  obtain ⟨e⟩ := Cardinal.eq.mp (show #Labels = #ℝ by
-    simp [Labels,mk_sum,mk_prod,mk_real,continuum_mul_self,continuum_add_self])
+  obtain ⟨e⟩ := Cardinal.eq.mp (show #(Labels I) = #I by
+    simp [Labels,mk_sum,mk_prod,Cardinal.mul_eq_self (aleph0_le_mk I),add_mk_eq_self])
   have apart : Disjoint (marked e 0) (marked e 1) := by
     refine disjoint_left.mpr fun f zero one => ?_
-    apply not_countable (α := ℝ)
-    apply Function.Injective.countable (f := fun i : ℝ => f (e (.inl i)))
+    apply not_countable (α := I)
+    apply Function.Injective.countable (f := fun i : I => f (e (.inl i)))
     intro i j same
     by_contra distinct
     exact zero_ne_one ((zero i j distinct same).symm.trans (one i j distinct same))
   obtain ⟨U,V,opened,other,left,right,separate⟩ :=
     normal_separation (markedClosed e 0) (markedClosed e 1) apart
-  obtain ⟨S,small,control⟩ := countableControl opened
+  obtain ⟨S,small,control⟩ := countableControl index opened
   obtain ⟨a,zero,b,one,agree⟩ := simultaneousMarks e small
   have outside : U ⊆ Vᶜ := fun _ member => disjoint_left.mp separate member
   exact closure_minimal outside other.isClosed_compl (control a (left zero) b agree) (right one)
+
+theorem problem_6_7_202 : ¬ NormalSpace (ℝ → ℕ) := markedPowerNotNormal (Function.Embedding.refl ℝ)
 abbrev ContinuumPowerOfNaturalsNotNormal := problem_6_7_202
+
+theorem uncountablePowerNotNormal (I : Type*) [Uncountable I] : ¬ NormalSpace (I → ℕ) := by
+  rcases Function.Embedding.total I ℝ with ⟨index⟩ | ⟨index⟩
+  · exact markedPowerNotNormal index
+  -- Above the continuum, restriction to the real coordinates has a continuous section.
+  intro normal
+  let restrict := fun f : I → ℕ => f ∘ index
+  let extend := fun f : ℝ → ℕ => f ∘ invFun index
+  have retract : LeftInverse restrict extend := fun f => funext fun x =>
+    congrArg f (leftInverse_invFun index.injective x)
+  have closed : IsClosedEmbedding extend := retract.isClosedEmbedding
+    (continuous_pi fun i => continuous_apply (index i))
+    (continuous_pi fun i => continuous_apply (invFun index i))
+  exact problem_6_7_202 closed.normalSpace
 
 theorem problem_6_7_203_a {X : Type*} [TopologicalSpace X] {S : Set X}
     (large : S.Infinite) (discrete : IsDiscrete S) (closed : IsClosed S) :

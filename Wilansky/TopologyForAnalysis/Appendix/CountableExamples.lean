@@ -2,6 +2,7 @@ import Wilansky.TopologyForAnalysis.Appendix.CompactFactors
 import Wilansky.TopologyForAnalysis.Appendix.TwoLimits
 import Wilansky.TopologyForAnalysis.Chapter05.CompactRefinements
 import Wilansky.TopologyForAnalysis.Chapter05.ProgressionSpace
+import Wilansky.TopologyForAnalysis.Chapter06.Powers
 import Wilansky.TopologyForAnalysis.Chapter06.SmallDeletions
 import Wilansky.TopologyForAnalysis.Chapter09.Refinements
 
@@ -122,6 +123,59 @@ local instance : SecondCountableTopology ℕ+ := problem_5_2_113
 theorem p360_l10 : T2Space ℕ+ ∧ SecondCountableTopology ℕ+ ∧ PreconnectedSpace ℕ+ :=
   ⟨inferInstance,inferInstance,inferInstance⟩
 abbrev ProgressionsGiveCountableConnectedSecondCountableHausdorff := p360_l10
+
+theorem p364_l47_a : ∃ S : Set ((ℕ+ × ℕ+) × ℕ+), Countable S ∧ Infinite S ∧
+    T2Space S ∧ PreconnectedSpace S ∧ ¬ Homogeneous S := by
+  -- Attach a copy of the progression space to its square at just one point.
+  let a : ℕ+ × ℕ+ := (1,1)
+  obtain ⟨b,apart⟩ := exists_ne a
+  obtain ⟨c,different⟩ := exists_ne (1 : ℕ+)
+  let S : Set ((ℕ+ × ℕ+) × ℕ+) := (univ ×ˢ {1}) ∪ ({a} ×ˢ univ)
+  let joint : S := ⟨(a,1),.inl ⟨trivial,rfl⟩⟩
+  let other : S := ⟨(b,1),.inl ⟨trivial,rfl⟩⟩
+  let tip : S := ⟨(a,c),.inr ⟨rfl,trivial⟩⟩
+  have large : Infinite S := Infinite.of_injective
+    (fun n : ℕ+ => (⟨(a,n),.inr ⟨rfl,trivial⟩⟩ : S))
+    (fun _ _ same => congrArg (fun z : S => z.val.2) same)
+  have connected : IsPreconnected S :=
+    IsPreconnected.union (a,1) ⟨trivial,rfl⟩ ⟨rfl,trivial⟩
+      (isPreconnected_univ.prod isPreconnected_singleton)
+      (isPreconnected_singleton.prod isPreconnected_univ)
+  refine ⟨S,inferInstance,large,inferInstance,isPreconnected_iff_preconnectedSpace.mp connected,
+    fun homogeneous => ?_⟩
+  have intact : IsPreconnected ({other}ᶜ : Set S) := by
+    apply IsEmbedding.subtypeVal.isInducing.isPreconnected_image.mp
+    have remaining : Subtype.val '' ({other}ᶜ : Set S) =
+        ({b}ᶜ ×ˢ {1}) ∪ ({a} ×ˢ (univ : Set ℕ+)) := by
+      ext z
+      constructor
+      · rintro ⟨w,miss,rfl⟩
+        rcases w.property with h | h
+        · exact .inl ⟨fun eq => miss (Subtype.ext (Prod.ext eq h.2)),h.2⟩
+        exact .inr h
+      rintro (h | h)
+      · exact ⟨⟨z,.inl ⟨trivial,h.2⟩⟩,fun eq => h.1 (congrArg (fun w : S => w.val.1) eq),rfl⟩
+      exact ⟨⟨z,.inr h⟩,fun eq =>
+        apart ((congrArg (fun w : S => w.val.1) eq).symm.trans h.1),rfl⟩
+    rw [remaining]
+    exact IsPreconnected.union (a,1) ⟨Ne.symm apart,rfl⟩ ⟨rfl,trivial⟩
+      ((Chapter06.puncturedProduct b).prod isPreconnected_singleton)
+      (isPreconnected_singleton.prod isPreconnected_univ)
+  obtain ⟨e,moves⟩ := homogeneous other joint
+  rw [← e.isPreconnected_image,e.image_compl,image_singleton,moves] at intact
+  let U := {z : S | z.val.1 ≠ a}
+  let V := {z : S | z.val.2 ≠ 1}
+  have cover : ({joint}ᶜ : Set S) ⊆ U ∪ V := by
+    intro z outside
+    exact or_iff_not_imp_left.mpr fun same equal =>
+      outside (Subtype.ext (Prod.ext (not_not.mp same) equal))
+  obtain ⟨z,_,first,second⟩ := intact U V
+    (isOpen_compl_singleton.preimage (continuous_fst.comp continuous_subtype_val))
+    (isOpen_compl_singleton.preimage (continuous_snd.comp continuous_subtype_val))
+    cover ⟨other,fun h => apart (congrArg (fun w : S => w.val.1) h),apart⟩
+      ⟨tip,fun h => different (congrArg (fun w : S => w.val.2) h),different⟩
+  exact z.property.elim (fun h => second h.2) (fun h => first h.1)
+abbrev CountableConnectedHausdorffSpaceWithDistinctOrbits := p364_l47_a
 
 theorem p355_l96 : Pseudocompact ℕ+ ∧ SigmaCompactSpace ℕ+ ∧
     SecondCountableTopology ℕ+ ∧ T2Space ℕ+ ∧ ¬ CompactSpace ℕ+ :=

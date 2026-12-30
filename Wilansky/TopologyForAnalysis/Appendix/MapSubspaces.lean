@@ -58,13 +58,12 @@ theorem p387_l55 (z : naturalBoundary) [NormalSpace ↥({z.val}ᶜ : Set (Beta �
     unfold Z
     rw [closure_compl]
     intro hit
-    have equal : y = z := interior_subset hit
+    have equal : y = z := mem_singleton_iff.mp (interior_subset hit)
     rw [equal] at hit
     have whole : interior ({z} : Set naturalBoundary) = {z} :=
       Subset.antisymm interior_subset (singleton_subset_iff.mpr hit)
-    apply ((problem_8_3_202_criterion _).mp problem_8_3_202_nat).2 z
-    rw [← whole]
-    exact isOpen_interior
+    exact ((problem_8_3_202_criterion _).mp problem_8_3_202_nat).2 z
+      (interior_eq_iff_isOpen.mp whole)
   refine theorem_8_5_2 ⟨p172_l05 dense,inferInstance⟩ ?_
   let j : Z → P := fun w => ⟨w.val.val,fun same => w.property (Subtype.ext same)⟩
   have embedding : IsEmbedding j := by

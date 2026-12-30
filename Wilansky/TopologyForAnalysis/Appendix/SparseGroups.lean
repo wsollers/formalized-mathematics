@@ -1,7 +1,11 @@
 import Wilansky.TopologyForAnalysis.Chapter07.SequentialProducts
 import Wilansky.TopologyForAnalysis.Chapter07.ThinCubes
 import Wilansky.TopologyForAnalysis.Chapter07.Countable
+import Wilansky.TopologyForAnalysis.Chapter07.TotalBoundedness
+import Wilansky.TopologyForAnalysis.Chapter08.Boundedness
 import Wilansky.TopologyForAnalysis.Chapter04.BoundedFunctions
+import Mathlib.Order.Filter.AtTopBot.Finset
+import Mathlib.Topology.Algebra.IsUniformGroup.Defs
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Instances.ZMod
 import Mathlib.Data.ZMod.Basic
@@ -154,5 +158,96 @@ theorem p359_l86 : Pseudocompact boundedRows ∧ ¬ CountablyCompactSpace bounde
       (image_closure_subset_closure_image (s := sparseTrace) f.continuous)
   exact ⟨compact.bddAbove.mono contains,compact.bddBelow.mono contains⟩
 abbrev PseudocompactGroupCanFailCountableCompactness := p359_l86
+
+private theorem finiteControl {G : AddSubgroup RowCube} (includes : sparseGroup ≤ G)
+    (f : C(G,ℝ)) {ε : ℝ} (positive : 0 < ε) :
+    ∃ S : Finset (ℕ × ℝ), ∀ x y : G, (∀ i ∈ S, x.val i = y.val i) → dist (f x) (f y) ≤ ε := by
+  classical
+  -- First test only finitely supported pairs. A failed test adds both
+  -- supports to the next test, so the two sequences eventually agree at each index.
+  have finiteTest : ∃ S : Finset (ℕ × ℝ), ∀ (x y : G) (T : Finset (ℕ × ℝ)),
+      (∀ i ∉ T, x.val i = 0 ∧ y.val i = 0) →
+      (∀ i ∈ S, x.val i = y.val i) → dist (f x) (f y) ≤ ε := by
+    by_contra! fails
+    choose x y T supported agree far using fails
+    let S : ℕ → Finset (ℕ × ℝ) :=
+      Nat.rec (motive := fun _ => Finset (ℕ × ℝ)) ∅ (fun _ s => s ∪ T s)
+    have grows : Monotone S := monotone_nat_of_le_succ fun n => Finset.subset_union_left
+    have same (i : ℕ × ℝ) : ∀ᶠ n in atTop, (x (S n)).val i = (y (S n)).val i := by
+      by_cases appears : ∃ n, i ∈ S n
+      · obtain ⟨n,hit⟩ := appears
+        exact (eventually_ge_atTop n).mono fun k le => agree _ i (grows le hit)
+      exact .of_forall fun n => by
+        have outside : i ∉ T (S n) := fun hit =>
+          appears ⟨n+1,Finset.mem_union_right _ hit⟩
+        exact (supported _ i outside).1.trans (supported _ i outside).2.symm
+    have small (n : ℕ) : (x (S n)).val ∈ sparseGroup := by
+      apply (T (S n)).countable_toSet.mono
+      exact fun i changed => Classical.byContradiction fun outside =>
+        changed (supported _ i outside).1
+    obtain ⟨z,hz,k,rising,limit⟩ := sparseSequences (fun n => (x (S n)).val) small
+    let p : G := ⟨z,includes hz⟩
+    have first : Tendsto (fun n => x (S (k n))) atTop (𝓝 p) := tendsto_subtype_rng.mpr limit
+    have second : Tendsto (fun n => y (S (k n))) atTop (𝓝 p) := by
+      apply tendsto_subtype_rng.mpr
+      exact tendsto_pi_nhds.mpr fun i =>
+        (tendsto_pi_nhds.mp limit i).congr' (rising.tendsto_atTop.eventually (same i))
+    have bound : ε ≤ dist (f p) (f p) :=
+      ge_of_tendsto (((f.continuous.tendsto p).comp first).dist
+        ((f.continuous.tendsto p).comp second)) (.of_forall fun n => (far (S (k n))).le)
+    exact positive.not_ge (by simpa using bound)
+  obtain ⟨S,control⟩ := finiteTest
+  let mask (x : G) (T : Finset (ℕ × ℝ)) : G :=
+    ⟨fun i => if i ∈ T then x.val i else 0,includes (T.countable_toSet.mono
+      fun _ changed => Classical.byContradiction fun absent => changed (if_neg absent))⟩
+  have approx (x : G) : Tendsto (mask x) atTop (𝓝 x) := by
+    apply tendsto_subtype_rng.mpr
+    exact tendsto_pi_nhds.mpr fun i => tendsto_const_nhds.congr'
+      ((eventually_finset_mem_atTop i).mono fun _ hit => (if_pos hit).symm)
+  refine ⟨S,fun x y agree => ?_⟩
+  apply le_of_tendsto (((f.continuous.tendsto x).comp (approx x)).dist
+    ((f.continuous.tendsto y).comp (approx y)))
+  exact .of_forall fun T => control (mask x T) (mask y T) T
+    (fun _ absent => ⟨if_neg absent,if_neg absent⟩) (fun i hit => by simp [mask,agree i hit])
+
+private theorem sparseUniform {G : AddSubgroup RowCube} (includes : sparseGroup ≤ G)
+    (f : C(G,ℝ)) :
+    @UniformContinuous G ℝ (IsTopologicalAddGroup.rightUniformSpace G) inferInstance f := by
+  unfold UniformContinuous
+  apply Metric.uniformity_basis_dist.tendsto_right_iff.mpr
+  intro ε positive
+  obtain ⟨S,control⟩ := finiteControl includes f (half_pos positive)
+  let U := {g : G | ∀ i ∈ S, g.val i = 0}
+  have near : U ∈ 𝓝 (0 : G) := by
+    change ∀ᶠ g : G in 𝓝 0, ∀ i ∈ S, g.val i = 0
+    apply (eventually_all_finset S).mpr
+    intro i _
+    have cont : Continuous (fun g : G => g.val i) := (continuous_apply i).comp continuous_subtype_val
+    exact ((isOpen_discrete {0}).preimage cont).mem_nhds (x := (0 : G)) rfl
+  change ∀ᶠ p : G × G in comap (fun q : G × G => q.2 + -q.1) (𝓝 0),
+    dist (f p.1) (f p.2) < ε
+  filter_upwards [preimage_mem_comap near] with p close
+  refine (control _ _ (fun i hit => ?_)).trans_lt (half_lt_self positive)
+  have zero : p.2.val i + -p.1.val i = 0 := close i hit
+  exact (sub_eq_zero.mp (by rw [sub_eq_add_neg]; exact zero)).symm
+
+theorem p355_l109 : IsTopologicalAddGroup sparseGroup ∧ T2Space sparseGroup ∧
+    ¬ DiscreteTopology sparseGroup ∧ CountablyCompactSpace sparseGroup ∧
+    (∀ f : C(sparseGroup,ℝ), @UniformContinuous sparseGroup ℝ
+      (IsTopologicalAddGroup.rightUniformSpace sparseGroup) inferInstance f) ∧
+    ¬ CompactSpace sparseGroup := by
+  obtain ⟨group,separated,small,failure⟩ := p354_l100
+  refine ⟨group,separated,fun discrete => ?_,small,sparseUniform le_rfl,failure⟩
+  letI := metrizableSpaceMetric sparseGroup
+  exact failure (theorem_7_2_1.1.mpr small)
+abbrev NoncompactNondiscreteCountablyCompactUniformRealTestGroup := p355_l109
+
+theorem p370_l35 : IsTopologicalAddGroup boundedRows ∧ T2Space boundedRows ∧
+    (∀ f : C(boundedRows,ℝ), @UniformContinuous boundedRows ℝ
+      (IsTopologicalAddGroup.rightUniformSpace boundedRows) inferInstance f) ∧
+    ¬ NormalSpace boundedRows := by
+  refine ⟨inferInstance,inferInstance,sparseUniform sparseIncluded,fun normal => ?_⟩
+  exact p359_l86.2 (Chapter08.problem_8_5_103_corrected.mp p359_l86.1)
+abbrev UniformRealTestsDoNotForceGroupNormality := p370_l35
 
 end Wilansky.TopologyForAnalysis.Appendix

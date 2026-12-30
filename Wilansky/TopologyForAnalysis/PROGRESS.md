@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 141 | 5 | 38 | 184 |
-| Tables 12–21, PDF 362–369 | 131 | 9 | 29 | 169 |
-| Tables 22–30, PDF 370–378 | 112 | 12 | 40 | 164 |
-| Tables 31–42, PDF 379–385 | 122 | 13 | 22 | 157 |
+| Tables 1–11, PDF 353–361 | 145 | 5 | 34 | 184 |
+| Tables 12–21, PDF 362–369 | 133 | 9 | 27 | 169 |
+| Tables 22–30, PDF 370–378 | 115 | 12 | 37 | 164 |
+| Tables 31–42, PDF 379–385 | 125 | 13 | 19 | 157 |
 | Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 553 | 40 | 138 | 731 |
-| Cumulative | 4813 | 427 | 276 | 5516 |
+| Appendix, PDF 349–388, printed 329–368 | 565 | 40 | 126 | 731 |
+| Cumulative | 4825 | 427 | 264 | 5516 |
 
 ## Chapter 1
 
@@ -542,14 +542,14 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 59 modules. The introduction, rotated
+The Appendix has 60 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Thirteen of those links point to canonical claims
+not add to the totals. Twelve of those links point to canonical claims
 that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
@@ -832,6 +832,28 @@ proof samples order intervals and cut endpoints (`p364_l15`).
 [Table 18](Appendix/SimpleExtensions.lean) reuses the countably compact
 noncompact simple extension to rule out Lindelöfness (`p366_l09`).
 
+Twelve supplied proofs are recorded pending the full Lean build. The
+[long line](Appendix/LongLine.lean) in Tables 3, 7, 21, 28 and 31 has
+no last point, but every sequence lies in a compact interval (`p355_l121`,
+`p359_l105`). This rules out metrizability and σ-compactness (`p369_l84`,
+`p376_l22`). Coding cuts in countable bands bounds the cardinality by
+the continuum without giving a countable dense set (`p379_l66`).
+
+The [binary groups](Appendix/SparseGroups.lean) in Tables 3 and 22
+share a finite-coordinate test for uniform continuity (`p355_l109`,
+`p370_l35`). Table 7 uses a [chain of filters](Appendix/Products.lean)
+for products of at most ℵ₁ sequentially compact spaces (`p359_l44`).
+Table 22 [extends the marked coloring argument](Appendix/SeparationTests.lean)
+to all uncountable products of non-countably-compact T1 spaces (`p370_l70`).
+Table 15 uses the [punctured product argument](Chapter06/Powers.lean)
+to distinguish two points of a [countable connected space](Appendix/CountableExamples.lean)
+(`p364_l47_a`), not to settle the separate homogeneous example.
+Table 36 uses [tails of half-lines](Appendix/NeighborhoodCriteria.lean)
+to separate semiregularity from regularity (`p382_l46`). In Table 40,
+[extreme functions](Appendix/ClopenExtensions.lean) take only the values
+±1, so even their closed convex hull cannot distinguish two points of
+a connected subset (`p384_l61`).
+
 The refutations concern the hemicompact k-space claim above, the
 point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
@@ -855,7 +877,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,516 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 276 open records, 138 from the chapters and 138 from the Appendix.
+all 264 open records, 138 from the chapters and 126 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

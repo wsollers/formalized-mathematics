@@ -2,7 +2,9 @@ import Wilansky.TopologyForAnalysis.Chapter05.ConvexDomains
 import Wilansky.TopologyForAnalysis.Chapter05.Connectedness
 import Wilansky.TopologyForAnalysis.Chapter06.Graphs
 import Wilansky.TopologyForAnalysis.Chapter07.Countable
+import Wilansky.TopologyForAnalysis.Chapter10.Orders
 import Wilansky.TopologyForAnalysis.Chapter12.GroupExamples
+import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Algebra.Group.Basic
 
@@ -53,6 +55,73 @@ theorem p359_l15 {Y : Type*} [TopologicalSpace Y] [CountablyCompactSpace X]
     [CountablyCompactSpace Y] [SequentialSpace Y] [T2Space Y] :
     CountablyCompactSpace (X × Y) := p359_l13
 abbrev CountablyCompactProductWithSequentialHausdorffFactor := @p359_l15
+
+private theorem commonTails {J : Type*} [LinearOrder J] (F : J → Filter ℕ)
+    (nested : Antitone F) (tails : ∀ j, F j ≤ atTop) (proper : ∀ j, (F j).NeBot) :
+    (atTop ⊓ iInf F).NeBot := by
+  cases isEmpty_or_nonempty J with
+  | inl empty =>
+    rw [iInf_of_empty F,inf_top_eq]
+    infer_instance
+  | inr inhabited =>
+    obtain ⟨j⟩ := inhabited
+    rw [inf_eq_right.mpr ((iInf_le F j).trans (tails j))]
+    exact iInf_neBot_of_directed (fun i k => ⟨max i k,nested (le_max_left _ _),
+      nested (le_max_right _ _)⟩) proper
+
+open scoped Cardinal in
+theorem p359_l44 (size : #ι ≤ ℵ₁) (spaces : ι → Type*) [∀ i, TopologicalSpace (spaces i)]
+    [∀ i, SeqCompactSpace (spaces i)] : CountablyCompactSpace (∀ i, spaces i) := by
+  apply Chapter07.theorem_7_1_2_ii.mpr
+  intro s
+  obtain ⟨order,founded,small⟩ := Chapter10.problem_10_2_202 ι
+  -- A sequence through the earlier filters only needs to exist at a
+  -- single stage. The final common filter need not be countably generated.
+  have select (i : ι) (F : Filter ℕ) :
+      ∃ G : Filter ℕ, G ≤ F ∧ G.IsCountablyGenerated ∧
+        (F.NeBot → F.IsCountablyGenerated → G.NeBot ∧
+          ∃ x, Tendsto (fun n => s n i) G (𝓝 x)) := by
+    by_cases usable : F.NeBot ∧ F.IsCountablyGenerated
+    · obtain ⟨proper,generated⟩ := usable
+      obtain ⟨row,limit⟩ := exists_seq_tendsto F
+      obtain ⟨x,sub,increasing,converges⟩ :=
+        SeqCompactSpace.tendsto_subseq (fun n => s (row n) i)
+      exact ⟨Filter.map (row ∘ sub) atTop,limit.comp increasing.tendsto_atTop,inferInstance,
+        fun _ _ => ⟨inferInstance,x,tendsto_map'_iff.mpr converges⟩⟩
+    exact ⟨⊥,bot_le,inferInstance,fun proper generated => (usable ⟨proper,generated⟩).elim⟩
+  let step (i : ι) (past : ∀ j, j < i → Filter ℕ) :=
+    (select i (atTop ⊓ ⨅ j : Iio i, past j.val j.property)).choose
+  let F := founded.wf.fix (C := fun _ : ι => Filter ℕ) step
+  let prior (i : ι) := (atTop : Filter ℕ) ⊓ ⨅ j : Iio i, F j.val
+  have spec (i : ι) : F i ≤ prior i ∧ (F i).IsCountablyGenerated ∧
+      ((prior i).NeBot → (prior i).IsCountablyGenerated → (F i).NeBot ∧
+        ∃ x, Tendsto (fun n => s n i) (F i) (𝓝 x)) := by
+    have rule : F i = step i (fun j _ => F j) := founded.wf.fix_eq step i
+    rw [rule]
+    exact (select i (prior i)).choose_spec
+  have tails (i) : F i ≤ atTop := (spec i).1.trans inf_le_left
+  have nested : Antitone F := by
+    intro i j le
+    rcases le.lt_or_eq with earlier | rfl
+    · exact (spec j).1.trans (inf_le_right.trans (iInf_le (fun k : Iio j => F k.val) ⟨i,earlier⟩))
+    exact le_rfl
+  have valid (i : ι) : (F i).NeBot ∧ ∃ x, Tendsto (fun n => s n i) (F i) (𝓝 x) := by
+    refine founded.wf.induction i ?_
+    intro k earlier
+    haveI : Countable (Iio k) :=
+      ((Cardinal.countable_iff_lt_aleph_one _).mpr ((small k).trans_le size)).to_subtype
+    haveI : ∀ j : Iio k, (F j.val).IsCountablyGenerated := fun j => (spec j.val).2.1
+    apply (spec k).2.2
+    · exact commonTails (fun j : Iio k => F j.val) (fun _ _ le => nested le)
+        (fun j => tails j.val) (fun j => (earlier j.val j.property).1)
+    · unfold prior
+      infer_instance
+  choose x limit using fun i => (valid i).2
+  haveI := commonTails F nested tails (fun i => (valid i).1)
+  have converges : Tendsto s (atTop ⊓ iInf F) (𝓝 x) :=
+    tendsto_pi_nhds.mpr fun i => (limit i).mono_left (inf_le_right.trans (iInf_le F i))
+  exact ⟨x,converges.mapClusterPt.mono inf_le_left⟩
+abbrev AlephOneProductOfSequentiallyCompactSpacesCountablyCompact := @p359_l44
 
 theorem p360_l25 [Nontrivial X] [TotallyDisconnectedSpace X] : Disconnected X := by
   by_contra connected

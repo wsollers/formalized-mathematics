@@ -47,6 +47,31 @@ def problem_6_4_206_def (X : Type*) [TopologicalSpace X] :=
   ∃ (Y Z : Type) (_t : TopologicalSpace Y) (_u : TopologicalSpace Z),
     Nontrivial Y ∧ Nontrivial Z ∧ Nonempty (X ≃ₜ Y × Z)
 abbrev Composite := problem_6_4_206_def
+
+theorem puncturedProduct {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+    [Nontrivial Y] [Nontrivial Z] [PreconnectedSpace Y] [PreconnectedSpace Z] (p : Y × Z) :
+    IsPreconnected ({p}ᶜ : Set (Y × Z)) := by
+  obtain ⟨a,apartY⟩ := exists_ne p.1
+  obtain ⟨b,apartZ⟩ := exists_ne p.2
+  apply isPreconnected_of_forall (a,b)
+  rintro ⟨y,z⟩ outside
+  by_cases left : y = p.1
+  · have right : z ≠ p.2 := fun same => outside (Prod.ext left same)
+    refine ⟨({a} ×ˢ Set.univ) ∪ (Set.univ ×ˢ {z}),?_,.inl ⟨rfl,trivial⟩,.inr ⟨trivial,rfl⟩,
+      IsPreconnected.union (a,z) ⟨rfl,trivial⟩ ⟨trivial,rfl⟩
+        (isPreconnected_singleton.prod isPreconnected_univ)
+        (isPreconnected_univ.prod isPreconnected_singleton)⟩
+    rintro _ (one|two) rfl
+    · exact apartY one.1.symm
+    exact right two.2.symm
+  refine ⟨(Set.univ ×ˢ {b}) ∪ ({y} ×ˢ Set.univ),?_,.inl ⟨trivial,rfl⟩,.inr ⟨rfl,trivial⟩,
+    IsPreconnected.union (y,b) ⟨trivial,rfl⟩ ⟨rfl,trivial⟩
+      (isPreconnected_univ.prod isPreconnected_singleton)
+      (isPreconnected_singleton.prod isPreconnected_univ)⟩
+  rintro _ (one|two) rfl
+  · exact apartZ one.2.symm
+  exact left two.1.symm
+
 theorem problem_6_4_206 : ¬ Composite ℝ := by
   rintro ⟨Y,Z,t,u,nontrivialY,nontrivialZ,⟨e⟩⟩
   haveI : PreconnectedSpace (Y × Z) := by
@@ -63,27 +88,7 @@ theorem problem_6_4_206 : ¬ Composite ℝ := by
     rw [← (show Surjective (Prod.snd : Y × Z → Z) from
       fun z => ⟨(Classical.arbitrary Y,z),rfl⟩).range_eq]
     exact isPreconnected_range continuous_snd
-  obtain ⟨a,apartY⟩ := exists_ne (e 0).1
-  obtain ⟨b,apartZ⟩ := exists_ne (e 0).2
-  have connected : IsPreconnected ({e 0}ᶜ : Set (Y × Z)) := by
-    apply isPreconnected_of_forall (a,b)
-    rintro ⟨y,z⟩ outside
-    by_cases left : y = (e 0).1
-    · have right : z ≠ (e 0).2 := fun same => outside (Prod.ext left same)
-      refine ⟨({a} ×ˢ Set.univ) ∪ (Set.univ ×ˢ {z}),?_,.inl ⟨rfl,trivial⟩,.inr ⟨trivial,rfl⟩,
-        IsPreconnected.union (a,z) ⟨rfl,trivial⟩ ⟨trivial,rfl⟩
-          (isPreconnected_singleton.prod isPreconnected_univ)
-          (isPreconnected_univ.prod isPreconnected_singleton)⟩
-      rintro _ (one|two) rfl
-      · exact apartY one.1.symm
-      exact right two.2.symm
-    refine ⟨(Set.univ ×ˢ {b}) ∪ ({y} ×ˢ Set.univ),?_,.inl ⟨trivial,rfl⟩,.inr ⟨rfl,trivial⟩,
-      IsPreconnected.union (y,b) ⟨trivial,rfl⟩ ⟨rfl,trivial⟩
-        (isPreconnected_univ.prod isPreconnected_singleton)
-        (isPreconnected_singleton.prod isPreconnected_univ)⟩
-    rintro _ (one|two) rfl
-    · exact apartZ one.2.symm
-    exact left two.1.symm
+  have connected := puncturedProduct (e 0)
   have punctured : IsPreconnected ({0}ᶜ : Set ℝ) := by
     have pointPreimage : e ⁻¹' {e 0} = {0} := by
       ext x

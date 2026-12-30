@@ -32,8 +32,8 @@ private theorem attachedClosed (closed : IsClosed[attachPoint e p z] A) :
 
 private theorem attachedPoints [T1Space X] [T1Space K] (p : X) (outside : z ∉ range e) :
     @T1Space X (attachPoint e p z) := by
-  refine ⟨fun y => (@isOpen_compl_iff X {y} (attachPoint e p z)).mp
-    ⟨isOpen_compl_singleton,fun _ => ?_⟩⟩
+  refine @T1Space.mk X (attachPoint e p z) fun y =>
+    (@isOpen_compl_iff X {y} (attachPoint e p z)).mp ⟨isOpen_compl_singleton,fun _ => ?_⟩
   rw [compl_compl,image_singleton,closure_singleton]
   exact fun same => outside ⟨y,(mem_singleton_iff.mp same).symm⟩
 
@@ -79,7 +79,8 @@ private theorem attachedSeparation [T4Space K] (embedding : IsEmbedding e)
     have away : z ∈ (f ⁻¹' U)ᶜ := closure_minimal (s := e '' ((f ∘ e) ⁻¹' U)ᶜ)
       (by rintro _ ⟨y,miss,rfl⟩; exact miss) (opened.preimage f.continuous).isClosed_compl near
     exact away (show f z ∈ U by rw [same]; exact hit)
-  exact ⟨⟨f ∘ e,regular⟩,fun _ h => zero (inF (mem_image_of_mem _ h)),
+  exact ⟨@ContinuousMap.mk X ℝ (attachPoint e p z) _ (f ∘ e) regular,
+    fun _ h => zero (inF (mem_image_of_mem _ h)),
     fun _ h => one (inG (mem_image_of_mem _ h)),fun _ => bounds _⟩
 
 private theorem attachedTychonoff [T1Space X] [T4Space K] (embedding : IsEmbedding e)
@@ -96,7 +97,8 @@ private theorem attachedTychonoff [T1Space X] [T4Space K] (embedding : IsEmbeddi
 
 private theorem attachedNormal [T4Space X] (p : X) {z : Beta X} (outside : z ∉ range eta) :
     @T4Space X (attachPoint eta p z) := by
-  refine (@p069_l04 X (attachPoint eta p z)).mpr ⟨⟨?_⟩,attachedPoints p outside⟩
+  refine (@p069_l04 X (attachPoint eta p z)).mpr
+    ⟨@NormalSpace.mk X (attachPoint eta p z) ?_,attachedPoints p outside⟩
   intro A B left right apart
   apply @separatedOutside X (attachPoint eta p z) A B
   apply attachedSeparation etaEmbedding left right
@@ -156,12 +158,12 @@ theorem p355_l29_c [LocallyCompactSpace X] [T2Space X]
   | inr points =>
     obtain ⟨p⟩ := points
     let e : X → OnePoint X := (↑)
-    let s := attachPoint e p ∞
-    have separated : @T35Space X s :=
+    have separated : @T35Space X (attachPoint e p ∞) :=
       attachedTychonoff isOpenEmbedding_coe.isEmbedding p infty_notMem_range_coe
-    have hausdorff := (@p066_l07 X s).2.2.1 ((@p066_l07 X s).2.1 separated)
-    have compact : @CompactSpace X s := by
-      apply (@p100_l50 X s).mpr
+    have hausdorff := (@p066_l07 X (attachPoint e p ∞)).2.2.1
+      ((@p066_l07 X (attachPoint e p ∞)).2.1 separated)
+    have compact : @CompactSpace X (attachPoint e p ∞) := by
+      apply (@p100_l50 X (attachPoint e p ∞)).mpr
       intro ι U opened cover
       obtain ⟨i,hit⟩ := mem_iUnion.mp (cover (mem_univ p))
       obtain ⟨L,⟨_,small⟩,inside⟩ := hasBasis_nhds_infty.mem_iff.mp
@@ -175,8 +177,8 @@ theorem p355_l29_c [LocallyCompactSpace X] [T2Space X]
       · refine mem_iUnion₂.mpr ⟨i,Finset.mem_insert_self _ _,?_⟩
         by_contra missing
         exact inside (.inl (mem_image_of_mem e member)) (subset_closure (mem_image_of_mem e missing))
-    have same := minimal s (fun _ opened => opened.1)
-      (@theorem_5_4_11_b X s compact hausdorff) hausdorff
+    have same := minimal (attachPoint e p ∞) (fun _ opened => opened.1)
+      (@theorem_5_4_11_b X (attachPoint e p ∞) compact hausdorff) hausdorff
     rwa [same] at compact
 abbrev MinimalLocallyCompactHausdorffCompact := @p355_l29_c
 
