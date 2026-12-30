@@ -4162,3 +4162,21 @@ partials. Along the graph, inversion preserves order n by §10.6.4
 Problem 2(d). Operator composition and negation preserve it too.
 Thus (10.101) gives a derivative of order n. At n = 0 this is
 the continuous derivative argument of Extension 3.
+
+PDF 118:37–56. Hold h₁ fixed and differentiate f′(x)h₁ in
+direction h₂ as on the page. For the derivative H of the total
+derivative field, H(u)(v) varies the base point in direction u
+and applies the resulting operator to v. Write B = (F′ᵧ)⁻¹ and
+v = B F′ₓ h₁. Apply the product rule to (10.101) and use §10.3
+Example 6 to differentiate the inverse. Before expanding in
+coordinates one obtains B H(h₂,f′h₂)(0,v) − B H(h₂,f′h₂)(h₁,0).
+Splitting the outer argument gives the four partial terms.
+
+The scan on lines 46–47 uses F″ᵧᵧ in the variation of F′ₓ.
+The final display restores the mixed subscript, but the two
+terms run together without the minus sign. In the scalar test
+F(x,y) = (1+x)(y−x), the first differential identity holds
+for every −1 < x < 1. With unit directions at zero, the first
+term is −1 and the corrected second term before subtraction
+is −1. The product is 1. Using the pure y partial gives
+−1 − (−2) = 1 too. The correct difference is zero.

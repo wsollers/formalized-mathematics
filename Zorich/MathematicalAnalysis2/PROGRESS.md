@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through the smoothness proposition (printed pp. 1–101, PDF 18:1–118:36).
-The next passage begins at PDF 118:37.
+§10.6.4, and §10.7 through the expanded second differential (printed pp. 1–101, PDF 18:1–118:56).
+The next passage begins at PDF 119:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through the smoothness proposition | 113–118 | 17 | 2 | 2 | 21 |
-| Cumulative | 18–118 | 957 | 26 | 56 | 1039 |
+| §10.7 Through the expanded second differential | 113–118 | 19 | 2 | 3 | 24 |
+| Cumulative | 18–118 | 959 | 26 | 57 | 1042 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1569,6 +1569,12 @@ identity proved on that ball.
 in C⁽ᵏ⁾ by induction on k. The order-zero case uses the uniform
 contraction estimate. The induction step uses smooth inversion
 and (10.101) on a fixed smaller ball.
+
+§10.7 The expanded second differential (`p118_l37`) remains
+open as printed. The identity solution of a polynomial equation
+shows two failures at the origin. `SecondImplicitDifferential.lean`
+proves the corrected expression and verifies its hypotheses
+on a smaller ball for equations of class C².
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
