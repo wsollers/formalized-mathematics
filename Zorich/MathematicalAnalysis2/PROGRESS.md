@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through Extension 2 (printed pp. 1–100, PDF 18:1–117:35).
-The next passage begins at PDF 117:36.
+§10.6.4, and §10.7 through Extension 3 (printed pp. 1–101, PDF 18:1–118:18).
+The next passage begins at PDF 118:19.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through Extension 2 | 113–117 | 15 | 1 | 2 | 18 |
-| Cumulative | 18–117 | 955 | 25 | 56 | 1036 |
+| §10.7 Through Extension 3 | 113–118 | 16 | 2 | 2 | 20 |
+| Cumulative | 18–118 | 956 | 26 | 56 | 1038 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1559,6 +1559,11 @@ The general theorem retains the full hypothesis 3.
 at the base point. `ImplicitRemainderEstimate.lean` gives the
 preliminary estimate and its rearrangement. Formula (10.100)
 (`formula_10_100`) refers to the same proof.
+
+§10.7 Extension 3 (`extension_10_7_3`) gives continuous
+differentiability on a smaller ball in the sense of §10.4.
+Formula (10.101) (`formula_10_101`) refers to the pointwise
+identity proved on that ball.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

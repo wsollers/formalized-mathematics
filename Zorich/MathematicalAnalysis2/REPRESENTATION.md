@@ -4127,3 +4127,18 @@ gives ‖k‖ ≤ ‖k − Lh‖ + a‖h‖. Eventually bη < 1, so moving the
 error term to the left and dividing by 1 − bη gives the factor
 (a + 1)bη/(1 − bη). Its limit is zero, proving the required
 little-o estimate in Definition 2 of §10.3.
+
+PDF 117:36–118:18. On the original rectangle differentiability
+implies continuity of F. Extension 1 gives continuity of the
+implicit function near the base parameter. Choose a smaller
+open ball whose graph lies where both partial derivatives are
+continuous and the second partial is invertible. The calculation
+of (10.100) applies pointwise on this ball. The graph map
+is continuous there, so both partials vary continuously along
+it. Inversion is continuous at each second partial by §10.3
+Example 6 and continuity of the operator product follows from
+its continuous bilinearity. The minus sign can be taken outside
+the composition. This yields a continuous field of operators.
+By uniqueness it represents (10.51), and the norm identity
+of §10.2 preserves operator distances. The result is continuous
+differentiability in Definition 1 of §10.4.
