@@ -4231,3 +4231,31 @@ inverse C gives det(C) det(B) = 1. In the reverse direction
 a nonzero determinant gives a linear equivalence, whose
 inverse is continuous by §10.2 Problem 1(a). Both inverse
 identities then hold in the sense of §10.3 Example 6.
+
+PDF 119:55–120:44. The coordinate statement assumes existence
+of the scalar partials in y throughout a neighborhood, with
+continuity only at the base point. An array J of their values
+defines a linear map B by its entries in the standard basis.
+This gives a continuous operator field at the base point by
+the entrywise criterion. The determinant condition supplies
+the continuous inverse C of B(x₀,y₀). No total differential
+of F on a neighborhood is assumed.
+
+The supplied proof follows (10.93)–(10.99) at the original
+center. For gₓ(y) = y − C F(x,y), the derivative in direction
+eⱼ is eⱼ − C B(x,y)eⱼ, zero at the center. Bound each such
+derivative by 1/(2(n+1)) on one common ball of radius R.
+Use the coordinate increments of §10.4 and the one-variable
+mean value estimate along each segment, since the hypotheses
+give only these directional derivatives. For endpoints in
+the closed ball of radius r = R/(2n+2), every intermediate
+point lies within (2n+1)r of y₀. Summing over n segments
+gives contraction factor at most 1/2. Apply §9.7 to the
+invariant closed ball and repeat with smaller radii. Uniqueness
+identifies the solutions and gives continuity at x₀.
+
+In (10.104) the independent variables are exactly the m
+coordinates of x. On the printed page, clause 3′ lists all
+m+n coordinates instead. The dimension obstruction is explicit
+for n positive. The corrected theorem gives both continuity
+of f at x₀ and continuity of (x,y) ↦ f(x) at the printed pair.

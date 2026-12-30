@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through the nonsingularity criterion (printed pp. 1–102, PDF 18:1–119:54).
-The next passage begins at PDF 119:55.
+§10.6.4, and §10.7 through the coordinate implicit function theorem (printed pp. 1–103, PDF 18:1–120:44).
+The next passage begins at PDF 120:45.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through the nonsingularity criterion | 113–119 | 25 | 2 | 4 | 31 |
-| Cumulative | 18–119 | 965 | 26 | 58 | 1049 |
+| §10.7 Through the coordinate implicit function theorem | 113–120 | 28 | 2 | 5 | 35 |
+| Cumulative | 18–120 | 968 | 26 | 59 | 1053 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1599,6 +1599,15 @@ Problem 1(a) in both directions between operators and arrays.
 §10.7 The criterion for invertibility (`p119_l51`)
 identifies the condition on the second partial derivative
 with nonvanishing of its determinant in standard coordinates.
+
+§10.7 The coordinate implicit function theorem (`p119_l55`)
+keeps its printed continuity clause open. The point in 3′
+has m+n coordinates, although (10.104) takes m. The supplied
+proof (`p119_l55_corrected`) establishes the local graph and
+continuity at x₀ and also proves continuity at the pair after
+projection. It assumes only the stated scalar partials in y.
+The proof adapts the mean value step of the contraction argument
+by changing one coordinate at a time.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
