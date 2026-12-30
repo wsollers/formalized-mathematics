@@ -81,13 +81,6 @@ theorem extendedPolynomialConvergence (polynomial : TrigPolynomial f) :
   simp only [fourierSum, agreement]
   exact p115_l15 (f := ⟨f, polynomial.1⟩) polynomial
 
-theorem p115_l28 (hf : TrigPolynomial f) :
-    Tendsto (fun M => coefficientEnergy M f) atTop (𝓝 (PeriodicNorm f ^ 2)) := by
-  obtain ⟨N,hN⟩ := extendedFourierStabilization hf
-  exact tendsto_const_nhds.congr' (eventually_atTop.mpr ⟨N,fun m hm => (hN m hm).2.symm⟩)
-
-abbrev PolynomialPlancherelFormula := @p115_l28
-
 def partialFourierMap (f : ℝ → ℂ) (N : ℕ) : PeriodicMap :=
   asPeriodic (periodicTrigSum N (FourierTransform f))
 

@@ -142,6 +142,32 @@ theorem p115_l22 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f
 
 abbrev PolynomialPointwiseFourierSeries := @p115_l22
 
+/-- Plancherel for a trigonometric polynomial, PDF 115. Beyond its
+given frequency interval every squared coefficient is zero. -/
+theorem p115_l28 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f.val) :
+    HasSum (fun n : ℤ => ‖ContinuousFourierTransform f n‖ ^ 2)
+      (ContinuousPeriodicNorm f ^ 2) ∧
+    Tendsto (fun M => continuousCoefficientEnergy M f) atTop (𝓝 (ContinuousPeriodicNorm f ^ 2)) := by
+  constructor
+  · obtain ⟨_, N, c, expansion⟩ := polynomial
+    let energy := fun n : ℤ => ‖ContinuousFourierTransform f n‖ ^ 2
+    have finite : ∑ n ∈ frequencyBand N, energy n = ContinuousPeriodicNorm f ^ 2 :=
+      p115_l27 (f := f) le_rfl expansion
+    change Tendsto (fun s : Finset ℤ => ∑ n ∈ s, energy n) atTop (𝓝 (ContinuousPeriodicNorm f ^ 2))
+    apply tendsto_const_nhds.congr'
+    filter_upwards [eventually_ge_atTop (frequencyBand N)] with s contains
+    refine finite.symm.trans (Finset.sum_subset contains ?_)
+    intro n _ outside
+    have zero : ContinuousFourierTransform f n = 0 := by
+      by_contra nonzero
+      exact outside (supportWithinExpansion (f := f) expansion nonzero)
+    simp [energy, zero]
+  · obtain ⟨N, exactSums⟩ := remark_5_3_8 (f := f) polynomial
+    apply tendsto_const_nhds.congr'
+    exact eventually_atTop.mpr ⟨N, fun M large => (exactSums M large).2.symm⟩
+
+abbrev PolynomialPlancherelFormula := @p115_l28
+
 end
 
 end Tao.Analysis2.Chapter05

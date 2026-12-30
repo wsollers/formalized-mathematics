@@ -2302,6 +2302,10 @@ positive-index convention of §3.2 even for N = 0.
 In `p115_l22`, evaluate finite sums of functions at x before
 passing to the limit. The character formula of Definition 5.3.1
 identifies every factor with the exponential on PDF 115.
+In the Plancherel formula `p115_l28`, the finite energy identity
+gives the sum over the original interval of frequencies. Enlarging
+that interval to any finite superset adds only zero terms, which
+proves the bilateral identity directly.
 
 ## §5.4 Periodic convolution and uniform approximation
 
