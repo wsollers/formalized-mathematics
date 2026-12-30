@@ -2395,6 +2395,11 @@ f−Fₙ in the space of continuous periodic functions. For each m
 in the band, expand the inner product with eₘ in the first slot.
 Lemma 5.3.5 leaves only the term at m, which cancels f̂(m).
 The Fourier residual is therefore orthogonal to the full frequency band.
+For `p120_l43`, give every missing frequency of P coefficient
+zero before subtracting P from the Fourier sum. This gives the
+linear combination in the proof on PDF 120. Swap the arguments
+by Hermitian symmetry to expand the combination in the linear
+slot and apply the preceding calculation to each character.
 Pythagoras now bounds its norm by the error of any comparison
 polynomial inside the band. For absolute convergence apply the
 M-test estimate to the combined positive and negative tails.

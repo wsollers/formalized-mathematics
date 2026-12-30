@@ -33,40 +33,20 @@ theorem innerDifferenceRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodi
 theorem partialSumPeriodic (N : ℕ) (f : ℝ → ℂ) : ContinuousPeriodic (fourierSum N f) :=
   periodicTrigSum ..
 
-theorem extendedResidualAgainstCharacter (hf : ContinuousPeriodic f)
-    (included : n ∈ frequencyBand N) :
-    PeriodicInner (f - fourierSum N f) (character n) = 0 := by
+theorem extendedProjectionOrthogonal (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
+    PeriodicInner (f - fourierSum N f) (fourierSum N f - trigSum M c) = 0 := by
   have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
     fourierTransformExtension ⟨f, hf⟩
   rw [fourierSum, agreement]
-  exact (periodicInnerExtension (projectionResidual N ⟨f, hf⟩) (characterFunction n)).trans
-    (p120_l36 ⟨f, hf⟩ included)
-
-theorem residualAgainstSum (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
-    PeriodicInner (f - fourierSum N f) (trigSum M c) = 0 := by
-  have hr := subPeriodic hf (partialSumPeriodic N f)
-  rw [extendedInnerHermitian (periodicTrigSum M c) hr,innerTrigSum M c hr]
-  have he : (∑ n ∈ frequencyBand M, c n *
-      PeriodicInner (character n) (f - fourierSum N f)) = 0 := by
-    apply Finset.sum_eq_zero
-    intro n hn
-    rw [extendedInnerHermitian hr (p113_l29 n),extendedResidualAgainstCharacter hf (bandMonotone h hn),map_zero,mul_zero]
-  rw [he,map_zero]
-
-theorem p120_l43 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
-    PeriodicInner (f - fourierSum N f) (fourierSum N f - trigSum M c) = 0 := by
-  rw [innerDifferenceRight (subPeriodic hf (partialSumPeriodic ..))
-    (partialSumPeriodic ..) (periodicTrigSum ..),
-    residualAgainstSum hf h c]
-  exact sub_zero _ |>.trans (residualAgainstSum hf le_rfl _)
-
-abbrev FourierProjectionOrthogonal := @p120_l43
+  exact (periodicInnerExtension (projectionResidual N ⟨f, hf⟩)
+    (periodicDifference (continuousProjection N ⟨f, hf⟩) (trigSumFunction M c))).trans
+      (p120_l43 ⟨f, hf⟩ h c)
 
 theorem p120_l46 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicNorm (f-trigSum M c)^2 = PeriodicNorm (f-fourierSum N f)^2 +
       PeriodicNorm (fourierSum N f-trigSum M c)^2 := by
   have ht := extendedPythagoras (subPeriodic hf (partialSumPeriodic N f))
-    (subPeriodic (partialSumPeriodic N f) (periodicTrigSum M c)) (p120_l43 hf h c)
+    (subPeriodic (partialSumPeriodic N f) (periodicTrigSum M c)) (extendedProjectionOrthogonal hf h c)
   rwa [sub_add_sub_cancel] at ht
 
 abbrev FourierProjectionPythagoras := @p120_l46
