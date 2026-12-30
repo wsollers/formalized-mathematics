@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through the two partial derivative matrices (printed pp. 1–102, PDF 18:1–119:48).
-The next passage begins at PDF 119:49.
+§10.6.4, and §10.7 through continuity of the entries (printed pp. 1–102, PDF 18:1–119:50).
+The next passage begins at PDF 119:51.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through the two partial derivative matrices | 113–119 | 23 | 2 | 4 | 29 |
-| Cumulative | 18–119 | 963 | 26 | 58 | 1047 |
+| §10.7 Through continuity of the entries | 113–119 | 24 | 2 | 4 | 30 |
+| Cumulative | 18–119 | 964 | 26 | 58 | 1048 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1591,6 +1591,10 @@ last extracted equation, so the next passage overlaps at 119:19.
 n rows and respectively m and n columns. The proof reads
 each entry as a derivative along a coordinate line in one
 of the two slices of F.
+
+§10.7 Continuity of the partial derivatives (`p119_l49`)
+can be tested entry by entry. The proof applies §10.2
+Problem 1(a) in both directions between operators and arrays.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

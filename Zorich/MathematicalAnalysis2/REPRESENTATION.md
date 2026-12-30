@@ -4213,3 +4213,13 @@ unit vector. Move along that vector with speed one, apply
 the differential of the slice and project onto coordinate i.
 The chain rule gives the derivative of the scalar component
 at parameter zero and identifies it with entry (i,j).
+
+PDF 119:49–50. Use the operator norm and represent the
+matrix by the finite product of its rows, each itself a
+finite product. Passing from an operator to its entries
+in the standard bases is a linear isomorphism. Both spaces
+have finite dimension, so the isomorphism and its inverse
+are continuous by §10.2 Problem 1(a). The pointwise test
+then follows from the product topology. It applies separately
+to each of the two matrix shapes in the preceding display
+and works also for a domain given the subspace topology.
