@@ -4043,3 +4043,14 @@ product of the inverse norm and ‖F‖ vanishes at the center
 and is continuous there. Restrict its ε/2 neighborhood to
 points (x,0) and choose δ strictly below γ. No division by
 the inverse norm is needed.
+
+PDF 115:33–42, 50–55. Line 50 includes the sphere. Line 52
+prints a strict inequality after the two halves. At y = ε on
+the real line their sum is ε. The triangle inequality gives
+the first comparison. The weak contraction estimate of (10.97)
+and strict estimate at the center of (10.98) give the strict
+middle comparison, even when y = 0. The last comparison
+may therefore be weak. Keep the same γ for every ε and choose
+δ from (10.98). The image of the closed ε-ball lies in the open
+ε-ball as displayed in (10.99), which also gives the closed-ball
+invariance announced on lines 33–42.
