@@ -2346,6 +2346,11 @@ at most ε/4. The real and imaginary Darboux areas on [0,1] each
 differ by at most ε/4 by the area comparison from Chapter 3.
 Adding gives ε/2 < ε.
 
+For Lemma 5.4.4(a), apply the implication on PDF 44 from
+uniform continuity to continuity. Replacing x by x+1 changes
+the second argument from x−t to (x−t)+1. Thus the integrands
+agree everywhere and the two Darboux integrals are equal.
+
 For commutativity substitute a
 reflected argument and move one piece of the interval by a period.
 Convolution with a character extracts the corresponding coefficient.

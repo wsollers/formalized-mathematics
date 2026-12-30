@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.ConvolutionLaws
+import Tao.Analysis2.Chapter05.FiniteFourierInversion
 
 /-! PDF 117. Take the character in the free variable out of the
 integral, leaving the Fourier coefficient. Extend by finite linearity

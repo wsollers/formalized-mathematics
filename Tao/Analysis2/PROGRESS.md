@@ -915,6 +915,8 @@ Theorem 2.3.5 and an integer translation. Its closed estimate
 now supplies the radius in Theorem 5.4.1 directly.
 The hint to Exercise 5.4.2 (PDF 120) now gives a uniform
 estimate for the convolution by comparing both Darboux areas.
+Lemma 5.4.4(a) now uses this estimate and the unit period
+of the second factor to prove closure directly on PDF 116.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.PeriodicConvolution
+import Tao.Analysis2.Chapter05.ContinuousNormLaws
 
 /-! Lemma 5.4.4 and Exercise 5.4.2 (PDF 116–117, 120).
 Reflect the integration variable and translate the part up to zero
