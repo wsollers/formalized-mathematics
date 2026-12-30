@@ -4108,3 +4108,22 @@ center. Its values stay in the original target neighborhood
 for parameters sufficiently close to that center. Property 2′
 then gives equality with the original function near the new
 center. This establishes the extension as stated.
+
+PDF 116:47–117:35. Under hypothesis 3 the restriction of the
+total expansion to the first axis supplies F′ₓ throughout the
+rectangle. The norm of a difference of these restrictions is
+bounded by the norm of the difference of the total derivatives.
+This proves the stated extra condition on F′ₓ at the base point.
+
+Use the translated increments h and k = f(x₀ + h) − f(x₀).
+On the zero graph the increment of F is zero. Applying the
+inverse of F′ᵧ gives k − Lh as the negative image of the total
+remainder, where L is (10.100). Its sign disappears on taking
+norms. The factor η is the ratio of the remainder norm to
+the product norm of (h,k). The maximum norm is at most
+‖h‖ + ‖k‖. By continuity of f, η tends to zero along the
+graph. Write a = ‖L‖ and b = ‖(F′ᵧ)⁻¹‖. The triangle inequality
+gives ‖k‖ ≤ ‖k − Lh‖ + a‖h‖. Eventually bη < 1, so moving the
+error term to the left and dividing by 1 − bη gives the factor
+(a + 1)bη/(1 − bη). Its limit is zero, proving the required
+little-o estimate in Definition 2 of §10.3.
