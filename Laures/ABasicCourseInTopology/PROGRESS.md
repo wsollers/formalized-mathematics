@@ -211,8 +211,8 @@ On printed pp. 203–204 the drafts for the fibration sequence
 (`p210_l08`, `figure_9_6`), check pullback naturality (`p210_l10`) and
 prove exactness at the fiber, total space and base (`p210_l18`,
 `p210_l19`, `figure_9_7`). For the based path fibration (`example_9_5_10`),
-prefix paths also give injectivity at the pointed-set end. These eight
-records await Lean CI.
+prefix paths also give injectivity at the pointed-set end. All eight
+records compiled in [the full build on `73e1be18`](https://github.com/wsollers/formalized-mathematics/actions/runs/52717347490).
 
 The other 34 open items besides Exercise 160 include continuity of inverse
 families, Klein bundle nontriviality, the frame projection and universal-cover functor,

@@ -37,8 +37,12 @@ private lemma separateBranches (u : ↥(univ : Set ℝ)) (v : Ioi (0 : ℝ)) :
 
 private lemma joinsMark {X : Type*} [TopologicalSpace X] {x : X} {n : ℕ}
     (loop : ↥(GenLoop (Fin (n+1)) X x)) (z : Box (n+1)) : Joined x (loop.val z) := by
-  have path : Joined (loop.val 0) (loop.val z) :=
-    ⟨(PathConnectedSpace.joined 0 z).somePath.map loop.val.continuous⟩
+  let segment : Path (0 : Box (n+1)) z := {
+    toFun := fun t i => t * z i
+    continuous_toFun := continuous_pi fun i => continuous_id.mul continuous_const
+    source' := funext fun i => zero_mul (z i)
+    target' := funext fun i => one_mul (z i) }
+  have path : Joined (loop.val 0) (loop.val z) := ⟨segment.map loop.val.continuous⟩
   rw [loop.property 0 ⟨0,.inl rfl⟩] at path
   exact path
 
