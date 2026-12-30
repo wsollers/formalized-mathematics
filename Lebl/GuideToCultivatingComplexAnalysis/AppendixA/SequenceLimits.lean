@@ -1,6 +1,7 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.BoundedSets
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ClosureBoundary
+import Mathlib.Data.EReal.Basic
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -460,5 +461,32 @@ theorem p247_l30 {s : Set X} :
     obtain ⟨M, tail⟩ := LimitByTails.mp converges r positive
     exact ⟨u M, Metric.mem_ball.mpr (tail M le_rfl), member M⟩
 abbrev DensityBySequences := @p247_l30 -- 247:30-31
+
+/-- The coordinate used for a finite point in Exercise A.3.8. -/
+def compressReal (x : ℝ) : ℝ := x / (1 + |x|)
+
+/-- Place the two infinite endpoints at −1 and 1. -/
+def extendedCoordinate : EReal → ℝ :=
+  EReal.rec (motive := fun _ => ℝ) (-1) compressReal 1
+
+/-- Taking absolute differences also specifies the reversed
+pairs and distance zero at each endpoint, left implicit on p. 247. -/
+def extendedDistance (x y : EReal) : ℝ :=
+  |extendedCoordinate x - extendedCoordinate y|
+
+/-- Check the four distance formulas in the opening lines of
+Exercise A.3.8, including the sign at the lower endpoint. -/
+theorem p247_l33 (x y : ℝ) :
+    extendedDistance x y = |compressReal x - compressReal y| ∧
+    extendedDistance ⊤ x = |1 - compressReal x| ∧
+    extendedDistance ⊥ x = |1 + compressReal x| ∧
+    extendedDistance ⊤ ⊥ = 2 := by
+  refine ⟨rfl, rfl, ?_, ?_⟩
+  · change |(-1 : ℝ) - compressReal x| = |1 + compressReal x|
+    have sign : -1 - compressReal x = -(1 + compressReal x) := by ring
+    rw [sign, abs_neg]
+  · change |(1 : ℝ) - (-1)| = 2
+    norm_num
+abbrev ExtendedLineDistanceCases := @p247_l33 -- 247:33-60
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
