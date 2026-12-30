@@ -4259,3 +4259,20 @@ coordinates of x. On the printed page, clause 3′ lists all
 m+n coordinates instead. The dimension obstruction is explicit
 for n positive. The corrected theorem gives both continuity
 of f at x₀ and continuity of (x,y) ↦ f(x) at the printed pair.
+
+PDF 120:45–48. Keep the function from (10.104) and its
+graph on the given neighborhoods. As in the proposition on
+printed page 101, the conclusion holds on a sufficiently
+small neighborhood within the original domain.
+
+For k = 0 the continuity of F throughout the open set and
+the coordinate contraction estimate suffice. Compare the
+fixed points at t and x. Half the distance between f(t) and
+f(x) is bounded by the norm of C F(t,f(x)), where C is the
+fixed inverse at the base point. This norm tends to zero.
+For positive k the total derivative exists and is continuous.
+Restrict it to the second axis. Uniqueness of the scalar
+derivatives identifies its matrix at the base point with J,
+hence the determinant test supplies invertibility. Inscribe
+an open rectangle in the domain, restrict the graph using
+continuity at x₀ and apply the general proposition.
