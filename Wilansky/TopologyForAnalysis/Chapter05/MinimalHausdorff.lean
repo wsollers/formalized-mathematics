@@ -77,7 +77,7 @@ private theorem openArm (b : Bool) : IsOpen (arm b) := by
 
 private theorem clopenLeaf (n : ℕ) (b : Bool) (i : ℕ) :
     IsClopen ({leaf n b i} : Set TwoEnds) := by
-  refine ⟨isOpen_compl_iff.mp ⟨?_,?_⟩,⟨fun _ eq => by cases eq,fun _ eq => by cases eq⟩⟩
+  refine ⟨isOpen_compl_iff.mp ⟨?_,?_⟩,⟨fun _ eq => (by cases eq),fun _ eq => (by cases eq)⟩⟩
   · intro c _
     filter_upwards [eventually_gt_atTop n] with m later
     exact fun j eq => later.ne' (leaf.inj eq).1
@@ -115,25 +115,26 @@ private theorem hausdorff : T2Space TwoEnds := by
   case joint.joint n m =>
     have h := (same _ (clopenRow n)).mp (mem_iUnion.mpr ⟨false,Or.inl rfl⟩)
     obtain ⟨_,eq | ⟨_,eq⟩⟩ := mem_iUnion.mp h
-    · exact different (Eq.symm eq)
+    · exact (different (Eq.symm eq)).elim
     cases eq
-  case cap.leaf _ n b i => exact different ((same _ (clopenLeaf n b i)).mpr rfl)
-  case joint.leaf _ n b i => exact different ((same _ (clopenLeaf n b i)).mpr rfl)
-  case leaf.cap n b i _ => exact different (Eq.symm ((same _ (clopenLeaf n b i)).mp rfl))
-  case leaf.joint n b i _ => exact different (Eq.symm ((same _ (clopenLeaf n b i)).mp rfl))
-  case leaf.leaf n b i _ _ _ => exact different (Eq.symm ((same _ (clopenLeaf n b i)).mp rfl))
+  case cap.leaf _ n b i => exact (different ((same _ (clopenLeaf n b i)).mpr rfl)).elim
+  case joint.leaf _ n b i => exact (different ((same _ (clopenLeaf n b i)).mpr rfl)).elim
+  case leaf.cap n b i _ => exact (different (Eq.symm ((same _ (clopenLeaf n b i)).mp rfl))).elim
+  case leaf.joint n b i _ => exact (different (Eq.symm ((same _ (clopenLeaf n b i)).mp rfl))).elim
+  case leaf.leaf n b i _ _ _ => exact (different (Eq.symm ((same _ (clopenLeaf n b i)).mp rfl))).elim
 
 private theorem noncompact : ¬ CompactSpace TwoEnds := by
   intro compact
   let U (n : ℕ) : Set TwoEnds := {p | ∀ m, p = joint m → m = n}
   have opened (n) : IsOpen (U n) :=
-    ⟨fun _ _ => .of_forall fun _ _ _ eq => by cases eq,
-     fun _ _ _ => .of_forall fun _ _ eq => by cases eq⟩
+    ⟨fun _ _ => .of_forall fun _ _ _ eq => (by cases eq),
+     fun _ _ _ => .of_forall fun _ _ eq => (by cases eq)⟩
   have cover : univ ⊆ ⋃ n, U n := by
-    rintro (b | m | n b i) _
-    · exact mem_iUnion.mpr ⟨0,fun _ eq => by cases eq⟩
-    · exact mem_iUnion.mpr ⟨m,fun _ eq => (joint.inj eq).symm⟩
-    · exact mem_iUnion.mpr ⟨0,fun _ eq => by cases eq⟩
+    intro p _
+    cases p with
+    | cap _ => exact mem_iUnion.mpr ⟨0,fun _ eq => by cases eq⟩
+    | joint m => exact mem_iUnion.mpr ⟨m,fun _ eq => (joint.inj eq).symm⟩
+    | leaf _ _ _ => exact mem_iUnion.mpr ⟨0,fun _ eq => by cases eq⟩
   obtain ⟨J,finite⟩ := p100_l50.mp compact U opened cover
   obtain ⟨n,missing⟩ := J.finite_toSet.exists_notMem
   obtain ⟨m,chosen,hit⟩ := mem_iUnion₂.mp (finite (mem_univ (joint n)))
@@ -162,9 +163,11 @@ private theorem minimal : MinimalHausdorff space := by
   choose V good around ends late using avoid
   obtain ⟨N,beyond⟩ := eventually_atTop.mp (eventually_all.mpr late)
   let K := ⋃ n ∈ Iio N, row n
-  have compact : IsCompact K := (finite_Iio N).isCompact_biUnion fun n _ => compactRow n
   have closed : @IsClosed TwoEnds t (K ∩ Uᶜ) := by
-    have small := (compact.inter_right opened.isClosed_compl).image (continuous_id_of_le weaker)
+    letI : TopologicalSpace TwoEnds := space
+    have compact : IsCompact K := (finite_Iio N).isCompact_biUnion fun n _ => compactRow n
+    have small := @IsCompact.image TwoEnds TwoEnds space t (K ∩ Uᶜ) id
+      (compact.inter_right opened.isClosed_compl) (continuous_id_of_le weaker)
     rw [image_id] at small
     exact @IsCompact.isClosed _ t separated _ small
   letI := t

@@ -4,6 +4,7 @@ import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Chapter10.ClosedUnions
 import Wilansky.TopologyForAnalysis.Chapter14.FineCompleteness
 import Mathlib.Topology.Compactness.LocallyFinite
+import Mathlib.Topology.ContinuousMap.Compact
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
@@ -432,6 +433,31 @@ theorem p371_l58_counterexample :
     fun para => Chapter04.problem_4_1_8_c_corrected false para.1⟩
 abbrev PerfectPreimagesMayFailRegularity := p371_l58_counterexample
 
+-- Each chart needs only finitely many members of the original cover.
+-- Group the pieces by those original indices after refining downstairs.
+private theorem refineAlong [ParacompactSpace Y] {f : X → Y} (cont : Continuous f)
+    (U : ι → Set X) (opened : ∀ i, IsOpen (U i)) (W : Y → Set Y)
+    (openW : ∀ y, IsOpen (W y)) (full : ⋃ y, W y = univ) (indices : Y → Finset ι)
+    (localCover : ∀ y, f ⁻¹' W y ⊆ ⋃ i ∈ indices y, U i) :
+    ∃ R : ι → Set X, (∀ i, IsOpen (R i)) ∧ (⋃ i, R i) = univ ∧
+      LocallyFinite R ∧ ∀ i, R i ⊆ U i := by
+  obtain ⟨V,openV,coversV,finite,small⟩ := precise_refinement W openW full
+  let R := fun i => U i ∩ f ⁻¹' (⋃ y ∈ {y | i ∈ indices y}, V y)
+  refine ⟨R,fun i => (opened i).inter
+    ((isOpen_biUnion fun y _ => openV y).preimage cont),
+    iUnion_eq_univ_iff.mpr ?_,?_,fun _ => inter_subset_left⟩
+  · intro x
+    obtain ⟨y,hit⟩ := iUnion_eq_univ_iff.mp coversV (f x)
+    obtain ⟨i,chosen,belongs⟩ := mem_iUnion₂.mp (localCover y (show x ∈ f ⁻¹' W y from small y hit))
+    exact ⟨i,belongs,mem_iUnion₂.mpr ⟨y,chosen,hit⟩⟩
+  · intro x
+    obtain ⟨N,around,few⟩ := finite (f x)
+    refine ⟨_,cont.continuousAt (x := x) around,
+      (few.biUnion fun y _ => (indices y).finite_toSet).subset ?_⟩
+    rintro i ⟨z,⟨_,member⟩,near⟩
+    obtain ⟨y,chosen,hit⟩ := mem_iUnion₂.mp member
+    exact mem_iUnion₂.mpr ⟨y,⟨f z,hit,near⟩,chosen⟩
+
 theorem p371_l58_corrected [RegularSpace X] {f : X → Y} (proper : IsProperMap f)
     (para : RegularParacompact Y) : RegularParacompact X := by
   classical
@@ -448,24 +474,70 @@ theorem p371_l58_corrected [RegularSpace X] {f : X → Y} (proper : IsProperMap 
     refine iUnion_eq_univ_iff.mpr fun y => ⟨y,?_⟩
     rintro ⟨x,missing,same⟩
     exact missing (inside y same)
-  obtain ⟨V,openV,coversV,finite,small⟩ := precise_refinement W openW full
-  let R := fun i => U i ∩ f ⁻¹' (⋃ y ∈ {y | i ∈ indices y}, V y)
-  refine ⟨α,R,fun i => (opened i).inter
-    ((isOpen_biUnion fun y _ => openV y).preimage proper.continuous),
-    iUnion_eq_univ_iff.mpr ?_,?_,fun i => ⟨i,inter_subset_left⟩⟩
-  · intro x
-    obtain ⟨y,hit⟩ := iUnion_eq_univ_iff.mp coversV (f x)
-    have member : x ∈ ⋃ i ∈ indices y, U i :=
-      Classical.byContradiction fun h => small y hit ⟨x,h,rfl⟩
-    obtain ⟨i,chosen,belongs⟩ := mem_iUnion₂.mp member
-    exact ⟨i,belongs,mem_iUnion₂.mpr ⟨y,chosen,hit⟩⟩
-  · intro x
-    obtain ⟨N,around,few⟩ := finite (f x)
-    refine ⟨_,proper.continuous.continuousAt (x := x) around,
-      (few.biUnion fun y _ => (indices y).finite_toSet).subset ?_⟩
-    rintro i ⟨z,⟨_,member⟩,near⟩
-    obtain ⟨y,chosen,hit⟩ := mem_iUnion₂.mp member
-    exact mem_iUnion₂.mpr ⟨y,⟨f z,hit,near⟩,chosen⟩
+  obtain ⟨R,openR,cover,finite,small⟩ := refineAlong proper.continuous U opened W openW full
+    indices (fun _ x hit => Classical.byContradiction fun h => hit ⟨x,h,rfl⟩)
+  exact ⟨α,R,openR,cover,finite,fun i => ⟨i,small i⟩⟩
 abbrev RegularPerfectPreimagesParacompact := @p371_l58_corrected
+
+theorem p371_l18 [CompactSpace Y] [T2Space Y] {e : X → Y}
+    (embedding : IsEmbedding e) (_dense : DenseRange e) [T4Space (X × Y)] :
+    RegularParacompact X := by
+  classical
+  refine ⟨embedding.isInducing.regularSpace,⟨?_⟩⟩
+  intro α U opened covers
+  choose V openV trace using fun i => embedding.isInducing.isOpen_iff.mp (opened i)
+  let missing := (⋃ i, V i)ᶜ
+  let graph := {p : X × Y | e p.1 = p.2}
+  have closed : IsClosed graph := isClosed_eq (embedding.continuous.comp continuous_fst) continuous_snd
+  have outside : IsClosed (Prod.snd ⁻¹' missing : Set (X × Y)) :=
+    (isOpen_iUnion openV).isClosed_compl.preimage continuous_snd
+  have apart : Disjoint (Prod.snd ⁻¹' missing) graph := by
+    apply disjoint_left.mpr
+    rintro ⟨x,y⟩ miss (same : e x = y)
+    obtain ⟨i,hit⟩ := iUnion_eq_univ_iff.mp covers x
+    rw [← trace i] at hit
+    subst y
+    exact miss (mem_iUnion.mpr ⟨i,hit⟩)
+  obtain ⟨f,zero,one,_⟩ := Chapter04.theorem_4_2_11 outside closed apart
+  -- A uniform ball of radius 1/2 around a section sees only graph
+  -- points lying in that section's compact upper half-level set.
+  let M := range f.curry
+  let g : X → M := fun x => ⟨f.curry x,mem_range_self x⟩
+  have cont : Continuous g := f.curry.continuous.subtype_mk _
+  let K := fun v : M => {y : Y | (1 : ℝ)/2 ≤ v.val y}
+  have compact (v : M) : IsCompact (K v) :=
+    (isClosed_le continuous_const v.val.continuous).isCompact
+  have inside (v : M) : K v ⊆ ⋃ i, V i := by
+    rintro y h
+    by_contra miss
+    obtain ⟨x,eq⟩ := v.property
+    change (1 : ℝ)/2 ≤ v.val y at h
+    have vanishes : f (x,y) = 0 := zero (show (x,y) ∈ Prod.snd ⁻¹' missing from miss)
+    rw [← eq,ContinuousMap.curry_apply,vanishes] at h
+    norm_num at h
+  choose indices coverK using fun v => (compact v).elim_finite_subcover V openV (inside v)
+  let W := fun v : M => ball v (1/2)
+  have full : ⋃ v, W v = univ := iUnion_eq_univ_iff.mpr fun v =>
+    ⟨v,mem_ball_self (by norm_num : (0 : ℝ) < 1/2)⟩
+  have localCover (v : M) : g ⁻¹' W v ⊆ ⋃ i ∈ indices v, U i := by
+    intro x hit
+    have close : dist (f.curry x) v.val < 1/2 := mem_ball.mp (show g x ∈ ball v (1/2) from hit)
+    have estimate := (ContinuousMap.dist_apply_le_dist (e x)).trans_lt close
+    have unit : f (x,e x) = 1 := one (show (x,e x) ∈ graph from rfl)
+    rw [ContinuousMap.curry_apply,unit,Real.dist_eq,abs_lt] at estimate
+    have member : e x ∈ K v := by
+      change (1 : ℝ)/2 ≤ v.val (e x)
+      linarith [estimate.2]
+    obtain ⟨i,chosen,belongs⟩ := mem_iUnion₂.mp (coverK v member)
+    exact mem_iUnion₂.mpr ⟨i,chosen,by rw [← trace i]; exact belongs⟩
+  haveI : ParacompactSpace M := Chapter14.p338_l24.2
+  obtain ⟨R,openR,cover,finite,small⟩ :=
+    refineAlong cont U opened W (fun _ => isOpen_ball) full indices localCover
+  exact ⟨α,R,openR,cover,finite,fun i => ⟨i,small i⟩⟩
+abbrev NormalProductWithCompactificationGivesParacompactness := @p371_l18
+
+theorem normalBetaProduct [T35Space X] [T4Space (X × Chapter08.Beta X)] :
+    RegularParacompact X :=
+  p371_l18 (e := Chapter08.eta (X := X)) Chapter08.etaEmbedding Chapter08.etaDense
 
 end Wilansky.TopologyForAnalysis.Appendix

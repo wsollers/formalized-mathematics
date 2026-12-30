@@ -8,8 +8,9 @@ The [full Lean build of `dbdf2d5c`](https://github.com/wsollers/formalized-mathe
 passed, including the Wilansky root. References below to uncompiled
 drafts describe the original source pass, not the status of that revision.
 The ten supplied proofs for §5.4, Tables 3, 16, 19, 24, 31 and 42 and
-Note 41 and the six product results for §7.4 and Table 24 are included
-in the implementation counts but await confirmation by the full Lean build.
+Note 41, the six product results for §7.4 and Table 24, and the six
+separation and cover results for Tables 18, 23 and 38 are included in
+the implementation counts but await confirmation by the full Lean build.
 
 | Scope | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|
@@ -92,12 +93,12 @@ in the implementation counts but await confirmation by the full Lean build.
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
 | Tables 1–11, PDF 353–361 | 158 | 5 | 30 | 193 |
-| Tables 12–21, PDF 362–369 | 137 | 9 | 23 | 169 |
-| Tables 22–30, PDF 370–378 | 129 | 12 | 23 | 164 |
-| Tables 31–42, PDF 379–385 | 129 | 13 | 15 | 157 |
+| Tables 12–21, PDF 362–369 | 139 | 9 | 21 | 169 |
+| Tables 22–30, PDF 370–378 | 131 | 12 | 21 | 164 |
+| Tables 31–42, PDF 379–385 | 131 | 13 | 13 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 601 | 40 | 99 | 740 |
-| Cumulative | 4868 | 427 | 231 | 5526 |
+| Appendix, PDF 349–388, printed 329–368 | 607 | 40 | 93 | 740 |
+| Cumulative | 4874 | 427 | 225 | 5526 |
 
 ## Chapter 1
 
@@ -571,7 +572,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 73 modules. The introduction, rotated
+The Appendix has 74 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -584,6 +585,21 @@ that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
 plus 27 separate refutations and 19 corrections, give 740 records.
 Introductory illustrations reuse the corresponding entries.
+
+The supplied [ordinal extension](Appendix/SeparableOrdinalExtension.lean)
+is a separable normal Hausdorff space that is neither Lindelöf nor
+paracompact (Tables 18 and 23, `p366_l89`, `p371_l74`). Its countable
+dense subspace also settles the closure question (`p366_l24`). In
+[Note 16](Appendix/MetricCovers.lean), a continuous separator on the
+product gives a locally finite refinement on the dense factor
+(`p371_l18`), in particular for its Stone–Čech compactification.
+
+The two supplied Table 38 arguments use different separation tests.
+A [closed projection](Appendix/CompactFactors.lean) makes fibre
+separations persist over a neighborhood (`p383_l24`). In a
+[subspace of βℕ](Appendix/Separability.lean), a closed discrete set
+of continuum size prevents normality even though every subspace is
+extremally disconnected (`p383_l64`).
 
 The supplied [Table 24 product examples](Appendix/ProductFailures.lean)
 use the §7.4 construction at thresholds two, three and ℵ₀ (`p372_l73`,
@@ -961,7 +977,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,526 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 231 open records, 132 from the chapters and 99 from the Appendix.
+all 225 open records, 132 from the chapters and 93 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

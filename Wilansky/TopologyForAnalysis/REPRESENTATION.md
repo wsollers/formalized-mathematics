@@ -827,6 +827,20 @@ aliases do not count as extra source items.
   stars give a neighborhood base at every point; the covers need not
   be nested. Local separability needs just one separable neighborhood
   at each point.
+- In Tables 18 and 23 (`p366_l89`, `p366_l24`, `p371_l74`) the closed
+  copy of `W` is coded by clopen initial segments in a power of `ℕ`.
+  Each point of a dense sequence in that power gets infinitely many
+  isolated tags. Only the ordinal copy lies over the point at infinity;
+  the endpoint of `W₊` is not part of the example.
+- Note 16 (`p371_l18`) uses the graph of the dense embedding. The
+  separator vanishes over points missed by the ambient opens and is one
+  on the graph. A ball of radius one half in the range of its sections
+  therefore needs just a finite cover of the centre's compact half-level
+  set. The proof does not require density beyond the stated setting.
+- In Table 38 (`p383_l24`) first countability is needed only on the
+  second factor. A lifted sequence in the first need only cluster, not
+  converge along a subsequence. For `p383_l64`, one point is selected
+  from each disjoint branch trace, not the whole Stone–Čech remainder.
 - In Tables 18 and 23 (PDF 366:64, 371:55) the tests sending a basic
   open set into a basic open set need not be compact-open neighborhoods.
   They generate a finer second countable topology. The identity onto

@@ -445,6 +445,7 @@ import Wilansky.TopologyForAnalysis.Appendix.RealcompactOrdinals
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactSets
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
 import Wilansky.TopologyForAnalysis.Appendix.Separability
+import Wilansky.TopologyForAnalysis.Appendix.SeparableOrdinalExtension
 import Wilansky.TopologyForAnalysis.Appendix.Separation
 import Wilansky.TopologyForAnalysis.Appendix.SeparationTests
 import Wilansky.TopologyForAnalysis.Appendix.SequencesAndClosure

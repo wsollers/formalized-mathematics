@@ -1,6 +1,7 @@
 import Wilansky.TopologyForAnalysis.Appendix.CountableCovers
 import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.SimpleExtensions
+import Wilansky.TopologyForAnalysis.Chapter05.TangentDisks
 import Wilansky.TopologyForAnalysis.Chapter09.Pseudocomplete
 import Wilansky.TopologyForAnalysis.Chapter12.VectorSpaces
 import Wilansky.TopologyForAnalysis.Chapter13.CompactMetrization
@@ -59,6 +60,95 @@ theorem p379_l115 : ¬ SeparableSpace naturalBoundary := by
   rw [mk_set_nat] at bound
   exact aleph0_lt_continuum.not_ge bound
 abbrev NaturalStoneCechRemainderNotSeparable := p379_l115
+
+-- In a subspace a common adherent point of disjoint opens belongs to
+-- neither. Near that point both opens therefore consist of isolated points.
+private theorem hereditaryOpenClosures {X : Type*} [TopologicalSpace X]
+    [ExtremallyDisconnected X] {D : Set X} (discrete : IsDiscrete D)
+    (isolated : ∀ x, x ∉ D → IsOpen ({x} : Set X)) (S : Set X) :
+    ExtremallyDisconnected S := by
+  apply theorem_14_1_1.mpr
+  intro U V left right apart
+  apply disjoint_left.mpr
+  intro x first second
+  have notU : x ∉ U := fun hit => disjoint_left.mp (apart.closure_right left) hit second
+  have notV : x ∉ V := fun hit => disjoint_left.mp (apart.closure_left right) first hit
+  have member : x.val ∈ D := by
+    by_contra outside
+    obtain ⟨y,same,hit⟩ := mem_closure_iff.mp first _
+      ((isolated _ outside).preimage continuous_subtype_val) rfl
+    exact notU ((Subtype.ext same : y = x) ▸ hit)
+  obtain ⟨N,opened,only⟩ := isDiscrete_iff_forall_mem_exists_isOpen.mp discrete x.val member
+  have near : x.val ∈ N := (show x.val ∈ N ∩ D by rw [only]; exact rfl).1
+  let trace := fun A : Set S => N ∩ (Subtype.val '' A)
+  have openTrace {A : Set S} (miss : x ∉ A) : IsOpen (trace A) := by
+    apply isOpen_iff_mem_nhds.mpr
+    rintro _ ⟨inside,y,hit,rfl⟩
+    have outside : y.val ∉ D := fun h => miss ((Subtype.ext
+      (show y.val ∈ ({x.val} : Set X) by rw [← only]; exact ⟨inside,h⟩) : y = x) ▸ hit)
+    exact Filter.mem_of_superset ((isolated _ outside).mem_nhds rfl)
+      (singleton_subset_iff.mpr ⟨inside,mem_image_of_mem _ hit⟩)
+  have adheres {A : Set S} (h : x ∈ closure A) : x.val ∈ closure (trace A) := by
+    apply mem_closure_iff.mpr
+    intro G openG inG
+    obtain ⟨y,⟨g,n⟩,hit⟩ := mem_closure_iff.mp h _
+      ((openG.inter opened).preimage continuous_subtype_val) ⟨inG,near⟩
+    exact ⟨y.val,g,n,mem_image_of_mem _ hit⟩
+  have separate : Disjoint (trace U) (trace V) :=
+    (disjoint_image_of_injective Subtype.val_injective apart).mono inter_subset_right inter_subset_right
+  exact disjoint_left.mp (theorem_14_1_1.mp (inferInstanceAs (ExtremallyDisconnected X))
+    _ _ (openTrace notU) (openTrace notV) separate) (adheres first) (adheres second)
+
+theorem p383_l64 : ∃ S : Set (Beta ℕ), T35Space S ∧
+    (∀ A : Set S, ExtremallyDisconnected A) ∧ ¬ T4Space S := by
+  obtain ⟨branches,many,finite,_⟩ := separatedBranches
+  have patches (a : Set ℕ) : ∃ z : naturalBoundary, z ∈ tracePatch (branches a) :=
+    nonemptyTracePatch (many a)
+  choose z hit using patches
+  have unique : Function.Injective z := by
+    intro a b same
+    by_contra different
+    exact disjoint_left.mp (thinTrace (finite different)) (hit a) (same.symm ▸ hit b)
+  let S := range (eta (X := ℕ)) ∪ range (fun a => (z a).val)
+  let D := (Subtype.val : S → Beta ℕ) ⁻¹' naturalBoundary
+  have closed : IsClosed D := problem_14_1_203_b.2.1.preimage continuous_subtype_val
+  let mark (a : Set ℕ) : S := ⟨(z a).val,Or.inr (mem_range_self a)⟩
+  have listed (x : S) (hx : x ∈ D) : ∃ a, mark a = x := by
+    obtain ⟨a,same⟩ := x.property.resolve_left hx
+    exact ⟨a,Subtype.ext same⟩
+  have discrete : IsDiscrete D := by
+    apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
+    intro x hx
+    obtain ⟨a,rfl⟩ := listed x hx
+    obtain ⟨U,opened,eq⟩ := IsEmbedding.subtypeVal.isInducing.isOpen_iff.mp
+      (openTracePatch (branches a))
+    have inside : (z a).val ∈ U := (show z a ∈ Subtype.val ⁻¹' U by rw [eq]; exact hit a)
+    refine ⟨_,opened.preimage (continuous_subtype_val (p := fun x => x ∈ S)),
+      Subset.antisymm ?_ (singleton_subset_iff.mpr ⟨inside,hx⟩)⟩
+    rintro y ⟨member,hy⟩
+    obtain ⟨b,rfl⟩ := listed y hy
+    have other : z b ∈ tracePatch (branches a) := by rw [← eq]; exact member
+    have same : b = a := Classical.byContradiction fun different =>
+      disjoint_left.mp (thinTrace (finite different)) (hit b) other
+    exact congrArg mark same
+  have isolated (x : S) (outside : x ∉ D) : IsOpen ({x} : Set S) := by
+    obtain ⟨n,same⟩ := not_not.mp (show ¬ x.val ∉ range eta from outside)
+    have eq : (Subtype.val : S → Beta ℕ) ⁻¹' {eta n} = {x} := by
+      rw [same]
+      ext y
+      exact Subtype.ext_iff.symm
+    rw [← eq]
+    exact (problem_8_3_107 n).preimage continuous_subtype_val
+  have originals : range eta ⊆ S := subset_union_left
+  haveI := problem_14_1_4 originals
+  refine ⟨S,inferInstance,hereditaryOpenClosures discrete isolated,fun normal => ?_⟩
+  haveI : SeparableSpace S := SeparableSpace.of_denseRange _ (liftDense originals etaDense)
+  let embed (a : Set ℕ) : D := ⟨mark a,(z a).property⟩
+  have inj : Function.Injective embed := fun _ _ same =>
+    unique (Subtype.ext (congrArg (fun w : D => w.val.val) same))
+  exact (Chapter05.example_5_3_3_bound closed discrete).not_ge
+    (mk_set_nat.symm.trans_le (mk_le_of_injective inj))
+abbrev HereditaryOpenClosuresNeedNotGiveNormality := p383_l64
 
 theorem p379_l64 : CompactSpace (Beta ℕ) ∧ T2Space (Beta ℕ) ∧ SeparableSpace (Beta ℕ) ∧
     IsClosed naturalBoundary ∧ ¬ SeparableSpace naturalBoundary :=

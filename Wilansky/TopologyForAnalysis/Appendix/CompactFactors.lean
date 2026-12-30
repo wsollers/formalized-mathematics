@@ -1,6 +1,7 @@
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Chapter06.Products
+import Wilansky.TopologyForAnalysis.Chapter07.Countable
 import Wilansky.TopologyForAnalysis.Chapter08.BetaSubsets
 import Wilansky.TopologyForAnalysis.Chapter08.NaturalRemainder
 import Wilansky.TopologyForAnalysis.Chapter14.OpenClosures
@@ -87,6 +88,74 @@ theorem p383_l20 [T2Space X] [CompactSpace Y] [T2Space Y]
   obtain ⟨regular, refinements⟩ := p371_l37 (Y := Y) paracompact
   infer_instance
 abbrev HausdorffParacompactTimesCompactHausdorffNormal := @p383_l20
+
+private theorem closedSecondProjection [CountablyCompactSpace X] [FirstCountableTopology Y] :
+    IsClosedMap (Prod.snd : X × Y → Y) := by
+  intro A closed
+  apply isSeqClosed_iff_isClosed.mp
+  intro u y inside converges
+  have lift (n : ℕ) : ∃ x, (x,u n) ∈ A := by
+    obtain ⟨⟨x,z⟩,hit,eq⟩ := inside n
+    change z = u n at eq
+    subst z
+    exact ⟨x,hit⟩
+  choose v member using lift
+  obtain ⟨x,cluster⟩ := Chapter07.theorem_7_1_2_ii.mp (inferInstance : CountablyCompactSpace X) v
+  have joint : MapClusterPt (x,y) atTop (fun n => (v n,u n)) := by
+    apply mapClusterPt_iff_frequently.mpr
+    intro N near
+    obtain ⟨U,first,V,second,small⟩ := mem_nhds_prod_iff.mp near
+    exact ((mapClusterPt_iff_frequently.mp cluster U first).and_eventually
+      (converges.eventually (eventually_mem_set.mpr second))).mono fun _ both => small both
+  exact ⟨(x,y),closed.mem_of_mapClusterPt joint (.of_forall member),rfl⟩
+
+theorem p383_l24 [CountablyCompactSpace X] [T4Space X] [FirstCountableTopology Y]
+    [T2Space Y] (para : RegularParacompact Y) : T4Space (X × Y) := by
+  obtain ⟨regular,refinements⟩ := para
+  refine @T4Space.mk _ _ inferInstance ⟨?_⟩
+  intro A B left right apart
+  -- A closed projection lets the two separating opens for a fibre
+  -- continue to work on all fibres in a neighborhood of its index.
+  have tube (F : Set (X × Y)) (closed : IsClosed F) (y : Y) (U : Set X)
+      (opened : IsOpen U) (contains : ∀ x, (x,y) ∈ F → x ∈ U) :
+      ∀ᶠ z in 𝓝 y, ∀ x, (x,z) ∈ F → x ∈ U := by
+    have bad := closedSecondProjection _ (closed.inter (opened.isClosed_compl.preimage continuous_fst))
+    have miss : y ∉ Prod.snd '' (F ∩ Prod.fst ⁻¹' Uᶜ) := by
+      rintro ⟨⟨x,z⟩,⟨hit,outside⟩,eq⟩
+      change z = y at eq
+      subst z
+      exact outside (contains x hit)
+    filter_upwards [bad.isOpen_compl.mem_nhds miss] with z good
+    exact fun x hit => Classical.byContradiction fun outside => good ⟨(x,z),⟨hit,outside⟩,rfl⟩
+  have boxes (y : Y) : ∃ U : Set X, IsOpen U ∧ ∃ W ∈ 𝓝 y, IsClosed W ∧
+      ∀ z ∈ W, (∀ x, (x,z) ∈ A → x ∈ U) ∧ (∀ x, (x,z) ∈ B → x ∉ closure U) := by
+    let f := fun x : X => (x,y)
+    have cont : Continuous f := continuous_id.prodMk continuous_const
+    obtain ⟨U,V,openU,openV,inU,inV,away⟩ :=
+      normal_separation (left.preimage cont) (right.preimage cont) (apart.preimage f)
+    obtain ⟨W,near,sealed,inside⟩ := exists_mem_nhds_isClosed_subset
+      ((tube A left y U openU (fun _ h => inU h)).and
+       (tube B right y V openV (fun _ h => inV h)))
+    refine ⟨U,openU,W,near,sealed,fun z hit => ⟨(inside hit).1,fun x h member => ?_⟩⟩
+    exact disjoint_left.mp (away.closure_left openV) member ((inside hit).2 x h)
+  choose U opened W near sealed controls using boxes
+  obtain ⟨V,openV,full,finite,smaller⟩ := precise_refinement (fun y => interior (W y))
+    (fun _ => isOpen_interior) (iUnion_eq_univ_iff.mpr fun y =>
+      ⟨y,mem_interior_iff_mem_nhds.mpr (near y)⟩)
+  let G := ⋃ y, U y ×ˢ V y
+  refine ⟨G,(closure G)ᶜ,isOpen_iUnion (fun y => (opened y).prod (openV y)),
+    isClosed_closure.isOpen_compl,?_,?_,disjoint_left.mpr fun _ h miss => miss (subset_closure h)⟩
+  · rintro ⟨x,z⟩ h
+    obtain ⟨y,hit⟩ := iUnion_eq_univ_iff.mp full z
+    exact mem_iUnion.mpr ⟨y,(controls y z (interior_subset (smaller y hit))).1 x h,hit⟩
+  rintro ⟨x,z⟩ h member
+  change (x,z) ∈ closure (⋃ y, U y ×ˢ V y) at member
+  rw [(finite.prod_left U).closure_iUnion] at member
+  obtain ⟨y,hit⟩ := mem_iUnion.mp member
+  rw [closure_prod_eq] at hit
+  exact (controls y z (closure_minimal ((smaller y).trans interior_subset)
+    (sealed y) hit.2)).2 x h hit.1
+abbrev CountablyCompactNormalTimesFirstCountableParacompactNormal := @p383_l24
 
 theorem p383_l18 {M : Type*} [MetricSpace M] [CompactSpace Y] [T2Space Y] :
     T4Space (M × Y) := p383_l20 p338_l24
