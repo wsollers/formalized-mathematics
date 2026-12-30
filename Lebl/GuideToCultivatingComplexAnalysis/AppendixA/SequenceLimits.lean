@@ -618,4 +618,75 @@ theorem exercise_A_3_9 {u : ℕ → X} {p : X} :
     exact (outside (further M)).not_gt (close M le_rfl)
 abbrev AllSubsequencesHaveFurtherLimits := @exercise_A_3_9 -- 247:66-68
 
+theorem p248_l25 {n : ℕ} (x y : RealCoordinates n) (k : Fin n) :
+    |x k - y k| ≤ dist x y := by
+  rw [(EuclideanDistanceFormula n).2, ← Real.sqrt_sq_eq_abs]
+  exact Real.sqrt_le_sqrt (Finset.single_le_sum
+    (f := fun i => (x i - y i)^2) (fun i _ => sq_nonneg _) (Finset.mem_univ k))
+abbrev CoordinateDistanceBound := @p248_l25 -- 248:25-43
+
+theorem p248_l46 {n : ℕ} [NeZero n] (x y : RealCoordinates n) {ε : ℝ} (p : 0 < ε)
+    (h : ∀ k, |x k - y k| < ε / Real.sqrt n) : dist x y < ε := by
+  have hn : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
+  rw [(EuclideanDistanceFormula n).2,
+    Real.sqrt_lt (Finset.sum_nonneg fun i _ => sq_nonneg (x i - y i)) p.le]
+  calc
+    _ < ∑ _ : Fin n, (ε / Real.sqrt n)^2 := by
+      apply Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty
+      intro i _
+      rw [← sq_abs (x i - y i)]
+      exact pow_lt_pow_left₀ (h i) (abs_nonneg _) (by decide)
+    _ = ε^2 := by
+      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
+        div_pow, Real.sq_sqrt hn.le, mul_div_cancel₀ _ hn.ne']
+abbrev JointCoordinateTolerance := @p248_l46 -- 248:44-77
+
+/-- Proposition A.3.8. One coordinate contributes at most
+the full distance. Conversely, use the largest of the finitely
+many thresholds for the tolerance ε / √n. In dimension zero
+the sum of squared distances is empty. -/
+theorem proposition_A_3_8 {n : ℕ} {u : ℕ → RealCoordinates n} {p : RealCoordinates n} :
+    SequenceLimit u p ↔ ∀ i, SequenceLimit (fun j => u j i) (p i) := by
+  constructor
+  · intro converges i
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, tail⟩ := LimitByTails.mp converges ε positive
+    refine ⟨M, ?_⟩
+    intro j later
+    rw [Real.dist_eq]
+    exact (CoordinateDistanceBound (u j) p i).trans_lt (tail j later)
+  · intro coordinates
+    apply LimitByTails.mpr
+    intro ε positive
+    by_cases empty : n = 0
+    · subst n
+      refine ⟨0, fun j _ => ?_⟩
+      rw [(EuclideanDistanceFormula 0).2]
+      simpa using positive
+    haveI : NeZero n := ⟨empty⟩
+    have dimension : (0 : ℝ) < n := Nat.cast_pos.mpr (Nat.pos_of_ne_zero empty)
+    have tolerance := div_pos positive (Real.sqrt_pos.mpr dimension)
+    choose threshold close using
+      fun i => LimitByTails.mp (coordinates i) _ tolerance
+    refine ⟨Finset.univ.sup threshold, ?_⟩
+    intro j later
+    apply JointCoordinateTolerance (u j) p positive
+    intro i
+    have early : threshold i ≤ Finset.univ.sup threshold :=
+      Finset.le_sup (f := threshold) (Finset.mem_univ i)
+    have estimate := close i j (early.trans later)
+    rw [Real.dist_eq] at estimate
+    exact estimate
+abbrev LimitTupleCoordinates := @proposition_A_3_8 -- 248:3-78
+
+theorem p247_l70 {n : ℕ} (u : ℕ → RealCoordinates n) :
+    (∃ p, SequenceLimit u p) ↔ ∀ i, ∃ t, SequenceLimit (fun j => u j i) t := by
+  constructor
+  · exact fun ⟨p, h⟩ i => ⟨p i, LimitTupleCoordinates.mp h i⟩
+  intro h
+  choose t ht using h
+  exact ⟨WithLp.toLp 2 t, LimitTupleCoordinates.mpr ht⟩
+abbrev AssembleCoordinateLimits := @p247_l70 -- 247:70-248:20
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

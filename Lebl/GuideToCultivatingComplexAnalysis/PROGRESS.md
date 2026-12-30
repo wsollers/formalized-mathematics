@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 155 | 132 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 156 | 131 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1894 | 383 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1895 | 382 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1246,6 +1246,13 @@ After each selected index, choose a later one whose term is
 still outside the ball. No further subsequence can meet the
 limit condition for this tolerance. This gives the supplied
 proof by contradiction.
+
+Proposition A.3.8 uses the two estimates proved on p. 248.
+For positive dimension use the largest coordinate threshold
+at tolerance ε/√n, as in Lebl's proof. The zero-dimensional
+case follows from the empty sum. The existing coordinate
+bounds and the proof assembling a tuple from coordinate
+limits now use the Guide's own metric and limit results.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

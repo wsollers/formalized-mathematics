@@ -8,40 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-theorem p247_l70 {n : ℕ} (u : ℕ → E n) :
-    (∃ p, SeqLim u p) ↔ ∀ i, ∃ t, SeqLim (fun j => u j i) t := by
-  constructor
-  · exact fun ⟨p, h⟩ i => ⟨p i, proposition_7_3_9.mp h i⟩
-  intro h
-  choose t ht using h
-  exact ⟨WithLp.toLp 2 t, proposition_7_3_9.mpr ht⟩
-abbrev AssembleCoordinateLimits := @p247_l70 -- 247:70-248:20
-
-abbrev proposition_A_3_8 := @proposition_7_3_9
-abbrev LimitTupleCoordinates := @proposition_A_3_8 -- 248:3-78
-
-theorem p248_l25 {n : ℕ} (x y : E n) (k : Fin n) :
-    |x k - y k| ≤ dist x y := by
-  rw [(example_7_1_5 n).2, ← Real.sqrt_sq_eq_abs]
-  exact Real.sqrt_le_sqrt (Finset.single_le_sum
-    (f := fun i => (x i - y i)^2) (fun i _ => sq_nonneg _) (Finset.mem_univ k))
-abbrev CoordinateDistanceBound := @p248_l25 -- 248:25-43
-
-theorem p248_l46 {n : ℕ} [NeZero n] (x y : E n) {ε : ℝ} (p : 0 < ε)
-    (h : ∀ k, |x k - y k| < ε / Real.sqrt n) : dist x y < ε := by
-  have hn : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
-  rw [(example_7_1_5 n).2, Real.sqrt_lt (by positivity) p.le]
-  calc
-    _ < ∑ _ : Fin n, (ε / Real.sqrt n)^2 := by
-      apply Finset.sum_lt_sum_of_nonempty Finset.univ_nonempty
-      intro i _
-      rw [← sq_abs (x i - y i)]
-      exact pow_lt_pow_left₀ (h i) (abs_nonneg _) (by decide)
-    _ = ε^2 := by
-      rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul,
-        div_pow, Real.sq_sqrt hn.le, mul_div_cancel₀ _ hn.ne']
-abbrev JointCoordinateTolerance := @p248_l46 -- 248:44-77
-
 abbrev example_A_3_9 := @example_7_3_10
 abbrev RealAndImaginaryLimits := @example_A_3_9 -- 248:79-82
 
