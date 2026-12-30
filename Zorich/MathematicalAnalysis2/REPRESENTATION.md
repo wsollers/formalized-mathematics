@@ -4073,3 +4073,17 @@ and limit argument as in that section. Its continuity step
 uses the metric criterion of §9.6 directly. The fixed point
 lies in the open ε-ball by (10.99). Uniqueness holds throughout
 the closed ball, so in particular it holds in the open ball V.
+
+PDF 113:37–116:24. The theorem uses completeness only in Y.
+After translation, fix 0 < ε < γ and take the corresponding δ.
+For every parameter in the open δ-ball choose the unique fixed
+point in the open ε-ball supplied by step 5. Formula (10.94)
+gives the equivalence in 2′ and the vanishing hypothesis gives
+3′. Both balls are contained in the original rectangle, giving
+1′. For 4′ compare this fixed choice with the construction for
+the smaller of ε and a given tolerance. Restrict the parameter
+to the intersection of the two parameter balls. The new fixed
+point belongs to the original ball, so uniqueness identifies
+it with the original value there. This proves continuity at
+the origin without changing the selected function. Translating
+back restores all four conclusions at the original base point.

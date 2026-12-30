@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through the fixed point on the closed ball (printed pp. 1–99, PDF 18:1–116:11).
-The next passage begins at PDF 116:12.
+§10.6.4, and §10.7 through the general implicit function theorem (printed pp. 1–99, PDF 18:1–116:24).
+The next passage begins at PDF 116:25.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through the fixed point on the closed ball | 113–116 | 12 | 0 | 2 | 14 |
-| Cumulative | 18–116 | 952 | 24 | 56 | 1032 |
+| §10.7 Through the general implicit function theorem | 113–116 | 13 | 0 | 2 | 15 |
+| Cumulative | 18–116 | 953 | 24 | 56 | 1033 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1543,6 +1543,11 @@ in the open ball. The contraction principle used here imports
 the sequential definition of completeness within this volume.
 The neighborhood definition (`definition_9_2_5`) used in
 the Picard example moved unchanged to `OpenNeighborhood.lean`.
+
+§10.7 The general implicit function theorem (`theorem_10_7`)
+is proved in `ImplicitFunctionTheorem.lean`. The selected fixed
+points give the local zero graph. Uniqueness identifies solutions
+from smaller balls and gives continuity at the base point.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
