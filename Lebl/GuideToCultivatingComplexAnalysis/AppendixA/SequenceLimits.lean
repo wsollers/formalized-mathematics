@@ -94,4 +94,46 @@ theorem divergence_iff_every_tail_fails (u : ℕ → X) :
     exact far.not_gt (close n later)
 abbrev ExistenceOfLimit := @p246_l16 -- 246:16-17
 
+/-- Figure A.8, supplied realization on the real line. The
+second and the seventh through tenth terms shown are inside
+the indicated ball. From the seventh term on, the reciprocal
+tail stays inside and approaches zero. -/
+theorem p246_l30 :
+    ∃ u : ℕ → ℝ, SequenceLimit u 0 ∧
+      ∀ n, u n ∈ Metric.ball (0 : ℝ) 1 ↔ n = 1 ∨ 6 ≤ n := by
+  let u (n : ℕ) := if n = 1 ∨ 6 ≤ n then 1 / ((n : ℝ) + 1) else (n : ℝ) + 2
+  have distance (n : ℕ) (selected : n = 1 ∨ 6 ≤ n) :
+      dist (u n) 0 = 1 / ((n : ℝ) + 1) := by
+    have positive := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) n) zero_lt_one
+    rw [Real.dist_eq, sub_zero, show u n = _ from if_pos selected,
+      abs_of_pos (div_pos zero_lt_one positive)]
+  refine ⟨u, LimitByTails.mpr ?_, ?_⟩
+  · intro ε positive
+    obtain ⟨k, small⟩ := exists_nat_one_div_lt positive
+    refine ⟨max 6 k, ?_⟩
+    intro n late
+    obtain ⟨afterSix, afterK⟩ := max_le_iff.mp late
+    rw [distance n (.inr afterSix)]
+    have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) k) zero_lt_one
+    exact lt_of_le_of_lt (one_div_le_one_div_of_le denominator
+      (add_le_add_left (Nat.cast_le.mpr afterK) 1)) small
+  · intro n
+    rw [Metric.mem_ball]
+    constructor
+    · intro inside
+      by_contra outside
+      have large : 1 ≤ (n : ℝ) + 2 :=
+        one_le_two.trans (le_add_of_nonneg_left (Nat.cast_nonneg n))
+      rw [Real.dist_eq, sub_zero, show u n = _ from if_neg outside] at inside
+      exact (large.trans (le_abs_self _)).not_gt inside
+    · intro selected
+      rw [distance n selected]
+      have index : 0 < n := by
+        rcases selected with rfl | late
+        · exact Nat.zero_lt_one
+        · exact lt_of_lt_of_le (by decide : 0 < 6) late
+      have larger : 1 < (n : ℝ) + 1 := lt_add_of_pos_left 1 (Nat.cast_pos.mpr index)
+      exact (div_lt_one (zero_lt_one.trans larger)).mpr larger
+abbrev TailStartingAtSeven := @p246_l30 -- 246:18-30
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

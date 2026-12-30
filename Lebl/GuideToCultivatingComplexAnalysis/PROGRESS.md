@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 137 | 150 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 138 | 149 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1876 | 401 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1877 | 400 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1125,6 +1125,13 @@ limit. The supplied proof `divergence_iff_every_tail_fails`
 negates Definition A.3.2. For each proposed limit some fixed
 positive tolerance fails at arbitrarily late indices. In
 reverse, this contradicts the tail for that tolerance.
+
+For Figure A.8 the supplied sequence realizes the indicated
+ball memberships on the real line. Lean index `n` denotes
+term `n + 1`. Use `1/(n + 1)` at the second term and from
+the seventh onward, and `n + 2` elsewhere. For each tolerance
+choose a sufficiently small reciprocal and start the tail
+at the later of its index and six.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
