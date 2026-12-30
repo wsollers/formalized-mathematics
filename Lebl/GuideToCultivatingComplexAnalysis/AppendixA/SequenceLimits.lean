@@ -371,4 +371,24 @@ theorem exercise_A_3_4_c :
   exact farther.not_ge ((le_abs_self _).trans estimate)
 abbrev TruncatedBoundWithoutSubsequence := @exercise_A_3_4_c -- 247:22-22
 
+/-- Exercise A.3.5, supplied proof. An injective reindexing
+can visit the finite initial segment before the threshold at
+only finitely many positions. Pass beyond all those positions. -/
+theorem exercise_A_3_5 {u : ℕ → X} {p : X} (converges : SequenceLimit u p)
+    {f : ℕ → ℕ} (injective : Function.Injective f) : SequenceLimit (u ∘ f) p := by
+  apply LimitByTails.mpr
+  intro ε positive
+  obtain ⟨M, tail⟩ := LimitByTails.mp converges ε positive
+  have exceptions : (f ⁻¹' Set.Iio M).Finite :=
+    (Set.finite_Iio M).preimage injective.injOn
+  obtain ⟨last, bound⟩ := exceptions.bddAbove
+  refine ⟨last + 1, ?_⟩
+  intro n later
+  have reached : M ≤ f n := by
+    by_contra! early
+    have exception : n ∈ f ⁻¹' Set.Iio M := early
+    exact (Nat.lt_of_succ_le later).not_ge (bound exception)
+  exact tail (f n) reached
+abbrev InjectiveIndices := @exercise_A_3_5 -- 247:23-26
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
