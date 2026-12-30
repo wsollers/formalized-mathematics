@@ -4223,3 +4223,11 @@ are continuous by §10.2 Problem 1(a). The pointwise test
 then follows from the product topology. It applies separately
 to each of the two matrix shapes in the preceding display
 and works also for a domain given the subspace topology.
+
+PDF 119:51–54. The dependent variable and the target
+have the same dimension. For B = F′ᵧ(x₀,y₀) use the
+standard coordinates of the preceding display. A left
+inverse C gives det(C) det(B) = 1. In the reverse direction
+a nonzero determinant gives a linear equivalence, whose
+inverse is continuous by §10.2 Problem 1(a). Both inverse
+identities then hold in the sense of §10.3 Example 6.
