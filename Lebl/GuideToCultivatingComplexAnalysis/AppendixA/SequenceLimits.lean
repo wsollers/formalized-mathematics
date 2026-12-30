@@ -712,4 +712,25 @@ theorem example_A_3_9 {u : ℕ → ℂ} {p : ℂ} :
     · exact imaginaryPart
 abbrev RealAndImaginaryLimits := @example_A_3_9 -- 248:79-82
 
+/-- The maximum in Exercise A.3.10. On a nonempty finite
+list of coordinates, choose one with the largest absolute
+difference. Its value bounds the product distance from above,
+and every coordinate difference bounds it from below. -/
+theorem p248_l83 {n : ℕ} [NeZero n] (x y : Fin n → ℝ) :
+    IsGreatest (Set.range fun i => |x i - y i|) (dist x y) := by
+  have coordinate (i : Fin n) : |x i - y i| ≤ dist x y := by
+    rw [← Real.dist_eq]
+    exact dist_le_pi_dist x y i
+  constructor
+  · obtain ⟨k, _, largest⟩ := Finset.exists_max_image Finset.univ
+      (fun i => |x i - y i|) Finset.univ_nonempty
+    refine ⟨k, le_antisymm (coordinate k) ?_⟩
+    apply (dist_pi_le_iff (abs_nonneg _)).mpr
+    intro i
+    rw [Real.dist_eq]
+    exact largest i (Finset.mem_univ i)
+  · rintro _ ⟨i, rfl⟩
+    exact coordinate i
+abbrev MaximumDistanceAttained := @p248_l83 -- 248:83-89
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

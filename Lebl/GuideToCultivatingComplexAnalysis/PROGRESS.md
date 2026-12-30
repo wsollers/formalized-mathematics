@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 157 | 130 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 158 | 129 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1896 | 381 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1897 | 380 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1258,6 +1258,12 @@ Example A.3.9 applies Proposition A.3.8 in dimension two.
 The distance formulas in Examples A.1.4 and A.1.5 identify
 the distance between complex numbers with the distance
 between their pairs of real and imaginary parts.
+
+For the maximum in the opening lines of Exercise A.3.10,
+the supplied proof chooses an index with the largest absolute
+difference and checks both distance bounds. Positive dimension
+ensures the list has an entry. This identifies the displayed
+formula for d″ with the product distance on real tuples.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
