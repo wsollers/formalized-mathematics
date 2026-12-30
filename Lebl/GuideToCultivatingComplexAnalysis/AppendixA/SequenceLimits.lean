@@ -733,4 +733,76 @@ theorem p248_l83 {n : ℕ} [NeZero n] (x y : Fin n → ℝ) :
     exact coordinate i
 abbrev MaximumDistanceAttained := @p248_l83 -- 248:83-89
 
+/-- Supply the metric of the remaining coordinates to the
+two-factor construction, then transport its laws along the
+map splitting off the first coordinate. -/
+private theorem addFirstCoordinate {n : ℕ} (combine : ℝ → ℝ → ℝ)
+    (productLaw : ∀ (Y : Type) [MetricSpace Y],
+      MetricConditions (fun p q : ℝ × Y => combine (dist p.1 q.1) (dist p.2 q.2)))
+    {tailDistance : (Fin n → ℝ) → (Fin n → ℝ) → ℝ}
+    (tailLaw : MetricConditions tailDistance)
+    {distance : (Fin (n+1) → ℝ) → (Fin (n+1) → ℝ) → ℝ}
+    (split : ∀ x y, distance x y = combine (dist (x 0) (y 0))
+      (tailDistance (fun i => x i.succ) (fun i => y i.succ))) :
+    MetricConditions distance := by
+  let tailMetric : MetricSpace (Fin n → ℝ) :=
+    { dist := tailDistance
+      dist_self := fun x => (tailLaw.2.1 x x).mpr rfl
+      dist_comm := tailLaw.2.2.1
+      dist_triangle := tailLaw.2.2.2
+      eq_of_dist_eq_zero := fun {x y} => (tailLaw.2.1 x y).mp }
+  let parts (x : Fin (n+1) → ℝ) : ℝ × (Fin n → ℝ) := (x 0, fun i => x i.succ)
+  have unique : Function.Injective parts := by
+    intro x y same
+    funext i
+    exact Fin.cases (congrArg Prod.fst same)
+      (fun j => congrFun (congrArg Prod.snd same) j) i
+  obtain ⟨nonnegative, separate, symmetric, triangle⟩ :=
+    @productLaw (Fin n → ℝ) tailMetric
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · intro x y
+    rw [split]
+    exact nonnegative (parts x) (parts y)
+  · intro x y
+    rw [split]
+    exact (separate (parts x) (parts y)).trans unique.eq_iff
+  · intro x y
+    rw [split, split y x]
+    exact symmetric (parts x) (parts y)
+  · intro x y z
+    rw [split, split x y, split y z]
+    exact triangle (parts x) (parts y) (parts z)
+
+/-- Exercise A.3.10(a). Apply the two constructions of Exercise
+A.1.3 successively. The maximum in positive dimension was
+identified with the product distance in p248_l83. In dimension
+zero both distances vanish on the unique tuple. -/
+theorem exercise_A_3_10_a (n : ℕ) :
+    MetricConditions (fun x y : Fin n → ℝ => ∑ i, |x i - y i|) ∧
+    MetricConditions (dist (α := Fin n → ℝ)) := by
+  induction n with
+  | zero =>
+    have base (d : (Fin 0 → ℝ) → (Fin 0 → ℝ) → ℝ) (diagonal : ∀ x, d x x = 0) :
+        MetricConditions d := by
+      have vanishes (x y) : d x y = 0 := by
+        rw [Subsingleton.elim y x, diagonal]
+      simp [MetricConditions, definition_A_1_1, vanishes]
+    exact ⟨base _ (fun x => by simp), base _ dist_self⟩
+  | succ n previous =>
+    constructor
+    · apply addFirstCoordinate (· + ·) (fun Y _ => AddFactorDistances ℝ Y) previous.1
+      intro x y
+      rw [Fin.sum_univ_succ, Real.dist_eq]
+    · apply addFirstCoordinate max (fun Y _ => MaxFactorDistances ℝ Y) previous.2
+      intro x y
+      apply le_antisymm
+      · apply (dist_pi_le_iff (dist_nonneg.trans (le_max_left _ _))).mpr
+        intro i
+        refine Fin.cases (le_max_left _ _) (fun j => ?_) i
+        exact (dist_le_pi_dist (fun k : Fin n => x k.succ)
+          (fun k => y k.succ) j).trans (le_max_right _ _)
+      · apply max_le (dist_le_pi_dist x y 0)
+        exact (dist_pi_le_iff dist_nonneg).mpr fun i => dist_le_pi_dist x y i.succ
+abbrev IterateProductDistances := @exercise_A_3_10_a -- 248:90-91
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
