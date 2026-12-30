@@ -1,35 +1,14 @@
-import Tao.Analysis2.Chapter05.ConvolutionLaws
+import Tao.Analysis2.Chapter05.ConvolutionCharacters
 import Tao.Analysis2.Chapter05.FiniteFourierInversion
 
-/-! PDF 117. Take the character in the free variable out of the
-integral, leaving the Fourier coefficient. Extend by finite linearity
+/-! PDF 117. Extend the character identity by finite linearity
 to every trigonometric polynomial. -/
 
 namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Chapter04
-
 variable {f g : ℝ → ℂ}
-
-theorem translatedCharacter (n : ℤ) (x y : ℝ) :
-    character n (x-y) = character (-n) y * character n x := by
-  unfold character definition_5_3_1 harmonic imaginaryExp angle
-  rw [← exercise_4_6_12_add]
-  congr 1
-  push_cast
-  ring
-
-theorem p117_l05 (hf : ContinuousPeriodic f) (n : ℤ) :
-    PeriodicConvolution f (character n) = characterTerm (FourierTransform f n) n := by
-  funext x
-  have hc : Continuous (fun t => f t * character (-n) t) := hf.2.mul (p113_l29 (-n)).2
-  rw [periodicConvolutionBridge hf.2 (p113_l29 n).2,characterTerm,extendedCoefficientIntegral,
-    complexIntegralBridge zero_le_one hc,← intervalIntegral.integral_mul_const]
-  simp only [translatedCharacter n x,mul_assoc]
-
-abbrev ConvolutionWithCharacter := @p117_l05
 
 theorem convolutionFiniteSum {ι : Type*} (s : Finset ι) (F : ι → ℝ → ℂ)
     (hf : ContinuousPeriodic f) (hF : ∀ i ∈ s, ContinuousPeriodic (F i)) :
@@ -56,7 +35,9 @@ theorem p117_l18 (hf : ContinuousPeriodic f) (N : ℕ) (c : ℤ → ℂ) :
   apply Finset.sum_congr rfl
   intro n _
   unfold characterTerm
-  rw [convolutionScaleRight hf (p113_l29 n),p117_l05 hf]
+  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
+    fourierTransformExtension ⟨f, hf⟩
+  rw [convolutionScaleRight hf (p113_l29 n), p117_l05 hf, agreement]
   funext x
   unfold characterTerm
   ring

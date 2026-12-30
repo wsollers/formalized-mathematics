@@ -2353,7 +2353,10 @@ agree everywhere and the two Darboux integrals are equal.
 
 For commutativity substitute a
 reflected argument and move one piece of the interval by a period.
-Convolution with a character extracts the corresponding coefficient.
+For `p117_l05`, split eₙ(x−y) as e₋ₙ(y)eₙ(x) by the exponential
+addition formula. At fixed x the factor eₙ(x) is constant.
+Pulling it out by the complex scalar rule in §5.2 leaves the
+negative-frequency integral of Definition 5.3.7.
 
 Expand the squared character sum against its conjugate. The last
 row and column add one term for each frequency in the preceding band,

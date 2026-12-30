@@ -917,6 +917,9 @@ The hint to Exercise 5.4.2 (PDF 120) now gives a uniform
 estimate for the convolution by comparing both Darboux areas.
 Lemma 5.4.4(a) now uses this estimate and the unit period
 of the second factor to prove closure directly on PDF 116.
+The convolution with a character (`p117_l05`) extracts the
+Fourier coefficient by exponential addition and scalar
+linearity of the two Darboux integrals.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
