@@ -11,9 +11,6 @@ abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 abbrev p247_l30 := @p277_l50
 abbrev DensityBySequences := @p247_l30 -- 247:30-31
 
-abbrev exercise_A_3_7 := @exercise_7_3_7
-abbrev CountableDenseEuclideanSet := @exercise_A_3_7 -- 247:30-32
-
 abbrev p247_l33 := @p278_l03
 abbrev ExtendedLineDistanceCases := @p247_l33 -- 247:33-60
 

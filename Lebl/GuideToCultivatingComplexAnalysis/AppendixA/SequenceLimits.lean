@@ -1,5 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.BoundedSets
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.FunctionDistance
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ClosureBoundary
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -405,5 +406,28 @@ theorem exercise_A_3_6 {u : ℕ → X} {p : X}
     exact lt_irrefl _ near
   exact ⟨K, fun n later => (atLimit n later).trans (atLimit K le_rfl).symm⟩
 abbrev ConstantDiscreteTail := @exercise_A_3_6 -- 247:27-29
+
+/-- Exercise A.3.7, supplied proof. Use the countable family
+of rational tuples. Every ball contains a centered box by
+Exercise A.2.10. Choose a rational separately in each interval. -/
+theorem exercise_A_3_7 (n : ℕ) :
+    ∃ S : Set (RealCoordinates n), S.Countable ∧ Dense S := by
+  let point (q : Fin n → ℚ) : RealCoordinates n :=
+    WithLp.toLp 2 (fun i => (q i : ℝ))
+  refine ⟨Set.range point, Set.countable_range point, ?_⟩
+  intro x
+  apply ApproachFromWithin.mpr
+  intro r positive
+  have openBall := (BallMarginAndClosedBall x positive).1
+  obtain ⟨width, widthPositive, inside⟩ :=
+    (CenteredBoxesGenerateTopology _).mp openBall x (Metric.mem_ball_self positive)
+  have coordinate (i : Fin n) :
+      ∃ q : ℚ, x i - width < (q : ℝ) ∧ (q : ℝ) < x i + width :=
+    exists_rat_btwn ((sub_lt_self _ widthPositive).trans (lt_add_of_pos_right _ widthPositive))
+  choose q lower upper using coordinate
+  refine ⟨point q, inside ?_, ⟨q, rfl⟩⟩
+  intro i
+  exact ⟨lower i, upper i⟩
+abbrev CountableDenseEuclideanSet := @exercise_A_3_7 -- 247:30-32
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
