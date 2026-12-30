@@ -888,6 +888,9 @@ the given expansion, using the vanishing in Corollary 5.3.6.
 Remark 5.3.8 (`remark_5_3_8`, PDF 115) now combines the finite
 inversion and energy identities on the continuous periodic
 space. They hold simultaneously from the same cutoff.
+The Fourier inversion formula (`p115_l15`, PDF 115) is proved
+both as a bilateral sum and by uniform and pointwise convergence
+of its symmetric partial sums.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

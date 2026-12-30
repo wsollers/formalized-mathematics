@@ -2294,6 +2294,11 @@ functions, so the cutoff is independent of the argument. The
 Plancherel series has scalar terms. Its eventual equality with
 the squared norm also gives equality when viewed as a series of
 constant functions.
+For the inversion formula in Fourier notation use the identity
+of the transform with the character inner products in the
+bilateral sum. The uniform error is exactly zero after the
+original cutoff. Taking N + 1 as the threshold meets the
+positive-index convention of §3.2 even for N = 0.
 
 ## §5.4 Periodic convolution and uniform approximation
 

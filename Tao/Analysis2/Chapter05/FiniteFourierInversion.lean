@@ -73,24 +73,19 @@ theorem extendedFourierStabilization (polynomial : TrigPolynomial f) :
   exact ⟨N, fun _ large =>
     ⟨extendedFourierSumExact large expansion, extendedEnergyExact large expansion⟩⟩
 
-theorem p115_l15 (hf : TrigPolynomial f) :
-    UniformLimitIn dist (fun N => fourierSum N f) f ∧
-    PointwiseIn dist (fun N => fourierSum N f) f := by
-  obtain ⟨N,hN⟩ := extendedFourierStabilization hf
-  suffices h : UniformLimitIn dist (fun M => fourierSum M f) f from
-    ⟨h,exercise_3_2_2_a (distLaws ℂ) h⟩
-  intro ε hε
-  refine ⟨N+1,by omega,fun m hm x => ?_⟩
-  change dist (fourierSum m f x) (f x) < ε
-  rwa [(hN m (by omega)).1,dist_self]
-
-abbrev PolynomialFourierConvergence := @p115_l15
+theorem extendedPolynomialConvergence (polynomial : TrigPolynomial f) :
+    UniformLimitIn dist (fun M => fourierSum M f) f ∧
+    PointwiseIn dist (fun M => fourierSum M f) f := by
+  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, polynomial.1⟩ :=
+    fourierTransformExtension ⟨f, polynomial.1⟩
+  simp only [fourierSum, agreement]
+  exact p115_l15 (f := ⟨f, polynomial.1⟩) polynomial
 
 theorem p115_l22 (hf : TrigPolynomial f) (x : ℝ) :
     Tendsto (fun N => ∑ n ∈ frequencyBand N, FourierTransform f n * character n x)
       atTop (𝓝 (f x)) := by
   simp_rw [← trigSumAt]
-  exact convergenceBridge.mp ((p115_l15 hf).2 x)
+  exact convergenceBridge.mp ((extendedPolynomialConvergence hf).2 x)
 
 abbrev PolynomialPointwiseFourierSeries := @p115_l22
 
@@ -106,7 +101,7 @@ def partialFourierMap (f : ℝ → ℂ) (N : ℕ) : PeriodicMap :=
 
 theorem p115_l40 (hf : TrigPolynomial f) :
     ConvergesIn MeanSquareDistance 1 (partialFourierMap f) (asPeriodic hf.1) :=
-  exercise_5_2_6_a _ _ (p115_l15 hf).1
+  exercise_5_2_6_a _ _ (extendedPolynomialConvergence hf).1
 
 abbrev PolynomialMeanSquareInversion := @p115_l40
 

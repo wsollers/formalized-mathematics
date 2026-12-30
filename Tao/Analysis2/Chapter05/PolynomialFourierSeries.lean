@@ -93,6 +93,31 @@ theorem remark_5_3_8 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomi
 
 abbrev ExactFourierStabilization := @remark_5_3_8
 
+open Chapter01 Chapter03
+
+/-- PDF 115. The bilateral formula written with Fourier coefficients
+is the expansion in the inner products with the characters. -/
+theorem polynomialFourierInversion {f : ContinuousPeriodicFunction}
+    (polynomial : TrigPolynomial f.val) :
+    f.val = ∑' n : ℤ, characterTerm (ContinuousFourierTransform f n) n := by
+  obtain ⟨_, N, c, expansion⟩ := polynomial
+  exact (p115_l03 (f := f) expansion).2.tsum_eq.symm
+
+/-- The finite expansion gives a single threshold for every argument
+and every positive tolerance, including the case of a constant. -/
+theorem p115_l15 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f.val) :
+    UniformLimitIn dist (fun M => continuousFourierSum M f) f.val ∧
+    PointwiseIn dist (fun M => continuousFourierSum M f) f.val := by
+  obtain ⟨N, exactSums⟩ := remark_5_3_8 (f := f) polynomial
+  have uniform : UniformLimitIn dist (fun M => continuousFourierSum M f) f.val := by
+    intro ε positive
+    refine ⟨N+1, by omega, fun M large x => ?_⟩
+    change dist (continuousFourierSum M f x) (f.val x) < ε
+    rwa [(exactSums M (by omega)).1, dist_self]
+  exact ⟨uniform, exercise_3_2_2_a (distLaws ℂ) uniform⟩
+
+abbrev PolynomialFourierConvergence := @p115_l15
+
 end
 
 end Tao.Analysis2.Chapter05
