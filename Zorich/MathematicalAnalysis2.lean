@@ -441,6 +441,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFixedPoint
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitIterationDerivative
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitDerivativeBound
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitContraction
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitCenterEstimate
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

@@ -4032,3 +4032,14 @@ argument of (10.96) with tolerance 1/4 to leave room below
 1/2. The supremum is then finite and at most 1/4. Multiplying
 by the distance yields the weak bound for every pair and
 the strict bound for distinct endpoints.
+
+PDF 115:33–49. Lines 33–42 introduce the closed ball to be
+preserved by the iteration. Formula (10.98) gives the first
+step for any 0 < ε < γ. At y = 0 the minus sign in (10.93)
+disappears on taking norms. The scan gives ≤ for the operator
+bound and < for the final comparison. Apply (10.28) to the
+continuous inverse and F(x,0). By hypotheses 1 and 2 the
+product of the inverse norm and ‖F‖ vanishes at the center
+and is continuous there. Restrict its ε/2 neighborhood to
+points (x,0) and choose δ strictly below γ. No division by
+the inverse norm is needed.

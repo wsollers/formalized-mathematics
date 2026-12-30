@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through (10.97) (printed pp. 1–98, PDF 18:1–115:32).
-The next passage begins at PDF 115:33.
+§10.6.4, and §10.7 through (10.98) (printed pp. 1–98, PDF 18:1–115:49).
+The next passage begins at PDF 115:50.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through (10.97) | 113–115 | 7 | 0 | 1 | 8 |
-| Cumulative | 18–115 | 946 | 25 | 55 | 1026 |
+| §10.7 Through (10.98) | 113–115 | 8 | 0 | 1 | 9 |
+| Cumulative | 18–115 | 947 | 25 | 55 | 1027 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1521,6 +1521,12 @@ both variables using only continuity at the center.
 printed. `ImplicitContraction.lean` proves the obstruction
 at equal endpoints and the corrected contraction estimate,
 including the strict comparison for distinct endpoints.
+
+§10.7 formula (10.98) (`formula_10_98`) controls the
+displacement of the center in `ImplicitCenterEstimate.lean`.
+The radius δ depends on ε and applies to every x with
+norm below δ. The closed-ball assertion on lines 33–42
+still requires the estimate on the whole ball.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
