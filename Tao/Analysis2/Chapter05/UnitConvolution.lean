@@ -51,6 +51,29 @@ theorem exercise_5_4_1 (periodic : Periodic 1 f)
 
 abbrev CompactPeriodicVanishes := @exercise_5_4_1
 
+/-- Remark 5.4.3, PDF 116. The two convolution domains have no
+nonzero function in common. Rescaling the argument reduces any
+positive period to the unit period in Exercise 5.4.1. -/
+theorem remark_5_4_3 {L : ℝ} (periodic : Periodic L f)
+    (supported : ∃ a b : ℝ, ∀ x ∉ Set.Icc a b, f x = 0) : f = 0 := by
+  obtain ⟨a, b, vanishes⟩ := supported
+  have positive : 0 < L := periodic.1
+  let scaled := fun y : ℝ => f (y * L)
+  have unit : Periodic 1 scaled := by
+    refine ⟨zero_lt_one, fun y => ?_⟩
+    unfold scaled
+    rw [add_mul, one_mul, periodic.2]
+  have zero : scaled = 0 := by
+    apply exercise_5_4_1 unit
+    refine ⟨a / L, b / L, fun y outside => vanishes _ ?_⟩
+    intro inside
+    exact outside ⟨(div_le_iff₀ positive).mpr inside.1, (le_div_iff₀ positive).mpr inside.2⟩
+  funext x
+  have atPoint := congrFun zero (x / L)
+  simpa [scaled, div_mul_cancel₀ x positive.ne'] using atPoint
+
+abbrev SeparateConvolutionDomains := @remark_5_4_3
+
 end
 
 end Tao.Analysis2.Chapter05

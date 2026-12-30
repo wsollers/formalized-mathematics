@@ -1,8 +1,8 @@
 import Tao.Analysis2.Chapter05.FiniteFourierInversion
 import Tao.Analysis2.Chapter05.UnitConvolution
 
-/-! Remark 5.4.3 and the first part of Lemma 5.4.4
-(PDF 116, 119–120). Transport a pair of nearby points into a common
+/-! The first part of Lemma 5.4.4
+(PDF 116, 118, 120). Transport a pair of nearby points into a common
 compact interval. Apply uniform continuity of one factor and boundedness
 of the other under the integral. -/
 
@@ -13,9 +13,6 @@ noncomputable section
 open Set Filter Topology
 
 variable {f g : ℝ → ℂ}
-
-abbrev remark_5_4_3 := @exercise_5_4_1
-abbrev SeparateConvolutionDomains := @remark_5_4_3
 
 theorem p118_l68 (hf : ContinuousPeriodic f) : UniformContinuous f := by
   have hu := isCompact_Icc.uniformContinuousOn_of_continuous

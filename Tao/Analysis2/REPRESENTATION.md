@@ -2325,6 +2325,13 @@ with complex zero as the value outside it. Given x, choose an
 integer k > b−x. Then f(x) = f(x+k) = 0, even at an endpoint
 of the support.
 
+Remark 5.4.3 compares Definition 3.8.9 over the whole real
+line with Definition 5.4.2 over one period. Its reference to
+periodicity also holds for any positive period L. Replacing x by
+yL gives a function with period one supported on [a/L,b/L].
+Exercise 5.4.1 shows this function vanishes. Evaluating at
+y = x/L recovers f(x).
+
 The convolution integral runs over one period. For continuity use
 boundedness and the uniform continuity obtained by translating nearby
 arguments into one compact interval. For commutativity substitute a
