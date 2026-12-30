@@ -472,6 +472,8 @@ import Zorich.MathematicalAnalysis2.Chapter10.ImplicitJacobian
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitJacobianFormula
 import Zorich.MathematicalAnalysis2.Chapter10.ScalarImplicitJacobian
 import Zorich.MathematicalAnalysis2.Chapter10.ScalarSecondImplicitDifferential
+import Zorich.MathematicalAnalysis2.Chapter10.RealImplicitPartials
+import Zorich.MathematicalAnalysis2.Chapter10.RealImplicitDerivatives
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

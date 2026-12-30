@@ -4314,3 +4314,18 @@ variation is a scalar operator and is read at 1. Substituting
 both divisions in the corrected (10.102) and putting them over
 the denominator b² gives the printed minus sign and order of
 terms. No exchange of mixed partials is needed.
+
+PDF 121:38–62. Work with a continuous local zero branch,
+a differential of F near the point, a derivative of that
+differential at the point and a nonzero y partial there.
+The latter remains invertible locally by continuity of the
+derivative at the point. These local hypotheses suffice for
+the calculation under the preceding smoothness assumption.
+
+The partials are ordinary derivatives of the two real slices.
+To vary one of them, evaluate F′ on its fixed unit axis and
+differentiate that evaluation along the other indicated axis.
+The first formula is the single coefficient of (10.105)
+obtained from the operator formula at 1. The second evaluates
+(10.106) at h₁ = h₂ = 1. Linearity brings out the factor f′(x)
+from the vertical direction (0,f′(x)).

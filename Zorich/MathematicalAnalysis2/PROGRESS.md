@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through (10.106) (printed pp. 1–104, PDF 18:1–121:37).
-The next passage begins at PDF 121:38.
+§10.6.4, and §10.7 through the real derivative formulas (printed pp. 1–104, PDF 18:1–121:62).
+The next passage begins at PDF 121:63.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through (10.106) | 113–121 | 33 | 2 | 5 | 40 |
-| Cumulative | 18–121 | 973 | 26 | 59 | 1058 |
+| §10.7 Through the real derivative formulas | 113–121 | 34 | 2 | 5 | 41 |
+| Cumulative | 18–121 | 974 | 26 | 59 | 1059 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1628,6 +1628,11 @@ reciprocal.
 §10.7 The scalar second differential (`formula_10_106`)
 follows from the corrected compact expression. The displayed
 mixed partial here agrees with the correction to (10.102).
+
+§10.7 The ordinary first and second implicit derivatives
+(`p121_l38`) are proved for one real parameter and one real
+dependent variable. The proof keeps the two mixed partial
+derivatives in their printed order.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
