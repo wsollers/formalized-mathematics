@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through the implicit Jacobian formula (printed pp. 1–104, PDF 18:1–121:8).
-The next passage begins at PDF 121:9.
+§10.6.4, and §10.7 through (10.105) (printed pp. 1–104, PDF 18:1–121:29).
+The next passage begins at PDF 121:30.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through the implicit Jacobian formula | 113–121 | 30 | 2 | 5 | 37 |
-| Cumulative | 18–121 | 970 | 26 | 59 | 1055 |
+| §10.7 Through (10.105) | 113–121 | 32 | 2 | 5 | 39 |
+| Cumulative | 18–121 | 972 | 26 | 59 | 1057 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1619,6 +1619,11 @@ for positive k and compares fixed points for k = 0.
 and the square matrix to be inverted. Both maps are
 differentiable and the square matrix is nonsingular
 throughout the parameter neighborhood in the proof.
+
+§10.7 Formula (10.105) (`formula_10_105`) specializes
+the Jacobian to one dependent variable. Its one-entry
+inverse (`p121_l09`) acts on all m columns by the same
+reciprocal.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

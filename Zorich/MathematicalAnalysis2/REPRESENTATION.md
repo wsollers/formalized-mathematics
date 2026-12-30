@@ -4292,3 +4292,13 @@ differentiability order. Apply the preceding smoothness
 result in every order k+1 and use openness of the invertible
 operators along the graph. Continuity alone in order zero
 would give no first derivative to represent.
+
+PDF 121:9–29. Continue with the Euclidean coordinates
+of (10.103). With n = 1 the sole output coordinate is a
+real number. The second partial is a one-entry matrix,
+and its determinant is exactly its entry. Verify the
+inverse by multiplication and use the pointwise form of
+the preceding Jacobian identity. Each derivative in the
+row is the ordinary derivative on a coordinate line at
+parameter zero. The row on the left is evaluated at x,
+and the scalar and row on the right at (x,f(x)).
