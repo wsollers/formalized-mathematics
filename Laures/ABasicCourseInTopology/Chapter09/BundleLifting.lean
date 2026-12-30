@@ -65,14 +65,14 @@ lemma advance {motion : C(I × Z,B)} {initial : C(Z,X)} {front next : C(Z,I)}
         noMove point member (by rw [constant,stationary point constant]),stationary point constant]
     · exact (if_neg member).trans (stationary point constant)
 
-lemma moveAcrossSlab {motion : C(I × Z,B)} {initial : C(Z,X)} {lower upper : I}
-    (ordered : lower ≤ upper) (reached : Reached p motion initial (ContinuousMap.const Z lower))
+lemma moveAcrossSlab {ready : C(Z,I) → Prop} {lower upper : I}
+    (ordered : lower ≤ upper) (reached : ready (ContinuousMap.const Z lower))
     (patch : Z → Set Z) (openPatch : ∀ point, IsOpen (patch point))
     (contains : ∀ point, point ∈ patch point)
-    (chart : Z → Trivialization F p)
-    (inside : ∀ center, ∀ point ∈ patch center, ∀ time ∈ Icc lower upper,
-      motion (time,point) ∈ (chart center).baseSet) :
-    Reached p motion initial (ContinuousMap.const Z upper) := by
+    (step : ∀ (center : Z) (front next : C(Z,I)), ready front →
+      (∀ z, lower ≤ front z) → (∀ z, front z ≤ next z) → (∀ z, next z ≤ upper) →
+      (∀ z ∉ patch center, ∀ᶠ nearby in 𝓝 z, next nearby = front nearby) → ready next) :
+    ready (ContinuousMap.const Z upper) := by
   obtain ⟨bumps,subordinate⟩ := BumpCovering.exists_isSubordinate isClosed_univ patch openPatch
     (fun point _ => mem_iUnion.mpr ⟨point,contains point⟩)
   let plateau center := interior {point | bumps center point = 1}
@@ -82,7 +82,7 @@ lemma moveAcrossSlab {motion : C(I × Z,B)} {initial : C(Z,X)} {lower upper : I}
     exact mem_iUnion.mpr ⟨center,mem_interior_iff_mem_nhds.mpr locallyOne⟩
   obtain ⟨centers,finiteCover⟩ := isCompact_univ.elim_finite_subcover plateau
     (fun _ => isOpen_interior) cover
-  have process (batch : Finset Z) : ∃ front : C(Z,I), Reached p motion initial front ∧
+  have process (batch : Finset Z) : ∃ front : C(Z,I), ready front ∧
       (∀ point, front point ∈ Icc lower upper) ∧
       ∀ center ∈ batch, ∀ point ∈ plateau center, front point = upper := by
     induction batch using Finset.induction_on with
@@ -95,9 +95,8 @@ lemma moveAcrossSlab {motion : C(I × Z,B)} {initial : C(Z,X)} {lower upper : I}
         front.continuous.max (continuous_const.min height.continuous)⟩
       have nextBounds (point) : next point ∈ Icc lower upper :=
         ⟨(bounds point).1.trans (le_max_left _ _),max_le (bounds point).2 (min_le_left _ _)⟩
-      refine ⟨next,advance atFront (chart center) (openPatch center)
-        (fun point member => ⟨inside center point member _ (bounds point),
-          inside center point member _ (nextBounds point)⟩) ?_,nextBounds,?_⟩
+      refine ⟨next,step center front next atFront (fun z => (bounds z).1)
+        (fun z => le_max_left _ _) (fun z => (nextBounds z).2) ?_,nextBounds,?_⟩
       · intro point outside
         have off : point ∉ tsupport (bumps center) := fun member => outside (subordinate center member)
         filter_upwards [(isClosed_tsupport _).isOpen_compl.mem_nhds off] with nearby away
@@ -121,30 +120,51 @@ lemma moveAcrossSlab {motion : C(I × Z,B)} {initial : C(Z,X)} {lower upper : I}
     exact completed center member point onPlateau
   rwa [← finished]
 
+-- The smaller open ball supports the advance. Its closed box is still
+-- inside one member of the cover throughout the time slab.
+lemma liftByFronts (motion : C(I × Z,B)) (region : B → Set B)
+    (opened : ∀ b, IsOpen (region b)) (covers : ∀ b, b ∈ region b)
+    (ready : C(Z,I) → Prop) (start : ready (ContinuousMap.const Z 0))
+    (step : ∀ (center : Z) (r : ℝ), 0 < r → ∀ (b : B) (front next : C(Z,I)),
+      ready front → (∀ z, front z ≤ next z) →
+      (∀ z, dist z center ≤ r → ∀ t ∈ Icc (front z) (next z), motion (t,z) ∈ region b) →
+      (∀ z ∉ ball center r, ∀ᶠ nearby in 𝓝 z, next nearby = front nearby) → ready next) :
+    ready (ContinuousMap.const Z 1) := by
+  obtain ⟨width,positive,small⟩ := lebesgue_number_lemma_of_metric isCompact_univ
+    (fun center => (opened center).preimage motion.continuous)
+    (fun point _ => mem_iUnion.mpr ⟨motion point,covers _⟩)
+  obtain ⟨mesh,first,ordered,⟨last,ends⟩,subordinate⟩ :=
+    exists_monotone_Icc_subset_open_cover_unitInterval (fun center => isOpen_ball (x := center) (ε := width))
+      (fun time _ => mem_iUnion.mpr ⟨time,mem_ball_self positive⟩)
+  have byStage (stage : ℕ) : ready (ContinuousMap.const Z (mesh stage)) := by
+    induction stage with
+    | zero => rw [first]; exact start
+    | succ stage previous =>
+      obtain ⟨time,withinWidth⟩ := subordinate stage
+      choose center withinChart using fun point => small (time,point) (mem_univ _)
+      refine moveAcrossSlab (ready := ready) (ordered (Nat.le_succ stage)) previous
+        (fun point => ball point (width / 2)) (fun _ => isOpen_ball)
+        (fun _ => mem_ball_self (half_pos positive)) ?_
+      intro origin front next atFront lower increasing upper
+      refine step origin _ (half_pos positive) (center origin) front next atFront increasing ?_
+      intro point nearby t between
+      apply withinChart origin
+      rw [mem_ball,Prod.dist_eq,max_lt_iff]
+      exact ⟨withinWidth ⟨(lower point).trans between.1,between.2.trans (upper point)⟩,
+        nearby.trans_lt (half_lt_self positive)⟩
+  simpa [ends last le_rfl] using byStage last
+
 theorem p207_l14 (products : LocallyTrivial F p) (motion : C(I × Z,B)) (initial : C(Z,X))
     (start : ∀ point, motion (0,point) = p (initial point)) :
     Reached p motion initial (ContinuousMap.const Z 1) := by
   choose chart inPatch using products
-  obtain ⟨width,positive,small⟩ := lebesgue_number_lemma_of_metric isCompact_univ
-    (fun center => (chart center).open_baseSet.preimage motion.continuous)
-    (fun point _ => mem_iUnion.mpr ⟨motion point,inPatch _⟩)
-  obtain ⟨mesh,first,ordered,⟨last,ends⟩,subordinate⟩ :=
-    exists_monotone_Icc_subset_open_cover_unitInterval (fun center => isOpen_ball (x := center) (ε := width))
-      (fun time _ => mem_iUnion.mpr ⟨time,mem_ball_self positive⟩)
-  have byStage (stage : ℕ) : Reached p motion initial (ContinuousMap.const Z (mesh stage)) := by
-    induction stage with
-    | zero => rw [first]; exact ⟨initial,fun point => (start point).symm,fun _ _ => rfl⟩
-    | succ stage previous =>
-      obtain ⟨time,withinWidth⟩ := subordinate stage
-      choose center withinChart using fun point => small (time,point) (mem_univ _)
-      refine moveAcrossSlab (ordered (Nat.le_succ stage)) previous (fun point => ball point width)
-        (fun _ => isOpen_ball) (fun _ => mem_ball_self positive)
-        (fun point => chart (center point)) ?_
-      intro origin point nearby t inSlab
-      apply withinChart origin
-      rw [mem_ball,Prod.dist_eq,max_lt_iff]
-      exact ⟨withinWidth inSlab,nearby⟩
-  simpa [ends last le_rfl] using byStage last
+  refine liftByFronts motion (fun b => (chart b).baseSet) (fun b => (chart b).open_baseSet)
+    inPatch (Reached p motion initial) ⟨initial,fun point => (start point).symm,fun _ _ => rfl⟩ ?_
+  intro center r _ b front next atFront increasing inside unchanged
+  refine advance atFront (chart b) isOpen_ball ?_ unchanged
+  intro z member
+  have here := inside z (mem_ball.mp member).le
+  exact ⟨here _ ⟨le_rfl,increasing z⟩,here _ ⟨increasing z,le_rfl⟩⟩
 abbrev LiftByFiniteChartAdvances := @p207_l14
 
 theorem theorem_9_5_4 (products : LocallyTrivial F p) : SerreFibration p := by

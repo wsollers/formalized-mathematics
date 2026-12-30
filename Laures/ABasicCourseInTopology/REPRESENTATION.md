@@ -337,13 +337,24 @@ Neither status indicates successful elaboration.
   original rank the indexing set is empty and the rank is zero.
 - A Serre lifting problem has time first and parameter `Fin d → I`,
   including `d = 0`. Bundle lifting uses finitely many moving time fronts
-  subordinate to chart neighborhoods. The boundary restriction proof uses
-  radial exit onto the bottom and sides and keeps the parameter fixed.
+  subordinate to chart neighborhoods. For `p207_l12` the supplied proof
+  uses the same Lebesgue subdivision but replaces the induction over faces
+  by overlapping closed boxes. Clamping each coordinate retracts the
+  parameter cube onto one such box. The elapsed time vanishes on its
+  boundary and at the previous front, so both pastings preserve the
+  given lift even when a lift of a constant path moves in the fiber.
+- Figure 9.4 uses the same rays as the retraction in Figure 9.5. With
+  time `t` and exit radius `r`, the involution replaces `2 - t` by `1/r`
+  and `r` by `1/(2 - t)`. It takes the bottom and sides onto the top;
+  a time reflection then takes the top onto the bottom. The printed
+  inclusion in Remark 9.5.2 is still false.
+- The boundary restriction proof uses radial exit onto the bottom and
+  sides and keeps the parameter fixed.
   For relative lifting the supplied proof starts at that radial exit,
   increases its denominator from the exit radius to one and reads the
   lift at time one minus the radius. This time is zero on every prescribed
-  face. It neither assumes uniqueness nor proves the ambient homeomorphism
-  in Figure 9.4 or the literal inclusion in Remark 9.5.2.
+  face. This argument requires neither uniqueness of lifts nor the
+  ambient homeomorphism in Figure 9.4.
 - Higher groups use Chapter07's relative cubical classes, with the
   constant class distinguished even in degree zero. The connecting map
   lifts in the first coordinate; multiplication uses a transverse one.

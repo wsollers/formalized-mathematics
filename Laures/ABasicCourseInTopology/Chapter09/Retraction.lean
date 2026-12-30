@@ -56,6 +56,22 @@ lemma radiusOnHorn {pair : I × (N → I)} (member : pair ∈ horn N) : radius p
       norm_num [faceWeight,high] at bound
       exact bound
 
+lemma hornOfRadiusOne {z : I × (N → I)} (full : radius z = 1) : z ∈ horn N := by
+  obtain ⟨face,_,attained⟩ := Finset.exists_mem_eq_sup'
+    Finset.univ_nonempty (fun face => faceWeight face z)
+  change radius z = faceWeight face z at attained
+  rw [full] at attained
+  cases face with
+  | none =>
+    change (1 : ℝ) = 1 - z.1.val / 2 at attained
+    exact Or.inl (Subtype.ext (show z.1.val = 0 by linarith))
+  | some i =>
+    change (1 : ℝ) = |2 * (z.2 i).val - 1| at attained
+    refine Or.inr ⟨i,?_⟩
+    rcases (abs_eq (zero_le_one : (0 : ℝ) ≤ 1)).mp attained.symm with high|low
+    · exact Or.inr (Subtype.ext (show (z.2 i).val = 1 by linarith))
+    · exact Or.inl (Subtype.ext (show (z.2 i).val = 0 by linarith))
+
 def rescaleTime (pair : I × (N → I)) : I :=
   ⟨2 - (2 - pair.1.val) / radius pair,by
     obtain ⟨positive,bounded⟩ := radiusBounds pair

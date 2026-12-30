@@ -49,8 +49,8 @@ close a false original statement.
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
 | 9.4 | 26 | 3 | 10 | 39 |
-| 9.5 | 32 | 0 | 20 | 52 |
-| Chapter09, PDF 190–212, printed 183–205 | 147 | 13 | 35 | 195 |
+| 9.5 | 34 | 0 | 18 | 52 |
+| Chapter09, PDF 190–212, printed 183–205 | 149 | 13 | 33 | 195 |
 | 10.1 | 26 | 8 | 2 | 36 |
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 125 | 50 | 19 | 194 |
-| Book total | 1675 | 189 | 156 | 2020 |
+| Book total | 1677 | 189 | 154 | 2020 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -206,6 +206,16 @@ The supplied proofs on printed p. 198 (`p205_l06`, `p205_l06_tensor`,
 `p205_l06_dual`, `p205_l06_hom`, `p205_l07`) construct direct sums,
 tensor products, duals, Hom-bundles and exterior powers by gluing frames.
 
+The supplied construction for Figure 9.4 on printed p. 199 (`figure_9_4`)
+exchanges the endpoints of each radial segment and reflects time. This
+is a homeomorphism of the whole cube, not an inclusion of its sides
+into its bottom as printed in Remark 9.5.2.
+
+The supplied proof of local-to-global lifting on printed p. 200 (`p207_l12`)
+uses the finite time slabs of the bundle proof. Reading each local lift
+at time zero where the front does not advance makes the lifts agree
+without assuming uniqueness or product charts.
+
 On printed pp. 203–204 the drafts for the fibration sequence
 (`theorem_9_5_9`) construct the connecting map and compare its lifts
 (`p210_l08`, `figure_9_6`), check pullback naturality (`p210_l10`) and
@@ -214,10 +224,10 @@ prove exactness at the fiber, total space and base (`p210_l18`,
 prefix paths also give injectivity at the pointed-set end. All eight
 records compiled in [the full build on `73e1be18`](https://github.com/wsollers/formalized-mathematics/actions/runs/52717347490).
 
-The other 34 open items besides Exercise 160 include continuity of inverse
+The other 32 open items besides Exercise 160 include continuity of inverse
 families, Klein bundle nontriviality, the frame projection and universal-cover functor,
-orientability and bundle classification, the cube homeomorphism and
-local-to-global lifting, cofibrations, sphere computations, stabilization
+orientability and bundle classification, the printed inclusion in
+Remark 9.5.2, cofibrations, sphere computations, stabilization
 and the nine stable stems. The ledger distinguishes ill-typed printed
 formulas from corrections and counterexamples.
 
@@ -266,7 +276,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 156 open items in
+Outlook. There is no next chapter. The 154 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

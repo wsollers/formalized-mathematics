@@ -181,7 +181,9 @@ import Laures.ABasicCourseInTopology.Chapter09.LinearExamples
 import Laures.ABasicCourseInTopology.Chapter09.ProjectiveTangents
 import Laures.ABasicCourseInTopology.Chapter09.Fibrations
 import Laures.ABasicCourseInTopology.Chapter09.BundleLifting
+import Laures.ABasicCourseInTopology.Chapter09.LocalLifting
 import Laures.ABasicCourseInTopology.Chapter09.Retraction
+import Laures.ABasicCourseInTopology.Chapter09.CubeAutomorphism
 import Laures.ABasicCourseInTopology.Chapter09.RelativeLifting
 import Laures.ABasicCourseInTopology.Chapter09.MappingFibrations
 import Laures.ABasicCourseInTopology.Chapter09.HigherGroups
