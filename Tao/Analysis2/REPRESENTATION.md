@@ -2402,9 +2402,13 @@ by Hermitian symmetry to expand the combination in the linear
 slot and apply the preceding calculation to each character.
 For `p120_l46`, add the two orthogonal functions f−Fₙ and
 Fₙ−P to recover f−P. Lemma 5.2.7(d) turns this decomposition
-into the displayed equality of squared norms. It bounds the
-norm of the residual by the error of any comparison polynomial
-inside the band. For absolute convergence apply the
+into the displayed equality of squared norms.
+In `p120_l51`, omit the nonnegative square of the second norm
+and use nonnegativity of the comparison norm to pass from
+squares to norms. As on PDF 120, the uniform bound ε implies
+the same bound for the root mean square by `p111_l70`.
+
+For absolute convergence apply the
 M-test estimate to the combined positive and negative tails.
 Completeness gives a uniform limit, and uniqueness in the mean
 square metric identifies it.

@@ -33,32 +33,23 @@ theorem innerDifferenceRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodi
 theorem partialSumPeriodic (N : ℕ) (f : ℝ → ℂ) : ContinuousPeriodic (fourierSum N f) :=
   periodicTrigSum ..
 
-theorem extendedProjectionPythagoras (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
-    PeriodicNorm (f-trigSum M c)^2 = PeriodicNorm (f-fourierSum N f)^2 +
-      PeriodicNorm (fourierSum N f-trigSum M c)^2 := by
+theorem extendedProjectionErrorBound (hf : ContinuousPeriodic f) (h : M ≤ N)
+    (c : ℤ → ℂ) {ε : ℝ} (uniform : PeriodicSup (f - trigSum M c) ≤ ε) :
+    PeriodicNorm (f - fourierSum N f) ≤ ε := by
   have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
     fourierTransformExtension ⟨f, hf⟩
-  have squares := p120_l46 ⟨f, hf⟩ h c
-  simp only [← periodicNormExtension] at squares
+  have bound := projectionErrorBound ⟨f, hf⟩ h c uniform
+  rw [← periodicNormExtension] at bound
   rw [fourierSum, agreement]
-  exact squares
-
-theorem p120_l51 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
-    PeriodicNorm (f-fourierSum N f) ≤ PeriodicNorm (f-trigSum M c) := by
-  apply le_of_sq_le_sq _ (extendedNormNonneg _)
-  rw [extendedProjectionPythagoras hf h c]
-  exact le_add_of_nonneg_right (sq_nonneg _)
-
-abbrev FourierProjectionBestApproximation := @p120_l51
+  exact bound
 
 theorem theorem_5_5_1 (hf : ContinuousPeriodic f) :
     ConvergesIn MeanSquareDistance 1 (partialFourierMap f) (asPeriodic hf) := by
   intro ε hε
-  obtain ⟨P,⟨hp,M,c,rfl⟩,he⟩ := theorem_5_4_1 hf hε
+  obtain ⟨P,⟨_,M,c,rfl⟩,he⟩ := theorem_5_4_1 hf hε
   refine ⟨M+1,by omega,fun N hN => ?_⟩
   rw [exercise_5_2_4.symm,meanSquareDistanceExtension]
-  exact (p120_l51 hf (show M ≤ N by omega) c).trans
-    ((extendedNormLeSup (subPeriodic hf hp)).2.trans he)
+  exact extendedProjectionErrorBound hf (show M ≤ N by omega) c he
 
 abbrev FourierTheorem := @theorem_5_5_1
 

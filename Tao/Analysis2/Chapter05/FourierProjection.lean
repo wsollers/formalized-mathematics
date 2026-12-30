@@ -90,6 +90,27 @@ theorem p120_l46 (f : ContinuousPeriodicFunction) {M N : ℕ}
 
 abbrev FourierProjectionPythagoras := @p120_l46
 
+/-- PDF 120. Drop the nonnegative square in the orthogonal
+decomposition and use nonnegativity of the comparison norm. -/
+theorem p120_l51 (f : ContinuousPeriodicFunction) {M N : ℕ}
+    (included : M ≤ N) (c : ℤ → ℂ) :
+    ContinuousPeriodicNorm (projectionResidual N f) ≤
+      ContinuousPeriodicNorm (periodicDifference f (trigSumFunction M c)) := by
+  apply le_of_sq_le_sq _ (p111_l43 _)
+  rw [p120_l46 f included c]
+  exact le_add_of_nonneg_right (sq_nonneg _)
+
+abbrev FourierProjectionBestApproximation := @p120_l51
+
+/-- In the printed application the comparison polynomial
+approximates f uniformly to within ε. -/
+theorem projectionErrorBound (f : ContinuousPeriodicFunction) {M N : ℕ}
+    (included : M ≤ N) (c : ℤ → ℂ) {ε : ℝ}
+    (uniform : PeriodicSup (f.val - trigSum M c) ≤ ε) :
+    ContinuousPeriodicNorm (projectionResidual N f) ≤ ε := by
+  let comparison := periodicDifference f (trigSumFunction M c)
+  exact (p120_l51 f included c).trans ((p111_l70 comparison.property).2.trans uniform)
+
 end
 
 end Tao.Analysis2.Chapter05
