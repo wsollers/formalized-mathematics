@@ -898,6 +898,10 @@ The Plancherel formula (`p115_l28`, PDF 115) now gives the sum
 over all integers as well as convergence of symmetric sums.
 Every added squared modulus outside the original interval
 is zero by Remark 5.3.8.
+For both formulas in the remark, `p115_l40` deduces mean square
+convergence from the uniform bounds by Exercise 5.2.6(a). It
+also checks pointwise and uniform convergence of the partial
+energies viewed as constants.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

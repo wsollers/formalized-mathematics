@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.FourierCoefficients
+import Tao.Analysis2.Chapter05.MeanSquareMetric
 
 /-! Fourier inversion for trigonometric polynomials, PDF 115.
 Corollary 5.3.6 identifies the coefficients on the original
@@ -167,6 +168,36 @@ theorem p115_l28 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f
     exact eventually_atTop.mpr ⟨N, fun M large => (exactSums M large).2.symm⟩
 
 abbrev PolynomialPlancherelFormula := @p115_l28
+
+def continuousPartialFourierMap (f : ContinuousPeriodicFunction) (M : ℕ) : PeriodicMap :=
+  asPeriodic (periodicTrigSum M (ContinuousFourierTransform f))
+
+/-- Remark 5.3.8, PDF 115. For the scalar identity, regard each
+energy as a constant periodic function. Both sums stabilize at the
+same threshold, so the uniform bounds also give mean square bounds. -/
+theorem p115_l40 {f : ContinuousPeriodicFunction} (polynomial : TrigPolynomial f.val) :
+    ConvergesIn MeanSquareDistance 1 (continuousPartialFourierMap f) (asPeriodic f.property) ∧
+    UniformLimitIn dist (fun M (_ : ℝ) => (continuousCoefficientEnergy M f : ℂ))
+      (fun _ => ((ContinuousPeriodicNorm f ^ 2 : ℝ) : ℂ)) ∧
+    PointwiseIn dist (fun M (_ : ℝ) => (continuousCoefficientEnergy M f : ℂ))
+      (fun _ => ((ContinuousPeriodicNorm f ^ 2 : ℝ) : ℂ)) ∧
+    ConvergesIn MeanSquareDistance 1
+      (fun M => asPeriodic (p109_l18 (continuousCoefficientEnergy M f : ℂ)))
+      (asPeriodic (p109_l18 ((ContinuousPeriodicNorm f ^ 2 : ℝ) : ℂ))) := by
+  obtain ⟨N, exactSums⟩ := remark_5_3_8 (f := f) polynomial
+  have uniform : UniformLimitIn dist (fun M (_ : ℝ) => (continuousCoefficientEnergy M f : ℂ))
+      (fun _ => ((ContinuousPeriodicNorm f ^ 2 : ℝ) : ℂ)) := by
+    intro ε positive
+    refine ⟨N+1, by omega, fun M large x => ?_⟩
+    change dist (continuousCoefficientEnergy M f : ℂ) ((ContinuousPeriodicNorm f ^ 2 : ℝ) : ℂ) < ε
+    rwa [(exactSums M (by omega)).2, dist_self]
+  refine ⟨?_, uniform, exercise_3_2_2_a (distLaws ℂ) uniform, ?_⟩
+  · exact exercise_5_2_6_a (continuousPartialFourierMap f) (asPeriodic f.property)
+      (p115_l15 (f := f) polynomial).1
+  · exact exercise_5_2_6_a (fun M => asPeriodic (p109_l18 (continuousCoefficientEnergy M f : ℂ)))
+      (asPeriodic (p109_l18 ((ContinuousPeriodicNorm f ^ 2 : ℝ) : ℂ))) uniform
+
+abbrev PolynomialMeanSquareInversion := @p115_l40
 
 end
 

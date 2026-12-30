@@ -2306,6 +2306,11 @@ In the Plancherel formula `p115_l28`, the finite energy identity
 gives the sum over the original interval of frequencies. Enlarging
 that interval to any finite superset adds only zero terms, which
 proves the bilateral identity directly.
+In `p115_l40`, each real energy is embedded as a constant
+complex periodic function to read the three modes of convergence
+in Remark 5.3.8 literally for the scalar series as well. The
+original frequency bound gives equality everywhere beyond it.
+Exercise 5.2.6(a) then applies to both sequences on the unit period.
 
 ## §5.4 Periodic convolution and uniform approximation
 

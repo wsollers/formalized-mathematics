@@ -84,12 +84,6 @@ theorem extendedPolynomialConvergence (polynomial : TrigPolynomial f) :
 def partialFourierMap (f : ℝ → ℂ) (N : ℕ) : PeriodicMap :=
   asPeriodic (periodicTrigSum N (FourierTransform f))
 
-theorem p115_l40 (hf : TrigPolynomial f) :
-    ConvergesIn MeanSquareDistance 1 (partialFourierMap f) (asPeriodic hf.1) :=
-  exercise_5_2_6_a _ _ (extendedPolynomialConvergence hf).1
-
-abbrev PolynomialMeanSquareInversion := @p115_l40
-
 end
 
 end Tao.Analysis2.Chapter05
