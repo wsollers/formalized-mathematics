@@ -74,9 +74,11 @@ theorem p374_l89 : Realcompact W₊ ∧
     @T35Space W₊ (SimpleExtension inferInstance {endpoint}) ∧
     ¬ @Realcompact W₊ (SimpleExtension inferInstance {endpoint}) := by
   haveI : CompactSpace W₊ := p339_l36.1
-  have separated : @T35Space W₊ (SimpleExtension inferInstance {endpoint}) :=
-    @T35Space.mk W₊ _ (problem_4_1_4_a inf_le_left (inferInstance : T0Space W₊))
-      (p357_l26 isClosed_singleton)
+  let extended := SimpleExtension (inferInstance : TopologicalSpace W₊) {endpoint}
+  have finer : extended ≤ (inferInstance : TopologicalSpace W₊) := inf_le_left
+  have separated : @T35Space W₊ extended :=
+    @T35Space.mk W₊ extended (problem_4_1_4_a finer inferInstance)
+      (p357_l26 (S := {endpoint}) isClosed_singleton)
   refine ⟨p180_l53,lt_of_le_of_ne inf_le_left (fun same => p340_l03 (p111_l23.mp same)),
     separated,fun real => p340_l25 ?_⟩
   have outside : @Realcompact ↥({endpoint}ᶜ : Set W₊)

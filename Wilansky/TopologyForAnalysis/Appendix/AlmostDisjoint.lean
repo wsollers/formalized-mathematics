@@ -174,7 +174,7 @@ theorem p372_l97 : ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ Pseud
 abbrev PseudocompactSpaceWithNonpseudocompactZeroSet := p372_l97
 
 theorem p374_l80 : ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ ¬ Realcompact X ∧
-    ∃ A B : Set X, A ∪ B = univ ∧ DiscreteTopology A ∧ Realcompact A ∧
+    ∃ A B : Set X, A ∪ B = Set.univ ∧ DiscreteTopology A ∧ Realcompact A ∧
       DiscreteTopology B ∧ Realcompact B ∧ B.Countable ∧ B.Infinite := by
   obtain ⟨F,_,separated,bounded,failure⟩ := maximalExample
   let s := branches F
@@ -201,7 +201,7 @@ abbrev HereditarilyRealcompactNeedNotBeNormal := p383_l53
 
 theorem p383_l57 : ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧ Realcompact X ∧
     ¬ T4Space X ∧ ∃ F : ℕ → Set X, (∀ n, IsClosed (F n) ∧ RegularParacompact (F n)) ∧
-      ⋃ n, F n = univ := by
+      ⋃ n, F n = Set.univ := by
   obtain ⟨s,separated,real,failure⟩ := treeExample
   exact ⟨Psi s,inferInstance,separated,real,failure,closedCover s⟩
 abbrev ClosedParacompactCoverOfNonnormalRealcompactSpace := p383_l57

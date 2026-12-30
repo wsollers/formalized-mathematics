@@ -5,7 +5,7 @@ noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter08
 open Set Topology TopologicalSpace Chapter04 Chapter05 Chapter07
 
-private def initialSegments : TopologicalSpace ℕ where
+def initialSegments : TopologicalSpace ℕ where
   IsOpen U := ∀ m n : ℕ, m ≤ n → n ∈ U → m ∈ U
   isOpen_univ _ _ _ _ := trivial
   isOpen_inter _ _ left right m n le hit := ⟨left m n le hit.1,right m n le hit.2⟩

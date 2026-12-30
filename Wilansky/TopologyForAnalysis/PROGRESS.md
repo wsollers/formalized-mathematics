@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 120 | 5 | 59 | 184 |
+| Tables 1–11, PDF 353–361 | 130 | 5 | 49 | 184 |
 | Tables 12–21, PDF 362–369 | 129 | 9 | 31 | 169 |
 | Tables 22–30, PDF 370–378 | 112 | 12 | 40 | 164 |
 | Tables 31–42, PDF 379–385 | 122 | 13 | 22 | 157 |
 | Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 530 | 40 | 161 | 731 |
-| Cumulative | 4790 | 427 | 299 | 5516 |
+| Appendix, PDF 349–388, printed 329–368 | 540 | 40 | 151 | 731 |
+| Cumulative | 4800 | 427 | 289 | 5516 |
 
 ## Chapter 1
 
@@ -790,6 +790,26 @@ refinement gives a finite subcover (`p359_l36`). For normal products
 of sequentially compact spaces (`p359_l66`), coordinate specializations
 replace the closed-point assumption unavailable in general normal spaces.
 
+[Compact covers](Appendix/CompactCovers.lean) supplies three Table 3
+proofs. Shifting one half of a compact space leaves an infinite discrete
+inverse limit (`p354_l112`). Separating consecutive naturals forces every
+finite initial segment to stay open (`p354_l117`). In a point-finite
+refinement, a sequence visiting each member at most once has no cluster
+point (`p355_l35`).
+
+[Complete sums](Appendix/CompleteSums.lean) links the bounded function
+criterion to Problem 9.1.114 (`p356_l07`) and reuses the nonclosed real
+sum of Problem 12.1.22 (`p356_l77`). For the positive sum result
+(`p356_l12`), the supplied proof works in the separated completion of
+the additive group. Pulling back the usual real uniformity by a swap
+gives a second complete uniformity whose join with the first is incomplete:
+the graph misses a limit on the diagonal (`p356_l79`, `p356_l80`).
+
+[Real function tests](Appendix/RealFunctionTests.lean) supplies the
+Table 5 separation proof using an open-set indicator (`p357_l47`) and
+the Table 6 interval argument for derivatives (`p358_l49`), using
+Darboux's intermediate-value property rather than continuity.
+
 The refutations concern the hemicompact k-space claim above, the
 point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
@@ -813,7 +833,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,516 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 299 open records, 138 from the chapters and 161 from the Appendix.
+all 289 open records, 138 from the chapters and 151 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

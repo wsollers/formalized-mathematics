@@ -27,7 +27,8 @@ theorem p366_l99 : ∃ B : Set (Set (ℝ → ℕ)), Subbase B ∧
   refine ⟨B,(theorem_2_6_3 B).mpr ⟨?_,?_⟩,?_,fun _ =>
     Chapter06.problem_6_7_202 (theorem_5_3_5 (X := ℝ → ℕ)).1⟩
   · rintro _ ⟨i,n,rfl⟩
-    exact (isOpen_discrete ({n} : Set ℕ)).preimage (continuous_apply i)
+    have evaluation : Continuous (fun f : ℝ → ℕ => f i) := continuous_apply i
+    exact (isOpen_discrete ({n} : Set ℕ)).preimage evaluation
   · intro f U near
     obtain ⟨S,finite,inside⟩ := Chapter06.p119_l36 near
     refine ⟨(fun i => strip i (f i)) '' S,finite.image _,?_,mem_sInter.mpr ?_,?_⟩

@@ -390,8 +390,10 @@ import Wilansky.TopologyForAnalysis.Appendix.ClopenExtensions
 import Wilansky.TopologyForAnalysis.Appendix.ClopenNeighborhoods
 import Wilansky.TopologyForAnalysis.Appendix.ClosedCompactCobases
 import Wilansky.TopologyForAnalysis.Appendix.ClosedSplits
+import Wilansky.TopologyForAnalysis.Appendix.CompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.CompactFactors
 import Wilansky.TopologyForAnalysis.Appendix.CompactTests
+import Wilansky.TopologyForAnalysis.Appendix.CompleteSums
 import Wilansky.TopologyForAnalysis.Appendix.ConnectedCharts
 import Wilansky.TopologyForAnalysis.Appendix.ConnectedProducts
 import Wilansky.TopologyForAnalysis.Appendix.ConvergentExamples
@@ -418,6 +420,7 @@ import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
 import Wilansky.TopologyForAnalysis.Appendix.PPoints
 import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
+import Wilansky.TopologyForAnalysis.Appendix.RealFunctionTests
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactOrdinals
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactSets
