@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, and §10.7 through (10.102) (printed pp. 1–102, PDF 18:1–119:9).
-The next passage begins at PDF 119:10.
+§10.6.4, and §10.7 through (10.103) (printed pp. 1–102, PDF 18:1–119:21).
+The next passage begins at PDF 119:19.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -56,8 +56,8 @@ Unreviewed material is outside the current counts.
 | §10.6.2 Methods of studying interior extrema | 104–106 | 6 | 0 | 2 | 8 |
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
-| §10.7 Through (10.102) | 113–119 | 21 | 2 | 4 | 27 |
-| Cumulative | 18–119 | 961 | 26 | 58 | 1045 |
+| §10.7 Through (10.103) | 113–119 | 22 | 2 | 4 | 28 |
+| Cumulative | 18–119 | 962 | 26 | 58 | 1046 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1580,6 +1580,12 @@ on a smaller ball for equations of class C².
 printed. `CompactImplicitDifferential.lean` verifies the
 counterexample with the inverse outside the brackets and
 proves the formula with the correct mixed partial.
+
+§10.7 Formula (10.103) (`formula_10_103`) identifies the
+vector equation with its scalar equations. The proof also
+translates continuity at a point into componentwise continuity.
+The first two lines about the derivative matrices precede the
+last extracted equation, so the next passage overlaps at 119:19.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

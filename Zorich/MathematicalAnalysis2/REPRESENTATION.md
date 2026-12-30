@@ -4193,3 +4193,13 @@ partial F″ₓᵧ. Use linearity of the inverse to factor it out
 of the two terms. For the scalar example on the preceding
 page this factorization leaves the incorrect value 1 and the
 correct value 0 unchanged.
+
+PDF 119:10–21. The opening observation about the size of
+higher derivatives motivates the specialization to Euclidean
+spaces. For each index in Fin n, `implicitComponent` retains
+both inputs in ℝᵐ × ℝⁿ and selects one coordinate of F.
+Extensionality recovers the vector equation. The Euclidean
+output space has the topology of the finite product, so
+continuity can be tested on the same scalar functions.
+Line 21 contains the final equation of (10.103), following
+the beginning of the next sentence in the extracted order.
