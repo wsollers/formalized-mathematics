@@ -459,6 +459,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.SecondImplicitDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitSecondDerivativeObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.CompactImplicitDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitCoordinates
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitPartialMatrices
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

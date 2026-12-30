@@ -4203,3 +4203,13 @@ output space has the topology of the finite product, so
 continuity can be tested on the same scalar functions.
 Line 21 contains the final equation of (10.103), following
 the beginning of the next sentence in the extracted order.
+
+PDF 119:19–48. The two partial derivatives are the
+differentials at x and y of the slices defined by fixing
+the other variable, as in §10.3 Definitions 3 and 4.
+No total differential of F is assumed. In the standard
+orthonormal bases the jth column is the image of the jth
+unit vector. Move along that vector with speed one, apply
+the differential of the slice and project onto coordinate i.
+The chain rule gives the derivative of the scalar component
+at parameter zero and identifies it with entry (i,j).
