@@ -214,4 +214,41 @@ abbrev VanishingUpperBound := @proposition_A_3_5 -- 246:41-47
 abbrev exercise_A_3_2 := @VanishingUpperBound
 abbrev CharacterizeByErrorSequence := @exercise_A_3_2 -- 247:5-6
 
+/-- Proposition A.3.6, supplied solution of Exercise A.3.3.
+An increasing sequence of indices is at least as far along
+as its position. To return from a K-tail, add K to the
+threshold for that tail. -/
+theorem proposition_A_3_6 (u : ℕ → X) (p : X) :
+    (SequenceLimit u p → ∀ v, IsSubsequence u v → SequenceLimit v p) ∧
+      ∀ K : ℕ, SequenceLimit (fun n => u (n + K)) p → SequenceLimit u p := by
+  constructor
+  · intro converges v subsequence
+    obtain ⟨indices, successive, terms⟩ :=
+      (BoundedRangeAndSubsequences u).2 v |>.mp subsequence
+    have position (n : ℕ) : n ≤ indices n := by
+      induction n with
+      | zero => exact Nat.zero_le _
+      | succ n previous => exact Nat.succ_le_of_lt (lt_of_le_of_lt previous (successive n))
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, tail⟩ := LimitByTails.mp converges ε positive
+    refine ⟨M, ?_⟩
+    intro n later
+    rw [terms n]
+    exact tail (indices n) (later.trans (position n))
+  · intro K converges
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, tail⟩ := LimitByTails.mp converges ε positive
+    refine ⟨M + K, ?_⟩
+    intro n later
+    have close := tail (n - K) (by omega)
+    change dist (u (n - K + K)) p < ε at close
+    rw [Nat.sub_add_cancel (show K ≤ n by omega)] at close
+    exact close
+abbrev SubsequencesAndFiniteShifts := @proposition_A_3_6 -- 246:48-51
+
+abbrev exercise_A_3_3 := @SubsequencesAndFiniteShifts
+abbrev ProveBothTailRules := @exercise_A_3_3 -- 247:7-8
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

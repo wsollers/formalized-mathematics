@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 141 | 146 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 142 | 145 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1880 | 397 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1881 | 396 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1150,6 +1150,13 @@ nonnegative, so their absolute values are the same distances.
 Conversely, once the absolute value of a termwise upper bound
 falls below the tolerance on a tail, so do the distances.
 The exercise links to this supplied proof.
+
+For Proposition A.3.6 the supplied solution of Exercise A.3.3
+first proves by induction that a strictly increasing index
+map sends each position to at least that position. The same
+threshold therefore works for the subsequence. In part (ii),
+a threshold `M` for the tail starting at the Guide's term
+`K + 1` gives threshold `M + K` for the whole sequence.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
