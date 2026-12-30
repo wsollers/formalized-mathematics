@@ -347,4 +347,28 @@ theorem exercise_A_3_4_b {u : ℕ → ℝ} {p : ℝ} :
     exact lt_of_le_of_lt (min_le_right 1 _) close
 abbrev TruncationPreservesLimits := @exercise_A_3_4_b -- 247:20-21
 
+/-- Exercise A.3.4(c), supplied example. The positive integers
+lie within truncated distance one of zero. Every subsequence
+is unbounded for the ordinary distance, contradicting part (b)
+and Proposition A.3.4 if it were to converge. -/
+theorem exercise_A_3_4_c :
+    ∃ u : ℕ → ℝ, (∀ n, truncatedDistance 0 (u n) ≤ 1) ∧
+      ∀ indices : ℕ → ℕ, StrictMono indices → ∀ p : ℝ,
+        ¬ LimitByDistance truncatedDistance (u ∘ indices) p := by
+  let u (n : ℕ) := (n : ℝ) + 1
+  refine ⟨u, fun _ => min_le_left _ _, ?_⟩
+  intro indices increasing p converges
+  have ordinary := TruncationPreservesLimits.mp converges
+  have bounded := LimitGivesBound ordinary
+  obtain ⟨center, B, bound⟩ := (BoundedRangeAndSubsequences (u ∘ indices)).1.mp bounded
+  obtain ⟨n, large⟩ := exists_nat_gt (B + center)
+  have later : n ≤ indices n := increasing.id_le n
+  have farther : B < u (indices n) - center := by
+    apply lt_sub_iff_add_lt.mpr
+    exact (large.trans_le (Nat.cast_le.mpr later)).trans (lt_add_one _)
+  have estimate := bound n
+  rw [Function.comp_apply, Real.dist_eq, abs_sub_comm] at estimate
+  exact farther.not_ge ((le_abs_self _).trans estimate)
+abbrev TruncatedBoundWithoutSubsequence := @exercise_A_3_4_c -- 247:22-22
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
