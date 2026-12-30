@@ -169,6 +169,7 @@ import Wilansky.TopologyForAnalysis.Chapter08.Evaluation
 import Wilansky.TopologyForAnalysis.Chapter08.DistanceProfiles
 import Wilansky.TopologyForAnalysis.Chapter08.Beta
 import Wilansky.TopologyForAnalysis.Chapter08.Comparison
+import Wilansky.TopologyForAnalysis.Chapter08.Bohr
 import Wilansky.TopologyForAnalysis.Chapter08.Disk
 import Wilansky.TopologyForAnalysis.Chapter08.CechComplete
 import Wilansky.TopologyForAnalysis.Chapter08.Extensions
@@ -384,6 +385,7 @@ import Wilansky.TopologyForAnalysis.Appendix.AlmostDisjoint
 import Wilansky.TopologyForAnalysis.Appendix.BaireProducts
 import Wilansky.TopologyForAnalysis.Appendix.BetaCompactness
 import Wilansky.TopologyForAnalysis.Appendix.BetaConnectedness
+import Wilansky.TopologyForAnalysis.Appendix.BohrLine
 import Wilansky.TopologyForAnalysis.Appendix.BranchSpaces
 import Wilansky.TopologyForAnalysis.Appendix.CategoryTests
 import Wilansky.TopologyForAnalysis.Appendix.ClopenExtensions
@@ -393,6 +395,7 @@ import Wilansky.TopologyForAnalysis.Appendix.ClosedSplits
 import Wilansky.TopologyForAnalysis.Appendix.CompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.CompactFactors
 import Wilansky.TopologyForAnalysis.Appendix.CompactTests
+import Wilansky.TopologyForAnalysis.Appendix.CompatibleMetrics
 import Wilansky.TopologyForAnalysis.Appendix.CompleteSums
 import Wilansky.TopologyForAnalysis.Appendix.ConnectedCharts
 import Wilansky.TopologyForAnalysis.Appendix.ConnectedProducts
@@ -407,6 +410,7 @@ import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
 import Wilansky.TopologyForAnalysis.Appendix.Decompositions
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
+import Wilansky.TopologyForAnalysis.Appendix.FiniteSequences
 import Wilansky.TopologyForAnalysis.Appendix.FirstCountability
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Appendix.Inversions
@@ -419,6 +423,7 @@ import Wilansky.TopologyForAnalysis.Appendix.MinimalCompactness
 import Wilansky.TopologyForAnalysis.Appendix.MinimalFilters
 import Wilansky.TopologyForAnalysis.Appendix.NeighborhoodCriteria
 import Wilansky.TopologyForAnalysis.Appendix.OpenClosureTests
+import Wilansky.TopologyForAnalysis.Appendix.OrderedBases
 import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
 import Wilansky.TopologyForAnalysis.Appendix.PPoints
 import Wilansky.TopologyForAnalysis.Appendix.Products

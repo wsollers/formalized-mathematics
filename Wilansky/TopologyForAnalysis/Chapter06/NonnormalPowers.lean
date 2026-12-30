@@ -131,10 +131,11 @@ theorem problem_6_7_202 : ¬ NormalSpace (ℝ → ℕ) := markedPowerNotNormal (
 abbrev ContinuumPowerOfNaturalsNotNormal := problem_6_7_202
 
 theorem uncountablePowerNotNormal (I : Type*) [Uncountable I] : ¬ NormalSpace (I → ℕ) := by
-  rcases Function.Embedding.total I ℝ with ⟨index⟩ | ⟨index⟩
-  · exact markedPowerNotNormal index
+  rcases Function.Embedding.total I ℝ with forward | backward
+  · exact markedPowerNotNormal forward.some
   -- Above the continuum, restriction to the real coordinates has a continuous section.
   intro normal
+  let index : ℝ ↪ I := backward.some
   let restrict := fun f : I → ℕ => f ∘ index
   let extend := fun f : ℝ → ℕ => f ∘ invFun index
   have retract : LeftInverse restrict extend := fun f => funext fun x =>

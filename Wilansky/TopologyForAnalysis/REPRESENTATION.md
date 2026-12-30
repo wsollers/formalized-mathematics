@@ -390,6 +390,13 @@ aliases do not count as extra source items.
   Hausdorff order, comparison maps carry remainders onto remainders.
   The proof only uses Hausdorffness of the source compactification;
   the indiscrete example shows why it cannot simply be dropped.
+- `Bohr.Hull A` is the closure of the evaluation image for all continuous
+  additive characters into `ℝ/ℤ`. The canonical homomorphism has dense
+  range; injectivity is equivalent to separation by characters, not an
+  extra axiom. On the real line it is injective but not an embedding.
+  `BohrLine` in Tables 7 and 24 is the **image** with the subspace
+  topology, not its compact closure. The sequence argument uses real
+  frequencies and is only asserted for the line.
 - Real-valued tests are `ContinuousMap`s. `CStarEmbedded` restricts
   the tests to bounded ones; `CEmbedded` does not. `KEmbedded` and
   `RKEmbedded` quantify over compact Hausdorff and realcompact
@@ -634,6 +641,21 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Table 3 (`p355_l27`) quantifies over metrics giving the specified
+  topology. The disjunction is **inside** that quantifier: one metric
+  must be both incomplete and unbounded to contradict it. Table 4's
+  compatible-distance correction (`p356_l09_compatible`) changes the
+  distance. `p356_l09_quotient` handles indistinguishable points by
+  pulling back from the separation quotient.
+- In Tables 1, 21 and 30, `StrictLF` uses strictly increasing closed
+  Fréchet subspaces with their induced topologies and the universal
+  property for linear maps to locally convex spaces. `BornologicalVectorSpace`
+  uses the seminorm criterion: a seminorm bounded on every bounded set
+  is continuous. The finite sequences carry the topology of **all**
+  seminorms, not the topology inherited from the product of lines.
+- Table 30 uses a local base at the identity ordered by inclusion.
+  The group in Table 24 (`p372_l81`) is abelian, so the right uniformity
+  used in the statement agrees with the left one.
 - In Tables 2 and 3 minimality compares topologies on the same carrier.
   Lean's `t ≤ s` means that `s` is coarser. In the T2½ row only
   Hausdorffness must survive coarsening; in the completely regular T3

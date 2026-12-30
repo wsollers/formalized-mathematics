@@ -48,10 +48,10 @@ part of the [default build](../../BUILD.md).
 | 8.1 | 106 | 9 | 4 | 119 |
 | 8.2 | 31 | 0 | 2 | 33 |
 | 8.3 | 87 | 1 | 2 | 90 |
-| 8.4 | 42 | 0 | 3 | 45 |
+| 8.4 | 44 | 0 | 2 | 46 |
 | 8.5 | 63 | 4 | 5 | 72 |
 | 8.6 | 100 | 1 | 5 | 106 |
-| Chapter08, PDF 157–186, printed 137–166 | 429 | 15 | 21 | 465 |
+| Chapter08, PDF 157–186, printed 137–166 | 431 | 15 | 20 | 466 |
 | 9.1 | 90 | 10 | 6 | 106 |
 | 9.2 | 52 | 2 | 2 | 56 |
 | 9.3 | 99 | 11 | 9 | 119 |
@@ -84,13 +84,13 @@ part of the [default build](../../BUILD.md).
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 304 | 64 | 15 | 383 |
-| Tables 1–11, PDF 353–361 | 145 | 5 | 34 | 184 |
-| Tables 12–21, PDF 362–369 | 133 | 9 | 27 | 169 |
-| Tables 22–30, PDF 370–378 | 115 | 12 | 37 | 164 |
+| Tables 1–11, PDF 353–361 | 149 | 5 | 31 | 185 |
+| Tables 12–21, PDF 362–369 | 134 | 9 | 26 | 169 |
+| Tables 22–30, PDF 370–378 | 121 | 12 | 31 | 164 |
 | Tables 31–42, PDF 379–385 | 125 | 13 | 19 | 157 |
 | Notes 1–43, PDF 386–388 | 47 | 1 | 9 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 565 | 40 | 126 | 731 |
-| Cumulative | 4825 | 427 | 264 | 5516 |
+| Appendix, PDF 349–388, printed 329–368 | 576 | 40 | 116 | 732 |
+| Cumulative | 4838 | 427 | 253 | 5518 |
 
 ## Chapter 1
 
@@ -321,8 +321,8 @@ Twelve items remain open:
 ## Chapter 8
 
 The 30 pages use extraction-order locators, including continuations where
-the scan groups labels separately from their questions. The 47 modules
-are **uncompiled, unverified Lean drafts**. All 178 numbered problems
+the scan groups labels separately from their questions. The 48 modules
+include the new [Bohr model](Chapter08/Bohr.lean), pending CI. All 178 numbered problems
 are inventoried: 45 ordinary, 109 in the 100 series and 24 in the 200
 series. Of 259 records of kind `problem`, 238 are implemented, eight
 referenced and thirteen open. Notes, definitions, refutations and repairs
@@ -337,7 +337,7 @@ are recorded separately.
 | 8.5 | 1–13 | 101–116, 201–203 |
 | 8.6 | 1–8 | 101–122, 201–202 |
 
-The 21 open records include original formulations with separate
+The 20 open records include original formulations with separate
 counterexamples or corrections:
 
 - §8.1: the cofinite hint in 107, the T1 restoration claim in 121,
@@ -347,8 +347,11 @@ counterexamples or corrections:
   independently. Injectivity and failure of embedding are retained.
 - §8.3: the nonmeasurable-set application of beta is not formalized;
   the noncompactness conclusion in 207 needs a nonempty space.
-- §8.4: the two Bohr assertions lack a specified group model. The
-  no-point remark needs additional hypotheses on the original space.
+- §8.4: character evaluation gives a supplied proof of the injectivity
+  criterion and failure of embedding on the line (`p172_l14`). The
+  sequence proof for the line (`p172_l18_real`) does not settle the
+  general group claim. The no-point remark needs additional hypotheses
+  on the original space.
 - §8.5: normality without T1 in 103 and 201, the singleton exceptions
   in the product remark and 116, and the cardinal gap in 203. The
   Tietze argument gives a strict continuum bound and a result under CH.
@@ -542,7 +545,7 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
-The Appendix has 60 modules. The introduction, rotated
+The Appendix has 64 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -554,7 +557,7 @@ that remain open, including the Hilbert cube, products of countably
 compact spaces, and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 23 separate refutations and 14 corrections, give 731 records.
+plus 23 separate refutations and 15 corrections, give 732 records.
 Introductory illustrations reuse the corresponding entries.
 
 Six supplied proofs in Tables 18, 19 and 24 await the full Lean build.
@@ -854,6 +857,22 @@ to separate semiregularity from regularity (`p382_l46`). In Table 40,
 ±1, so even their closed convex hull cannot distinguish two points of
 a connected subset (`p384_l61`).
 
+Ten further Appendix claims have supplied proofs pending the full Lean
+build. [Finite sequences](Appendix/FiniteSequences.lean) give a strict
+LF space which is neither Baire nor metrizable (`p353_l92`, `p369_l92`)
+and show that neither bornologicity nor countably infinite dimension with
+local convexity implies pseudometrizability (`p378_l51`, `p378_l63`).
+[Ordered bases](Appendix/OrderedBases.lean) give different answers for
+vector spaces and groups (`p378_l34`, `p378_l77`). The group also has
+uniformly continuous but unbounded real tests (`p372_l81`).
+The [Bohr real line](Appendix/BohrLine.lean) is totally bounded but
+neither pseudocompact nor countably compact (`p372_l79`, `p359_l94`).
+[Compatible metrics](Appendix/CompatibleMetrics.lean) adds a real
+coordinate to an incomplete metric to make it unbounded without
+restoring completeness (`p355_l27`). The Table 4 correction
+`p356_l09_compatible` concerns a choice of distance; it does not close
+the fixed-distance claim refuted by Problem 9.1.208.
+
 The refutations concern the hemicompact k-space claim above, the
 point at infinity for a compact connected
 source, four countable compactness tests, two compact-coherence tests,
@@ -874,10 +893,10 @@ from hereditary compact coherence to Fréchet–Urysohn for Hausdorff spaces.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,516 distinct records,
+The [inventory](coverage/manifest.json) contains 5,518 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 264 open records, 138 from the chapters and 126 from the Appendix.
+all 253 open records, 137 from the chapters and 116 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
