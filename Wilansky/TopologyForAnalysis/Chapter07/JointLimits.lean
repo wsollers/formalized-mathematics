@@ -122,11 +122,10 @@ private theorem fresh (d : Request) (S : Set B) (small : #S < #B) :
     apply mk_range_le.trans_lt
     simp only [mk_prod,lift_id]
     exact Cardinal.mul_lt_of_lt large.le (mk_le_aleph0.trans_lt large) small
-  have bound : #(range (eta (X := ℕ)) ∪ range bad) < #B :=
+  have bound : #(range (eta (X := ℕ)) ∪ range bad : Set B) < #B :=
     mk_union_le _ _ |>.trans_lt (Cardinal.add_lt_of_lt large.le
       (mk_range_le.trans_lt (by rw [mk_nat]; exact large)) few)
-  obtain ⟨z,_,outside⟩ := not_subset.mp (show ¬ (univ : Set B) ⊆ range eta ∪ range bad from
-    fun covers => bound.not_ge (mk_univ.symm.le.trans (mk_le_mk_of_subset covers)))
+  obtain ⟨z,outside⟩ := compl_nonempty_of_mk_lt_mk bound
   refine ⟨z,fun hit => outside (.inl hit),disjoint_left.mpr ?_⟩
   rintro _ ⟨u,⟨member,unique⟩,rfl⟩ old
   exact outside (.inr ⟨(⟨u,member⟩,⟨_,old⟩),leftInverse_invFun unique z⟩)
@@ -137,14 +136,14 @@ private theorem paint :
     ∃ c : B → ℕ, ∀ d : Request, ∃ z : B, z ∉ range eta ∧ ∀ y ∈ block d z, c y = d.1 := by
   classical
   obtain ⟨order,founded,small⟩ := Chapter10.problem_10_2_202 Request
-  letI : LT Request := order.toLT
-  letI : WellFoundedLT Request := founded
-  let past (d : Request) (p : ∀ e : Request, e < d → B) : Set B :=
-    ⋃ e : Iio d, block e.val (p e.val e.property)
-  have step (d : Request) (p : ∀ e : Request, e < d → B) :
+  -- Use the chosen well-order throughout, not the product order on requests.
+  let earlierThan (d : Request) := {e : Request // order.lt e d}
+  let past (d : Request) (p : ∀ e : Request, order.lt e d → B) : Set B :=
+    ⋃ e : earlierThan d, block e.val (p e.val e.property)
+  have step (d : Request) (p : ∀ e : Request, order.lt e d → B) :
       ∃ z : B, z ∉ range eta ∧ Disjoint (block d z) (past d p) := by
     apply fresh
-    refine (mk_iUnion_le (fun e : Iio d => block e.val (p e.val e.property))).trans_lt
+    refine (mk_iUnion_le (fun e : earlierThan d => block e.val (p e.val e.property))).trans_lt
       (Cardinal.mul_lt_of_lt large.le
       ((small d).trans_le requestBound) (lt_of_le_of_lt (ciSup_le' ?_) large))
     intro e
@@ -153,22 +152,22 @@ private theorem paint :
     apply Set.Countable.image
     exact e.val.2.countable_toSet.mono fun _ h => h.1
   let pick := fun d p => (step d p).choose
-  let point : Request → B := WellFoundedLT.fix (motive := fun _ => B) pick
+  let point := founded.wf.fix (C := fun _ : Request => B) pick
   have chosen (d : Request) : point d ∉ range eta ∧
       Disjoint (block d (point d)) (past d (fun e _ => point e)) := by
     have eq : point d = pick d (fun e _ => point e) :=
-      WellFoundedLT.fix_eq (motive := fun _ => B) pick d
+      founded.wf.fix_eq pick d
     rw [eq]
     exact (step d (fun e _ => point e)).choose_spec
-  have exclusive {d e : Request} (earlier : d < e) :
+  have exclusive {d e : Request} (earlier : order.lt d e) :
       Disjoint (block d (point d)) (block e (point e)) :=
-    (chosen e).2.symm.mono_left (subset_iUnion (fun i : Iio e => block i.val (point i.val))
+    (chosen e).2.symm.mono_left (subset_iUnion (fun i : earlierThan e => block i.val (point i.val))
       ⟨d,earlier⟩)
   have assign (y : B) : ∃ k : ℕ, ∀ d : Request, y ∈ block d (point d) → k = d.1 := by
     by_cases used : ∃ e : Request, y ∈ block e (point e)
     · obtain ⟨e,member⟩ := used
       refine ⟨e.1,fun d hit => ?_⟩
-      rcases lt_trichotomy d e with before | rfl | after
+      rcases @lt_trichotomy Request order d e with before | rfl | after
       · exact (disjoint_left.mp (exclusive before) hit member).elim
       · rfl
       · exact (disjoint_left.mp (exclusive after) member hit).elim

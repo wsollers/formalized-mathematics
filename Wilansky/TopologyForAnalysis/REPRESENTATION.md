@@ -694,6 +694,11 @@ aliases do not count as extra source items.
   uniform convergence on compact sets. The interpolants form a net
   indexed by finite subsets ordered by inclusion, not a sequence of
   functions indexed by points.
+- The `n.CII` example in Table 4 (`p356_l64`, printed 336) instead
+  uses the supremum norm on bounded real sequences, modeled as bounded
+  continuous functions on discrete ℕ. The hyperplane inherits this norm.
+  Meagreness in the hyperplane would imply meagreness of its image in
+  the ambient space, contradicting Problem 12.4.203.
 - In Table 7 absolute sequential closedness tests the embedded copy in
   Hausdorff superspaces. The proof needs only the universe of the
   original space: the extension has carrier `Option X`.

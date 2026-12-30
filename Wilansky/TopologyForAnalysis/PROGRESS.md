@@ -8,9 +8,10 @@ The [full Lean build of `dbdf2d5c`](https://github.com/wsollers/formalized-mathe
 passed, including the Wilansky root. References below to uncompiled
 drafts describe the original source pass, not the status of that revision.
 The ten supplied proofs for §5.4, Tables 3, 16, 19, 24, 31 and 42 and
-Note 41, the six product results for §7.4 and Table 24, and the six
-separation and cover results for Tables 18, 23 and 38 are included in
-the implementation counts but await confirmation by the full Lean build.
+Note 41, the six product results for §7.4 and Table 24, the six
+separation and cover results for Tables 18, 23 and 38, and the Table 4
+hyperplane are included in the implementation counts but await
+confirmation by the full Lean build.
 
 | Scope | Implemented | Referenced | Open | Total |
 |---|---:|---:|---:|---:|
@@ -92,13 +93,13 @@ the implementation counts but await confirmation by the full Lean build.
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
-| Tables 1–11, PDF 353–361 | 158 | 5 | 30 | 193 |
+| Tables 1–11, PDF 353–361 | 159 | 5 | 29 | 193 |
 | Tables 12–21, PDF 362–369 | 139 | 9 | 21 | 169 |
 | Tables 22–30, PDF 370–378 | 131 | 12 | 21 | 164 |
 | Tables 31–42, PDF 379–385 | 131 | 13 | 13 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 607 | 40 | 93 | 740 |
-| Cumulative | 4874 | 427 | 225 | 5526 |
+| Appendix, PDF 349–388, printed 329–368 | 608 | 40 | 92 | 740 |
+| Cumulative | 4875 | 427 | 224 | 5526 |
 
 ## Chapter 1
 
@@ -586,6 +587,10 @@ The remaining 641 table assertions and 53 independent note items,
 plus 27 separate refutations and 19 corrections, give 740 records.
 Introductory illustrations reuse the corresponding entries.
 
+For Table 4 (`p356_l64`), the supplied [normed-space example](Appendix/WeakEvaluations.lean)
+uses Problem 12.4.203 to find a nonmeagre hyperplane of the bounded
+real sequences. A complete hyperplane would be closed and nowhere dense.
+
 The supplied [ordinal extension](Appendix/SeparableOrdinalExtension.lean)
 is a separable normal Hausdorff space that is neither Lindelöf nor
 paracompact (Tables 18 and 23, `p366_l89`, `p371_l74`). Its countable
@@ -977,7 +982,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,526 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 225 open records, 132 from the chapters and 93 from the Appendix.
+all 224 open records, 132 from the chapters and 92 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

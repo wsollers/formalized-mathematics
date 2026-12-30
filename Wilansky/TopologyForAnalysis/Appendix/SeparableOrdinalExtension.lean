@@ -31,7 +31,10 @@ private theorem embedded : IsEmbedding code := by
     obtain ⟨i,eq⟩ := bound.surjective ⟨x.val,small⟩
     have same : (bound i).val = x.val := congrArg Subtype.val eq
     have left : x ∈ segment i := mem_Iic.mpr same.ge
-    have right : y ∉ segment i := fun hit => less.not_ge ((mem_Iic.mp hit).trans same.le)
+    have right : y ∉ segment i := by
+      intro hit
+      change y.val ≤ (bound i).val at hit
+      exact (show x.val < y.val from less).not_ge (hit.trans same.le)
     intro equal
     have h := congrFun equal i
     simp [code,left,right] at h

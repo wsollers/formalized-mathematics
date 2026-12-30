@@ -150,7 +150,6 @@
     {"id":"p356_l26","pdf":[356,356],"lines":[26,26],"issue":"The finite-sequence example realizes a strict LF topology. Completeness for an arbitrary strict inductive limit of Fréchet spaces still requires a general argument for Cauchy filters."},
     {"id":"p356_l52","pdf":[356,356],"lines":[52,52],"issue":"For the weak-star ℓ¹ example in Note 3 one must establish the stated restricted completeness together with an actual nonconvergent Cauchy filter."},
     {"id":"p356_l62","pdf":[356,356],"lines":[62,62],"issue":"For the weak-star ℓ¹ example in Note 3 one must establish the stated restricted completeness together with an actual nonconvergent Cauchy filter."},
-    {"id":"p356_l64","pdf":[356,356],"lines":[64,64],"issue":"Need an explicit incomplete normed subspace with the required barrel or category property; incompleteness alone does not suffice."},
     {"id":"p356_l70","pdf":[356,356],"lines":[70,70],"issue":"The topology on the bidual and the relation between the evaluation map and the original completeness structure need to be established."},
     {"id":"p357_l59","pdf":[357,357],"lines":[59,59],"issue":"No regular Hausdorff example separating points from closed sets topologically but not by real functions is formalized with the indicated additional properties."},
     {"id":"p358_l23","pdf":[358,358],"lines":[23,23],"issue":"The point at infinity is isolated for compact domains.","counterexample":"p358_l23_counterexample","correction":"p358_l23_corrected"},

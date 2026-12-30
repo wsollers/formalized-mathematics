@@ -1,6 +1,8 @@
 import Wilansky.TopologyForAnalysis.Chapter08.Remainders
 import Wilansky.TopologyForAnalysis.Chapter10.Finiteness
+import Wilansky.TopologyForAnalysis.Chapter11.Completeness
 import Wilansky.TopologyForAnalysis.Chapter12.Duality
+import Wilansky.TopologyForAnalysis.Chapter12.Hyperplanes
 import Wilansky.TopologyForAnalysis.Chapter12.VectorExamples
 import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.Normed.Module.DoubleDual
@@ -93,6 +95,25 @@ theorem p361_l61 [FiniteDimensional ℝ (X →ᵇ ℝ)] : Finite X := by
     exact Pi.linearIndependent_single_one ℕ ℝ
   exact Module.Finite.not_linearIndependent_of_infinite _ independent
 abbrev FiniteDimensionalBoundedFunctionsForceFiniteness := @p361_l61
+
+-- A nonmeagre hyperplane in the Banach space of bounded sequences
+-- cannot be closed: a proper subspace has empty interior.
+theorem p356_l64 : ∃ H : Submodule ℝ (ℕ →ᵇ ℝ),
+    IsCoatom H ∧ Chapter09.SecondInItself H ∧ ¬ CompleteSpace H := by
+  have infinite : ¬ FiniteDimensional ℝ (ℕ →ᵇ ℝ) := by
+    intro finite
+    exact (p361_l61 (X := ℕ)).false
+  obtain ⟨H,maximal,large⟩ := problem_12_4_203 infinite
+    (not_isMeagre_of_isOpen isOpen_univ univ_nonempty)
+  refine ⟨H,maximal,Or.inr ?_,fun complete => ?_⟩
+  · intro small
+    apply large
+    simpa using IsInducing.subtypeVal.isMeagre_image (show IsMeagre (univ : Set H) from small)
+  have closed := (Chapter11.problem_11_3_8_b (H : Set (ℕ →ᵇ ℝ))).mp complete
+  apply large
+  apply IsNowhereDense.isMeagre
+  rw [IsNowhereDense,closed.closure_eq,problem_12_4_110_b H maximal.1]
+abbrev NonmeagreNormedHyperplaneNotComplete := p356_l64
 
 theorem p361_l62 (reflexive : NormReflexive (X →ᵇ ℝ)) : Finite X := by
   classical
