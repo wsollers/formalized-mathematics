@@ -46,7 +46,7 @@ abbrev KernelOfProjectionLiftsToFiber := @p210_l19
 lemma cylinderLoop (x : X) (map : C(I × Box n,X))
     (fixed : ∀ z ∈ horn (Fin n), map z = x) (top : ∀ z, map (1,z) = x) :
     ∃ a : ↥(GenLoop (Fin (n+1)) X x), ∀ z, a.val ((splitBox n).symm z) = map z := by
-  refine ⟨⟨map.comp (splitBox n).toContinuousMap,?_⟩,?_⟩
+  refine ⟨⟨map.comp ⟨splitBox n,(splitBox n).continuous⟩,?_⟩,?_⟩
   · intro u edge
     change map (splitBox n u) = x
     have faces := boxEdge (splitBox n u)
@@ -128,8 +128,7 @@ private lemma changeSpeed {y : Y} (a b : ↥(GenLoop (Fin (n+1)) Y y))
     change a.val (run s u) = a.val u
     have faces := boxEdge (splitBox n u)
     rw [Homeomorph.symm_apply_apply] at faces
-    apply Eq.trans _ (a.property u edge).symm
-    apply a.property
+    refine (a.property _ ?_).trans (a.property u edge).symm
     apply (boxEdge _).mpr
     rcases faces.mp edge with endFace|side
     · left
@@ -197,7 +196,7 @@ theorem figure_9_7 (fibration : SerreFibration p) (x : X) (c : HigherGroup (n+1)
   · rintro ⟨d,rfl⟩
     obtain ⟨a,rfl⟩ := Quotient.exists_rep d
     let lift : MarkedLift p x (loopImage p a) :=
-      ⟨a.val.comp (splitBox n).symm.toContinuousMap,fun _ => rfl,
+      ⟨a.val.comp ⟨(splitBox n).symm,(splitBox n).symm.continuous⟩,fun _ => rfl,
         fun z member => a.property _ ((boxEdge z).mpr (Or.imp Or.inl id member))⟩
     have top : lift.top = GenLoop.const := GenLoop.ext _ _ fun z =>
       Subtype.ext (a.property _ ((boxEdge (1,z)).mpr (.inl (.inr rfl))))

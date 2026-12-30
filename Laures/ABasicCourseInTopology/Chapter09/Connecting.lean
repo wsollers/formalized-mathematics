@@ -19,7 +19,7 @@ variable {p : C(X,Y)} {x : X} {a b : ↥(GenLoop (Fin (n+1)) Y (p x))}
 
 lemma markedLiftExists (fibration : SerreFibration p) (x : X)
     (loop : ↥(GenLoop (Fin (n+1)) Y (p x))) : Nonempty (MarkedLift p x loop) := by
-  let motion := loop.val.comp (splitBox n).symm.toContinuousMap
+  let motion : C(I × Box n,Y) := loop.val.comp ⟨(splitBox n).symm,(splitBox n).symm.continuous⟩
   obtain ⟨lift,over,fixed⟩ := liftRelative fibration motion (fun _ => x) continuousOn_const (by
     intro z member
     exact (loop.property _ ((boxEdge z).mpr (Or.imp Or.inl id member))).symm)
