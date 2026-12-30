@@ -391,4 +391,19 @@ theorem exercise_A_3_5 {u : ℕ → X} {p : X} (converges : SequenceLimit u p)
   exact tail (f n) reached
 abbrev InjectiveIndices := @exercise_A_3_5 -- 247:23-26
 
+/-- Exercise A.3.6, supplied proof. At tolerance one a term
+on the tail cannot differ from the limit. This also applies
+to the first term of the tail. -/
+theorem exercise_A_3_6 {u : ℕ → X} {p : X}
+    (unitDistance : ∀ x y : X, x ≠ y → dist x y = 1) (converges : SequenceLimit u p) :
+    ∃ K : ℕ, ∀ n ≥ K, u n = u K := by
+  obtain ⟨K, close⟩ := LimitByTails.mp converges 1 zero_lt_one
+  have atLimit (n : ℕ) (later : K ≤ n) : u n = p := by
+    by_contra different
+    have near := close n later
+    rw [unitDistance (u n) p different] at near
+    exact lt_irrefl _ near
+  exact ⟨K, fun n later => (atLimit n later).trans (atLimit K le_rfl).symm⟩
+abbrev ConstantDiscreteTail := @exercise_A_3_6 -- 247:27-29
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

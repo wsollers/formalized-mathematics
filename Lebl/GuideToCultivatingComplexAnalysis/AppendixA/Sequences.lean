@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev exercise_A_3_6 := @exercise_7_3_6
-abbrev ConstantDiscreteTail := @exercise_A_3_6 -- 247:27-29
-
 abbrev p247_l30 := @p277_l50
 abbrev DensityBySequences := @p247_l30 -- 247:30-31
 
