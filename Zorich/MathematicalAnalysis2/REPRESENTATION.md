@@ -4063,3 +4063,13 @@ may therefore be weak. Keep the same γ for every ε and choose
 δ from (10.98). The image of the closed ε-ball lies in the open
 ε-ball as displayed in (10.99), which also gives the closed-ball
 invariance announced on lines 33–42.
+
+PDF 116:3–11. The iteration is a self-map of the closed
+ε-ball. As a closed subspace of Y this ball is complete and
+it contains zero. The estimate of (10.97) gives coefficient
+1/2 in (9.20) for the restricted map. Apply the nonempty form
+of the contraction principle in §9.7, using the same iteration
+and limit argument as in that section. Its continuity step
+uses the metric criterion of §9.6 directly. The fixed point
+lies in the open ε-ball by (10.99). Uniqueness holds throughout
+the closed ball, so in particular it holds in the open ball V.

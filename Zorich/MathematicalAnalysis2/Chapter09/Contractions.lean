@@ -1,6 +1,5 @@
 import Zorich.MathematicalAnalysis2.Chapter09.FixedPoint
-import Zorich.MathematicalAnalysis2.Chapter09.MappingContinuity
-import Zorich.MathematicalAnalysis2.Chapter09.Category
+import Zorich.MathematicalAnalysis2.Chapter09.SequentialCompleteness
 import Mathlib.Algebra.Order.Field.GeomSum
 
 namespace Zorich.MathematicalAnalysis2.Chapter09
@@ -21,7 +20,7 @@ def definition_9_7_2 (f : X → X) := ∃ q, p051_l26 f q
 theorem theorem_9_7_obstruction :
     CompleteSpace (∅ : Set ℝ) ∧ ∃ g : (∅ : Set ℝ) → (∅ : Set ℝ),
       definition_9_7_2 g ∧ ¬ ∃ a, definition_9_7_1 g a := by
-  refine ⟨exercise_9_5_2_a_obstruction.1, id,
+  refine ⟨isClosed_empty.isComplete.completeSpace_coe, id,
     ⟨1/2, by norm_num, by norm_num, fun x _ => x.property.elim⟩, ?_⟩
   rintro ⟨x, _⟩
   exact x.property.elim
@@ -77,12 +76,12 @@ theorem p052_l17 [CompleteSpace X] (contracts : p051_l26 f q) (x : X) :
 
 -- PDF 52:21–22. The same tolerance works in the domain.
 theorem p052_l21 (contracts : p051_l26 f q) : Continuous f := by
-  apply (definition_9_6_4 f).mpr
+  apply continuous_iff_continuousAt.mpr
   intro a
-  apply (p047_l36 f a).mpr
+  apply Metric.continuousAt_iff.mpr
   intro ε positive
   refine ⟨ε, positive, fun x near => ?_⟩
-  exact (contracts.2.2 a x).trans_lt ((mul_le_of_le_one_left dist_nonneg contracts.2.1.le).trans_lt near)
+  exact (contracts.2.2 x a).trans_lt ((mul_le_of_le_one_left dist_nonneg contracts.2.1.le).trans_lt near)
 
 -- PDF 52:23–28. The shifted sequence has both a and f(a) as limits.
 theorem p052_l23 (contracts : p051_l26 f q) {x a : X}

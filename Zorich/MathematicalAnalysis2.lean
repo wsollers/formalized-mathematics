@@ -7,6 +7,7 @@ import Zorich.MathematicalAnalysis2.Chapter09.Products
 import Zorich.MathematicalAnalysis2.Chapter09.MetricProblems
 import Zorich.MathematicalAnalysis2.Chapter09.Hausdorff
 import Zorich.MathematicalAnalysis2.Chapter09.Topologies
+import Zorich.MathematicalAnalysis2.Chapter09.OpenNeighborhood
 import Zorich.MathematicalAnalysis2.Chapter09.Weight
 import Zorich.MathematicalAnalysis2.Chapter09.Germs
 import Zorich.MathematicalAnalysis2.Chapter09.Density
@@ -444,6 +445,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.ImplicitDerivativeBound
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitContraction
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitCenterEstimate
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitInvariantBall
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitBallFixedPoint
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

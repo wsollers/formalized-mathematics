@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis2.Chapter09.Contractions
+import Zorich.MathematicalAnalysis2.Chapter09.OpenNeighborhood
 import Zorich.MathematicalAnalysis2.Chapter09.UniformCompleteness
 import Mathlib.Topology.Order.ProjIcc
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus

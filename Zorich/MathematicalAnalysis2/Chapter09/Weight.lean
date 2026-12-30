@@ -1,4 +1,5 @@
 import Zorich.MathematicalAnalysis2.Chapter09.Topologies
+import Zorich.MathematicalAnalysis2.Chapter09.OpenNeighborhood
 import Mathlib.SetTheory.Cardinal.Basic
 
 namespace Zorich.MathematicalAnalysis2.Chapter09
@@ -110,9 +111,7 @@ section Neighborhoods
 
 variable [TopologicalSpace X]
 
--- PDF 28:13–16. Here a neighborhood must itself be open.
-def definition_9_2_5 (x : X) (U : Set X) : Prop := IsOpen U ∧ x ∈ U
-
+-- PDF 28:15–16. Collect all the neighborhoods of x.
 def p028_l15 (x : X) := {U | definition_9_2_5 x U}
 
 -- PDF 28:17–23. Each open set containing x serves as its own
@@ -137,7 +136,6 @@ abbrev RationalEuclideanBalls := @p028_l07
 abbrev CountableEuclideanBase := @p028_l09
 abbrev NoFiniteGenerators := @p028_l10
 abbrev EuclideanWeight := @example_9_2_3
-abbrev TopologicalNeighborhood := @definition_9_2_5
 abbrev NeighborhoodFamily := @p028_l15
 abbrev NeighborhoodBase := @p028_l17
 abbrev TopologyFromNeighborhoods := @p028_l18
