@@ -1,5 +1,6 @@
 import Tao.Analysis2.Chapter05.PeriodicApproximation
 import Tao.Analysis2.Chapter05.FiniteFourierInversion
+import Tao.Analysis2.Chapter05.FourierProjection
 
 /-! Theorem 5.5.1 (PDF 120). The Fourier residual is orthogonal
 to every character in the finite band, hence to every linear
@@ -32,12 +33,14 @@ theorem innerDifferenceRight (hf : ContinuousPeriodic f) (hg : ContinuousPeriodi
 theorem partialSumPeriodic (N : ℕ) (f : ℝ → ℂ) : ContinuousPeriodic (fourierSum N f) :=
   periodicTrigSum ..
 
-theorem p120_l36 (hf : ContinuousPeriodic f) (hn : n ∈ frequencyBand N) :
+theorem extendedResidualAgainstCharacter (hf : ContinuousPeriodic f)
+    (included : n ∈ frequencyBand N) :
     PeriodicInner (f - fourierSum N f) (character n) = 0 := by
-  rw [innerDifferenceLeft hf (partialSumPeriodic ..) (p113_l29 n),fourierSum,
-    extendedTrigCoefficient,truncated,if_pos hn,FourierTransform,sub_self]
-
-abbrev FourierResidualAgainstCharacter := @p120_l36
+  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
+    fourierTransformExtension ⟨f, hf⟩
+  rw [fourierSum, agreement]
+  exact (periodicInnerExtension (projectionResidual N ⟨f, hf⟩) (characterFunction n)).trans
+    (p120_l36 ⟨f, hf⟩ included)
 
 theorem residualAgainstSum (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :
     PeriodicInner (f - fourierSum N f) (trigSum M c) = 0 := by
@@ -47,7 +50,7 @@ theorem residualAgainstSum (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ �
       PeriodicInner (character n) (f - fourierSum N f)) = 0 := by
     apply Finset.sum_eq_zero
     intro n hn
-    rw [extendedInnerHermitian hr (p113_l29 n),p120_l36 hf (bandMonotone h hn),map_zero,mul_zero]
+    rw [extendedInnerHermitian hr (p113_l29 n),extendedResidualAgainstCharacter hf (bandMonotone h hn),map_zero,mul_zero]
   rw [he,map_zero]
 
 theorem p120_l43 (hf : ContinuousPeriodic f) (h : M ≤ N) (c : ℤ → ℂ) :

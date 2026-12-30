@@ -2390,7 +2390,11 @@ obtain the requested tolerance and the closure formulation.
 ## §5.5 Fourier and Plancherel theorems
 
 Uniform polynomial approximation supplies a comparison function.
-The Fourier residual is orthogonal to the full frequency band.
+For `p120_l36`, write Fₙ for the finite Fourier sum and form
+f−Fₙ in the space of continuous periodic functions. For each m
+in the band, expand the inner product with eₘ in the first slot.
+Lemma 5.3.5 leaves only the term at m, which cancels f̂(m).
+The Fourier residual is therefore orthogonal to the full frequency band.
 Pythagoras now bounds its norm by the error of any comparison
 polynomial inside the band. For absolute convergence apply the
 M-test estimate to the combined positive and negative tails.

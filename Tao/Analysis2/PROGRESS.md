@@ -929,6 +929,10 @@ The Fejér mass calculation (`p118_l35`) integrates the finite
 sum term by term. Vanishing of the nonconstant integrals
 leaves the constant term with weight one.
 
+The first orthogonality calculation of §5.5 (`p120_l36`)
+expands the inner product by linearity. Lemma 5.3.5 cancels
+the coefficient of each character in the frequency interval.
+
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
 are proved. The square wave and two spike constructions complete
