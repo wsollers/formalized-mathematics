@@ -97,8 +97,8 @@ private theorem limitSpace : StrictLF Space := by
     exact fun i hit => Finset.le_sup (f := id) (show i ∈ x.support from hit)
   · intro n
     haveI := finiteStage n
-    let chart : (stage n) ≃L[ℝ] (Fin (Module.finrank ℝ (stage n)) → ℝ) :=
-      ContinuousLinearEquiv.ofFinrankEq (Module.finrank_fin_fun ℝ).symm
+    let chart := ContinuousLinearEquiv.ofFinrankEq (𝕜 := ℝ) (E := ↥(stage n))
+      (F := Fin (Module.finrank ℝ (stage n)) → ℝ) (Module.finrank_fin_fun ℝ).symm
     refine ⟨(stage n).closed_of_finiteDimensional,
       chart.toHomeomorph.isEmbedding.metrizableSpace,?_⟩
     letI := IsTopologicalAddGroup.rightUniformSpace (stage n)
