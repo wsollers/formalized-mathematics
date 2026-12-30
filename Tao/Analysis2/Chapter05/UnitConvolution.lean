@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.ComplexArea
+import Tao.Analysis2.Chapter03.ConvolutionDerivative
 
 /-! Definition 5.4.2, PDF 116. For each x take the complex
 Riemann integral over the closed unit interval. -/
@@ -115,6 +116,46 @@ theorem periodicClosedModulus (periodic : ContinuousPeriodic f) {ε : ℝ} (posi
   refine ⟨δ, small, narrow, fun x y near => ?_⟩
   rw [← dist_eq_norm]
   exact (close x y (by rw [Real.dist_eq]; exact near.trans_lt within)).le
+
+open Chapter03
+
+private theorem componentDifference {u v : ℂ} {K : ℝ}
+    (first : ComplexArea 0 1 f u) (second : ComplexArea 0 1 g v)
+    (bound : ∀ t, ‖f t - g t‖ ≤ K) : ‖u - v‖ ≤ K + K := by
+  simp only [ComplexArea, remark_5_2_2, ClosedIntervalArea, if_pos zero_le_one] at first second
+  have realBound : |u.re - v.re| ≤ K * (1 - 0) :=
+    first.1.absDifference second.1 (fun t _ =>
+      (Complex.abs_re_le_norm (f t - g t)).trans (bound t))
+  have imaginaryBound : |u.im - v.im| ≤ K * (1 - 0) :=
+    first.2.absDifference second.2 (fun t _ =>
+      (Complex.abs_im_le_norm (f t - g t)).trans (bound t))
+  apply (Complex.norm_le_abs_re_add_abs_im _).trans
+  simpa using add_le_add realBound imaginaryBound
+
+/-- Exercise 5.4.2, PDF 120. Bound f and use the same radius
+for all translated arguments of g. Each component of the integral
+then changes by at most ε/4 on the interval of length one. -/
+theorem exercise_5_4_2_hint (first : ContinuousPeriodic f) (second : ContinuousPeriodic g) :
+    UniformContinuous (PeriodicConvolution f g) := by
+  obtain ⟨M, positive, bounded⟩ := lemma_5_1_5_a first
+  apply uniformBridge.mp
+  intro ε tolerance
+  obtain ⟨δ, small, _, close⟩ := periodicClosedModulus second
+    (show 0 < ε / 4 / M by positivity)
+  refine ⟨δ, small, fun x y near => ?_⟩
+  have bound (t : ℝ) : ‖f t * g (x - t) - f t * g (y - t)‖ ≤ ε / 4 := by
+    have translated : |(x - t) - (y - t)| ≤ δ := by
+      rw [sub_sub_sub_cancel_right, ← Real.dist_eq]
+      exact near.le
+    rw [← mul_sub, norm_mul]
+    apply (mul_le_mul_of_nonneg_right (bounded t) (norm_nonneg _)).trans
+    rw [mul_comm]
+    exact (le_div_iff₀ positive).mp (close _ _ translated)
+  rw [dist_eq_norm]
+  have area := periodicConvolutionArea ⟨f, first⟩ ⟨g, second⟩
+  exact (componentDifference (area x) (area y) bound).trans_lt (by linarith)
+
+abbrev ConvolutionUniformEstimate := @exercise_5_4_2_hint
 
 end
 

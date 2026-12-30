@@ -2339,8 +2339,14 @@ Take δ strictly below both the uniform continuity radius and
 1/2 to use |x−y| ≤ δ as in the proof on PDF 118.
 
 The convolution integral runs over one period. For continuity use
-boundedness and the uniform continuity obtained by translating nearby
-arguments into one compact interval. For commutativity substitute a
+a bound M > 0 for f and uniform continuity of g as indicated in
+Exercise 5.4.2. The radius for ε/(4M) works for all translated
+arguments x−t and y−t. Thus the two integrands differ in norm by
+at most ε/4. The real and imaginary Darboux areas on [0,1] each
+differ by at most ε/4 by the area comparison from Chapter 3.
+Adding gives ε/2 < ε.
+
+For commutativity substitute a
 reflected argument and move one piece of the interval by a period.
 Convolution with a character extracts the corresponding coefficient.
 
