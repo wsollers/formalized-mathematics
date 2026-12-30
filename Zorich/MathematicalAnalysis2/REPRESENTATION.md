@@ -4180,3 +4180,16 @@ for every −1 < x < 1. With unit directions at zero, the first
 term is −1 and the corrected second term before subtraction
 is −1. The product is 1. Using the pure y partial gives
 −1 − (−2) = 1 too. The correct difference is zero.
+
+PDF 119:3–9. The compact display restores subtraction and
+repeats the pure y partial in the second term. Write H for the
+derivative of the total derivative and L for the derivative
+of the implicit function. Restricting the inner argument of H
+to the first or second axis gives the variation of F′ₓ or F′ᵧ.
+The outer argument then splits into (h₂,0) and (0,Lh₂).
+In the subtracted term, `flip` holds h₁ fixed as the argument
+of F′ₓ before varying the base point. This gives the mixed
+partial F″ₓᵧ. Use linearity of the inverse to factor it out
+of the two terms. For the scalar example on the preceding
+page this factorization leaves the incorrect value 1 and the
+correct value 0 unchanged.
