@@ -4596,3 +4596,18 @@ belongs to ker B and lies outside ker A. For ε > 0 the
 test function x(t) = ε/(ε+t) satisfies Bx = 1 and
 ‖Ax‖ ≤ ε. A continuous linear factor L would imply
 1 ≤ ‖L‖ ε. Taking ε = 1/(‖L‖ + 1) is a contradiction.
+
+PDF 123:3–10. The capital X₀ in the line about tangency
+denotes the same point x₀ as in the hypothesis and the
+conclusion. The set S is the level g = y₀. Use a local
+extremum relative to S and a two-sided arc in S through
+x₀ with velocity h at zero. For a tangent vector described
+in local parameters, `surfaceTangentOfParameter` obtains
+the arc by mapping a straight line under the parametrization.
+
+In the supplied proof the composition of f with the arc
+has a local extremum at zero, so §10.6 gives a zero
+differential. The composition of g with the arc is locally
+constant. The chain rule gives f′(x₀)h = 0 and g′(x₀)h = 0.
+The argument needs only differentiability at x₀ and does
+not assume that every kernel vector is a tangent vector.
