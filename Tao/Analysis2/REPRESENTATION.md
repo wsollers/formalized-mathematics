@@ -2533,8 +2533,15 @@ Apply `p110_l36_parts` to the two complex derivatives.
 The endpoint products cancel. Moving the derivative from f to
 the character contributes a minus sign which cancels the one in
 the frequency −n, giving the multiplier 2πin. The argument includes
-the constant character since it never divides by n. Plancherel for the derivative
-and the reciprocal square series give the hypothesis of Theorem 5.5.3.
+the constant character since it never divides by n.
+
+For the last assertion in Remark 5.5.2, at each nonzero frequency
+the original coefficient norm is at most the derivative coefficient
+norm times 1/|n|, since 2π exceeds one. The product is bounded
+by the sum of the squares. Plancherel for the derivative and
+convergence of the reciprocal square series thus give absolute
+summability, as the single term at zero does not affect convergence.
+Theorem 5.5.3 yields the asserted uniform limit.
 
 ## §5.5 Applications
 
