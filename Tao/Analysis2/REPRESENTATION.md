@@ -2412,6 +2412,9 @@ before choosing the Fourier cutoff. If its expansion uses
 frequencies from −M to M, then M+1 is a positive threshold
 even for a constant polynomial. Symmetry of the metric allows
 the error to be written in the order f−Fₙ of PDF 120.
+The distance criterion on PDF 53 gives `p120_l17`, the
+displayed limit of the residual norms. For each continuous
+ramp this also controls its approximation by Fourier sums.
 
 For absolute convergence apply the
 M-test estimate to the combined positive and negative tails.

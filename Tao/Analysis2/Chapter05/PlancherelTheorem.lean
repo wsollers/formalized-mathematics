@@ -29,7 +29,7 @@ theorem reversePeriodicTriangle (hf : ContinuousPeriodic f) (hg : ContinuousPeri
 theorem p122_l20 (hf : ContinuousPeriodic f) (hε : 0 < ε) :
     ∀ᶠ N in atTop, PeriodicNorm f - ε ≤ PeriodicNorm (fourierSum N f) ∧
       PeriodicNorm (fourierSum N f) ≤ PeriodicNorm f + ε := by
-  filter_upwards [(p120_l17 hf).eventually (gt_mem_nhds hε)] with N hN
+  filter_upwards [(extendedFourierResidualLimit hf).eventually (gt_mem_nhds hε)] with N hN
   obtain ⟨hl,hr⟩ := reversePeriodicTriangle hf (partialSumPeriodic N f)
   constructor <;> linarith
 

@@ -16,16 +16,15 @@ theorem wavePolynomialApproximation {ε : ℝ} (hε : 0 < ε) :
   obtain ⟨n,hn⟩ := (rampConvergence.eventually
     (gt_mem_nhds (show 0 < ε/4 by positivity))).exists
   let F := continuousRamps n
-  have hf : ContinuousPeriodic (values F) := F.property
-  obtain ⟨M,hM⟩ := (((p120_l17 hf).pow 2).eventually
+  let ramp : ContinuousPeriodicFunction := ⟨values F, F.property⟩
+  obtain ⟨M, hM⟩ := (((p120_l17 ramp).pow 2).eventually
     (gt_mem_nhds (show (0:ℝ)^2 < ε/4 by rw [zero_pow (by decide)]; positivity))).exists
-  have h := (compareWaveErrors F (partialFourierMap (values F) M)).2
-  rw [meanSquareDistanceExtension] at h
-  change waveError (fourierSum M (values F)) ≤
-    2 * PeriodicNorm (values F - fourierSum M (values F))^2 + 2 * waveError (values F) at h
+  have h := (compareWaveErrors F (continuousPartialFourierMap ramp M)).2
+  change waveError (continuousFourierSum M ramp) ≤
+    2 * ContinuousPeriodicNorm (projectionResidual M ramp)^2 + 2 * waveError (values F) at h
   change waveError (values F) < ε/4 at hn
-  change PeriodicNorm (values F - fourierSum M (values F))^2 < ε/4 at hM
-  exact ⟨M,FourierTransform (values F),h.trans_lt (by linarith)⟩
+  change ContinuousPeriodicNorm (projectionResidual M ramp)^2 < ε/4 at hM
+  exact ⟨M, ContinuousFourierTransform ramp, h.trans_lt (by linarith)⟩
 
 theorem waveMeanSquareLimit :
     Tendsto (fun N => waveError (fourierSum N squareWave)) atTop (𝓝 0) := by

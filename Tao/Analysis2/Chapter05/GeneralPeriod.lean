@@ -54,7 +54,7 @@ theorem rescaleEnergy (hp : Periodic L f) (hc : Continuous f) (N : ℕ) :
 theorem exercise_5_5_6_a (hp : Periodic L f) (hc : Continuous f) :
     Tendsto (fun N => ∫ x in (0:ℝ)..L, ‖f x - periodPartialSum L f N x‖^2) atTop (𝓝 0) := by
   simp_rw [rescaleEnergy hp hc]
-  simpa using ((p120_l17 (rescaleContinuous hp hc)).pow 2).const_mul L
+  simpa using ((extendedFourierResidualLimit (rescaleContinuous hp hc)).pow 2).const_mul L
 
 abbrev GeneralPeriodMeanSquareConvergence := @exercise_5_5_6_a
 

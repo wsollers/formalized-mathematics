@@ -942,7 +942,9 @@ error bound for the comparison polynomial now gives the final
 inequality of the proof on PDF 120.
 Theorem 5.5.1 now uses a single trigonometric approximation at
 each tolerance and proves convergence directly in the metric
-of §5.2.
+of §5.2. The equivalent residual limit (`p120_l17`) follows
+by symmetry and now applies directly to the continuous ramps
+in the square-wave approximation.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

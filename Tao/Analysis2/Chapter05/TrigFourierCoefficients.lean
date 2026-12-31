@@ -85,7 +85,7 @@ theorem trigPartialSums (hf : ContinuousPeriodic f) (N : ℕ) :
 theorem exercise_5_5_1_a (hf : ContinuousPeriodic f) :
     Tendsto (fun N => PeriodicNorm (f-trigFourierSum N f)) atTop (𝓝 0) := by
   simp_rw [trigPartialSums hf]
-  exact p120_l17 hf
+  exact extendedFourierResidualLimit hf
 
 abbrev TrigFourierMeanSquareConvergence := @exercise_5_5_1_a
 

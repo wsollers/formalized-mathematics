@@ -42,13 +42,14 @@ theorem extendedFourierConvergence (hf : ContinuousPeriodic f) :
   rw [sums]
   exact theorem_5_5_1 ⟨f, hf⟩
 
-theorem p120_l17 (hf : ContinuousPeriodic f) :
-    Tendsto (fun N => PeriodicNorm (f-fourierSum N f)) atTop (𝓝 0) := by
-  have h := (p053_l03 exercise_5_2_4 ..).1.mp (extendedFourierConvergence hf)
-  simp_rw [exercise_5_2_4.symm _ (asPeriodic hf),meanSquareDistanceExtension] at h
-  exact h
-
-abbrev FourierRootMeanSquareLimit := @p120_l17
+theorem extendedFourierResidualLimit (hf : ContinuousPeriodic f) :
+    Tendsto (fun N => PeriodicNorm (f - fourierSum N f)) atTop (𝓝 0) := by
+  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
+    fourierTransformExtension ⟨f, hf⟩
+  have residual := p120_l17 ⟨f, hf⟩
+  simp only [← periodicNormExtension] at residual
+  simp only [fourierSum, agreement]
+  exact residual
 
 end
 

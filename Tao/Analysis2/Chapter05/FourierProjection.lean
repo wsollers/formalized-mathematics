@@ -126,6 +126,18 @@ theorem theorem_5_5_1 (f : ContinuousPeriodicFunction) :
 
 abbrev FourierTheorem := theorem_5_5_1
 
+open Filter Topology
+
+/-- PDF 120, lines 16–26. The distance of the symmetric partial
+sum from f is the norm of the residual, by symmetry of the metric. -/
+theorem p120_l17 (f : ContinuousPeriodicFunction) :
+    Tendsto (fun N => ContinuousPeriodicNorm (projectionResidual N f)) atTop (𝓝 0) := by
+  have distances := (Chapter03.p053_l03 exercise_5_2_4 ..).1.mp (theorem_5_5_1 f)
+  simp_rw [exercise_5_2_4.symm _ (asPeriodic f.property)] at distances
+  exact distances
+
+abbrev FourierRootMeanSquareLimit := p120_l17
+
 end
 
 end Tao.Analysis2.Chapter05
