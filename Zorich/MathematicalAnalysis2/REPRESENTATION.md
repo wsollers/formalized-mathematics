@@ -4640,3 +4640,18 @@ and u′(0)h = 0 whenever g′(x₀)h = 0. The corrected
 displacement therefore realizes h as a tangent velocity.
 Part (b) gives f′(x₀)h = 0. The argument of part (a)
 applied to x − S g′(x₀)x gives the multiplier f′(x₀)S.
+
+PDF 123:16–17. Use the classical regular defining
+equations gᵢ(x) = y₀ᵢ of the surface. Full row rank
+at the point means that g′(x₀) maps onto ℝᵐ. Choose
+a linear right inverse. It is continuous by §10.2
+Problem 1(a). This verifies the regularity required
+in part (c), including completeness of ℝᵐ.
+
+In the supplied derivation write cᵢ for the value of
+the functional from part (c) on the ith coordinate
+vector. Expanding the differential in that basis gives
+f′(x₀)h = ∑ᵢ cᵢ(g′(x₀)h)ᵢ. Taking h along each standard
+axis yields ∂ⱼf = ∑ᵢ cᵢ∂ⱼgᵢ at x₀. Equivalently the
+function f(x) − ∑ᵢ cᵢ(gᵢ(x) − y₀ᵢ) has zero differential
+there.
