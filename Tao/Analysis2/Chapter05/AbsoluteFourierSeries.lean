@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter05.FourierTheorem
-import Tao.Analysis2.Chapter05.BilateralFourierSums
+import Tao.Analysis2.Chapter05.ContinuousAbsoluteFourier
 
 /-! Theorem 5.5.3 (PDF 121). Apply the argument of the M-test
 to symmetric bands. The positive and negative frequencies in the
@@ -15,19 +15,15 @@ open Filter Topology Chapter01 Chapter03 Chapter04
 
 variable {f : ℝ → ℂ}
 
-theorem p121_l44 (hf : ContinuousPeriodic f) {F : PeriodicMap}
-    (ht : UniformLimitIn dist (fun N => fourierSum N f) (values F)) :
-    F = asPeriodic hf := by
-  have hm := exercise_5_2_6_a (partialFourierMap f) F ht
-  exact proposition_1_1_20 exercise_5_2_4 hm (extendedFourierConvergence hf)
-
-abbrev IdentifyFourierUniformLimit := @p121_l44
-
 theorem theorem_5_5_3 (hf : ContinuousPeriodic f)
     (hs : Summable (fun n => ‖FourierTransform f n‖)) :
     UniformLimitIn dist (fun N => fourierSum N f) f := by
   obtain ⟨F,hF,_⟩ := p121_l28 (FourierTransform f) hs
-  rw [p121_l44 hf hF] at hF
+  have agreement : FourierTransform f = ContinuousFourierTransform ⟨f, hf⟩ :=
+    fourierTransformExtension ⟨f, hf⟩
+  rw [agreement] at hF
+  rw [(p121_l44 ⟨f, hf⟩ hF).2] at hF
+  simp only [fourierSum, agreement]
   exact hF
 
 abbrev AbsoluteFourierUniformConvergence := @theorem_5_5_3

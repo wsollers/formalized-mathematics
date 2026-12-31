@@ -2432,7 +2432,12 @@ large cutoffs. Use completeness for bounded maps from §3.4 with
 the complex plane of §4.6. Lemma 5.1.5(iii) then supplies continuity
 and periodicity of the limit F. By symmetry its distance to the
 partial sums is the supremum norm with F first, as on PDF 121.
-Uniqueness in the mean square metric identifies this limit.
+In `p121_l44`, Exercise 5.2.6(a) uses the comparison of norms
+to give convergence in mean square. Symmetry puts F first in
+the printed distance limit on PDF 121. The same sequence of
+partial sums converges in that metric to f by Theorem 5.5.1.
+Proposition 1.1.20 gives equality of the continuous periodic
+functions, and hence equality of their values everywhere.
 
 For Plancherel, apply the reverse triangle inequalities to the
 partial sums. The lower inequality needs a sign check before
