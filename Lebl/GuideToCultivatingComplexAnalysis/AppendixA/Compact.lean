@@ -1,13 +1,11 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
 import Lebl.BasicAnalysis1.Chapter07.CompactExamples
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric Filter
 variable {X : Type*} [MetricSpace X] {K : Set X}
-
-abbrev definition_A_4_1 := @definition_7_4_1
-abbrev CauchyTailTest := @definition_A_4_1 -- 250:5-8
 
 abbrev proposition_A_4_2 := @proposition_7_4_2
 abbrev ConvergenceGivesCauchy := @proposition_A_4_2 -- 250:9-12

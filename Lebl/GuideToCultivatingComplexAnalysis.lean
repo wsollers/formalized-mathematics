@@ -256,6 +256,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ClosureBoundary
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Topology
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.SequenceLimits
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Compact
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Continuity
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Lipschitz
