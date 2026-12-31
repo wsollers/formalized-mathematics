@@ -925,4 +925,31 @@ abbrev exercise_A_3_11 {s : Set X} {u : ℕ → X} {p : X}
   SequentialClosure.mpr ⟨u, member, converges⟩
 abbrev LimitInAmbientClosure := @exercise_A_3_11 -- 249:29-32
 
+/-- Exercise A.3.12. In the discrete space of natural numbers
+retain zero and all integers greater than the index. Passing
+to the next set removes exactly the chosen term n+1. -/
+theorem exercise_A_3_12 : ∃ V : ℕ → Set ℕ, (∀ i, IsOpen (V i)) ∧ Antitone V ∧
+    (⋂ i, V i) = {0} ∧ ∃ u, (∀ n, u n ∈ V n) ∧ ¬ SequenceLimit u 0 := by
+  let V (n : ℕ) : Set ℕ := {k | k = 0 ∨ n < k}
+  have decreasing : StrictAnti V := by
+    intro i j earlier
+    have subset : V j ⊆ V i := fun _ member => member.imp_right (lt_trans earlier)
+    apply (Set.ssubset_iff_of_subset subset).mpr
+    have positive : 0 < j := (Nat.zero_le i).trans_lt earlier
+    exact ⟨j, Or.inr earlier, fun member =>
+      member.elim (Nat.ne_of_gt positive) (lt_irrefl j)⟩
+  refine ⟨V, fun _ => isOpen_discrete _, decreasing.antitone, ?_,
+    fun n => n + 1, fun n => Or.inr (Nat.lt_succ_self n), ?_⟩
+  · ext k
+    constructor
+    · intro member
+      exact (Set.mem_iInter.mp member k).resolve_right (lt_irrefl k)
+    · intro atZero
+      exact Set.mem_iInter.mpr fun _ => Or.inl atZero
+  · intro converges
+    have around : OpenAroundPoint (0 : ℕ) {0} := ⟨isOpen_discrete _, rfl⟩
+    obtain ⟨M, inside⟩ := OpenSetsDetermineLimits.mp converges {0} around
+    exact Nat.succ_ne_zero M (inside M le_rfl)
+abbrev NestedOpensAllowEscape := @exercise_A_3_12 -- 249:33-38
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
