@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, §10.7, and §10.7.1 through Problem 4(b) (printed pp. 1–105, PDF 18:1–122:21).
-The next passage begins at PDF 122:22.
+§10.6.4, §10.7, and §10.7.1 through Problem 5(a) (printed pp. 1–105, PDF 18:1–122:35).
+The next passage begins at PDF 122:36.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -57,8 +57,8 @@ Unreviewed material is outside the current counts.
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
-| §10.7.1 Through Problem 4(b) | 121–122 | 13 | 0 | 2 | 15 |
-| Cumulative | 18–122 | 987 | 26 | 61 | 1074 |
+| §10.7.1 Through Problem 5(a) | 121–122 | 14 | 0 | 2 | 16 |
+| Cumulative | 18–122 | 988 | 26 | 61 | 1075 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1678,6 +1678,11 @@ every positive order, allowing different contraction
 factors at different parameters. The order-zero reading
 remains open with a counterexample and a separate proof
 under the uniform contraction condition of §9.7.
+
+§10.7.1 Problem 5(a) (`exercise_10_7_5_a`) gives the
+local inverse theorem from the implicit function theorem.
+Continuity of the derivative is assumed at the base point
+alone.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

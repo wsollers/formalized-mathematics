@@ -4485,3 +4485,20 @@ total division at zero in the ramp, where its multiplier
 vanishes. Under the additional uniform contraction
 hypothesis the order-zero assertion follows directly
 from §9.7 as shown in `exercise_10_7_4_b_zero_corrected`.
+
+PDF 122:22–35. Read the prime in hypothesis 2 and the
+inverse exponent in the conclusion from the page image.
+Use x₀ = g(y₀). The supplied solution takes F(x,y) = g(y) − x,
+whose partial derivatives are −I and g′(y). Apply §10.7 on
+a rectangle with y ball in G. The implicit derivative at x₀
+then reduces to (g′(y₀))⁻¹ by (10.100).
+
+For continuity throughout a smaller x ball use the fixed
+point comparison from the order-zero step of the smoothness
+proposition. This avoids requiring continuity of g′ on a
+whole neighborhood, which Extension 1 would require in this
+application. Shrink the ball to U so that f maps it into
+the interior of the original y neighborhood B. Take
+V = int(B) ∩ g⁻¹(U). Openness follows from continuity of g.
+Graph uniqueness gives both inverse identities, proving
+that g maps V bijectively onto U.
