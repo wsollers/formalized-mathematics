@@ -16,7 +16,7 @@ abbrev AntipodalProjectiveFibers := figure_10_6
 namespace ProjectiveCells
 
 def arc (s : unitInterval) := equator (spinHalf s)
-def seam (z : Circle) := project (rim z)
+def seam (z : Circle) := project (Chapter01.rim z)
 
 def upper : Fin 3 → Set Globe :=
   ![{equator 1},arc '' Ioo 0 1,{x | 0 < x.val.2}]
@@ -43,7 +43,7 @@ lemma seam_eq (z w : Circle) : seam z = seam w ↔ doubleAngle z = doubleAngle w
   rw [seam,seam,figure_4_29.1,double_fiber]
   constructor
   · rintro (h|⟨_,h⟩)
-    · exact .inl (Circle.coe_injective (congrArg Subtype.val h))
+    · exact .inl (Circle.coe_injective (congrArg (fun p : Chapter01.Disc => p.val) h))
     · exact .inr (Circle.coe_injective h)
   · rintro (rfl|rfl)
     · exact .inl rfl
@@ -88,7 +88,7 @@ theorem p210_l02 :
     definition_7_1_a upstairs downstairs lines ∧
     (∀ i, lines '' upstairs.core i = downstairs.core i.1) ∧
     (∀ z, lines (north z) = project z) ∧
-    (∀ z, north (rim z) = equator z ∧ lines (equator z) = seam z) ∧
+    (∀ z, north (Chapter01.rim z) = equator z ∧ lines (equator z) = seam z) ∧
     arc 0 = equator 1 ∧ arc 1 = opposite (equator 1) := by
   have images (i : Fin 3 × Bool) : lines '' upstairs.core i = downstairs.core i.1 := by
     rcases i with ⟨i,b⟩
@@ -101,7 +101,7 @@ theorem p210_l02 :
       exact upper_image i
   refine ⟨⟨figure_10_6.1,fun i => ⟨i.1,images i,le_rfl⟩⟩,images,onNorth,
     fun z => ⟨Subtype.ext ?_,onEquator z⟩,by simp [arc,spinHalf],?_⟩
-  · simp [north,rim,shrink,equator]
+  · simp [north,Chapter01.rim,shrink,equator]
   · have h : spinHalf 1 = -1 := by
       apply Circle.coe_injective
       simp [spinHalf,Circle.coe_exp,Complex.exp_pi_mul_I]

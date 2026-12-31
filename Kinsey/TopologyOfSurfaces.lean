@@ -64,6 +64,9 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Subdivision
 import Kinsey.TopologyOfSurfaces.Chapter04.Compact
 import Kinsey.TopologyOfSurfaces.Chapter04.Ordering
 import Kinsey.TopologyOfSurfaces.Chapter04.Incidence
+import Kinsey.TopologyOfSurfaces.Chapter04.MeshSpace
+import Kinsey.TopologyOfSurfaces.Chapter04.RadialMeshes
+import Kinsey.TopologyOfSurfaces.Chapter04.TwinShells
 import Kinsey.TopologyOfSurfaces.Chapter04.Polygons
 import Kinsey.TopologyOfSurfaces.Chapter04.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter04.Chords
@@ -80,6 +83,7 @@ import Kinsey.TopologyOfSurfaces.Chapter05.Moves
 import Kinsey.TopologyOfSurfaces.Chapter05.Genus
 import Kinsey.TopologyOfSurfaces.Chapter05.Triangulations
 import Kinsey.TopologyOfSurfaces.Chapter05.Meshes
+import Kinsey.TopologyOfSurfaces.Chapter05.SphereMinimum
 import Kinsey.TopologyOfSurfaces.Chapter05.Regions
 import Kinsey.TopologyOfSurfaces.Chapter05.Coloring
 import Kinsey.TopologyOfSurfaces.Chapter05.Heawood

@@ -130,13 +130,13 @@ theorem p214_l23 (P : Finset ℝ) :
   · intro h
     have left (x : ℝ) (hx : x < P.min' h) : connectedComponentIn S x = Iio (P.min' h) := by
       have sub : Iio (P.min' h) ⊆ S := fun t ht hit => (not_lt.mpr (P.min'_le t hit)) ht
-      refine Subset.antisymm (fun y hy => lt_of_not_ge fun le => ?_)
+      refine Subset.antisymm (fun y hy => mem_Iio.mpr (lt_of_not_ge fun le => ?_))
         (isPreconnected_Iio.subset_connectedComponentIn hx sub)
       exact connectedComponentIn_subset S x (isPreconnected_connectedComponentIn.Icc_subset
         (mem_connectedComponentIn (sub hx)) hy ⟨hx.le,le⟩) (P.min'_mem h)
     have right (x : ℝ) (hx : P.max' h < x) : connectedComponentIn S x = Ioi (P.max' h) := by
       have sub : Ioi (P.max' h) ⊆ S := fun t ht hit => (not_lt.mpr (P.le_max' t hit)) ht
-      refine Subset.antisymm (fun y hy => lt_of_not_ge fun le => ?_)
+      refine Subset.antisymm (fun y hy => mem_Ioi.mpr (lt_of_not_ge fun le => ?_))
         (isPreconnected_Ioi.subset_connectedComponentIn hx sub)
       exact connectedComponentIn_subset S x (isPreconnected_connectedComponentIn.Icc_subset
         hy (mem_connectedComponentIn (sub hx)) ⟨le,hx.le⟩) (P.max'_mem h)

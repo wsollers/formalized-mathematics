@@ -39,7 +39,7 @@ private lemma wedgeNotRound (p : ProjectivePlane) :
       · rintro ⟨hz,hne⟩
         exact ⟨e ⟨z,hz⟩,fun he => hne (congrArg Subtype.val (e.injective he)),by simp⟩
     rw [← image]
-    exact (hc.image (continuous_subtype_val.comp e.symm.continuous)).isPreconnected
+    exact (hc.image (continuous_subtype_val.comp e.symm.continuous)).isConnected.isPreconnected
   let A := {z : ProjectiveWedge p | z.val.1 ≠ p}
   let B := {z : ProjectiveWedge p | z.val.2 ≠ 1}
   have ha : IsOpen A := isClosed_singleton.isOpen_compl.preimage continuous_subtype_val.fst

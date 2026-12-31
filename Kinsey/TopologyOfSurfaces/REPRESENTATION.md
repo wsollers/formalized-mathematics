@@ -209,6 +209,14 @@ of intermediate facts and imported Mathlib files are not separate book items.
   on PDF 83 allows infinite families. Theorem 4.12 works for each such
   realization. Its universal version explicitly requires a triangulation
   to exist, so that the backward direction is not vacuous.
+* `MeshSpace` realizes a finite face list as nonnegative vertex weights
+  of sum one supported on a single listed face. The charts extend weights
+  by zero. Their images are compact, so the subspace topology is final.
+  In Exercise 4.13, subtracting a common minimum recovers the weights
+  from a direction before normalization. The bipyramid uses the positive
+  and negative parts of the vertical coordinate for its two poles. The
+  two tetrahedra occupy disjoint blocks of four labels; their realizations
+  form a topological sum, not a wedge.
 * Closed incidence checks two sheets at every used edge and one finite
   cyclic fan at every used vertex. Boundary incidence allows exposed
   ends but forbids interior edges between rim vertices. Neither test
@@ -258,6 +266,10 @@ of intermediate facts and imported Mathlib files are not separate book items.
   boundary. Capping uses the actual seam quotient; its cell presentation
   must be supplied separately. Closed triangulation counts require at least
   one triangle as in Definition 4.9 and use only vertices in the triangles.
+  For the sphere in Exercise 5.15, a second triangle misses some vertex
+  of the first, so an edge through that vertex forces a third triangle.
+  Double counting forces an even face count. The radial tetrahedron
+  realizes equality without assuming invariance of the Euler number.
 * `RegionData` has connected vertex and country incidences. A singly
   occurring country boundary edge crossing a vertex cut must be accompanied
   by another such edge. Multiple borders between distinct countries give

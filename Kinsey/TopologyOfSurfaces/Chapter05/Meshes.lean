@@ -1,11 +1,12 @@
 import Kinsey.TopologyOfSurfaces.Chapter05.Triangulations
 import Kinsey.TopologyOfSurfaces.Chapter05.Moves
 import Kinsey.TopologyOfSurfaces.Chapter04.Chords
+import Kinsey.TopologyOfSurfaces.Chapter04.RadialMeshes
 
 namespace Kinsey.TopologyOfSurfaces.Chapter05
 open Chapter04 Finset
 
-def tetra : Mesh 4 4 := ![{0,1,2},{0,1,3},{0,2,3},{1,2,3}]
+def tetra : Mesh 4 4 := tetraFaces
 
 def cyclicSeven : Mesh 14 7 :=
   ![{0,1,3},{1,2,4},{2,3,5},{3,4,6},{4,5,0},{5,6,1},{6,0,2},
