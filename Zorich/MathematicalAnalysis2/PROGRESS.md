@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, plus §11.1.1 through Definition 3 (printed pp. 1–108, PDF 18:1–125:12).
-The next passage begins at PDF 125:13.
+The source pass covers Chapters 9 and 10, plus §11.1.1 through the mesh base (printed pp. 1–108, PDF 18:1–125:25).
+The next passage begins at PDF 125:26.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -58,8 +58,8 @@ Unreviewed material is outside the current counts.
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
-| §11.1.1 Through Definition 3 | 124–125 | 7 | 0 | 0 | 7 |
-| Cumulative | 18–125 | 1007 | 26 | 64 | 1097 |
+| §11.1.1 Through the mesh base | 124–125 | 11 | 0 | 0 | 11 |
+| Cumulative | 18–125 | 1011 | 26 | 64 | 1101 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1740,6 +1740,11 @@ one being covered.
 the coordinate partitions. The accompanying proof
 (`p125_l04`) verifies that their product cells cover
 the original interval with disjoint interiors.
+
+§11.1.1 Definitions 4 and 5 give the mesh and
+distinguished points. The proof of `p125_l24`
+constructs arbitrarily fine tagged partitions and
+verifies that the mesh base is nontrivial.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

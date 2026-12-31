@@ -4734,3 +4734,21 @@ right. The final endpoint still lies in the last piece.
 The interior of a cell is the product of the open
 coordinate intervals. Different indices on one axis
 preclude any common interior point.
+
+PDF 125:13–25. The mesh takes the maximum of the
+Euclidean diameters. Use the map from coordinate
+tuples into Euclidean space when computing each
+diameter. A distinguished point belongs to its cell
+and may be on its boundary.
+
+For the supplied construction at a positive bound d,
+continuity of the coordinate identification at zero
+gives δ > 0 such that differences smaller than δ in
+every coordinate have Euclidean norm less than d/2.
+On each nontrivial axis use enough equal pieces for
+each length to be below δ. A singleton axis already
+qualifies. Every cell diameter is at most d/2, so
+the mesh is strictly below d. Marking the lower
+corner of each cell proves that each base member
+is nonempty. The smaller of any two bounds gives
+a common refinement of the base members.
