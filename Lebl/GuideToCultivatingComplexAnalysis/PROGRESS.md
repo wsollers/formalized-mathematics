@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 164 | 123 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 165 | 122 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1903 | 374 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1904 | 373 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1302,6 +1302,11 @@ than n in the nth open set. These sets decrease strictly and
 intersect in the singleton {0}. The selected term n+1 lies
 in its own set but never in the open neighborhood {0}.
 
+For Exercise A.3.13 the supplied proof applies Proposition
+A.3.10 to the open complement if the limit lies there.
+All visits to the closed set would precede the resulting
+tail, contradicting the infinitude of their indices.
+
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
@@ -1331,7 +1336,7 @@ sequence limit draft relates positive indices to the shift used in
 Appendix A. There are no exercises or open records in this appendix.
 
 **Book coverage:** All 607 source exercise headings match the manifest.
-Their 771 exercise records comprise 624 implemented, 134 referenced
+Their 771 exercise records comprise 625 implemented, 133 referenced
 and 13 open. Those 13 affect distinct headings, leaving 594 headings
 with no open exercise part. The remaining 24 open records concern other items,
 including the boundary and covering results and the global inverse

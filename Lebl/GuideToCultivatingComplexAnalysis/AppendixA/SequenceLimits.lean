@@ -952,4 +952,20 @@ theorem exercise_A_3_12 : ∃ V : ℕ → Set ℕ, (∀ i, IsOpen (V i)) ∧ Ant
     exact Nat.succ_ne_zero M (inside M le_rfl)
 abbrev NestedOpensAllowEscape := @exercise_A_3_12 -- 249:33-38
 
+/-- Exercise A.3.13. If the limit were outside the closed
+set, all indices of visits to it would precede the tail
+in the open complement. -/
+theorem exercise_A_3_13 {s : Set X} {u : ℕ → X} {p : X}
+    (closed : IsClosed s) (converges : SequenceLimit u p)
+    (visits : Set.Infinite {n | u n ∈ s}) : p ∈ s := by
+  by_contra outside
+  have around : OpenAroundPoint p sᶜ :=
+    ⟨(OpenAndClosedCriteria s).2.mp closed, outside⟩
+  obtain ⟨M, tail⟩ := OpenSetsDetermineLimits.mp converges sᶜ around
+  apply visits
+  apply (Set.finite_Iio M).subset
+  intro n member
+  exact lt_of_not_ge fun later => tail n later member
+abbrev InfiniteVisitsToClosedSet := @exercise_A_3_13 -- 249:39-40
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
