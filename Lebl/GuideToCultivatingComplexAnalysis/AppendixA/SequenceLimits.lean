@@ -431,6 +431,33 @@ theorem exercise_A_3_7 (n : ℕ) :
   exact ⟨lower i, upper i⟩
 abbrev CountableDenseEuclideanSet := @exercise_A_3_7 -- 247:30-32
 
+/-- The shrinking-ball construction on p. 249, also used in
+the description of density on p. 247. The Guide numbers the
+first ball 1, so term n uses radius 1/(n+1). -/
+theorem p249_l22 {s : Set X} {p : X} (nearby : p ∈ closure s) :
+    ∃ u : ℕ → X, (∀ n, u n ∈ s ∧ dist p (u n) < 1 / ((n : ℝ) + 1)) ∧ SequenceLimit u p := by
+  have choosePoint (n : ℕ) : ∃ x ∈ s, dist x p < 1 / ((n : ℝ) + 1) := by
+    have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) n) zero_lt_one
+    obtain ⟨x, near, member⟩ :=
+      ApproachFromWithin.mp nearby _ (one_div_pos.mpr denominator)
+    exact ⟨x, member, Metric.mem_ball.mp near⟩
+  choose u member near using choosePoint
+  refine ⟨u, fun n => ⟨member n, (dist_comm _ _).trans_lt (near n)⟩, LimitByTails.mpr ?_⟩
+  intro ε positive
+  obtain ⟨M, small⟩ := exists_nat_one_div_lt positive
+  refine ⟨M, ?_⟩
+  intro n later
+  have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) M) zero_lt_one
+  have bound := one_div_le_one_div_of_le denominator
+    (add_le_add_left (Nat.cast_le.mpr later) 1)
+  exact ((near n).trans_le bound).trans small
+abbrev ReciprocalApproximationFromWithin := @p249_l22 -- 249:22-25
+
+private theorem sequenceApproaching {s : Set X} {p : X} (nearby : p ∈ closure s) :
+    ∃ u : ℕ → X, (∀ n, u n ∈ s) ∧ SequenceLimit u p := by
+  obtain ⟨u, terms, converges⟩ := ReciprocalApproximationFromWithin nearby
+  exact ⟨u, fun n => (terms n).1, converges⟩
+
 /-- Density in Exercise A.3.7, by the shrinking balls used in
 Proposition A.3.12. Choose one point of the set in each ball
 about the proposed limit. Conversely, any such convergent
@@ -438,22 +465,7 @@ sequence supplies a point of the set in every ball. -/
 theorem p247_l30 {s : Set X} :
     Dense s ↔ ∀ p : X, ∃ u : ℕ → X, (∀ n, u n ∈ s) ∧ SequenceLimit u p := by
   constructor
-  · intro dense p
-    have choosePoint (n : ℕ) : ∃ x ∈ s, dist x p < 1 / ((n : ℝ) + 1) := by
-      have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) n) zero_lt_one
-      obtain ⟨x, near, member⟩ :=
-        ApproachFromWithin.mp (dense p) _ (one_div_pos.mpr denominator)
-      exact ⟨x, member, Metric.mem_ball.mp near⟩
-    choose u member near using choosePoint
-    refine ⟨u, member, LimitByTails.mpr ?_⟩
-    intro ε positive
-    obtain ⟨M, small⟩ := exists_nat_one_div_lt positive
-    refine ⟨M, ?_⟩
-    intro n later
-    have denominator := add_pos_of_nonneg_of_pos (Nat.cast_nonneg (α := ℝ) M) zero_lt_one
-    have bound := one_div_le_one_div_of_le denominator
-      (add_le_add_left (Nat.cast_le.mpr later) 1)
-    exact ((near n).trans_le bound).trans small
+  · exact fun dense p => sequenceApproaching (dense p)
   · intro sequences p
     obtain ⟨u, member, converges⟩ := sequences p
     apply ApproachFromWithin.mpr
@@ -895,5 +907,22 @@ theorem proposition_A_3_11 {s : Set X} {u : ℕ → X} {p : X}
   obtain ⟨M, tail⟩ := OpenSetsDetermineLimits.mp converges sᶜ neighborhood
   exact tail M le_rfl (terms M)
 abbrev NoLimitOutsideClosedSet := @proposition_A_3_11 -- 249:11-17
+
+/-- Proposition A.3.12. Choose the terms in shrinking balls
+by Proposition A.2.21. For the reverse implication left as
+Exercise A.3.11, apply Proposition A.3.11 to the closure. -/
+theorem proposition_A_3_12 {s : Set X} {p : X} :
+    p ∈ closure s ↔ ∃ u : ℕ → X, (∀ n, u n ∈ s) ∧ SequenceLimit u p := by
+  refine ⟨sequenceApproaching, ?_⟩
+  rintro ⟨u, member, converges⟩
+  obtain ⟨closed, contains, _⟩ := ClosureProperties s
+  exact NoLimitOutsideClosedSet closed (fun n => contains (member n)) converges
+abbrev SequentialClosure := @proposition_A_3_12 -- 249:20-28
+
+/-- Exercise A.3.11 is precisely the reverse direction above. -/
+abbrev exercise_A_3_11 {s : Set X} {u : ℕ → X} {p : X}
+    (member : ∀ n, u n ∈ s) (converges : SequenceLimit u p) : p ∈ closure s :=
+  SequentialClosure.mpr ⟨u, member, converges⟩
+abbrev LimitInAmbientClosure := @exercise_A_3_11 -- 249:29-32
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
