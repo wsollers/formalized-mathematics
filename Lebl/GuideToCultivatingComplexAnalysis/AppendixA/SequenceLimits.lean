@@ -968,4 +968,26 @@ theorem exercise_A_3_13 {s : Set X} {u : ℕ → X} {p : X}
   exact lt_of_not_ge fun later => tail n later member
 abbrev InfiniteVisitsToClosedSet := @exercise_A_3_13 -- 249:39-40
 
+/-- Exercise A.3.14. All terms lie in the union, so its
+closure contains the limit. Membership in a fixed open set
+would eventually force the terms into the very sets they
+are required to avoid. -/
+theorem exercise_A_3_14 {u : ℕ → X} {p : X} {V : ℕ → Set X}
+    (openSets : ∀ i, IsOpen (V i)) (growing : ∀ i, V i ⊆ V (i+1))
+    (layers : ∀ i, u i ∈ V (i+1) \ V i) (converges : SequenceLimit u p) :
+    p ∈ frontier (⋃ i, V i) := by
+  have members (i : ℕ) : u i ∈ ⋃ j, V j :=
+    Set.mem_iUnion.mpr ⟨i+1, (layers i).1⟩
+  rw [(InteriorAndFrontier _).2]
+  refine ⟨LimitInAmbientClosure members converges, ?_⟩
+  intro inside
+  obtain ⟨k, atLimit⟩ := Set.mem_iUnion.mp (interior_subset inside)
+  obtain ⟨M, tail⟩ :=
+    OpenSetsDetermineLimits.mp converges (V k) ⟨openSets k, atLimit⟩
+  have nested : Monotone V := monotone_nat_of_le_succ growing
+  have inLayer : u (max k M) ∈ V (max k M) :=
+    nested (le_max_left k M) (tail _ (le_max_right k M))
+  exact (layers (max k M)).2 inLayer
+abbrev GrowingUnionBoundary := @exercise_A_3_14 -- 249:41-45
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
