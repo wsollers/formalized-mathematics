@@ -4677,3 +4677,19 @@ The smooth labeling is local. For z² − w, continuation
 of a square root along w = exp(it), 0 ≤ t ≤ 2π, changes
 its sign. Thus there need be no single labeling on the
 whole set of coefficients with distinct roots.
+
+## Chapter 11
+
+PDF 124:6–17, printed p. 107. A coordinate interval
+stores the lower and upper corners with aⁱ ≤ bⁱ for
+each i. This is the usual endpoint convention in the
+notation a ≤ x ≤ b. Equal endpoints are permitted.
+The field `points` gives the closed set of Definition 1
+and `volume` is the real product in Definition 2.
+Coordinates use the finite index set of Chapter 10.
+
+In the displayed formula following line 17 the scan
+shows |λI| = λⁿ|I|. The supplied proof of part (a)
+uses λ ≥ 0 to preserve the order of each pair of
+endpoints and factors λ out of each length. This
+also applies to λ = 0.

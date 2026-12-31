@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10 (printed pp. 1–106, PDF 18:1–123:20).
-The next passage begins at PDF 124:1.
+The source pass covers Chapters 9 and 10, plus §11.1.1 through Lemma 1(a) (printed pp. 1–107, PDF 18:1–124:17).
+The next passage begins at PDF 124:18.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -58,7 +58,8 @@ Unreviewed material is outside the current counts.
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
-| Cumulative | 18–123 | 1000 | 26 | 64 | 1090 |
+| §11.1.1 Through Lemma 1(a) | 124 | 3 | 0 | 0 | 3 |
+| Cumulative | 18–124 | 1003 | 26 | 64 | 1093 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1720,6 +1721,11 @@ independent defining equations in real n-space.
 source pass for Chapter 10. The new proof constructs
 all n smooth root functions on one neighborhood of
 the initial coefficients.
+
+§11.1.1 Definitions 1 and 2 and Lemma 1(a)
+(`lemma_11_1_1_a`) introduce coordinate intervals
+and prove homogeneity of volume by expanding the
+product of side lengths.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
