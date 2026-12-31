@@ -4380,3 +4380,22 @@ less than half that radius. Apply §9.7 on the invariant
 closed ball and use uniqueness to compare the fixed points
 for different radii. No metric or countability condition
 on the parameter space enters the continuity argument.
+
+PDF 122:3–6. The source asks whether (10.102) is symmetric.
+For a literal evaluation take all three spaces equal to ℝ².
+Solve F(x,y) = (y₁ + x₁y₂, y₂ − x₂) = 0 by substitution,
+giving f(x) = (−x₁x₂,x₂). Both maps are smooth. At zero
+the second partial operator F′ᵧ is the identity, both pure
+second partials vanish and the printed expression reduces
+to (−h₂₁h₁₂,0), where hᵢⱼ denotes coordinate j of direction i.
+Evaluating on the two axes in opposite orders disproves
+symmetry. The example computes the derivatives of the
+equation itself.
+
+For the intended reading, use the mixed partial as in
+`formula_10_102_corrected`. Its value is the actual second
+differential. The supplied proof transports the derivative
+field to the operator subspace of §10.5 and applies the
+symmetry theorem there. It requires differentiability of
+the derivative at the given point, with no continuity of
+the second derivative on a neighborhood.
