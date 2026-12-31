@@ -4438,3 +4438,19 @@ domain. In differentiating this product, the two outside
 factors each contribute BA′BA′B. The middle factor
 contributes −BA″B. Collecting the first two contributions
 uses associativity without interchanging factors.
+
+PDF 122:13–15. Retain all the hypotheses of Extension 1.
+The exercise calls for an alternative proof from §9.7.
+For the supplied argument keep C = F′ᵧ(x₀,y₀)⁻¹ fixed.
+The uniform contraction estimate for gₓ(y) = y − C F(x,y)
+uses continuity of F′ᵧ only at the center. Choose a common
+closed ball in y inside the neighborhood of continuity of F.
+Restrict x so the given graph stays in that ball and the
+center moves by less than half its radius. The contraction
+factor 1/2 then makes the ball invariant.
+
+For every y in this complete ball, gₓ(y) depends continuously
+on x. Apply the stability proposition of §9.7 to the
+restrictions of the maps and the given fixed points. This
+gives continuity on the parameter set, hence continuity
+at every point of its interior, a neighborhood of x₀.
