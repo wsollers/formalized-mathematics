@@ -57,6 +57,37 @@ theorem p177_l31 {X : Type*} [TopologicalSpace X] {p : X → B} (coveringMap : C
   (coveringMap.isQuotientMap surjective).locallyPathConnectedSpace
 abbrev LocalPathsDownstairs := @p177_l31
 
+theorem p183_l14_counterexample :
+    PathConnectedSpace Unit ∧ LocallyPathConnectedSpace Unit ∧
+    Covering (Sum.inl : Unit → Unit ⊕ ↥Comb) ∧
+    ¬ LocallyPathConnectedSpace (Unit ⊕ ↥Comb) := by
+  have localUnit : LocallyPathConnectedSpace Unit := by
+    apply p118_l12.mpr
+    intro x U near
+    exact ⟨{x},(isOpen_discrete _).mem_nhds rfl,isPathConnected_singleton x,
+      singleton_subset_iff.mpr (mem_of_mem_nhds near)⟩
+  refine ⟨⟨⟨()⟩,fun x y => by cases x; cases y; exact Joined.refl _⟩,
+    localUnit,?_,fun localPaths => ?_⟩
+  · let p : Unit → Unit ⊕ ↥Comb := Sum.inl
+    intro b
+    by_cases hit : b ∈ range p
+    · have over (u : range p) : p () = u.val := by
+        obtain ⟨⟨⟩,eq⟩ := u.property
+        exact eq
+      let sheet : Sheets p (range p) Unit :=
+        ⟨fun _ _ => (),fun _ => continuous_const,fun _ _ _ => isOpen_discrete _,
+          fun _ => over,fun _ _ _ => ⟨(),Subsingleton.elim _ _,fun _ _ => Subsingleton.elim _ _⟩⟩
+      exact sheet.even isOpen_range_inl continuous_inl hit
+    letI : IsEmpty (Fiber p b) :=
+      ⟨fun x => hit ⟨x.val,x.property⟩⟩
+    exact IsEvenlyCovered.of_preimage_eq_empty (Fiber p b)
+      (isClosed_range_inl.isOpen_compl.mem_nhds hit)
+      (eq_empty_of_forall_notMem fun x outside => outside (mem_range_self x))
+  · exact p118_l16_notlocal
+      (show IsOpenEmbedding (Sum.inr : ↥Comb → Unit ⊕ ↥Comb) from
+        IsOpenEmbedding.inr).locallyPathConnectedSpace
+abbrev OneSheetCanMissTheComb := p183_l14_counterexample
+
 variable [LocallyPathConnectedSpace B]
 
 theorem theorem_8_4_2 (f : P.total → Q.total) (overBase : ∀ x, Q.p (f x) = P.p x) :

@@ -41,6 +41,12 @@ Neither status indicates successful elaboration.
 
 ## Chapter02
 
+- For Figures 2.2–2.3 (PDF 32, printed 22), `circleSphere` uses the
+  orthonormal basis of the complex plane. `KnotDiagram.shadow` records
+  the planar projection in polar coordinates, with strictly positive
+  radius. The lifts use the imaginary part of the third and fourth
+  powers respectively. At a crossing the paired heights are opposite
+  and nonzero. An embedding alone does not determine its knot type.
 - Use `TopologicalSpace.induced` and `coinduced`. The initial family
   topology is an infimum; the final one is a supremum. In uniqueness
   statements it suffices to quantify over tests in the carrier universe

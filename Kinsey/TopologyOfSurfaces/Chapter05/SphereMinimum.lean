@@ -14,7 +14,8 @@ private lemma closedBounds {I V : Type*} [Fintype I] [Nonempty I] [DecidableEq V
   obtain ⟨a,b,c,hab,_,_,eq⟩ := card_eq_three.mp (h.1 i)
   have other (x y : V) (ne : x ≠ y) (hx : x ∈ L i) (hy : y ∈ L i) :
       ∃ j, i ≠ j ∧ x ∈ L j := by
-    have sub : ({x,y} : Finset V) ⊆ L i := by simp [hx,hy]
+    have sub : ({x,y} : Finset V) ⊆ L i :=
+      insert_subset_iff.mpr ⟨hx,singleton_subset_iff.mpr hy⟩
     obtain ⟨j,k,diff,pair⟩ := h.2.2.1 {x,y} (by simp [ne]) ⟨i,sub⟩
     have mem (l) (hl : l ∈ ({j,k} : Set I)) : x ∈ L l := by
       rw [← pair] at hl

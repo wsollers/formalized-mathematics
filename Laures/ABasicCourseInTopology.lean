@@ -15,6 +15,7 @@ import Laures.ABasicCourseInTopology.Chapter01.Categories
 import Laures.ABasicCourseInTopology.Chapter01.FiniteSpaces
 import Laures.ABasicCourseInTopology.Chapter01.ThreeSymmetries
 import Laures.ABasicCourseInTopology.Chapter02.Subspaces
+import Laures.ABasicCourseInTopology.Chapter02.Knots
 import Laures.ABasicCourseInTopology.Chapter02.SubspaceExercises
 import Laures.ABasicCourseInTopology.Chapter02.Products
 import Laures.ABasicCourseInTopology.Chapter02.Pullback

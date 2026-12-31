@@ -42,6 +42,35 @@ theorem p163_l32 (z : Circle) : Nat.card (Fiber (PowerMap n) z) = n.natAbs := by
     (kernelEquivRoots n).toEquiv)).trans (HasEnoughRootsOfUnity.natCard_rootsOfUnity Circle _)
 abbrev AbsolutePowerDegree := p163_l32
 
+theorem p163_l32_signed_counterexample (z : Circle) :
+    Covering (PowerMap (-1)) ∧ Nat.card (Fiber (PowerMap (-1)) z) = 1 ∧
+      (Nat.card (Fiber (PowerMap (-1)) z) : ℤ) ≠ -1 := by
+  have size : Nat.card (Fiber (PowerMap (-1)) z) = 1 := p163_l32 (-1) z
+  exact ⟨example_8_1_3_power (-1),size,by rw [size]; norm_num⟩
+abbrev InversionHasOneSheet := p163_l32_signed_counterexample
+
+-- The identity has one sheet over the entire circle. The inner double
+-- cover cannot be trivial there: its total space is connected.
+theorem p164_l39_counterexample :
+    Covering (PowerMap 2) ∧ Covering (id : Circle → Circle) ∧
+    Nonempty (Sheets (id : Circle → Circle) univ Unit) ∧
+    ¬ Nonempty (Sheets (id ∘ PowerMap 2) univ (Fiber (PowerMap 2) 1)) := by
+  refine ⟨example_8_1_3_power 2,example_8_1_3_homeo (Homeomorph.refl Circle),
+    ⟨⟨fun _ => Subtype.val,fun _ => continuous_subtype_val,
+      fun _ => isOpen_univ.isOpenMap_subtype_val,fun _ _ => rfl,
+      fun _ _ h => ⟨(),h.symm,fun _ _ => rfl⟩⟩⟩,?_⟩
+  rintro ⟨sheets⟩
+  letI := (example_8_1_3_power 2 1).1
+  have size : Nat.card (Fiber (PowerMap 2) 1) = 2 := p163_l32 2 1
+  letI : Finite (Fiber (PowerMap 2) 1) := Nat.finite_of_card_ne_zero (by omega)
+  letI : Nontrivial (Fiber (PowerMap 2) 1) :=
+    Finite.one_lt_card_iff_nontrivial.mp (by omega)
+  let chart := sheets.chart isOpen_univ (PowerMap 2).continuous
+  let total := (Homeomorph.Set.univ Circle).symm.trans chart.symm
+  exact (p164_l15 (X := Circle) (B := ↥(univ : Set Circle))
+    (F := Fiber (PowerMap 2) 1)).false total
+abbrev CompositeRequiresSmallerChart := p164_l39_counterexample
+
 theorem figure_8_2 (z : Circle) : Nat.card (Fiber (PowerMap 3) z) = 3 := p163_l32 3 z
 abbrev TripleCircle := figure_8_2
 

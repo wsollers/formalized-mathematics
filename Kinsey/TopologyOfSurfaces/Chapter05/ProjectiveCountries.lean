@@ -34,7 +34,8 @@ lemma apart {a b : V} (ne : a ≠ b) : Disjoint (country a) (country b) :=
 private lemma incident : ∀ v : V, ∃ i, v ∈ mesh₃ i := by decide
 
 private def corner (v : V) : M := by
-  refine ⟨fun u => if u = v then 1 else 0,fun u => by split <;> norm_num,?_,by simp⟩
+  refine ⟨fun u => if u = v then 1 else 0,fun u => by
+    by_cases h : u = v <;> simp [h],?_,by simp⟩
   obtain ⟨i,hi⟩ := incident v
   exact ⟨i,fun u hu => if_neg (fun h : u = v => hu (h.symm ▸ hi))⟩
 

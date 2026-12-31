@@ -8,10 +8,7 @@ open Chapter02 Chapter06 Set Topology ContinuousMap Projectivization
 open scoped unitInterval
 
 abbrev euclid := Complex.orthonormalBasisOneI.repr
-def toRound : Circle ≃ₜ ↥(UnitSphere 1) :=
-  euclid.toHomeomorph.subtype fun z => by
-    change z ∈ Metric.sphere (0 : ℂ) 1 ↔ ‖euclid z‖ = 1
-    rw [mem_sphere_zero_iff_norm,euclid.norm_map]
+def toRound : Circle ≃ₜ ↥(UnitSphere 1) := circleSphere
 
 def direction (z : Circle) := sphereLine 1 (toRound z)
 

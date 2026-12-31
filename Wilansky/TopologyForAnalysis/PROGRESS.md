@@ -95,11 +95,11 @@ confirmation by the full Lean build.
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
 | Tables 1–11, PDF 353–361 | 159 | 5 | 29 | 193 |
 | Tables 12–21, PDF 362–369 | 139 | 9 | 21 | 169 |
-| Tables 22–30, PDF 370–378 | 131 | 12 | 21 | 164 |
+| Tables 22–30, PDF 370–378 | 132 | 12 | 21 | 165 |
 | Tables 31–42, PDF 379–385 | 131 | 13 | 13 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 608 | 40 | 92 | 740 |
-| Cumulative | 4875 | 427 | 224 | 5526 |
+| Appendix, PDF 349–388, printed 329–368 | 609 | 40 | 92 | 741 |
+| Cumulative | 4876 | 427 | 224 | 5527 |
 
 ## Chapter 1
 
@@ -572,6 +572,11 @@ See the [inventory](coverage/manifest.json) and
 [issues and exclusions](coverage/issues.json).
 
 ## Appendix
+
+Table 22 (printed p. 350): the new cofinite counterexample to `p370_l89`
+uses the whole space as a compact test. The printed implication remains
+open. The Lindelöf function-space argument for `p370_l29` is pending
+verification and not yet counted.
 
 The Appendix has 74 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is

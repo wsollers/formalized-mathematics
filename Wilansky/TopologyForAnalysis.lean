@@ -432,6 +432,7 @@ import Wilansky.TopologyForAnalysis.Appendix.MinimalCompactness
 import Wilansky.TopologyForAnalysis.Appendix.MinimalFilters
 import Wilansky.TopologyForAnalysis.Appendix.MinimalPrimes
 import Wilansky.TopologyForAnalysis.Appendix.NeighborhoodCriteria
+import Wilansky.TopologyForAnalysis.Appendix.NormalityTests
 import Wilansky.TopologyForAnalysis.Appendix.OpenClosureTests
 import Wilansky.TopologyForAnalysis.Appendix.OrderedBases
 import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples

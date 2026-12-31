@@ -39,12 +39,12 @@ close a false original statement.
 | 7.2 | 60 | 6 | 1 | 67 |
 | 7.3 | 63 | 2 | 28 | 93 |
 | Chapter07, PDF 134–161, printed 127–154 | 186 | 21 | 29 | 236 |
-| 8.1 | 63 | 5 | 5 | 73 |
+| 8.1 | 65 | 5 | 5 | 75 |
 | 8.2 | 13 | 1 | 0 | 14 |
 | 8.3 | 21 | 5 | 1 | 27 |
 | 8.4 | 26 | 1 | 0 | 27 |
-| 8.5 | 67 | 1 | 14 | 82 |
-| Chapter08, PDF 162–189, printed 155–182 | 190 | 13 | 20 | 223 |
+| 8.5 | 68 | 1 | 14 | 83 |
+| Chapter08, PDF 162–189, printed 155–182 | 193 | 13 | 20 | 226 |
 | 9.1 | 47 | 2 | 2 | 51 |
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 125 | 50 | 19 | 194 |
-| Book total | 1677 | 189 | 154 | 2020 |
+| Book total | 1680 | 189 | 154 | 2023 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -79,6 +79,9 @@ other gaps concern the two individual knot diagrams, surgery dimension,
 the sphere-to-torus construction, bounding manifolds, three- and
 four-dimensional presentations, and the smooth exotic-sphere claim.
 Exercise 45's topological result is separate from that smooth claim.
+The candidate embeddings for `figure_2_2` and `figure_2_3` in
+`Chapter02/Knots.lean` remain outside the implemented count pending
+verification of the projections and crossing data against the diagrams.
 
 Chapter03 covers connectedness, components, local connectedness, separation
 and extension, including the dyadic and series constructions, complements
@@ -172,6 +175,12 @@ exercise records. Two geometric applications remain open:
 - 147: the two-handle presentation gives fifteen inequivalent double
   orbits, but the geometric surface group identification remains open
   in Chapter07.
+
+Three supplied counterexamples keep the printed claims open: inversion
+has one sheet (`p163_l32_signed`), the identity's whole-circle chart
+does not trivialize squaring (`p164_l39`), and a point can cover just
+one summand while missing the comb (`p183_l14`). The escaping branch
+at `p168_l16` is an existing proof now linked from the issue register.
 
 Examples 8.5.4 (printed p. 175) now have supplied proofs for the circle
 (`example_8_5_4_circle`) and the symmetric group on three letters

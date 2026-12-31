@@ -1,4 +1,5 @@
 import Laures.ABasicCourseInTopology.Chapter01.Metrics
+import Mathlib.Analysis.Complex.Circle
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.Metrizable.Basic
 import Mathlib.Topology.Order.DenselyOrdered
@@ -126,5 +127,10 @@ abbrev HomeomorphismOntoImage := @remark_2_1_5
 
 abbrev example_2_1_6 := {f : UnitSphere 1 → Rn 3 // IsEmbedding f}
 abbrev Knot := example_2_1_6
+
+def circleSphere : Circle ≃ₜ ↥(UnitSphere 1) :=
+  Complex.orthonormalBasisOneI.repr.toHomeomorph.subtype fun z => by
+    change z ∈ Metric.sphere (0 : ℂ) 1 ↔ ‖Complex.orthonormalBasisOneI.repr z‖ = 1
+    rw [mem_sphere_zero_iff_norm,Complex.orthonormalBasisOneI.repr.norm_map]
 
 end Laures.ABasicCourseInTopology.Chapter02

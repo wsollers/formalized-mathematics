@@ -44,7 +44,7 @@ private lemma defect_edges {L : I → Finset V} (three : ∀ i, (L i).card = 3)
   have pairs : (L i).powersetCard 2 = {{a,b},{a,c},{b,c}} := by
     symm
     apply eq_of_subset_of_card_le
-    · simp [insert_subset_iff,mem_powersetCard,eq,ab,ac,bc]
+    · simp [insert_subset_iff,singleton_subset_iff,mem_powersetCard,eq,ab,ac,bc]
     · have size : ({{a,b},{a,c},{b,c}} : Finset (Finset V)).card = 3 :=
         card_eq_three.mpr ⟨_,_,_,diff₁,diff₂,diff₃,rfl⟩
       rw [card_powersetCard,three,size]
@@ -65,7 +65,9 @@ private lemma local_constant {i : I} {x y : V → Bit}
     x v + y v = x a + y a := by
   by_cases ne : v = a
   · rw [ne]
-  have eq := h {v,a} (mem_powersetCard.mpr ⟨by simp [hv,ha],by simp [ne]⟩)
+  have sub : ({v,a} : Finset V) ⊆ L i :=
+    insert_subset_iff.mpr ⟨hv,singleton_subset_iff.mpr ha⟩
+  have eq := h {v,a} (mem_powersetCard.mpr ⟨sub,by simp [ne]⟩)
   rw [edge_pair x ne,edge_pair y ne] at eq
   exact (by decide : ∀ p q r s : Bit, p+q = r+s → p+r = q+s) _ _ _ _ eq
 
