@@ -169,6 +169,22 @@ theorem p122_l59 (f : ContinuousPeriodicFunction) :
 
 abbrev PlancherelLimitSuperior := p122_l59
 
+/-- Plancherel's theorem (also called Parseval's theorem),
+PDF 121–122. The symmetric sums converge to the squared norm.
+Nonnegativity gives the sum over all integers and absolute convergence. -/
+theorem theorem_5_5_4 (f : ContinuousPeriodicFunction) :
+    HasSum (fun n => ‖ContinuousFourierTransform f n‖ ^ 2) (ContinuousPeriodicNorm f ^ 2) ∧
+    Summable (fun n => |‖ContinuousFourierTransform f n‖ ^ 2|) := by
+  have symmetric := energyHasLimit f
+  rw [p122_l59 f] at symmetric
+  have series : HasSum (fun n => ‖ContinuousFourierTransform f n‖ ^ 2)
+      (ContinuousPeriodicNorm f ^ 2) :=
+    symmetricNonnegative (fun _ => sq_nonneg _) symmetric
+  refine ⟨series, ?_⟩
+  simpa only [abs_of_nonneg (sq_nonneg (_ : ℝ))] using series.summable
+
+abbrev PlancherelTheorem := theorem_5_5_4
+
 end
 
 end Tao.Analysis2.Chapter05

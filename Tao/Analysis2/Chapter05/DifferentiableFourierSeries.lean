@@ -98,7 +98,7 @@ theorem dividedPartialSum (hf : ContinuousPeriodic f) (hd : HasDerivAt f a x) (N
 theorem coefficientVanish (hg : ContinuousPeriodic g) (φ : ℕ → ℤ)
     (hφ : Function.Injective φ) (ψ : ℕ → ℤ) (x : ℝ) :
     Tendsto (fun N => FourierTransform g (φ N) * character (ψ N) x) atTop (𝓝 0) := by
-  have h := ((theorem_5_5_4 hg).1.summable.comp_injective hφ).tendsto_atTop_zero.sqrt
+  have h := ((extendedPlancherel hg).1.summable.comp_injective hφ).tendsto_atTop_zero.sqrt
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   simp only [norm_mul,characterUnitNorm,mul_one]
   simpa only [Function.comp_apply,Real.sqrt_sq (norm_nonneg _),Real.sqrt_zero] using h

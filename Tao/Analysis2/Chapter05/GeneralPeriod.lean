@@ -77,7 +77,7 @@ theorem exercise_5_5_6_c (hp : Periodic L f) (hc : Continuous f) :
   have he := intervalIntegral.integral_comp_mul_left (a := 0) (b := 1)
     (fun t => ‖f t‖^2) hp.1.ne'
   simp only [mul_zero,mul_one,smul_eq_mul] at he
-  have h := (theorem_5_5_4 ht).1
+  have h := (extendedPlancherel ht).1
   rw [(extendedNormFormula ht).2.1,squareIntegral] at h
   simp_rw [periodCoefficientFormula hp hc,one_div,← he]
   exact h

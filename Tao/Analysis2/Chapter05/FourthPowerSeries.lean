@@ -36,7 +36,7 @@ theorem parabolaEnergyBand (N : ℕ) :
   · exact Finset.sum_congr rfl (fun k _ => parabolaEnergyPair k)
 
 theorem exercise_5_5_2_c : HasSum (reciprocalPower 4) (firstSineZero^4 / 90) := by
-  have ht := symmetricHasSum (theorem_5_5_4 parabolaContinuous).1
+  have ht := symmetricHasSum (extendedPlancherel parabolaContinuous).1
   simp only [parabolaEnergy,parabolaEnergyBand] at ht
   rw [hasSum_iff_tendsto_nat_of_nonneg (fun k => by unfold reciprocalPower; positivity)]
   have hv := (ht.sub_const (1/9)).mul_const (firstSineZero^4/8)

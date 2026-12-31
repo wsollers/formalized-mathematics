@@ -34,8 +34,8 @@ theorem polarizationCoefficients (hf : ContinuousPeriodic f) (hg : ContinuousPer
 theorem exercise_5_5_5_real (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
     HasSum (fun n => (FourierTransform f n * conj (FourierTransform g n)).re)
       (PeriodicInner f g).re := by
-  have h := ((theorem_5_5_4 (sumPeriodic hf hg)).1.sub
-    (theorem_5_5_4 (subPeriodic hf hg)).1).div_const 4
+  have h := ((extendedPlancherel (sumPeriodic hf hg)).1.sub
+    (extendedPlancherel (subPeriodic hf hg)).1).div_const 4
   simpa only [polarizationPeriodic hf hg,polarizationCoefficients hf hg] using h
 
 abbrev RealParsevalIdentity := @exercise_5_5_5_real

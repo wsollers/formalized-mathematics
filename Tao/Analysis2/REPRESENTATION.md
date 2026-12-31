@@ -2478,9 +2478,14 @@ positive tolerance. In `p122_l59`, regard the limit superior as
 constant in ε. As ε tends to zero through positive values, both
 bounds tend to the square of the norm. The maximum in the lower
 bound tends to the norm by nonnegativity, even when that norm
-vanishes. The squeeze test gives the claimed value. Absolute
-summability follows by nonnegativity and exhaustion by the finite
-frequency bands.
+vanishes. The squeeze test gives the claimed value.
+
+For Theorem 5.5.4, substitute this value into the limit of
+the finite energies. Every finite sum over integer frequencies
+is bounded above by all sufficiently large symmetric sums,
+as all terms are nonnegative. Hence the series over the integers
+converges, and its sum agrees with the symmetric limit. Taking
+absolute values does not change the terms.
 
 ## §5.5 Pointwise and uniform inversion
 

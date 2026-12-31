@@ -72,7 +72,7 @@ theorem remark_5_5_2_uniform (hf : ContinuousPeriodic f)
     UniformLimitIn dist (fun N => fourierSum N f) f := by
   have hg := derivativePeriodic hf hd hc
   apply extendedAbsoluteFourierUniformLimit hf
-  apply Summable.of_norm_bounded_eventually ((theorem_5_5_4 hg).1.summable.add
+  apply Summable.of_norm_bounded_eventually ((extendedPlancherel hg).1.summable.add
     (Real.summable_one_div_int_pow.mpr (show 1 < (2:ℕ) by decide)))
   filter_upwards [eventually_cofinite_ne (0:ℤ)] with n hn
   rw [norm_norm]
