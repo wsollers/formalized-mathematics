@@ -4655,3 +4655,25 @@ f′(x₀)h = ∑ᵢ cᵢ(g′(x₀)h)ᵢ. Taking h along each standard
 axis yields ∂ⱼf = ∑ᵢ cᵢ∂ⱼgᵢ at x₀. Equivalently the
 function f(x) − ∑ᵢ cᵢ(gᵢ(x) − y₀ᵢ) has zero differential
 there.
+
+PDF 123:18–20. In the supplied proof, index the
+coefficients of the monic polynomial by ascending
+powers. Thus entry i multiplies zⁱ and corresponds
+to the printed cₙ₋ᵢ. Start with any ordering of n
+distinct roots. They exhaust the degree, so no root
+is also a zero of the derivative.
+
+Apply §10.7 over ℂ to the polynomial in (c,z). As in
+Problem 2(a), the second partial acts by a nonzero
+complex scalar. On a smaller ball it stays invertible
+along the continuous implicit graph. The induction
+in the smoothness proposition now gives every finite
+order on that same ball. Intersect the neighborhoods
+for all roots and use continuity to keep the finitely
+many pairs apart. Counting the roots again gives the
+entire list for each nearby coefficient vector.
+
+The smooth labeling is local. For z² − w, continuation
+of a square root along w = exp(it), 0 ≤ t ≤ 2π, changes
+its sign. Thus there need be no single labeling on the
+whole set of coefficients with distinct roots.

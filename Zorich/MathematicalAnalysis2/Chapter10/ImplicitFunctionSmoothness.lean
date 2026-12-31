@@ -16,7 +16,7 @@ variable {p : X × Y} {α β : ℝ} {F : X × Y → Z} {D : X × Y → (X × Y) 
 -- the derivative of F has order n, and by induction the graph
 -- map has order n. Thus both partials along the graph have order
 -- n, as does the right side of (10.101) by smooth inversion.
-private theorem implicitSmoothInduction (data : ImplicitHypotheses p α β F D)
+theorem implicitSmoothInduction (data : ImplicitHypotheses p α β F D)
     (domain : IsOpen U) (continuous : ContinuousOn f U)
     (zeros : ∀ x ∈ U, (x, f x) ∈ implicitRectangle p α β ∧ F (x, f x) = 0)
     (regular : ∀ x ∈ U, secondPartialOperator (D (x,f x)) ∈ invertibleOperators K Y Z)

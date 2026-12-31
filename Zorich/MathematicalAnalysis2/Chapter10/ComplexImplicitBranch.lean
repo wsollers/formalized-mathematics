@@ -6,7 +6,7 @@ open Set Filter Topology Metric
 
 -- On the complex line the second partial is multiplication by its
 -- value at 1. The inverse is complex linear as well.
-private theorem invertibleComplexPartial (B : ℂ →L[ℂ] ℂ) (nonzero : B 1 ≠ 0) :
+theorem invertibleComplexPartial (B : ℂ →L[ℂ] ℂ) (nonzero : B 1 ≠ 0) :
     B ∈ invertibleOperators ℂ ℂ ℂ := by
   have action (z : ℂ) : B z = B 1 * z := by
     simpa only [smul_eq_mul, mul_one, mul_comm] using B.map_smul z (1 : ℂ)

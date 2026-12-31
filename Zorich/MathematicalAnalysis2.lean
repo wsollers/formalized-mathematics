@@ -498,6 +498,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.ConstrainedTangent
 import Zorich.MathematicalAnalysis2.Chapter10.RegularLevelMultipliers
 import Zorich.MathematicalAnalysis2.Chapter10.SingularLevelObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.ClassicalLagrangeConditions
+import Zorich.MathematicalAnalysis2.Chapter10.SmoothPolynomialRoots
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

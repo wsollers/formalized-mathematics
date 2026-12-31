@@ -1,8 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, §10.7, and §10.7.1 through Problem 6(d) (printed pp. 1–106, PDF 18:1–123:17).
-The next passage begins at PDF 123:18.
+The source pass covers Chapters 9 and 10 (printed pp. 1–106, PDF 18:1–123:20).
+The next passage begins at PDF 124:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -57,8 +56,9 @@ Unreviewed material is outside the current counts.
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
-| §10.7.1 Through Problem 6(d) | 121–123 | 25 | 0 | 5 | 30 |
-| Cumulative | 18–123 | 999 | 26 | 64 | 1089 |
+| §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
+| Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
+| Cumulative | 18–123 | 1000 | 26 | 64 | 1090 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1715,6 +1715,11 @@ are both proved.
 §10.7.1 Problem 6(d) (`exercise_10_7_6_d`) gives the
 classical multiplier equations for a smooth surface with
 independent defining equations in real n-space.
+
+§10.7.1 Problem 7 (`exercise_10_7_7`) completes the
+source pass for Chapter 10. The new proof constructs
+all n smooth root functions on one neighborhood of
+the initial coefficients.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
