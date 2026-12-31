@@ -2561,9 +2561,21 @@ and nonpositive frequencies. This gives absolute summability over
 the integers. By Theorem 5.5.3 the exponential sums converge
 uniformly to f, and their equality with the trigonometric sums
 transfers that conclusion.
-For the periodic quadratic, integration by parts twice recovers the
-coefficients. Uniform inversion at zero and then Plancherel give
-the two reciprocal power sums without using their library evaluations.
+
+For Exercise 5.5.2(a) the endpoint values of (1−2x)² agree.
+Its periodic extension therefore supplies a continuous input to the
+Fourier transform. The constant term is 1/3 by the fundamental theorem.
+The line 1−2x has unequal endpoint values, so use `unitCoefficient`
+for the complex Darboux integral against the negative character on [0,1].
+This agrees with the Fourier transform on continuous periodic inputs.
+Apply Remark 5.2.2 twice on the interval. The quadratic contributes
+no boundary term, while the line contributes −2. For n ≠ 0 the two
+opposite coefficients are both 2/(π²n²). Hence the sine coefficient
+vanishes and the cosine coefficient is 4/(π²n²). The reciprocal
+square series converges, so Exercise 5.5.1(b) applies.
+
+Uniform inversion at zero and then Plancherel give the two reciprocal
+power sums without using their library evaluations.
 
 For convolution, coefficients outside the band are extended by zero.
 Uniform polynomial approximation and an integral bound pass the

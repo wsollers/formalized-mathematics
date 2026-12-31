@@ -14,9 +14,10 @@ def parabolaSeries (N : ℕ) (x : ℝ) : ℂ :=
   1/3 + ∑ k ∈ Finset.range N, 4 / ((firstSineZero:ℂ)^2 * ((k:ℂ)+1)^2) * cosineWave (k+1) x
 
 theorem parabolaConstantCosine : cosineCoefficient periodicParabola 0 / 2 = 1/3 := by
-  obtain ⟨hp,hm⟩ := trigCoefficients parabolaContinuous 0
+  obtain ⟨hp,hm⟩ := continuousTrigCoefficients parabolaInput 0
   rw [Nat.cast_zero,parabolaConstant] at hp
   rw [Nat.cast_zero,neg_zero,parabolaConstant] at hm
+  dsimp only [parabolaInput] at hp hm
   linear_combination -(hp+hm)/2
 
 theorem parabolaPartialSums (N : ℕ) : trigFourierSum N periodicParabola = parabolaSeries N := by

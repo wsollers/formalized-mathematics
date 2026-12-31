@@ -1,14 +1,15 @@
-import Tao.Analysis2.Chapter05.FourierDerivative
+import Tao.Analysis2.Chapter05.ContinuousFourierDerivative
+import Tao.Analysis2.Chapter05.TentProfiles
 
 /-! Exercise 5.5.2 (PDF 123). The periodic extension glues
-continuously at the ends. Integrate the quadratic and its square
-to obtain the constant coefficient and total energy. -/
+continuously at the ends. Integrate the quadratic to obtain its
+constant coefficient. -/
 
 namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Chapter04 Complex Set
+open Chapter03 Chapter04 Complex Set
 
 def descendingLine (t : ℝ) := 1 - 2*t
 
@@ -39,32 +40,47 @@ theorem descendingPowerIntegral (n : ℕ) :
     convert! h using 1
     field_simp
   have hc : Continuous (fun t => descendingLine t ^ n) := by unfold descendingLine; fun_prop
-  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hd x)
-    (hc.intervalIntegrable _ _)]
+  have closed : ClosedIntervalArea (fun t => descendingLine t ^ n) 0 1
+      (∫ t in (0:ℝ)..1, descendingLine t ^ n) := by
+    rw [ClosedIntervalArea, if_pos zero_le_one]
+    exact continuousComponentArea zero_le_one hc
+  rw [componentEndDifference zero_le_one closed
+    (fun x hx => ⟨segmentAccumulation zero_lt_one hx, (hd x).hasDerivWithinAt⟩)]
   norm_num [descendingLine]
   ring
 
-theorem parabolaConstant : FourierTransform periodicParabola 0 = 1/3 := by
-  rw [transformIntegral parabolaContinuous.2,neg_zero,characterZero]
-  have he : EqOn (fun t => periodicParabola t * (1 : ℝ → ℂ) t)
+/-- On the basic interval the derivative of the parabola is a
+multiple of a nonperiodic line. Allow unequal endpoint values here. -/
+def unitCoefficient (f : ℝ → ℂ) (n : ℤ) :=
+  complexDarbouxIntegral 0 1 (fun t => f t * character (-n) t)
+
+theorem unitCoefficientArea {f : ℝ → ℂ} (continuous : Continuous f) (n : ℤ) :
+    ComplexArea 0 1 (fun t => f t * character (-n) t) (unitCoefficient f n) := by
+  have product : Continuous (fun t => f t * character (-n) t) :=
+    continuous.mul (p113_l29 (-n)).2
+  have area := continuousComplexArea zero_le_one product
+  rw [unitCoefficient, area.value]
+  exact area
+
+theorem unitCoefficientAgreement (f : ContinuousPeriodicFunction) (n : ℤ) :
+    unitCoefficient f.val n = ContinuousFourierTransform f n :=
+  (fourierCharacterArea f n).value
+
+def parabolaInput : ContinuousPeriodicFunction := ⟨periodicParabola, parabolaContinuous⟩
+
+theorem parabolaConstant : ContinuousFourierTransform parabolaInput 0 = 1/3 := by
+  have area := fourierCharacterArea parabolaInput 0
+  rw [neg_zero, characterZero] at area
+  have continuous : Continuous (fun t => periodicParabola t * (1 : ℝ → ℂ) t) :=
+    parabolaContinuous.2.mul continuous_const
+  rw [area.unique (continuousComplexArea zero_le_one continuous)]
+  have he : EqOn (fun t => parabolaInput.val t * (1 : ℝ → ℂ) t)
       (fun t => ((descendingLine t ^ 2:ℝ):ℂ)) (uIcc (0:ℝ) 1) := by
     rw [uIcc_of_le zero_le_one]
     intro t ht
-    dsimp only
+    dsimp only [parabolaInput]
     rw [Pi.one_apply,mul_one,parabolaFormula ht]
   rw [intervalIntegral.integral_congr he,intervalIntegral.integral_ofReal,descendingPowerIntegral]
-  norm_num
-
-theorem parabolaEnergy : PeriodicNorm periodicParabola ^ 2 = 1/5 := by
-  have he : EqOn (fun t => ‖periodicParabola t‖^2) (fun t => descendingLine t ^ 4)
-      (uIcc (0:ℝ) 1) := by
-    rw [uIcc_of_le zero_le_one]
-    intro t ht
-    dsimp only
-    rw [parabolaFormula ht,norm_real,Real.norm_eq_abs,sq_abs]
-    ring
-  rw [(extendedNormFormula parabolaContinuous).2.1,squareIntegral,intervalIntegral.integral_congr he,
-    descendingPowerIntegral]
   norm_num
 
 end

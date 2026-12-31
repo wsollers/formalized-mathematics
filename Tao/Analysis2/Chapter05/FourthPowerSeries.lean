@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.ParabolaFourierSeries
+import Tao.Analysis2.Chapter05.TrigFourierCoefficients
 
 /-! Exercise 5.5.2(c), PDF 123. Each positive cosine frequency
 contributes two equal exponential coefficients. Apply Plancherel
@@ -8,7 +9,19 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Chapter04 Complex Filter Topology
+open Chapter04 Complex Filter Topology Set
+
+theorem parabolaEnergy : PeriodicNorm periodicParabola ^ 2 = 1/5 := by
+  have he : EqOn (fun t => ‖periodicParabola t‖^2) (fun t => descendingLine t ^ 4)
+      (uIcc (0:ℝ) 1) := by
+    rw [uIcc_of_le zero_le_one]
+    intro t ht
+    dsimp only
+    rw [parabolaFormula ht,norm_real,Real.norm_eq_abs,sq_abs]
+    ring
+  rw [(extendedNormFormula parabolaContinuous).2.1,squareIntegral,intervalIntegral.integral_congr he,
+    descendingPowerIntegral]
+  norm_num
 
 theorem parabolaEnergyPair (k : ℕ) :
     ‖FourierTransform periodicParabola (k+1)‖^2 +
@@ -30,7 +43,9 @@ theorem parabolaEnergyPair (k : ℕ) :
 theorem parabolaEnergyBand (N : ℕ) :
     ∑ n ∈ frequencyBand N, ‖FourierTransform periodicParabola n‖^2 =
       1 / 9 + (8 / firstSineZero ^ 4) * ∑ k ∈ Finset.range N, reciprocalPower 4 k := by
-  rw [splitFrequencyBand,parabolaConstant,Finset.mul_sum]
+  have constant : FourierTransform periodicParabola 0 = 1/3 :=
+    (congrFun (fourierTransformExtension parabolaInput) 0).trans parabolaConstant
+  rw [splitFrequencyBand,constant,Finset.mul_sum]
   congr 1
   · norm_num [norm_div]
   · exact Finset.sum_congr rfl (fun k _ => parabolaEnergyPair k)
