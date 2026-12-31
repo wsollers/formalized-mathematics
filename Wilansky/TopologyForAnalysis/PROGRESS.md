@@ -93,13 +93,13 @@ confirmation by the full Lean build.
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 13 | 21 | 2 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 306 | 64 | 13 | 383 |
-| Tables 1–11, PDF 353–361 | 165 | 5 | 23 | 193 |
+| Tables 1–11, PDF 353–361 | 167 | 5 | 21 | 193 |
 | Tables 12–21, PDF 362–369 | 147 | 9 | 13 | 169 |
 | Tables 22–30, PDF 370–378 | 140 | 12 | 13 | 165 |
 | Tables 31–42, PDF 379–385 | 136 | 12 | 9 | 157 |
 | Notes 1–43, PDF 386–388 | 50 | 1 | 7 | 58 |
-| Appendix, PDF 349–388, printed 329–368 | 638 | 39 | 65 | 742 |
-| Cumulative | 4907 | 426 | 195 | 5528 |
+| Appendix, PDF 349–388, printed 329–368 | 640 | 39 | 63 | 742 |
+| Cumulative | 4909 | 426 | 193 | 5528 |
 
 ## Chapter 1
 
@@ -891,6 +891,9 @@ in Table 32 (`p380_l17`). [Weak evaluations](Appendix/WeakEvaluations.lean)
 supplies completeness by the bidual isometry in Table 4 (`p356_l39`) and
 the two function-space finiteness tests in Table 11: independent bumps
 (`p361_l61`) and finite interpolation on βX (`p361_l62`).
+The supplied Table 9 proof (`p360_l78`) uses the same interpolation
+argument with restriction to bounded functions. Compact-open reflexivity
+forces discreteness of X, not finiteness.
 
 [First countability](Appendix/FirstCountability.lean) supplies the
 countably compact neighborhood argument in Table 12 (`p362_l14`, `p362_l20`).
@@ -922,6 +925,11 @@ sequence, then applies the pseudocomplete product theorem (`p353_l44`,
 realcompactification (`p353_l50`); dense traces give the converse
 (`p353_l52`). Countable and uncountable real powers give the group and
 vector examples in Tables 19 and 30 (`p367_l67`, `p378_l66`).
+
+The supplied [non-Baire square](Appendix/BaireSquare.lean) (`p353_l58`,
+Table 1) uses an uncountable discrete alphabet. Translating finite
+coordinate restrictions makes each range color nonmeagre in every open
+cylinder. A pair with equal ranges cannot have opposite color signals.
 
 [Category tests](Appendix/CategoryTests.lean) uses the rational tail
 outside the unit interval (`p353_l60`). Local bounds on a countable
@@ -1075,7 +1083,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,528 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 195 open records, 130 from the chapters and 65 from the Appendix.
+all 193 open records, 130 from the chapters and 63 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

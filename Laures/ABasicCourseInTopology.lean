@@ -117,6 +117,7 @@ import Laures.ABasicCourseInTopology.Chapter07.Spheres
 import Laures.ABasicCourseInTopology.Chapter07.Exactness
 import Laures.ABasicCourseInTopology.Chapter07.Wedge
 import Laures.ABasicCourseInTopology.Chapter07.Link
+import Laures.ABasicCourseInTopology.Chapter07.CollapseLink
 import Laures.ABasicCourseInTopology.Chapter07.Torus
 import Laures.ABasicCourseInTopology.Chapter07.Mobius
 import Laures.ABasicCourseInTopology.Chapter07.ProjectiveCells

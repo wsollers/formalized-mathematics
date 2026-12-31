@@ -148,7 +148,6 @@
     {"id":"p143_l04","pdf":[143,143],"lines":[4,6],"issue":"The finite strip obstruction is drafted, not the geometric construction of a band from inconsistent transport or its converse under arbitrary embeddings."},
     {"id":"p145_l04","pdf":[145,145],"lines":[4,6],"issue":"Undecidability for unrestricted presentations is not proved. The observation is not an assertion about finitely generated abelian groups."},
     {"id":"p145_l07","pdf":[145,145],"lines":[7,11],"issue":"The source defers this invariance assertion to Theorem 8.21. No chain comparison for arbitrary homeomorphisms is established here."},
-    {"id":"figure_6_29","pdf":[146,146],"lines":[11,15],"issue":"The minimal model and arbitrary rooted path coordinates are computed; a derivation of these coordinates for the entire drawn tree is missing."},
     {"id":"p146_l20","pdf":[146,146],"lines":[18,22],"issue":"Needs closed compact connected hypotheses and the classification bridge. With boundary, the cylinder and twisted band already share the groups."},
     {"id":"p146_l25","pdf":[146,146],"lines":[23,27],"issue":"The relation need only come from a chain, not an individual cell.","counterexample":"p146_l25_counterexample","correction":"p136_l09"},
     {"id":"p148_l30_invariance","pdf":[148,148],"lines":[30,31],"issue":"Transport under isomorphisms is drafted; a topological invariance theorem is still needed."},

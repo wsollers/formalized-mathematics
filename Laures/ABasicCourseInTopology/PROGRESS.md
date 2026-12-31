@@ -37,8 +37,8 @@ close a false original statement.
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 6 | 206 |
 | 7.1 | 63 | 13 | 0 | 76 |
 | 7.2 | 60 | 6 | 1 | 67 |
-| 7.3 | 63 | 2 | 28 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 186 | 21 | 29 | 236 |
+| 7.3 | 64 | 2 | 27 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 187 | 21 | 28 | 236 |
 | 8.1 | 68 | 5 | 4 | 77 |
 | 8.2 | 13 | 1 | 0 | 14 |
 | 8.3 | 21 | 5 | 1 | 27 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 126 | 50 | 18 | 194 |
-| Book total | 1686 | 189 | 150 | 2025 |
+| Book total | 1687 | 189 | 149 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -156,7 +156,11 @@ drafts in 31 exercise records. All five open exercise records occur in 7.3:
 - 126: identifying the open collars and the induced maps for the two solid
   tori. The group pushout calculation is separate from its geometric input.
 
-The other 24 open items include functorial realization of arbitrary groups,
+The supplied [interval collapse](Chapter07/CollapseLink.lean) in §7.3
+(`p155_l16`) gives a homotopy inverse and both homotopies for the torus
+axes. This is separate from the earlier open-cover group calculation.
+
+The other 23 open items include functorial realization of arbitrary groups,
 graph and punctured-plane comparisons, geometric surface presentations
 and classification, the based torus kernel and mapping classes, orientation,
 and lens spaces and general three-manifold splittings. The translation
@@ -297,7 +301,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 150 open items in
+Outlook. There is no next chapter. The 149 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

@@ -13,14 +13,14 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 150 | 0 | 67 | 217 | 9/21 fully drafted, 3 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 133 | 1 | 56 | 190 | 10/20 fully drafted, 3 partial |
-| Chapter06, §§6.1–6.4 | 122–149 | 142 | 4 | 26 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
+| Chapter06, §§6.1–6.4 | 122–149 | 143 | 4 | 25 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
 | Chapter07, §§7.1–7.4 | 150–175 | 151 | 4 | 19 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 25 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1579 | 61 | 292 | 1932 | 176/218 as printed, 5 repaired, 20 partial, 17 outstanding |
+| Book | 7–261 | 1580 | 61 | 291 | 1932 | 176/218 as printed, 5 repaired, 20 partial, 17 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -137,7 +137,10 @@ have drafts as stated.
 
 The drafts cover signed incidence, ordered simplex cancellation, integral
 quotients, explicit torsion, component and wedge calculations, the
-three-sheet chart obstruction and Euler–Poincaré. The comparison on p. 140
+three-sheet chart obstruction and Euler–Poincaré. The supplied
+[Figure 6.29 calculation](Chapter06/ShellTrees.lean) (`figure_6_29`)
+derives the root paths from the actual edge incidences, including all
+32 edges of the branching tree. The comparison on p. 140
 (`p146_l18`) now has a separate wedge-point obstruction: a punctured
 chart cannot meet both summands without disconnecting. The collapsed-rim
 sphere has a separate quotient argument. The general cellular
@@ -273,7 +276,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 292 matching open issues and 84 exclusions
+1,932 distinct item IDs, 291 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.

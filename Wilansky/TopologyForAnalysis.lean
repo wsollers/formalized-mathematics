@@ -390,6 +390,7 @@ import Wilansky.TopologyForAnalysis.Chapter14.ZeroSetSeparation
 import Wilansky.TopologyForAnalysis.Appendix.AlmostDisjoint
 import Wilansky.TopologyForAnalysis.Appendix.BaireProducts
 import Wilansky.TopologyForAnalysis.Appendix.BaireSections
+import Wilansky.TopologyForAnalysis.Appendix.BaireSquare
 import Wilansky.TopologyForAnalysis.Appendix.BarrelledRows
 import Wilansky.TopologyForAnalysis.Appendix.BetaCompactness
 import Wilansky.TopologyForAnalysis.Appendix.BetaConnectedness

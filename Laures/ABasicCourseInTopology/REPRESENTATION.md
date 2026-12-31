@@ -249,6 +249,12 @@ Neither status indicates successful elaboration.
   computation to the original attaching map, with normal closure in
   the old vertex group. A signed degree gives modulus its absolute
   value; modulus zero denotes the infinite cyclic case.
+- At `p155_l16` (p. 148, PDF 155:15–17) both circle marks are 1.
+  The supplied proof keeps the first circle fixed. At time t the second
+  loop starts at position t on the interval, travels to its far end,
+  runs once around the circle and returns to t. The interval itself
+  scales by t. The endpoint equations give descent to the link, and
+  after collapse the moving endpoints agree at the wedge point.
 - The Möbius strip is the closed unit disk bundle of the real tautological
   line; the punctured projective plane uses the full bundle. `splitFrame`
   chooses linear coordinates. A nonnegative final coordinate cuts out

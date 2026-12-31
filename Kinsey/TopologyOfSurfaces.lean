@@ -108,6 +108,7 @@ import Kinsey.TopologyOfSurfaces.Chapter06.Torsion
 import Kinsey.TopologyOfSurfaces.Chapter06.Examples
 import Kinsey.TopologyOfSurfaces.Chapter06.Orientation
 import Kinsey.TopologyOfSurfaces.Chapter06.Unions
+import Kinsey.TopologyOfSurfaces.Chapter06.ShellTrees
 import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceComparison
 import Kinsey.TopologyOfSurfaces.Chapter06.ThreePages
 import Kinsey.TopologyOfSurfaces.Chapter06.Betti

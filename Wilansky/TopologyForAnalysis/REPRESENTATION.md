@@ -1065,6 +1065,16 @@ aliases do not count as extra source items.
   not to the entire product. A countable subproduct is chosen separately
   for each sequence of dense opens and each starting open set. Outside
   those coordinates the starting point is kept fixed.
+- Table 1 (`p353_l58`, printed p. 333, PDF 353:58) cites Oxtoby
+  without giving the construction. The supplied witness uses two-sided
+  sequences over the discrete reals. Label each countable range injectively
+  by natural numbers. If no label class split the space into two nonmeagre
+  parts, the residual labels would inject all reals into the naturals.
+  Shifts preserve ranges and separate finite supports. This makes the
+  subspace where the zeroth coordinate signals the chosen class Baire.
+  In its square, the tests requiring each coordinate of one sequence to
+  occur somewhere in the other are dense and open in both directions.
+  Their intersection misses a nonempty rectangle with opposite signals.
 - The Table 2 witness (`p354_l29`) is a real normed subspace of ℓ¹
   with rows of lengths 1, 2, 3, … . Each vector has its own finite bound
   on the number of nonzero entries in any row. Barrelledness uses the
@@ -1096,6 +1106,12 @@ aliases do not count as extra source items.
   For `p361_l62` finite interpolation is on βX, not just on X. The
   weak-star compact unit disc used for interpolation is in the bidual;
   the evaluation map from Note 15 takes values in the dual.
+- Table 9 (`p360_l78`, printed p. 340, PDF 360:78) uses all continuous
+  real functions with the compact-open topology. Only surjectivity onto
+  the strong bidual is needed. The bounded-function inclusion is continuous
+  by joint evaluation, so precomposition is continuous on the strong
+  duals. Restricting the interpolation test for βX to evaluations on X
+  gives the indicator of a singleton complement without local compactness.
 - Table 10 uses an extremally disconnected neighborhood, not necessarily
   open. For both C*-embedding criteria the same test domain is open and
   dense: remove the frontier of the given open set. Tables 9 and 11 use

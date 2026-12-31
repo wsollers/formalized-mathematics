@@ -8,6 +8,8 @@ import Mathlib.Analysis.LocallyConvex.WeakSpace
 import Mathlib.Analysis.Normed.Module.DoubleDual
 import Mathlib.LinearAlgebra.StdBasis
 import Mathlib.Topology.Algebra.Module.Basic
+import Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap
+import Mathlib.Topology.ContinuousMap.Algebra
 import Mathlib.Topology.NatEmbedding
 
 noncomputable section
@@ -115,62 +117,110 @@ theorem p356_l64 : ∃ H : Submodule ℝ (ℕ →ᵇ ℝ),
   rw [IsNowhereDense,closed.closure_eq,problem_12_4_110_b H maximal.1]
 abbrev NonmeagreNormedHyperplaneNotComplete := p356_l64
 
-theorem p361_l62 (reflexive : NormReflexive (X →ᵇ ℝ)) : Finite X := by
-  classical
-  obtain ⟨H,_,agrees⟩ := p386_l47 (X := X)
+open Classical in
+private theorem complementProbe (H : C(Beta X,DualUnitDisc (X →ᵇ ℝ)))
+    (agrees : ∀ x : X, ∀ f : X →ᵇ ℝ, (H (eta x)).val f = f x) (z : Beta X) :
+    ∃ b : StrongDual ℝ (StrongDual ℝ (X →ᵇ ℝ)), ∀ y : Beta X,
+      b (H y).val.toStrongDual = if y = z then (0 : ℝ) else 1 := by
   let E := X →ᵇ ℝ
   let D := DualUnitDisc (StrongDual ℝ E)
   haveI : CompactSpace D := isCompact_iff_compactSpace.mp theorem_12_4_2.1
+  -- Interpolate the complement of a singleton on every finite sample of βX.
+  let target := fun y : Beta X => if y = z then (0 : ℝ) else 1
+  let value := fun (y : Beta X) (b : D) => b.val (H y).val.toStrongDual
+  let fits := fun S : Finset (Beta X) => {b : D | ∀ y ∈ S, value y b = target y}
+  have closed (S) : IsClosed (fits S) := by
+    simp only [fits,setOf_forall]
+    exact isClosed_iInter fun y => isClosed_iInter fun _ =>
+      isClosed_eq ((WeakDual.eval_continuous (H y).val.toStrongDual).comp
+        continuous_subtype_val) continuous_const
+  have directed : Directed (· ⊇ ·) fits := by
+    intro S T
+    exact ⟨S ∪ T,fun _ h y hy => h y (Finset.mem_union_left _ hy),
+      fun _ h y hy => h y (Finset.mem_union_right _ hy)⟩
+  have possible (S : Finset (Beta X)) : (fits S).Nonempty := by
+    obtain ⟨g,zero,one,bounds⟩ := Chapter04.p081_l08 (isClosed_singleton (x := z))
+      (S.erase z).finite_toSet.isClosed (disjoint_singleton_left.mpr (by simp))
+    let f := asBoundedReal (⟨fun x : X => ⟨g (eta x),bounds (eta x)⟩,
+      (g.continuous.comp etaContinuous).subtype_mk _⟩ : C(X,unitInterval))
+    have small : ‖f‖ ≤ 1 := by
+      apply (BoundedContinuousFunction.norm_le zero_le_one).mpr
+      intro x
+      change ‖g (eta x)‖ ≤ 1
+      rw [Real.norm_eq_abs,abs_of_nonneg (bounds _).1]
+      exact (bounds _).2
+    have same : (fun y => (H y).val f) = g := by
+      apply Continuous.ext_on etaDense
+        ((WeakDual.eval_continuous f).comp (continuous_subtype_val.comp H.continuous)) g.continuous
+      rintro _ ⟨x,rfl⟩
+      exact agrees x f
+    let b := NormedSpace.inclusionInDoubleDual ℝ E f
+    have member : b.toWeakDual ∈ D := by
+      change dist b 0 ≤ 1
+      exact (dist_zero_right b).trans_le ((NormedSpace.double_dual_bound ℝ E f).trans small)
+    refine ⟨⟨b.toWeakDual,member⟩,fun y hy => ?_⟩
+    change (H y).val f = target y
+    rw [congrFun same y]
+    by_cases eq : y = z
+    · subst y
+      exact (show g z = 0 from zero rfl).trans (if_pos rfl).symm
+    exact (show g y = 1 from one (Finset.mem_erase.mpr ⟨eq,hy⟩)).trans (if_neg eq).symm
+  obtain ⟨b,all⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
+    fits directed possible (fun S => (closed S).isCompact) closed
+  exact ⟨b.val.toStrongDual,fun y => mem_iInter.mp all {y} y (Finset.mem_singleton_self y)⟩
+
+-- Table 9, printed p. 340 (PDF 360:78). Restriction to bounded functions
+-- is continuous for the strong duals, even when X is not locally compact.
+theorem p360_l78
+    (reflexive : ∀ b : StrongDual ℝ (StrongDual ℝ C(X,ℝ)),
+      ∃ f : C(X,ℝ), ∀ u : StrongDual ℝ C(X,ℝ), u f = b u) :
+    DiscreteTopology X := by
+  classical
+  obtain ⟨H,_,agrees⟩ := p386_l47 (X := X)
+  let inclusion : (X →ᵇ ℝ) →L[ℝ] C(X,ℝ) :=
+    { toFun := fun f => f.toContinuousMap
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl
+      cont := by
+        apply ContinuousMap.continuous_of_continuous_uncurry
+        exact (continuous_eval : Continuous (fun z : (X →ᵇ ℝ) × X => z.1 z.2)) }
+  let restrict : StrongDual ℝ C(X,ℝ) →L[ℝ] StrongDual ℝ (X →ᵇ ℝ) :=
+    inclusion.precomp ℝ
+  have evaluation (y : X) :
+      restrict (ContinuousMap.evalCLM ℝ y) = (H (eta y)).val.toStrongDual :=
+    ContinuousLinearMap.ext fun f => (agrees y f).symm
+  apply discreteTopology_iff_isOpen_singleton.mpr
+  intro x
+  obtain ⟨b,values⟩ := complementProbe H agrees (eta x)
+  obtain ⟨f,represents⟩ := reflexive (b.comp restrict)
+  have formula (y : X) : f y = if eta y = eta x then (0 : ℝ) else 1 := by
+    exact (represents (ContinuousMap.evalCLM ℝ y)).trans
+      ((congrArg b (evaluation y)).trans (values (eta y)))
+  have singleton : ({x} : Set X) = f ⁻¹' ({1}ᶜ : Set ℝ) := by
+    ext y
+    change y = x ↔ f y ≠ 1
+    rw [formula]
+    by_cases eq : y = x
+    · simp [eq]
+    · have ne : eta y ≠ eta x := fun h => eq (etaEmbedding.injective h)
+      simp [eq,ne]
+  rw [singleton]
+  exact isOpen_compl_singleton.preimage f.continuous
+abbrev ReflexiveCompactOpenFunctionsForceDiscreteness := @p360_l78
+
+theorem p361_l62 (reflexive : NormReflexive (X →ᵇ ℝ)) : Finite X := by
+  classical
+  obtain ⟨H,_,agrees⟩ := p386_l47 (X := X)
   haveI : DiscreteTopology (Beta X) := by
     apply discreteTopology_iff_isOpen_singleton.mpr
     intro z
-    -- Interpolate the complement of a singleton on every finite sample of βX.
+    obtain ⟨b,values⟩ := complementProbe H agrees z
+    obtain ⟨f,represents⟩ := reflexive b
     let target := fun y : Beta X => if y = z then (0 : ℝ) else 1
-    let value := fun (y : Beta X) (b : D) => b.val (H y).val.toStrongDual
-    let fits := fun S : Finset (Beta X) => {b : D | ∀ y ∈ S, value y b = target y}
-    have closed (S) : IsClosed (fits S) := by
-      simp only [fits,setOf_forall]
-      exact isClosed_iInter fun y => isClosed_iInter fun _ =>
-        isClosed_eq ((WeakDual.eval_continuous (H y).val.toStrongDual).comp
-          continuous_subtype_val) continuous_const
-    have directed : Directed (· ⊇ ·) fits := by
-      intro S T
-      exact ⟨S ∪ T,fun _ h y hy => h y (Finset.mem_union_left _ hy),
-        fun _ h y hy => h y (Finset.mem_union_right _ hy)⟩
-    have possible (S : Finset (Beta X)) : (fits S).Nonempty := by
-      obtain ⟨g,zero,one,bounds⟩ := Chapter04.p081_l08 (isClosed_singleton (x := z))
-        (S.erase z).finite_toSet.isClosed (disjoint_singleton_left.mpr (by simp))
-      let f := asBoundedReal (⟨fun x : X => ⟨g (eta x),bounds (eta x)⟩,
-        (g.continuous.comp etaContinuous).subtype_mk _⟩ : C(X,unitInterval))
-      have small : ‖f‖ ≤ 1 := by
-        apply (BoundedContinuousFunction.norm_le zero_le_one).mpr
-        intro x
-        change ‖g (eta x)‖ ≤ 1
-        rw [Real.norm_eq_abs,abs_of_nonneg (bounds _).1]
-        exact (bounds _).2
-      have same : (fun y => (H y).val f) = g := by
-        apply Continuous.ext_on etaDense
-          ((WeakDual.eval_continuous f).comp (continuous_subtype_val.comp H.continuous)) g.continuous
-        rintro _ ⟨x,rfl⟩
-        exact agrees x f
-      let b := NormedSpace.inclusionInDoubleDual ℝ E f
-      have member : b.toWeakDual ∈ D := by
-        change dist b 0 ≤ 1
-        exact (dist_zero_right b).trans_le ((NormedSpace.double_dual_bound ℝ E f).trans small)
-      refine ⟨⟨b.toWeakDual,member⟩,fun y hy => ?_⟩
-      change (H y).val f = target y
-      rw [congrFun same y]
-      by_cases eq : y = z
-      · subst y
-        exact (show g z = 0 from zero rfl).trans (if_pos rfl).symm
-      exact (show g y = 1 from one (Finset.mem_erase.mpr ⟨eq,hy⟩)).trans (if_neg eq).symm
-    obtain ⟨b,all⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-      fits directed possible (fun S => (closed S).isCompact) closed
-    obtain ⟨f,represents⟩ := reflexive b.val.toStrongDual
     have formula (y : Beta X) : (H y).val f = target y := by
-      change NormedSpace.inclusionInDoubleDual ℝ E f (H y).val.toStrongDual = target y
+      change NormedSpace.inclusionInDoubleDual ℝ (X →ᵇ ℝ) f (H y).val.toStrongDual = target y
       rw [represents]
-      exact mem_iInter.mp all {y} y (Finset.mem_singleton_self y)
+      exact values y
     have singleton : ({z} : Set (Beta X)) = (fun y => (H y).val f) ⁻¹' ({1}ᶜ : Set ℝ) := by
       ext y
       change y = z ↔ (H y).val f ≠ 1

@@ -46,7 +46,6 @@
     {"id":"p153_l29","pdf":[153,153],"lines":[29,31],"issue":"A functorial classifying-space model with the required natural isomorphism has not been supplied."},
     {"id":"p154_l33_plane","pdf":[154,154],"lines":[32,33],"issue":"No compatible deformation of the punctured plane onto the chosen linked graph is provided."},
     {"id":"p154_l34","pdf":[154,154],"lines":[33,35],"issue":"A spanning forest and the comparison of arbitrary graph loops with finite reduced edge words remain unconstructed."},
-    {"id":"p155_l16","pdf":[155,155],"lines":[15,17],"issue":"A homotopy inverse to collapsing the joining interval has not been supplied; the group calculation uses the open-cover alternative instead."},
     {"id":"p155_l20_attachment","pdf":[155,155],"lines":[20,26],"issue":"The four edge formulas need a disk-to-square comparison and an identification of the chosen free generators with the two axis loops."},
     {"id":"figure_7_13","pdf":[156,156],"lines":[9,30],"issue":"The cut-and-paste deformation and the orientation of the two based boundary walks have not been verified."},
     {"id":"p156_l35","pdf":[156,156],"lines":[34,36],"issue":"The punctured torus needs a spine adapted to the given disk, with basepoint paths and an orientation comparison."},

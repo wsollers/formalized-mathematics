@@ -355,6 +355,16 @@ of intermediate facts and imported Mathlib files are not separate book items.
   the calculation for its attaching degree is separate. Other named
   examples compute the indicated cellular presentations, not singular
   homology or an implicit theorem of invariance under changing cells.
+* In `figure_6_29` (p. 140, PDF 146:11–15) the two tangent shells
+  have one common vertex in the first two pictures. The loop lies on
+  the other component in the first, at the common vertex in the second.
+  In the third, an arc between the two marks on one shell occurs twice
+  with opposite signs on the face boundary. In the fourth, take the
+  central crossing as root and ignore bends of degree two. There are
+  two horizontal edges to the shells and 2, 4, 8 and 16 edges at the
+  successive fork levels. In both tree cases the reduced incidence is
+  identity minus the parent map, whose fourth power vanishes. The first
+  four powers starting at the identity therefore give the inverse.
 * For `p146_l18` (p. 140, PDF 146:17–20), `ProjectiveWedge p` is the
   union of the two coordinate copies in the product, meeting at `(p,1)`.
   Both copies meet every neighborhood there away from the joint. Removing
