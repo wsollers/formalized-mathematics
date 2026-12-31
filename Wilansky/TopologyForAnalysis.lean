@@ -438,6 +438,7 @@ import Wilansky.TopologyForAnalysis.Appendix.OrderedBases
 import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
 import Wilansky.TopologyForAnalysis.Appendix.PPoints
 import Wilansky.TopologyForAnalysis.Appendix.ProductFailures
+import Wilansky.TopologyForAnalysis.Appendix.ProductRefinements
 import Wilansky.TopologyForAnalysis.Appendix.Products
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
 import Wilansky.TopologyForAnalysis.Appendix.RealFunctionTests

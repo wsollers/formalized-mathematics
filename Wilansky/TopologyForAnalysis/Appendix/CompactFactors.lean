@@ -6,7 +6,9 @@ import Wilansky.TopologyForAnalysis.Chapter08.BetaSubsets
 import Wilansky.TopologyForAnalysis.Chapter08.NaturalRemainder
 import Wilansky.TopologyForAnalysis.Chapter14.OpenClosures
 import Mathlib.Topology.ContinuousMap.SecondCountableSpace
+import Mathlib.Analysis.Convex.Topology
 import Mathlib.Analysis.Convex.TotallyBounded
+import Mathlib.Analysis.LocallyConvex.Bounded
 import Mathlib.Topology.Homeomorph.Lemmas
 
 noncomputable section
@@ -225,6 +227,24 @@ theorem p384_l08 (E : Type*) [AddCommGroup E] [Module ℝ E] [UniformSpace E]
     {S : Set E} (small : TotallyBounded S) : TotallyBounded (convexHull ℝ S) :=
   totallyBounded_convexHull E small
 abbrev ConvexHullPreservesTotalBoundedness := @p384_l08
+
+-- CC in the key on printed page 330 is convex closure.
+theorem p384_l08_closed (E : Type*) [AddCommGroup E] [Module ℝ E] [UniformSpace E]
+    [IsUniformAddGroup E] [LocallyConvexSpace ℝ E] [ContinuousSMul ℝ E]
+    {S : Set E} (small : TotallyBounded S) : TotallyBounded (closedConvexHull ℝ S) := by
+  rw [closedConvexHull_eq_closure_convexHull]
+  exact (p384_l08 E small).closure
+abbrev ConvexClosurePreservesTotalBoundedness := @p384_l08_closed
+
+theorem p354_l63 (E : Type*) [AddCommGroup E] [Module ℝ E] [UniformSpace E]
+    [IsUniformAddGroup E] [LocallyConvexSpace ℝ E] [ContinuousSMul ℝ E]
+    [QuasiCompleteSpace ℝ E] {S : Set E} (compact : IsCompact S) :
+    IsCompact (closedConvexHull ℝ S) := by
+  have small := p384_l08_closed E compact.totallyBounded
+  have complete := QuasiCompleteSpace.quasiComplete
+    (small.isVonNBounded ℝ) isClosed_closedConvexHull
+  exact small.isCompact_of_isComplete complete
+abbrev CompactConvexClosureInBoundedlyCompleteSpace := @p354_l63
 
 theorem p360_l38 [T2Space X] [ExtremallyDisconnected X] [FrechetUrysohnSpace X] :
     DiscreteTopology X :=

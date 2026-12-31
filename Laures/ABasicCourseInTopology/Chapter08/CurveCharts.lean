@@ -126,7 +126,7 @@ theorem p168_l14_counterexample (a : Curve (fun _ y => y^2)) :
     CurveChart a Prod.fst ∧ deriv (fun _ : ℂ => a.val.2 ^ 2) a.val.1 = 0 ∧
       deriv (fun y : ℂ => y ^ 2) a.val.2 = 0 := by
   have zero (z : Curve (fun _ y => y^2)) : z.val.2 = 0 :=
-    pow_eq_zero (show z.val.2 ^ 2 = 0 from z.property)
+    (pow_eq_zero_iff (by decide : (2 : ℕ) ≠ 0)).mp (show z.val.2 ^ 2 = 0 from z.property)
   refine ⟨?_,deriv_const _ _,by rw [deriv_pow_field,zero a]; norm_num⟩
   let e : Curve (fun _ y => y^2) ≃ₜ ℂ := {
     toFun z := z.val.1

@@ -650,6 +650,23 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Tables 3 and 39 (`p354_l63`, `p384_l08`): the rotated key on
+  printed p. 330 reads CC as convex closure. We use `closedConvexHull`,
+  not the possibly nonclosed algebraic hull. Bounded completeness is
+  `QuasiCompleteSpace ℝ E`, using von Neumann boundedness. The original
+  algebraic hull lemma is the first step of the Table 39 proof.
+- Tables 23 and 38 (`p371_l39`, `p383_l22`): the first entry explicitly
+  says the locally compact pieces are closed; the second does not.
+  The key on printed p. 331 gives CPK as countably paracompact:
+  `refineCountable` asks for a locally finite open refinement of each
+  countable open cover, as in `p359_l36` and `p382_l34`.
+  Finite lists of vertical opens label horizontal covers. Theorem 10.2.6
+  makes the lists countable over a compact set in the metrizable case.
+  All shrinkings take place in the ambient product, not only in a piece.
+- Table 30 (`p378_l82`): as in the cofinite entry in the same column,
+  local compactness does not include Hausdorff separation. The supplied
+  witness uses Problem 5.1.209 and the continuous map to the weak space
+  from Chapter 12. It is not a claim about locally compact groups.
 - Table 22 (printed 350, PDF 370, line 29): in `p370_l29` the
   Lindelöf hypothesis belongs to `C₀(X, ℝ)`, not to its domain. The
   supplied argument works for any domain, in particular a locally

@@ -93,13 +93,13 @@ confirmation by the full Lean build.
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
-| Tables 1–11, PDF 353–361 | 159 | 5 | 29 | 193 |
+| Tables 1–11, PDF 353–361 | 160 | 5 | 28 | 193 |
 | Tables 12–21, PDF 362–369 | 139 | 9 | 21 | 169 |
-| Tables 22–30, PDF 370–378 | 132 | 12 | 21 | 165 |
-| Tables 31–42, PDF 379–385 | 131 | 13 | 13 | 157 |
+| Tables 22–30, PDF 370–378 | 135 | 12 | 18 | 165 |
+| Tables 31–42, PDF 379–385 | 133 | 12 | 12 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 610 | 40 | 91 | 741 |
-| Cumulative | 4877 | 427 | 223 | 5527 |
+| Appendix, PDF 349–388, printed 329–368 | 615 | 39 | 87 | 741 |
+| Cumulative | 4882 | 426 | 219 | 5527 |
 
 ## Chapter 1
 
@@ -573,13 +573,23 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
+The supplied [product refinements](Appendix/ProductRefinements.lean)
+for Tables 23 and 38 (`p371_l39`, `p383_l22`) use finite covers of
+compact patches. Closed layers give a locally finite refinement in
+Table 23. In Table 38 the layers need not be closed: a metric basis
+gives countable separating covers instead. The [convex closure argument](Appendix/CompactFactors.lean)
+for Tables 3 and 39 (`p354_l63`, `p384_l08`) uses completeness only
+on closed bounded sets. For Table 30 (`p378_l82`), the [cofinite example](Appendix/NormalityTests.lean)
+has only constant real functions, even though its topology is not
+pseudometrizable. These new proofs await the full Lean build.
+
 Table 22 (printed p. 350): the new cofinite counterexample to `p370_l89`
 uses the whole space as a compact test. The printed implication remains
 open. The [supplied proof](Appendix/NormalityTests.lean) of `p370_l29`
 applies Theorem 5.3.5 to the function space itself. Both the weak and
 norm topologies give regular spaces, so each is normal if Lindelöf.
 
-The Appendix has 75 modules. The introduction, rotated
+The Appendix has 76 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -988,7 +998,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,527 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 223 open records, 132 from the chapters and 91 from the Appendix.
+all 219 open records, 132 from the chapters and 87 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
