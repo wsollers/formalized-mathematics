@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 160 | 127 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 161 | 126 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1899 | 378 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1900 | 377 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1277,6 +1277,11 @@ for all the coordinates at tolerance ε/(n+1). Their absolute
 errors then sum to less than ε. The maximum is at most the
 sum, and convergence in the maximum distance gives convergence
 in each coordinate. Proposition A.3.8 completes the cycle.
+
+Proposition A.3.10 follows the proof on p. 249. An open
+neighborhood of the limit contains a ball about it, so it also
+contains a tail of the sequence. Conversely, apply the given
+neighborhood condition to each open ball of positive radius.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

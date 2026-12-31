@@ -863,4 +863,25 @@ theorem exercise_A_3_10_b {n : ℕ} (u : ℕ → RealCoordinates n) (p : RealCoo
   exact ⟨⟨toSum, toEuclidean ∘ toMaximum⟩, ⟨toMaximum ∘ toSum, toEuclidean⟩⟩
 abbrev ThreeTupleMetricsSameLimits := @exercise_A_3_10_b -- 248:92-97
 
+/-- Proposition A.3.10. An open neighborhood contains a ball
+about the limit. Conversely each such ball of positive radius
+is itself an open neighborhood. -/
+theorem proposition_A_3_10 {u : ℕ → X} {p : X} :
+    SequenceLimit u p ↔ ∀ V : Set X, OpenAroundPoint p V →
+      ∃ M, ∀ n ≥ M, u n ∈ V := by
+  constructor
+  · intro converges V neighborhood
+    obtain ⟨ε, positive, inside⟩ :=
+      (OpenAndClosedCriteria V).1.mp neighborhood.1 p neighborhood.2
+    obtain ⟨M, close⟩ := LimitByTails.mp converges ε positive
+    exact ⟨M, fun n later => inside (Metric.mem_ball.mpr (close n later))⟩
+  · intro neighborhoods
+    apply LimitByTails.mpr
+    intro ε positive
+    have around : OpenAroundPoint p (Metric.ball p ε) :=
+      ⟨(BallMarginAndClosedBall p positive).1, Metric.mem_ball_self positive⟩
+    obtain ⟨M, inside⟩ := neighborhoods (Metric.ball p ε) around
+    exact ⟨M, fun n later => Metric.mem_ball.mp (inside n later)⟩
+abbrev OpenSetsDetermineLimits := @proposition_A_3_10 -- 248:100-249:9
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
