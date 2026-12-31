@@ -68,6 +68,7 @@ import Kinsey.TopologyOfSurfaces.Chapter04.MeshSpace
 import Kinsey.TopologyOfSurfaces.Chapter04.RadialMeshes
 import Kinsey.TopologyOfSurfaces.Chapter04.TwinShells
 import Kinsey.TopologyOfSurfaces.Chapter04.Polygons
+import Kinsey.TopologyOfSurfaces.Chapter04.Interlacing
 import Kinsey.TopologyOfSurfaces.Chapter04.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter04.Chords
 import Kinsey.TopologyOfSurfaces.Chapter04.NormalForms
@@ -81,6 +82,7 @@ import Kinsey.TopologyOfSurfaces.Chapter05.Trees
 import Kinsey.TopologyOfSurfaces.Chapter05.Examples
 import Kinsey.TopologyOfSurfaces.Chapter05.Cells
 import Kinsey.TopologyOfSurfaces.Chapter05.Polyhedra
+import Kinsey.TopologyOfSurfaces.Chapter05.Pyramids
 import Kinsey.TopologyOfSurfaces.Chapter05.Moves
 import Kinsey.TopologyOfSurfaces.Chapter05.Genus
 import Kinsey.TopologyOfSurfaces.Chapter05.Triangulations

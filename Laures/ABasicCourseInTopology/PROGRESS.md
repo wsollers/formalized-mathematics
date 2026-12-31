@@ -55,11 +55,11 @@ close a false original statement.
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
 | Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 109 |
-| 11.1 | 20 | 19 | 2 | 41 |
+| 11.1 | 21 | 19 | 1 | 41 |
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
-| Chapter11, PDF 224–242, printed 219–237 | 125 | 50 | 19 | 194 |
-| Book total | 1685 | 189 | 151 | 2025 |
+| Chapter11, PDF 224–242, printed 219–237 | 126 | 50 | 18 | 194 |
+| Book total | 1686 | 189 | 150 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -278,8 +278,14 @@ extension transports loops and relative homotopies. For `p236_l07` the
 two branches of the sine space account for all components, and every
 positive-dimensional based cube contracts inside its own branch.
 
-Of the 19 open records in Chapter11, two concern the comparison of homotopy
-theories and existence in the generator presentation. Section 11.2 retains
+The supplied [extension proof](Chapter11/GeneratorExtension.lean) for
+Corollary 11.1.4 (`corollary_11_1_4_exists`, printed p. 221) lifts the
+ordered image words and proves that all representatives give the same
+map in the category presented by the relations. This complements the
+earlier uniqueness proof and awaits Lean CI.
+
+Of the 18 open records in Chapter11, one concerns the comparison of
+homotopy theories in §11.1. Section 11.2 retains
 10: the topological cell-complex and separation arguments, two overbroad
 grid claims, two weak-equivalence claims, the printed horn test, the
 Serre comparison and its dimension mismatch, and recovery of the actual
@@ -291,7 +297,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 151 open items in
+Outlook. There is no next chapter. The 150 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

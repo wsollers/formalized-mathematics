@@ -123,8 +123,8 @@ theorem newEdgePoint [Uncountable I] (e : I → X)
   obtain ⟨U,opened,hit,only⟩ := isolated i
   have away : {i}ᶜ ∈ (u : Filter I) :=
     finer (mem_cocountable.mpr (by rw [compl_compl]; exact countable_singleton _))
-  obtain ⟨j,member,different⟩ := Filter.nonempty_of_mem
-    (inter_mem (original (opened.mem_nhds hit)) away)
+  have visits : e ⁻¹' U ∈ (u : Filter I) := original (opened.mem_nhds hit)
+  obtain ⟨j,member,different⟩ := Filter.nonempty_of_mem (inter_mem visits away)
   exact different (only j member)
 
 end Wilansky.TopologyForAnalysis.Appendix

@@ -655,6 +655,13 @@ aliases do not count as extra source items.
   not the possibly nonclosed algebraic hull. Bounded completeness is
   `QuasiCompleteSpace ℝ E`, using von Neumann boundedness. The original
   algebraic hull lemma is the first step of the Table 39 proof.
+- Table 23 (printed 351, PDF 371:10): `p371_l10` uses a continuous
+  closed surjection and the book's regular paracompactness. Symmetry
+  descends by taking images of point closures, and normality descends
+  by Table 22. In the supplied proof, Michael's closure-preserving
+  refinement argument uses only closedness of subunions downstairs.
+  At a point the least index attained across all stages is the unique
+  index at the next stage. No Hausdorff or perfect-map premise is added.
 - Tables 23 and 38 (`p371_l39`, `p383_l22`): the first entry explicitly
   says the locally compact pieces are closed; the second does not.
   The key on printed p. 331 gives CPK as countably paracompact:
@@ -672,6 +679,13 @@ aliases do not count as extra source items.
   supplied argument works for any domain, in particular a locally
   compact group. It covers `WeakSpace ℝ C₀(X, ℝ)` and the norm
   topology separately; no transfer of Lindelöfness is assumed.
+- Table 22 (printed 350, PDF 370:74): `p370_l74` uses just three
+  properties of a free topological group: an embedding of the generators,
+  algebraic generation and extension of continuous real functions to
+  continuous additive characters. These are weaker than full freeness.
+  The proof constructs a closed support for each word by induction and
+  applies the ambient-closure argument of Problem 4.1.6. It does not
+  assume closedness of the generators or assert existence of a free group.
 - Table 3 (`p355_l27`) quantifies over metrics giving the specified
   topology. The disjunction is **inside** that quantifier: one metric
   must be both incomplete and unbounded to contradict it. Table 4's
@@ -723,6 +737,15 @@ aliases do not count as extra source items.
   uniform convergence on compact sets. The interpolants form a net
   indexed by finite subsets ordered by inclusion, not a sequence of
   functions indexed by points.
+- For the two bornological implications (`p374_l15`, `p386_l15`), use
+  the same seminorm criterion as in Table 30. Evaluation means evaluation
+  of the unique real extension to the finite locus. For the reverse
+  argument, a neighborhood in β can be erased if a fixed multiplier
+  vanishes on its trace without decreasing the seminorm of any test.
+  Outside the finite locus, a sequence supported in shrinking tubes of
+  a zero set tends to zero on compacta. Its seminorms cannot grow without
+  bound. The nonerasable points therefore form a compact subset of X
+  when X is realcompact.
 - The `n.CII` example in Table 4 (`p356_l64`, printed 336) instead
   uses the supremum norm on bounded real sequences, modeled as bounded
   continuous functions on discrete ℕ. The hyperplane inherits this norm.

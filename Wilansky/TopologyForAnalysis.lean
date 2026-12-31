@@ -392,11 +392,13 @@ import Wilansky.TopologyForAnalysis.Appendix.BarrelledRows
 import Wilansky.TopologyForAnalysis.Appendix.BetaCompactness
 import Wilansky.TopologyForAnalysis.Appendix.BetaConnectedness
 import Wilansky.TopologyForAnalysis.Appendix.BohrLine
+import Wilansky.TopologyForAnalysis.Appendix.BornologicalTests
 import Wilansky.TopologyForAnalysis.Appendix.BranchSpaces
 import Wilansky.TopologyForAnalysis.Appendix.CategoryTests
 import Wilansky.TopologyForAnalysis.Appendix.ClopenExtensions
 import Wilansky.TopologyForAnalysis.Appendix.ClopenNeighborhoods
 import Wilansky.TopologyForAnalysis.Appendix.ClosedCompactCobases
+import Wilansky.TopologyForAnalysis.Appendix.ClosedImages
 import Wilansky.TopologyForAnalysis.Appendix.ClosedSplits
 import Wilansky.TopologyForAnalysis.Appendix.CompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.CompactFactors

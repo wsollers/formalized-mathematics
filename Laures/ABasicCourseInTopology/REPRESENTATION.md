@@ -432,8 +432,13 @@ Neither status indicates successful elaboration.
 - `SimplexCategory` uses `Fin (n + 1)` for the ordinal of degree `n`.
   The two lists in the normal form start at the outermost insertion and
   innermost fold, respectively. Both lists decrease in that traversal.
-  Functor equality transports along the given equalities on objects;
-  extending arbitrary generator data is a separate open question.
+  Functor equality transports along the given equalities on objects.
+  For existence, `GeneratorData` separates the two cancellation cases
+  of the mixed relation. The supplied proof works in the path quotient:
+  at a missing vertex commute its insertion to the end, then cancel it
+  in the ordinal category. For a surjection, the admissible fold list
+  consists exactly of the positions of equal adjacent values. Thus the
+  lift respects identities and composition before the data are evaluated.
 - `SSet` uses the contravariant diagram convention. The cartesian tensor
   is degreewise product. `MappingObject` uses maps from the product of a
   representable with the source. Evaluation uses the identity ordinal map,

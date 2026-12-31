@@ -209,6 +209,7 @@ import Laures.ABasicCourseInTopology.Chapter10.Algebra
 import Laures.ABasicCourseInTopology.Chapter10.Squaring
 import Laures.ABasicCourseInTopology.Chapter11.Ordinals
 import Laures.ABasicCourseInTopology.Chapter11.NormalForm
+import Laures.ABasicCourseInTopology.Chapter11.GeneratorExtension
 import Laures.ABasicCourseInTopology.Chapter11.Simplicial
 import Laures.ABasicCourseInTopology.Chapter11.Exponential
 import Laures.ABasicCourseInTopology.Chapter11.Barycentric

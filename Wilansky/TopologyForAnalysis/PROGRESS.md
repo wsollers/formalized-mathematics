@@ -95,11 +95,11 @@ confirmation by the full Lean build.
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
 | Tables 1–11, PDF 353–361 | 164 | 5 | 24 | 193 |
 | Tables 12–21, PDF 362–369 | 142 | 9 | 18 | 169 |
-| Tables 22–30, PDF 370–378 | 136 | 12 | 17 | 165 |
+| Tables 22–30, PDF 370–378 | 139 | 12 | 14 | 165 |
 | Tables 31–42, PDF 379–385 | 133 | 12 | 12 | 157 |
-| Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 623 | 39 | 79 | 741 |
-| Cumulative | 4890 | 426 | 211 | 5527 |
+| Notes 1–43, PDF 386–388 | 49 | 1 | 7 | 57 |
+| Appendix, PDF 349–388, printed 329–368 | 627 | 39 | 75 | 741 |
+| Cumulative | 4894 | 426 | 207 | 5527 |
 
 ## Chapter 1
 
@@ -601,8 +601,18 @@ uses the whole space as a compact test. The printed implication remains
 open. The [supplied proof](Appendix/NormalityTests.lean) of `p370_l29`
 applies Theorem 5.3.5 to the function space itself. Both the weak and
 norm topologies give regular spaces, so each is normal if Lindelöf.
+The supplied proof of `p370_l74` in the same module uses real characters
+of the free topological group to keep the ambient closures of disjoint
+closed sets of generators apart. It needs no closed-point assumption
+and awaits Lean CI.
 
-The Appendix has 83 modules. The introduction, rotated
+The Table 23 [closed-image proof](Appendix/ClosedImages.lean)
+(`p371_l10`, printed p. 351) uses the closed-subunion argument, not
+compactness of the fibers. A least-index argument supplies the open
+layers, and two successive shrinkings give local finiteness. This
+supplied proof awaits Lean CI.
+
+The Appendix has 85 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -729,8 +739,14 @@ works in nonmeasurable size with a locally compact domain (`p365_l48`).
 For Table 19 (`p367_l71`), [sequences attached to the plank](Appendix/PlankSequences.lean)
 prevent its pseudocompact base from having a pseudobounded neighborhood.
 The Table 26 [countable-exception grid](Appendix/CountableGrid.lean)
-is NS but not realcompact (`p374_l76`). The bornological implication
-and the union of two **closed** realcompact subspaces remain open.
+is NS but not realcompact (`p374_l76`). The union of two **closed**
+realcompact subspaces remains open.
+
+The two supplied [compact-open proofs](Appendix/BornologicalTests.lean)
+for Table 26 (`p374_l15`) and Note 4 (`p386_l15`) await Lean CI. Evaluations
+at finite points test necessity; the compact support of a bounded
+seminorm gives sufficiency. Neither argument assumes completeness of the
+function space or settles the separate barrel claim.
 
 [Metric covers](Appendix/MetricCovers.lean) supplies the Table 21
 proofs for perfect images and continuous closed open images (`p369_l22`,
@@ -1020,7 +1036,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,527 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 211 open records, 132 from the chapters and 79 from the Appendix.
+all 207 open records, 132 from the chapters and 75 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
