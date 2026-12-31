@@ -63,7 +63,7 @@ theorem exercise_5_5_6_b (hp : Periodic L f) (hc : Continuous f)
     UniformLimitIn dist (periodPartialSum L f) f := by
   simp_rw [periodCoefficientFormula hp hc] at hs
   intro ε hε
-  obtain ⟨N,hN,h⟩ := theorem_5_5_3 (rescaleContinuous hp hc) hs ε hε
+  obtain ⟨N,hN,h⟩ := extendedAbsoluteFourierUniformLimit (rescaleContinuous hp hc) hs ε hε
   refine ⟨N,hN,fun n hn x => ?_⟩
   have ht := h n hn (x/L)
   dsimp only at ht

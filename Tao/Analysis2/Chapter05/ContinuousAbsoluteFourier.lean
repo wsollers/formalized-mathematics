@@ -25,6 +25,18 @@ theorem p121_l44 (f : ContinuousPeriodicFunction) {F : PeriodicMap}
 
 abbrev IdentifyFourierUniformLimit := @p121_l44
 
+/-- Theorem 5.5.3, PDF 121. Absolute convergence of the Fourier
+coefficients gives uniform convergence of the symmetric sums to f. -/
+theorem theorem_5_5_3 (f : ContinuousPeriodicFunction)
+    (absolute : Summable (fun n => ‖ContinuousFourierTransform f n‖)) :
+    UniformLimitIn dist (fun N => continuousFourierSum N f) f.val := by
+  obtain ⟨F, uniform, _⟩ := p121_l28 (ContinuousFourierTransform f) absolute
+  have identify : F = asPeriodic f.property := (p121_l44 f uniform).2
+  rw [identify] at uniform
+  exact uniform
+
+abbrev AbsoluteFourierUniformConvergence := theorem_5_5_3
+
 end
 
 end Tao.Analysis2.Chapter05

@@ -94,7 +94,7 @@ theorem exercise_5_5_1_b (hf : ContinuousPeriodic f)
     (hb : Summable (fun k : ℕ => ‖sineCoefficient f (k+1)‖)) :
     UniformLimitIn dist (fun N => trigFourierSum N f) f := by
   simp_rw [trigPartialSums hf]
-  apply theorem_5_5_3 hf
+  apply extendedAbsoluteFourierUniformLimit hf
   have hu : Summable (cosineCoefficient f) :=
     summable_norm_iff.mp ((summable_nat_add_iff 1).mp ha)
   have hv : Summable (sineCoefficient f) :=

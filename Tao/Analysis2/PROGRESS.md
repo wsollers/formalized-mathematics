@@ -959,6 +959,8 @@ The bilateral M-test in `p121_l28` now gives both uniform convergence
 to a continuous periodic function and the displayed supremum norm
 limit on PDF 121. In `p121_l44`, the mean square distance to that limit
 also tends to zero, so the Fourier theorem identifies it with f.
+Theorem 5.5.3 now combines these steps using the Fourier coefficients
+of continuous periodic functions defined in this volume.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
