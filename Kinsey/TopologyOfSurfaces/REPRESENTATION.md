@@ -278,6 +278,17 @@ of intermediate facts and imported Mathlib files are not separate book items.
   of the first, so an edge through that vertex forces a third triangle.
   Double counting forces an even face count. The radial tetrahedron
   realizes equality without assuming invariance of the Euler number.
+* For the projective parts of Exercise 5.15 the supplied proof uses
+  the later antipodal cover rather than assuming Euler invariance. Lift
+  each triangle and compare its corners with fixed lifts of the vertices.
+  The sum modulo two of the two corner signs on an edge is independent
+  of the triangle. These edge signs sum to zero around every face, but
+  cannot come from global vertex signs: adjusting the lifts would give
+  a section, contradicting the half-turn loop of Chapter 7. Vertex signs
+  contribute $v-1$ independent bits and this obstruction contributes one.
+  Toggling edges along a dual path prescribes the face parities at all
+  but the initial face, contributing $f-1$ more. Thus $v+f-1\le e$.
+  Now $3f=2e$ and the simple graph bound exclude four and five vertices.
 * In Exercise 5.19 a country is the open region with a unique largest
   vertex weight. The straight segment to that vertex stays in the same
   triangle and breaks any ties. Thus closures cover the realization.
