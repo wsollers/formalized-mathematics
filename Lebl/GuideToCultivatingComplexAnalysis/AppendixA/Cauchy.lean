@@ -32,4 +32,22 @@ theorem definition_A_4_1 {u : ℕ → X} :
       exact close n later k further
 abbrev CauchyTailTest := @definition_A_4_1 -- 250:5-8
 
+/-- Proposition A.4.2. Beyond the same threshold both terms
+lie within ε/2 of the limit. Apply the triangle inequality
+through that limit. -/
+theorem proposition_A_4_2 {u : ℕ → X} {p : X} (converges : SequenceLimit u p) :
+    CauchySeq u := by
+  apply CauchyTailTest.mpr
+  intro ε positive
+  obtain ⟨M, close⟩ := LimitByTails.mp converges (ε / 2) (half_pos positive)
+  refine ⟨M, ?_⟩
+  intro n later k further
+  calc
+    dist (u n) (u k) ≤ dist (u n) p + dist p (u k) := dist_triangle _ _ _
+    _ < ε / 2 + ε / 2 := by
+      rw [dist_comm p (u k)]
+      exact add_lt_add (close n later) (close k further)
+    _ = ε := add_halves ε
+abbrev ConvergenceGivesCauchy := @proposition_A_4_2 -- 250:9-12
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

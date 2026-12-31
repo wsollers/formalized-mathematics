@@ -7,9 +7,6 @@ namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric Filter
 variable {X : Type*} [MetricSpace X] {K : Set X}
 
-abbrev proposition_A_4_2 := @proposition_7_4_2
-abbrev ConvergenceGivesCauchy := @proposition_A_4_2 -- 250:9-12
-
 abbrev definition_A_4_3 := @definition_7_4_3
 abbrev CompletenessBySequences := @definition_A_4_3 -- 250:13-14
 
