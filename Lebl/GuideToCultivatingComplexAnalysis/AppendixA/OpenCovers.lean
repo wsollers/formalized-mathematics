@@ -155,4 +155,21 @@ theorem example_A_4_8 :
   exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_singleton_self _, inside⟩
 abbrev CoverExamplesOnLine := @example_A_4_8 -- 251:14-24
 
+/-- Exercise A.4.2. Choose one member of the cover for each
+point, as for the singleton in Example A.4.8. The image of
+the finite set of points gives the subcover indices. -/
+theorem exercise_A_4_2 {K : Set X} (finite : K.Finite) : IsCompact K := by
+  classical
+  apply FiniteSubcoverCriterion.mpr
+  intro ι U cover
+  have covered (x : K) : ∃ i, x.val ∈ U i := Set.mem_iUnion.mp (cover.2 x.property)
+  choose index inside using covered
+  letI := finite.fintype
+  refine ⟨Finset.univ.image index, ?_⟩
+  intro x member
+  let point : K := ⟨x, member⟩
+  have chosen := Finset.mem_image_of_mem index (Finset.mem_univ point)
+  exact Set.mem_iUnion₂.mpr ⟨index point, chosen, inside point⟩
+abbrev CompactFiniteSet := @exercise_A_4_2 -- 251:25-26
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
