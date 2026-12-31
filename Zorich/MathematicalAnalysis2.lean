@@ -504,3 +504,4 @@ import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues
 import Zorich.MathematicalAnalysis2.Chapter10.EulerConditionInsufficient
 import Zorich.MathematicalAnalysis2.Chapter11.CoordinateIntervals
+import Zorich.MathematicalAnalysis2.Chapter11.IntervalSubdivision

@@ -4693,3 +4693,21 @@ shows |λI| = λⁿ|I|. The supplied proof of part (a)
 uses λ ≥ 0 to preserve the order of each pair of
 endpoints and factors λ out of each length. This
 also applies to λ = 0.
+
+PDF 124:18–24. The OCR places the upper summation
+index of the union on line 18. In the supplied proof
+use one finite set of cuts containing all coordinates
+of all corners. In each axis index a cell by its right
+endpoint x. Its length is x minus the preceding cut.
+The extra cell ending at the least cut lies outside
+every interval apart from a possible endpoint.
+
+The lengths between two cuts telescope to their
+difference. Distributing the product over all axes
+expresses the volume as a finite sum indexed by cells
+whose centers belong to the interval. Every center
+in a piece lies in its interior because its coordinates
+avoid the cuts. Thus each center in the union occurs
+in exactly one piece. The finite index type represents
+the list of pieces, retaining repetitions even for
+intervals of zero volume.
