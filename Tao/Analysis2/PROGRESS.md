@@ -988,6 +988,9 @@ while both pointwise and uniform convergence fail.
 The positive assertion `remark_5_5_2_pointwise` applies at any
 single point of differentiability. A supplied divided difference
 argument uses Plancherel for its continuous periodic quotient.
+Exercise 5.5.4 now derives the periodicity of the derivative and
+its coefficient identity with the complex integration by parts
+formula from Remark 5.2.2.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

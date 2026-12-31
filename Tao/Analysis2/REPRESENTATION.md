@@ -2523,8 +2523,17 @@ The two boundary terms involve frequencies −N−1 and N of the
 quotient. Both sequences of frequencies are injective, so Plancherel
 makes both coefficients tend to zero. Their character factors have
 norm one. Differentiability at the base point alone therefore
-suffices for convergence there. For the uniform result, Exercise 5.5.4 gives the derivative
-coefficients by integration by parts. Plancherel for the derivative
+suffices for convergence there.
+
+For Exercise 5.5.4, differentiating f(x+1) = f(x) gives equality of
+the translated derivatives by uniqueness. For both the input and
+the negative frequency character the real and imaginary components
+are primitives of their respective derivatives in the sense of §5.2.
+Apply `p110_l36_parts` to the two complex derivatives.
+The endpoint products cancel. Moving the derivative from f to
+the character contributes a minus sign which cancels the one in
+the frequency −n, giving the multiplier 2πin. The argument includes
+the constant character since it never divides by n. Plancherel for the derivative
 and the reciprocal square series give the hypothesis of Theorem 5.5.3.
 
 ## §5.5 Applications
