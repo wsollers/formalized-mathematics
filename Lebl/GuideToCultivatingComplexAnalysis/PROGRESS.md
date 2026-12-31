@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The build target for all 273 modules and the book aggregate is
+The build target for all 274 modules and the book aggregate is
 `lake build Lebl.GuideToCultivatingComplexAnalysis`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 173 | 114 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 174 | 113 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1912 | 365 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1913 | 364 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1359,6 +1359,15 @@ uniform Cauchy inequalities to the limit with half the
 tolerance. The three ε/3 bounds of Theorem B.1.7 then give
 continuity. Example A.3.7 gives convergence in the uniform
 distance. This argument uses no import from Appendix B.
+
+Definition A.4.7 and the open cover terminology on p. 251
+use open sets in the ambient space. To compare Lebl's
+criterion with Lean's filter definition, the supplied proof
+chooses a point missed by each finite family if no finite
+subcover exists. In the other direction, a filter on the
+set with no cluster point there gives a cover by complements
+of closures of filter members. A finite subcover contradicts
+the nonempty intersection of those members with the set.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

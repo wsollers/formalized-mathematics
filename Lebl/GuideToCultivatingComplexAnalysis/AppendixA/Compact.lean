@@ -1,5 +1,6 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.OpenCovers
 import Lebl.BasicAnalysis1.Chapter07.CompactExamples
 
 noncomputable section
@@ -21,12 +22,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   intro u hu
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
-
-abbrev definition_A_4_7 := @definition_7_4_7
-abbrev FiniteSubcoverCriterion := @definition_A_4_7 -- 251:4-13
-
-abbrev p251_l12 := @p280_l35
-abbrev AmbientOpenCover := @p251_l12 -- 251:12-13
 
 abbrev example_A_4_8 := @example_7_4_8
 abbrev CoverExamplesOnLine := @example_A_4_8 -- 251:14-24
