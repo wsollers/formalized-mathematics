@@ -108,6 +108,39 @@ theorem p122_l47_corrected (f : ContinuousPeriodicFunction) {ε : ℝ} (positive
 
 abbrev TruncatedEnergyBounds := @p122_l47_corrected
 
+/-- Each larger frequency band adds only nonnegative terms.
+With tolerance one the upper estimate eventually bounds the
+energies. Monotonicity extends this bound to all cutoffs. -/
+theorem energyHasLimit (f : ContinuousPeriodicFunction) :
+    Tendsto (fun N => continuousCoefficientEnergy N f) atTop
+      (𝓝 (limsup (fun N => continuousCoefficientEnergy N f) atTop)) := by
+  have increasing : Monotone (fun N => continuousCoefficientEnergy N f) := by
+    intro m n included
+    exact Finset.sum_le_sum_of_subset_of_nonneg (bandMonotone included)
+      (fun _ _ _ => sq_nonneg _)
+  obtain ⟨threshold, tail⟩ := eventually_atTop.mp (p122_l47_corrected f zero_lt_one)
+  have bounded : BddAbove (Set.range fun n => continuousCoefficientEnergy n f) := by
+    refine ⟨(ContinuousPeriodicNorm f + 1) ^ 2, ?_⟩
+    rintro _ ⟨n, rfl⟩
+    exact (increasing (le_max_left n threshold)).trans (tail _ (le_max_right n threshold)).2
+  have converges := tendsto_atTop_ciSup increasing bounded
+  rw [converges.limsup_eq]
+  exact converges
+
+/-- PDF 122, lines 52–58. Pass both corrected inequalities to the
+limit superior, keeping the tolerance fixed. -/
+theorem p122_l52 (f : ContinuousPeriodicFunction) {ε : ℝ} (positive : 0 < ε) :
+    (max 0 (ContinuousPeriodicNorm f - ε)) ^ 2 ≤
+      limsup (fun N => continuousCoefficientEnergy N f) atTop ∧
+    limsup (fun N => continuousCoefficientEnergy N f) atTop ≤
+      (ContinuousPeriodicNorm f + ε) ^ 2 := by
+  have bounds := p122_l47_corrected f positive
+  have converges := energyHasLimit f
+  exact ⟨ge_of_tendsto converges (bounds.mono fun _ estimate => estimate.1),
+    le_of_tendsto converges (bounds.mono fun _ estimate => estimate.2)⟩
+
+abbrev LimitSuperiorEnergyBounds := @p122_l52
+
 end
 
 end Tao.Analysis2.Chapter05

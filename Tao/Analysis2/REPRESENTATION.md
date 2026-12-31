@@ -2467,9 +2467,14 @@ maximum with zero. The partial sum norm dominates both terms
 of that maximum. Both inequalities are now between nonnegative
 quantities and hence survive squaring. The square of the
 norm is the coefficient energy by `p122_l31`, since the
-sum of squared coefficient norms is nonnegative. Monotonicity and
-boundedness give convergence to the limit superior, and the
-corrected bounds squeeze it to the square of the norm. Absolute
+sum of squared coefficient norms is nonnegative.
+
+For `p122_l52` increasing the cutoff adds only nonnegative
+terms. Fixing the tolerance at one supplies an upper bound for
+the tail and hence for each earlier sum. The resulting increasing
+bounded sequence tends to its supremum, which equals its limit
+superior. Pass the corrected bounds to this limit for each fixed
+positive tolerance. The bounds squeeze it to the square of the norm. Absolute
 summability follows by nonnegativity and exhaustion by the finite
 frequency bands.
 
