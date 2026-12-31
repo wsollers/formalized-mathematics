@@ -12,6 +12,10 @@ private def pin (S : Set I) (x y : ∀ i, A i) : ∀ i, A i := by
   classical
   exact fun i => if i ∈ S then x i else y i
 
+private theorem pinEmpty (x : ∀ i, A i) : pin ∅ x = id := by
+  funext y i
+  simp [pin]
+
 private theorem pinContinuous (S : Set I) (x : ∀ i, A i) : Continuous (pin S x) := by
   classical
   apply continuous_pi
@@ -66,7 +70,7 @@ private theorem goodAssignments (opened : ∀ n, IsOpen (G n)) (dense : ∀ n, D
   | empty =>
     apply dense_iff_inter_open.mpr
     rintro U _ ⟨x,member⟩
-    exact ⟨x,member,fun n => by simpa [pin,Set.preimage] using dense n⟩
+    exact ⟨x,member,fun n => by rw [pinEmpty]; exact dense n⟩
   | @insert i S fresh _ previous =>
     apply dense_iff_inter_open.mpr
     intro U openU points
@@ -81,7 +85,7 @@ private theorem goodAssignments (opened : ∀ n, IsOpen (G n)) (dense : ∀ n, D
       funext j
       by_cases eq : j = i
       · subst j; simp [pin,fresh]
-      · simp [pin,eq,update_of_ne eq]
+      · simp [pin,eq]
     change pin (insert i S) (update x i t) y ∈ G n
     rw [same]
     exact hy
@@ -120,8 +124,12 @@ private theorem countableBaire : BaireSpace (∀ i, A i) := by
     intro i h
     rw [show pin (T : Set I) w y i = w i from if_pos h]
     exact inBox i h
-  let empty : State := ⟨(∅,base),fun n => by simpa [pin,Set.preimage] using dense n⟩
-  obtain ⟨start,_,_,initial⟩ := force empty U openU ⟨base,by simpa [applyState,empty,pin] using member⟩
+  let empty : State := ⟨(∅,base),fun n => by
+    change Dense (pin ∅ base ⁻¹' G n)
+    rw [pinEmpty]; exact dense n⟩
+  obtain ⟨start,_,_,initial⟩ := force empty U openU ⟨base,by
+    change pin ∅ base base ∈ U
+    rw [pinEmpty]; exact member⟩
   haveI : Nonempty (∀ i, A i) := ⟨base⟩
   choose nextState extendsSet agrees meets using fun n (p : State) =>
     force p (G n) (opened n) (p.property n).nonempty
@@ -160,7 +168,8 @@ private theorem fillContinuous (base : ∀ i, A i) (S : Set I) : Continuous (fil
   apply continuous_pi
   intro i
   by_cases hit : i ∈ S
-  · simp only [fillOutside,dif_pos hit]; exact continuous_apply ⟨i,hit⟩
+  · simp only [fillOutside,dif_pos hit]
+    exact continuous_apply (A := fun j : S => A j.val) ⟨i,hit⟩
   · simp only [fillOutside,dif_neg hit]; exact continuous_const
 
 -- Add the finitely many changes needed to hit each dense open over

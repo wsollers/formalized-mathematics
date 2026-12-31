@@ -94,12 +94,12 @@ confirmation by the full Lean build.
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
 | Tables 1–11, PDF 353–361 | 164 | 5 | 24 | 193 |
-| Tables 12–21, PDF 362–369 | 139 | 9 | 21 | 169 |
-| Tables 22–30, PDF 370–378 | 135 | 12 | 18 | 165 |
+| Tables 12–21, PDF 362–369 | 142 | 9 | 18 | 169 |
+| Tables 22–30, PDF 370–378 | 136 | 12 | 17 | 165 |
 | Tables 31–42, PDF 379–385 | 133 | 12 | 12 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 619 | 39 | 83 | 741 |
-| Cumulative | 4886 | 426 | 215 | 5527 |
+| Appendix, PDF 349–388, printed 329–368 | 623 | 39 | 79 | 741 |
+| Cumulative | 4890 | 426 | 211 | 5527 |
 
 ## Chapter 1
 
@@ -602,7 +602,7 @@ open. The [supplied proof](Appendix/NormalityTests.lean) of `p370_l29`
 applies Theorem 5.3.5 to the function space itself. Both the weak and
 norm topologies give regular spaces, so each is normal if Lindelöf.
 
-The Appendix has 79 modules. The introduction, rotated
+The Appendix has 83 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -719,9 +719,18 @@ give the nonmeasurable-cardinality tests for paracompact, discrete,
 metrizable and complete Hausdorff uniform spaces (`p374_l39`, `p374_l21`,
 `p374_l35`, `p374_l52`). [Ordinal witnesses](Appendix/RealcompactOrdinals.lean)
 give a normal quotient (`p374_l78`) and a strict simple extension
-(`p374_l89`) that lose realcompactness. The bornological implication,
-the NS example and the union of two **closed** realcompact subspaces
-are still open.
+(`p374_l89`) that lose realcompactness.
+
+Four further supplied proofs await the full Lean build. For Table 16
+(`p365_l55`), [compact traces](Appendix/RealcompactTraces.lean)
+detect a failure of the k-space test for the realcompactification of a
+discrete space of measurable size. A different [deleted grid](Appendix/DeletedGrid.lean)
+works in nonmeasurable size with a locally compact domain (`p365_l48`).
+For Table 19 (`p367_l71`), [sequences attached to the plank](Appendix/PlankSequences.lean)
+prevent its pseudocompact base from having a pseudobounded neighborhood.
+The Table 26 [countable-exception grid](Appendix/CountableGrid.lean)
+is NS but not realcompact (`p374_l76`). The bornological implication
+and the union of two **closed** realcompact subspaces remain open.
 
 [Metric covers](Appendix/MetricCovers.lean) supplies the Table 21
 proofs for perfect images and continuous closed open images (`p369_l22`,
@@ -1011,7 +1020,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,527 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 215 open records, 132 from the chapters and 83 from the Appendix.
+all 211 open records, 132 from the chapters and 79 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

@@ -56,7 +56,7 @@ private theorem rowsMeagre : IsMeagre (univ : Set boundedRowWidth) := by
     rw [closed.isNowhereDense_iff]
     apply eq_empty_iff_forall_notMem.mpr
     intro x hit
-    have zero : x.val i = 0 := interior_subset hit
+    have zero : x.val i = 0 := show x ∈ H i from interior_subset hit
     have path : Tendsto (fun t : ℝ => x + t • unitEntry i) (𝓝[≠] 0) (𝓝 x) := by
       have cont : Continuous (fun t : ℝ => x + t • unitEntry i) := by fun_prop
       exact (show Tendsto (fun t : ℝ => x + t • unitEntry i) (𝓝 0) (𝓝 x) by
@@ -82,7 +82,9 @@ private theorem rowsMeagre : IsMeagre (univ : Set boundedRowWidth) := by
 private def selectedRows (pick : ∀ n : ℕ, Fin (n+1)) : Submodule ℝ (SummableSpace RowIndex) where
   carrier := {x | ∀ n j, j ≠ pick n → x ⟨n,j⟩ = 0}
   zero_mem' := fun _ _ _ => rfl
-  add_mem' := fun _ _ hx hy n j ne => by simp [hx n j ne,hy n j ne]
+  add_mem' := by
+    intro x y hx hy n j ne
+    simp [hx n j ne,hy n j ne]
   smul_mem' := fun _ _ hx n j ne => by simp [hx n j ne]
 
 private theorem spikeBound (p : Seminorm ℝ boundedRowWidth) (lower : LowerSemicontinuous p) :
@@ -94,11 +96,15 @@ private theorem spikeBound (p : Seminorm ℝ boundedRowWidth) (lower : LowerSemi
     exact ⟨k,fun j => maximum j (Finset.mem_univ j)⟩
   choose pick maximal using best
   let S := selectedRows pick
+  have selected (x : SummableSpace RowIndex) :
+      x ∈ S ↔ ∀ n j, j ≠ pick n → x ⟨n,j⟩ = 0 := Iff.rfl
   have closed : IsClosed (S : Set (SummableSpace RowIndex)) := by
     apply isClosed_of_closure_subset
-    intro x near n j ne
+    intro x near
+    apply (selected x).mpr
+    intro n j ne
     exact closure_minimal (t := {y : SummableSpace RowIndex | y ⟨n,j⟩ = 0})
-      (fun y (hy : y ∈ S) => hy n j ne)
+      (fun y hy => (selected y).mp hy n j ne)
       (isClosed_eq (lp.lipschitzWith_one_eval (E := fun _ : RowIndex => ℝ) 1
         ⟨n,j⟩).continuous continuous_const) near
   haveI : CompleteSpace S := closed.isComplete.completeSpace_coe
@@ -106,7 +112,7 @@ private theorem spikeBound (p : Seminorm ℝ boundedRowWidth) (lower : LowerSemi
     intro x hx
     refine ⟨1,fun n => Finset.card_le_one.mpr ?_⟩
     have eq (j : Fin (n+1)) (hit : j ∈ active x n) : j = pick n :=
-      Classical.byContradiction fun ne => (active_iff _ _ _).mp hit (hx n j ne)
+      Classical.byContradiction fun ne => (active_iff _ _ _).mp hit ((selected x).mp hx n j ne)
     exact fun j hj k hk => (eq j hj).trans (eq k hk).symm
   let includeRow : S →ₗ[ℝ] boundedRowWidth := Submodule.inclusion sub
   have cont : Continuous includeRow :=
@@ -123,11 +129,13 @@ private theorem spikeBound (p : Seminorm ℝ boundedRowWidth) (lower : LowerSemi
   rintro ⟨n,j⟩
   apply (maximal n j).trans
   let e : S := ⟨lp.single 1 ⟨n,pick n⟩ 1,by
+    apply (selected _).mpr
     intro m k ne
     apply lp.single_apply_ne
     intro equal
-    cases equal
-    exact ne rfl⟩
+    have same : m = n := congrArg Sigma.fst equal
+    subst m
+    exact ne (by simpa using equal)⟩
   have unit : ‖e‖ = 1 := by
     change ‖(lp.single 1 ⟨n,pick n⟩ 1 : SummableSpace RowIndex)‖ = 1
     rw [lp.norm_single zero_lt_one,norm_one]

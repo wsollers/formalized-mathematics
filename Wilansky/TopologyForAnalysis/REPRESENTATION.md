@@ -781,6 +781,25 @@ aliases do not count as extra source items.
   It passes to arbitrary sets of labels by separating a closed shrinking
   from the outside of the corresponding open sets. Point finiteness
   then reduces a failed intersection to finitely many missed indices.
+- The measurable-size assertion `p365_l55` is conditional; it does
+  not assert that a measurable cardinal exists. A point outside the
+  finite locus is cut out by a zero set missing the original space,
+  which excludes a limit of a countably complete ultrafilter there.
+  Conversely, for `p365_l48` the discrete version of the domain is
+  realcompact by Problem 8.6.111, so its size is nonmeasurable.
+- Both deleted grids have an uncountable discrete edge. In `p365_l48`
+  compact levels leave only countably many exceptions to constancy
+  on this edge. Successively shorter column tails make an infinite
+  selection from it unbounded. In `p374_l76` neighborhoods at either
+  endpoint instead omit countably many indices. A single column avoids
+  all row exceptions by choosing its coordinates separately. The NS
+  example uses no measurable-cardinal assumption.
+- In `p367_l71` the base is the entire pseudocompact deleted plank,
+  not its short edge. The other pieces are countably many singletons.
+  Taking the closed subspace of the plank times a convergent sequence
+  preserves local compactness. A compact neighborhood of the base's
+  closure in the finite locus would bound every real test on its
+  original trace, contrary to interpolation on the attached sequences.
 - The quotient in `p374_l78` uses a discrete copy of the countable
   ordinals as labels, not their order topology. Its cardinality is at
   most the continuum without CH. In `p374_l89` only the singleton

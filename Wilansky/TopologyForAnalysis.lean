@@ -412,10 +412,12 @@ import Wilansky.TopologyForAnalysis.Appendix.CountableBases
 import Wilansky.TopologyForAnalysis.Appendix.CountableCovers
 import Wilansky.TopologyForAnalysis.Appendix.CountableDeletions
 import Wilansky.TopologyForAnalysis.Appendix.CountableExamples
+import Wilansky.TopologyForAnalysis.Appendix.CountableGrid
 import Wilansky.TopologyForAnalysis.Appendix.CountableTests
 import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.CoverConsequences
 import Wilansky.TopologyForAnalysis.Appendix.Decompositions
+import Wilansky.TopologyForAnalysis.Appendix.DeletedGrid
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
 import Wilansky.TopologyForAnalysis.Appendix.FanProduct
 import Wilansky.TopologyForAnalysis.Appendix.FiniteSequences
@@ -439,6 +441,7 @@ import Wilansky.TopologyForAnalysis.Appendix.OpenClosureTests
 import Wilansky.TopologyForAnalysis.Appendix.OrderedBases
 import Wilansky.TopologyForAnalysis.Appendix.OrdinalExamples
 import Wilansky.TopologyForAnalysis.Appendix.PPoints
+import Wilansky.TopologyForAnalysis.Appendix.PlankSequences
 import Wilansky.TopologyForAnalysis.Appendix.ProductFailures
 import Wilansky.TopologyForAnalysis.Appendix.ProductRefinements
 import Wilansky.TopologyForAnalysis.Appendix.Products
@@ -447,6 +450,7 @@ import Wilansky.TopologyForAnalysis.Appendix.RealFunctionTests
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactOrdinals
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactSets
+import Wilansky.TopologyForAnalysis.Appendix.RealcompactTraces
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
 import Wilansky.TopologyForAnalysis.Appendix.Separability
 import Wilansky.TopologyForAnalysis.Appendix.SeparableOrdinalExtension

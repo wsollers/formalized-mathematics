@@ -138,7 +138,8 @@ private theorem missingForm : ∃ L : RealNullSequences →ₗ[ℝ] ℝ,
   have same : weakStarCoefficients f = weakStarCoefficients 0 := by
     exact lp.ext (funext fun i => (equal (pulse i)).trans (vanishes i))
   have zero := weakStarOneIdentification.injective same
-  exact zero_ne_one (show (0 : ℝ) = 1 by simpa [zero,unit] using equal v)
+  rw [zero] at equal
+  exact zero_ne_one ((equal v).trans unit)
 
 -- Interpolate L on each finite span. The resulting net is pointwise
 -- eventually constant at every test vector, but its limit is not in c₀*.
@@ -152,9 +153,8 @@ private theorem weakStarOneIncomplete :
       ∃ f : WeakStarOne, ∀ x ∈ F, f x = L x := by
     let S := Submodule.span ℝ (F : Set RealNullSequences)
     haveI : FiniteDimensional ℝ S := FiniteDimensional.span_of_finite ℝ F.finite_toSet
-    let restriction := L.comp S.subtype
-    obtain ⟨g,agrees,_⟩ := theorem_12_4_1 S
-      ⟨restriction,restriction.continuous_of_finiteDimensional⟩
+    let restriction : S →ₗ[ℝ] ℝ := L.comp S.subtype
+    obtain ⟨g,agrees,_⟩ := theorem_12_4_1 S (LinearMap.toContinuousLinearMap restriction)
     exact ⟨g.toWeakDual,fun x member => agrees ⟨x,Submodule.subset_span member⟩⟩
   choose net agrees using interpolate
   let evaluate : WeakStarOne →+ (RealNullSequences → ℝ) :=

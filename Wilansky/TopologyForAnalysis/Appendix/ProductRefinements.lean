@@ -128,7 +128,7 @@ private theorem compactTrace (S : Set Y) [LocallyCompactSpace S] (y : S) :
   obtain ⟨L,compact,near⟩ := exists_compact_mem_nhds y
   obtain ⟨N,around,trace⟩ := (mem_nhds_subtype S y L).mp near
   exact ⟨interior N,isOpen_interior,mem_interior_iff_mem_nhds.mpr around,_,
-    compact.image continuous_subtype_val,fun z h => ⟨⟨z,h.2⟩,trace (interior_subset h.1),rfl⟩⟩
+    compact.image continuous_subtype_val,fun z h => ⟨⟨z,h.2⟩,trace (show z ∈ N from interior_subset h.1),rfl⟩⟩
 
 private theorem patchStrips {S : Set Y} {W : J → Set Y} (opened : ∀ j, IsOpen (W j))
     (sparse : LocallyFinite W) (K : J → Set Y) (inside : ∀ j, W j ∩ S ⊆ K j)
