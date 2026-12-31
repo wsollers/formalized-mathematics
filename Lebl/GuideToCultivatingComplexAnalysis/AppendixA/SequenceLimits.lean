@@ -805,4 +805,62 @@ theorem exercise_A_3_10_a (n : ℕ) :
         exact (dist_pi_le_iff dist_nonneg).mpr fun i => dist_le_pi_dist x y i.succ
 abbrev IterateProductDistances := @exercise_A_3_10_a -- 248:90-91
 
+/-- Exercise A.3.10(b). Pass from Euclidean convergence to
+a bound on the sum, then to the maximum, then back to the
+coordinates of Proposition A.3.8. Using ε/(n+1) as a common
+coordinate tolerance also covers the empty tuple. -/
+theorem exercise_A_3_10_b {n : ℕ} (u : ℕ → RealCoordinates n) (p : RealCoordinates n) :
+    (SequenceLimit u p ↔
+      LimitByDistance (fun x y : Fin n → ℝ => ∑ i, |x i - y i|)
+        (fun j i => u j i) (fun i => p i)) ∧
+    (SequenceLimit u p ↔
+      LimitByDistance dist (fun j i => u j i) (fun i => p i)) := by
+  let terms (j : ℕ) (i : Fin n) := u j i
+  let target (i : Fin n) := p i
+  let total (x y : Fin n → ℝ) := ∑ i, |x i - y i|
+  have toSum (converges : SequenceLimit u p) : LimitByDistance total terms target := by
+    intro ε positive
+    have dimension : 0 < (n : ℝ) + 1 := by positivity
+    have tolerance := div_pos positive dimension
+    choose threshold close using fun i =>
+      LimitByTails.mp (LimitTupleCoordinates.mp converges i) _ tolerance
+    refine ⟨Finset.univ.sup threshold, ?_⟩
+    intro j later
+    calc
+      total (terms j) target ≤ ∑ _ : Fin n, ε / ((n : ℝ) + 1) := by
+        apply Finset.sum_le_sum
+        intro i member
+        have early : threshold i ≤ Finset.univ.sup threshold := Finset.le_sup member
+        have estimate := close i j (early.trans later)
+        rw [Real.dist_eq] at estimate
+        exact estimate.le
+      _ = n * (ε / ((n : ℝ) + 1)) := by
+        rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+      _ < ((n : ℝ) + 1) * (ε / ((n : ℝ) + 1)) :=
+        mul_lt_mul_of_pos_right (lt_add_one _) tolerance
+      _ = ε := mul_div_cancel₀ _ dimension.ne'
+  have toMaximum (converges : LimitByDistance total terms target) :
+      LimitByDistance dist terms target := by
+    intro ε positive
+    obtain ⟨M, close⟩ := converges ε positive
+    refine ⟨M, ?_⟩
+    intro j later
+    refine lt_of_le_of_lt ?_ (close j later)
+    apply (dist_pi_le_iff ((IterateProductDistances n).1.1 (terms j) target)).mpr
+    intro i
+    rw [Real.dist_eq]
+    exact Finset.single_le_sum (f := fun k => |terms j k - target k|)
+      (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
+  have toEuclidean (converges : LimitByDistance dist terms target) :
+      SequenceLimit u p := by
+    apply LimitTupleCoordinates.mpr
+    intro i
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, close⟩ := converges ε positive
+    exact ⟨M, fun j later =>
+      (dist_le_pi_dist (terms j) target i).trans_lt (close j later)⟩
+  exact ⟨⟨toSum, toEuclidean ∘ toMaximum⟩, ⟨toMaximum ∘ toSum, toEuclidean⟩⟩
+abbrev ThreeTupleMetricsSameLimits := @exercise_A_3_10_b -- 248:92-97
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

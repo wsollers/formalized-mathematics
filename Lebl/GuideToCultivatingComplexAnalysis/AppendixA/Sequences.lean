@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev exercise_A_3_10_b := @exercise_7_3_14_b
-abbrev ThreeTupleMetricsSameLimits := @exercise_A_3_10_b -- 248:92-97
-
 abbrev proposition_A_3_10 := @proposition_7_3_11
 abbrev OpenSetsDetermineLimits := @proposition_A_3_10 -- 248:100-249:9
 
