@@ -56,11 +56,11 @@ confirmation by the full Lean build.
 | Chapter07, PDF 141–156, printed 121–136 | 203 | 18 | 9 | 230 |
 | 8.1 | 106 | 9 | 4 | 119 |
 | 8.2 | 31 | 0 | 2 | 33 |
-| 8.3 | 87 | 1 | 2 | 90 |
+| 8.3 | 88 | 1 | 1 | 90 |
 | 8.4 | 44 | 0 | 2 | 46 |
 | 8.5 | 63 | 4 | 5 | 72 |
 | 8.6 | 100 | 1 | 5 | 106 |
-| Chapter08, PDF 157–186, printed 137–166 | 431 | 15 | 20 | 466 |
+| Chapter08, PDF 157–186, printed 137–166 | 432 | 15 | 19 | 466 |
 | 9.1 | 90 | 10 | 6 | 106 |
 | 9.2 | 52 | 2 | 2 | 56 |
 | 9.3 | 99 | 11 | 9 | 119 |
@@ -91,15 +91,15 @@ confirmation by the full Lean build.
 | 14.4 | 42 | 6 | 1 | 49 |
 | 14.5 | 49 | 0 | 1 | 50 |
 | 14.6 | 21 | 0 | 0 | 21 |
-| 14.7 | 12 | 21 | 3 | 36 |
-| Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
+| 14.7 | 13 | 21 | 2 | 36 |
+| Chapter14, PDF 319–348, printed 299–328 | 306 | 64 | 13 | 383 |
 | Tables 1–11, PDF 353–361 | 165 | 5 | 23 | 193 |
-| Tables 12–21, PDF 362–369 | 145 | 9 | 15 | 169 |
-| Tables 22–30, PDF 370–378 | 139 | 12 | 14 | 165 |
+| Tables 12–21, PDF 362–369 | 147 | 9 | 13 | 169 |
+| Tables 22–30, PDF 370–378 | 140 | 12 | 13 | 165 |
 | Tables 31–42, PDF 379–385 | 136 | 12 | 9 | 157 |
 | Notes 1–43, PDF 386–388 | 50 | 1 | 7 | 58 |
-| Appendix, PDF 349–388, printed 329–368 | 635 | 39 | 68 | 742 |
-| Cumulative | 4902 | 426 | 200 | 5528 |
+| Appendix, PDF 349–388, printed 329–368 | 638 | 39 | 65 | 742 |
+| Cumulative | 4907 | 426 | 195 | 5528 |
 
 ## Chapter 1
 
@@ -343,7 +343,7 @@ Nine items remain open:
 ## Chapter 8
 
 The 30 pages use extraction-order locators, including continuations where
-the scan groups labels separately from their questions. The 48 modules
+the scan groups labels separately from their questions. The 49 modules
 include the [Bohr model](Chapter08/Bohr.lean). All 178 numbered problems
 are inventoried: 45 ordinary, 109 in the 100 series and 24 in the 200
 series. Of 259 records of kind `problem`, 238 are implemented, eight
@@ -359,7 +359,12 @@ are recorded separately.
 | 8.5 | 1–13 | 101–116, 201–203 |
 | 8.6 | 1–8 | 101–122, 201–202 |
 
-The 20 open records include original formulations with separate
+The supplied [ternary winding construction](Chapter08/BetaWindings.lean)
+for §8.3 (`p169_l04`, printed p. 149) uses the same tail cluster in
+βℕ for all real parameters. A short arc has a nonmeasurable preimage
+by the Steinhaus difference theorem. The proof awaits Lean CI.
+
+The 19 open records include original formulations with separate
 counterexamples or corrections:
 
 - §8.1: the cofinite hint in 107, the T1 restoration claim in 121,
@@ -367,8 +372,7 @@ counterexamples or corrections:
   ambient sequence escape in 130.
 - §8.2: the square codomain and simple-curve claims in 101 fail
   independently. Injectivity and failure of embedding are retained.
-- §8.3: the nonmeasurable-set application of beta is not formalized;
-  the noncompactness conclusion in 207 needs a nonempty space.
+- §8.3: the noncompactness conclusion in 207 needs a nonempty space.
 - §8.4: character evaluation gives a supplied proof of the injectivity
   criterion and failure of embedding on the line (`p172_l14`). The
   sequence proof for the line (`p172_l18_real`) does not settle the
@@ -530,7 +534,7 @@ See [the inventory](coverage/manifest.json) and [issues and exclusions](coverage
 
 ## Chapter 14
 
-The 31 modules include **unverified Lean drafts**. All seven
+The 32 modules include **unverified Lean drafts**. All seven
 sections are inventoried. The last mathematical note is on PDF 345;
 346–348 are blank. Locators use the numbered text layer and follow
 problem bodies rather than detached number columns. The 112 numbered
@@ -565,9 +569,14 @@ open sets. Outside the pseudocompact case, a single translation bound
 controls a countable intersection of neighborhoods. Applying this to
 truncations removes the boundedness restriction. The proof awaits CI.
 
-Four further claims remain open: Kelley's Banach representation, Corson's
-complete diagonal example,
-weak Banach nonnormality, and the final interval-product consistency note.
+The supplied [weak Banach example](Chapter14/WeakPowers.lean) in
+§14.7 (`p343_l42`, printed p. 323) separates unit masses from two-point
+averages by closed sets, but not by disjoint open neighborhoods. This
+also supplies the indexed Table 38 example. The proof awaits Lean CI.
+
+Three further claims remain open: Kelley's Banach representation,
+Corson's complete diagonal example and the final interval-product
+consistency note.
 See the [inventory](coverage/manifest.json) and
 [issues and exclusions](coverage/issues.json).
 
@@ -612,15 +621,23 @@ compactness of the fibers. A least-index argument supplies the open
 layers, and two successive shrinkings give local finiteness. This
 supplied proof awaits Lean CI.
 
-The Appendix has 91 modules. The introduction, rotated
+Three supplied proofs await Lean CI. In Table 18 (`p366_l44`, p. 346),
+[weak paracompactness implies Lindelöfness](Appendix/WeakCovers.lean)
+via the countable chain condition and separability of metric images.
+Table 21 (`p369_l14`, p. 349) uses a [countable strong bidual
+base](Appendix/BidualBase.lean). In Table 25 (`p373_l36`, p. 353),
+[Weston maximality and absence of isolated points](Appendix/WestonCompact.lean)
+rule out infinite compact subsets by Problem 2.5.202.
+
+The Appendix has 94 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Ten of those table links point to canonical claims
-that remain open, including the Hilbert cube and the weak Banach example. Distinct consequences
+not add to the totals. Nine of those table links point to canonical claims
+that remain open, including the Hilbert cube example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
 plus 29 separate refutations and 19 corrections, give 742 records.
@@ -1058,7 +1075,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,528 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 200 open records, 132 from the chapters and 68 from the Appendix.
+all 195 open records, 130 from the chapters and 65 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

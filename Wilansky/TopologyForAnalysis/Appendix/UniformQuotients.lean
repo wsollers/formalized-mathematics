@@ -67,8 +67,10 @@ private theorem neighborhoods {K : Set M} (compact : IsCompact K) :
   refine ⟨n,?_⟩
   change S ⊆ ⋃₀ (list n).val ∧ ⋃₀ (list n).val ⊆ W
   rw [eq]
-  exact ⟨fun _ h => mem_sUnion.mpr (mem_iUnion₂.mp (all h)),
-    sUnion_subset fun _ h => (chosen h).2⟩
+  refine ⟨?_,sUnion_subset fun _ h => (chosen h).2⟩
+  intro x hx
+  obtain ⟨U,hU,hit⟩ := mem_iUnion₂.mp (all hx)
+  exact mem_sUnion.mpr ⟨U,hU,hit⟩
 
 private theorem metrize {C : Set Y} (compact : IsCompact C)
     (isolated : ∀ y ∉ C, IsOpen ({y} : Set Y)) (U : ℕ → Set Y)

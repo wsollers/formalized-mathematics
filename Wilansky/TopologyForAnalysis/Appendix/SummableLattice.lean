@@ -97,7 +97,7 @@ private lemma lengthStep (i : ℕ) : ‖step i‖ = reciprocal i := by
 private def mass (x : G) := ∑' i, x.val i
 
 private lemma gain (x : G) (i : ℕ) : mass (x + step i) = mass x + reciprocal i := by
-  change (∑' j, x.val j + (step i).val j) = (∑' j, x.val j) + reciprocal i
+  change (∑' j, (x.val j + (step i).val j)) = (∑' j, x.val j) + reciprocal i
   rw [((lp.memℓp x.val).summable_of_one).tsum_add ((lp.memℓp (step i).val).summable_of_one)]
   congr 1
   rw [tsum_eq_single i]
@@ -126,7 +126,6 @@ private lemma escapes (U : Set G) (both : IsClopen U) (start : (0 : G) ∈ U)
   have next (n : ℕ) : x (n+1) = x n + step (index (walk n)) := by
     unfold x walk
     rw [Function.iterate_succ_apply']
-    rfl
   have total (n : ℕ) : ∑ i ∈ Finset.range n, d i = mass (x n) := by
     induction n with
     | zero =>
@@ -146,7 +145,6 @@ private lemma escapes (U : Set G) (both : IsClopen U) (start : (0 : G) ∈ U)
     intro n
     change dist (x n) (x (n+1)) ≤ d n
     rw [next,dist_comm,dist_eq_norm,add_sub_cancel_left,lengthStep]
-    exact le_rfl
   obtain ⟨z,limit⟩ := cauchySeq_tendsto_of_complete cauchy
   have inside : z ∈ U := both.1.mem_of_tendsto limit (Eventually.of_forall fun n => (walk n).property)
   obtain ⟨i,hit⟩ := possible ⟨z,inside⟩

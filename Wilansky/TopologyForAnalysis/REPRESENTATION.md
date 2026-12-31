@@ -390,6 +390,13 @@ aliases do not count as extra source items.
   obstruction uses T4, whereas the obstruction to countable character
   already holds for Tychonoff spaces. The two assertions are not
   interchangeable.
+- For `p169_l04` (printed p. 149), nonmeasurability means failure of
+  `NullMeasurableSet` for real volume, not merely failure to be Borel.
+  Extend n ↦ 3ⁿx modulo one over βℕ. At a fixed tail cluster, parameters
+  differing by 1/(2·3ⁿ) always give antipodal values. Countably many
+  arcs of radius 1/8 cover the circle. Some preimage has positive outer
+  measure; a measurable core of positive measure would realize a
+  forbidden difference.
 - `Compactification e` records compactness of the codomain, embedding
   and dense range. `HausdorffCompactification` adds T2. `Dominates`
   requires a continuous **surjection** commuting with the maps of the
@@ -635,6 +642,13 @@ aliases do not count as extra source items.
   is identified with the latter by a homeomorphism. The closed plank
   uses `OnePoint ℕ` in the first coordinate and this compactification
   in the second; `Plank` removes only their joint endpoint.
+- For `p343_l42` use real ℓ¹ indexed by the power set of the real
+  sequences. Linear tests from a Hamel basis of the continuous dual
+  give a dense evaluation image by finite-dimensional duality. A
+  maximal disjoint family of basic boxes in one open set has countable
+  total support. Two unit vectors agree on those tests by Cantor's
+  theorem, and so does their midpoint. The two closed sets impose
+  total mass one and coordinate values in {0,1} and {0,1/2} respectively.
 - The final comparison uses Chapter 4 complete separation and Chapter 8
   zero sets. In Example 3 the unseparated normal case is tested using
   nonempty finite subsets of the naturals with downward-closed opens.
@@ -965,6 +979,19 @@ aliases do not count as extra source items.
   second factor. A lifted sequence in the first need only cluster, not
   converge along a subsequence. For `p383_l64`, one point is selected
   from each disjoint branch trace, not the whole Stone–Čech remainder.
+- Table 18 (`p366_l44`) uses paracompactness in the weak topology,
+  not in the norm topology. The countable chain condition uses the
+  real product argument from §14.7, not separability of the Banach space.
+- Table 21 (`p369_l14`) gives each dual the topology of uniform
+  convergence on bounded sets. If Uₙ is a decreasing local base at
+  zero, the functionals bounded by n on Uₙ form a strongly bounded
+  set. These sets are cofinal among strongly bounded sets of functionals;
+  no norm or completeness assumption on the original space is needed.
+- In Table 25 (`p373_l36`) dispersion character above one excludes
+  open singletons. Weston maximality makes every dense set open, so
+  each subset of a set with empty interior is closed. The nonempty
+  space needed for Problem 2.5.202 is the interior of a hypothetical
+  infinite compact subset, not an extra premise.
 - In Tables 18 and 23 (PDF 366:64, 371:55) the tests sending a basic
   open set into a basic open set need not be compact-open neighborhoods.
   They generate a finer second countable topology. The identity onto

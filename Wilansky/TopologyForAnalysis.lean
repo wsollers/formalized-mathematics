@@ -171,6 +171,7 @@ import Wilansky.TopologyForAnalysis.Chapter08.Escaping
 import Wilansky.TopologyForAnalysis.Chapter08.Evaluation
 import Wilansky.TopologyForAnalysis.Chapter08.DistanceProfiles
 import Wilansky.TopologyForAnalysis.Chapter08.Beta
+import Wilansky.TopologyForAnalysis.Chapter08.BetaWindings
 import Wilansky.TopologyForAnalysis.Chapter08.Comparison
 import Wilansky.TopologyForAnalysis.Chapter08.Bohr
 import Wilansky.TopologyForAnalysis.Chapter08.Disk
@@ -384,6 +385,7 @@ import Wilansky.TopologyForAnalysis.Chapter14.Separation
 import Wilansky.TopologyForAnalysis.Chapter14.Sequences
 import Wilansky.TopologyForAnalysis.Chapter14.SetArrows
 import Wilansky.TopologyForAnalysis.Chapter14.UniversalProducts
+import Wilansky.TopologyForAnalysis.Chapter14.WeakPowers
 import Wilansky.TopologyForAnalysis.Chapter14.ZeroSetSeparation
 import Wilansky.TopologyForAnalysis.Appendix.AlmostDisjoint
 import Wilansky.TopologyForAnalysis.Appendix.BaireProducts
@@ -391,6 +393,7 @@ import Wilansky.TopologyForAnalysis.Appendix.BaireSections
 import Wilansky.TopologyForAnalysis.Appendix.BarrelledRows
 import Wilansky.TopologyForAnalysis.Appendix.BetaCompactness
 import Wilansky.TopologyForAnalysis.Appendix.BetaConnectedness
+import Wilansky.TopologyForAnalysis.Appendix.BidualBase
 import Wilansky.TopologyForAnalysis.Appendix.BohrLine
 import Wilansky.TopologyForAnalysis.Appendix.BornologicalTests
 import Wilansky.TopologyForAnalysis.Appendix.BoundedSupports
@@ -472,7 +475,9 @@ import Wilansky.TopologyForAnalysis.Appendix.TableConsequences
 import Wilansky.TopologyForAnalysis.Appendix.TopologyChanges
 import Wilansky.TopologyForAnalysis.Appendix.TwoLimits
 import Wilansky.TopologyForAnalysis.Appendix.VectorCategory
+import Wilansky.TopologyForAnalysis.Appendix.WeakCovers
 import Wilansky.TopologyForAnalysis.Appendix.WeakEvaluations
 import Wilansky.TopologyForAnalysis.Appendix.WeakSeparability
 import Wilansky.TopologyForAnalysis.Appendix.WeakStarCompletion
+import Wilansky.TopologyForAnalysis.Appendix.WestonCompact
 import Wilansky.TopologyForAnalysis.Appendix.Witnesses
