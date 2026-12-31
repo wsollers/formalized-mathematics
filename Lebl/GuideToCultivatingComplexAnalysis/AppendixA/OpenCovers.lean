@@ -212,4 +212,25 @@ theorem exercise_A_4_3_b : IsCompact (Set.range reciprocalTerm ∪ {0}) := by
   · exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_insert_self _ _, atZero⟩
 abbrev ReciprocalCoverWithZero := @exercise_A_4_3_b -- 251:29-29
 
+/-- Exercise A.4.4(a). Cover each compact set with finitely
+many members of the given cover. The union of their finite
+index sets is finite because there are only finitely many sets. -/
+theorem exercise_A_4_4_a {ι : Type*} [Finite ι] {s : ι → Set X}
+    (compact : ∀ i, IsCompact (s i)) : IsCompact (⋃ i, s i) := by
+  classical
+  apply FiniteSubcoverCriterion.mpr
+  intro J U cover
+  have restricted (i : ι) : AmbientOpenCover (s i) U :=
+    ⟨cover.1, (Set.subset_iUnion s i).trans cover.2⟩
+  choose indices covers using fun i =>
+    FiniteSubcoverCriterion.mp (compact i) U (restricted i)
+  letI := Fintype.ofFinite ι
+  refine ⟨Finset.univ.biUnion indices, ?_⟩
+  intro x member
+  obtain ⟨i, inSet⟩ := Set.mem_iUnion.mp member
+  obtain ⟨j, selected, inside⟩ := Set.mem_iUnion₂.mp (covers i inSet)
+  have chosen := Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, selected⟩
+  exact Set.mem_iUnion₂.mpr ⟨j, chosen, inside⟩
+abbrev UnionOfFinitelyManyCompacts := @exercise_A_4_4_a -- 251:30-31
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
