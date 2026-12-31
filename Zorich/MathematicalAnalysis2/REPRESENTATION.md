@@ -4399,3 +4399,28 @@ field to the operator subspace of §10.5 and applies the
 symmetry theorem there. It requires differentiability of
 the derivative at the given point, with no continuity of
 the second derivative on a neighborhood.
+
+PDF 122:7–9. The source requests matrix forms of (10.101)
+and (10.102). Use the standard bases of (10.103) and the
+mixed partial from `formula_10_102_corrected`. For unequal
+dimensions the printed pure y term cannot even be added to
+the variation of the first partial. Interpreting both maps
+as real-valued would require the inverse of a row of length
+two in the second example. The dimension obstruction
+`exercise_10_7_3_b_obstruction` rules this out.
+
+The supplied solution uses one real equation per dependent
+coordinate as in (10.103). Write A and C for the matrices
+of F′ₓ and F′ᵧ. The Jacobian is J = −C⁻¹A. Let ΔA and ΔC
+denote the matrices of the variations of these partials in
+direction (h₂,Jh₂). For fixed h₂ the second differential
+has matrix C⁻¹(ΔC C⁻¹A − ΔA). Its column k gives the value
+at h₁ = eₖ. For h₂ = eⱼ, take output coordinate i to obtain
+entry (j,k) of the Hessian of component i.
+
+For F(x¹,x²,y) the Jacobian is a row and there is one
+2 by 2 Hessian. For F(x,y¹,y²) with two equations the
+Jacobian is a column and there are two 1 by 1 Hessians.
+If the second expression instead denotes one equation
+solved for x with y¹,y² independent, exchanging the variable
+names gives the first case again.

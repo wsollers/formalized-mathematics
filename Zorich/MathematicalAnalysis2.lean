@@ -481,6 +481,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.TopologicalImplicitContraction
 import Zorich.MathematicalAnalysis2.Chapter10.TopologicalImplicitGraph
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitSecondSymmetry
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitSymmetryCounterexample
+import Zorich.MathematicalAnalysis2.Chapter10.ImplicitMatrixForms
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

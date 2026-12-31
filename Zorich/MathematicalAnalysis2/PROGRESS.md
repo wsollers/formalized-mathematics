@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, §10.7, and §10.7.1 through Problem 3(a) (printed pp. 1–105, PDF 18:1–122:6).
-The next passage begins at PDF 122:7.
+§10.6.4, §10.7, and §10.7.1 through Problem 3(b) (printed pp. 1–105, PDF 18:1–122:9).
+The next passage begins at PDF 122:10.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -57,8 +57,8 @@ Unreviewed material is outside the current counts.
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
-| §10.7.1 Through Problem 3(a) | 121–122 | 6 | 0 | 0 | 6 |
-| Cumulative | 18–122 | 980 | 26 | 59 | 1065 |
+| §10.7.1 Through Problem 3(b) | 121–122 | 8 | 0 | 1 | 9 |
+| Cumulative | 18–122 | 982 | 26 | 60 | 1068 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1659,6 +1659,11 @@ normed setting.
 printed question by a smooth counterexample. The corrected
 (10.102) is symmetric by §10.5 (`exercise_10_7_3_a_corrected`).
 The open record for the printed formula is unchanged.
+
+§10.7.1 Problem 3(b) (`exercise_10_7_3_b`) remains open on
+the literal scalar reading with two dependent variables.
+The dimension obstruction and the matrix expressions for
+the systems of (10.103) are proved separately.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
