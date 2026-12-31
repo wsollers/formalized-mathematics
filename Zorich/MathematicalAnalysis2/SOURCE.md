@@ -52,7 +52,7 @@ The scan and its extracts stay outside Git.
 | §10.6.3 Some examples | 106–111 | 89–94 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 94–96 |
 | §10.7 The general implicit function theorem | 113–121 | 96–104 |
-| §10.7.1 Through Problem 5(c) | 121–122 | 104–105 |
+| §10.7.1 Through Problem 5(d) | 121–122 | 104–105 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier

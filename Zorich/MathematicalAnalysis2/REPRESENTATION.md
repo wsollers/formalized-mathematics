@@ -4552,3 +4552,26 @@ to contain its translated image. There g(f(x) − f(0))
 and x agree at 0 and have equal images under f. Their
 coincidence set is closed by continuity and open by local
 injectivity, hence the whole ball by connectedness.
+
+PDF 122:42–45. Put B = (g′(y₀))⁻¹ and choose a positive
+M ≥ ‖B‖. Fix 0 < q < 1. The supplied estimate uses
+a closed ball of radius R about y₀ inside G where
+‖I − B g′(y)‖ ≤ q. Continuity of the derivative at
+the center gives this condition for all sufficiently
+small R. The proof also accepts any specified ball
+on which the bound has already been verified.
+
+As in the corrected part (c), bound the displacement of
+the inverse by a constant times the image displacement.
+To obtain the constant directly from the data in part (a),
+apply the mean value estimate to y ↦ y − B(g(y) − x).
+This iteration contracts by q and moves the center by
+at most M‖x − x₀‖. If this is less than (1 − q)R the
+closed ball maps into the open ball, giving one fixed
+point. Comparing the fixed points at two parameters gives
+the inverse Lipschitz constant M/(1 − q). Dividing R by
+that constant gives the guaranteed radius (1 − q)R/M.
+Restricting the source to the preimage of this open ball
+inside the original ball yields both inverse identities.
+The inverse agrees near x₀ with that in part (a), so its
+differential there is B.
