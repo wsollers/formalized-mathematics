@@ -2049,8 +2049,8 @@ For the definition of the L² norm on PDF 111,
 part of the self inner product. Remark 5.2.4 identifies the
 integral of the conjugate product and Lemma 5.2.5(b) makes this
 integral real and nonnegative. The extension `PeriodicNorm`
-agrees by `periodicNormExtension`. This separate function also
-accepts the discontinuous square wave used on PDF 115.
+agrees by `periodicNormExtension`. The square wave on PDF 115
+uses its own self pairing in `waveRootMeanSquare`.
 
 The last equality on PDF 111, lines 33–42, uses
 `continuousInnerSelf` to replace the product with the conjugate
@@ -2265,7 +2265,8 @@ Definition 5.3.7 prints the real input space C(ℝ/ℤ; ℝ).
 embedding. The printed `RealFourierTransform` is the restriction
 of `ContinuousFourierTransform`, the same pairing on C(ℝ/ℤ; ℂ)
 used in the surrounding discussion. The extension `FourierTransform`
-accepts the discontinuous square wave on PDF 115. The equalities
+is used in later applications. The discontinuous square wave has
+its own component integral in `waveInner`. The equalities
 `fourierTransformExtension` and `realFourierTransformExtension`
 identify its restrictions to both continuous spaces.
 For the integral in Definition 5.3.7, `fourierCharacterArea`
@@ -2463,10 +2464,16 @@ finite formula to general inputs. Parseval follows by polarization
 of the sum and difference and a second application to i times the
 first input. Arbitrary periods use the substitution x ↦ Lx.
 
-The square wave extension on PDF 115 is supplied here. Its Riemann
-inner products reduce to half-period integrals by discarding singleton
-endpoints. The projection minimizes the squared error by the same
-inner product calculation as in the continuous case. The ramps of
+The square wave extension on PDF 115 is supplied here. Define
+`waveInner` by integrating the square wave times the conjugate
+of its second argument. The real and imaginary Darboux areas
+are obtained by joining the two half-periods as in Exercise 5.2.5.
+The singleton at 1 has zero area. For a continuous second
+argument only the first half contributes. Taking a character
+gives `waveCoefficient`, the Fourier coefficient with the
+negative frequency in the integrand. The projection minimizes
+the squared error by the same inner product calculation as in
+the continuous case. The ramps of
 Exercise 5.2.5 and their trigonometric approximations make this
 minimum tend to zero. Finite Plancherel then gives the full identity.
 

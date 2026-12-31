@@ -1,78 +1,74 @@
 import Tao.Analysis2.Chapter05.MeanSquareIncomplete
-import Tao.Analysis2.Chapter05.PlancherelTheorem
+import Tao.Analysis2.Chapter05.FourierProjection
 
-/-! The extension mentioned on PDF 115. The step function is the
-indicator of the first half of each period. Reduce integration
-against it to integration over that half, accounting for the endpoint
-values in the Riemann integral of Volume I. -/
+/-! PDF 115, extension to the square wave. Apply the Darboux
+area construction from Exercise 5.2.5 to the real and imaginary
+parts of the product on the two half-periods. -/
 
 namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Set Complex Tao.Analysis1.Chapter11
+open Set Complex Chapter03
 open scoped ComplexConjugate
 
 variable {f : ℝ → ℂ}
 
-theorem squareWaveMask {u v : ℝ → ℝ} {b : ℝ} (hu : RI (Icc 0 (1/2)) u b)
-    (hl : EqOn v u (Ico 0 (1/2))) (hr : EqOn v (fun _ => 0) (Ico (1/2) 1)) :
-    RI (Icc 0 1) v b := by
-  have ha : RI (Ico 0 (1/2)) v b := hu.dropRight.congr hl.symm
-  have hz : RI (Ico (1/2) 1) (fun _ => 0) 0 := by
-    simpa using (RIcc (show (1/2:ℝ) ≤ 1 by norm_num) 0).dropRight
-  have hb : RI (Ico (1/2) 1) v 0 := hz.congr hr.symm
-  have hw := ha.join hb boxCO (positiveId _)
-    (show Ico (0:ℝ) (1/2) ∪ Ico (1/2) 1 = Ico 0 1 by ext; simp; grind)
-    (disjoint_left.mpr (fun _ hx hy => hx.2.not_ge hy.1))
-  have ht := hw.join (remark_11_3_8 (subsingleton_singleton (a := (1:ℝ))) _)
-    boxCC (positiveId _) (show Ico (0:ℝ) 1 ∪ {1} = Icc 0 1 by ext; simp)
-    (by rw [disjoint_left]; simp; grind)
-  simpa only [add_zero] using ht
+def waveInner (f : ℝ → ℂ) : ℂ :=
+  complexDarbouxIntegral 0 1 (fun t => squareWave t * conj (f t))
+
+def waveCoefficient (n : ℤ) : ℂ := waveInner (character n)
+
+def waveRootMeanSquare := Real.sqrt (waveInner squareWave).re
+
+theorem squareWaveMask {u v : ℝ → ℝ} {b : ℝ} (first : RiemannArea u 0 (1/2) b)
+    (left : EqOn v u (Ico 0 (1/2))) (right : EqOn v (fun _ => 0) (Ico (1/2) 1)) :
+    RiemannArea v 0 1 b := by
+  have last := RiemannArea.zero (by norm_num : (1/2 : ℝ) ≤ 1)
+  simpa using halfPeriodArea first last left right
 
 theorem squareWaveMaskInner (hf : Continuous f) :
-    ComplexRI 0 1 (fun t => squareWave t * conj (f t))
+    ComplexArea 0 1 (fun t => squareWave t * conj (f t))
       (∫ t in (0:ℝ)..(1/2), conj (f t)) := by
-  obtain ⟨hl,hr⟩ := example_5_1_4_square.2 0
-  rw [Int.cast_zero,zero_add] at hl
-  rw [Int.cast_zero,zero_add,zero_add] at hr
-  have hi := continuousComplexIntegral (show (0:ℝ) ≤ 1/2 by norm_num)
-    (show Continuous (fun t => conj (f t)) from hf.star)
-  refine ⟨squareWaveMask hi.1 ?_ ?_,squareWaveMask hi.2 ?_ ?_⟩
+  obtain ⟨high, low⟩ := example_5_1_4_square.2 0
+  rw [Int.cast_zero, zero_add] at high
+  rw [Int.cast_zero, zero_add, zero_add] at low
+  have ordered : (0 : ℝ) ≤ 1/2 := by norm_num
+  have area := continuousComplexArea ordered (show Continuous (fun t => conj (f t)) from hf.star)
+  simp only [ComplexArea, remark_5_2_2, ClosedIntervalArea, if_pos ordered,
+    if_pos zero_le_one] at area ⊢
+  refine ⟨squareWaveMask area.1 ?_ ?_, squareWaveMask area.2 ?_ ?_⟩
   · intro t ht
-    simp [hl t ht]
+    simp [high t ht]
   · intro t ht
-    simp [hr t ht]
+    simp [low t ht]
   · intro t ht
-    simp [hl t ht]
+    simp [high t ht]
   · intro t ht
-    simp [hr t ht]
+    simp [low t ht]
 
-theorem squareWaveEnergy : PeriodicNorm squareWave ^ 2 = 1/2 := by
-  obtain ⟨hl,hr⟩ := example_5_1_4_square.2 0
-  rw [Int.cast_zero,zero_add] at hl
-  rw [Int.cast_zero,zero_add,zero_add] at hr
-  have h₁ : RI (Icc 0 (1/2)) (fun _ => 1) (1/2) := by
-    simpa using RIcc (show (0:ℝ) ≤ 1/2 by norm_num) 1
-  have h₀ : RI (Icc 0 (1/2)) (fun _ => 0) 0 := by
-    simpa using RIcc (show (0:ℝ) ≤ 1/2 by norm_num) 0
-  have h : ComplexRI 0 1 (fun t => squareWave t * conj (squareWave t)) (↑(1/2:ℝ)) := by
-    unfold ComplexRI
-    rw [ofReal_re,ofReal_im]
-    refine ⟨squareWaveMask h₁ ?_ ?_,squareWaveMask h₀ ?_ ?_⟩
+theorem squareWaveEnergy : waveRootMeanSquare ^ 2 = 1/2 := by
+  obtain ⟨high, low⟩ := example_5_1_4_square.2 0
+  rw [Int.cast_zero, zero_add] at high
+  rw [Int.cast_zero, zero_add, zero_add] at low
+  have unit : RiemannArea (fun _ => 1) 0 (1/2) (1/2) := by
+    simpa using RiemannArea.constant (by norm_num : (0 : ℝ) ≤ 1/2) 1
+  have zero := RiemannArea.zero (by norm_num : (0 : ℝ) ≤ 1/2)
+  have area : ComplexArea 0 1 (fun t => squareWave t * conj (squareWave t)) (↑(1/2:ℝ)) := by
+    simp only [ComplexArea, remark_5_2_2, ClosedIntervalArea, if_pos zero_le_one, ofReal_re, ofReal_im]
+    refine ⟨squareWaveMask unit ?_ ?_, squareWaveMask zero ?_ ?_⟩
     · intro t ht
-      simp [hl t ht]
+      simp [high t ht]
     · intro t ht
-      simp [hr t ht]
+      simp [low t ht]
     · intro t ht
-      simp [hl t ht]
+      simp [high t ht]
     · intro t ht
-      simp [hr t ht]
-  rw [PeriodicNorm,PeriodicInner,complexIntegralValue h,
-    ofReal_re,Real.sq_sqrt (by norm_num)]
+      simp [low t ht]
+  rw [waveRootMeanSquare, waveInner, area.value, ofReal_re, Real.sq_sqrt (by norm_num)]
 
 theorem waveErrorExpansion (hf : ContinuousPeriodic f) :
-    waveError f = 1/2 + PeriodicNorm f ^ 2 - 2 * (PeriodicInner squareWave f).re := by
+    waveError f = 1/2 + ContinuousPeriodicNorm ⟨f, hf⟩ ^ 2 - 2 * (waveInner f).re := by
   have firstHalf : (0 : ℝ) ≤ 1/2 := by norm_num
   have firstEnergy := continuousComponentArea (u := fun t => ‖f t‖ ^ 2)
     firstHalf (hf.2.norm.pow 2)
@@ -92,8 +88,8 @@ theorem waveErrorExpansion (hf : ContinuousPeriodic f) :
     intro t _
     simp [Complex.sq_norm, Complex.normSq_apply]
     ring
-  rw [waveError, PeriodicInner, complexIntegralValue (squareWaveMaskInner hf.2),
-    (extendedNormFormula hf).2.1, ← splitEnergy, leftArea.lower.unique expandedError.lower]
+  rw [waveError, waveInner, (squareWaveMaskInner hf.2).value,
+    (p111_l33 hf).2.1, ← splitEnergy, leftArea.lower.unique expandedError.lower]
   ring
 
 end
