@@ -475,6 +475,7 @@ import Zorich.MathematicalAnalysis2.Chapter10.ScalarSecondImplicitDifferential
 import Zorich.MathematicalAnalysis2.Chapter10.RealImplicitPartials
 import Zorich.MathematicalAnalysis2.Chapter10.RealImplicitDerivatives
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitBranchUniqueness
+import Zorich.MathematicalAnalysis2.Chapter10.DiscontinuousImplicitBranch
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

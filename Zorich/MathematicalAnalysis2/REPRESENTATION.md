@@ -4337,3 +4337,12 @@ Continuity of g within W at x₀ suffices because W is
 a neighborhood of x₀. On U ∩ W ∩ g⁻¹(V), the zero
 equation forces g(x) = f(x). No global range constraint
 on g is necessary.
+
+PDF 121:70–71. The supplied example has two roots in
+a rectangle of radii 2 about the origin. The second partial
+there is the identity. Apply the general implicit function
+theorem and use the root zero in its graph neighborhood to
+identify the selected branch. Every common parameter
+neighborhood contains a positive point where the other
+branch takes value one. Part (a) now rules out continuity
+of the competing solution at zero.
