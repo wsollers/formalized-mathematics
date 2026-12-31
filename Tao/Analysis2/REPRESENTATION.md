@@ -2446,8 +2446,12 @@ For the closing display `p121_l60` the same substitution F = f
 in the norm limit of `p121_l28` gives the supremum norm of f minus
 the symmetric sum, in the printed order.
 
-For Plancherel, apply the reverse triangle inequalities to the
-partial sums. The lower inequality needs a sign check before
+For Plancherel, `p122_l20` writes f as the residual plus the
+partial sum, then writes the partial sum as the opposite residual
+plus f. Symmetry in the mean square metric gives equal norms for
+the two residuals, and `p120_l17` makes each smaller than ε
+eventually. Applying Lemma 5.2.7(c) to both decompositions gives
+the two printed bounds. The lower inequality needs a sign check before
 squaring. The zero function and tolerance one disprove the printed
 lower bounds on PDF 122 for both finite sums and their limit
 superior. Truncation at zero repairs them. Monotonicity and

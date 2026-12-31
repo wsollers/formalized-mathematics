@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.AbsoluteFourierSeries
+import Tao.Analysis2.Chapter05.ContinuousPlancherel
 
 /-! Theorem 5.5.4 (PDF 121–122). Use the triangle inequality and
 finite Plancherel, then squeeze the limiting energy. On PDF 122 the
@@ -10,30 +11,7 @@ noncomputable section
 
 open Filter Topology
 
-variable {f g : ℝ → ℂ} {ε : ℝ}
-
-theorem reversePeriodicTriangle (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
-    PeriodicNorm f - PeriodicNorm (f-g) ≤ PeriodicNorm g ∧
-    PeriodicNorm g ≤ PeriodicNorm f + PeriodicNorm (f-g) := by
-  have hl := extendedTriangle (subPeriodic hf hg) hg
-  rw [sub_add_cancel] at hl
-  have hr := extendedTriangle (subPeriodic hg hf) hf
-  rw [sub_add_cancel] at hr
-  have he : PeriodicNorm (g-f) = PeriodicNorm (f-g) := by
-    have symmetry := exercise_5_2_4.symm (asPeriodic hg) (asPeriodic hf)
-    rw [meanSquareDistanceExtension, meanSquareDistanceExtension] at symmetry
-    exact symmetry
-  rw [he] at hr
-  exact ⟨by linarith,by linarith⟩
-
-theorem p122_l20 (hf : ContinuousPeriodic f) (hε : 0 < ε) :
-    ∀ᶠ N in atTop, PeriodicNorm f - ε ≤ PeriodicNorm (fourierSum N f) ∧
-      PeriodicNorm (fourierSum N f) ≤ PeriodicNorm f + ε := by
-  filter_upwards [(extendedFourierResidualLimit hf).eventually (gt_mem_nhds hε)] with N hN
-  obtain ⟨hl,hr⟩ := reversePeriodicTriangle hf (partialSumPeriodic N f)
-  constructor <;> linarith
-
-abbrev FourierNormSqueeze := @p122_l20
+variable {f : ℝ → ℂ} {ε : ℝ}
 
 theorem p122_l31 (f : ℝ → ℂ) (N : ℕ) :
     PeriodicNorm (fourierSum N f) = Real.sqrt (coefficientEnergy N f) := by
@@ -65,7 +43,11 @@ abbrev SquaredLowerBoundFailsAtZero := p122_l47_counterexample
 theorem p122_l47_corrected (hf : ContinuousPeriodic f) (hε : 0 < ε) :
     ∀ᶠ N in atTop, (max 0 (PeriodicNorm f - ε))^2 ≤ coefficientEnergy N f ∧
       coefficientEnergy N f ≤ (PeriodicNorm f + ε)^2 := by
-  filter_upwards [p122_l20 hf hε] with N hN
+  filter_upwards [p122_l20 ⟨f, hf⟩ hε] with N hN
+  have agrees : (continuousProjection N ⟨f, hf⟩).val = fourierSum N f :=
+    congrArg (trigSum N) (fourierTransformExtension ⟨f, hf⟩).symm
+  rw [← periodicNormExtension ⟨f, hf⟩, ← periodicNormExtension (continuousProjection N ⟨f, hf⟩),
+    agrees] at hN
   rw [← show PeriodicNorm (fourierSum N f)^2 = coefficientEnergy N f from
     extendedTrigNormSquared N (FourierTransform f)]
   exact ⟨pow_le_pow_left₀ (le_max_left ..) (max_le (extendedNormNonneg _) hN.1) 2,
