@@ -4502,3 +4502,19 @@ the interior of the original y neighborhood B. Take
 V = int(B) ∩ g⁻¹(U). Openness follows from continuity of g.
 Graph uniqueness gives both inverse identities, proving
 that g maps V bijectively onto U.
+
+PDF 122:36–38. The sets V and U refer to the neighborhoods
+whose existence is asserted in part (a). For the supplied
+solution make that choice inside a ball where g′ stays
+invertible. Such a ball exists by continuity at y₀ and the
+openness result in §10.3. The same neighborhoods work for
+every finite order. The range restrictions in C⁽ⁿ⁾(V,U)
+and C⁽ⁿ⁾(U,V) are given by the bijection and its inverse.
+
+Continuity of f from part (a) settles order zero. For a
+positive order, fix any x in U and use F(t,y) = g(y) − t
+near (x,f(x)). Its second partial there is g′(f(x)). On
+a rectangle around this graph point F has the given order,
+and the inverse identities give the local graph equation.
+Apply the smoothness proposition of §10.7. These local
+conclusions cover U.
