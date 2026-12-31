@@ -22,9 +22,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev p250_l46 := @p280_l12
-abbrev ReciprocalsLoseLimit := @p250_l46 -- 250:46-51
-
 abbrev proposition_A_4_5 := @proposition_7_4_6
 abbrev CompletenessOfClosedSubspace := @proposition_A_4_5 -- 250:52-53
 

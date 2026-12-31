@@ -96,4 +96,45 @@ theorem definition_A_4_3 :
       _ = ε := add_halves ε
 abbrev CompletenessBySequences := @definition_A_4_3 -- 250:13-14
 
+/-- Term n in Lean is term n+1 in the reciprocal sequence on p. 250. -/
+def reciprocalTerm (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
+
+/-- The example following Proposition A.4.4. The reciprocals
+are Cauchy because they converge to zero in the real line.
+The restricted distance is unchanged, but zero is excluded. -/
+theorem p250_l46 :
+    (∀ n, reciprocalTerm n ∈ Set.Ioc (0 : ℝ) 1) ∧
+    CauchySeq reciprocalTerm ∧
+    (¬ ∃ p ∈ Set.Ioc (0 : ℝ) 1, SequenceLimit reciprocalTerm p) ∧
+    ¬ CompleteSpace (Set.Ioc (0 : ℝ) 1) := by
+  have bounds (n : ℕ) : reciprocalTerm n ∈ Set.Ioc (0 : ℝ) 1 := by
+    have denominator : 0 < (n : ℝ) + 1 := by positivity
+    refine ⟨one_div_pos.mpr denominator, (div_le_iff₀ denominator).mpr ?_⟩
+    rw [one_mul]
+    exact le_add_of_nonneg_left (Nat.cast_nonneg n)
+  have toZero : SequenceLimit reciprocalTerm 0 := by
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, small⟩ := exists_nat_one_div_lt positive
+    refine ⟨M, ?_⟩
+    intro n later
+    rw [Real.dist_eq, sub_zero, abs_of_pos (bounds n).1]
+    have denominator : 0 < (M : ℝ) + 1 := by positivity
+    exact lt_of_le_of_lt (one_div_le_one_div_of_le denominator
+      (add_le_add_left (Nat.cast_le.mpr later) 1)) small
+  have cauchy := ConvergenceGivesCauchy toZero
+  have missing : ¬ ∃ p ∈ Set.Ioc (0 : ℝ) 1, SequenceLimit reciprocalTerm p := by
+    rintro ⟨p, member, converges⟩
+    exact member.1.ne (UniqueMetricLimit toZero converges)
+  refine ⟨bounds, cauchy, missing, ?_⟩
+  intro complete
+  let terms (n : ℕ) : Set.Ioc (0 : ℝ) 1 := ⟨reciprocalTerm n, bounds n⟩
+  -- Each tail inequality uses the same distances before and after restriction.
+  have realTails := CauchyTailTest.mp cauchy
+  have restricted : CauchySeq terms := CauchyTailTest.mpr realTails
+  obtain ⟨p, converges⟩ := CompletenessBySequences.mp complete terms restricted
+  have intervalTails := LimitByTails.mp converges
+  exact missing ⟨p.val, p.property, LimitByTails.mpr intervalTails⟩
+abbrev ReciprocalsLoseLimit := @p250_l46 -- 250:46-51
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
