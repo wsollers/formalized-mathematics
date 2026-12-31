@@ -246,4 +246,16 @@ theorem exercise_A_4_4_b :
   exact ⟨fun x => CompactFiniteSet (Set.finite_singleton x), noncompact⟩
 abbrev InfiniteUnionMayFail := @exercise_A_4_4_b -- 251:32-32
 
+/-- Counterexample to the boundedness assertion of Proposition
+A.4.9 under Definition A.1.10. Exercise A.1.1 allows the
+discrete metric even on the empty space. Its empty subset
+is finite, but there is no possible center for a bound. -/
+theorem proposition_A_4_9_counterexample :
+    IsCompact (∅ : Set Empty) ∧
+      ¬ ∃ p : Empty, ∃ B : ℝ, ∀ x ∈ (∅ : Set Empty), UnitOffDiagonal p x ≤ B := by
+  refine ⟨CompactFiniteSet Set.finite_empty, ?_⟩
+  rintro ⟨center, _⟩
+  exact Empty.elim center
+abbrev CompactButNoCenter := @proposition_A_4_9_counterexample -- 251:33-34
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
