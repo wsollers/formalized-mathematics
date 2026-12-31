@@ -141,6 +141,34 @@ theorem p122_l52 (f : ContinuousPeriodicFunction) {ε : ℝ} (positive : 0 < ε)
 
 abbrev LimitSuperiorEnergyBounds := @p122_l52
 
+/-- PDF 122, lines 59–67. Squeeze the fixed limit superior between
+the corrected bounds as ε decreases to zero. The lower estimate
+also tends to the squared norm when f is the zero function. -/
+theorem p122_l59 (f : ContinuousPeriodicFunction) :
+    limsup (fun N => continuousCoefficientEnergy N f) atTop = ContinuousPeriodicNorm f ^ 2 := by
+  let functionNorm := ContinuousPeriodicNorm f
+  let energy := limsup (fun N => continuousCoefficientEnergy N f) atTop
+  have lower : Tendsto (fun ε => (max 0 (functionNorm - ε)) ^ 2)
+      (𝓝[>] (0 : ℝ)) (𝓝 (functionNorm ^ 2)) := by
+    have continuous : Continuous (fun ε => (max 0 (functionNorm - ε)) ^ 2) := by fun_prop
+    have nonnegative : 0 ≤ functionNorm := p111_l43 f
+    simpa only [sub_zero, max_eq_right nonnegative] using
+      (continuous.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  have upper : Tendsto (fun ε => (functionNorm + ε) ^ 2)
+      (𝓝[>] (0 : ℝ)) (𝓝 (functionNorm ^ 2)) := by
+    have continuous : Continuous (fun ε => (functionNorm + ε) ^ 2) := by fun_prop
+    simpa only [add_zero] using
+      (continuous.tendsto 0).mono_left (nhdsWithin_le_nhds (s := Set.Ioi (0 : ℝ)))
+  have squeezed : Tendsto (fun _ => energy) (𝓝[>] (0 : ℝ)) (𝓝 (functionNorm ^ 2)) := by
+    apply tendsto_of_tendsto_of_tendsto_of_le_of_le' lower upper
+    · filter_upwards [self_mem_nhdsWithin] with ε positive
+      exact (p122_l52 f positive).1
+    · filter_upwards [self_mem_nhdsWithin] with ε positive
+      exact (p122_l52 f positive).2
+  exact tendsto_nhds_unique tendsto_const_nhds squeezed
+
+abbrev PlancherelLimitSuperior := p122_l59
+
 end
 
 end Tao.Analysis2.Chapter05

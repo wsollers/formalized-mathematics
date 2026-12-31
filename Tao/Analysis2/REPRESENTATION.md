@@ -2474,7 +2474,11 @@ terms. Fixing the tolerance at one supplies an upper bound for
 the tail and hence for each earlier sum. The resulting increasing
 bounded sequence tends to its supremum, which equals its limit
 superior. Pass the corrected bounds to this limit for each fixed
-positive tolerance. The bounds squeeze it to the square of the norm. Absolute
+positive tolerance. In `p122_l59`, regard the limit superior as
+constant in ε. As ε tends to zero through positive values, both
+bounds tend to the square of the norm. The maximum in the lower
+bound tends to the norm by nonnegativity, even when that norm
+vanishes. The squeeze test gives the claimed value. Absolute
 summability follows by nonnegativity and exhaustion by the finite
 frequency bands.
 
