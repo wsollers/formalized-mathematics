@@ -1,4 +1,5 @@
-import Tao.Analysis2.Chapter05.FourierDivergence
+import Tao.Analysis2.Chapter05.UnboundedFourierSums
+import Tao.Analysis2.Chapter05.FiniteFourierInversion
 
 /-! Exercise 5.5.3, PDF 123. First compute the transform of
 a convolution with a trigonometric polynomial, extending the
@@ -26,9 +27,10 @@ abbrev ConvolutionTransformPolynomial := @exercise_5_5_3_polynomial
 
 theorem coefficientSupBound (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (n : ℤ) :
     dist (FourierTransform f n) (FourierTransform g n) ≤ PeriodicSup (f-g) := by
-  have h := coefficientDifference (asPeriodic hf) (asPeriodic hg) n
-  rw [p109_l35] at h
-  exact h
+  have estimate := continuousCoefficientDifference (asPeriodic hf) (asPeriodic hg) n
+  rw [p109_l35] at estimate
+  simp only [← fourierTransformExtension] at estimate
+  exact estimate
 
 theorem convolutionDifferenceSup (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g)
     (hP : ContinuousPeriodic P) {M ε : ℝ} (hM : 0 < M) (hb : ∀ x, ‖f x‖ ≤ M)

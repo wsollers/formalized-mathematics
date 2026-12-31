@@ -2507,6 +2507,12 @@ radius to the center. Comparing the sums there and at the center
 by linearity contradicts the harmonic growth. This gives a single
 continuous periodic function with unbounded sums at zero.
 
+Apply Theorem 5.5.1 to that same function for convergence in mean
+square. If there were a pointwise limit, the norms of the sums at
+zero would form a convergent real sequence and therefore be bounded.
+This contradicts their construction. Uniform convergence would imply
+pointwise convergence by Exercise 3.2.2(a).
+
 At a point of differentiability divide the change in the input by the
 change in the first character, filling each removable singularity by a
 derivative ratio. The Fourier sums of the resulting identity telescope.

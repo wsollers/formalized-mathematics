@@ -983,7 +983,8 @@ For Remark 5.5.2, the supplied counterexample
 Chapter 3 and harmonic divergence from Exercise 4.1.2(b).
 A Baire category argument turns the sequence of odd half-waves
 into one continuous periodic input with unbounded Fourier sums
-at zero.
+at zero. In `remark_5_5_2` these sums converge in mean square
+while both pointwise and uniform convergence fail.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
