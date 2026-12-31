@@ -2425,8 +2425,14 @@ the sum of its coefficient norms since characters have modulus
 one. Adding the bounds gives a single estimate independent of x.
 The estimate applies to arbitrary coefficients, in particular
 to `ContinuousFourierTransform f` in `continuousFourierTailBound`.
-Completeness gives a uniform limit, and uniqueness in the mean
-square metric identifies it.
+For `p121_l28`, apply the proof of Theorem 3.5.7 to complex
+coefficients. The symmetric sums of the majorants form a Cauchy
+sequence, so the preceding estimate works for any two sufficiently
+large cutoffs. Use completeness for bounded maps from §3.4 with
+the complex plane of §4.6. Lemma 5.1.5(iii) then supplies continuity
+and periodicity of the limit F. By symmetry its distance to the
+partial sums is the supremum norm with F first, as on PDF 121.
+Uniqueness in the mean square metric identifies this limit.
 
 For Plancherel, apply the reverse triangle inequalities to the
 partial sums. The lower inequality needs a sign check before

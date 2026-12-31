@@ -15,34 +15,6 @@ open Filter Topology Chapter01 Chapter03 Chapter04
 
 variable {f : ℝ → ℂ}
 
-def absoluteBandSum (f : ℝ → ℂ) (N : ℕ) :=
-  absoluteCoefficientSum (FourierTransform f) N
-
-theorem p121_l28 (hs : Summable (fun n => ‖FourierTransform f n‖)) :
-    ∃ F : PeriodicMap, UniformLimitIn dist (fun N => fourierSum N f) (values F) := by
-  have hc : CauchySeq (absoluteBandSum f) :=
-    (symmetricHasSum hs.hasSum).cauchySeq
-  have hu : CauchyIn PeriodicDistance (partialFourierMap f) := by
-    intro ε hε
-    obtain ⟨K,hK⟩ := Metric.cauchySeq_iff.mp hc ε hε
-    have h (m n : ℕ) (hm : m ≥ K) (hn : n ≥ K) (he : m ≤ n) :
-        PeriodicDistance (partialFourierMap f n) (partialFourierMap f m) < ε := by
-      have ht := hK n hn m hm
-      rw [Real.dist_eq] at ht
-      exact (p121_l31 (FourierTransform f) he).trans_lt ((le_abs_self _).trans_lt ht)
-    refine ⟨K,fun m hm n hn => ?_⟩
-    rcases le_total n m with he|he
-    · exact h n m hn hm he
-    · rw [exercise_5_1_3.1.symm]
-      exact h m n hm hn he
-  obtain ⟨F,hF⟩ := exercise_5_1_3.2 _ hu
-  refine ⟨F,(proposition_3_4_4 (distLaws ℂ) (fun n => (partialFourierMap f n).val) F.val).mp ?_⟩
-  intro ε hε
-  obtain ⟨N,_,hN⟩ := hF ε hε
-  exact ⟨N+1,by omega,fun n hn => hN n (by omega)⟩
-
-abbrev BilateralFourierMTest := @p121_l28
-
 theorem p121_l44 (hf : ContinuousPeriodic f) {F : PeriodicMap}
     (ht : UniformLimitIn dist (fun N => fourierSum N f) (values F)) :
     F = asPeriodic hf := by
@@ -54,7 +26,7 @@ abbrev IdentifyFourierUniformLimit := @p121_l44
 theorem theorem_5_5_3 (hf : ContinuousPeriodic f)
     (hs : Summable (fun n => ‖FourierTransform f n‖)) :
     UniformLimitIn dist (fun N => fourierSum N f) f := by
-  obtain ⟨F,hF⟩ := p121_l28 hs
+  obtain ⟨F,hF,_⟩ := p121_l28 (FourierTransform f) hs
   rw [p121_l44 hf hF] at hF
   exact hF
 
