@@ -194,6 +194,7 @@ import Kinsey.TopologyOfSurfaces.Chapter11.Islands
 import Kinsey.TopologyOfSurfaces.Chapter11.Smooth
 import Kinsey.TopologyOfSurfaces.Chapter11.Sphere
 import Kinsey.TopologyOfSurfaces.Chapter11.Surfaces
+import Kinsey.TopologyOfSurfaces.Chapter11.TorusPortraits
 import Kinsey.TopologyOfSurfaces.Chapter11.Forms
 import Kinsey.TopologyOfSurfaces.Chapter11.Cohomology
 import Kinsey.TopologyOfSurfaces.Chapter11.Stokes

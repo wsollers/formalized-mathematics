@@ -129,6 +129,14 @@ private theorem side_cont : Continuous (πd ∘ side) :=
 private theorem other_cont : Continuous (πd ∘ other) :=
   (p096_l26 ℝˣ).continuous.comp ((continuous_id.prodMk continuous_const).subtype_mk _)
 
+theorem doubleOriginSheets :
+    Continuous (πd ∘ side) ∧ Continuous (πd ∘ other) ∧
+    (∀ q : Doubled, q ∈ range (πd ∘ side) ∨ q ∈ range (πd ∘ other)) ∧
+    ∀ t, πd (side t) = πd (other t) ↔ t ≠ 0 :=
+  ⟨side_cont,other_cont,charts_cover,fun t => by
+    rw [other_iff]
+    exact ⟨And.left,fun h => ⟨h,one_mul t⟩⟩⟩
+
 theorem exercise_5_3_96_nonhausdorff : ¬ T2Space Doubled := by
   intro h
   have e := Continuous.ext_on (dense_compl_singleton (0 : ℝ)) side_cont other_cont

@@ -20,12 +20,13 @@ private lemma clip_val (s : I) : clip s.val = s :=
   projIcc_of_mem _ s.property
 
 private def walk : C(ℝ,D) := by
+  have clipContinuous : Continuous clip := continuous_projIcc (h := (zero_le_one : (0 : ℝ) ≤ 1))
   let a : C(ℝ,D) := ⟨fun u => edge base base (clip (1 + u)),
-    (edge base base).continuous.comp (continuous_projIcc.comp (continuous_const.add continuous_id))⟩
+    (edge base base).continuous.comp (clipContinuous.comp (continuous_const.add continuous_id))⟩
   let b : C(ℝ,D) := ⟨fun u => right base base (turn (clip u)),
-    (right base base).continuous.comp (turn_identification.continuous.comp continuous_projIcc)⟩
+    (right base base).continuous.comp (turn_identification.continuous.comp clipContinuous)⟩
   let c : C(ℝ,D) := ⟨fun u => edge base base (clip (2 - u)),
-    (edge base base).continuous.comp (continuous_projIcc.comp (continuous_const.sub continuous_id))⟩
+    (edge base base).continuous.comp (clipContinuous.comp (continuous_const.sub continuous_id))⟩
   have leftEnd : clip 0 = 0 := clip_val 0
   have rightEnd : clip 1 = 1 := clip_val 1
   refine ⟨fun u => if u ≤ 0 then a u else if u ≤ 1 then b u else c u,

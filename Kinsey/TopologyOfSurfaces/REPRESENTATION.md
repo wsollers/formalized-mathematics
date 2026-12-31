@@ -667,9 +667,19 @@ of intermediate facts and imported Mathlib files are not separate book items.
   of the derivative of a two-dimensional chart.
   The globe uses the complex horizontal coordinate and real height from
   Chapter 1. On the product torus, complex coefficients give components
-  in the two angular directions. The calculations in 11.23 locate
-  zeros and determine local formulas, not all orbit types. The disc
-  extension preserves the actual rim vectors, not just their directions.
+  in the two angular directions. The disc extension preserves the actual
+  rim vectors, not just their directions.
+* Exercise 11.23 (p. 240, PDF 246:20–22) asks for examples, not a
+  classification. Keep the earlier sine fields as partial calculations.
+  The supplied examples use inverse sine near the two real points and
+  freeze the coefficient at $-i$ on the far semicircle. `Model.carry`
+  differentiates the actual parametrized torus curves. In a disc about
+  each zero the coefficients are exactly the circle or saddle models
+  of 11.2, or $z'=iz^2$. In the last case $1/z$ travels down a vertical
+  line. Its inverse image satisfies $x=c(x^2+y^2)$: the circles are on
+  either side of the vertical axis and tangent at the origin. For $c=0$
+  the pole separates the two axial branches. Only portions in the
+  coordinate disc represent local trajectories.
 * The area basis in three coordinates is $dx\wedge dy$, $dz\wedge dx$,
   $dy\wedge dz$ in that order. The graded product uses a sign on odd
   degrees. Differentiable coefficients suffice for the first operation

@@ -1,4 +1,4 @@
-import Laures.ABasicCourseInTopology.Chapter07.Torus
+import Laures.ABasicCourseInTopology.Chapter07.Lattice
 import Mathlib.Analysis.Calculus.FDeriv.Congr
 import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Topology.OpenPartialHomeomorph.Constructions
@@ -97,5 +97,63 @@ theorem p159_l14 (a b c d : ℤ) (h : a*d-b*c = 1 ∨ a*d-b*c = -1) :
   rw [signedArea]
   exact mul_pos (by exact_mod_cast positive) huv
 abbrev TorusOrientationByDeterminant := p159_l14
+
+namespace TorusAngles
+open Lattice
+
+-- The oriented fundamental parallelogram is the alternating pairing
+-- of the two positive circle generators. This test needs no derivative.
+def pairing (x y : Z × Z) : ℤ := x.1.toAdd * y.2.toAdd - x.2.toAdd * y.1.toAdd
+
+def signOnLoops (g : LatticeAutomorphism) := a g * d g - b g * c g
+
+lemma windingArea (g : LatticeAutomorphism) (x y : Z × Z) :
+    pairing (g x) (g y) = signOnLoops g * pairing x y := by
+  change pairing (g (pair x.1.toAdd x.2.toAdd)) (g (pair y.1.toAdd y.2.toAdd)) = _
+  rw [columns,columns]
+  simp only [pairing,pair,Multiplicative.toAdd_ofAdd,signOnLoops]
+  ring
+
+def PreservesPairing (e : Torus ≃ₜ Torus) (z : Torus) :=
+  ∀ x y, pairing (windAt e z x) (windAt e z y) = pairing x y
+
+theorem topologicalSign (e : Torus ≃ₜ Torus) (z : Torus) :
+    PreservesPairing e z ↔ 0 < signOnLoops (windAt e z) := by
+  let g := windAt e z
+  let x := pair 1 0
+  let y := pair 0 1
+  have unit : pairing x y = 1 := by simp [x,y,pair,pairing]
+  constructor
+  · intro h
+    have eq : pairing (g x) (g y) = pairing x y := h x y
+    rw [windingArea,unit,mul_one] at eq
+    change 0 < signOnLoops g
+    rw [eq]
+    decide
+  intro pos u v
+  have inverse := windingArea g.symm (g x) (g y)
+  rw [g.symm_apply_apply,g.symm_apply_apply,windingArea,unit,mul_one] at inverse
+  have isUnit : IsUnit (signOnLoops g) :=
+    ⟨⟨signOnLoops g,signOnLoops g.symm,(mul_comm _ _).trans inverse.symm,inverse.symm⟩,rfl⟩
+  have positive : 0 < signOnLoops g := pos
+  have one : signOnLoops g = 1 := (Int.isUnit_iff.mp isUnit).resolve_right (by omega)
+  exact (windingArea g u v).trans (by rw [one,one_mul])
+
+theorem agree (a b c d : ℤ) (h : a*d-b*c = 1 ∨ a*d-b*c = -1) :
+    Preserves (p159_l05 a b c d h) ↔ PreservesPairing (p159_l05 a b c d h) 1 := by
+  let e := p159_l05 a b c d h
+  have action (m n : ℤ) :
+      windAt e 1 (pair m n) = pair (a*m+b*n) (c*m+d*n) := by
+    unfold windAt
+    simp only [MulEquiv.trans_apply,show (p154_l36 1).symm (pair m n) =
+      ⟦(wind m).prod (wind n)⟧ from (p154_l36 1).symm_apply_eq.mpr (p155_l12 _ _).symm]
+    exact p159_l07 a b c d m n
+  rw [p159_l14,topologicalSign]
+  change 0 < a*d-b*c ↔ 0 < signOnLoops (windAt e 1)
+  unfold signOnLoops Lattice.a Lattice.b Lattice.c Lattice.d
+  rw [action,action]
+  simp [pair]
+
+end TorusAngles
 
 end Laures.ABasicCourseInTopology.Chapter07

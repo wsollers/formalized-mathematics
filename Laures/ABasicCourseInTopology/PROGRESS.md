@@ -48,9 +48,9 @@ close a false original statement.
 | 9.1 | 47 | 2 | 2 | 51 |
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
-| 9.4 | 26 | 3 | 10 | 39 |
+| 9.4 | 29 | 3 | 7 | 39 |
 | 9.5 | 34 | 0 | 18 | 52 |
-| Chapter09, PDF 190–212, printed 183–205 | 149 | 13 | 33 | 195 |
+| Chapter09, PDF 190–212, printed 183–205 | 152 | 13 | 30 | 195 |
 | 10.1 | 26 | 8 | 2 | 36 |
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 126 | 50 | 18 | 194 |
-| Book total | 1689 | 189 | 147 | 2025 |
+| Book total | 1692 | 189 | 144 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -162,8 +162,9 @@ The supplied [interval collapse](Chapter07/CollapseLink.lean) in §7.3
 axes. This is separate from the earlier open-cover group calculation.
 
 The [orientation calculation](Chapter07/AngleOrientation.lean) on p. 152
-(`p159_l14`) uses centered angle charts for the matrix homeomorphisms.
-It does not use the contractibility of the based kernel.
+(`p159_l14`) compares centered angle charts with the alternating pairing
+of the two winding coordinates. The latter sign test applies without
+differentiability or a contraction of the based kernel.
 
 The other 22 open items include functorial realization of arbitrary groups,
 graph and punctured-plane comparisons, geometric surface presentations
@@ -230,6 +231,13 @@ The supplied proofs on printed p. 198 (`p205_l06`, `p205_l06_tensor`,
 `p205_l06_dual`, `p205_l06_hom`, `p205_l07`) construct direct sums,
 tensor products, duals, Hom-bundles and exterior powers by gluing frames.
 
+The supplied [doubled-line example](Chapter09/DoubledLine.lean) on
+printed p. 198 (`p205_l10`, `p205_l12`, `p205_l40`) distinguishes three
+obstructions: changing sign, a degenerate pairing at one origin, and
+the impossibility of locally constant transitions. The base here is
+not Hausdorff. The compact Hausdorff assumption belongs to the later
+classification statement, not to Definition 9.4.1.
+
 The supplied construction for Figure 9.4 on printed p. 199 (`figure_9_4`)
 exchanges the endpoints of each radial segment and reflects time. This
 is a homeomorphism of the whole cube, not an inclusion of its sides
@@ -248,9 +256,9 @@ prove exactness at the fiber, total space and base (`p210_l18`,
 prefix paths also give injectivity at the pointed-set end. All eight
 records compiled in [the full build on `73e1be18`](https://github.com/wsollers/formalized-mathematics/actions/runs/52717347490).
 
-The other 32 open items besides Exercise 160 include continuity of inverse
+The other 29 open items besides Exercise 160 include continuity of inverse
 families, Klein bundle nontriviality, the frame projection and universal-cover functor,
-orientability and bundle classification, the printed inclusion in
+bundle classification, the printed inclusion in
 Remark 9.5.2, cofibrations, sphere computations, stabilization
 and the nine stable stems. The ledger distinguishes ill-typed printed
 formulas from corrections and counterexamples.
@@ -306,7 +314,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 147 open items in
+Outlook. There is no next chapter. The 144 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

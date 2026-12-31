@@ -276,8 +276,11 @@ Neither status indicates successful elaboration.
   supplied proof tests positive frames on the derivative of a local lift
   fixing zero. Local injectivity makes that lift unique near zero. For the
   displayed matrix homeomorphisms the linear lift acts on signed area by
-  the determinant. This does not assert differentiability of all torus
-  homeomorphisms.
+  the determinant. The alternating integer pairing of the two winding
+  coordinates specifies the orientation on the lattice. `topologicalSign`
+  tests its preservation for any homeomorphism at any base point.
+  `agree` compares the two tests on the matrix representatives at the
+  identity; it does not assume every homeomorphism is differentiable.
 - A surface model, a word presentation and an identification of the
   fundamental group of the model are distinct assertions. In particular,
   comparisons of abstract presentations and algebraic pushouts do not
@@ -381,6 +384,16 @@ Neither status indicates successful elaboration.
   powers” in the Cartan calculus remark as exterior powers: the entries
   are minors, including the empty determinant in degree zero. Above the
   original rank the indexing set is empty and the rank is zero.
+- For `p205_l10`, `p205_l12` and `p205_l40` (printed p. 198, PDF 205)
+  use the two open sections of the orbit space in Exercise 96. The
+  fibers are copies of the real line, with the **total** topology glued
+  from the two frames. Off the origins the second basis vector is the
+  signed coordinate times the first. Orientation means choosing a ray
+  continuously, i.e. with locally constant sign in each frame. Duality
+  uses the induced dual charts, not an arbitrary topology on the duals.
+  Flatness is tested against every possible flat atlas, not just the
+  two charts used in construction. This non-Hausdorff example makes
+  no claim against metric self-duality over paracompact Hausdorff bases.
 - A Serre lifting problem has time first and parameter `Fin d → I`,
   including `d = 0`. Bundle lifting uses finitely many moving time fronts
   subordinate to chart neighborhoods. For `p207_l12` the supplied proof

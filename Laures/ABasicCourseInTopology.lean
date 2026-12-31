@@ -181,6 +181,7 @@ import Laures.ABasicCourseInTopology.Chapter09.Monodromy
 import Laures.ABasicCourseInTopology.Chapter09.Lens
 import Laures.ABasicCourseInTopology.Chapter09.VectorBundles
 import Laures.ABasicCourseInTopology.Chapter09.BundleOperations
+import Laures.ABasicCourseInTopology.Chapter09.DoubledLine
 import Laures.ABasicCourseInTopology.Chapter09.SphereTangents
 import Laures.ABasicCourseInTopology.Chapter09.LinearExamples
 import Laures.ABasicCourseInTopology.Chapter09.ProjectiveTangents

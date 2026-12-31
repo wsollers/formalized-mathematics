@@ -18,9 +18,9 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 25 | 133 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 200 | 4 | 51 | 255 | 18/25 drafted, 1 repaired, 6 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1581 | 61 | 290 | 1932 | 176/218 as printed, 5 repaired, 20 partial, 17 outstanding |
+| Book | 7–261 | 1583 | 61 | 288 | 1932 | 177/218 as printed, 5 repaired, 19 partial, 17 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -246,12 +246,17 @@ run; no compilation or tests were performed. All scripts are unverified
 drafts.**
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 71 have drafts and 13 are open (368 of 443 drafted
+`exercise`, 73 have drafts and 11 are open (370 of 443 drafted
 cumulatively). The two C² repairs to 11.25 are separate correction
-records. Exercises 11.9, 11.12, 11.15, 11.17, 11.21, 11.22 and 11.23
+records. Exercises 11.9, 11.12, 11.15, 11.17, 11.21 and 11.22
 have partial results. The sketch exercises use formulas, directed
 trajectories and contour data rather than drawings. The six readings in
 11.13 apply the supplied sector rule, not a proof of that rule.
+
+The supplied [torus portraits](Chapter11/TorusPortraits.lean) for
+Exercise 11.23 on p. 240 (`exercise_11_23_1`, `exercise_11_23_2`) use
+modified coefficients with exact angular models. The earlier zero sets
+and first integral alone do not determine those portraits.
 
 The drafts distinguish continuous fields from locally unique smooth
 flows, planar turns from degree in a homology coordinate, and smooth
@@ -281,20 +286,20 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 290 matching open issues and 84 exclusions
+1,932 distinct item IDs, 288 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.
 
-Of 468 records of kind `exercise`, 393 have drafts and 75 are open.
-At heading level, 176 are fully drafted as stated. Five more have
-separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 20 are partial and
+Of 468 records of kind `exercise`, 395 have drafts and 73 are open.
+At heading level, 177 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 19 are partial and
 17 remain outstanding. The partial count includes the supporting
 claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (126 open items): triangulation,
+The largest gaps are in Chapters 4–5 (122 open items): triangulation,
 surface classification, geometric Euler invariance and map coloring.
 Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, ambient

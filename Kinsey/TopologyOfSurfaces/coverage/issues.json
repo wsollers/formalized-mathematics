@@ -278,8 +278,6 @@
     {"id":"exercise_11_21","pdf":[246,246],"lines":[3,4],"issue":"Missing the smooth nonseparating cuts, extensions and preservation of local indices needed for the recurrence."},
     {"id":"exercise_11_22","pdf":[246,246],"lines":[5,7],"issue":"A topological replacement does not by itself transport the tangent field. Smooth identification, surgery and both starting cases remain."},
     {"id":"figure_11_26","pdf":[246,246],"lines":[9,13],"issue":"The local portrait data have not been extended across all incident faces with no additional singularities."},
-    {"id":"exercise_11_23_1","pdf":[246,246],"lines":[20,21],"issue":"The first integral and zero locations do not prove the closed orbits at the center or the four sectors at the saddle."},
-    {"id":"exercise_11_23_2","pdf":[246,246],"lines":[20,22],"issue":"The quadratic expression in nonlinear coordinates and isolated zeros do not yet give the required local phase equivalences."},
     {"id":"p248_l20","pdf":[248,248],"lines":[20,22],"issue":"Exchanging the slots of an alternating form changes sign, whereas reordering ordinary iterated integrals alone does not. No general oriented change-of-variables proof is supplied.","counterexample":"p248_l20_counterexample"},
     {"id":"theorem_11_23_1","pdf":[248,248],"lines":[29,30],"issue":"A first derivative need not itself be differentiable. The displayed operator is not closed on this class; a C² input suffices for the second operation.","correction":"theorem_11_23_1_corrected","counterexample":"theorem_11_23_1_obstruction"},
     {"id":"exercise_11_25_1_sq","pdf":[249,249],"lines":[2,3],"issue":"The first partial need not be differentiable; the corrected case uses C².","correction":"exercise_11_25_1_sq_corrected"},
