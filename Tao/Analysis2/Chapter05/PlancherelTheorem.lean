@@ -13,26 +13,6 @@ open Filter Topology
 
 variable {f : ℝ → ℂ} {ε : ℝ}
 
-theorem p122_l47_counterexample :
-    ContinuousPeriodic (0:ℝ → ℂ) ∧
-    (∀ N, coefficientEnergy N 0 < (PeriodicNorm 0 - 1)^2) ∧
-    limsup (fun N => coefficientEnergy N 0) atTop < (PeriodicNorm 0 - 1)^2 := by
-  have hz : ContinuousPeriodic (0:ℝ → ℂ) := p109_l18 0
-  have he (n : ℤ) : FourierTransform 0 n = 0 := by
-    rw [FourierTransform,periodicInnerBridge hz.2 (p113_l29 n).2]
-    simp
-  have ht (N : ℕ) : coefficientEnergy N 0 = 0 := by simp [coefficientEnergy,he]
-  have hl : limsup (fun N => coefficientEnergy N 0) atTop = 0 :=
-    (show Tendsto (fun N => coefficientEnergy N 0) atTop (𝓝 0) by
-      simp_rw [ht]; exact tendsto_const_nhds).limsup_eq
-  refine ⟨hz,fun N => ?_,?_⟩
-  · rw [ht,(extendedNormDefinite hz).mpr rfl]
-    norm_num
-  · rw [hl,(extendedNormDefinite hz).mpr rfl]
-    norm_num
-
-abbrev SquaredLowerBoundFailsAtZero := p122_l47_counterexample
-
 theorem p122_l47_corrected (hf : ContinuousPeriodic f) (hε : 0 < ε) :
     ∀ᶠ N in atTop, (max 0 (PeriodicNorm f - ε))^2 ≤ coefficientEnergy N f ∧
       coefficientEnergy N f ≤ (PeriodicNorm f + ε)^2 := by

@@ -967,6 +967,9 @@ On PDF 122, `p122_l20` applies the triangle inequality in both
 orders to obtain the two bounds for the norm of the partial sum.
 In `p122_l31` that norm is the square root of the sum of the squared
 coefficient norms over the symmetric frequency band.
+The zero function in `p122_l47_counterexample` now refutes both
+printed lower estimates for every positive tolerance. The literal
+claim `p122_l47` remains open as a source error.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

@@ -2456,9 +2456,11 @@ to a polynomial with arbitrary coefficients. Nonnegativity of
 the norm permits taking square roots. Specializing to the
 coefficients of f gives the displayed identity for every N.
 The lower inequality needs a sign check before
-squaring. The zero function and tolerance one disprove the printed
-lower bounds on PDF 122 for both finite sums and their limit
-superior. Truncation at zero repairs them. Monotonicity and
+squaring. At the zero function the norm vanishes by Lemma 5.2.7(a).
+Cauchy–Schwarz therefore makes every Fourier coefficient zero,
+so the finite energies and their limit superior are all zero.
+For any ε > 0 the printed lower bound on PDF 122 is then ε²,
+strictly positive. In particular ε = 1 would require 1 ≤ 0. Truncation at zero repairs them. Monotonicity and
 boundedness give convergence to the limit superior, and the
 corrected bounds squeeze it to the square of the norm. Absolute
 summability follows by nonnegativity and exhaustion by the finite

@@ -56,6 +56,38 @@ theorem p122_l31 (f : ContinuousPeriodicFunction) (N : ℕ) :
 
 abbrev PartialFourierNorm := p122_l31
 
+def zeroPeriodicFunction : ContinuousPeriodicFunction := ⟨0, p109_l18 0⟩
+
+/-- PDF 122, lines 47–58. At zero the unsquared lower bound is
+negative. Squaring it gives a strictly positive number for every
+positive tolerance, while all finite energies and their limsup vanish. -/
+theorem p122_l47_counterexample {ε : ℝ} (positive : 0 < ε) :
+    zeroPeriodicFunction.val = 0 ∧
+    (∀ N, continuousCoefficientEnergy N zeroPeriodicFunction <
+      (ContinuousPeriodicNorm zeroPeriodicFunction - ε) ^ 2) ∧
+    limsup (fun N => continuousCoefficientEnergy N zeroPeriodicFunction) atTop <
+      (ContinuousPeriodicNorm zeroPeriodicFunction - ε) ^ 2 := by
+  have zeroNorm : ContinuousPeriodicNorm zeroPeriodicFunction = 0 :=
+    (lemma_5_2_7_a zeroPeriodicFunction.property).mpr rfl
+  have coefficients (n : ℤ) : ContinuousFourierTransform zeroPeriodicFunction n = 0 := by
+    have bound : ‖ContinuousFourierTransform zeroPeriodicFunction n‖ ≤
+        ContinuousPeriodicNorm zeroPeriodicFunction * ContinuousPeriodicNorm (characterFunction n) :=
+      lemma_5_2_7_b zeroPeriodicFunction.property (p113_l29 n)
+    rw [zeroNorm, zero_mul] at bound
+    exact norm_eq_zero.mp (le_antisymm bound (norm_nonneg _))
+  have energy (N : ℕ) : continuousCoefficientEnergy N zeroPeriodicFunction = 0 := by
+    simp [continuousCoefficientEnergy, coefficients]
+  have limit : Tendsto (fun N => continuousCoefficientEnergy N zeroPeriodicFunction) atTop
+      (𝓝 0) := by
+    simp_rw [energy]
+    exact tendsto_const_nhds
+  have strict : 0 < (ContinuousPeriodicNorm zeroPeriodicFunction - ε) ^ 2 := by
+    rw [zeroNorm, zero_sub, neg_sq]
+    exact sq_pos_of_pos positive
+  exact ⟨rfl, fun N => (energy N).trans_lt strict, limit.limsup_eq.trans_lt strict⟩
+
+abbrev SquaredLowerBoundFailsAtZero := @p122_l47_counterexample
+
 end
 
 end Tao.Analysis2.Chapter05
