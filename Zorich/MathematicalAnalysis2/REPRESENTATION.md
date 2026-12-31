@@ -4329,3 +4329,11 @@ The first formula is the single coefficient of (10.105)
 obtained from the operator formula at 1. The second evaluates
 (10.106) at h₁ = h₂ = 1. Linearity brings out the factor f′(x)
 from the vertical direction (0,f′(x)).
+
+PDF 121:64–69. In the supplied proof g denotes the
+second branch and W its own parameter neighborhood.
+The graph conclusion of the theorem is used on U × V.
+Continuity of g within W at x₀ suffices because W is
+a neighborhood of x₀. On U ∩ W ∩ g⁻¹(V), the zero
+equation forces g(x) = f(x). No global range constraint
+on g is necessary.
