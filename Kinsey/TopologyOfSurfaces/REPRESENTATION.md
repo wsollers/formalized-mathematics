@@ -429,6 +429,11 @@ of intermediate facts and imported Mathlib files are not separate book items.
   requires a connected body and preconnected subsets joining the lips
   in the collars. It does not construct a genus-two atlas.
   The Euler lift uses a chart containing each **closed** base cell.
+  For the refinement assumed on p. 167 (PDF 173:13–16), `SmallCells`
+  uses the later open-star bound on the given compact `Frame`. In the
+  next subdivision, all members of a flag contain its least member.
+  Each subflag therefore lies in the old open star of a common vertex.
+  Openness of the new stars keeps every limit supported on the flag.
   A connected lifted cell touching a face determines its sheet on that
   chart, giving the frontier relation. This yields `CellEuler` for that
   pair of decompositions, not a classification by Euler characteristic.
@@ -470,6 +475,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
   gives the subdivision map and inverse on homology. `definition_8_12`
   uses that particular transport. Depth comparisons lift both choices to
   the larger depth. Composition first matches the middle triangulation.
+* On pp. 179–180 (PDF 185:18–186:3), `Staircase.triangulation` uses time
+  first, with `true` for the top. Cut the ordered weight intervals at
+  time $t$: the lengths before the cut are the top weights, and the rest
+  are the bottom weights. Their sums recover time and base coordinates.
+  This realizes exactly the faces on one base simplex with every top
+  index at most every bottom index. Equal indices allow a split pivot.
 * `Action` is the linear part of a chain function. `ChainHomotopic` is its
   algebraic cylinder condition; `ChainFunctionHomotopy` includes continuous
   maps and their endpoint restrictions as well. The product orientation
@@ -492,9 +503,13 @@ of intermediate facts and imported Mathlib files are not separate book items.
   integral module over itself. For finite realizations, `Slices` uses the
   actual `induced` maps of Chapter 8: a single star selection works on
   a neighborhood of each time, and uniqueness across depths makes the
-  action locally constant. This is not a proof that subdivision commutes
-  with restriction to the ends of the staircase cylinder. Neither argument
-  silently identifies singular homology with Chapter 6 cellular quotients.
+  action locally constant. The product argument on p. 186 (PDF 192:9–25)
+  uses `FullFace` to preserve both the coordinates and the exact support
+  of each end under subdivision. `EndChains` cones over each ordered
+  prism and compares the two orders of inclusion and vertex projection
+  by contiguity. The subdivision inverse then transports this homotopy
+  to the next depth. Neither argument identifies singular homology
+  with Chapter 6 cellular quotients.
 * The tree uses one coordinate per arm or twig. The symmetric square
   has midline coordinate zero; in the Chapter 3 cylinder parameter the
   same level is $1/2$. The twisted band contracts in its rotating fiber

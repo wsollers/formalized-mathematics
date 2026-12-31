@@ -142,7 +142,9 @@ private theorem denseEvaluations {I : Type*} (basis : Module.Basis I ℝ (Contin
     intro g h equal
     exact Subtype.ext (ContinuousLinearMap.ext fun x => DFunLike.congr_fun equal x)
   let prescription : S →ₗ[ℝ] ℝ := (basis.constr ℝ u).domRestrict S
-  obtain ⟨x,agrees⟩ := (LinearMap.flip_surjective_iff₁ (B := pairing)).mpr faithful prescription
+  have onto : Function.Surjective pairing.flip :=
+    (LinearMap.flip_surjective_iff₁ (K := ℝ) (V₁ := ↥S) (V₂ := E) (B := pairing)).mpr faithful
+  obtain ⟨x,agrees⟩ := onto prescription
   refine ⟨_,inside (fun i => basis i x) ?_,mem_range_self x⟩
   intro i hi
   let g : S := ⟨basis i,Submodule.subset_span (mem_image_of_mem basis hi)⟩

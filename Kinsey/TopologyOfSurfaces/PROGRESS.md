@@ -14,13 +14,13 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter04, §§4.1–4.5 | 61–95 | 152 | 0 | 65 | 217 | 9/21 fully drafted, 3 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 134 | 1 | 55 | 190 | 10/20 fully drafted, 3 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 144 | 4 | 24 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
-| Chapter07, §§7.1–7.4 | 150–175 | 151 | 4 | 19 | 174 | 12/15 fully drafted, 3 partial |
-| Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
+| Chapter07, §§7.1–7.4 | 150–175 | 152 | 4 | 18 | 174 | 12/15 fully drafted, 3 partial |
+| Chapter08, §§8.1–8.2 | 176–189 | 102 | 1 | 17 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
+| Chapter09, §§9.1–9.2 | 190–204 | 103 | 13 | 16 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 25 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 200 | 4 | 51 | 255 | 18/25 drafted, 1 repaired, 6 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1586 | 61 | 285 | 1932 | 177/218 as printed, 5 repaired, 19 partial, 17 outstanding |
+| Book | 7–261 | 1590 | 61 | 281 | 1932 | 177/218 as printed, 5 repaired, 19 partial, 17 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -180,8 +180,11 @@ in a connected-image argument, the distinction between vertex data and
 pointwise values, and the difference between one vertex and one cycle.
 The covering arguments include fiber constancy, manifold charts, explicit
 projections and a lifted finite complex when its closed base cells fit in
-evenly covered patches. General subdivision, Euler invariance, orientation
-covers and the identification of the glued surface by genus are not
+evenly covered patches. The supplied [refinement proof](Chapter07/SmallCells.lean)
+for Theorem 7.19 (`p173_l13`, p. 167) uses the later shrinking-star theorem
+and one more subdivision to fit closed simplices in basic neighborhoods.
+General cellular subdivision, Euler invariance, orientation covers and
+the identification of the glued surface by genus are not
 inferred from these constructions. The supplied proof that sphere loops
 contract (`p172_l22_homotopy`, p. 166) uses the Chapter 9 chart argument,
 not vanishing first homology.
@@ -201,8 +204,10 @@ subdividing the source, and compares induced maps across arbitrary depths.
 It includes homotopy invariance on cycles, composition and the induced
 isomorphism for a homeomorphism. The algebraic elementary moves do not
 establish the unrestricted cellular statements of 8.2–8.5. Geometric
-subdivision and common-refinement issues, the historical claims in 8.6
-and the geometric staircase triangulation remain open. The ledger also
+subdivision and common-refinement issues and the historical claims in 8.6
+remain open. The supplied [staircase construction](Chapter08/Staircase.lean)
+(`p185_l18`, pp. 179–180) realizes the cylinder by cutting the ordered
+weights at the specified height. The ledger also
 distinguishes the printed degree shift, orientation and noncycle claims
 from their qualified versions. **Lean was not run; all proofs are
 unverified drafts.**
@@ -218,9 +223,11 @@ Cumulatively 281 of 343 exercise records have drafts as stated.
 
 The drafts cover homotopy invariance in both the finite simplicial and
 singular models, retractions, based loop arithmetic, a noncommuting example
-and the triviality of the three-sphere group. The product triangulation
-argument is incomplete; the simplicial proof uses overlapping time slices
-instead. Connectedness alone is insufficient for 9.15 and 9.17. The
+and the triviality of the three-sphere group. Alongside the overlapping
+time slices, the supplied [end restriction](Chapter09/Ends.lean) and
+[chain argument](Chapter09/EndChains.lean) for Theorem 9.2 (`p192_l11`,
+`p192_l24`, p. 186) use the actual product approximation at any depth.
+Connectedness alone is insufficient for 9.15 and 9.17. The
 path-connected version of 9.15 is drafted, but the degree-one Hurewicz
 comparison, the classification consequences and sphere recognition results
 remain open. **No compilation or Lean execution; all scripts are unverified
@@ -294,7 +301,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 285 matching open issues and 84 exclusions
+1,932 distinct item IDs, 281 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.

@@ -146,7 +146,9 @@ lemma velocity (z : ℂ) (t : ℝ) (h : line z t ≠ 0) :
     HasDerivAt (fun s => ((arcFlow z s).re,(arcFlow z s).im))
       (dipole ((arcFlow z t).re,(arcFlow z t).im)) t := by
   have dl : HasDerivAt (line z) (-I) t := by
-    simpa [line] using ((hasDerivAt_id' t).ofReal_comp.mul_const I).const_sub z⁻¹
+    have derivative := ((hasDerivAt_id' t).ofReal_comp.mul_const I).const_sub z⁻¹
+    simp at derivative
+    exact derivative
   have dv : HasDerivAt (arcFlow z) (I * (arcFlow z t)^2) t := by
     apply (dl.inv h).congr_deriv
     simp [arcFlow,div_eq_mul_inv]

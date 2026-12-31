@@ -86,6 +86,7 @@ lemma bundle : RealizesFrames V region frame := by
   have coord := exercise_5_3_96_local.1.continuous
   cases i <;> cases j
   · simp [Basis.repr_self]
+    exact continuous_const
   · refine (coord.comp continuous_subtype_val).congr fun b => ?_
     rw [crossing _ (overlap _ b.property)]
     exact (Basis.singleton_repr _ _ _ _).symm
@@ -95,9 +96,10 @@ lemma bundle : RealizesFrames V region frame := by
     apply mul_right_cancel₀ (nz b)
     rw [inv_mul_cancel₀ (nz b)]
     have e := expand (frame true b.val) (frame false b.val 0)
-    rw [crossing _ (nz b),first] at e
-    exact e.symm
+    rw [crossing _ (nz b)] at e
+    exact (first b.val 0).symm.trans e.symm
   · simp [Basis.repr_self]
+    exact continuous_const
 
 section
 variable [TopologicalSpace Total]
@@ -167,13 +169,15 @@ lemma noDual [TopologicalSpace DualTotal]
     have nz : t ≠ 0 := ht
     have secondAt : frame true (sheet false t) 0 = t := by
       rw [crossing _ (by rw [parameter]; exact nz),parameter]
-    dsimp only [value]
-    rw [← common.mpr nz,secondAt,first]
+    change value true t = t^2 * value false t
+    unfold value
+    rw [← common.mpr nz,secondAt]
     have bilinear (b : Doubled) (x : ℝ) : e b x x = x^2 * e b 1 1 := by
       calc
         e b x x = e b (x • (1 : ℝ)) (x • (1 : ℝ)) := by simp
         _ = _ := by rw [map_smul,LinearMap.smul_apply,map_smul]; simp [pow_two,mul_assoc]
-    exact bilinear _ _
+    exact (bilinear (sheet false t) t).trans
+      (congrArg (fun u : ℝ => t^2 * e (sheet false t) u u) (first (sheet false t) 0).symm)
   have vanish : e (sheet true 0) 1 1 = 0 := by
     have atZero := congrFun eq 0
     simpa [value,second,parameter,scale] using atZero

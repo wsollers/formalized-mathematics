@@ -89,6 +89,7 @@ theorem p159_l14 (a b c d : ℤ) (h : a*d-b*c = 1 ∨ a*d-b*c = -1) :
     dsimp only [A] at sign
     rw [signedArea] at sign
     norm_num [area] at sign
+    apply sub_pos.mpr
     exact_mod_cast sign
   intro positive z
   refine ⟨A,A,map_zero A,Eventually.of_forall (formula z),A.hasFDerivAt,?_⟩
@@ -111,7 +112,8 @@ lemma windingArea (g : LatticeAutomorphism) (x y : Z × Z) :
     pairing (g x) (g y) = signOnLoops g * pairing x y := by
   change pairing (g (pair x.1.toAdd x.2.toAdd)) (g (pair y.1.toAdd y.2.toAdd)) = _
   rw [columns,columns]
-  simp only [pairing,pair,Multiplicative.toAdd_ofAdd,signOnLoops]
+  have unwrap (n : ℤ) : (Multiplicative.ofAdd n).toAdd = n := rfl
+  simp only [pairing,pair,unwrap,signOnLoops]
   ring
 
 def PreservesPairing (e : Torus ≃ₜ Torus) (z : Torus) :=

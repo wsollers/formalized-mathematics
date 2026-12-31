@@ -136,6 +136,7 @@ import Kinsey.TopologyOfSurfaces.Chapter07.SphereLoops
 import Kinsey.TopologyOfSurfaces.Chapter07.Seams
 import Kinsey.TopologyOfSurfaces.Chapter07.Euler
 import Kinsey.TopologyOfSurfaces.Chapter07.LiftedComplex
+import Kinsey.TopologyOfSurfaces.Chapter07.SmallCells
 import Kinsey.TopologyOfSurfaces.Chapter08.Triangle
 import Kinsey.TopologyOfSurfaces.Chapter08.Moves
 import Kinsey.TopologyOfSurfaces.Chapter08.Stars
@@ -154,9 +155,12 @@ import Kinsey.TopologyOfSurfaces.Chapter08.Functor
 import Kinsey.TopologyOfSurfaces.Chapter08.Comparison
 import Kinsey.TopologyOfSurfaces.Chapter08.Geometry
 import Kinsey.TopologyOfSurfaces.Chapter08.Prisms
+import Kinsey.TopologyOfSurfaces.Chapter08.Staircase
 import Kinsey.TopologyOfSurfaces.Chapter09.Homotopies
 import Kinsey.TopologyOfSurfaces.Chapter09.Invariance
 import Kinsey.TopologyOfSurfaces.Chapter09.Slices
+import Kinsey.TopologyOfSurfaces.Chapter09.Ends
+import Kinsey.TopologyOfSurfaces.Chapter09.EndChains
 import Kinsey.TopologyOfSurfaces.Chapter09.Examples
 import Kinsey.TopologyOfSurfaces.Chapter09.Sphere
 import Kinsey.TopologyOfSurfaces.Chapter09.Glyphs

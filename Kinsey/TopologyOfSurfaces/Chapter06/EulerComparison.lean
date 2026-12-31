@@ -26,7 +26,8 @@ theorem p097_l16 :
   apply Finset.sum_congr rfl
   intro k hk
   obtain ⟨e⟩ := iso k (Nat.le_of_lt_succ (Finset.mem_range.mp hk))
-  rw [p148_l30 (D k) (D (k+1)) (B k) (B (k+1)) e]
+  exact congrArg (fun r : ℕ => (-1 : ℤ)^k * (r : ℤ))
+    (p148_l30 (D k) (D (k+1)) (B k) (B (k+1)) e)
 abbrev HomologyRefinesEulerCharacteristic := p097_l16
 
 end Kinsey.TopologyOfSurfaces.Chapter06
