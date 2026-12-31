@@ -1,4 +1,7 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
+import Mathlib.Order.OrderIsoNat
+import Mathlib.Topology.Order.MonotoneConvergence
+import Mathlib.Topology.Sequences
 
 noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
@@ -53,5 +56,103 @@ theorem definition_A_4_7 {K : Set X} :
     obtain ⟨i, chosen, outside⟩ := Set.mem_iUnion₂.mp (covers member)
     exact outside ((ClosureProperties i.val).2.1 (Set.mem_iInter₂.mp shared i chosen))
 abbrev FiniteSubcoverCriterion := @definition_A_4_7 -- 251:4-13
+
+/-- A countable open cover with no finite subcover. -/
+def NoFiniteSubcover (K : Set X) (U : ℕ → Set X) : Prop :=
+  AmbientOpenCover K U ∧ ∀ t : Finset ℕ, ¬ K ⊆ ⋃ i ∈ t, U i
+
+/-- Each finite subfamily is contained in a single member
+of the growing family. A point missed by that member suffices. -/
+private theorem growingCover {K : Set ℝ} {U : ℕ → Set ℝ}
+    (openSets : ∀ n, IsOpen (U n)) (growing : Monotone U)
+    (covers : ∀ x ∈ K, ∃ n, x ∈ U n) (misses : ∀ n, ∃ x ∈ K, x ∉ U n) :
+    NoFiniteSubcover K U ∧ ¬ IsCompact K := by
+  have cover : AmbientOpenCover K U :=
+    ⟨openSets, fun x member => Set.mem_iUnion.mpr (covers x member)⟩
+  have fails (t : Finset ℕ) : ¬ K ⊆ ⋃ i ∈ t, U i := by
+    intro finite
+    obtain ⟨x, member, outside⟩ := misses (t.sup id)
+    obtain ⟨i, chosen, inside⟩ := Set.mem_iUnion₂.mp (finite member)
+    exact outside (growing (Finset.le_sup (f := id) chosen) inside)
+  refine ⟨⟨cover, fails⟩, ?_⟩
+  intro compact
+  obtain ⟨t, finite⟩ := FiniteSubcoverCriterion.mp compact U cover
+  exact fails t finite
+
+/-- Lebl starts the interval cover at denominator 3. -/
+def innerIntervals (n : ℕ) : Set ℝ :=
+  Set.Ioo (1 / ((n : ℝ) + 3)) (1 - 1 / ((n : ℝ) + 3))
+
+/-- The forward reference on p. 251 to Example A.4.12.
+Real Bolzano–Weierstrass follows here by choosing a monotone
+subsequence. Both weak bounds persist at its limit. -/
+private theorem closedSegmentCompact (a b : ℝ) : IsCompact (Set.Icc a b) := by
+  apply IsSeqCompact.isCompact
+  intro u member
+  obtain ⟨indices, order⟩ := exists_increasing_or_nonincreasing_subseq (· < ·) u
+  have lower (n : ℕ) : a ≤ (u ∘ indices) n := (member _).1
+  have upper (n : ℕ) : (u ∘ indices) n ≤ b := (member _).2
+  have limit : ∃ p, SequenceLimit (u ∘ indices) p := by
+    rcases order with increasing | decreasing
+    · have strict : StrictMono (u ∘ indices) := fun _ _ earlier => increasing _ _ earlier
+      exact ⟨_, tendsto_atTop_ciSup strict.monotone
+        ⟨b, by rintro _ ⟨n, rfl⟩; exact upper n⟩⟩
+    · have falling : Antitone (u ∘ indices) := by
+        intro i j earlier
+        rcases earlier.eq_or_lt with rfl | before
+        · exact le_rfl
+        · exact le_of_not_gt (decreasing _ _ before)
+      exact ⟨_, tendsto_atTop_ciInf falling
+        ⟨a, by rintro _ ⟨n, rfl⟩; exact lower n⟩⟩
+  obtain ⟨p, converges⟩ := limit
+  exact ⟨p, ⟨ge_of_tendsto converges (Filter.Eventually.of_forall lower),
+    le_of_tendsto converges (Filter.Eventually.of_forall upper)⟩,
+    indices, indices.strictMono, converges⟩
+
+/-- Example A.4.8. The increasing covers exhaust the line
+and the open interval respectively. One member covers {0}. -/
+theorem example_A_4_8 :
+    NoFiniteSubcover (Set.univ : Set ℝ) (fun n => Set.Ioo (-(n+1 : ℝ)) (n+1)) ∧
+    NoFiniteSubcover (Set.Ioo (0 : ℝ) 1) innerIntervals ∧
+    ¬ IsCompact (Set.univ : Set ℝ) ∧ ¬ IsCompact (Set.Ioo (0 : ℝ) 1) ∧
+    IsCompact ({0} : Set ℝ) ∧ ∀ a b : ℝ, IsCompact (Set.Icc a b) := by
+  have line : NoFiniteSubcover (Set.univ : Set ℝ)
+      (fun n => Set.Ioo (-(n+1 : ℝ)) (n+1)) ∧ ¬ IsCompact (Set.univ : Set ℝ) := by
+    apply growingCover (fun _ => isOpen_Ioo)
+    · intro i j earlier
+      have bound := add_le_add_left (Nat.cast_le (α := ℝ) |>.mpr earlier) 1
+      exact Set.Ioo_subset_Ioo (neg_le_neg bound) bound
+    · intro x _
+      obtain ⟨n, large⟩ := exists_nat_gt |x|
+      exact ⟨n, abs_lt.mp (large.trans (lt_add_one _))⟩
+    · intro n
+      exact ⟨(n : ℝ) + 1, Set.mem_univ _, fun inside => (lt_irrefl _) inside.2⟩
+  have interval : NoFiniteSubcover (Set.Ioo (0 : ℝ) 1) innerIntervals ∧
+      ¬ IsCompact (Set.Ioo (0 : ℝ) 1) := by
+    apply growingCover (fun _ => isOpen_Ioo)
+    · intro i j earlier
+      have bound := one_div_le_one_div_of_le (show 0 < (i : ℝ) + 3 by positivity)
+        (add_le_add_left (Nat.cast_le.mpr earlier) 3)
+      exact Set.Ioo_subset_Ioo bound (sub_le_sub_left bound _)
+    · rintro x ⟨positive, below⟩
+      obtain ⟨n, small⟩ := exists_nat_one_div_lt (lt_min positive (sub_pos.mpr below))
+      have smaller := one_div_le_one_div_of_le (show 0 < (n : ℝ) + 1 by positivity)
+        (show (n : ℝ) + 1 ≤ n + 3 by linarith)
+      obtain ⟨left, right⟩ := lt_min_iff.mp (smaller.trans_lt small)
+      exact ⟨n, left, lt_sub_comm.mp right⟩
+    · intro n
+      have positive : 0 < (n : ℝ) + 3 := by positivity
+      have below : 1 / ((n : ℝ) + 3) < 1 := by
+        rw [div_lt_iff₀ positive, one_mul]
+        linarith [Nat.cast_nonneg (α := ℝ) n]
+      exact ⟨_, ⟨one_div_pos.mpr positive, below⟩, fun inside => (lt_irrefl _) inside.1⟩
+  refine ⟨line.1, interval.1, line.2, interval.2, ?_, closedSegmentCompact⟩
+  apply FiniteSubcoverCriterion.mpr
+  intro ι U cover
+  obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (cover.2 (Set.mem_singleton (0 : ℝ)))
+  refine ⟨{i}, ?_⟩
+  rintro x (rfl : x = 0)
+  exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_singleton_self _, inside⟩
+abbrev CoverExamplesOnLine := @example_A_4_8 -- 251:14-24
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
