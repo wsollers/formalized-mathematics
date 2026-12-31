@@ -2475,7 +2475,12 @@ negative frequency in the integrand. The projection minimizes
 the squared error by the same inner product calculation as in
 the continuous case. The ramps of
 Exercise 5.2.5 and their trigonometric approximations make this
-minimum tend to zero. Finite Plancherel then gives the full identity.
+minimum tend to zero. Subtracting the squared error from the
+energy of one half gives the projection energy. By finite Plancherel
+this is the sum of squared coefficient norms in a symmetric band.
+Every finite set of integers eventually lies in such a band, so
+nonnegativity bounds all finite subsums by one half. The sum over
+the integers thus exists and agrees with the symmetric limit.
 
 ## §6.1 Linear transformations
 

@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter05.FourierTheorem
-import Mathlib.Topology.Algebra.InfiniteSum.Real
+import Tao.Analysis2.Chapter05.SymmetricFrequencySums
 
 /-! Theorem 5.5.3 (PDF 121). Apply the argument of the M-test
 to symmetric bands. The positive and negative frequencies in the
@@ -14,30 +14,6 @@ noncomputable section
 open Filter Topology Chapter01 Chapter03 Chapter04
 
 variable {f : ℝ → ℂ}
-
-theorem frequencyBandsExhaust : Tendsto frequencyBand atTop atTop := by
-  apply tendsto_atTop.mpr
-  intro s
-  induction s using Finset.induction_on with
-  | empty => exact .of_forall fun _ => Finset.empty_subset _
-  | @insert n s _ ih =>
-    filter_upwards [ih,eventually_ge_atTop n.natAbs] with M h hm
-    exact Finset.insert_subset (inFrequencyBand.mpr (by omega)) h
-
-theorem symmetricHasSum {E : Type*} [AddCommMonoid E] [TopologicalSpace E]
-    {a : ℤ → E} {L : E} (h : HasSum a L) :
-    Tendsto (fun N => ∑ n ∈ frequencyBand N, a n) atTop (𝓝 L) :=
-  h.comp frequencyBandsExhaust
-
-theorem symmetricNonnegative {a : ℤ → ℝ} {L : ℝ} (ha : ∀ n, 0 ≤ a n)
-    (h : Tendsto (fun N => ∑ n ∈ frequencyBand N, a n) atTop (𝓝 L)) : HasSum a L := by
-  have hb : Summable a := by
-    apply summable_of_sum_le (c := L) ha
-    intro s
-    apply ge_of_tendsto h
-    filter_upwards [(tendsto_atTop.mp frequencyBandsExhaust s)] with n hn
-    exact Finset.sum_le_sum_of_subset_of_nonneg hn fun i _ _ => ha i
-  exact (tendsto_nhds_unique (symmetricHasSum hb.hasSum) h) ▸ hb.hasSum
 
 def absoluteBandSum (f : ℝ → ℂ) (N : ℕ) :=
   ∑ n ∈ frequencyBand N, ‖FourierTransform f n‖

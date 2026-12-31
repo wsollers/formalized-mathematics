@@ -949,6 +949,9 @@ For the aside on PDF 115, `p115_l44_inversion` now constructs
 the coefficients by the component Darboux integrals over [0,1].
 A direct projection argument gives inversion for the discontinuous
 square wave in the sense of vanishing integrated squared error.
+The companion result `p115_l44_plancherel` obtains the exact energy
+of one half from finite Plancherel and the same error limit.
+Both square-wave results now depend solely on this volume and Mathlib.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
