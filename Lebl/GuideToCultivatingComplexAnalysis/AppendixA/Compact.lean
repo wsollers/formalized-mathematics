@@ -7,9 +7,6 @@ namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric Filter
 variable {X : Type*} [MetricSpace X] {K : Set X}
 
-abbrev definition_A_4_3 := @definition_7_4_3
-abbrev CompletenessBySequences := @definition_A_4_3 -- 250:13-14
-
 theorem p250_l24 {n : ℕ} {u : ℕ → E n} (h : CauchySeq u) (k : Fin n) :
     CauchySeq (fun j => u j k) := by
   refine Metric.cauchySeq_iff.mpr fun ε p => ?_

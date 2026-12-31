@@ -50,4 +50,50 @@ theorem proposition_A_4_2 {u : ℕ → X} {p : X} (converges : SequenceLimit u p
     _ = ε := add_halves ε
 abbrev ConvergenceGivesCauchy := @proposition_A_4_2 -- 250:9-12
 
+/-- Definition A.4.3. A supplied verification of the link
+between Lebl's sequential definition and Lean's filter definition.
+Choose a term in the first n+1 small sets of a Cauchy filter.
+Later terms remain in each of those sets. -/
+theorem definition_A_4_3 :
+    CompleteSpace X ↔ ∀ u : ℕ → X, CauchySeq u → ∃ p, SequenceLimit u p := by
+  constructor
+  · intro complete u cauchy
+    exact complete.complete cauchy
+  · intro sequences
+    constructor
+    intro F cauchy
+    obtain ⟨proper, smallSets⟩ := Metric.cauchy_iff.mp cauchy
+    choose S belongs close using fun n : ℕ =>
+      smallSets (1 / ((n : ℝ) + 1)) (by positivity)
+    have common (n : ℕ) : ∃ x, ∀ k ≤ n, x ∈ S k := by
+      have inFilter : (⋂ k ∈ Set.Iic n, S k) ∈ F :=
+        (Filter.biInter_mem (Set.finite_Iic n)).mpr fun k _ => belongs k
+      obtain ⟨x, member⟩ := proper.nonempty_of_mem inFilter
+      exact ⟨x, fun k earlier => Set.mem_iInter₂.mp member k earlier⟩
+    choose u stays using common
+    have tailCauchy : CauchySeq u := by
+      apply CauchyTailTest.mpr
+      intro ε positive
+      obtain ⟨M, small⟩ := exists_nat_one_div_lt positive
+      refine ⟨M, ?_⟩
+      intro n later k further
+      exact (close M _ (stays n M later) _ (stays k M further)).trans small
+    obtain ⟨p, converges⟩ := sequences u tailCauchy
+    refine ⟨p, ?_⟩
+    intro V neighborhood
+    obtain ⟨ε, positive, inside⟩ := Metric.mem_nhds_iff.mp neighborhood
+    obtain ⟨M, small⟩ := exists_nat_one_div_lt (half_pos positive)
+    obtain ⟨N, near⟩ := LimitByTails.mp converges _ (half_pos positive)
+    apply Filter.mem_of_superset (belongs M)
+    intro x member
+    apply inside
+    apply Metric.mem_ball.mpr
+    calc
+      dist x p ≤ dist x (u (max M N)) + dist (u (max M N)) p := dist_triangle _ _ _
+      _ < ε / 2 + ε / 2 := add_lt_add
+        ((close M x member _ (stays _ M (le_max_left M N))).trans small)
+        (near _ (le_max_right M N))
+      _ = ε := add_halves ε
+abbrev CompletenessBySequences := @definition_A_4_3 -- 250:13-14
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

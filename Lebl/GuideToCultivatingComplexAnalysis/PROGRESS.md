@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 169 | 118 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 170 | 117 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1908 | 369 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1909 | 368 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1332,6 +1332,13 @@ Proposition A.4.2 follows Lebl's argument on p. 250.
 Take the threshold for convergence within ε/2 of the limit.
 The triangle inequality through the limit bounds the distance
 between any two terms of this tail by less than ε.
+
+Definition A.4.3 expresses completeness using sequences.
+For the supplied comparison with Lean's definition, choose
+a set in the Cauchy filter at each reciprocal tolerance,
+then take the nth term in the intersection of the first n+1
+sets. This sequence is Cauchy. Its limit is a limit of the
+filter by the triangle inequality at tolerance ε/2.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
