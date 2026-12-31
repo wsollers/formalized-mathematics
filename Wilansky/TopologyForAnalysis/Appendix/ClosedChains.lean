@@ -110,13 +110,13 @@ theorem p354_l61 (absolute : ∀ F : Set X, IsClosed F → AbsolutelyClosed.{u,u
   haveI : T2Space X := (Homeomorph.Set.univ X).symm.isEmbedding.t2Space
   apply isCompact_univ_iff.mp
   intro f proper _
-  obtain ⟨a,_⟩ := nonempty_of_mem (univ_mem : (univ : Set X) ∈ f)
+  obtain ⟨a,_⟩ := Filter.nonempty_of_mem (univ_mem : (univ : Set X) ∈ f)
   haveI : Nonempty X := ⟨a⟩
   let candidates := {K : Set X | IsClosed K ∧ ∀ A ∈ f, IsClosed A → (K ∩ A).Nonempty}
   have initial : univ ∈ candidates := by
     refine ⟨isClosed_univ,fun A member _ => ?_⟩
     rw [univ_inter]
-    exact nonempty_of_mem member
+    exact Filter.nonempty_of_mem member
   have bound : ∀ c ⊆ candidates, IsChain (· ⊆ ·) c → c.Nonempty →
       ∃ K ∈ candidates, ∀ S ∈ c, K ⊆ S := by
     intro c inside chain present

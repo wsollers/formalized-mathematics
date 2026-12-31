@@ -64,8 +64,9 @@ private theorem sparseBasis {B : Set (Set X)} (basis : IsTopologicalBasis B)
     rintro U ⟨y,hy,yN⟩ V ⟨z,hz,zN⟩
     obtain ⟨hu,first⟩ := U.property
     obtain ⟨hv,second⟩ := V.property
-    exact Subtype.ext (congrArg Subtype.val (separate ⟨N,member⟩ ⟨U.val,hu⟩ ⟨V.val,hv⟩
-      ⟨y,yN,hy⟩ ⟨z,zN,hz⟩ (first.trans second.symm)))
+    have same := separate ⟨N,member⟩ ⟨U.val,hu⟩ ⟨V.val,hv⟩
+      ⟨y,yN,hy⟩ ⟨z,zN,hz⟩ (first.trans second.symm)
+    exact Subtype.ext (congrArg (fun A : B => A.val) same)
 
 end MooreLayers
 

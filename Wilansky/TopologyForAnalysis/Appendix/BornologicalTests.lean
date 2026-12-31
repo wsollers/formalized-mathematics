@@ -1,12 +1,16 @@
 import Wilansky.TopologyForAnalysis.Appendix.FiniteSequences
 import Wilansky.TopologyForAnalysis.Chapter08.Boundedness
+import Wilansky.TopologyForAnalysis.Chapter10.Finiteness
 import Wilansky.TopologyForAnalysis.Chapter13.JointObstructions
+import Mathlib.Analysis.LocallyConvex.Barrelled
+import Mathlib.Topology.Baire.CompleteMetrizable
+import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Topology.ContinuousMap.LocallyConvex
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Filter Topology Chapter04 Chapter08 Chapter12 Chapter13
-open scoped Pointwise
+open scoped Pointwise BoundedContinuousFunction
 
 variable {X : Type*} [TopologicalSpace X] [T35Space X]
 
@@ -89,10 +93,13 @@ private lemma compareTests (p : Seminorm ℝ C(X,ℝ)) (f g : C(X,ℝ)) (small :
   rw [sub_add_cancel] at h
   exact h.trans (add_le_of_nonpos_left small)
 
+private def BoundedOnIntervals (p : Seminorm ℝ C(X,ℝ)) : Prop :=
+  ∀ g : C(X,ℝ), (∀ x, 0 < g x) → BddAbove (p '' {f : C(X,ℝ) | ∀ x, |f x| ≤ g x})
+
 -- If every shrinking tube carries a nonzero test, rescale those tests.
--- They vanish eventually on each compact set but have unbounded p-values.
+-- Their supports are locally finite, so one continuous function dominates them.
 private lemma carrierFinite (p : Seminorm ℝ C(X,ℝ))
-    (bounded : ∀ S : Set C(X,ℝ), VectorBounded S → BddAbove (p '' S)) :
+    (bounded : BoundedOnIntervals p) :
     carrier p ⊆ Upsilon X := by
   intro z hz
   by_contra outside
@@ -119,43 +126,92 @@ private lemma carrierFinite (p : Seminorm ℝ C(X,ℝ))
     rw [map_smul_eq_mul,Real.norm_eq_abs,abs_of_nonneg (Nat.cast_nonneg a)] at upper
     exact exceeds.not_ge upper
   choose f supported grows using large
-  have limit : Tendsto f atTop (𝓝 0) := by
-    intro V near
-    change ∀ᶠ n in atTop, f n ∈ V
-    obtain ⟨K,compact,r,pos,window⟩ := p301_l24 near
-    rcases K.eq_empty_or_nonempty with empty | inhabited
-    · exact Eventually.of_forall fun n => window (show MapsTo (f n) K (Metric.ball 0 r) by
-        rw [empty]; exact mapsTo_empty _ _)
-    obtain ⟨x,_,least⟩ := compact.exists_isMinOn inhabited
-      (F.continuous.comp etaContinuous).abs.continuousOn
+  let term := fun (n : ℕ) (x : X) => |f n x|
+  have finite : LocallyFinite (fun n => Function.support (term n)) := by
+    intro x
     obtain ⟨N,hN⟩ := exists_nat_gt (1 / |F (eta x)|)
-    filter_upwards [eventually_ge_atTop N] with n hn
-    apply window
-    change MapsTo (f n) K (Metric.ball 0 r)
-    intro y hy
-    have lt : 1 < (n : ℝ) * |F (eta x)| :=
-      (div_lt_iff₀ (abs_pos.mpr (avoids x))).mp (hN.trans_le (by exact_mod_cast hn))
-    have miss : eta y ∉ U n :=
-      (lt.trans_le (mul_le_mul_of_nonneg_left (least hy) (Nat.cast_nonneg n))).not_gt
-    rw [supported n y miss]
-    exact Metric.mem_ball_self pos
-  have small : VectorBounded (range f) := by
-    intro V near
-    obtain ⟨M,estimate⟩ := absorbs_iff_norm.mp ((limit.isCompact_insert_range.isVonNBounded ℝ) near)
-    exact ⟨M,(subset_insert _ _).trans (estimate M (by rw [Real.norm_eq_abs]; exact le_abs_self _))⟩
-  obtain ⟨b,upper⟩ := bounded (range f) small
+    have near : {y : X | 1 < (N : ℝ) * |F (eta y)|} ∈ 𝓝 x :=
+      (isOpen_lt continuous_const (continuous_const.mul
+        (F.continuous.comp etaContinuous).abs)).mem_nhds
+          ((div_lt_iff₀ (abs_pos.mpr (avoids x))).mp hN)
+    refine ⟨_,near,(finite_Iio N).subset ?_⟩
+    rintro n ⟨y,active,hy⟩
+    change 1 < (N : ℝ) * |F (eta y)| at hy
+    change n < N
+    apply lt_of_not_ge
+    intro late
+    have miss : eta y ∉ U n := (hy.trans_le
+      (mul_le_mul_of_nonneg_right (by exact_mod_cast late : (N : ℝ) ≤ n) (abs_nonneg _))).not_gt
+    exact active (by simp [term,supported n y miss])
+  let total : C(X,ℝ) := ⟨_,continuous_finsum (f := term) (fun n => (f n).continuous.abs) finite⟩
+  have dominates (n : ℕ) (x : X) : |f n x| ≤ total x :=
+    single_le_finsum n (finite.point_finite x) (fun i => abs_nonneg (f i x))
+  have positive (x : X) : 0 < (total + 1) x :=
+    add_pos_of_nonneg_of_pos ((abs_nonneg _).trans (dominates 0 x)) zero_lt_one
+  obtain ⟨b,upper⟩ := bounded (total + 1) positive
   obtain ⟨n,lt⟩ := exists_nat_gt b
-  exact (lt.trans (grows n)).not_ge (upper (mem_image_of_mem _ (mem_range_self n)))
+  exact (lt.trans (grows n)).not_ge
+    (upper ⟨f n,fun x => (dominates n x).trans (lt_add_one _).le,rfl⟩)
 
-private lemma boundedUnit : VectorBounded {f : C(X,ℝ) | ∀ x, |f x| ≤ 1} := by
+private lemma boundedInterval (g : C(X,ℝ)) :
+    VectorBounded {f : C(X,ℝ) | ∀ x, |f x| ≤ g x} := by
   intro V near
-  obtain ⟨K,_,r,pos,window⟩ := p301_l24 near
-  refine ⟨(r/2)⁻¹,fun f hf => ⟨(r/2) • f,window ?_,inv_smul_smul₀ (half_pos pos).ne' f⟩⟩
-  change MapsTo ((r/2) • f) K (Metric.ball 0 r)
-  intro x _
+  obtain ⟨K,compact,r,pos,window⟩ := p301_l24 near
+  obtain ⟨M,bound⟩ := compact.exists_bound_of_continuousOn g.continuous.continuousOn
+  let t := r / (|M| + 1)
+  have ht : 0 < t := by unfold t; positivity
+  refine ⟨t⁻¹,fun f hf => ⟨t • f,window ?_,inv_smul_smul₀ ht.ne' f⟩⟩
+  change MapsTo (t • f) K (Metric.ball 0 r)
+  intro x hx
   rw [Metric.mem_ball,dist_zero_right,ContinuousMap.smul_apply,norm_smul,
-    Real.norm_eq_abs,Real.norm_eq_abs,abs_of_pos (half_pos pos)]
-  exact (mul_le_of_le_one_right (half_pos pos).le (hf x)).trans_lt (half_lt_self pos)
+    Real.norm_eq_abs,Real.norm_eq_abs,abs_of_pos ht]
+  have upper : |f x| ≤ M := (hf x).trans ((le_abs_self _).trans (bound x hx))
+  exact (mul_lt_mul_of_pos_left (upper.trans_lt ((le_abs_self M).trans_lt (lt_add_one _))) ht).trans_eq
+    (div_mul_cancel₀ r (by positivity : |M| + 1 ≠ 0))
+
+-- Multiplication by g takes the Banach unit ball onto the order interval.
+private lemma lowerBounded (p : Seminorm ℝ C(X,ℝ)) (lower : LowerSemicontinuous p) :
+    BoundedOnIntervals p := by
+  intro g positive
+  let multiply : (X →ᵇ ℝ) →ₗ[ℝ] C(X,ℝ) :=
+    { toFun := fun b => ⟨fun x => g x * b x,g.continuous.mul b.continuous⟩
+      map_add' := by intro a b; ext x; exact mul_add (g x) (a x) (b x)
+      map_smul' := by
+        intro a b
+        ext x
+        change g x * (a * b x) = a * (g x * b x)
+        exact mul_left_comm _ _ _ }
+  have cont : Continuous multiply := by
+    apply ContinuousMap.continuous_of_continuous_uncurry
+    change Continuous (fun z : (X →ᵇ ℝ) × X => g z.2 * z.1 z.2)
+    exact (g.continuous.comp continuous_snd).mul continuous_eval
+  let q := p.comp multiply
+  have continuous : Continuous q := by
+    apply q.continuous_of_lowerSemicontinuous
+    exact lowerSemicontinuous_iff_isClosed_preimage.mpr fun b => (lower.isClosed_preimage b).preimage cont
+  obtain ⟨δ,pos,small⟩ := Metric.mem_nhds_iff.mp
+    ((Seminorm.continuous_iff (p := q) zero_lt_one).mp continuous)
+  refine ⟨1 / (δ/2),?_⟩
+  rintro _ ⟨f,hf,rfl⟩
+  let ratio : C(X,ℝ) := ⟨fun x => f x / g x,f.continuous.div g.continuous (fun x => (positive x).ne')⟩
+  have unit (x : X) : ‖ratio x‖ ≤ 1 := by
+    change ‖f x / g x‖ ≤ 1
+    rw [Real.norm_eq_abs,abs_div,abs_of_pos (positive x),div_le_iff₀ (positive x),one_mul]
+    exact hf x
+  let b := BoundedContinuousFunction.mkOfBound ratio (2 * 1) (BoundedContinuousFunction.dist_le_two_norm' unit)
+  have bound : ‖b‖ ≤ 1 := (BoundedContinuousFunction.norm_le zero_le_one).mpr unit
+  have inside : (δ/2) • b ∈ Metric.ball 0 δ := by
+    rw [Metric.mem_ball,dist_zero_right,norm_smul,Real.norm_eq_abs,abs_of_pos (half_pos pos)]
+    exact (mul_le_of_le_one_right (half_pos pos).le bound).trans_lt (half_lt_self pos)
+  have estimate := q.mem_ball_zero.mp (small inside)
+  have same : multiply b = f := by
+    ext x
+    exact mul_div_cancel₀ (f x) (positive x).ne'
+  rw [map_smul_eq_mul,Real.norm_eq_abs,abs_of_pos (half_pos pos),mul_comm] at estimate
+  apply (le_div_iff₀ (half_pos pos)).mpr
+  change p (multiply b) * (δ/2) < 1 at estimate
+  rw [same] at estimate
+  exact estimate.le
 
 end CompactOpenTests
 
@@ -185,8 +241,8 @@ theorem p374_l15 (bornological : BornologicalVectorSpace C(X,ℝ)) : Realcompact
   simp [F,h] at bound
 abbrev BornologicalCompactOpenForcesRealcompact := @p374_l15
 
-theorem p386_l15 (real : Realcompact X) : BornologicalVectorSpace C(X,ℝ) := by
-  refine ⟨⟨inferInstance,inferInstance⟩,inferInstance,fun p bounded => ?_⟩
+private lemma continuousOfIntervals (real : Realcompact X) (p : Seminorm ℝ C(X,ℝ))
+    (bounded : BoundedOnIntervals p) : Continuous p := by
   let K := eta ⁻¹' carrier p
   have contained : carrier p ⊆ range eta := (carrierFinite p bounded).trans
     (show Upsilon X = range eta from real).le
@@ -194,7 +250,7 @@ theorem p386_l15 (real : Realcompact X) : BornologicalVectorSpace C(X,ℝ) := by
     unfold K
     rw [image_preimage_eq_of_subset contained]
     exact (carrierClosed p).isCompact)
-  obtain ⟨M,upper⟩ := bounded _ boundedUnit
+  obtain ⟨M,upper⟩ := bounded 1 (fun _ => zero_lt_one)
   apply Seminorm.continuous' (r := M)
   filter_upwards [ContinuousMap.eventually_mapsTo compact isOpen_Ioo
     (f := (0 : C(X,ℝ))) (U := Ioo (-1) 1) (fun _ _ => by simp)] with f small
@@ -223,6 +279,14 @@ theorem p386_l15 (real : Realcompact X) : BornologicalVectorSpace C(X,ℝ) := by
   apply p.mem_closedBall_zero.mpr
   exact (compareTests p f g (by simpa [killed] using estimate (f - g))).trans
     (upper (mem_image_of_mem _ (show g ∈ {u : C(X,ℝ) | ∀ x, |u x| ≤ 1} from unit)))
+
+theorem p386_l15 (real : Realcompact X) : BornologicalVectorSpace C(X,ℝ) := by
+  refine ⟨⟨inferInstance,inferInstance⟩,inferInstance,fun p bounded => ?_⟩
+  exact continuousOfIntervals real p fun g _ => bounded _ (boundedInterval g)
 abbrev RealcompactGivesBornologicalCompactOpen := @p386_l15
+
+theorem p386_l15_a_counterexample (real : Realcompact X) : BarrelledSpace ℝ C(X,ℝ) :=
+  ⟨fun p lower => continuousOfIntervals real p (lowerBounded p lower)⟩
+abbrev RealcompactGivesBarrelledCompactOpen := @p386_l15_a_counterexample
 
 end Wilansky.TopologyForAnalysis.Appendix

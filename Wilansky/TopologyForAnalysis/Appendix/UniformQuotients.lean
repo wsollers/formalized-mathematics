@@ -65,6 +65,7 @@ private theorem neighborhoods {K : Set M} (compact : IsCompact K) :
     (fun U h => opened U h.1) cover
   obtain ⟨n,eq⟩ := onto ⟨T,few,fun _ h => (chosen h).1⟩
   refine ⟨n,?_⟩
+  change S ⊆ ⋃₀ (list n).val ∧ ⋃₀ (list n).val ⊆ W
   rw [eq]
   exact ⟨fun _ h => mem_sUnion.mpr (mem_iUnion₂.mp (all h)),
     sUnion_subset fun _ h => (chosen h).2⟩
@@ -162,7 +163,8 @@ theorem p369_l69 {q : M → Y} (quotient : IsQuotientMap q)
       (compact.inter_right (isClosed_singleton.preimage quotient.continuous))
       _ (openW.preimage quotient.continuous) (by
         rintro z ⟨_,eq⟩
-        exact (show q z = q x from eq).symm ▸ hit)
+        change q z ∈ W
+        rwa [show q z = q x from eq])
     refine ⟨n,⟨⟨x,full ⟨member,rfl⟩,rfl⟩,?_⟩,fun _ h => image_subset_iff.mpr sub h.1⟩
     rintro ⟨z,⟨hz,miss⟩,eq⟩
     exact miss (full ⟨hz,eq⟩)

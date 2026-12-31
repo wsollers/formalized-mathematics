@@ -393,6 +393,7 @@ import Wilansky.TopologyForAnalysis.Appendix.BetaCompactness
 import Wilansky.TopologyForAnalysis.Appendix.BetaConnectedness
 import Wilansky.TopologyForAnalysis.Appendix.BohrLine
 import Wilansky.TopologyForAnalysis.Appendix.BornologicalTests
+import Wilansky.TopologyForAnalysis.Appendix.BoundedSupports
 import Wilansky.TopologyForAnalysis.Appendix.BranchSpaces
 import Wilansky.TopologyForAnalysis.Appendix.CategoryTests
 import Wilansky.TopologyForAnalysis.Appendix.ClopenExtensions
@@ -435,6 +436,7 @@ import Wilansky.TopologyForAnalysis.Appendix.LocalMetrics
 import Wilansky.TopologyForAnalysis.Appendix.LongLine
 import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces
 import Wilansky.TopologyForAnalysis.Appendix.MetricCovers
+import Wilansky.TopologyForAnalysis.Appendix.LiftedCovers
 import Wilansky.TopologyForAnalysis.Appendix.MooreLayers
 import Wilansky.TopologyForAnalysis.Appendix.UniformQuotients
 import Wilansky.TopologyForAnalysis.Appendix.MinimalCompactness
@@ -465,6 +467,7 @@ import Wilansky.TopologyForAnalysis.Appendix.SequencesAndClosure
 import Wilansky.TopologyForAnalysis.Appendix.SimpleExtensions
 import Wilansky.TopologyForAnalysis.Appendix.SparseGroups
 import Wilansky.TopologyForAnalysis.Appendix.StepFunctions
+import Wilansky.TopologyForAnalysis.Appendix.SummableLattice
 import Wilansky.TopologyForAnalysis.Appendix.TableConsequences
 import Wilansky.TopologyForAnalysis.Appendix.TopologyChanges
 import Wilansky.TopologyForAnalysis.Appendix.TwoLimits

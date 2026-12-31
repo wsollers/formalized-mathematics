@@ -94,12 +94,12 @@ confirmation by the full Lean build.
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
 | Tables 1–11, PDF 353–361 | 165 | 5 | 23 | 193 |
-| Tables 12–21, PDF 362–369 | 144 | 9 | 16 | 169 |
+| Tables 12–21, PDF 362–369 | 145 | 9 | 15 | 169 |
 | Tables 22–30, PDF 370–378 | 139 | 12 | 14 | 165 |
-| Tables 31–42, PDF 379–385 | 133 | 12 | 12 | 157 |
-| Notes 1–43, PDF 386–388 | 49 | 1 | 7 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 630 | 39 | 72 | 741 |
-| Cumulative | 4897 | 426 | 204 | 5527 |
+| Tables 31–42, PDF 379–385 | 136 | 12 | 9 | 157 |
+| Notes 1–43, PDF 386–388 | 50 | 1 | 7 | 58 |
+| Appendix, PDF 349–388, printed 329–368 | 635 | 39 | 68 | 742 |
+| Cumulative | 4902 | 426 | 200 | 5528 |
 
 ## Chapter 1
 
@@ -612,7 +612,7 @@ compactness of the fibers. A least-index argument supplies the open
 layers, and two successive shrinkings give local finiteness. This
 supplied proof awaits Lean CI.
 
-The Appendix has 88 modules. The introduction, rotated
+The Appendix has 91 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -623,7 +623,7 @@ not add to the totals. Ten of those table links point to canonical claims
 that remain open, including the Hilbert cube and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 28 separate refutations and 19 corrections, give 741 records.
+plus 29 separate refutations and 19 corrections, give 742 records.
 Introductory illustrations reuse the corresponding entries.
 
 For Table 4 (`p356_l64`), the supplied [normed-space example](Appendix/WeakEvaluations.lean)
@@ -745,8 +745,22 @@ realcompact subspaces remains open.
 The two supplied [compact-open proofs](Appendix/BornologicalTests.lean)
 for Table 26 (`p374_l15`) and Note 4 (`p386_l15`) await Lean CI. Evaluations
 at finite points test necessity; the compact support of a bounded
-seminorm gives sufficiency. Neither argument assumes completeness of the
-function space or settles the separate barrel claim.
+seminorm gives sufficiency. A further supplied argument for Note 4
+(printed p. 366, `p386_l15_a_counterexample`) shows that every lower
+semicontinuous seminorm is continuous. This contradicts the printed
+negative clause, so `p386_l15_a` remains open with a linked refutation.
+It does not contradict the separate incompleteness example.
+
+Four supplied proofs await Lean CI. In Table 21 (printed p. 349),
+[lifted covers](Appendix/LiftedCovers.lean) give a development for the
+open image of a complete metric space (`p369_l49`). In Table 31
+(p. 359), [finite supports](Appendix/BoundedSupports.lean) separate
+separability of all bounded sets from that of the space (`p379_l87`)
+without using CH. The [summable lattice](Appendix/SummableLattice.lean)
+has no clopen basis despite total disconnectedness (Table 42, p. 365,
+`p385_l78`). Its Stone–Čech compactification therefore fails to be
+totally disconnected (Table 40, p. 364, `p384_l62`). The stronger
+zero-dimensional source in `p384_l64` is still missing.
 
 Three supplied proofs await Lean CI. For Table 3 (printed p. 334),
 [closed chains](Appendix/ClosedChains.lean) prove Stone's compactness
@@ -1028,12 +1042,12 @@ source, four countable compactness tests, two compact-coherence tests,
 two implications from closed-compact cobases, local connectedness of an
 open union, regularity under a possibly trivial simple extension and
 the two vector-space claims above, as well as the quotient presentation,
-the compact-frontier implication, the perfect-preimage implication
-and the finite-dimensional reading of FD.
+the compact-frontier implication, the perfect-preimage implication,
+the finite-dimensional reading of FD and the barrel clause of Note 4.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
-and Stone–Čech remainders. The eight independent note gaps are in Notes
+and Stone–Čech remainders. The seven independent note gaps are in Notes
 4, 8, 13, 14, 18, 32 and 36.
 
 ## Book reconciliation
@@ -1041,10 +1055,10 @@ and Stone–Čech remainders. The eight independent note gaps are in Notes
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,527 distinct records,
+The [inventory](coverage/manifest.json) contains 5,528 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 204 open records, 132 from the chapters and 72 from the Appendix.
+all 200 open records, 132 from the chapters and 68 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
