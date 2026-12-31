@@ -10,12 +10,18 @@ variable {A : Type} [TopologicalSpace A] [DiscreteTopology A]
 
 private def occurs (a : A) : Set (ℤ → A) := {x | a ∈ range x}
 
+private lemma coordinate (i : ℤ) : Continuous (fun x : ℤ → A => x i) :=
+  continuous_apply i
+
+private lemma cylinder (i : ℤ) (a : A) : IsOpen {x : ℤ → A | x i = a} :=
+  (isOpen_discrete {a}).preimage (coordinate i)
+
 private lemma occursOpen (a : A) : IsOpen (occurs a) := by
   have description : occurs a = ⋃ i : ℤ, {x : ℤ → A | x i = a} := by
     ext x
     simp [occurs,Set.mem_range]
   rw [description]
-  exact isOpen_iUnion fun i => (isOpen_discrete {a}).preimage (continuous_apply i)
+  exact isOpen_iUnion fun i => cylinder i a
 
 private lemma occursDense (a : A) : Dense (occurs a) := by
   apply dense_iff_inter_open.mpr
@@ -128,8 +134,11 @@ private theorem matchCoordinates {T : Set (ℤ → A)} (dense : Dense T) (i : �
     rw [description]
     apply isOpen_iUnion
     intro j
-    exact (isOpen_discrete {q : A × A | q.1 = q.2}).preimage
-      (show Continuous (fun p : T × T => (p.2.val j,p.1.val i)) by fun_prop)
+    have eval (k : ℤ) : Continuous (fun x : T => x.val k) :=
+      (coordinate k).comp continuous_subtype_val
+    have pair : Continuous (fun p : T × T => (p.2.val j,p.1.val i)) :=
+      ((eval j).comp continuous_snd).prodMk ((eval i).comp continuous_fst)
+    exact (isOpen_discrete {q : A × A | q.1 = q.2}).preimage pair
   apply dense_iff_inter_open.mpr
   rintro W opened ⟨⟨x,y⟩,member⟩
   obtain ⟨U,V,_,hx,openV,hy,inside⟩ := mem_nhds_prod_iff'.mp (opened.mem_nhds member)
@@ -148,7 +157,7 @@ private theorem witness (A : Type) [TopologicalSpace A] [DiscreteTopology A]
       ¬ IsMeagre (U ∩ T) := by
     obtain ⟨x,hx⟩ := inhabited
     let V := U ∩ {y : ℤ → A | y 0 = x 0}
-    have openV : IsOpen V := opened.inter ((isOpen_discrete {x 0}).preimage (continuous_apply 0))
+    have openV : IsOpen V := opened.inter (cylinder 0 (x 0))
     have hit : V.Nonempty := ⟨x,hx,rfl⟩
     intro small
     by_cases h : x 0 = a
@@ -161,8 +170,9 @@ private theorem witness (A : Type) [TopologicalSpace A] [DiscreteTopology A]
   refine ⟨T,theorem_9_3_3.mpr ?_,fun baire => ?_⟩
   · rintro V openV ⟨x,hx⟩ small
     obtain ⟨U,opened,rfl⟩ := isOpen_induced_iff.mp openV
-    exact big U opened ⟨x.val,hx⟩ ((IsInducing.subtypeVal.isMeagre_image small).mono
-      fun y hy => ⟨⟨y,hy.2⟩,hy.1,rfl⟩)
+    have imageSmall := (problem_9_3_8 dense ((Subtype.val : T → ℤ → A) ⁻¹' U)).mp small
+    rw [image_preimage_eq_inter_range,Subtype.range_coe] at imageSmall
+    exact big U opened ⟨x.val,hx⟩ imageSmall
   let test := fun i : ℤ => {p : T × T | p.1.val i ∈ range p.2.val}
   have common : Dense (⋂ i, test i ∩ Prod.swap ⁻¹' test i) := by
     apply dense_iInter_of_isOpen
@@ -174,10 +184,10 @@ private theorem witness (A : Type) [TopologicalSpace A] [DiscreteTopology A]
     exact hd.inter_of_isOpen_left (hd.preimage (Homeomorph.prodComm T T).isOpenMap) ho
   let start := fun c => {x : T | x.val 0 = c}
   have opened (c) : IsOpen (start c) :=
-    (isOpen_discrete {c}).preimage ((continuous_apply 0).comp continuous_subtype_val)
+    (cylinder 0 c).preimage (continuous_subtype_val : Continuous (Subtype.val : T → ℤ → A))
   have existsStart (c) : (start c).Nonempty := by
     obtain ⟨x,hx,hit⟩ := dense_iff_inter_open.mp dense _
-      ((isOpen_discrete {c}).preimage (continuous_apply 0)) ⟨fun _ => c,rfl⟩
+      (cylinder 0 c) ⟨fun _ => c,rfl⟩
     exact ⟨⟨x,hit⟩,hx⟩
   obtain ⟨⟨x,y⟩,⟨hx,hy⟩,matched⟩ := dense_iff_inter_open.mp common _
     ((opened a).prod (opened b)) ((existsStart a).prod (existsStart b))

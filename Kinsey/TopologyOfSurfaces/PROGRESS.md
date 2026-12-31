@@ -11,16 +11,16 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter01, §1.1 | 7–12 | 45 | 2 | 2 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 150 | 0 | 67 | 217 | 9/21 fully drafted, 3 partial |
+| Chapter04, §§4.1–4.5 | 61–95 | 152 | 0 | 65 | 217 | 9/21 fully drafted, 3 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 134 | 1 | 55 | 190 | 10/20 fully drafted, 3 partial |
-| Chapter06, §§6.1–6.4 | 122–149 | 143 | 4 | 25 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
+| Chapter06, §§6.1–6.4 | 122–149 | 144 | 4 | 24 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
 | Chapter07, §§7.1–7.4 | 150–175 | 151 | 4 | 19 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 25 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 200 | 4 | 51 | 255 | 18/25 drafted, 1 repaired, 6 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1583 | 61 | 288 | 1932 | 177/218 as printed, 5 repaired, 19 partial, 17 outstanding |
+| Book | 7–261 | 1586 | 61 | 285 | 1932 | 177/218 as printed, 5 repaired, 19 partial, 17 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -71,6 +71,9 @@ or the subsequent handle moves have already been realized geometrically.
 The supplied charts for the sphere zipper (`figure_4_18`, p. 65) and
 the torus vertex (`p072_l02`, pp. 65–66) identify the two half-discs
 and the four corner sectors by computing every representative.
+The supplied [free-side charts](Chapter04/FreeSides.lean) for Figure 4.20
+(`figure_4_20_cylinder`, `figure_4_20_band`, pp. 66–67) identify the
+intrinsic boundary with two circles on the cylinder and one on the band.
 The supplied disc-chart proofs for the Klein bottle (`p073_l16`, p. 67)
 and projective plane (`p077_l04`, p. 71) descend charts along the double
 covers of Chapter 7. The chapter includes the compactness argument for a given triangulation,
@@ -139,6 +142,11 @@ drafted as stated, including all nine parts of Exercise 6.10. Exercise
 Figure 6.9. Of the seven classifications in 6.16, the nested polygon is
 drafted and six remain open. Cumulatively 205 of 257 exercise records
 have drafts as stated.
+
+The supplied [ball boundary proof](Chapter10/HalfBall.lean) on p. 134
+(`p140_l02_manifold`) extends the three-ball charts to every positive
+dimension. Theorem 10.1 excludes a full chart at a centered half-ball
+point, independently of the ambient frontier calculation.
 
 The drafts cover signed incidence, ordered simplex cancellation, integral
 quotients, explicit torsion, component and wedge calculations, the
@@ -286,7 +294,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 288 matching open issues and 84 exclusions
+1,932 distinct item IDs, 285 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.

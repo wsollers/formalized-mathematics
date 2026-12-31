@@ -73,6 +73,7 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter04.Chords
 import Kinsey.TopologyOfSurfaces.Chapter04.NormalForms
 import Kinsey.TopologyOfSurfaces.Chapter04.QuotientCharts
+import Kinsey.TopologyOfSurfaces.Chapter04.FreeSides
 import Kinsey.TopologyOfSurfaces.Chapter04.ProjectiveFan
 import Kinsey.TopologyOfSurfaces.Chapter04.ProjectiveMesh
 import Kinsey.TopologyOfSurfaces.Chapter05.Forests

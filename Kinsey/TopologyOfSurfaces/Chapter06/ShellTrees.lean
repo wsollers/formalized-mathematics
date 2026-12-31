@@ -70,9 +70,7 @@ theorem groups (depth : shallow parent) :
     · exact fun n => ⟨(n,0),Prod.ext rfl (map_zero d),rfl⟩
     · rintro ⟨n,x⟩ cycle
       have zero : d x = 0 := congrArg Prod.snd cycle
-      have hx : x = 0 := unique (by
-        change forgetRoot (d x) = forgetRoot (d 0)
-        rw [zero,map_zero])
+      have hx : x = 0 := unique (congrArg forgetRoot (zero.trans (map_zero d).symm))
       subst x
       simp [Prod.ext_iff,eq_comm]
   · let totals : ℤ × Chain (Option V) →ₗ[ℤ] Pair :=

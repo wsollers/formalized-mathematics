@@ -46,7 +46,7 @@ end Seam
 
 def wrapPlane (v : Chapter02.Point 2) : Torus := (Wrap (v 0),Wrap (v 1))
 
-private def planePair : Chapter02.Point 2 ≃ₜ ℝ × ℝ where
+def planePair : Chapter02.Point 2 ≃ₜ ℝ × ℝ where
   toFun v := (v 0,v 1)
   invFun p := WithLp.toLp 2 ![p.1,p.2]
   left_inv v := by ext i; fin_cases i <;> rfl
