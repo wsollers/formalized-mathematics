@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, plus §11.1.1 through Lemma 1(c) (printed pp. 1–107, PDF 18:1–124:32).
-The next passage begins at PDF 125:1.
+The source pass covers Chapters 9 and 10, plus §11.1.1 through Definition 3 (printed pp. 1–108, PDF 18:1–125:12).
+The next passage begins at PDF 125:13.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -58,8 +58,8 @@ Unreviewed material is outside the current counts.
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
-| §11.1.1 Through Lemma 1(c) | 124 | 5 | 0 | 0 | 5 |
-| Cumulative | 18–124 | 1005 | 26 | 64 | 1095 |
+| §11.1.1 Through Definition 3 | 124–125 | 7 | 0 | 0 | 7 |
+| Cumulative | 18–125 | 1007 | 26 | 64 | 1097 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1735,6 +1735,11 @@ The pieces may meet along their boundaries.
 upper bound for volume by a finite cover. The proof
 allows overlaps and intervals extending beyond the
 one being covered.
+
+§11.1.1 Definition 3 (`definition_11_1_3`) records
+the coordinate partitions. The accompanying proof
+(`p125_l04`) verifies that their product cells cover
+the original interval with disjoint interiors.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

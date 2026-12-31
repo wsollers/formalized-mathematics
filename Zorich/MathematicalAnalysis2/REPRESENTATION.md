@@ -4718,3 +4718,19 @@ choose one covering interval containing it. Both
 intervals count the same cell volume. All the other
 contributions to the covering sum are nonnegative.
 Summing over the grid gives the bound.
+
+PDF 125:4–12. A partition specifies the cuts along
+each coordinate, including both endpoints. In a
+positive-length interval the cuts increase strictly.
+For a singleton use just one zero-length piece.
+The index of a cell is a tuple of subinterval indices,
+one per coordinate. This retains the direct product
+required in the text.
+
+For the supplied covering proof choose the last left
+endpoint at or below the coordinate of the point.
+At a shared endpoint this selects the piece on the
+right. The final endpoint still lies in the last piece.
+The interior of a cell is the product of the open
+coordinate intervals. Different indices on one axis
+preclude any common interior point.
