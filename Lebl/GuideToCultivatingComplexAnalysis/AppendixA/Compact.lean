@@ -22,9 +22,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev example_A_4_6 := @proposition_7_4_5
-abbrev UniformCompleteSegment := @example_A_4_6 -- 250:56-58
-
 abbrev definition_A_4_7 := @definition_7_4_7
 abbrev FiniteSubcoverCriterion := @definition_A_4_7 -- 251:4-13
 

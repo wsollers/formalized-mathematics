@@ -159,4 +159,58 @@ abbrev CompletenessOfClosedSubspace := @proposition_A_4_5 -- 250:52-53
 abbrev exercise_A_4_1 := @proposition_A_4_5
 abbrev InheritCompleteness := @exercise_A_4_1 -- 250:54-55
 
+/-- Example A.4.6. The cited Corollary B.1.8 is left as
+Exercise B.1.10. For a segment, take pointwise real limits
+and pass the uniform Cauchy bound to the limit. Use the
+three estimates of Theorem B.1.7 for continuity. -/
+theorem example_A_4_6 (a b : ℝ) : CompleteSpace (IntervalFunctions a b) := by
+  apply CompletenessBySequences.mpr
+  intro u cauchy
+  have atPoint (x : Set.Icc a b) (n k : ℕ) :
+      dist (u n x) (u k x) ≤ dist (u n) (u k) := by
+    rw [Real.dist_eq]
+    exact (BoundedAbsoluteDifference (u n) (u k)).2 x
+  have pointwise (x : Set.Icc a b) : CauchySeq (fun n => u n x) := by
+    apply CauchyTailTest.mpr
+    intro ε positive
+    obtain ⟨M, close⟩ := CauchyTailTest.mp cauchy ε positive
+    exact ⟨M, fun n later k further =>
+      (atPoint x n k).trans_lt (close n later k further)⟩
+  choose f limits using fun x =>
+    CompletenessBySequences.mp (inferInstance : CompleteSpace ℝ) _ (pointwise x)
+  have uniform (ε : ℝ) (positive : 0 < ε) :
+      ∃ M, ∀ n ≥ M, ∀ x, dist (f x) (u n x) < ε := by
+    obtain ⟨M, close⟩ := CauchyTailTest.mp cauchy _ (half_pos positive)
+    refine ⟨M, ?_⟩
+    intro n later x
+    have distances : SequenceLimit (fun k => dist (u k x) (u n x)) (dist (f x) (u n x)) :=
+      (limits x).dist tendsto_const_nhds
+    apply lt_of_le_of_lt _ (half_lt_self positive)
+    apply le_of_tendsto distances
+    exact Filter.eventually_atTop.mpr ⟨M, fun k further =>
+      ((atPoint x k n).trans_lt (close k further n later)).le⟩
+  have continuous : Continuous f := by
+    apply continuous_iff_seqContinuous.mpr
+    intro points x approaching
+    apply LimitByTails.mpr
+    intro ε positive
+    have third : 0 < ε / 3 := by positivity
+    obtain ⟨k, close⟩ := uniform _ third
+    have atLimit : SequenceLimit (fun n => u k (points n)) (u k x) :=
+      (u k).continuous.seqContinuous approaching
+    obtain ⟨N, nearby⟩ := LimitByTails.mp atLimit _ third
+    refine ⟨N, ?_⟩
+    intro n later
+    calc
+      dist (f (points n)) (f x) ≤ dist (f (points n)) (u k (points n)) +
+          dist (u k (points n)) (u k x) + dist (u k x) (f x) := dist_triangle4 _ _ _ _
+      _ < ε / 3 + ε / 3 + ε / 3 := by
+        rw [dist_comm (u k x) (f x)]
+        exact add_lt_add (add_lt_add (close k le_rfl _) (nearby n later)) (close k le_rfl x)
+      _ = ε := by ring
+  refine ⟨⟨f, continuous⟩, (UniformConvergenceCriterion u _).mpr ?_⟩
+  rw [Metric.tendstoUniformly_iff]
+  exact fun ε positive => Filter.eventually_atTop.mpr (uniform ε positive)
+abbrev UniformCompleteSegment := @example_A_4_6 -- 250:56-58
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
