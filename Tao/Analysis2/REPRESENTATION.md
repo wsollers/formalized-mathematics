@@ -2545,9 +2545,14 @@ Theorem 5.5.3 yields the asserted uniform limit.
 
 ## §5.5 Applications
 
-The trigonometric coefficients use the factor two on both integrals.
-Pairing the two signs of each frequency leaves half the constant
-coefficient. All positive-frequency series start at index k+1.
+The trigonometric coefficients in Exercise 5.5.1(a) use the factor
+two on both complex Darboux integrals. Expand the characters
+inside those integrals. The positive and negative coefficients
+are (aₙ−ibₙ)/2 and (aₙ+ibₙ)/2. Pair the two signs at every
+positive frequency k+1. At zero the two coefficients coincide,
+so the unpaired constant is a₀/2. This gives equality of partial
+sums for every cutoff, and Theorem 5.5.1 gives convergence in
+the mean square metric.
 For the periodic quadratic, integration by parts twice recovers the
 coefficients. Uniform inversion at zero and then Plancherel give
 the two reciprocal power sums without using their library evaluations.
