@@ -712,6 +712,13 @@ aliases do not count as extra source items.
   Hausdorffness must survive coarsening; in the completely regular T3
   row the comparison class is T3. The minimal T3 category conclusion
   uses the empty-space convention of Chapter 9.
+- Table 4 and Note 3 (`p356_l52`, `p356_l62`) use the additive
+  uniformity of the weak-star topology on the dual of real c₀, not the
+  norm uniformity of ℓ¹. The coefficient bijection and series pairing
+  specify this identification. Bounded completeness tests closed
+  von Neumann bounded sets; §11.5's von Neumann completeness tests
+  closed totally bounded sets. Neither requires convergence of a
+  general Cauchy net.
 - In Table 4 and Note 4, completeness of the real function space uses
   uniform convergence on compact sets. The interpolants form a net
   indexed by finite subsets ordered by inclusion, not a sequence of
@@ -937,6 +944,15 @@ aliases do not count as extra source items.
   each vertical fiber, so restriction at zero identifies the compact-open
   space with the meagre one on the rationals. The repair uses Chapter
   13's `CompactCobase`, which tests all compact subsets instead.
+- In Table 1 (`p353_l42`), second countability belongs to the factors,
+  not to the entire product. A countable subproduct is chosen separately
+  for each sequence of dense opens and each starting open set. Outside
+  those coordinates the starting point is kept fixed.
+- The Table 2 witness (`p354_l29`) is a real normed subspace of ℓ¹
+  with rows of lengths 1, 2, 3, … . Each vector has its own finite bound
+  on the number of nonzero entries in any row. Barrelledness uses the
+  lower semicontinuous seminorm criterion, not an assumption of Baire
+  category for the subspace.
 - In Table 1 (`p353_l55`), the Tychonoff hypothesis is on the product.
   Only a nonempty product is used to infer complete regularity of its
   factors. The realcompactification comparison uses the original copy

@@ -134,7 +134,8 @@ theorem p168_l14_counterexample (a : Curve (fun _ y => y^2)) :
     left_inv z := Subtype.ext (Prod.ext rfl (zero z).symm)
     right_inv _ := rfl
     continuous_toFun := continuous_subtype_val.fst
-    continuous_invFun := (continuous_id.prodMk continuous_const).subtype_mk _ }
+    continuous_invFun := (continuous_id.prodMk continuous_const).subtype_mk
+      (fun _ => by change (0 : ℂ) ^ 2 = 0; norm_num) }
   refine ⟨univ,isOpen_univ,mem_univ _,univ,isOpen_univ,
     ((Homeomorph.Set.univ _).trans e).trans (Homeomorph.Set.univ _).symm,
     fun _ => rfl,fun x => (x,0),fun x _ => ?_,fun _ => rfl⟩

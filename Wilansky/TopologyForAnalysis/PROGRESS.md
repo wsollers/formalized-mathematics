@@ -93,13 +93,13 @@ confirmation by the full Lean build.
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
-| Tables 1–11, PDF 353–361 | 160 | 5 | 28 | 193 |
+| Tables 1–11, PDF 353–361 | 164 | 5 | 24 | 193 |
 | Tables 12–21, PDF 362–369 | 139 | 9 | 21 | 169 |
 | Tables 22–30, PDF 370–378 | 135 | 12 | 18 | 165 |
 | Tables 31–42, PDF 379–385 | 133 | 12 | 12 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 615 | 39 | 87 | 741 |
-| Cumulative | 4882 | 426 | 219 | 5527 |
+| Appendix, PDF 349–388, printed 329–368 | 619 | 39 | 83 | 741 |
+| Cumulative | 4886 | 426 | 215 | 5527 |
 
 ## Chapter 1
 
@@ -573,6 +573,19 @@ See the [inventory](coverage/manifest.json) and
 
 ## Appendix
 
+Four supplied proofs for Tables 1, 2 and 4 await the full Lean build.
+The [Baire product argument](Appendix/BaireSections.lean) (`p353_l42`)
+uses a countable family of section tests, then reduces arbitrary products
+to countably many coordinates. The [barrelled normed example](Appendix/BarrelledRows.lean)
+(`p354_l29`) is covered by countably many nowhere dense coordinate
+hyperplanes. Restricting a seminorm to a well-chosen complete subspace
+controls all its coordinate values.
+
+For Table 4 and Note 3 (`p356_l52`, `p356_l62`), the [weak-star example](Appendix/WeakStarCompletion.lean)
+identifies the dual of the null sequences with ℓ¹. Closed bounded sets
+are compact, but interpolating an algebraic form on finite spans gives
+a Cauchy net without a limit in the continuous dual.
+
 The supplied [product refinements](Appendix/ProductRefinements.lean)
 for Tables 23 and 38 (`p371_l39`, `p383_l22`) use finite covers of
 compact patches. Closed layers give a locally finite refinement in
@@ -589,7 +602,7 @@ open. The [supplied proof](Appendix/NormalityTests.lean) of `p370_l29`
 applies Theorem 5.3.5 to the function space itself. Both the weak and
 norm topologies give regular spaces, so each is normal if Lindelöf.
 
-The Appendix has 76 modules. The introduction, rotated
+The Appendix has 79 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -998,7 +1011,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,527 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 219 open records, 132 from the chapters and 87 from the Appendix.
+all 215 open records, 132 from the chapters and 83 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
