@@ -4711,3 +4711,10 @@ avoid the cuts. Thus each center in the union occurs
 in exactly one piece. The finite index type represents
 the list of pieces, retaining repetitions even for
 intervals of zero volume.
+
+PDF 124:25–32. The supplied proof uses the common
+grid constructed in Lemma 1(b). For a center in I
+choose one covering interval containing it. Both
+intervals count the same cell volume. All the other
+contributions to the covering sum are nonnegative.
+Summing over the grid gives the bound.

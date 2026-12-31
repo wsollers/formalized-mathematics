@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, plus §11.1.1 through Lemma 1(b) (printed pp. 1–107, PDF 18:1–124:24).
-The next passage begins at PDF 124:25.
+The source pass covers Chapters 9 and 10, plus §11.1.1 through Lemma 1(c) (printed pp. 1–107, PDF 18:1–124:32).
+The next passage begins at PDF 125:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -58,8 +58,8 @@ Unreviewed material is outside the current counts.
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
-| §11.1.1 Through Lemma 1(b) | 124 | 4 | 0 | 0 | 4 |
-| Cumulative | 18–124 | 1004 | 26 | 64 | 1094 |
+| §11.1.1 Through Lemma 1(c) | 124 | 5 | 0 | 0 | 5 |
+| Cumulative | 18–124 | 1005 | 26 | 64 | 1095 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1730,6 +1730,11 @@ product of side lengths.
 §11.1.1 Lemma 1(b) (`lemma_11_1_1_b`) proves
 finite additivity by cutting at all endpoints.
 The pieces may meet along their boundaries.
+
+§11.1.1 Lemma 1(c) (`lemma_11_1_1_c`) gives the
+upper bound for volume by a finite cover. The proof
+allows overlaps and intervals extending beyond the
+one being covered.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
