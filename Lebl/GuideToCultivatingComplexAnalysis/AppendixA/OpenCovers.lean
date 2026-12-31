@@ -233,4 +233,17 @@ theorem exercise_A_4_4_a {ι : Type*} [Finite ι] {s : ι → Set X}
   exact Set.mem_iUnion₂.mpr ⟨j, chosen, inside⟩
 abbrev UnionOfFinitelyManyCompacts := @exercise_A_4_4_a -- 251:30-31
 
+/-- Exercise A.4.4(b). The compact singletons of the real line
+have the whole noncompact line as their union. -/
+theorem exercise_A_4_4_b :
+    (∀ x : ℝ, IsCompact ({x} : Set ℝ)) ∧ ¬ IsCompact (⋃ x : ℝ, ({x} : Set ℝ)) := by
+  have line : (⋃ x : ℝ, ({x} : Set ℝ)) = Set.univ := by
+    apply Set.eq_univ_of_forall
+    intro x
+    exact Set.mem_iUnion.mpr ⟨x, rfl⟩
+  rw [line]
+  obtain ⟨_, _, noncompact, _⟩ := CoverExamplesOnLine
+  exact ⟨fun x => CompactFiniteSet (Set.finite_singleton x), noncompact⟩
+abbrev InfiniteUnionMayFail := @exercise_A_4_4_b -- 251:32-32
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

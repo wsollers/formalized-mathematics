@@ -23,9 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev exercise_A_4_4_b := @exercise_7_4_4_b
-abbrev InfiniteUnionMayFail := @exercise_A_4_4_b -- 251:32-32
-
 abbrev proposition_A_4_9_counterexample := @proposition_7_4_9_counterexample
 abbrev CompactButNoCenter := @proposition_A_4_9_counterexample -- 251:33-34
 
