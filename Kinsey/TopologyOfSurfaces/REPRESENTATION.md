@@ -187,6 +187,13 @@ of intermediate facts and imported Mathlib files are not separate book items.
   closed disc with open core. Connected sums remove only the cores and
   use the supplied circle homeomorphism; independence of choices is not
   assumed. The two capping arguments use the actual remaining hemisphere.
+* Figure 4.18 turns the squared transverse coordinate of `Oval` by a
+  half-turn. In the resulting open disc the two signs of the imaginary
+  coordinate select opposite banks of the zipper; the diameter has both
+  representatives. This chart covers the paired rim, not its two fixed
+  endpoints. For Figure 4.19, wrapping the two signed coordinates of a
+  small round disc gives the torus chart. Translating back by a corner
+  clips it to the corresponding quarter-disc, including the two axes.
 * `globeCoordinates` identifies `(z,t)` with `(Re z, Im z, t)` on the
   Euclidean sphere. For `p073_l16` (p. 67, PDF 73:15–18) and `p077_l04`
   (p. 71, PDF 77:4–8) we use the later double covers instead of drawing
@@ -527,6 +534,14 @@ of intermediate facts and imported Mathlib files are not separate book items.
   $z=-1$ on **both** sides. A small downward displacement fixed on the
   boundary of a hypothetical chart ball would yield a retraction. No
   ceiling-to-floor pairing is silently substituted.
+* For Figures 10.17–10.20 the supplied proof unfolds the ball itself
+  rather than invoking the general ambient extension theorem. Lengths
+  are in room widths. The radius is below half a width and misses all
+  faces not incident to the center. `RoomSectors.AssemblyAt` tracks
+  every lift to the cube, including the bounding sphere. Each endpoint
+  forces one inward sign; on the sphere these inequalities cut out
+  hemispheres, lunes or spherical triangles. Adjacent pieces agree on
+  the plane of each changed sign.
 * `Census` works with endpoint flags, including two for each loop, and
   one outgoing polygon side per raw corner of a vertex link. The face
   and side pairings are fixed-point-free involutions; count one member

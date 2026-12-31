@@ -119,17 +119,18 @@ lemma zip_fiber (x y : D) : zipper x = zipper y ↔ zipRelation x y := by
     change transverse x ^ 2 = transverse y ^ 2
     simp [transverse,shrink,hx,hy,← ofReal_pow,he]
 
+lemma zipper_cont : Continuous zipper := by
+  have hc : Continuous shrink := (continuous_const.sub
+    (continuous_normSq.comp continuous_subtype_val)).sqrt
+  unfold zipper transverse
+  fun_prop
+
 theorem figure_4_14 :
     (∀ x y, zipper x = zipper y ↔ zipRelation x y) ∧
     Nonempty (Quotient (Setoid.ker zipper) ≃ₜ S) := by
   haveI : CompactSpace S := collapse_surj.compactSpace collapse_cont
   have hf : Continuous flatten := by unfold flatten; fun_prop
-  have hz : Continuous zipper := by
-    have hc : Continuous shrink := (continuous_const.sub
-      (continuous_normSq.comp continuous_subtype_val)).sqrt
-    unfold zipper transverse
-    fun_prop
-  exact ⟨zip_fiber,⟨(compactModel hz zipper_surj).trans
+  exact ⟨zip_fiber,⟨(compactModel zipper_cont zipper_surj).trans
     (Continuous.homeoOfEquivCompactToT2 (f := Equiv.ofBijective flatten flatten_bijective) hf).symm⟩⟩
 abbrev DiscWithFoldedRim := figure_4_14
 

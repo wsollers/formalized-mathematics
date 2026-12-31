@@ -46,7 +46,9 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Skeletons
 import Kinsey.TopologyOfSurfaces.Chapter04.Diagrams
 import Kinsey.TopologyOfSurfaces.Chapter04.Cuts
 import Kinsey.TopologyOfSurfaces.Chapter04.Zipper
+import Kinsey.TopologyOfSurfaces.Chapter04.ZipperChart
 import Kinsey.TopologyOfSurfaces.Chapter04.Manifolds
+import Kinsey.TopologyOfSurfaces.Chapter04.CornerDisc
 import Kinsey.TopologyOfSurfaces.Chapter04.Doubled
 import Kinsey.TopologyOfSurfaces.Chapter04.Sums
 import Kinsey.TopologyOfSurfaces.Chapter04.Bands
@@ -160,6 +162,7 @@ import Kinsey.TopologyOfSurfaces.Chapter10.Descent
 import Kinsey.TopologyOfSurfaces.Chapter10.Volumes
 import Kinsey.TopologyOfSurfaces.Chapter10.Sandwich
 import Kinsey.TopologyOfSurfaces.Chapter10.Rooms
+import Kinsey.TopologyOfSurfaces.Chapter10.RoomSectors
 import Kinsey.TopologyOfSurfaces.Chapter10.HalfBall
 import Kinsey.TopologyOfSurfaces.Chapter10.Crossings
 import Kinsey.TopologyOfSurfaces.Chapter10.Separation
