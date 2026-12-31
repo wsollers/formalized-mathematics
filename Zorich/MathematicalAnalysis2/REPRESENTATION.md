@@ -4424,3 +4424,17 @@ Jacobian is a column and there are two 1 by 1 Hessians.
 If the second expression instead denotes one equation
 solved for x with y¹,y² independent, exchanging the variable
 names gives the first case again.
+
+PDF 122:10–12. The source takes A(t) in the operator
+space on ℝⁿ. Use the standard Euclidean basis to state
+nonsingularity as a determinant condition. Matrix products
+act by composition, and the numeral 2 in the operator
+ring is twice the identity. The formula holds at every
+point of the open parameter domain.
+
+For the supplied proof write B(t) = A(t)⁻¹. Apply §10.3
+Example 6 to A′(t) to get B′ = −BA′B throughout the
+domain. In differentiating this product, the two outside
+factors each contribute BA′BA′B. The middle factor
+contributes −BA″B. Collecting the first two contributions
+uses associativity without interchanging factors.
