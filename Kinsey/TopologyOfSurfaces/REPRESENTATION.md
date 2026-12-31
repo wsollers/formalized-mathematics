@@ -274,6 +274,11 @@ of intermediate facts and imported Mathlib files are not separate book items.
   In `Pyramid.shell`, a rim edge belongs to the base and one triangular
   wall, a spoke to the two consecutive walls. The apex link and base
   have the rim's cardinality; all other links and faces are triangles.
+  In `ProjectiveShell.shell` the edges are exactly the two-element
+  subsets of the listed triangles. The same corner sets define both
+  the regular shell and its realization in `MeshSpace`. Transporting
+  the tetrahedral charts would give four projective triangles, so the
+  nonsphericity proof needs no classification of surfaces.
 * `Normal` records an orientation bit (`true` for nonorientable), genus and
   number of removed discs. The untwisted genus-zero case starts from the
   sphere. Genus formulas use rationals to avoid truncation. `BoundaryParam`

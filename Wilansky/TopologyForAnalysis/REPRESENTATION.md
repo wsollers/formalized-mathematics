@@ -877,6 +877,14 @@ aliases do not count as extra source items.
   and the terms. The argument does not need total disconnectedness,
   but the statement retains it. Table 7 specializes this to the rational
   line as a subspace of the reals.
+- In Stone's Table 3 criterion (`p354_l61`), absolute closedness
+  concerns every closed subspace, including the whole space. For a
+  point outside a member of a chain, find an ambient open set whose
+  closure misses the point and whose trace is dense in that member.
+  Finite intersections remain nonempty by removing the largest member
+  first. The open-filter test rules out an empty chain intersection.
+  Zorn's lemma then applies to closed sets meeting all closed members
+  of the given filter.
 - Table 3 (p. 334, PDF 354:92,106) uses two different constructions.
   The simple extension opens the complement of a punctured slice in
   βℕ × βℕ. The unique-limit example instead doubles a remainder point
@@ -902,7 +910,16 @@ aliases do not count as extra source items.
   A Moore space is regular T₁ with a sequence of open covers whose
   stars give a neighborhood base at every point; the covers need not
   be nested. Local separability needs just one separable neighborhood
-  at each point.
+  at each point. In `p369_l58` pointwise paracompactness requires
+  point-finite open refinements, not locally finite ones. Distinct
+  basis elements meeting a common basis neighborhood get distinct
+  numbers, even when the whole basis is uncountable.
+- For `p369_l69` the quotient need not be open or closed. For an open
+  union of balls V and the compact nonisolated set K, keep the image
+  of V minus the image of K outside V. At an isolated representative
+  openness is automatic. At a representative in K the discarded image
+  is closed. A layer includes the missed singletons only when its open
+  set covers the entire image of K.
 - In Tables 18 and 23 (`p366_l89`, `p366_l24`, `p371_l74`) the closed
   copy of `W` is coded by clopen initial segments in a power of `ℕ`.
   Each point of a dense sequence in that power gets infinitely many

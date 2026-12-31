@@ -93,13 +93,13 @@ confirmation by the full Lean build.
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 12 | 21 | 3 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 305 | 64 | 14 | 383 |
-| Tables 1–11, PDF 353–361 | 164 | 5 | 24 | 193 |
-| Tables 12–21, PDF 362–369 | 142 | 9 | 18 | 169 |
+| Tables 1–11, PDF 353–361 | 165 | 5 | 23 | 193 |
+| Tables 12–21, PDF 362–369 | 144 | 9 | 16 | 169 |
 | Tables 22–30, PDF 370–378 | 139 | 12 | 14 | 165 |
 | Tables 31–42, PDF 379–385 | 133 | 12 | 12 | 157 |
 | Notes 1–43, PDF 386–388 | 49 | 1 | 7 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 627 | 39 | 75 | 741 |
-| Cumulative | 4894 | 426 | 207 | 5527 |
+| Appendix, PDF 349–388, printed 329–368 | 630 | 39 | 72 | 741 |
+| Cumulative | 4897 | 426 | 204 | 5527 |
 
 ## Chapter 1
 
@@ -612,7 +612,7 @@ compactness of the fibers. A least-index argument supplies the open
 layers, and two successive shrinkings give local finiteness. This
 supplied proof awaits Lean CI.
 
-The Appendix has 85 modules. The introduction, rotated
+The Appendix has 88 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -747,6 +747,14 @@ for Table 26 (`p374_l15`) and Note 4 (`p386_l15`) await Lean CI. Evaluations
 at finite points test necessity; the compact support of a bounded
 seminorm gives sufficiency. Neither argument assumes completeness of the
 function space or settles the separate barrel claim.
+
+Three supplied proofs await Lean CI. For Table 3 (printed p. 334),
+[closed chains](Appendix/ClosedChains.lean) prove Stone's compactness
+criterion (`p354_l61`) without assuming regularity. For Table 21
+(printed p. 349), [Moore layers](Appendix/MooreLayers.lean) use
+point-finite refinements and separable neighborhoods (`p369_l58`).
+The [quotient argument](Appendix/UniformQuotients.lean) instead uses
+compactness of the nonisolated part of the metric domain (`p369_l69`).
 
 [Metric covers](Appendix/MetricCovers.lean) supplies the Table 21
 proofs for perfect images and continuous closed open images (`p369_l22`,
@@ -1036,7 +1044,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,527 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 207 open records, 132 from the chapters and 75 from the Appendix.
+all 204 open records, 132 from the chapters and 72 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

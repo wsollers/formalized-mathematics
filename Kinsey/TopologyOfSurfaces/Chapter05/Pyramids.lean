@@ -6,7 +6,7 @@ open Finset
 
 namespace Pyramid
 
-private lemma polygonOrder {A : Type} {s : Finset A} (size : 3 ≤ s.card) :
+lemma polygonOrder {A : Type} {s : Finset A} (size : 3 ≤ s.card) :
     HasPolygonOrder s := by
   obtain ⟨k,hk⟩ : ∃ k, s.card = k + 3 := ⟨s.card - 3,by omega⟩
   let e := Fintype.equivFinOfCardEq (α := ↥s) ((Fintype.card_coe s).trans hk)

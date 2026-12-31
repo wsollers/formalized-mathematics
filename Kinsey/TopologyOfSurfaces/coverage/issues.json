@@ -89,7 +89,6 @@
     {"id":"p105_l10","pdf":[105,106],"lines":[10,8],"issue":"No proof that each intermediate disc complex admits a legal next removal avoiding disconnection or enclosed holes."},
     {"id":"figure_5_23_geometry","pdf":[107,107],"lines":[9,18],"issue":"The count vectors alone provide neither polygon assemblies nor their sphere homeomorphisms."},
     {"id":"theorem_5_12","pdf":[107,109],"lines":[19,26],"issue":"The incidence restrictions give five possible numerical vectors. Existence and uniqueness of a spherical polyhedral type for each vector are not proved."},
-    {"id":"p109_l29","pdf":[109,109],"lines":[28,29],"issue":"Need a regular polyhedral model of another topology and a proof distinguishing it from the sphere."},
     {"id":"p110_l26_refinement","pdf":[110,110],"lines":[26,41],"issue":"Geometric refinement and agreement of the standard outputs for homeomorphic surfaces are missing. Existence of a standard form is not its uniqueness."},
     {"id":"theorem_5_13","pdf":[111,112],"lines":[2,11],"issue":"The proof covers finite move sequences, not a reduction of arbitrary homeomorphic surface complexes to a common presentation."},
     {"id":"p111_l15","pdf":[111,112],"lines":[15,11],"issue":"The operations have count-level representatives but no complete translation of the topological cuts and gluings."},

@@ -16,7 +16,7 @@ private lemma liftFaces {m n : ℕ} {f : ⦋m⦌ ⟶ ⦋n⦌} {L : List ℕ} (wo
   | empty => exact ⟨𝟙 _, toSimplexCategory.map_id _⟩
   | skip i _ _ ih =>
     obtain ⟨p, hp⟩ := ih
-    exact ⟨p ≫ δ i, by rw [Functor.map_comp, hp, toSimplexCategory_map_δ]⟩
+    exact ⟨p ≫ δ i, by rw [Functor.map_comp, hp, toSimplexCategory_map_δ] <;> rfl⟩
 
 private lemma liftFolds {m n : ℕ} {f : ⦋m⦌ ⟶ ⦋n⦌} {L : List ℕ} (word : Identifications f L) :
     ∃ p : mk m ⟶ mk n, toSimplexCategory.map p = f := by
@@ -24,7 +24,7 @@ private lemma liftFolds {m n : ℕ} {f : ⦋m⦌ ⟶ ⦋n⦌} {L : List ℕ} (wo
   | empty => exact ⟨𝟙 _, toSimplexCategory.map_id _⟩
   | fold i _ _ ih =>
     obtain ⟨p, hp⟩ := ih
-    exact ⟨σ i ≫ p, by rw [Functor.map_comp, hp, toSimplexCategory_map_σ]⟩
+    exact ⟨σ i ≫ p, by rw [Functor.map_comp, hp, toSimplexCategory_map_σ] <;> rfl⟩
 
 private theorem liftArrow {a b : SimplexCategory} (f : a ⟶ b) :
     ∃ p : mk a.len ⟶ mk b.len, toSimplexCategory.map p = f := by
@@ -48,7 +48,9 @@ private lemma equalFolds {p q : x ⟶ y} (hp : P_σ p) (hq : P_σ q)
   obtain ⟨R, hr, right, second⟩ := foldWord q hq
   have agree (j : ℕ) (bound : j < x.len + 1) : simplicialEvalσ L j = simplicialEvalσ R j := by
     rw [← simplicialEvalσ_of_isAdmissible L x.len y.len left hl j bound,
-      ← simplicialEvalσ_of_isAdmissible R x.len y.len right hr j bound, ← first, ← second, same]
+      ← simplicialEvalσ_of_isAdmissible R x.len y.len right hr j bound, ← first, ← second]
+    exact congrArg (fun f : toSimplexCategory.obj x ⟶ toSimplexCategory.obj y =>
+      (f.toOrderHom ⟨j,bound⟩).val) same
   have eq : L = R := by
     apply (isAdmissible_iff_pairwise_and_le.mp left).1.eq_of_mem_iff
       (isAdmissible_iff_pairwise_and_le.mp right).1
@@ -76,7 +78,7 @@ private lemma lastFace {n : ℕ} (p : x ⟶ mk (n+1)) (pure : P_δ p) (i : Fin (
     (miss : ∀ k, (toSimplexCategory.map p).toOrderHom k ≠ i) :
     ∃ (j : Fin (n+2)) (q : x ⟶ mk n), P_δ q ∧ p = q ≫ δ j := by
   cases pure with
-  | id => exact (miss i (by rw [Functor.map_id] <;> rfl)).elim
+  | id => exact (miss i (by erw [toSimplexCategory.map_id] <;> rfl)).elim
   | of _ h =>
     obtain ⟨j⟩ := h
     exact ⟨j, 𝟙 _, P_δ.id_mem _, (Category.id_comp _).symm⟩
@@ -107,12 +109,12 @@ private lemma peel {n : ℕ} (p : x ⟶ mk (n+1)) (pure : P_δ p) (i : Fin (n+2)
       rcases lt_or_ge k.castSucc j with lt | le
       · rw [Fin.succAbove_of_castSucc_lt _ _ lt]
         obtain ⟨l, rfl⟩ := Fin.eq_succ_of_ne_zero (Fin.ne_zero_of_lt lt)
-        have order : k ≤ l := by omega
+        have order : k ≤ l := Nat.le_of_lt_succ (show k.val < l.val + 1 from lt)
         exact ⟨r ≫ δ l, by rw [Category.assoc, δ_comp_δ order, Category.assoc]⟩
       · rw [Fin.succAbove_of_le_castSucc _ _ le]
         obtain ⟨l, rfl⟩ := Fin.eq_castSucc_of_ne_last
           (Fin.ne_last_of_lt (le.trans_lt Fin.castSucc_lt_succ))
-        have order : l ≤ k := by omega
+        have order : l ≤ k := show l.val ≤ k.val from le
         exact ⟨r ≫ δ l, by rw [Category.assoc, ← δ_comp_δ order, Category.assoc]⟩
 
 private lemma removeFace {n : ℕ} (p : x ⟶ mk (n+1)) (i : Fin (n+2))
@@ -120,7 +122,7 @@ private lemma removeFace {n : ℕ} (p : x ⟶ mk (n+1)) (i : Fin (n+2))
     ∃ q : x ⟶ mk n, p = q ≫ δ i := by
   obtain ⟨z, e, m, he, hm, rfl⟩ := exists_P_σ_P_δ_factorization p
   haveI := isSplitEpi_toSimplexCategory_map_of_P_σ he
-  have onto := SimplexCategory.epi_iff_surjective.mp (inferInstanceAs (Epi (toSimplexCategory.map e)))
+  have onto := (SimplexCategory.epi_iff_surjective (f := toSimplexCategory.map e)).mp inferInstance
   rw [Functor.map_comp] at miss
   obtain ⟨q, rfl⟩ := peel m hm i (by
     intro j
@@ -151,11 +153,11 @@ private def sectionFunctor : SimplexCategory ⥤ SimplexCategoryGenRel where
   map f := (liftArrow f).choose
   map_id a := by
     apply faithful
-    rw [(liftArrow _).choose_spec, Functor.map_id]
+    exact (liftArrow (𝟙 a)).choose_spec.trans (toSimplexCategory.map_id (mk a.len)).symm
   map_comp f g := by
     apply faithful
     rw [(liftArrow _).choose_spec, Functor.map_comp, (liftArrow _).choose_spec,
-      (liftArrow _).choose_spec]
+      (liftArrow _).choose_spec] <;> rfl
 
 private lemma sectionFace {n : ℕ} (i : Fin (n+2)) :
     sectionFunctor.map (SimplexCategory.δ i) = δ i :=
@@ -182,20 +184,40 @@ structure GeneratorData (C : Type u) [Category.{v} C] where
   after : ∀ {n : ℕ} {i : Fin (n+2)} {j : Fin (n+1)}, j.castSucc < i →
     face i.succ ≫ fold j.castSucc = fold j ≫ face i
 
+private def GeneratorData.edges (D : GeneratorData C) : FreeSimplexQuiver ⥤q C where
+  obj n := D.obj n.len
+  map f := match f with
+    | FreeSimplexQuiver.Hom.δ i => D.face i
+    | FreeSimplexQuiver.Hom.σ i => D.fold i
+
+-- A one-edge path starts with an identity. In an arbitrary target
+-- category its removal is a law, not a definitional reduction.
+private lemma GeneratorData.onEdge (D : GeneratorData C) {a b : FreeSimplexQuiver} (f : a ⟶ b) :
+    (Paths.lift D.edges).map ((Paths.of FreeSimplexQuiver).map f) = D.edges.map f :=
+  Paths.lift_toPath D.edges f
+
 private def GeneratorData.evaluate (D : GeneratorData C) : SimplexCategoryGenRel ⥤ C :=
-  CategoryTheory.Quotient.lift FreeSimplexQuiver.homRel
-    (Paths.lift
-      { obj := fun n => D.obj n.len
-        map f := match f with
-          | FreeSimplexQuiver.Hom.δ i => D.face i
-          | FreeSimplexQuiver.Hom.σ i => D.fold i })
-    (fun _ _ _ _ relation => match relation with
-      | .δ_comp_δ h => D.faces h
-      | .σ_comp_σ h => D.folds h
-      | .δ_comp_σ_of_le h => D.before h
-      | .δ_comp_σ_self => D.cancelLeft _
-      | .δ_comp_σ_succ => D.cancelRight _
-      | .δ_comp_σ_of_gt h => D.after h)
+  CategoryTheory.Quotient.lift FreeSimplexQuiver.homRel (Paths.lift D.edges) (by
+    intro _ _ _ _ relation
+    cases relation with
+    | δ_comp_δ h =>
+      simp only [CategoryTheory.Functor.map_comp, GeneratorData.onEdge]
+      exact D.faces h
+    | σ_comp_σ h =>
+      simp only [CategoryTheory.Functor.map_comp, GeneratorData.onEdge]
+      exact D.folds h
+    | δ_comp_σ_of_le h =>
+      simp only [CategoryTheory.Functor.map_comp, GeneratorData.onEdge]
+      exact D.before h
+    | @δ_comp_σ_self n i =>
+      simp only [CategoryTheory.Functor.map_comp, GeneratorData.onEdge, CategoryTheory.Functor.map_id]
+      exact D.cancelLeft i
+    | @δ_comp_σ_succ n i =>
+      simp only [CategoryTheory.Functor.map_comp, GeneratorData.onEdge, CategoryTheory.Functor.map_id]
+      exact D.cancelRight i
+    | δ_comp_σ_of_gt h =>
+      simp only [CategoryTheory.Functor.map_comp, GeneratorData.onEdge]
+      exact D.after h)
 
 open Presentation in
 theorem corollary_11_1_4_exists (D : GeneratorData C) :
@@ -206,9 +228,13 @@ theorem corollary_11_1_4_exists (D : GeneratorData C) :
         eqToHom (e _) ≫ D.fold i) := by
   refine ⟨sectionFunctor ⋙ D.evaluate, fun _ => rfl, ?_, ?_⟩
   · intro n i
-    simp only [Functor.comp_map, sectionFace, eqToHom_refl, Category.comp_id, Category.id_comp] <;> rfl
+    simp only [Functor.comp_map, sectionFace]
+    change (𝟙 _ ≫ D.face i) ≫ 𝟙 _ = 𝟙 _ ≫ D.face i
+    exact Category.comp_id _
   · intro n i
-    simp only [Functor.comp_map, sectionFold, eqToHom_refl, Category.comp_id, Category.id_comp] <;> rfl
+    simp only [Functor.comp_map, sectionFold]
+    change (𝟙 _ ≫ D.fold i) ≫ 𝟙 _ = 𝟙 _ ≫ D.fold i
+    exact Category.comp_id _
 abbrev FunctorFromCosimplicialRelations := @corollary_11_1_4_exists
 
 end Laures.ABasicCourseInTopology.Chapter11

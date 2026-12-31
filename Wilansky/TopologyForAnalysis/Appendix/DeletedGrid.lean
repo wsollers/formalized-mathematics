@@ -79,7 +79,10 @@ private theorem thin {A : Set D} (bounded : Pseudobounded (edge '' A)) : A.Finit
       refine ⟨_,((isolated m).preimage (continuous_snd.comp continuous_subtype_val)).mem_nhds
         (x := p) eq.symm,(finite_Iic m).subset ?_⟩
       rintro n ⟨q,hit,same⟩
-      exact le_of_not_gt fun lt => hit.2 ⟨m,lt,(show q.val.2 = ↑m from same).symm⟩
+      change n ≤ m
+      apply le_of_not_gt
+      intro lt
+      exact hit.2 ⟨m,lt,(show q.val.2 = ↑m from same).symm⟩
     obtain ⟨a,eq⟩ := ne_infty_iff_exists.mp first
     refine ⟨_,((isolated a).preimage (continuous_fst.comp continuous_subtype_val)).mem_nhds
       (x := p) eq.symm,((finite_singleton a).preimage distinct.injOn).subset ?_⟩

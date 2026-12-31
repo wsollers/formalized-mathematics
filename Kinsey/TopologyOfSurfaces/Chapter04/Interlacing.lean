@@ -24,20 +24,29 @@ theorem figure_4_55 (w : Fin n → Mark) (i j : Fin n) (order : i < j)
     ∃ u v, Opposing (w u) (w v) ∧ (w u).label ≠ (w i).label ∧
       ((i < u ∧ u < j ∧ j < v) ∨ (u < i ∧ i < v ∧ v < j)) := by
   let cut (k : Fin n) := if i < k ∧ k ≤ j then true else false
+  have step (k : Fin n) : (nextCorner k).val = k.val + 1 ∨
+      (nextCorner k).val = 0 ∧ k.val + 1 = n := by
+    unfold nextCorner
+    split
+    · exact .inl rfl
+    · exact .inr ⟨rfl,by omega⟩
   have start : cut i = false := by simp [cut]
   have finish : cut j = true := by simp [cut,order]
   have afterI : cut (nextCorner i) = true := by
-    simp only [cut,nextCorner,dif_pos (show i.val + 1 < n by omega)]
+    have := step i
+    unfold cut
     exact if_pos (by omega)
   have afterJ : cut (nextCorner j) = false := by
-    unfold cut nextCorner
-    split <;> exact if_neg (by omega)
+    have := step j
+    unfold cut
+    exact if_neg (by omega)
   have stable (k : Fin n) (other : (w k).label ≠ (w i).label) :
       cut (nextCorner k) = cut k := by
     have ni : k ≠ i := by rintro rfl; exact other rfl
     have nj : k ≠ j := by rintro rfl; exact other pair.1.symm
-    unfold cut nextCorner
-    split <;> split_ifs <;> first | rfl | omega
+    have := step k
+    unfold cut
+    split_ifs <;> first | rfl | omega
   obtain ⟨a,b,edge,cross⟩ := p090_l03 (oneVertex j i) cut finish start
   unfold cornerPairs at edge
   obtain ⟨u,_,rest⟩ := List.mem_flatMap.mp edge

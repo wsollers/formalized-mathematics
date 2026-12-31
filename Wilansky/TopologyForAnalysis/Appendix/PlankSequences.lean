@@ -1,5 +1,6 @@
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactTraces
 import Wilansky.TopologyForAnalysis.Chapter08.LocalProperties
+import Wilansky.TopologyForAnalysis.Chapter08.OnePoint
 import Wilansky.TopologyForAnalysis.Chapter14.PlankEdges
 
 noncomputable section
@@ -17,6 +18,12 @@ def space : Set (Plank × OnePoint ℕ) := {p | p.2 = ∞ ∨ p.1 ∈ shortEdge}
 theorem closed : IsClosed space :=
   (isClosed_singleton.preimage continuous_snd).union (problem_14_6_2.1.preimage continuous_fst)
 
+theorem tychonoff : T35Space (↥space) := by
+  haveI : LocallyCompactSpace (↥space) := closed.locallyCompactSpace
+  exact @T35Space.mk _ _ inferInstance p157_l11.2
+
+attribute [local instance] tychonoff
+
 def base (p : Plank) : space := ⟨(p,∞),.inl rfl⟩
 def ray (n : ℕ) (t : OnePoint ℕ) : space := ⟨(rim n,t),.inr rfl⟩
 theorem baseContinuous : Continuous base := (continuous_id.prodMk continuous_const).subtype_mk _
@@ -25,16 +32,16 @@ theorem rayContinuous (n : ℕ) : Continuous (ray n) :=
 
 def pieces : Option (ℕ × ℕ) → Set (↥space)
   | none => range base
-  | some (n,m) => {ray n ↑m}
+  | Option.some (n,m) => {ray n ↑m}
 
 theorem covered : (∀ i, Pseudocompact (pieces i)) ∧ ⋃ i, pieces i = univ := by
   constructor
   · rintro (_ | ⟨n,m⟩)
-    · exact problem_4_2_104 p342_l57 (baseContinuous.subtype_mk (fun x => mem_range_self x))
-        rangeFactorization_surjective
-    · haveI : CompactSpace (pieces (some (n,m))) :=
-        isCompact_iff_compactSpace.mp isCompact_singleton
-      exact problem_7_1_114
+    · change Pseudocompact (range base)
+      exact problem_4_2_104 (f := Set.rangeFactorization base) p342_l57
+        baseContinuous.rangeFactorization rangeFactorization_surjective
+    · change Pseudocompact ({ray n ↑m} : Set (↥space))
+      exact problem_4_2_103_a
   apply eq_univ_of_forall
   rintro ⟨⟨p,t⟩,valid⟩
   by_cases last : t = ∞
@@ -42,7 +49,9 @@ theorem covered : (∀ i, Pseudocompact (pieces i)) ∧ ⋃ i, pieces i = univ :
   have hit : p ∈ shortEdge := Or.resolve_left valid last
   obtain ⟨n,eq⟩ := shortEdgeRange.le hit
   obtain ⟨m,same⟩ := ne_infty_iff_exists.mp last
-  exact mem_iUnion.mpr ⟨some (n,m),show _ = ray n ↑m from Subtype.ext (Prod.ext eq.symm same.symm)⟩
+  subst p
+  subst t
+  exact mem_iUnion.mpr ⟨Option.some (n,m),rfl⟩
 
 private theorem isolated (n : ℕ) : IsOpen ({(↑n : OnePoint ℕ)} : Set (OnePoint ℕ)) := by
   simpa only [image_singleton] using OnePoint.isOpenMap_coe _ (isOpen_discrete {n})
@@ -107,7 +116,7 @@ theorem p367_l71 : ∃ (X : Type 1) (_ : TopologicalSpace X), T35Space X ∧ Loc
     ¬ LocallyCompactSpace (↥(Upsilon X)) := by
   haveI : LocallyCompactSpace CountableOrdinals := p339_l50.1
   haveI : LocallyCompactSpace Plank := p342_l34.2.2
-  exact ⟨↥space,inferInstance,inferInstance,closed.locallyCompactSpace,⟨pieces,covered⟩,fails⟩
+  exact ⟨↥space,inferInstance,PlankSequences.tychonoff,closed.locallyCompactSpace,⟨pieces,covered⟩,fails⟩
 abbrev LocallyCompactCountablePseudocompactUnionLosesLocalCompactness := p367_l71
 
 end Wilansky.TopologyForAnalysis.Appendix

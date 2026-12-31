@@ -94,6 +94,7 @@ import Kinsey.TopologyOfSurfaces.Chapter05.Heawood
 import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveCountries
 import Kinsey.TopologyOfSurfaces.Chapter05.TwistBound
 import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveMinimum
+import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveShell
 import Kinsey.TopologyOfSurfaces.Chapter05.Seven
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary

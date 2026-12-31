@@ -401,6 +401,7 @@ import Wilansky.TopologyForAnalysis.Appendix.ClosedCompactCobases
 import Wilansky.TopologyForAnalysis.Appendix.ClosedImages
 import Wilansky.TopologyForAnalysis.Appendix.ClosedSplits
 import Wilansky.TopologyForAnalysis.Appendix.CompactCovers
+import Wilansky.TopologyForAnalysis.Appendix.ClosedChains
 import Wilansky.TopologyForAnalysis.Appendix.CompactFactors
 import Wilansky.TopologyForAnalysis.Appendix.CompactTests
 import Wilansky.TopologyForAnalysis.Appendix.CompatibleMetrics
@@ -434,6 +435,8 @@ import Wilansky.TopologyForAnalysis.Appendix.LocalMetrics
 import Wilansky.TopologyForAnalysis.Appendix.LongLine
 import Wilansky.TopologyForAnalysis.Appendix.MapSubspaces
 import Wilansky.TopologyForAnalysis.Appendix.MetricCovers
+import Wilansky.TopologyForAnalysis.Appendix.MooreLayers
+import Wilansky.TopologyForAnalysis.Appendix.UniformQuotients
 import Wilansky.TopologyForAnalysis.Appendix.MinimalCompactness
 import Wilansky.TopologyForAnalysis.Appendix.MinimalFilters
 import Wilansky.TopologyForAnalysis.Appendix.MinimalPrimes

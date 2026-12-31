@@ -131,7 +131,10 @@ private theorem stable (f : C(↥space,ℝ)) : ∃ b, {i | f (edge i) ≠ b}.Cou
   choose j good using avoid
   let column : C(Axis ℝ,ℝ) :=
     f.comp ⟨horizontal j,(continuous_id.prodMk continuous_const).subtype_mk _⟩
-  refine ⟨column far,(exceptions column).mono fun i different same => ?_⟩
+  refine ⟨column far,(exceptions column).mono ?_⟩
+  intro i different
+  change column (atIndex i) ≠ column far
+  intro same
   exact good i ⟨j,fun equal => different (equal.symm.trans same),rfl⟩
 
 theorem notReal : ¬ Realcompact (↥space) := by
