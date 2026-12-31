@@ -71,6 +71,7 @@ import Laures.ABasicCourseInTopology.Chapter04.WeakExample
 import Laures.ABasicCourseInTopology.Chapter04.Reflection
 import Laures.ABasicCourseInTopology.Chapter05.Actions
 import Laures.ABasicCourseInTopology.Chapter05.Matrices
+import Laures.ABasicCourseInTopology.Chapter05.SmoothInversion
 import Laures.ABasicCourseInTopology.Chapter05.Orbits
 import Laures.ABasicCourseInTopology.Chapter05.ScalarQuotients
 import Laures.ABasicCourseInTopology.Chapter05.Homogeneous
@@ -119,6 +120,7 @@ import Laures.ABasicCourseInTopology.Chapter07.Wedge
 import Laures.ABasicCourseInTopology.Chapter07.Link
 import Laures.ABasicCourseInTopology.Chapter07.CollapseLink
 import Laures.ABasicCourseInTopology.Chapter07.Torus
+import Laures.ABasicCourseInTopology.Chapter07.AngleOrientation
 import Laures.ABasicCourseInTopology.Chapter07.Mobius
 import Laures.ABasicCourseInTopology.Chapter07.ProjectiveCells
 import Laures.ABasicCourseInTopology.Chapter07.PuncturedPlane

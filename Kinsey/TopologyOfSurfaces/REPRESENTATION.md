@@ -250,6 +250,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
 
 ## Chapter 5
 
+* At `p097_l16` (printed p. 91, PDF 97:16–18) the author points ahead
+  to Chapter 6. Compare two finite lists of chain groups at a common top
+  degree. Isomorphisms in each degree preserve the ranks in Theorem 6.24.
+  The two square identifications in Figure 6.1 have the same cell counts
+  but distinct second groups by `p142_l15`. This is a comparison of the
+  information in the invariants, not a proof of subdivision invariance.
 * Graphs use Chapter 1's `Drawing` topology, with a nonempty vertex set,
   parallel edges, loops and the one-point tree allowed. `Links` names the
   two ends of each edge separately. `Reach` uses all edge-constant

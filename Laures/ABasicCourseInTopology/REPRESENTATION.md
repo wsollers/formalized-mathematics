@@ -167,6 +167,13 @@ Neither status indicates successful elaboration.
 
 ## Chapter05
 
+- At `p094_l35` (printed p. 86, PDF 94:35–36), the hypothesis is
+  `remark_5_1_3`, not `LieGroup`. In the identity chart the slice with
+  first argument fixed at the identity is locally the identity map.
+  The implicit solution gives a smooth candidate for the inverse. Its
+  product with the input stays in the chart by continuity, so chart
+  injectivity and the group law identify it with the actual inverse.
+  Translating to and from the identity uses only smooth multiplication.
 - Actions are jointly continuous. The law predicates use curried functions;
   `MulAction` with `ContinuousSMul` supplies the corresponding left action
   interface. A right action becomes a left action of the opposite group.
@@ -263,6 +270,14 @@ Neither status indicates successful elaboration.
   `Lattice.GL` denotes automorphisms of the rank-two integer lattice
   with the discrete topology. The homeomorphism-space splitting is a
   product of spaces, not an assertion about multiplication of factors.
+- At `p159_l14` (printed p. 152, PDF 159:13–14) the orientation is
+  the ordered pair of positive circle angles. The centered parametrizations
+  are local homeomorphisms with translations as changes of sheet. The
+  supplied proof tests positive frames on the derivative of a local lift
+  fixing zero. Local injectivity makes that lift unique near zero. For the
+  displayed matrix homeomorphisms the linear lift acts on signed area by
+  the determinant. This does not assert differentiability of all torus
+  homeomorphisms.
 - A surface model, a word presentation and an identification of the
   fundamental group of the model are distinct assertions. In particular,
   comparisons of abstract presentations and algebraic pushouts do not

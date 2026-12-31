@@ -69,7 +69,7 @@ private theorem disjointRealBoxes {A I : Type*} (U : A → Set (I → ℝ))
       simp [z,ia,eq]
     exact if_neg ia
   apply countable_univ_iff.mp
-  exact (countable_iUnion few).mono fun a _ => mem_iUnion.mpr ⟨(F a).card,le_rfl⟩
+  exact (countable_iUnion few).mono fun a _ => mem_iUnion.mpr ⟨(F a).card,Nat.le_refl _⟩
 
 -- Take a maximal disjoint family of cylinders inside U. Replacing all
 -- coordinates outside their combined support preserves each cylinder.
@@ -141,8 +141,8 @@ private theorem denseEvaluations {I : Type*} (basis : Module.Basis I ℝ (Contin
   have faithful : Function.Injective pairing := by
     intro g h equal
     exact Subtype.ext (ContinuousLinearMap.ext fun x => DFunLike.congr_fun equal x)
-  obtain ⟨x,agrees⟩ := (LinearMap.flip_surjective_iff₁ (B := pairing)).mpr faithful
-    ((basis.constr ℝ u).comp S.subtype)
+  let prescription : S →ₗ[ℝ] ℝ := (basis.constr ℝ u).domRestrict S
+  obtain ⟨x,agrees⟩ := (LinearMap.flip_surjective_iff₁ (B := pairing)).mpr faithful prescription
   refine ⟨_,inside (fun i => basis i x) ?_,mem_range_self x⟩
   intro i hi
   let g : S := ⟨basis i,Submodule.subset_span (mem_image_of_mem basis hi)⟩
@@ -161,8 +161,8 @@ private theorem liftWeakOpen {I : Type*} (basis : Module.Basis I ℝ (Continuous
     apply continuous_pi
     intro g
     simp only [extend,Module.Basis.constr_apply,Finsupp.sum]
-    exact continuous_finsetSum _ fun i _ => continuous_const.smul
-      (continuous_apply (A := fun _ : I => ℝ) i)
+    exact continuous_finsetSum _ fun i _ =>
+      (continuous_apply (A := fun _ : I => ℝ) i).const_smul (basis.repr g i)
   refine ⟨_,openW.preimage regular,fun x => ?_⟩
   have recovers : extend (fun i => basis i x) = tests (toWeakSpace ℝ E x) := by
     funext g
@@ -211,8 +211,10 @@ namespace WeakExample
 abbrev Index := Set (ℕ → ℝ)
 abbrev Space := Chapter10.SummableSpace Index
 
+private def total : ContinuousRealDual Space := lp.tsumCLM (α := Index) (𝕜 := ℝ) (E := ℝ)
+
 private def level (r : ℝ) : Set (WeakSpace ℝ Space) :=
-  {w | lp.tsumCLM Index ℝ ℝ ((toWeakSpace ℝ Space).symm w) = 1 ∧
+  {w | total ((toWeakSpace ℝ Space).symm w) = 1 ∧
     ∀ i, (toWeakSpace ℝ Space).symm w i ∈ ({0,r} : Set ℝ)}
 
 private lemma closedLevel (r : ℝ) : IsClosed (level r) := by
@@ -220,7 +222,7 @@ private lemma closedLevel (r : ℝ) : IsClosed (level r) := by
       Continuous (fun w => f ((toWeakSpace ℝ Space).symm w)) :=
     WeakBilin.eval_continuous (topDualPairing ℝ Space).flip f
   simp only [level,setOf_and,setOf_forall]
-  refine (isClosed_eq (regular (lp.tsumCLM Index ℝ ℝ)) continuous_const).inter
+  refine (isClosed_eq (regular total) continuous_const).inter
     (isClosed_iInter fun i => ?_)
   exact (show IsClosed ({0,r} : Set ℝ) from ((finite_singleton r).insert 0).isClosed).preimage
     (regular (lp.evalCLM ℝ (fun _ : Index => ℝ) 1 i))
@@ -244,7 +246,7 @@ private lemma disjointLevels : Disjoint (level 1) (level (1/2)) := by
 open scoped Classical in
 private def unit (i : Index) : Space := lp.single 1 i 1
 
-private lemma unitMass (i : Index) : lp.tsumCLM Index ℝ ℝ (unit i) = 1 := by
+private lemma unitMass (i : Index) : total (unit i) = 1 := by
   classical
   change (∑' j, unit i j) = 1
   rw [tsum_eq_single i]
@@ -261,7 +263,7 @@ private lemma midpointMember {i j : Index} (different : i ≠ j) :
     toWeakSpace ℝ Space ((1/2 : ℝ) • (unit i + unit j)) ∈ level (1/2) := by
   classical
   constructor
-  · change lp.tsumCLM Index ℝ ℝ ((1/2 : ℝ) • (unit i + unit j)) = 1
+  · change total ((1/2 : ℝ) • (unit i + unit j)) = 1
     rw [map_smul,map_add,unitMass,unitMass,smul_eq_mul]
     norm_num
   intro k

@@ -26,10 +26,10 @@ close a false original statement.
 | 4.4 | 32 | 2 | 0 | 34 |
 | 4.5 | 52 | 2 | 3 | 57 |
 | Chapter04, PDF 63–92, printed 55–84 | 212 | 7 | 8 | 227 |
-| 5.1 | 46 | 7 | 2 | 55 |
+| 5.1 | 47 | 7 | 1 | 55 |
 | 5.2 | 70 | 4 | 6 | 80 |
 | 5.3 | 42 | 1 | 0 | 43 |
-| Chapter05, PDF 93–108, printed 85–100 | 158 | 12 | 8 | 178 |
+| Chapter05, PDF 93–108, printed 85–100 | 159 | 12 | 7 | 178 |
 | 6.1 | 26 | 4 | 0 | 30 |
 | 6.2 | 48 | 5 | 1 | 54 |
 | 6.3 | 50 | 8 | 4 | 62 |
@@ -37,8 +37,8 @@ close a false original statement.
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 6 | 206 |
 | 7.1 | 63 | 13 | 0 | 76 |
 | 7.2 | 60 | 6 | 1 | 67 |
-| 7.3 | 64 | 2 | 27 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 187 | 21 | 28 | 236 |
+| 7.3 | 65 | 2 | 26 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 188 | 21 | 27 | 236 |
 | 8.1 | 68 | 5 | 4 | 77 |
 | 8.2 | 13 | 1 | 0 | 14 |
 | 8.3 | 21 | 5 | 1 | 27 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 126 | 50 | 18 | 194 |
-| Book total | 1687 | 189 | 149 | 2025 |
+| Book total | 1689 | 189 | 147 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -117,10 +117,11 @@ Chapter05 covers continuous actions, coset and orbit spaces, orthonormal
 frames, Grassmannians, fixed loci, Weyl groups and proper actions. Exercises
 82–98 have 29 exercise records, all with unverified drafts, including the
 flag stabilizers, the two origin charts and descent of properness.
-Eight records remain open:
+The supplied [inversion proof](Chapter05/SmoothInversion.lean) for
+Remark 5.1.3 (`p094_l35`) applies the implicit function theorem at the
+identity without assuming continuity of inversion. Seven records remain open:
 
-- Automatic smoothness of inversion and existence of faithful finite-dimensional
-  representations of compact Lie groups.
+- Existence of faithful finite-dimensional representations of compact Lie groups.
 - A projective dimension mismatch, with a separate corrected phase criterion.
 - Five symmetric-product items: the complex homeomorphism and its misindexed
   formula, the real non-homeomorphism claim and its higher-degree version,
@@ -160,9 +161,13 @@ The supplied [interval collapse](Chapter07/CollapseLink.lean) in §7.3
 (`p155_l16`) gives a homotopy inverse and both homotopies for the torus
 axes. This is separate from the earlier open-cover group calculation.
 
-The other 23 open items include functorial realization of arbitrary groups,
+The [orientation calculation](Chapter07/AngleOrientation.lean) on p. 152
+(`p159_l14`) uses centered angle charts for the matrix homeomorphisms.
+It does not use the contractibility of the based kernel.
+
+The other 22 open items include functorial realization of arbitrary groups,
 graph and punctured-plane comparisons, geometric surface presentations
-and classification, the based torus kernel and mapping classes, orientation,
+and classification, the based torus kernel and mapping classes,
 and lens spaces and general three-manifold splittings. The translation
 homomorphism claim retains its original open record, with a counterexample
 and a separate homeomorphism statement. No Lean elaboration or compilation
@@ -301,7 +306,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 149 open items in
+Outlook. There is no next chapter. The 147 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

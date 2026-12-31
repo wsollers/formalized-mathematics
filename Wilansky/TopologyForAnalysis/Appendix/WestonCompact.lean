@@ -17,7 +17,7 @@ theorem p373_l36 {X : Type*} [t : TopologicalSpace X] (maximal : WestonMaximal t
     apply closed
     apply eq_empty_iff_forall_notMem.mpr
     intro y hy
-    have same : y = x := interior_subset hy
+    have same : y = x := mem_singleton_iff.mp (interior_subset hy)
     subst y
     have whole : interior ({x} : Set X) = {x} :=
       Subset.antisymm interior_subset (singleton_subset_iff.mpr hy)
@@ -45,9 +45,11 @@ theorem p373_l36 {X : Type*} [t : TopologicalSpace X] (maximal : WestonMaximal t
   · rintro ⟨x,hx⟩ finite
     have isolated : IsOpen ({x} : Set U) := by
       have same : interior S \ (S \ {x}) = {x} := by
-        apply Subset.antisymm _ (singleton_subset_iff.mpr ⟨hx,fun h => h.2 rfl⟩)
-        exact fun y hy => Classical.byContradiction fun different =>
-          hy.2 ⟨interior_subset hy.1,different⟩
+        refine Subset.antisymm ?_ ?_
+        · intro y hy
+          by_contra different
+          exact hy.2 ⟨interior_subset hy.1,different⟩
+        · exact singleton_subset_iff.mpr ⟨hx,fun h => h.2 rfl⟩
       rw [← same]
       exact isOpen_interior.sdiff finite.sdiff.isClosed
     exact crowded x.val (by simpa using openU.isOpenMap_subtype_val _ isolated)

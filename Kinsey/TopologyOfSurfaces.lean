@@ -112,6 +112,7 @@ import Kinsey.TopologyOfSurfaces.Chapter06.ShellTrees
 import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceComparison
 import Kinsey.TopologyOfSurfaces.Chapter06.ThreePages
 import Kinsey.TopologyOfSurfaces.Chapter06.Betti
+import Kinsey.TopologyOfSurfaces.Chapter06.EulerComparison
 import Kinsey.TopologyOfSurfaces.Chapter06.Comparisons
 import Kinsey.TopologyOfSurfaces.Chapter07.Cellular
 import Kinsey.TopologyOfSurfaces.Chapter07.CellImages

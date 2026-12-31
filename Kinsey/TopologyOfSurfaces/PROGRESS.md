@@ -12,7 +12,7 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 150 | 0 | 67 | 217 | 9/21 fully drafted, 3 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 133 | 1 | 56 | 190 | 10/20 fully drafted, 3 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 134 | 1 | 55 | 190 | 10/20 fully drafted, 3 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 143 | 4 | 25 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
 | Chapter07, §§7.1–7.4 | 150–175 | 151 | 4 | 19 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
@@ -20,7 +20,7 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 25 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1580 | 61 | 291 | 1932 | 176/218 as printed, 5 repaired, 20 partial, 17 outstanding |
+| Book | 7–261 | 1581 | 61 | 290 | 1932 | 176/218 as printed, 5 repaired, 20 partial, 17 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -90,6 +90,11 @@ some drafted parts. Across Chapters 1–5, 171 of 214 exercise records have
 drafts as stated. The tree catalogue includes parent lists through order
 eight but not their classification. Figure 5.2(a) shows eight spokes,
 inconsistent with the six-edge count in the prose.
+
+The [homology comparison](Chapter06/EulerComparison.lean) on p. 91
+(`p097_l16`) joins Chapter 6's Euler–Poincaré formula and the two square
+calculations. It does not assume that arbitrary homeomorphisms preserve
+the cellular groups. This is a draft pending Lean CI.
 
 The supplied [pyramid family](Chapter05/Pyramids.lean) on p. 103
 (`p109_l28`) gives irregular shells of unbounded size with all edge
@@ -276,7 +281,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 291 matching open issues and 84 exclusions
+1,932 distinct item IDs, 290 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.
