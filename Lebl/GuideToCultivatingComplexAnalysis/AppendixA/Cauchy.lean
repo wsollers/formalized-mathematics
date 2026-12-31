@@ -137,4 +137,26 @@ theorem p250_l46 :
   exact missing ⟨p.val, p.property, LimitByTails.mpr intervalTails⟩
 abbrev ReciprocalsLoseLimit := @p250_l46 -- 250:46-51
 
+/-- Proposition A.4.5, supplied proof for Exercise A.4.1.
+View a Cauchy sequence of the subspace as a sequence in X.
+Closedness keeps the ambient limit in the subspace, where
+the same distances give convergence. -/
+theorem proposition_A_4_5 {S : Set X} [CompleteSpace X] (closed : IsClosed S) :
+    CompleteSpace S := by
+  apply CompletenessBySequences.mpr
+  intro u cauchy
+  let points (n : ℕ) : X := (u n).val
+  have tails := CauchyTailTest.mp cauchy
+  have inSpace : CauchySeq points := CauchyTailTest.mpr tails
+  obtain ⟨p, converges⟩ :=
+    CompletenessBySequences.mp (inferInstance : CompleteSpace X) points inSpace
+  have member : p ∈ S :=
+    NoLimitOutsideClosedSet closed (fun n => (u n).property) converges
+  have close := LimitByTails.mp converges
+  exact ⟨⟨p, member⟩, LimitByTails.mpr close⟩
+abbrev CompletenessOfClosedSubspace := @proposition_A_4_5 -- 250:52-53
+
+abbrev exercise_A_4_1 := @proposition_A_4_5
+abbrev InheritCompleteness := @exercise_A_4_1 -- 250:54-55
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
