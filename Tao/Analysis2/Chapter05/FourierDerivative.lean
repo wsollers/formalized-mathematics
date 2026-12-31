@@ -1,4 +1,5 @@
 import Tao.Analysis2.Chapter05.DifferentiableFourierSeries
+import Tao.Analysis2.Chapter05.PlancherelTheorem
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import Mathlib.Analysis.PSeries
 

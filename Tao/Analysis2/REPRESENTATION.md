@@ -2515,9 +2515,15 @@ pointwise convergence by Exercise 3.2.2(a).
 
 At a point of differentiability divide the change in the input by the
 change in the first character, filling each removable singularity by a
-derivative ratio. The Fourier sums of the resulting identity telescope.
-Plancherel for the continuous quotient forces both boundary terms to
-vanish. For the uniform result, Exercise 5.5.4 gives the derivative
+derivative ratio. Multiplying this continuous quotient by the first
+character shifts its coefficients by one, since the two Darboux
+integrands agree. For the constant value at the base point only
+the zero frequency contributes. Subtract that term and telescope.
+The two boundary terms involve frequencies −N−1 and N of the
+quotient. Both sequences of frequencies are injective, so Plancherel
+makes both coefficients tend to zero. Their character factors have
+norm one. Differentiability at the base point alone therefore
+suffices for convergence there. For the uniform result, Exercise 5.5.4 gives the derivative
 coefficients by integration by parts. Plancherel for the derivative
 and the reciprocal square series give the hypothesis of Theorem 5.5.3.
 

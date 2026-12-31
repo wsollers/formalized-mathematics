@@ -1,4 +1,4 @@
-import Tao.Analysis2.Chapter05.PlancherelTheorem
+import Tao.Analysis2.Chapter05.ContinuousPlancherel
 
 /-! Remark 5.5.2 (PDF 121). Supplied proof of the differentiable
 case. Divide the change in the input by the change in the first

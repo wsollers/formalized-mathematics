@@ -41,7 +41,9 @@ theorem lineDerivative (x : ℝ) : HasDerivAt lineAsComplex (-2) x := by
 theorem lineTransform (hn : n ≠ 0) :
     FourierTransform lineAsComplex n * angularFactor (-n:ℤ) = -2 := by
   rw [transformParts n lineContinuous (g := fun _ => -2) continuous_const lineDerivative,
-    constantCoefficient,if_neg (Ne.symm hn)]
+    show FourierTransform (fun _ => -2) n = 0 from
+      (congrFun (fourierTransformExtension (constantInput (-2))) n).trans
+        ((constantCoefficient (-2) n).trans (if_neg (Ne.symm hn)))]
   norm_num [lineAsComplex,descendingLine]
 
 theorem quadraticTransform (hn : n ≠ 0) :

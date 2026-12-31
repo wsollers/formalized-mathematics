@@ -12,24 +12,46 @@ noncomputable section
 open Filter Topology
 open scoped ComplexConjugate
 
-variable {f g : ℝ → ℂ} {x : ℝ} {a : ℂ}
+variable {x : ℝ} {a : ℂ}
 
-theorem shiftedCoefficient (g : ℝ → ℂ) (n : ℤ) :
-    FourierTransform (character 1 * g) n = FourierTransform g (n-1) := by
-  unfold FourierTransform PeriodicInner
-  congr 1
-  funext t
-  rw [Pi.mul_apply,← characterNeg,← characterNeg,
-    show -(n-1) = 1 + -n by omega,characterAdd,Pi.mul_apply]
-  ring
+def modulateByFirst (g : ContinuousPeriodicFunction) : ContinuousPeriodicFunction :=
+  ⟨character 1 * g.val, (lemma_5_1_5_b (p113_l29 1) g.property 0).2.2.1⟩
+
+def scaledInput (b : ℂ) (g : ContinuousPeriodicFunction) : ContinuousPeriodicFunction :=
+  ⟨fun t => b * g.val t, scalePeriodic b g.property⟩
+
+def constantInput (b : ℂ) : ContinuousPeriodicFunction := ⟨fun _ => b, p109_l18 b⟩
+
+theorem scaledCoefficient (b : ℂ) (g : ContinuousPeriodicFunction) (n : ℤ) :
+    ContinuousFourierTransform (scaledInput b g) n = b * ContinuousFourierTransform g n :=
+  (lemma_5_2_5_c g.property (p113_l29 n) g.property b).2
+
+theorem differenceCoefficient (f g : ContinuousPeriodicFunction) (n : ℤ) :
+    ContinuousFourierTransform (periodicDifference f g) n =
+      ContinuousFourierTransform f n - ContinuousFourierTransform g n :=
+  continuousInnerDifferenceLeft f g (characterFunction n)
+
+/-- Both coefficients are the Darboux area of the same integrand. -/
+theorem shiftedCoefficient (g : ContinuousPeriodicFunction) (n : ℤ) :
+    ContinuousFourierTransform (modulateByFirst g) n = ContinuousFourierTransform g (n-1) := by
+  have same : (fun t => (modulateByFirst g).val t * character (-n) t) =
+      (fun t => g.val t * character (-(n-1)) t) := by
+    funext t
+    change character 1 t * g.val t * character (-n) t = _
+    rw [show -(n-1) = 1 + -n by omega, characterAdd, Pi.mul_apply]
+    ring
+  have area := fourierCharacterArea (modulateByFirst g) n
+  rw [same] at area
+  exact area.unique (fourierCharacterArea g (n-1))
 
 theorem constantCoefficient (b : ℂ) (n : ℤ) :
-    FourierTransform (fun _ => b) n = if 0 = n then b else 0 := by
-  have he : (fun _ : ℝ => b) = fun t => b * character 0 t := by
+    ContinuousFourierTransform (constantInput b) n = if 0 = n then b else 0 := by
+  have constant : constantInput b = scaledInput b (characterFunction 0) := by
+    apply Subtype.ext
     funext t
+    change b = b * character 0 t
     simp [characterZero]
-  rw [he,FourierTransform,innerScaleLeft (p113_l29 0) (p113_l29 n) b,
-    (extendedCharacterOrthonormal 0 n).1]
+  rw [constant, scaledCoefficient, ContinuousFourierTransform, (lemma_5_3_5 0 n).1]
   split <;> simp
 
 theorem characterTelescoping (A : ℤ → ℂ) (N : ℕ) :
@@ -50,68 +72,76 @@ theorem characterTelescoping (A : ℤ → ℂ) (N : ℕ) :
       show -((N:ℤ)+1)+1 = -N by omega]
     ring
 
-theorem dividedCoefficient (hf : ContinuousPeriodic f) (hd : HasDerivAt f a x) (n : ℤ) :
-    let g := characterQuotient f x a
-    FourierTransform f n - FourierTransform (fun _ => f x) n =
-      FourierTransform g (n-1) - character 1 x * FourierTransform g n := by
-  let g := characterQuotient f x a
-  have hg : ContinuousPeriodic g := characterQuotientContinuous hf hd
-  have he : f - (fun _ => f x) = character 1 * g - fun t => character 1 x * g t := by
-    funext y
-    rw [Pi.sub_apply,Pi.sub_apply,Pi.mul_apply,characterQuotientIdentity hf x y a,sub_mul]
-  have h := congrArg (fun u => PeriodicInner u (character n)) he
-  change PeriodicInner (f - (fun _ => f x)) (character n) =
-    PeriodicInner (character 1 * g - fun t => character 1 x * g t) (character n) at h
-  rw [innerDifferenceLeft hf (p109_l18 _) (p113_l29 n),
-    innerDifferenceLeft (lemma_5_1_5_b (p113_l29 1) hg 0).2.2.1
-      (scalePeriodic _ hg) (p113_l29 n),innerScaleLeft hg (p113_l29 n)] at h
-  exact h.trans (congrArg (fun z => z - character 1 x * FourierTransform g n)
-    (shiftedCoefficient g n))
+def quotientInput (f : ContinuousPeriodicFunction) (derivative : HasDerivAt f.val a x) :
+    ContinuousPeriodicFunction :=
+  ⟨characterQuotient f.val x a, characterQuotientContinuous f.property derivative⟩
 
-theorem dividedPartialSum (hf : ContinuousPeriodic f) (hd : HasDerivAt f a x) (N : ℕ) :
-    let g := characterQuotient f x a
-    fourierSum N f x - f x =
-      FourierTransform g (-N-1) * character (-N) x -
-      FourierTransform g N * character (N+1) x := by
-  let g := characterQuotient f x a
-  let A (n : ℤ) := FourierTransform g (n-1) * character n x
-  have hc : (∑ n ∈ frequencyBand N, FourierTransform (fun _ => f x) n * character n x) = f x := by
-    have hz : (0:ℤ) ∈ frequencyBand N := inFrequencyBand.mpr (by omega)
-    rw [Finset.sum_eq_single_of_mem 0 hz]
-    · simp [constantCoefficient,characterZero]
-    · intro n _ hn
-      simp [constantCoefficient,Ne.symm hn]
-  have ht : fourierSum N f x - f x = ∑ n ∈ frequencyBand N, (A n - A (n+1)) := by
-    rw [fourierSum,trigSumAt]
-    conv_lhs => rhs; rw [← hc]
+theorem dividedCoefficient (f : ContinuousPeriodicFunction) (derivative : HasDerivAt f.val a x)
+    (n : ℤ) :
+    let g := quotientInput f derivative
+    ContinuousFourierTransform f n - ContinuousFourierTransform (constantInput (f.val x)) n =
+      ContinuousFourierTransform g (n-1) - character 1 x * ContinuousFourierTransform g n := by
+  let g := quotientInput f derivative
+  have identity : periodicDifference f (constantInput (f.val x)) =
+      periodicDifference (modulateByFirst g) (scaledInput (character 1 x) g) := by
+    apply Subtype.ext
+    funext y
+    change f.val y - f.val x = character 1 y * g.val y - character 1 x * g.val y
+    rw [← sub_mul]
+    exact characterQuotientIdentity f.property x y a
+  rw [← differenceCoefficient, identity, differenceCoefficient, shiftedCoefficient, scaledCoefficient]
+
+theorem dividedPartialSum (f : ContinuousPeriodicFunction) (derivative : HasDerivAt f.val a x)
+    (N : ℕ) :
+    let g := quotientInput f derivative
+    continuousFourierSum N f x - f.val x =
+      ContinuousFourierTransform g (-N-1) * character (-N) x -
+      ContinuousFourierTransform g N * character (N+1) x := by
+  let g := quotientInput f derivative
+  let A (n : ℤ) := ContinuousFourierTransform g (n-1) * character n x
+  have constant : (∑ n ∈ frequencyBand N,
+      ContinuousFourierTransform (constantInput (f.val x)) n * character n x) = f.val x := by
+    have included : (0:ℤ) ∈ frequencyBand N := inFrequencyBand.mpr (by omega)
+    rw [Finset.sum_eq_single_of_mem 0 included]
+    · simp [constantCoefficient, characterZero]
+    · intro n _ nonzero
+      simp [constantCoefficient, Ne.symm nonzero]
+  have expansion : continuousFourierSum N f x - f.val x =
+      ∑ n ∈ frequencyBand N, (A n - A (n+1)) := by
+    rw [continuousFourierSum, trigSumAt]
+    conv_lhs => rhs; rw [← constant]
     rw [← Finset.sum_sub_distrib]
     apply Finset.sum_congr rfl
     intro n _
-    rw [← sub_mul,dividedCoefficient hf hd n]
+    rw [← sub_mul, dividedCoefficient f derivative n]
     unfold A g
-    rw [add_sub_cancel_right,characterAdd,Pi.mul_apply]
+    rw [add_sub_cancel_right, characterAdd, Pi.mul_apply]
     ring
-  rw [ht,characterTelescoping]
+  rw [expansion, characterTelescoping]
   unfold A
   rw [add_sub_cancel_right]
 
-theorem coefficientVanish (hg : ContinuousPeriodic g) (φ : ℕ → ℤ)
-    (hφ : Function.Injective φ) (ψ : ℕ → ℤ) (x : ℝ) :
-    Tendsto (fun N => FourierTransform g (φ N) * character (ψ N) x) atTop (𝓝 0) := by
-  have h := ((extendedPlancherel hg).1.summable.comp_injective hφ).tendsto_atTop_zero.sqrt
+theorem coefficientVanish (g : ContinuousPeriodicFunction) (frequency : ℕ → ℤ)
+    (injective : Function.Injective frequency) (phase : ℕ → ℤ) (x : ℝ) :
+    Tendsto (fun N => ContinuousFourierTransform g (frequency N) * character (phase N) x)
+      atTop (𝓝 0) := by
+  have limit := ((theorem_5_5_4 g).1.summable.comp_injective injective).tendsto_atTop_zero.sqrt
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
-  simp only [norm_mul,characterUnitNorm,mul_one]
-  simpa only [Function.comp_apply,Real.sqrt_sq (norm_nonneg _),Real.sqrt_zero] using h
+  simp only [norm_mul, characterUnitNorm, mul_one]
+  simpa only [Function.comp_apply, Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] using limit
 
-theorem remark_5_5_2_pointwise (hf : ContinuousPeriodic f) (hd : HasDerivAt f a x) :
-    Tendsto (fun N => fourierSum N f x) atTop (𝓝 (f x)) := by
-  have hg := characterQuotientContinuous hf hd
-  have hl := coefficientVanish hg (fun n => -(n:ℤ)-1) (by intro i j h; simpa using h) (fun n => -n) x
-  have hr := coefficientVanish hg (fun n => (n:ℤ)) (by intro i j h; simpa using h) (fun n => n+1) x
+/-- Differentiability at the single point x suffices for convergence there. -/
+theorem remark_5_5_2_pointwise (f : ContinuousPeriodicFunction) (derivative : HasDerivAt f.val a x) :
+    Tendsto (fun N => continuousFourierSum N f x) atTop (𝓝 (f.val x)) := by
+  let g := quotientInput f derivative
+  have left := coefficientVanish g (fun n => -(n:ℤ)-1)
+    (by intro i j equal; simpa using equal) (fun n => -n) x
+  have right := coefficientVanish g (fun n => (n:ℤ))
+    (by intro i j equal; simpa using equal) (fun n => n+1) x
   apply tendsto_iff_norm_sub_tendsto_zero.mpr
   apply tendsto_zero_iff_norm_tendsto_zero.mp
-  simp_rw [dividedPartialSum hf hd]
-  simpa only [sub_zero] using hl.sub hr
+  simp_rw [dividedPartialSum f derivative]
+  simpa only [sub_zero] using left.sub right
 
 abbrev DifferentiableFourierPointwise := @remark_5_5_2_pointwise
 
