@@ -8,65 +8,79 @@ namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
-open Chapter04 Tao.Analysis1.Chapter06 Tao.Analysis1.Chapter07
+open Chapter04 Filter Topology
 
-theorem partialSumAtZero (f : ℝ → ℂ) (N : ℕ) :
-    fourierSum N f 0 = ∑ n ∈ frequencyBand N, FourierTransform f n := by
-  rw [fourierSum,trigSumAt]
+theorem partialSumAtZero (f : ContinuousPeriodicFunction) (N : ℕ) :
+    continuousFourierSum N f 0 = ∑ n ∈ frequencyBand N, ContinuousFourierTransform f n := by
+  rw [continuousFourierSum, trigSumAt]
   exact Finset.sum_congr rfl fun n _ => by
     rw [character,definition_5_3_1,harmonicAtZero,mul_one]
 
-theorem oddWaveCoefficientPositive (N : ℕ) (n : ℤ) (hn : n ∈ frequencyBand N) :
-    0 ≤ (FourierTransform (oddWave N) n).re := by
-  rw [oddWaveCoefficient N n hn]
-  rw [inFrequencyBand] at hn
+theorem oddWaveCoefficientPositive (N : ℕ) (n : ℤ) (inside : n ∈ frequencyBand N) :
+    0 ≤ (ContinuousFourierTransform (continuousOddWave N) n).re := by
+  rw [oddWaveCoefficient N n inside]
+  rw [inFrequencyBand] at inside
   exact add_nonneg (one_div_nonneg.mpr (halfFrequencyPositive (by omega)).le)
     (one_div_nonneg.mpr (halfFrequencyPositive (by omega)).le)
 
-theorem oddWaveLowerBound (N k : ℕ) (hk : k ≤ N) :
-    unitFrac k ≤ 2*firstSineZero * (FourierTransform (oddWave N) (N-k)).re := by
-  have hp := p104_l06.1
-  have ht : (N:ℤ)-k ∈ frequencyBand N := inFrequencyBand.mpr (by omega)
-  rw [oddWaveCoefficient N _ ht,sub_sub_cancel]
-  have hu := halfFrequencyPositive (k := (N:ℤ)+(N-k)) (by omega)
-  have hv := halfFrequencyPositive (k := (k:ℤ)) (by omega)
+/-- Retain the positive term with denominator (2k + 1)π at frequency
+N − k. Multiplication by 2π makes it at least 1 / (k + 1). -/
+theorem oddWaveLowerBound (N k : ℕ) (before : k ≤ N) :
+    harmonicTerm k ≤
+      2 * firstSineZero * (ContinuousFourierTransform (continuousOddWave N) (N-k)).re := by
+  have positivePi := p104_l06.1
+  have comparison : (N:ℤ)-k ∈ frequencyBand N := inFrequencyBand.mpr (by omega)
+  rw [oddWaveCoefficient N _ comparison,sub_sub_cancel]
+  have positiveLeft := halfFrequencyPositive (k := (N:ℤ)+(N-k)) (by omega)
+  have positiveRight := halfFrequencyPositive (k := (k:ℤ)) (by omega)
   apply le_trans _ (mul_le_mul_of_nonneg_left
-    (le_add_of_nonneg_left (one_div_nonneg.mpr hu.le)) (mul_pos two_pos hp).le)
-  rw [unitFrac,mul_one_div,div_le_div_iff₀ (by positivity) hv]
+    (le_add_of_nonneg_left (one_div_nonneg.mpr positiveLeft.le)) (mul_pos two_pos positivePi).le)
+  rw [harmonicTerm, ← one_div, mul_one_div,div_le_div_iff₀ (by positivity) positiveRight]
   unfold halfFrequency
   push_cast
   linarith
 
 theorem oddWaveHarmonicGrowth (N : ℕ) :
-    Prefix unitFrac (N+1) ≤ 2*firstSineZero * (fourierSum N (oddWave N) 0).re := by
-  let φ (k : ℕ) : ℤ := N-k
-  have hin : Function.Injective φ := by
+    ∑ k ∈ Finset.range (N+1), harmonicTerm k ≤
+      2 * firstSineZero * (continuousFourierSum N (continuousOddWave N) 0).re := by
+  let frequency (k : ℕ) : ℤ := N-k
+  have injective : Function.Injective frequency := by
     intro i j h
-    unfold φ at h
+    unfold frequency at h
     omega
-  have hs : (Finset.range (N+1)).image φ ⊆ frequencyBand N := by
-    intro n hn
-    obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hn
-    rw [Finset.mem_range] at hk
-    unfold φ
+  have included : (Finset.range (N+1)).image frequency ⊆ frequencyBand N := by
+    intro n inside
+    obtain ⟨k,before,rfl⟩ := Finset.mem_image.mp inside
+    rw [Finset.mem_range] at before
+    unfold frequency
     exact inFrequencyBand.mpr (by omega)
   rw [partialSumAtZero,Complex.re_sum]
-  have ht := Finset.sum_le_sum_of_subset_of_nonneg
-    (f := fun n => (FourierTransform (oddWave N) n).re)
-    hs (fun n hn _ => oddWaveCoefficientPositive N n hn)
-  rw [Finset.sum_image hin.injOn] at ht
-  refine le_trans ?_ (mul_le_mul_of_nonneg_left ht (mul_pos two_pos p104_l06.1).le)
+  have comparison := Finset.sum_le_sum_of_subset_of_nonneg
+    (f := fun n => (ContinuousFourierTransform (continuousOddWave N) n).re)
+    included (fun n inside _ => oddWaveCoefficientPositive N n inside)
+  rw [Finset.sum_image injective.injOn] at comparison
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left comparison (mul_pos two_pos p104_l06.1).le)
   rw [Finset.mul_sum]
-  exact Finset.sum_le_sum (fun k hk => oddWaveLowerBound N k
-    (Nat.le_of_lt_succ (Finset.mem_range.mp hk)))
+  exact Finset.sum_le_sum (fun k before => oddWaveLowerBound N k
+    (Nat.le_of_lt_succ (Finset.mem_range.mp before)))
 
-theorem oddWaveUnbounded : ¬∃ M : ℝ, ∀ N, ‖fourierSum N (oddWave N) 0‖ ≤ M := by
-  rintro ⟨M,hM⟩
-  apply p190_l41.1
-  apply (proposition_7_3_1 (a := unitFrac) (by intro i; unfold unitFrac; positivity)).mpr
-  exact ⟨2 * firstSineZero * M,fun N => (oddWaveHarmonicGrowth N).trans
-    (mul_le_mul_of_nonneg_left ((Complex.re_le_norm _).trans (hM N))
-      (mul_pos two_pos p104_l06.1).le)⟩
+/-- A uniform bound would make the increasing harmonic sums
+bounded, contradicting the block estimate in Exercise 4.1.2(b). -/
+theorem oddWaveUnbounded : ¬∃ M : ℝ, ∀ N, ‖continuousFourierSum N (continuousOddWave N) 0‖ ≤ M := by
+  rintro ⟨M, bounded⟩
+  apply harmonicDivergence
+  let partialSum (n : ℕ) := ∑ k ∈ Finset.range n, harmonicTerm k
+  have increasing : Monotone partialSum := by
+    intro m n included
+    exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono included)
+      (fun k _ _ => (harmonicTermPositive k).le)
+  have upper : BddAbove (Set.range partialSum) := by
+    refine ⟨2 * firstSineZero * M, ?_⟩
+    rintro _ ⟨N, rfl⟩
+    exact (increasing (Nat.le_succ N)).trans ((oddWaveHarmonicGrowth N).trans
+      (mul_le_mul_of_nonneg_left ((Complex.re_le_norm _).trans (bounded N))
+        (mul_pos two_pos p104_l06.1).le))
+  exact ⟨_, tendsto_atTop_ciSup increasing upper⟩
 
 end
 

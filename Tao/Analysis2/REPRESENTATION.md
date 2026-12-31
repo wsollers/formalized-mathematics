@@ -2490,10 +2490,21 @@ absolute values does not change the terms.
 ## §5.5 Pointwise and uniform inversion
 
 Remark 5.5.2 leaves its three assertions without proof. For the first,
-the periodic extensions of odd half-waves have a common supremum
-bound. Integrating against the characters gives partial sums at zero
-with harmonic growth. Baire category on the complete space from
-Exercise 5.1.3 and a perturbation of the common ball's center give one
+extend sin((2N+1)πx) from [0,1] periodically. These functions have
+supremum norm at most one. Product-to-sum and the Darboux integral
+of the derivative of a cosine give two positive contributions to
+each real coefficient in the frequency band. At frequency N−k one
+of them is 1/((2k+1)π). Thus the real part of the Nth partial sum
+at zero, multiplied by 2π, dominates the first N+1 harmonic terms.
+The block argument of Exercise 4.1.2(b) rules out a uniform bound.
+
+If each input had bounded sums at zero, the sets of inputs with
+common integer bounds would cover the complete space of Exercise
+5.1.3. Cauchy–Schwarz gives continuity of the coefficient maps, so
+these sets are closed. The Baire category theorem gives a ball
+with one common bound. Add each odd half-wave times half the
+radius to the center. Comparing the sums there and at the center
+by linearity contradicts the harmonic growth. This gives a single
 continuous periodic function with unbounded sums at zero.
 
 At a point of differentiability divide the change in the input by the

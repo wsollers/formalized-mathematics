@@ -978,6 +978,13 @@ it with the squared norm, including for the zero function.
 Theorem 5.5.4 then gives both the integer sum and its absolute
 convergence using only the coefficients and norms of this volume.
 
+For Remark 5.5.2, the supplied counterexample
+`remark_5_5_2_divergence` now uses the Darboux integral from
+Chapter 3 and harmonic divergence from Exercise 4.1.2(b).
+A Baire category argument turns the sequence of odd half-waves
+into one continuous periodic input with unbounded Fourier sums
+at zero.
+
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
 are proved. The square wave and two spike constructions complete
