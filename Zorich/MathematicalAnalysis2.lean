@@ -484,6 +484,8 @@ import Zorich.MathematicalAnalysis2.Chapter10.ImplicitSymmetryCounterexample
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitMatrixForms
 import Zorich.MathematicalAnalysis2.Chapter10.InverseMatrixCurve
 import Zorich.MathematicalAnalysis2.Chapter10.ImplicitFixedPointStability
+import Zorich.MathematicalAnalysis2.Chapter10.SmoothFixedPointFamily
+import Zorich.MathematicalAnalysis2.Chapter10.ContinuousFamilyObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

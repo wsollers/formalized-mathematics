@@ -4454,3 +4454,34 @@ on x. Apply the stability proposition of §9.7 to the
 restrictions of the maps and the given fixed points. This
 gives continuity on the parameter set, hence continuity
 at every point of its interior, a neighborhood of x₀.
+
+PDF 122:16–21. For positive n the supplied solution
+uses the equation F(t,x) = x − φ(t,x). The fixed point
+exists uniquely at each t by §9.7. The derivative in x
+of φ has norm bounded by the contraction factor for this
+particular t. Thus (10.35) inverts the second partial
+of F. Apply the theorem and smoothness proposition of
+§10.7 to obtain a C⁽ⁿ⁾ branch near each parameter.
+Uniqueness identifies every branch with the chosen fixed
+points. Neither a common contraction factor nor completeness
+of the parameter space is required.
+
+The source gives no lower bound for n. The order-zero
+reading of the class defined on printed page 85 requires
+care. The following supplied counterexample uses the
+complete space C([0,1],ℝ) with its maximum norm. For
+t ≠ 0 put d = min(1/2,|t|) and let uₜ rise linearly
+from −1 at 0 to 1 at d and then remain 1. Set
+
+Aₜ(x) = ((1 − d)(x(d) − x(0))/2 + d) uₜ.
+
+Take A₀ to be the zero map. Each nonzero parameter has
+contraction factor 1 − d. Joint continuity at t = 0 follows
+from the bound ‖uₜ‖ ≤ 1 and continuity of evaluation as
+the sampling point d tends to zero. The fixed points
+are uₜ for t ≠ 0 and zero at t = 0, so evaluation at the
+left endpoint detects a jump. The Lean definition uses
+total division at zero in the ramp, where its multiplier
+vanishes. Under the additional uniform contraction
+hypothesis the order-zero assertion follows directly
+from §9.7 as shown in `exercise_10_7_4_b_zero_corrected`.

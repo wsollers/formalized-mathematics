@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, §10.7, and §10.7.1 through Problem 4(a) (printed pp. 1–105, PDF 18:1–122:15).
-The next passage begins at PDF 122:16.
+§10.6.4, §10.7, and §10.7.1 through Problem 4(b) (printed pp. 1–105, PDF 18:1–122:21).
+The next passage begins at PDF 122:22.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -57,8 +57,8 @@ Unreviewed material is outside the current counts.
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
-| §10.7.1 Through Problem 4(a) | 121–122 | 10 | 0 | 1 | 11 |
-| Cumulative | 18–122 | 984 | 26 | 60 | 1070 |
+| §10.7.1 Through Problem 4(b) | 121–122 | 13 | 0 | 2 | 15 |
+| Cumulative | 18–122 | 987 | 26 | 61 | 1074 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1672,6 +1672,12 @@ by the differential of inversion and the product rule.
 §10.7.1 Problem 4(a) (`exercise_10_7_4_a`) deduces
 Extension 1 from the stability of fixed points in §9.7,
 using a common closed ball for the nearby parameters.
+
+§10.7.1 Problem 4(b) (`exercise_10_7_4_b`) is proved for
+every positive order, allowing different contraction
+factors at different parameters. The order-zero reading
+remains open with a counterexample and a separate proof
+under the uniform contraction condition of §9.7.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
