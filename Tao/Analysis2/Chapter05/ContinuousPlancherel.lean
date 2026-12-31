@@ -88,6 +88,26 @@ theorem p122_l47_counterexample {ε : ℝ} (positive : 0 < ε) :
 
 abbrev SquaredLowerBoundFailsAtZero := @p122_l47_counterexample
 
+/-- Correction to PDF 122, lines 47–51. The norm of the partial sum
+is nonnegative, so the maximum with zero remains a lower bound.
+Both inequalities can now be squared without changing direction. -/
+theorem p122_l47_corrected (f : ContinuousPeriodicFunction) {ε : ℝ} (positive : 0 < ε) :
+    ∀ᶠ N in atTop,
+      (max 0 (ContinuousPeriodicNorm f - ε)) ^ 2 ≤ continuousCoefficientEnergy N f ∧
+      continuousCoefficientEnergy N f ≤ (ContinuousPeriodicNorm f + ε) ^ 2 := by
+  filter_upwards [p122_l20 f positive] with N bounds
+  have nonnegative := p111_l43 (continuousProjection N f)
+  have lower := max_le nonnegative bounds.1
+  have squared : ContinuousPeriodicNorm (continuousProjection N f) ^ 2 =
+      continuousCoefficientEnergy N f := by
+    rw [p122_l31, Real.sq_sqrt]
+    exact Finset.sum_nonneg fun _ _ => sq_nonneg _
+  rw [← squared]
+  exact ⟨pow_le_pow_left₀ (le_max_left ..) lower 2,
+    pow_le_pow_left₀ nonnegative bounds.2 2⟩
+
+abbrev TruncatedEnergyBounds := @p122_l47_corrected
+
 end
 
 end Tao.Analysis2.Chapter05

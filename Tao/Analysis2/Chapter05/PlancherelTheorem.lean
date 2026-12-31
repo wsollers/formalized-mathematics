@@ -13,20 +13,12 @@ open Filter Topology
 
 variable {f : ℝ → ℂ} {ε : ℝ}
 
-theorem p122_l47_corrected (hf : ContinuousPeriodic f) (hε : 0 < ε) :
+private theorem extendedEnergyBounds (periodic : ContinuousPeriodic f) (positive : 0 < ε) :
     ∀ᶠ N in atTop, (max 0 (PeriodicNorm f - ε))^2 ≤ coefficientEnergy N f ∧
       coefficientEnergy N f ≤ (PeriodicNorm f + ε)^2 := by
-  filter_upwards [p122_l20 ⟨f, hf⟩ hε] with N hN
-  have agrees : (continuousProjection N ⟨f, hf⟩).val = fourierSum N f :=
-    congrArg (trigSum N) (fourierTransformExtension ⟨f, hf⟩).symm
-  rw [← periodicNormExtension ⟨f, hf⟩, ← periodicNormExtension (continuousProjection N ⟨f, hf⟩),
-    agrees] at hN
-  rw [← show PeriodicNorm (fourierSum N f)^2 = coefficientEnergy N f from
-    extendedTrigNormSquared N (FourierTransform f)]
-  exact ⟨pow_le_pow_left₀ (le_max_left ..) (max_le (extendedNormNonneg _) hN.1) 2,
-    pow_le_pow_left₀ (extendedNormNonneg _) hN.2 2⟩
-
-abbrev TruncatedEnergyBounds := @p122_l47_corrected
+  filter_upwards [p122_l47_corrected ⟨f, periodic⟩ positive] with N bounds
+  rw [← periodicNormExtension ⟨f, periodic⟩, ← extendedCoefficientEnergy N ⟨f, periodic⟩] at bounds
+  exact bounds
 
 theorem energyHasLimit (hf : ContinuousPeriodic f) :
     Tendsto (fun N => coefficientEnergy N f) atTop
@@ -34,7 +26,7 @@ theorem energyHasLimit (hf : ContinuousPeriodic f) :
   have hm : Monotone (fun N => coefficientEnergy N f) := by
     intro m n h
     exact Finset.sum_le_sum_of_subset_of_nonneg (bandMonotone h) (fun _ _ _ => sq_nonneg _)
-  obtain ⟨N,hN⟩ := eventually_atTop.mp (p122_l47_corrected hf zero_lt_one)
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (extendedEnergyBounds hf zero_lt_one)
   have hb : BddAbove (Set.range fun n => coefficientEnergy n f) := by
     refine ⟨(PeriodicNorm f + 1)^2,?_⟩
     rintro _ ⟨n,rfl⟩
@@ -46,8 +38,8 @@ theorem energyHasLimit (hf : ContinuousPeriodic f) :
 theorem p122_l52 (hf : ContinuousPeriodic f) (hε : 0 < ε) :
     (max 0 (PeriodicNorm f - ε))^2 ≤ limsup (fun N => coefficientEnergy N f) atTop ∧
     limsup (fun N => coefficientEnergy N f) atTop ≤ (PeriodicNorm f + ε)^2 :=
-  ⟨ge_of_tendsto (energyHasLimit hf) ((p122_l47_corrected hf hε).mono fun _ h => h.1),
-    le_of_tendsto (energyHasLimit hf) ((p122_l47_corrected hf hε).mono fun _ h => h.2)⟩
+  ⟨ge_of_tendsto (energyHasLimit hf) ((extendedEnergyBounds hf hε).mono fun _ h => h.1),
+    le_of_tendsto (energyHasLimit hf) ((extendedEnergyBounds hf hε).mono fun _ h => h.2)⟩
 
 abbrev LimitSuperiorEnergyBounds := @p122_l52
 

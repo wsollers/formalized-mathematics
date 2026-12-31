@@ -2460,7 +2460,14 @@ squaring. At the zero function the norm vanishes by Lemma 5.2.7(a).
 Cauchy–Schwarz therefore makes every Fourier coefficient zero,
 so the finite energies and their limit superior are all zero.
 For any ε > 0 the printed lower bound on PDF 122 is then ε²,
-strictly positive. In particular ε = 1 would require 1 ≤ 0. Truncation at zero repairs them. Monotonicity and
+strictly positive. In particular ε = 1 would require 1 ≤ 0.
+
+In `p122_l47_corrected` replace the lower estimate by its
+maximum with zero. The partial sum norm dominates both terms
+of that maximum. Both inequalities are now between nonnegative
+quantities and hence survive squaring. The square of the
+norm is the coefficient energy by `p122_l31`, since the
+sum of squared coefficient norms is nonnegative. Monotonicity and
 boundedness give convergence to the limit superior, and the
 corrected bounds squeeze it to the square of the norm. Absolute
 summability follows by nonnegativity and exhaustion by the finite
