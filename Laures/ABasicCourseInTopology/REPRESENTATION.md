@@ -46,7 +46,18 @@ Neither status indicates successful elaboration.
   the planar projection in polar coordinates, with strictly positive
   radius. The lifts use the imaginary part of the third and fourth
   powers respectively. At a crossing the paired heights are opposite
-  and nonzero. An embedding alone does not determine its knot type.
+  and nonzero. `crossingVisits` puts both strands on the twelve marked
+  parameters `exp(iπk/6)`. `trefoilDiagram` and `eightDiagram` list
+  precisely the pairs (over, under). Trace the printed curves as follows:
+  - Figure 2.2, lines 21–26: start at the upper left toward the bottom.
+    The upper left, bottom and upper right pairs are (1,7), (9,3) and
+    (5,11). The successive visits are 1, 3, 5, 7, 9, 11.
+  - Figure 2.3, lines 21–28: start at the upper right toward the middle.
+    The upper right, middle, bottom and upper left pairs are (1,5),
+    (10,2), (4,8) and (7,11). The successive visits are 1, 2, 4, 5,
+    7, 8, 10, 11. In both traces the first visit is over and the
+    remaining visits alternate. The comparison with the drawings is
+    by inspection, not a theorem about ambient isotopy.
 - Use `TopologicalSpace.induced` and `coinduced`. The initial family
   topology is an infimum; the final one is a supremum. In uniqueness
   statements it suffices to quantify over tests in the carrier universe
@@ -253,6 +264,14 @@ Neither status indicates successful elaboration.
 
 ## Chapter08
 
+- Supplement (printed 161, PDF 168, lines 12–16): `planePolynomial`
+  represents a finite sum of monomials with exponent pairs. In `p168_l15`
+  analyticity is derived, not assumed. `CurveChart` uses the subspace
+  topology of the original equation. The inverse of `(x,y) ↦ (x,r(x,y))`
+  restricted to `(t,0)` is analytic into the ambient plane. This is a
+  pointwise construction: it does not furnish a common neighborhood for
+  different sheets. The repeated equation in `p168_l14_counterexample`
+  distinguishes smoothness of a set from regularity of its equation.
 - `Covering` is `IsCoveringMap`, without a surjectivity assumption.
   `Sheets` packages continuous open sections with unique labels over an
   open set. The label type acquires the discrete topology when assembling

@@ -98,8 +98,8 @@ confirmation by the full Lean build.
 | Tables 22–30, PDF 370–378 | 132 | 12 | 21 | 165 |
 | Tables 31–42, PDF 379–385 | 131 | 13 | 13 | 157 |
 | Notes 1–43, PDF 386–388 | 48 | 1 | 8 | 57 |
-| Appendix, PDF 349–388, printed 329–368 | 609 | 40 | 92 | 741 |
-| Cumulative | 4876 | 427 | 224 | 5527 |
+| Appendix, PDF 349–388, printed 329–368 | 610 | 40 | 91 | 741 |
+| Cumulative | 4877 | 427 | 223 | 5527 |
 
 ## Chapter 1
 
@@ -575,10 +575,11 @@ See the [inventory](coverage/manifest.json) and
 
 Table 22 (printed p. 350): the new cofinite counterexample to `p370_l89`
 uses the whole space as a compact test. The printed implication remains
-open. The Lindelöf function-space argument for `p370_l29` is pending
-verification and not yet counted.
+open. The [supplied proof](Appendix/NormalityTests.lean) of `p370_l29`
+applies Theorem 5.3.5 to the function space itself. Both the weak and
+norm topologies give regular spaces, so each is normal if Lindelöf.
 
-The Appendix has 74 modules. The introduction, rotated
+The Appendix has 75 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
@@ -589,7 +590,7 @@ not add to the totals. Ten of those table links point to canonical claims
 that remain open, including the Hilbert cube and the weak Banach example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 27 separate refutations and 19 corrections, give 740 records.
+plus 28 separate refutations and 19 corrections, give 741 records.
 Introductory illustrations reuse the corresponding entries.
 
 For Table 4 (`p356_l64`), the supplied [normed-space example](Appendix/WeakEvaluations.lean)
@@ -984,10 +985,10 @@ and Stone–Čech remainders. The eight independent note gaps are in Notes
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,526 distinct records,
+The [inventory](coverage/manifest.json) contains 5,527 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 224 open records, 132 from the chapters and 92 from the Appendix.
+all 223 open records, 132 from the chapters and 91 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

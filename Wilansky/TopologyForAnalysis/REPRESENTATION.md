@@ -650,6 +650,11 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Table 22 (printed 350, PDF 370, line 29): in `p370_l29` the
+  Lindelöf hypothesis belongs to `C₀(X, ℝ)`, not to its domain. The
+  supplied argument works for any domain, in particular a locally
+  compact group. It covers `WeakSpace ℝ C₀(X, ℝ)` and the norm
+  topology separately; no transfer of Lindelöfness is assumed.
 - Table 3 (`p355_l27`) quantifies over metrics giving the specified
   topology. The disjunction is **inside** that quantifier: one metric
   must be both incomplete and unbounded to contradict it. Table 4's

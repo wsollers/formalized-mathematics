@@ -136,6 +136,7 @@ import Laures.ABasicCourseInTopology.Chapter08.Operations
 import Laures.ABasicCourseInTopology.Chapter08.Internal
 import Laures.ABasicCourseInTopology.Chapter08.Powers
 import Laures.ABasicCourseInTopology.Chapter08.Complex
+import Laures.ABasicCourseInTopology.Chapter08.CurveCharts
 import Laures.ABasicCourseInTopology.Chapter08.Lifting
 import Laures.ABasicCourseInTopology.Chapter08.Doubles
 import Laures.ABasicCourseInTopology.Chapter08.Counterexamples

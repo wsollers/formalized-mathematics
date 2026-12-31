@@ -1,4 +1,5 @@
 import Laures.ABasicCourseInTopology.Chapter02.Subspaces
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import Mathlib.Tactic.FinCases
 
 noncomputable section
@@ -166,6 +167,122 @@ theorem eightOver (z w : Circle) (h : crossing 3 2 z w) :
     exact pow_ne_zero 6 (Circle.coe_ne_zero w) (neg_eq_self.mp bad.symm)
   unfold eightHeight
   exact ⟨by rw [radius,neg,mul_neg],mul_ne_zero (mul_ne_zero two_ne_zero re) nz⟩
+
+-- Number the visits counterclockwise in twelfths of a turn. A pair
+-- (i,j) lists the overpass first, not necessarily the earlier visit.
+open Real in
+def tick (i : ℤ) := Circle.exp (i * (π / 6))
+
+def visit (i : Fin 12) : Circle := tick i.val
+
+private lemma tickEq (i j : ℤ) : tick i = tick j ↔ i % 12 = j % 12 := by
+  unfold tick
+  rw [Circle.exp_eq_exp]
+  constructor
+  · rintro ⟨n,h⟩
+    have eq : (i : ℝ) = j + n * (12 : ℝ) := by
+      apply mul_right_cancel₀ Real.pi_ne_zero
+      linarith
+    have integral : i = j + n * 12 := by exact_mod_cast eq
+    omega
+  · intro h
+    refine ⟨i / 12 - j / 12,?_⟩
+    have integral : i = j + (i / 12 - j / 12) * 12 := by omega
+    have eq : (i : ℝ) = j + ((i / 12 - j / 12 : ℤ) : ℝ) * 12 := by exact_mod_cast integral
+    rw [eq]
+    ring
+
+private lemma tickPower (i : ℤ) (n : ℕ) : tick i ^ n = tick (i * n) := by
+  unfold tick
+  rw [← Circle.exp_natCast_mul,Int.cast_mul,Int.cast_natCast]
+  congr 1
+  ring
+
+private lemma tickSix : (tick 6 : ℂ) = -1 := by
+  rw [tick,Circle.coe_exp,show ((6 : ℤ) : ℝ) * (Real.pi / 6) = Real.pi by push_cast; ring,
+    Complex.exp_pi_mul_I]
+
+private lemma tickNeg (i : ℤ) : -tick i = tick (i + 6) := by
+  have add : tick (i + 6) = tick i * tick 6 := by
+    unfold tick
+    rw [Int.cast_add,add_mul,Circle.exp_add]
+  apply Circle.ext
+  rw [add,Circle.coe_mul,Circle.coe_neg,tickSix,mul_neg_one]
+
+private lemma tickPositive (i : ℤ) :
+    0 < (tick i : ℂ).im ↔ 0 < i % 12 ∧ i % 12 < 6 := by
+  rw [(tickEq i (i % 12)).mpr (by omega),tick,Circle.coe_exp,Complex.exp_ofReal_mul_I_im]
+  have low : 0 ≤ i % 12 := by omega
+  have high : i % 12 < 12 := by omega
+  constructor
+  · intro h
+    have nz : i % 12 ≠ 0 := by
+      intro zero
+      simp [zero] at h
+    refine ⟨by omega,?_⟩
+    by_contra! large
+    have lo : (6 : ℝ) ≤ ↑(i % 12) := by exact_mod_cast large
+    have hi : (↑(i % 12) : ℝ) < 12 := by exact_mod_cast high
+    rw [← Real.sin_sub_two_pi] at h
+    apply not_le.mpr h
+    apply Real.sin_nonpos_of_nonpos_of_neg_pi_le <;>
+      linarith [mul_le_mul_of_nonneg_right lo Real.pi_pos.le,mul_lt_mul_of_pos_right hi Real.pi_pos]
+  · rintro ⟨pos,small⟩
+    have lo : (0 : ℝ) < ↑(i % 12) := by exact_mod_cast pos
+    have hi : (↑(i % 12) : ℝ) < 6 := by exact_mod_cast small
+    exact Real.sin_pos_of_pos_of_lt_pi (by positivity)
+      (by linarith [mul_lt_mul_of_pos_right hi Real.pi_pos])
+
+private lemma visitOfRoot (z : Circle) (root : (z : ℂ)^12 = 1) :
+    ∃ i : Fin 12, z = visit i := by
+  have exp : Circle.exp ((12 : ℝ) * (z : ℂ).arg) = 1 := by
+    have pow : z^12 = 1 := Circle.ext root
+    simpa only [Nat.cast_ofNat,Circle.exp_arg,pow] using
+      (Circle.exp_natCast_mul (z : ℂ).arg 12)
+  obtain ⟨n,eq⟩ := Circle.exp_eq_one.mp exp
+  refine ⟨⟨(n % 12).toNat,by omega⟩,?_⟩
+  calc
+    z = tick n := by
+      have angle : (z : ℂ).arg = n * (Real.pi / 6) := by linarith
+      rw [tick,← angle,Circle.exp_arg]
+    _ = _ := (tickEq n ((n % 12).toNat : ℤ)).mpr (by omega)
+
+theorem crossingVisits {z w : Circle} (h : crossing 2 3 z w ∨ crossing 3 2 z w) :
+    ∃ i j : Fin 12, z = visit i ∧ w = visit j := by
+  have root (x y : Circle) (cross : crossing 2 3 x y ∨ crossing 3 2 x y) :
+      (x : ℂ)^12 = 1 := by
+    rcases cross with three | four
+    · rw [show 12 = 6 * 2 by decide,pow_mul,((trefoilCrossings x y).mp three).1,neg_one_sq]
+    · exact ((eightCrossings x y).mp four).1
+  obtain ⟨i,hi⟩ := visitOfRoot z (root z w h)
+  obtain ⟨j,hj⟩ := visitOfRoot w (root w z
+    (h.imp (fun p => ⟨p.1.symm,p.2.symm⟩) (fun p => ⟨p.1.symm,p.2.symm⟩)))
+  exact ⟨i,j,hi,hj⟩
+
+private lemma tickOne (i : ℤ) : (tick i : ℂ) = 1 ↔ i % 12 = 0 := by
+  have zero : tick 0 = 1 := by simp [tick]
+  rw [Circle.coe_eq_one,← zero,tickEq] <;> norm_num
+
+private lemma tickMinusOne (i : ℤ) : (tick i : ℂ) = -1 ↔ i % 12 = 6 := by
+  rw [← tickSix,Circle.coe_inj,tickEq] <;> norm_num
+
+private lemma fourthHeight (z : Circle) : eightHeight z = ((z : ℂ)^4).im := by
+  rw [eightHeight,show (z : ℂ)^4 = (z^2 : ℂ) * (z^2 : ℂ) by ring,Complex.mul_im]
+  ring
+
+theorem trefoilDiagram : ∀ i j : Fin 12,
+    crossing 2 3 (visit i) (visit j) ∧ 0 < trefoilHeight (visit i) ↔
+    (i = 1 ∧ j = 7) ∨ (i = 5 ∧ j = 11) ∨ (i = 9 ∧ j = 3) := by
+  simp only [trefoilCrossings,trefoilHeight,visit,← Circle.coe_pow,tickPower,tickMinusOne,
+    tickNeg,tickEq,tickPositive]
+  decide
+
+theorem eightDiagram : ∀ i j : Fin 12,
+    crossing 3 2 (visit i) (visit j) ∧ 0 < eightHeight (visit i) ↔
+    (i = 1 ∧ j = 5) ∨ (i = 4 ∧ j = 8) ∨ (i = 7 ∧ j = 11) ∨ (i = 10 ∧ j = 2) := by
+  simp only [eightCrossings,fourthHeight,visit,← Circle.coe_pow,tickPower,tickOne,
+    ne_eq,tickEq,tickPositive]
+  decide
 
 end KnotDiagram
 

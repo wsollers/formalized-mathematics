@@ -12,11 +12,11 @@ close a false original statement.
 | 1.3 | 32 | 3 | 0 | 35 |
 | 1.4 | 26 | 14 | 0 | 40 |
 | Chapter01, PDF 12–28, printed 1–17 | 150 | 24 | 2 | 176 |
-| 2.1 | 23 | 2 | 3 | 28 |
+| 2.1 | 25 | 2 | 1 | 28 |
 | 2.2 | 28 | 0 | 0 | 28 |
 | 2.3 | 14 | 0 | 0 | 14 |
 | 2.4 | 59 | 5 | 6 | 70 |
-| Chapter02, PDF 29–49, printed 19–39 | 124 | 7 | 9 | 140 |
+| Chapter02, PDF 29–49, printed 19–39 | 126 | 7 | 7 | 140 |
 | 3.1 | 44 | 2 | 5 | 51 |
 | 3.2 | 75 | 3 | 7 | 85 |
 | Chapter03, PDF 50–62, printed 41–53 | 119 | 5 | 12 | 136 |
@@ -39,12 +39,12 @@ close a false original statement.
 | 7.2 | 60 | 6 | 1 | 67 |
 | 7.3 | 63 | 2 | 28 | 93 |
 | Chapter07, PDF 134–161, printed 127–154 | 186 | 21 | 29 | 236 |
-| 8.1 | 65 | 5 | 5 | 75 |
+| 8.1 | 68 | 5 | 4 | 77 |
 | 8.2 | 13 | 1 | 0 | 14 |
 | 8.3 | 21 | 5 | 1 | 27 |
 | 8.4 | 26 | 1 | 0 | 27 |
 | 8.5 | 68 | 1 | 14 | 83 |
-| Chapter08, PDF 162–189, printed 155–182 | 193 | 13 | 20 | 226 |
+| Chapter08, PDF 162–189, printed 155–182 | 196 | 13 | 19 | 228 |
 | 9.1 | 47 | 2 | 2 | 51 |
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 125 | 50 | 19 | 194 |
-| Book total | 1680 | 189 | 154 | 2023 |
+| Book total | 1685 | 189 | 151 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -74,14 +74,14 @@ open. The following are recorded with refutations and repairs:
 Chapter02 covers the universal properties of induced and coinduced
 topologies, products, pullbacks, sums, identifications and pushouts, with
 the cell and surgery supplements. Exercises 24–48 have 37 exercise records:
-36 drafts and one open (29, the planar alphabet classification). The eight
-other gaps concern the two individual knot diagrams, surgery dimension,
+36 drafts and one open (29, the planar alphabet classification). The six
+other gaps concern surgery dimension,
 the sphere-to-torus construction, bounding manifolds, three- and
 four-dimensional presentations, and the smooth exotic-sphere claim.
 Exercise 45's topological result is separate from that smooth claim.
-The candidate embeddings for `figure_2_2` and `figure_2_3` in
-`Chapter02/Knots.lean` remain outside the implemented count pending
-verification of the projections and crossing data against the diagrams.
+The supplied embeddings for `figure_2_2` and `figure_2_3` in
+`Chapter02/Knots.lean` now have exhaustive overpass tables. These
+realize the diagrams; they do not classify the complements in Chapter03.
 
 Chapter03 covers connectedness, components, local connectedness, separation
 and extension, including the dyadic and series constructions, complements
@@ -176,7 +176,13 @@ exercise records. Two geometric applications remain open:
   orbits, but the geometric surface group identification remains open
   in Chapter07.
 
-Three supplied counterexamples keep the printed claims open: inversion
+In the Riemann surface supplement (printed p. 161), the supplied proof
+of `p168_l15` restricts a local analytic inverse to the coordinate axis.
+The analogous argument works for either nonzero partial derivative.
+The necessity claim `p168_l14` remains open as printed: even a line
+can be given by an equation with both partials zero everywhere on it.
+
+Three further supplied counterexamples keep the printed claims open: inversion
 has one sheet (`p163_l32_signed`), the identity's whole-circle chart
 does not trivialize squaring (`p164_l39`), and a point can cover just
 one summand while missing the comb (`p183_l14`). The escaping branch
@@ -190,7 +196,7 @@ orbits with trivial automorphisms. The finite arrow count `p182_l24`
 remains open as printed: the separate correction and counterexample
 distinguish positive target index from the real cover at index zero.
 
-The 18 open non-exercise records concern the signed sheet count, the
+The 17 open non-exercise records concern the signed sheet count, the
 scope of the composition chart, complex regularity and branching, the
 Klein diagrams, the zero-index count, the local and connectedness
 qualifications for quotient and universal
@@ -285,7 +291,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 154 open items in
+Outlook. There is no next chapter. The 151 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

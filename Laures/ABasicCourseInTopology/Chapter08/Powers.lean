@@ -45,6 +45,7 @@ abbrev AbsolutePowerDegree := p163_l32
 theorem p163_l32_signed_counterexample (z : Circle) :
     Covering (PowerMap (-1)) ∧ Nat.card (Fiber (PowerMap (-1)) z) = 1 ∧
       (Nat.card (Fiber (PowerMap (-1)) z) : ℤ) ≠ -1 := by
+  letI : NeZero (-1 : ℤ) := ⟨by decide⟩
   have size : Nat.card (Fiber (PowerMap (-1)) z) = 1 := p163_l32 (-1) z
   exact ⟨example_8_1_3_power (-1),size,by rw [size]; norm_num⟩
 abbrev InversionHasOneSheet := p163_l32_signed_counterexample
