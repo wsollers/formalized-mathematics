@@ -4575,3 +4575,24 @@ Restricting the source to the preimage of this open ball
 inside the original ball yields both inverse identities.
 The inverse agrees near x₀ with that in part (a), so its
 differential there is B.
+
+PDF 122:46–50. The notation ℒ on printed page 57
+requires continuity. The supplied algebraic proof
+defines L(Ax) = Bx on the range. Two choices of x
+differ by an element of ker A and therefore of ker B.
+Linearity follows by taking sums and scalar multiples
+of representatives. Extend the functional linearly
+from the range to Y. If Y is finite dimensional,
+§10.2 Problem 1(a) gives continuity. The additional
+lemma `factorThroughSplitSurjection` handles a continuous
+linear right inverse S in arbitrary dimension by writing
+x − S(Ax) ∈ ker A.
+
+For the literal reading let X = Y = C([0,1],ℝ) with
+the maximum norm. Put (Ax)(t) = t x(t) and Bx = x(0).
+A function in ker A vanishes at each positive t and by
+continuity also at zero. The coordinate function t ↦ t
+belongs to ker B and lies outside ker A. For ε > 0 the
+test function x(t) = ε/(ε+t) satisfies Bx = 1 and
+‖Ax‖ ≤ ε. A continuous linear factor L would imply
+1 ≤ ‖L‖ ε. Taking ε = 1/(‖L‖ + 1) is a contradiction.

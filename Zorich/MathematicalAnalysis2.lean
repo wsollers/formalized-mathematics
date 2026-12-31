@@ -492,6 +492,8 @@ import Zorich.MathematicalAnalysis2.Chapter10.GlobalInverseObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.InverseIncrement
 import Zorich.MathematicalAnalysis2.Chapter10.GlobalInverseBySegments
 import Zorich.MathematicalAnalysis2.Chapter10.InverseBallEstimate
+import Zorich.MathematicalAnalysis2.Chapter10.KernelFactorization
+import Zorich.MathematicalAnalysis2.Chapter10.KernelFactorizationObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues
