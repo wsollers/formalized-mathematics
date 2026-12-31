@@ -11,8 +11,8 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter01, §1.1 | 7–12 | 45 | 2 | 2 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 147 | 0 | 70 | 217 | 8/21 fully drafted, 3 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 128 | 1 | 61 | 190 | 9/20 fully drafted, 3 partial |
+| Chapter04, §§4.1–4.5 | 61–95 | 149 | 0 | 68 | 217 | 9/21 fully drafted, 3 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 129 | 1 | 60 | 190 | 10/20 fully drafted, 3 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 142 | 4 | 26 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
 | Chapter07, §§7.1–7.4 | 150–175 | 151 | 4 | 19 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
@@ -20,7 +20,7 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 25 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1571 | 61 | 300 | 1932 | 174/218 as printed, 5 repaired, 20 partial, 19 outstanding |
+| Book | 7–261 | 1574 | 61 | 297 | 1932 | 176/218 as printed, 5 repaired, 20 partial, 17 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -52,14 +52,16 @@ the integer-indexed reciprocal cover, boundedness of the ambient sequence
 space and infinite overlap without excluding empty opens. Each has a
 counterexample and a corrected statement. **Lean was not run.**
 
-Chapter 4 inventories all 21 exercises in 59 records: 35 drafted, 24 open.
-The fully drafted headings are 4.1, 4.2, 4.4, 4.5, 4.8, 4.9, 4.12 and
+Chapter 4 inventories all 21 exercises in 59 records: 37 drafted, 22 open.
+The fully drafted headings are 4.1, 4.2, 4.4, 4.5, 4.8–4.10, 4.12 and
 4.20. Exercise 4.7 has the parametrized hemisphere case, and 4.17 has
 the nested inverse-pair case. Supplied proofs for Exercise 4.13 (p. 85)
 identify the bipyramid with a sphere (`exercise_4_13_1`) and the two
 tetrahedral shells with a disjoint sum of spheres (`exercise_4_13_4`).
-Lists 3 and 5 still need identifications. Across Chapters 1–4, 142 of 168 exercise
-records have drafts as stated.
+The supplied six-vertex triangulation for Exercise 4.10 (p. 76,
+`exercise_4_10`) identifies list 3 with the projective plane
+(`exercise_4_13_3`). List 5 still needs an identification. Across
+Chapters 1–4, 144 of 168 exercise records have drafts as stated.
 
 The supplied charts for the sphere zipper (`figure_4_18`, p. 65) and
 the torus vertex (`p072_l02`, pp. 65–66) identify the two half-discs
@@ -77,9 +79,9 @@ The empty-space and non-Hausdorff objections concern only the literal
 hypotheses, not the intended nonempty Hausdorff results. See
 `coverage/issues.json` for each unresolved statement. **Lean was not run.**
 
-Chapter 5 inventories all 20 exercises in 46 records: 24 drafted, 22 open.
-The complete headings are 5.3–5.9, 5.12 and 5.13; 5.10, 5.11 and 5.15 have
-some drafted parts. Across Chapters 1–5, 166 of 214 exercise records have
+Chapter 5 inventories all 20 exercises in 46 records: 25 drafted, 21 open.
+The complete headings are 5.3–5.9, 5.12, 5.13 and 5.19; 5.10, 5.11 and 5.15 have
+some drafted parts. Across Chapters 1–5, 169 of 214 exercise records have
 drafts as stated. The tree catalogue includes parent lists through order
 eight but not their classification. Figure 5.2(a) shows eight spokes,
 inconsistent with the six-edge count in the prose.
@@ -90,16 +92,22 @@ elementary moves, boundary transport, standard parameters and finite mesh
 bounds. In Exercise 5.15 (p. 109), a supplied radial projection realizes
 the tetrahedral triangulation (`exercise_5_15_3_sphere`), and incidence
 alone gives its sharp counts of four vertices, six edges and four faces
-(`exercise_5_15_2_sphere`). This does **not** establish sphere peeling, general surface Euler
+(`exercise_5_15_2_sphere`). The realized projective example has counts
+$(6,15,10)$, but its minimality remains open. This does **not** establish
+sphere peeling, general surface Euler
 invariance, classification, geometric uniqueness of the regular solids or
 the homeomorphism types of all the meshes.
 
 For coloring, the drafts include a counterexample to the unrestricted
 average-side estimate, an induced-subgraph argument, the Heawood bound
 for incidence data of characteristic at most one, and a sharp seven-color
-incidence example at zero. Chapter 1's torus preview remains open: arbitrary
+incidence example at zero. A supplied construction for Exercise 5.19
+(p. 113, `exercise_5_19`) gives six path-connected countries on the
+projective plane with an arc of shared border for every pair. The
+universal upper bound for projective maps is separate. Chapter 1's torus
+preview remains open: arbitrary
 toroidal maps still need compatible incidence data and the characteristic
-calculation. The geometric lower bounds, planar four-color theorem and
+calculation. The remaining geometric lower bounds, planar four-color theorem and
 general sharpness also remain open. **Lean was not run; all proofs are
 unverified drafts.**
 
@@ -107,7 +115,7 @@ Chapter 6 has 43 exercise records across 18 headings. Of these, 34 are
 drafted as stated, including all nine parts of Exercise 6.10. Exercise
 6.6 points to an exercise without a complex; three separate repairs use
 Figure 6.9. Of the seven classifications in 6.16, the nested polygon is
-drafted and six remain open. Cumulatively 200 of 257 exercise records
+drafted and six remain open. Cumulatively 203 of 257 exercise records
 have drafts as stated.
 
 The drafts cover signed incidence, ordered simplex cancellation, integral
@@ -128,7 +136,7 @@ drafted records. Exercises 7.1–7.10, 7.12 and 7.15 have drafts throughout.
 In 7.11, the projective-to-Klein obstruction is drafted, but the sphere-base
 and genus-two-cover classifications are open. The diagrams for 7.13 and
 7.14 have gluing and connectedness arguments; realizing their cut atlas
-on the specified connected sum remains open. Cumulatively 235 of 296
+on the specified connected sum remains open. Cumulatively 238 of 296
 exercise records have drafts as stated.
 
 The drafts construct integral chain and quotient maps, including the
@@ -151,7 +159,7 @@ drafts as stated. Exercises 8.1, 8.2, 8.4–8.6 and 8.9–8.13 have drafts
 throughout. Exercise 8.3 still needs the geometric reduction to the
 standard diagram. The equilateral mesh in 8.7 and the directed prism in
 8.8(2) have separate counterexamples and repairs; 8.8(1) uses the
-rectangle orientation. Cumulatively 258 of 322 exercise records have
+rectangle orientation. Cumulatively 261 of 322 exercise records have
 drafts as stated.
 
 The finite simplicial work constructs barycentric subdivisions on the
@@ -173,7 +181,7 @@ and the same-outline case, not the classification across outlines.
 For 9.6 the sphere is drafted, and 9.5 handles the torus. A general
 punctured-polygon deformation and cellular spine computations do not
 identify the geometric spines of every punctured standard surface.
-Cumulatively 276 of 343 exercise records have drafts as stated.
+Cumulatively 279 of 343 exercise records have drafts as stated.
 
 The drafts cover homotopy invariance in both the finite simplicial and
 singular models, retractions, based loop arithmetic, a noncommuting example
@@ -190,7 +198,7 @@ have drafts, including three observations in 10.6, the three counts in
 10.8 and all four seam systems in 10.9. The last identification in each
 printed system acts on the lower face alone, leaving an exposed upper
 face. None is a boundaryless three-manifold, so no conditional orientation
-classification is required. Cumulatively 292 of 359 exercise records have
+classification is required. Cumulatively 295 of 359 exercise records have
 drafts as stated.
 
 The drafts derive Brouwer's theorem by subdivision, the antipodal
@@ -213,7 +221,7 @@ run; no compilation or tests were performed. All scripts are unverified
 drafts.**
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 71 have drafts and 13 are open (363 of 443 drafted
+`exercise`, 71 have drafts and 13 are open (366 of 443 drafted
 cumulatively). The two C² repairs to 11.25 are separate correction
 records. Exercises 11.9, 11.12, 11.15, 11.17, 11.21, 11.22 and 11.23
 have partial results. The sketch exercises use formulas, directed
@@ -248,20 +256,20 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 300 matching open issues and 84 exclusions
+1,932 distinct item IDs, 297 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.
 
-Of 468 records of kind `exercise`, 388 have drafts and 80 are open.
-At heading level, 174 are fully drafted as stated. Five more have
+Of 468 records of kind `exercise`, 391 have drafts and 77 are open.
+At heading level, 176 are fully drafted as stated. Five more have
 separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 20 are partial and
-19 remain outstanding. The partial count includes the supporting
+17 remain outstanding. The partial count includes the supporting
 claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (131 open items): triangulation,
+The largest gaps are in Chapters 4–5 (128 open items): triangulation,
 surface classification, geometric Euler invariance and map coloring.
 Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, ambient

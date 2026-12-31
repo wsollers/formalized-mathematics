@@ -217,6 +217,14 @@ of intermediate facts and imported Mathlib files are not separate book items.
   and negative parts of the vertical coordinate for its two poles. The
   two tetrahedra occupy disjoint blocks of four labels; their realizations
   form a topological sum, not a wedge.
+* For Exercises 4.10 and 4.13(3), each of the six labels stands for
+  two opposite vectors. Twenty signed supporting planes give ten pairs
+  of triangles. The difference of adjacent plane functionals reads off
+  a positive multiple of the coefficient opposite their common edge.
+  Maximizing the plane functional therefore gives a nonnegative expansion
+  of every direction. Equality in the supporting inequality identifies
+  the shared subface. Folding opposite directions uses the same antipodal
+  fibers as the disc model, not a classification by Euler number.
 * Closed incidence checks two sheets at every used edge and one finite
   cyclic fan at every used vertex. Boundary incidence allows exposed
   ends but forbids interior edges between rim vertices. Neither test
@@ -270,6 +278,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
   of the first, so an edge through that vertex forces a third triangle.
   Double counting forces an even face count. The radial tetrahedron
   realizes equality without assuming invariance of the Euler number.
+* In Exercise 5.19 a country is the open region with a unique largest
+  vertex weight. The straight segment to that vertex stays in the same
+  triangle and breaks any ties. Thus closures cover the realization.
+  On each side of a triangle the midpoint-to-center segment gives a
+  nonconstant embedded arc in the two corresponding closures. The
+  projective homeomorphism transports these regions and their borders.
 * `RegionData` has connected vertex and country incidences. A singly
   occurring country boundary edge crossing a vertex cut must be accompanied
   by another such edge. Multiple borders between distinct countries give

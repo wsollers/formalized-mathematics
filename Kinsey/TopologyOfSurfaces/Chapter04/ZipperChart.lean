@@ -22,7 +22,8 @@ private lemma unpaired (z : Core) (x : Chapter01.Disc) (h : zipper (inside z) = 
 private lemma coreChart : IsOpenEmbedding (zipper ∘ inside) := by
   have hc : Continuous inside := continuous_subtype_val.subtype_mk _
   refine .of_continuous_injective_isOpenMap (zipper_cont.comp hc)
-    (fun z w h => Subtype.ext (congrArg Subtype.val (unpaired z (inside w) h))) ?_
+    (fun z w h => Subtype.ext (congrArg (fun x : Chapter01.Disc => x.val)
+      (unpaired z (inside w) h))) ?_
   intro U hU
   have he : zipper ⁻¹' ((zipper ∘ inside) '' U) =
       (Subtype.val : Chapter01.Disc → ℂ) ⁻¹' ((Subtype.val : Core → ℂ) '' U) := by

@@ -41,16 +41,20 @@ lemma meshChart_cont (L : Mesh m n) (i : Fin m) : Continuous (meshChart L i) := 
   · simp only [weight,dif_neg h]
     exact continuous_const
 
-lemma meshChart_cover (w : MeshSpace L) : ∃ i p, meshChart L i p = w := by
-  obtain ⟨i,off⟩ := w.property.2.1
+lemma meshChart_on (w : MeshSpace L) (i : Fin m) (off : ∀ v, v ∉ L i → w.val v = 0) :
+    ∃ p, meshChart L i p = w := by
   let p : Face (L i) := ⟨fun v => w.val v.val,fun v => w.property.1 v.val,
     (sumOnFace _ _ off).trans w.property.2.2⟩
-  refine ⟨i,p,Subtype.ext ?_⟩
+  refine ⟨p,Subtype.ext ?_⟩
   change weight p = w.val
   funext v
   by_cases h : v ∈ L i
   · simp [weight,h,p]
   · simp [weight,h,off v h]
+
+lemma meshChart_cover (w : MeshSpace L) : ∃ i p, meshChart L i p = w := by
+  obtain ⟨i,off⟩ := w.property.2.1
+  exact ⟨i,meshChart_on w i off⟩
 
 lemma meshSpace_compact (L : Mesh m n) : CompactSpace (MeshSpace L) := by
   have cover : (⋃ i, range (meshChart L i)) = univ :=
@@ -59,24 +63,29 @@ lemma meshSpace_compact (L : Mesh m n) : CompactSpace (MeshSpace L) := by
   rw [← cover]
   exact isCompact_iUnion fun i => isCompact_range (meshChart_cont L i)
 
+def triangulateCharts [T2Space X] (h : ClosedSurfaceIncidence L)
+    (chart : ∀ i, Face (L i) → X) (cont : ∀ i, Continuous (chart i))
+    (fibers : ∀ i j p q, chart i p = chart j q ↔ weight p = weight q)
+    (covers : ∀ x, ∃ i p, chart i p = x) : Triangulation (Fin m) (Fin n) X := by
+  refine ⟨L,h.1,h.2.1,chart,cont,fibers,iUnion_eq_univ_iff.mpr covers,?_⟩
+  intro U closed
+  have eq : U = ⋃ i, chart i '' (chart i ⁻¹' U) := by
+    refine Subset.antisymm (fun x hx => ?_) (iUnion_subset fun _ => image_preimage_subset _ _)
+    obtain ⟨i,p,rfl⟩ := covers x
+    exact mem_iUnion.mpr ⟨i,p,hx,rfl⟩
+  rw [eq]
+  exact isClosed_iUnion_of_finite fun i => ((closed i).isCompact.image (cont i)).isClosed
+
 def triangulateMesh [T2Space X] (h : ClosedSurfaceIncidence L)
     (e : MeshSpace L ≃ₜ X) : Triangulation (Fin m) (Fin n) X := by
-  let chart := fun i => e ∘ meshChart L i
-  have cont (i) : Continuous (chart i) := e.continuous.comp (meshChart_cont L i)
-  have covers (x : X) : ∃ i p, chart i p = x := by
-    obtain ⟨i,p,hp⟩ := meshChart_cover (e.symm x)
-    exact ⟨i,p,(congrArg e hp).trans (e.apply_symm_apply x)⟩
-  refine ⟨L,h.1,h.2.1,chart,cont,?_,iUnion_eq_univ_iff.mpr covers,?_⟩
+  refine triangulateCharts h (fun i => e ∘ meshChart L i)
+    (fun i => e.continuous.comp (meshChart_cont L i)) ?_ ?_
   · intro i j p q
     exact ⟨fun same => congrArg (fun w : MeshSpace L => w.val) (e.injective same),
       fun same => congrArg e (Subtype.ext same)⟩
-  · intro U closed
-    have eq : U = ⋃ i, chart i '' (chart i ⁻¹' U) := by
-      refine Subset.antisymm (fun x hx => ?_) (iUnion_subset fun _ => image_preimage_subset _ _)
-      obtain ⟨i,p,rfl⟩ := covers x
-      exact mem_iUnion.mpr ⟨i,p,hx,rfl⟩
-    rw [eq]
-    exact isClosed_iUnion_of_finite fun i => ((closed i).isCompact.image (cont i)).isClosed
+  · intro x
+    obtain ⟨i,p,hp⟩ := meshChart_cover (e.symm x)
+    exact ⟨i,p,(congrArg e hp).trans (e.apply_symm_apply x)⟩
 
 -- The identification topology, not a choice of how to draw the triangles,
 -- makes every realization of the same labelled list homeomorphic.

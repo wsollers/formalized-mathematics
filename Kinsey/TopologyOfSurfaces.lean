@@ -72,6 +72,8 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter04.Chords
 import Kinsey.TopologyOfSurfaces.Chapter04.NormalForms
 import Kinsey.TopologyOfSurfaces.Chapter04.QuotientCharts
+import Kinsey.TopologyOfSurfaces.Chapter04.ProjectiveFan
+import Kinsey.TopologyOfSurfaces.Chapter04.ProjectiveMesh
 import Kinsey.TopologyOfSurfaces.Chapter05.Forests
 import Kinsey.TopologyOfSurfaces.Chapter05.Graphs
 import Kinsey.TopologyOfSurfaces.Chapter05.Valence
@@ -87,6 +89,7 @@ import Kinsey.TopologyOfSurfaces.Chapter05.SphereMinimum
 import Kinsey.TopologyOfSurfaces.Chapter05.Regions
 import Kinsey.TopologyOfSurfaces.Chapter05.Coloring
 import Kinsey.TopologyOfSurfaces.Chapter05.Heawood
+import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveCountries
 import Kinsey.TopologyOfSurfaces.Chapter05.Seven
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
