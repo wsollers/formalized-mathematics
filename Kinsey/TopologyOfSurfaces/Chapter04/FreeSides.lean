@@ -54,7 +54,8 @@ private lemma descend {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     apply IsOpenEmbedding.of_continuous_injective_isOpenMap
     · exact cover.continuous.comp (hf.continuous.comp cj)
     · intro u v eq
-      exact Subtype.ext (congrArg Subtype.val (hf.injective (g.injOn (sheet u) (sheet v) eq)))
+      have same : j u = j v := hf.injective (g.injOn (sheet u) (sheet v) eq)
+      exact Subtype.ext (congrArg (fun w : half 1 r => w.val) same)
     · exact cover.isOpenMap.comp (hf.isOpenMap.comp oj)
   let u : half 1 d := ⟨z.val,by rw [show z.val = 0 from center,norm_zero]; exact hd,z.property.2⟩
   have eq : (g ∘ f ∘ j) u = g x := congrArg g hz
@@ -68,7 +69,7 @@ private lemma patch (a b r : ℝ) (small : r < 1/2) (D : Set (Point 2))
       ∀ v : D, (f v).1 = Wrap (a + v.val 0) ∧ (f v).2.val = b + v.val 1 := by
   let F (v : Point 2) := (Wrap (a + v 0),b + v 1)
   have op : IsOpenMap F :=
-    (figure_3_7.1.prodMap (isOpenMap_id : IsOpenMap (id : ℝ → ℝ))).comp
+    (figure_3_7.1.prodMap (Homeomorph.refl ℝ).isOpenMap).comp
       ((Homeomorph.addLeft (a,b)).isOpenMap.comp planePair.isOpenMap)
   let f : D → Cylinder := fun v => (Wrap (a + v.val 0),⟨b + v.val 1,((shape _).mp v.property).2⟩)
   let inc (p : Cylinder) := (p.1,p.2.val)
@@ -96,7 +97,8 @@ private lemma patch (a b r : ℝ) (small : r < 1/2) (D : Set (Point 2))
     · rintro ⟨v,⟨h,hv⟩,ev⟩
       have h₂ : b + v 1 = p.2.val := congrArg Prod.snd ev
       have mem := (shape v).mpr ⟨mem_ball_zero_iff.mp h,by rw [h₂]; exact p.2.property⟩
-      exact ⟨⟨v,mem⟩,hv,Prod.ext (congrArg Prod.fst ev) (Subtype.ext h₂)⟩
+      have h₁ : Wrap (a + v 0) = p.1 := congrArg Prod.fst ev
+      exact ⟨⟨v,mem⟩,hv,Prod.ext h₁ (Subtype.ext h₂)⟩
   rw [eq]
   exact (op _ (isOpen_ball.inter hw)).preimage ci
 

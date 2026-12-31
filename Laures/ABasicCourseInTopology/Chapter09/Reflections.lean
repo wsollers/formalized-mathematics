@@ -1,6 +1,7 @@
 import Laures.ABasicCourseInTopology.Chapter09.Associated
 import Laures.ABasicCourseInTopology.Chapter09.Discrete
 import Laures.ABasicCourseInTopology.Chapter08.Powers
+import Laures.ABasicCourseInTopology.Chapter08.KleinMotions
 import Laures.ABasicCourseInTopology.Chapter07.SurfaceWords
 
 noncomputable section
@@ -174,5 +175,18 @@ abbrev MobiusIntervalCharts := example_9_1_5_strip
 theorem figure_9_3 : LocallyTrivial Circle (AssociatedProjection squarePrincipal Circle) :=
   p199_l16 squarePrincipal
 abbrev KleinCircleCharts := figure_9_3
+
+-- A global chart would send the two plane motions into the abelian
+-- winding lattice of the torus, even if we forget the projection.
+theorem p192_l32 : ¬ TrivialProjection Circle (AssociatedProjection squarePrincipal Circle) := by
+  rintro ⟨chart,_⟩
+  obtain ⟨identify,_⟩ := exercise_9_2_154
+  let e : Klein ≃ₜ Torus := identify.symm.trans chart
+  let compare := (KleinMotions.loops kleinBasepoint).symm.trans
+    ((corollary_7_1_17 e.toHomotopyEquiv kleinBasepoint).trans (p154_l36 (e kleinBasepoint)))
+  apply KleinMotions.different
+  apply compare.injective
+  rw [map_mul,map_mul,mul_comm]
+abbrev KleinCircleBundleNotTrivial := p192_l32
 
 end Laures.ABasicCourseInTopology.Chapter09

@@ -318,11 +318,24 @@ Neither status indicates successful elaboration.
   rigidity directly, without using the subsequent Weyl group formula.
 - The Klein bottle here is the torus modulo a half-period translation
   and reflection of the second circle. The strip uses the corresponding
-  involution of a cylinder. These quotient models do not assert a
-  comparison with the Chapter07 square or tautological bundle.
-  `Diagram` records transport data on `Fin 3` (labels shifted down by
-  one). An argument from the tables is distinct from constructing the
-  drawn covers and tracing their generators.
+  involution of a cylinder. For Exercise 124 (p. 153, PDF 160:27–31),
+  `KleinSquare.model` parametrizes half the first circle and all of
+  the second. The two vertical edges agree exactly after reflection.
+  The supplied group proof uses the later universal cover (Fig. 8.9,
+  PDF 185) rather than assuming an attaching word. In `KleinMotions`,
+  $a(x,y)=(x+1/2,-y)$ and $b(x,y)=(x,y+1)$. In the presented group
+  the relation gives normal forms $b^n a^m$; in the deck group the
+  image $(m/2,n)$ of the origin proves uniqueness and exhausts the
+  fiber. No comparison of the strip with the tautological bundle is
+  inferred.
+  For Fig. 8.7 (p. 167, PDF 174:4–19) the self-maps lift to
+  $(3x,y)$ and $(x,3y)$. In `KleinTriples` transport uses the inverse
+  deck endpoint (PDF 187:21–23). Label $i$ in `Fin 3` starts over
+  $(-i/6,0)$ on the left and $(0,i/3)$ on the right. Labels begin at
+  zero instead of one. The reverse cycle in Example 8.5.9 (p. 177,
+  PDF 184:25–30) lifts because it commutes with all transports.
+  Exercise 145 (p. 182, PDF 189:5–8) uses the geometric generators
+  to extend the finite table comparison to an isomorphism of covers.
 - Path lifting defines a left action. A local system is a functor on the
   fundamental groupoid. Its total space consists of pairs of a basepoint
   and a fiber element, with opens defined by local continuation, not the
@@ -351,6 +364,9 @@ Neither status indicates successful elaboration.
   A `G`-trivialization is a **compatible** global chart, not an arbitrary
   homeomorphism over the base. Exercise 153 is a pullback question with a
   complete statement below its short caption; it is included.
+- At `p192_l32` (p. 185, PDF 192:32–34) a product chart would already
+  identify the total space with a torus. The associated-space comparison
+  transports this to the glide quotient, whose loop group is nonabelian.
 - In a principal chart `g` acts by right multiplication by `g⁻¹`. `Principal`
   records compatibility with an existing action; `bundleAction` constructs
   it from a maximal atlas. Associated spaces divide by the simultaneous

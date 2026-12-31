@@ -37,20 +37,20 @@ close a false original statement.
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 6 | 206 |
 | 7.1 | 63 | 13 | 0 | 76 |
 | 7.2 | 60 | 6 | 1 | 67 |
-| 7.3 | 65 | 2 | 26 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 188 | 21 | 27 | 236 |
+| 7.3 | 66 | 2 | 25 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 189 | 21 | 26 | 236 |
 | 8.1 | 68 | 5 | 4 | 77 |
 | 8.2 | 13 | 1 | 0 | 14 |
-| 8.3 | 21 | 5 | 1 | 27 |
+| 8.3 | 22 | 5 | 0 | 27 |
 | 8.4 | 26 | 1 | 0 | 27 |
-| 8.5 | 68 | 1 | 14 | 83 |
-| Chapter08, PDF 162–189, printed 155–182 | 196 | 13 | 19 | 228 |
-| 9.1 | 47 | 2 | 2 | 51 |
+| 8.5 | 70 | 1 | 12 | 83 |
+| Chapter08, PDF 162–189, printed 155–182 | 199 | 13 | 16 | 228 |
+| 9.1 | 48 | 2 | 1 | 51 |
 | 9.2 | 27 | 1 | 2 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
 | 9.4 | 29 | 3 | 7 | 39 |
 | 9.5 | 34 | 0 | 18 | 52 |
-| Chapter09, PDF 190–212, printed 183–205 | 152 | 13 | 30 | 195 |
+| Chapter09, PDF 190–212, printed 183–205 | 153 | 13 | 29 | 195 |
 | 10.1 | 26 | 8 | 2 | 36 |
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 126 | 50 | 18 | 194 |
-| Book total | 1692 | 189 | 144 | 2025 |
+| Book total | 1697 | 189 | 139 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -147,12 +147,12 @@ pullbacks, sums and pushouts treated separately. Six source items remain open:
 
 Chapter07 covers path groupoids, basepoint transport, higher loops, the
 three van Kampen statements, free products, cell attachments, and selected
-space and presentation computations. Exercises 111–126 have 26 unverified
-drafts in 31 exercise records. All five open exercise records occur in 7.3:
+space and presentation computations. Exercises 111–126 have 27 unverified
+drafts in 31 exercise records. All four open exercise records occur in 7.3:
 
 - 123: passing from the finite projective inclusions to the infinite stage.
-- 124: the group of the actual Klein square and the two-crosscap
-  homeomorphism. The change of generators alone gives neither.
+- 124: the diagonal cut and regluing to the two-crosscap surface.
+  The change of generators does not give this homeomorphism.
 - 125: applying annular gluing to the connected sum of tori.
 - 126: identifying the open collars and the induced maps for the two solid
   tori. The group pushout calculation is separate from its geometric input.
@@ -166,6 +166,12 @@ The [orientation calculation](Chapter07/AngleOrientation.lean) on p. 152
 of the two winding coordinates. The latter sign test applies without
 differentiability or a contraction of the based kernel.
 
+The supplied [group calculation](Chapter07/KleinPresentation.lean) for
+Exercise 124 (`exercise_7_3_124_group`, p. 153) identifies the actual
+[square](Chapter07/KleinSquare.lean) with the glide quotient, then uses
+the later [plane cover](Chapter08/KleinMotions.lean) to read off the two
+exponents of a reduced word from the endpoint over the origin.
+
 The other 22 open items include functorial realization of arbitrary groups,
 graph and punctured-plane comparisons, geometric surface presentations
 and classification, the based torus kernel and mapping classes,
@@ -176,15 +182,17 @@ was run; implemented records denote drafts only.
 
 Chapter08 covers local charts and operations, lifting, monodromy, realization
 of transport systems, regular and universal covers, and the pointed and
-Galois correspondences. Exercises 127–148 have 30 unverified drafts in 32
-exercise records. Two geometric applications remain open:
+Galois correspondences. Exercises 127–148 have 31 unverified drafts in 32
+exercise records. Exercise 147 remains open: the two-handle presentation
+gives fifteen inequivalent double orbits, but the geometric surface group
+identification remains open in Chapter07.
 
-- 145: the second table rules out regularity, and the two permutation
-  types are enumerated. Exhaustion for the geometric Klein bottle still
-  needs the generators and comparison with the drawn self-covers.
-- 147: the two-handle presentation gives fifteen inequivalent double
-  orbits, but the geometric surface group identification remains open
-  in Chapter07.
+The supplied [self-cover constructions](Chapter08/KleinTriples.lean)
+for Figure 8.7 (`figure_8_7`, p. 167) stretch one plane coordinate at a
+time and track the endpoints of both generators. The [action comparison](Chapter08/KleinActions.lean)
+realizes the reverse cycle as a deck transformation in Example 8.5.9
+(`example_8_5_9_triple`, p. 177) and rules out any further path-connected
+three-sheeted covers in Exercise 145 (`exercise_8_5_145_exhaustive`, p. 182).
 
 In the Riemann surface supplement (printed p. 161), the supplied proof
 of `p168_l15` restricts a local analytic inverse to the coordinate axis.
@@ -206,9 +214,9 @@ orbits with trivial automorphisms. The finite arrow count `p182_l24`
 remains open as printed: the separate correction and counterexample
 distinguish positive target index from the real cover at index zero.
 
-The 17 open non-exercise records concern the signed sheet count, the
+The 15 open non-exercise records concern the signed sheet count, the
 scope of the composition chart, complex regularity and branching, the
-Klein diagrams, the zero-index count, the local and connectedness
+zero-index count, the local and connectedness
 qualifications for quotient and universal
 covers, the four-valent tree, the spin and Poincaré sphere examples, and
 the precise category for the algebraic analogy. The ledger separates
@@ -256,8 +264,12 @@ prove exactness at the fiber, total space and base (`p210_l18`,
 prefix paths also give injectivity at the pointed-set end. All eight
 records compiled in [the full build on `73e1be18`](https://github.com/wsollers/formalized-mathematics/actions/runs/52717347490).
 
-The other 29 open items besides Exercise 160 include continuity of inverse
-families, Klein bundle nontriviality, the frame projection and universal-cover functor,
+In Example 9.1.5 (`p192_l32`, p. 185), the supplied
+[nontriviality proof](Chapter09/Reflections.lean) rules out a product
+chart by the noncommuting deck transformations of the plane cover.
+
+The other 28 open items besides Exercise 160 include continuity of inverse
+families, the frame projection and universal-cover functor,
 bundle classification, the printed inclusion in
 Remark 9.5.2, cofibrations, sphere computations, stabilization
 and the nine stable stems. The ledger distinguishes ill-typed printed
@@ -314,14 +326,14 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 144 open items in
+Outlook. There is no next chapter. The 139 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 
-All 175 numbered exercises occur. Their 299 records comprise 280 unverified
-drafts, two direct references and 17 open records. Counting a label with
-any open part as open gives 158 fully drafted labels, two referenced labels
-(163 and 164), and 15 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
-102, 123, 124, 125, 126, 145, 147 and 160. Exercises 75 and 124 each
-contribute two open records. Counterexamples and repairs are not additional
+All 175 numbered exercises occur. Their 299 records comprise 282 unverified
+drafts, two direct references and 15 open records. Counting a label with
+any open part as open gives 159 fully drafted labels, two referenced labels
+(163 and 164), and 14 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
+102, 123, 124, 125, 126, 147 and 160. Only Exercise 75
+contributes two open records. Counterexamples and repairs are not additional
 exercise labels. The [default build](../../BUILD.md) now includes Laures.

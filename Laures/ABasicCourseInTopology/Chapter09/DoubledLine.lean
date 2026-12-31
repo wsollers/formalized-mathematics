@@ -173,9 +173,11 @@ lemma noDual [TopologicalSpace DualTotal]
     unfold value
     rw [← common.mpr nz,secondAt]
     have bilinear (b : Doubled) (x : ℝ) : e b x x = x^2 * e b 1 1 := by
-      calc
-        e b x x = e b (x • (1 : ℝ)) (x • (1 : ℝ)) := by simp
-        _ = _ := by rw [map_smul,LinearMap.smul_apply,map_smul]; simp [pow_two,mul_assoc]
+      have scaleVector : e b x = x • e b 1 := by
+        simpa only [smul_eq_mul,mul_one] using (e b).map_smul x (1 : ℝ)
+      have scaleArgument : e b 1 x = x * e b 1 1 := by
+        simpa only [smul_eq_mul,mul_one] using (e b 1).map_smul x (1 : ℝ)
+      rw [scaleVector,LinearMap.smul_apply,smul_eq_mul,scaleArgument,pow_two,mul_assoc]
     exact (bilinear (sheet false t) t).trans
       (congrArg (fun u : ℝ => t^2 * e (sheet false t) u u) (first (sheet false t) 0).symm)
   have vanish : e (sheet true 0) 1 1 = 0 := by

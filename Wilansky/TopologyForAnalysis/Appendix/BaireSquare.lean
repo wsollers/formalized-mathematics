@@ -161,10 +161,15 @@ private theorem witness (A : Type) [TopologicalSpace A] [DiscreteTopology A]
     have hit : V.Nonempty := ⟨x,hx,rfl⟩
     intro small
     by_cases h : x 0 = a
-    · exact everywhere large same V openV hit (small.mono fun y hy =>
-        ⟨hy.1.1,iff_of_true (Eq.trans hy.1.2 h) hy.2⟩)
-    exact everywhere other (fun u v eq => not_congr (same u v eq)) V openV hit
-      (small.mono fun y hy => ⟨hy.1.1,iff_of_false (fun e => h (Eq.trans (Eq.symm hy.1.2) e)) hy.2⟩)
+    · have sub : V ∩ S ⊆ U ∩ T := by
+        rintro y ⟨⟨hy,first⟩,member⟩
+        exact ⟨hy,iff_of_true (Eq.trans first h) member⟩
+      exact everywhere large same V openV hit (small.mono sub)
+    have sub : V ∩ Sᶜ ⊆ U ∩ T := by
+      rintro y ⟨⟨hy,first⟩,outside⟩
+      have ne : y 0 ≠ a := fun e => h (Eq.trans (Eq.symm first) e)
+      exact ⟨hy,iff_of_false ne outside⟩
+    exact everywhere other (fun u v eq => not_congr (same u v eq)) V openV hit (small.mono sub)
   have dense : Dense T := dense_iff_inter_open.mpr fun U opened inhabited =>
     nonempty_of_not_isMeagre (big U opened inhabited)
   refine ⟨T,theorem_9_3_3.mpr ?_,fun baire => ?_⟩

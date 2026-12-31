@@ -129,6 +129,8 @@ import Laures.ABasicCourseInTopology.Chapter07.Cells
 import Laures.ABasicCourseInTopology.Chapter07.Radial
 import Laures.ABasicCourseInTopology.Chapter07.Boundary
 import Laures.ABasicCourseInTopology.Chapter07.SurfaceWords
+import Laures.ABasicCourseInTopology.Chapter07.KleinSquare
+import Laures.ABasicCourseInTopology.Chapter07.KleinPresentation
 import Laures.ABasicCourseInTopology.Chapter07.Surgery
 import Laures.ABasicCourseInTopology.Chapter07.Symmetries
 import Laures.ABasicCourseInTopology.Chapter07.Lattice
@@ -156,11 +158,14 @@ import Laures.ABasicCourseInTopology.Chapter08.Regularity
 import Laures.ABasicCourseInTopology.Chapter08.ThreeSheets
 import Laures.ABasicCourseInTopology.Chapter08.Universal
 import Laures.ABasicCourseInTopology.Chapter08.Klein
+import Laures.ABasicCourseInTopology.Chapter08.KleinMotions
+import Laures.ABasicCourseInTopology.Chapter08.KleinTriples
 import Laures.ABasicCourseInTopology.Chapter08.Galois
 import Laures.ABasicCourseInTopology.Chapter08.FieldActions
 import Laures.ABasicCourseInTopology.Chapter08.Pointed
 import Laures.ABasicCourseInTopology.Chapter08.Correspondence
 import Laures.ABasicCourseInTopology.Chapter08.Counting
+import Laures.ABasicCourseInTopology.Chapter08.KleinActions
 import Laures.ABasicCourseInTopology.Chapter08.CircleCovers
 import Laures.ABasicCourseInTopology.Chapter08.SymmetricOrbits
 import Laures.ABasicCourseInTopology.Chapter08.Tori
