@@ -66,6 +66,7 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Polygons
 import Kinsey.TopologyOfSurfaces.Chapter04.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter04.Chords
 import Kinsey.TopologyOfSurfaces.Chapter04.NormalForms
+import Kinsey.TopologyOfSurfaces.Chapter04.QuotientCharts
 import Kinsey.TopologyOfSurfaces.Chapter05.Forests
 import Kinsey.TopologyOfSurfaces.Chapter05.Graphs
 import Kinsey.TopologyOfSurfaces.Chapter05.Valence
@@ -93,6 +94,7 @@ import Kinsey.TopologyOfSurfaces.Chapter06.Torsion
 import Kinsey.TopologyOfSurfaces.Chapter06.Examples
 import Kinsey.TopologyOfSurfaces.Chapter06.Orientation
 import Kinsey.TopologyOfSurfaces.Chapter06.Unions
+import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceComparison
 import Kinsey.TopologyOfSurfaces.Chapter06.ThreePages
 import Kinsey.TopologyOfSurfaces.Chapter06.Betti
 import Kinsey.TopologyOfSurfaces.Chapter06.Comparisons
@@ -113,6 +115,7 @@ import Kinsey.TopologyOfSurfaces.Chapter07.CylinderCover
 import Kinsey.TopologyOfSurfaces.Chapter07.Involutions
 import Kinsey.TopologyOfSurfaces.Chapter07.Bottle
 import Kinsey.TopologyOfSurfaces.Chapter07.Geometry
+import Kinsey.TopologyOfSurfaces.Chapter07.SphereLoops
 import Kinsey.TopologyOfSurfaces.Chapter07.Seams
 import Kinsey.TopologyOfSurfaces.Chapter07.Euler
 import Kinsey.TopologyOfSurfaces.Chapter07.LiftedComplex
@@ -160,6 +163,7 @@ import Kinsey.TopologyOfSurfaces.Chapter10.Rooms
 import Kinsey.TopologyOfSurfaces.Chapter10.HalfBall
 import Kinsey.TopologyOfSurfaces.Chapter10.Crossings
 import Kinsey.TopologyOfSurfaces.Chapter10.Separation
+import Kinsey.TopologyOfSurfaces.Chapter10.Exterior
 import Kinsey.TopologyOfSurfaces.Chapter10.Ceiling
 import Kinsey.TopologyOfSurfaces.Chapter10.Twists
 import Kinsey.TopologyOfSurfaces.Chapter10.Links

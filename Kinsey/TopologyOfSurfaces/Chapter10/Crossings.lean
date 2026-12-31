@@ -55,6 +55,100 @@ theorem p214_l22 {J : Type} [Finite J] (a b : J → XY) (m h : ℝ)
   exact ⟨i,by rw [es,e]⟩
 abbrev FiniteLineIntersections := @p214_l22
 
+def lineIntervals (P : Finset ℝ) :=
+  connectedComponentIn (P : Set ℝ)ᶜ '' (P : Set ℝ)ᶜ
+
+/-- Two points lie in the same gap precisely when the same crossings
+remain ahead of them. This also orders the gaps by reverse inclusion. -/
+private lemma gapAt (P : Finset ℝ) {x : ℝ} (hx : x ∉ P) :
+    connectedComponentIn (P : Set ℝ)ᶜ x =
+      {y | y ∉ P ∧ P.filter (y < ·) = P.filter (x < ·)} := by
+  let S := (P : Set ℝ)ᶜ
+  have start : x ∈ connectedComponentIn S x := mem_connectedComponentIn hx
+  have noHit {a b : ℝ} (ha : a ∈ connectedComponentIn S x)
+      (hb : b ∈ connectedComponentIn S x) : Icc a b ⊆ S :=
+    (isPreconnected_connectedComponentIn.Icc_subset ha hb).trans (connectedComponentIn_subset _ _)
+  ext y
+  constructor
+  · intro hy
+    refine ⟨connectedComponentIn_subset _ _ hy,Finset.filter_congr fun t ht => ?_⟩
+    constructor
+    · exact fun h => lt_of_not_ge fun le => noHit hy start ⟨h.le,le⟩ ht
+    · exact fun h => lt_of_not_ge fun le => noHit start hy ⟨h.le,le⟩ ht
+  · rintro ⟨hy,e⟩
+    have side (t) (ht : t ∈ P) : y < t ↔ x < t := by
+      simpa only [Finset.mem_filter,ht,true_and] using
+        (show t ∈ P.filter (y < ·) ↔ t ∈ P.filter (x < ·) by rw [e])
+    rcases le_total x y with h|h
+    · have sub : Icc x y ⊆ S := by
+        intro t ht hit
+        have ne : x ≠ t := fun he => hx (he.symm ▸ hit)
+        exact ((side t hit).mpr (lt_of_le_of_ne ht.1 ne)).not_ge ht.2
+      exact isPreconnected_Icc.subset_connectedComponentIn (left_mem_Icc.mpr h) sub
+        (right_mem_Icc.mpr h)
+    · have sub : Icc y x ⊆ S := by
+        intro t ht hit
+        have ne : y ≠ t := fun he => hy (he.symm ▸ hit)
+        exact ((side t hit).mp (lt_of_le_of_ne ht.1 ne)).not_ge ht.2
+      exact isPreconnected_Icc.subset_connectedComponentIn (right_mem_Icc.mpr h) sub
+        (left_mem_Icc.mpr h)
+
+theorem p214_l23 (P : Finset ℝ) :
+    (lineIntervals P).Finite ∧ ⋃₀ lineIntervals P = (P : Set ℝ)ᶜ ∧
+    (lineIntervals P).PairwiseDisjoint id ∧
+    (∀ C ∈ lineIntervals P, IsOpen C ∧ IsConnected C ∧
+      ∀ a ∈ C, ∀ b ∈ C, Icc a b ⊆ C) ∧
+    (P = ∅ → lineIntervals P = {univ}) ∧
+    ∀ h : P.Nonempty, Iio (P.min' h) ∈ lineIntervals P ∧ Ioi (P.max' h) ∈ lineIntervals P ∧
+      ∀ C ∈ lineIntervals P, C ≠ Iio (P.min' h) → C ≠ Ioi (P.max' h) →
+        C ⊆ Icc (P.min' h) (P.max' h) := by
+  let S := (P : Set ℝ)ᶜ
+  refine ⟨?_,?_,?_,?_,?_,?_⟩
+  · let gap (F : Finset ℝ) := {y | y ∉ P ∧ P.filter (y < ·) = F}
+    apply (P.powerset.finite_toSet.image gap).subset
+    rintro _ ⟨x,hx,rfl⟩
+    exact ⟨P.filter (x < ·),Finset.mem_powerset.mpr (Finset.filter_subset _ _),(gapAt P hx).symm⟩
+  · apply Subset.antisymm
+    · rintro x ⟨_,⟨y,_,rfl⟩,h⟩
+      exact connectedComponentIn_subset _ _ h
+    · exact fun x hx => ⟨_,⟨x,hx,rfl⟩,mem_connectedComponentIn hx⟩
+  · rintro _ ⟨x,_,rfl⟩ _ ⟨y,_,rfl⟩ ne
+    exact disjoint_left.mpr fun z hz hw =>
+      ne ((connectedComponentIn_eq hz).trans (connectedComponentIn_eq hw).symm)
+  · rintro _ ⟨x,hx,rfl⟩
+    exact ⟨P.finite_toSet.isClosed.isOpen_compl.connectedComponentIn,
+      ⟨⟨x,mem_connectedComponentIn hx⟩,isPreconnected_connectedComponentIn⟩,
+      fun _ ha _ hb => isPreconnected_connectedComponentIn.Icc_subset ha hb⟩
+  · rintro rfl
+    ext C
+    constructor
+    · rintro ⟨x,_,rfl⟩
+      rw [gapAt ∅ (by simp : x ∉ (∅ : Finset ℝ))]
+      simp
+    · rintro rfl
+      exact ⟨0,by simp,by rw [gapAt ∅ (by simp : (0:ℝ) ∉ (∅ : Finset ℝ))]; simp⟩
+  · intro h
+    have left (x : ℝ) (hx : x < P.min' h) : connectedComponentIn S x = Iio (P.min' h) := by
+      have sub : Iio (P.min' h) ⊆ S := fun t ht hit => (not_lt.mpr (P.min'_le t hit)) ht
+      refine Subset.antisymm (fun y hy => lt_of_not_ge fun le => ?_)
+        (isPreconnected_Iio.subset_connectedComponentIn hx sub)
+      exact connectedComponentIn_subset S x (isPreconnected_connectedComponentIn.Icc_subset
+        (mem_connectedComponentIn (sub hx)) hy ⟨hx.le,le⟩) (P.min'_mem h)
+    have right (x : ℝ) (hx : P.max' h < x) : connectedComponentIn S x = Ioi (P.max' h) := by
+      have sub : Ioi (P.max' h) ⊆ S := fun t ht hit => (not_lt.mpr (P.le_max' t hit)) ht
+      refine Subset.antisymm (fun y hy => lt_of_not_ge fun le => ?_)
+        (isPreconnected_Ioi.subset_connectedComponentIn hx sub)
+      exact connectedComponentIn_subset S x (isPreconnected_connectedComponentIn.Icc_subset
+        hy (mem_connectedComponentIn (sub hx)) ⟨le,hx.le⟩) (P.max'_mem h)
+    obtain ⟨a,ha⟩ := exists_lt (P.min' h)
+    obtain ⟨b,hb⟩ := exists_gt (P.max' h)
+    refine ⟨⟨a,fun hit => ha.not_ge (P.min'_le a hit),left a ha⟩,
+      ⟨b,fun hit => hb.not_ge (P.le_max' b hit),right b hb⟩,?_⟩
+    rintro _ ⟨x,_,rfl⟩ hl hr y hy
+    exact ⟨le_of_not_gt fun lt => hl ((connectedComponentIn_eq hy).trans (left y lt)),
+      le_of_not_gt fun lt => hr ((connectedComponentIn_eq hy).trans (right y lt))⟩
+abbrev IntervalsBetweenCrossings := p214_l23
+
 def crosses (P : Finset ℝ) (s : ℝ) := (P.filter (s < ·)).card
 
 def p215_l02 (P : Finset ℝ) := {s | s ∉ P ∧ Even (crosses P s)}

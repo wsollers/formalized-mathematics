@@ -78,30 +78,32 @@ private lemma coverLoop (U : Bool → Set X) (op : ∀ i, IsOpen (U i))
 
 end Cover
 
-abbrev S3 := ↥(sphere (0 : EuclideanSpace ℝ (Fin 4)) 1)
-private abbrev Flat := EuclideanSpace ℝ (Fin 3)
-private def away (a : S3) := ({a}ᶜ : Set S3)
+abbrev RoundSphere (n : ℕ) := ↥(sphere (0 : EuclideanSpace ℝ (Fin (n+1))) 1)
+abbrev S3 := RoundSphere 3
+private abbrev Flat (n : ℕ) := EuclideanSpace ℝ (Fin n)
+variable {n : ℕ}
+private def away (a : RoundSphere n) := ({a}ᶜ : Set (RoundSphere n))
 
-private def chart3 (a : S3) : ↥(away a) ≃ₜ Flat := by
-  letI : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3+1) := ⟨finrank_euclideanSpace_fin⟩
-  have e := (stereographic' 3 a).toHomeomorphSourceTarget
+private def chart (a : RoundSphere n) : ↥(away a) ≃ₜ Flat n := by
+  letI : Fact (finrank ℝ (EuclideanSpace ℝ (Fin (n+1))) = n+1) := ⟨finrank_euclideanSpace_fin⟩
+  have e := (stereographic' n a).toHomeomorphSourceTarget
   rw [stereographic'_source,stereographic'_target] at e
   exact e.trans (Homeomorph.Set.univ _)
 
-private lemma oneChart (a : S3) : IsSimplyConnected (away a) := by
-  letI := (chart3 a).contractibleSpace
+private lemma oneChart (a : RoundSphere n) : IsSimplyConnected (away a) := by
+  letI := (chart a).contractibleSpace
   exact inferInstanceAs (SimplyConnectedSpace ↥(away a))
 
-private lemma overlap (a b : S3) : IsPathConnected (away a ∩ away b) := by
+private lemma overlap (hn : 1 < n) (a b : RoundSphere n) : IsPathConnected (away a ∩ away b) := by
   by_cases e : b = a
   · rw [e,inter_self]
     exact (oneChart a).isPathConnected
   let v : ↥(away a) := ⟨b,e⟩
-  let f := chart3 a
-  have h : IsPathConnected ({f v}ᶜ : Set Flat) :=
+  let f := chart a
+  have h : IsPathConnected ({f v}ᶜ : Set (Flat n)) :=
     isPathConnected_compl_singleton_of_one_lt_rank
-      (one_lt_rank_of_one_lt_finrank (by simp [Flat])) _
-  have image : (fun t => (f.symm t).val) '' ({f v}ᶜ : Set Flat) = away a ∩ away b := by
+      (one_lt_rank_of_one_lt_finrank (by simpa [Flat] using hn)) _
+  have image : (fun t => (f.symm t).val) '' ({f v}ᶜ : Set (Flat n)) = away a ∩ away b := by
     ext x
     constructor
     · rintro ⟨t,ht,rfl⟩
@@ -114,8 +116,9 @@ private lemma overlap (a b : S3) : IsPathConnected (away a ∩ away b) := by
   rw [← image]
   exact h.image (continuous_subtype_val.comp f.symm.continuous)
 
-theorem p203_l38 (x : S3) : Subsingleton (definition_9_13 x) := by
-  let y : S3 := ⟨-x.val,by simpa [mem_sphere] using x.property⟩
+theorem roundSphereLoops (hn : 1 < n) (x : RoundSphere n) :
+    Subsingleton (definition_9_13 x) := by
+  let y : RoundSphere n := ⟨-x.val,by simpa [mem_sphere] using x.property⟩
   have ne : y ≠ x := by
     intro e
     have hn : -x.val = x.val := congrArg Subtype.val e
@@ -123,17 +126,17 @@ theorem p203_l38 (x : S3) : Subsingleton (definition_9_13 x) := by
       rw [two_smul]
       exact (congrArg (· + x.val) hn.symm).trans (neg_add_cancel _)
     exact ne_zero_of_mem_unit_sphere x ((smul_eq_zero.mp z).resolve_left (by norm_num))
-  let U : Bool → Set S3 := fun i => away (if i then y else x)
-  have cover (z : S3) : ∃ i, z ∈ U i := by
+  let U : Bool → Set (RoundSphere n) := fun i => away (if i then y else x)
+  have cover (z : RoundSphere n) : ∃ i, z ∈ U i := by
     by_cases h : z = x
     · subst z
       exact ⟨true,ne.symm⟩
     exact ⟨false,h⟩
-  obtain ⟨a,ha,hb⟩ := (overlap x y).nonempty
+  obtain ⟨a,ha,hb⟩ := (overlap hn x y).nonempty
   have base (i) : a ∈ U i := by cases i; exact ha; exact hb
   have null (p : BasedLoop a) : p.Homotopic (Path.refl a) :=
     coverLoop U (fun _ => isClosed_singleton.isOpen_compl) (fun _ => oneChart _) cover
-      (fun _ _ => overlap _ _) base p
+      (fun _ _ => overlap hn _ _) base p
   letI : Subsingleton (definition_9_13 a) := by
     constructor
     intro b c
@@ -142,6 +145,9 @@ theorem p203_l38 (x : S3) : Subsingleton (definition_9_13 x) := by
     exact ((p201_l08 a).2 p q).2 ((null p).trans (null q).symm)
   obtain ⟨p,_⟩ := (oneChart y).isPathConnected.joinedIn x ne.symm a hb
   exact (theorem_9_15_joined p).injective.subsingleton
+
+theorem p203_l38 (x : S3) : Subsingleton (definition_9_13 x) :=
+  roundSphereLoops (n := 3) (by decide) x
 abbrev ThreeSphereHasTrivialLoopGroup := p203_l38
 
 end

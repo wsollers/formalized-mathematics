@@ -11,16 +11,16 @@ and counterexamples, not aliases or internal lemmas.
 | Chapter01, §1.1 | 7–12 | 45 | 2 | 2 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 141 | 0 | 76 | 217 | 8/21 fully drafted, 2 partial |
+| Chapter04, §§4.1–4.5 | 61–95 | 143 | 0 | 74 | 217 | 8/21 fully drafted, 2 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 126 | 1 | 63 | 190 | 9/20 fully drafted, 3 partial |
-| Chapter06, §§6.1–6.4 | 122–149 | 141 | 4 | 27 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
-| Chapter07, §§7.1–7.4 | 150–175 | 150 | 4 | 20 | 174 | 12/15 fully drafted, 3 partial |
+| Chapter06, §§6.1–6.4 | 122–149 | 142 | 4 | 26 | 172 | 16/18 fully drafted, 1 repaired, 1 partial |
+| Chapter07, §§7.1–7.4 | 150–175 | 151 | 4 | 19 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 101 | 1 | 18 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 101 | 13 | 18 | 132 | 11/13 fully drafted, 2 partial |
-| Chapter10, §§10.1–10.3 | 205–226 | 100 | 2 | 31 | 133 | 9/9 fully drafted |
+| Chapter10, §§10.1–10.3 | 205–226 | 103 | 2 | 28 | 133 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 198 | 4 | 53 | 255 | 17/25 drafted, 1 repaired, 7 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1555 | 61 | 316 | 1932 | 174/218 as printed, 5 repaired, 19 partial, 20 outstanding |
+| Book | 7–261 | 1562 | 61 | 309 | 1932 | 174/218 as printed, 5 repaired, 19 partial, 20 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -59,7 +59,9 @@ the nested inverse-pair case. The mesh and chord calculations are not
 homeomorphism classifications. Across Chapters 1–4, 140 of 168 exercise
 records have drafts as stated.
 
-The chapter includes the compactness argument for a given triangulation,
+The supplied disc-chart proofs for the Klein bottle (`p073_l16`, p. 67)
+and projective plane (`p077_l04`, p. 71) descend charts along the double
+covers of Chapter 7. The chapter includes the compactness argument for a given triangulation,
 the finite edge-order criterion, quotient models and the local separation
 example. The exact-layer assertion and unrestricted finite ordering
 have separate obstructions and corrections. The classification theorems
@@ -102,7 +104,9 @@ have drafts as stated.
 
 The drafts cover signed incidence, ordered simplex cancellation, integral
 quotients, explicit torsion, component and wedge calculations, the
-three-sheet chart obstruction and Euler–Poincaré. The collapsed-rim
+three-sheet chart obstruction and Euler–Poincaré. The comparison on p. 140
+(`p146_l18`) now has a separate wedge-point obstruction: a punctured
+chart cannot meet both summands without disconnecting. The collapsed-rim
 sphere has a separate quotient argument. The general cellular
 boundary theorem still needs a bridge beyond the polygonal, ordered
 and subdivision cases. Theorem 6.20 is drafted only for connected signed
@@ -128,8 +132,10 @@ pointwise values, and the difference between one vertex and one cycle.
 The covering arguments include fiber constancy, manifold charts, explicit
 projections and a lifted finite complex when its closed base cells fit in
 evenly covered patches. General subdivision, Euler invariance, orientation
-covers, sphere simple connectivity and the identification of the glued
-surface by genus are not inferred from these constructions.
+covers and the identification of the glued surface by genus are not
+inferred from these constructions. The supplied proof that sphere loops
+contract (`p172_l22_homotopy`, p. 166) uses the Chapter 9 chart argument,
+not vanishing first homology.
 **No Lean execution or compilation; all scripts are unverified drafts.**
 
 Chapter 8 inventories 26 exercise records under 13 headings; 23 have
@@ -186,6 +192,10 @@ half-ball charts, the three-torus, the twisted cube in 10.7 and the
 incidence-count part of the Euler argument. Open items include gaps in
 the cellular proof, general Jordan and ambient extension theorems, the
 horned sphere, geometric links and the manifold recognition claims.
+The projection in Figure 10.6 (`p210_l02`, p. 204) now has all six cell
+images. Supplied proofs identify the complementary intervals on the
+transverse line (`p214_l23`, pp. 208–209) and contract loops in the round
+exterior (Figure 10.14, `figure_10_14`, pp. 211–212).
 Counterexamples and corrections are recorded separately. **Lean was not
 run; no compilation or tests were performed. All scripts are unverified
 drafts.**
@@ -226,7 +236,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,932 distinct item IDs, 316 matching open issues and 84 exclusions
+1,932 distinct item IDs, 309 matching open issues and 84 exclusions
 with reasons. Exclusions are outside the item totals. Open items include
 literal claims with counterexamples; a correction is not counted as a
 proof of the original.
@@ -239,7 +249,7 @@ claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (139 open items): triangulation,
+The largest gaps are in Chapters 4–5 (137 open items): triangulation,
 surface classification, geometric Euler invariance and map coloring.
 Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, ambient

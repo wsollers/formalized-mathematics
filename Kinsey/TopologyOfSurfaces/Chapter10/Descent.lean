@@ -2,6 +2,7 @@ import Kinsey.TopologyOfSurfaces.Chapter10.Antipodes
 import Kinsey.TopologyOfSurfaces.Chapter06.Torsion
 import Kinsey.TopologyOfSurfaces.Chapter07.DoubleCovers
 import Kinsey.TopologyOfSurfaces.Chapter07.Geometry
+import Kinsey.TopologyOfSurfaces.Chapter07.Cellular
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 
 namespace Kinsey.TopologyOfSurfaces.Chapter10
@@ -11,6 +12,102 @@ noncomputable section
 theorem figure_10_6 : Continuous lines ∧ Function.Surjective lines ∧
     ∀ x y, lines x = lines y ↔ x = y ∨ x = opposite y := figure_7_20
 abbrev AntipodalProjectiveFibers := figure_10_6
+
+namespace ProjectiveCells
+
+def arc (s : unitInterval) := equator (spinHalf s)
+def seam (z : Circle) := project (rim z)
+
+def upper : Fin 3 → Set Globe :=
+  ![{equator 1},arc '' Ioo 0 1,{x | 0 < x.val.2}]
+
+def upstairs : Cells (Fin 3 × Bool) Globe where
+  dim i := i.1.val
+  core i := if i.2 then opposite '' upper i.1 else upper i.1
+  faces i := {j | j.1 < i.1}
+
+def downstairs : Cells (Fin 3) ProjectivePlane where
+  dim i := i.val
+  core := ![{seam 1},range seam \ {seam 1},project '' {z | ‖z.val‖ < 1}]
+  faces i := {j | j < i}
+
+lemma onNorth (z : Chapter01.Disc) : lines (north z) = project z := by
+  rw [lines,capPoint,if_pos (show 0 ≤ (north z).val.2 from Real.sqrt_nonneg _)]
+  rfl
+
+lemma onEquator (z : Circle) : lines (equator z) = seam z := by
+  rw [lines,capPoint,if_pos (show 0 ≤ (equator z).val.2 from le_rfl)]
+  rfl
+
+lemma seam_eq (z w : Circle) : seam z = seam w ↔ doubleAngle z = doubleAngle w := by
+  rw [seam,seam,figure_4_29.1,double_fiber]
+  constructor
+  · rintro (h|⟨_,h⟩)
+    · exact .inl (Circle.coe_injective (congrArg Subtype.val h))
+    · exact .inr (Circle.coe_injective h)
+  · rintro (rfl|rfl)
+    · exact .inl rfl
+    · exact .inr ⟨Circle.norm_coe _,rfl⟩
+
+lemma arc_image : lines '' (arc '' Ioo 0 1) = range seam \ {seam 1} := by
+  have start : spinHalf 0 = 1 := by simp [spinHalf]
+  have wrap (s : unitInterval) : doubleAngle (spinHalf s) = loopMap s := spin_square s
+  have marked (s : unitInterval) : seam (spinHalf s) = seam 1 ↔ Chapter03.ends s 0 := by
+    rw [seam_eq,wrap,← loop_ker,← wrap 0,start]
+  ext y
+  constructor
+  · rintro ⟨_,⟨s,hs,rfl⟩,rfl⟩
+    rw [arc,onEquator]
+    refine ⟨mem_range_self _,fun h => ?_⟩
+    rcases (marked s).mp h with e|⟨e,_⟩|⟨e,_⟩
+    · exact hs.1.ne' e
+    · exact hs.1.ne' e
+    · exact hs.2.ne e
+  · rintro ⟨⟨z,rfl⟩,hne⟩
+    obtain ⟨s,hs⟩ := loop_surj (doubleAngle z)
+    have eq := (seam_eq (spinHalf s) z).mpr ((wrap s).trans hs)
+    have ne : ¬ Chapter03.ends s 0 := fun h => hne (eq.symm.trans ((marked s).mpr h))
+    have inside : s ∈ Ioo 0 1 :=
+      ⟨lt_of_le_of_ne (show (0 : unitInterval) ≤ s from s.property.1) (fun h => ne (.inl h.symm)),
+       lt_of_le_of_ne (show s ≤ (1 : unitInterval) from s.property.2) (fun h => ne (.inr (.inr ⟨h,rfl⟩)))⟩
+    exact ⟨_,⟨s,inside,rfl⟩,(onEquator _).trans eq⟩
+
+lemma upper_image (i : Fin 3) : lines '' upper i = downstairs.core i := by
+  fin_cases i
+  · change lines '' {equator 1} = {seam 1}
+    rw [image_singleton,onEquator]
+  · exact arc_image
+  · change lines '' {x | 0 < x.val.2} = project '' {z | ‖z.val‖ < 1}
+    rw [← north_core,image_image]
+    simp only [onNorth]
+
+end ProjectiveCells
+
+open ProjectiveCells in
+theorem p210_l02 :
+    definition_7_1_a upstairs downstairs lines ∧
+    (∀ i, lines '' upstairs.core i = downstairs.core i.1) ∧
+    (∀ z, lines (north z) = project z) ∧
+    (∀ z, north (rim z) = equator z ∧ lines (equator z) = seam z) ∧
+    arc 0 = equator 1 ∧ arc 1 = opposite (equator 1) := by
+  have images (i : Fin 3 × Bool) : lines '' upstairs.core i = downstairs.core i.1 := by
+    rcases i with ⟨i,b⟩
+    cases b
+    · exact upper_image i
+    · change lines '' (opposite '' upper i) = downstairs.core i
+      have pair (x : Globe) : lines (opposite x) = lines x := (figure_10_6.2.2 _ _).mpr (.inr rfl)
+      rw [image_image]
+      simp only [pair]
+      exact upper_image i
+  refine ⟨⟨figure_10_6.1,fun i => ⟨i.1,images i,le_rfl⟩⟩,images,onNorth,
+    fun z => ⟨Subtype.ext ?_,onEquator z⟩,by simp [arc,spinHalf],?_⟩
+  · simp [north,rim,shrink,equator]
+  · have h : spinHalf 1 = -1 := by
+      apply Circle.coe_injective
+      simp [spinHalf,Circle.coe_exp,Complex.exp_pi_mul_I]
+    apply Subtype.ext
+    simp [arc,h,equator,opposite]
+abbrev AntipodalCellProjection := p210_l02
 
 theorem figure_10_7 : Continuous doubleAngle ∧ Function.Surjective doubleAngle ∧
     ∀ z w, doubleAngle z = doubleAngle w ↔ z = w ∨ z = -w :=

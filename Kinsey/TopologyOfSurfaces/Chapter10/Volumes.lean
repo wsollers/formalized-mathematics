@@ -1,5 +1,6 @@
 import Kinsey.TopologyOfSurfaces.Chapter10.Antipodes
 import Kinsey.TopologyOfSurfaces.Chapter02.Areas
+import Kinsey.TopologyOfSurfaces.Chapter04.QuotientCharts
 
 namespace Kinsey.TopologyOfSurfaces.Chapter10
 open Chapter01 Set Filter Metric Bornology MeasureTheory
@@ -8,27 +9,14 @@ noncomputable section
 
 abbrev Space := Chapter02.Point 3
 abbrev Plane := Globe × ℝ
-def normal (x : Globe) : Space := WithLp.toLp 2 ![x.val.1.re,x.val.1.im,x.val.2]
+def normal (x : Globe) : Space := Chapter04.globeVector x
 
-lemma normal_cont : Continuous normal := by
-  apply (PiLp.continuous_toLp 2 _).comp
-  apply continuous_pi
-  intro i
-  fin_cases i <;> simp <;> fun_prop
-
-lemma normal_unit (x : Globe) : ‖normal x‖ = 1 := by
-  have h : Complex.normSq x.val.1 + x.val.2 ^ 2 = 1 := x.property
-  rw [Complex.normSq_apply] at h
-  rw [EuclideanSpace.norm_eq]
-  simp only [Fin.sum_univ_three,Real.norm_eq_abs,sq_abs]
-  have e : (normal x 0)^2 + (normal x 1)^2 + (normal x 2)^2 = 1 := by
-    simp [normal]
-    nlinarith
-  rw [e,Real.sqrt_one]
+lemma normal_cont : Continuous normal := Chapter04.globeVector_cont
+lemma normal_unit (x : Globe) : ‖normal x‖ = 1 := Chapter04.globeVector_unit x
 
 lemma normal_opposite (x : Globe) : normal (opposite x) = -normal x := by
   ext i
-  fin_cases i <;> simp [normal,opposite]
+  fin_cases i <;> simp [normal,Chapter04.globeVector,opposite]
 
 def reversePlane (p : Plane) : Plane := (opposite p.1,-p.2)
 lemma reverse_reverse (p : Plane) : reversePlane (reversePlane p) = p :=

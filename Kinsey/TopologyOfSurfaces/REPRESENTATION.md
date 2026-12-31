@@ -187,6 +187,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
   closed disc with open core. Connected sums remove only the cores and
   use the supplied circle homeomorphism; independence of choices is not
   assumed. The two capping arguments use the actual remaining hemisphere.
+* `globeCoordinates` identifies `(z,t)` with `(Re z, Im z, t)` on the
+  Euclidean sphere. For `p073_l16` (p. 67, PDF 73:15–18) and `p077_l04`
+  (p. 71, PDF 77:4–8) we use the later double covers instead of drawing
+  half-discs at seams. Exercise 7.8 restricts a sheet chart to a disc.
+  The reflected square identification and the antipodal disc projection
+  ensure these are charts on the stated quotients.
 * A `Triangulation` covers the whole space by standard closed triangles;
   thus no isolated lower-dimensional pieces occur in this locally
   two-dimensional model. Vertex names are distinct within a face, the
@@ -293,6 +299,11 @@ of intermediate facts and imported Mathlib files are not separate book items.
   the calculation for its attaching degree is separate. Other named
   examples compute the indicated cellular presentations, not singular
   homology or an implicit theorem of invariance under changing cells.
+* For `p146_l18` (p. 140, PDF 146:17–20), `ProjectiveWedge p` is the
+  union of the two coordinate copies in the product, meeting at `(p,1)`.
+  Both copies meet every neighborhood there away from the joint. Removing
+  the joint separates them, whereas a punctured plane is path connected.
+  The common chain calculation remains `p146_l16`.
 
 ## Chapter 7
 
@@ -331,6 +342,10 @@ of intermediate facts and imported Mathlib files are not separate book items.
   to nonempty triangulations. `Double` and the other explicit projections
   use even coverings, including for spaces with boundary. Geometric
   projections and chain matrices are recorded separately.
+* `p172_l22_homotopy` (p. 166, PDF 172:22–23) takes the loop reading
+  literally on `Sky`. It transports a based contraction through
+  `globeCoordinates`; the separate obstruction to lifting the projected
+  equatorial half-turn does not supply this contraction.
 * A `Cut` supplies open body and collar charts. `none` marks lower lips;
   `some i` marks upper lips, where the sheet permutation for cut `i` is
   applied. Labels in `Fin n` are shifted down by one. `Cut.Linked`
@@ -446,7 +461,8 @@ of intermediate facts and imported Mathlib files are not separate book items.
   homology calculation for that space is needed.
 * The three-sphere is the Euclidean unit sphere in four dimensions.
   Two stereographic charts with path-connected intersection allow
-  replacement of a loop prefix at each change of chart. This proves
+  replacement of a loop prefix at each change of chart. `roundSphereLoops`
+  gives this argument for every sphere of dimension at least two. This proves
   triviality of its own group, not recognition of arbitrary manifolds.
   Higher-dimensional recognition refers to topological homotopy spheres;
   historical research-status remarks are not present-day assertions.
@@ -475,6 +491,15 @@ of intermediate facts and imported Mathlib files are not separate book items.
   cellular approximation. On the two-arc chain model, boundary
   coefficients determine winding parity after projection. Surjectivity
   alone does not determine a loop class.
+* In Figure 10.6 (`p210_l02`, p. 204, PDF 210:2–4), the positive
+  half-turn and its antipode omit their endpoints. Squaring identifies
+  their common projected image with the rim minus the vertex. The open
+  hemispheres use the open disc, and `north` attaches along `equator`.
+  This is the open-cell image criterion, not a choice of chain signs.
+* In Figure 10.14 (pp. 211–212, PDF 217:26–218:3), `RoundExterior`
+  excludes the closed ball. Interpolating the loop radii to the
+  basepoint radius while contracting the directions keeps both ends
+  fixed and never puts a point on the excluded unit sphere.
 * `Plane` is a unit normal and signed offset. The two strict sides use
   restricted Lebesgue measure; the intervening plane is null. Increasing
   the offset by the radius times the distance between normals contains
@@ -484,7 +509,10 @@ of intermediate facts and imported Mathlib files are not separate book items.
   sweep time $s$ corresponds to offset $R-2Rs$. No uniqueness of a
   median or positivity of any of the three volumes is assumed.
 * Polygonal parity uses finitely many crossing parameters on a fixed
-  transverse line. Independence of the line and the required planar
+  transverse line. For `p214_l23` (pp. 208–209, PDF 214:23–215:4), the
+  set of crossings ahead identifies each interval, not just its parity.
+  A line missing the polygon has one unbounded component, not two.
+  Independence of the line and the required planar
   detours are distinct open claims. The snowflake starts at index one,
   with directed edges and outward equilateral bumps. Ambient
   straightening gives both complementary components and their closures;
