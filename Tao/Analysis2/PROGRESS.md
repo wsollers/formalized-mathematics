@@ -996,6 +996,8 @@ to show absolute summability and hence uniform convergence.
 Exercise 5.5.1(a) now pairs opposite frequencies using Darboux
 integrals for the sine and cosine coefficients. The resulting
 sequence converges in the mean square metric by Theorem 5.5.1.
+Part (b) uses the same paired sums and Theorem 5.5.3 for uniform
+convergence under the two absolute summability hypotheses.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter05.TrigPolynomialExamples
-import Tao.Analysis2.Chapter05.FourierProjection
+import Tao.Analysis2.Chapter05.ContinuousAbsoluteFourier
 
 /-! Exercise 5.5.1 (PDF 123). Split the exponential into cosine
 and sine and pair each positive frequency with its opposite. -/
@@ -106,6 +106,31 @@ theorem exercise_5_5_1_a (f : ContinuousPeriodicFunction) :
   exact theorem_5_5_1 f
 
 abbrev TrigFourierMeanSquareConvergence := exercise_5_5_1_a
+
+/-- Exercise 5.5.1(b), PDF 123. Restore the single term at zero,
+then use the two coefficient formulas for the two signs of n.
+Theorem 5.5.3 gives uniform convergence of the paired sums. -/
+theorem exercise_5_5_1_b {f : ℝ → ℂ} (periodic : ContinuousPeriodic f)
+    (cosineTail : Summable (fun k : ℕ => ‖cosineCoefficient f (k+1)‖))
+    (sineTail : Summable (fun k : ℕ => ‖sineCoefficient f (k+1)‖)) :
+    UniformLimitIn dist (fun N => trigFourierSum N f) f := by
+  let input : ContinuousPeriodicFunction := ⟨f, periodic⟩
+  have cosine : Summable (cosineCoefficient f) :=
+    summable_norm_iff.mp ((summable_nat_add_iff 1).mp cosineTail)
+  have sine : Summable (sineCoefficient f) :=
+    summable_norm_iff.mp ((summable_nat_add_iff 1).mp sineTail)
+  have coefficients : Summable (ContinuousFourierTransform input) := by
+    rw [summable_int_iff_summable_nat_and_neg]
+    constructor
+    · simp_rw [fun n => (continuousTrigCoefficients input n).1]
+      exact (cosine.sub (sine.mul_left I)).div_const 2
+    · simp_rw [fun n => (continuousTrigCoefficients input n).2]
+      exact (cosine.add (sine.mul_left I)).div_const 2
+  change UniformLimitIn dist (fun N => trigFourierSum N input.val) input.val
+  simp_rw [continuousTrigPartialSums]
+  exact theorem_5_5_3 input coefficients.norm
+
+abbrev TrigFourierUniformConvergence := @exercise_5_5_1_b
 
 end
 

@@ -2553,6 +2553,14 @@ positive frequency k+1. At zero the two coefficients coincide,
 so the unpaired constant is a₀/2. This gives equality of partial
 sums for every cutoff, and Theorem 5.5.1 gives convergence in
 the mean square metric.
+
+For Exercise 5.5.1(b) the series in the assumptions start at one.
+Restoring the initial coefficient preserves summability. Apply the
+two coefficient formulas from part (a) separately on nonnegative
+and nonpositive frequencies. This gives absolute summability over
+the integers. By Theorem 5.5.3 the exponential sums converge
+uniformly to f, and their equality with the trigonometric sums
+transfers that conclusion.
 For the periodic quadratic, integration by parts twice recovers the
 coefficients. Uniform inversion at zero and then Plancherel give
 the two reciprocal power sums without using their library evaluations.
