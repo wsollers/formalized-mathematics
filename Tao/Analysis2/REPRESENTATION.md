@@ -2417,8 +2417,14 @@ The distance criterion on PDF 53 gives `p120_l17`, the
 displayed limit of the residual norms. For each continuous
 ramp this also controls its approximation by Fourier sums.
 
-For absolute convergence apply the
-M-test estimate to the combined positive and negative tails.
+For the M-test on PDF 121, subtract the sums over the smaller
+frequency band from those over the larger band. Separate the
+remaining frequencies at zero, which lies in the smaller band
+even at cutoff zero. Each of the two tails has norm at most
+the sum of its coefficient norms since characters have modulus
+one. Adding the bounds gives a single estimate independent of x.
+The estimate applies to arbitrary coefficients, in particular
+to `ContinuousFourierTransform f` in `continuousFourierTailBound`.
 Completeness gives a uniform limit, and uniqueness in the mean
 square metric identifies it.
 

@@ -952,6 +952,9 @@ square wave in the sense of vanishing integrated squared error.
 The companion result `p115_l44_plancherel` obtains the exact energy
 of one half from finite Plancherel and the same error limit.
 Both square-wave results now depend solely on this volume and Mathlib.
+On PDF 121, `p121_l31` splits the symmetric sum into its two
+tails for the M-test and specializes the resulting estimate to the
+Fourier coefficients from §5.3.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

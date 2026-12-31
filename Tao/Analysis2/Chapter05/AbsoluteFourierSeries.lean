@@ -1,5 +1,5 @@
 import Tao.Analysis2.Chapter05.FourierTheorem
-import Tao.Analysis2.Chapter05.SymmetricFrequencySums
+import Tao.Analysis2.Chapter05.BilateralFourierSums
 
 /-! Theorem 5.5.3 (PDF 121). Apply the argument of the M-test
 to symmetric bands. The positive and negative frequencies in the
@@ -16,24 +16,7 @@ open Filter Topology Chapter01 Chapter03 Chapter04
 variable {f : ℝ → ℂ}
 
 def absoluteBandSum (f : ℝ → ℂ) (N : ℕ) :=
-  ∑ n ∈ frequencyBand N, ‖FourierTransform f n‖
-
-theorem p121_l31 (f : ℝ → ℂ) {N M : ℕ} (h : N ≤ M) :
-    PeriodicDistance (partialFourierMap f M) (partialFourierMap f N) ≤
-      absoluteBandSum f M - absoluteBandSum f N := by
-  rw [p109_l35]
-  change PeriodicSup (fourierSum M f - fourierSum N f) ≤ _
-  apply periodicSupLe
-  intro x
-  rw [Pi.sub_apply,fourierSum,fourierSum,trigSumAt,trigSumAt,
-    absoluteBandSum,absoluteBandSum,← Finset.sum_sdiff_eq_sub (bandMonotone h),
-    ← Finset.sum_sdiff_eq_sub (bandMonotone h)]
-  apply (norm_sum_le _ _).trans
-  apply Finset.sum_le_sum
-  intro n _
-  rw [norm_mul,character,definition_5_3_1,harmonic,imaginaryExp,normImaginaryExp,mul_one]
-
-abbrev BilateralFourierTailBound := @p121_l31
+  absoluteCoefficientSum (FourierTransform f) N
 
 theorem p121_l28 (hs : Summable (fun n => ‖FourierTransform f n‖)) :
     ∃ F : PeriodicMap, UniformLimitIn dist (fun N => fourierSum N f) (values F) := by
@@ -46,7 +29,7 @@ theorem p121_l28 (hs : Summable (fun n => ‖FourierTransform f n‖)) :
         PeriodicDistance (partialFourierMap f n) (partialFourierMap f m) < ε := by
       have ht := hK n hn m hm
       rw [Real.dist_eq] at ht
-      exact (p121_l31 f he).trans_lt ((le_abs_self _).trans_lt ht)
+      exact (p121_l31 (FourierTransform f) he).trans_lt ((le_abs_self _).trans_lt ht)
     refine ⟨K,fun m hm n hn => ?_⟩
     rcases le_total n m with he|he
     · exact h n m hn hm he
