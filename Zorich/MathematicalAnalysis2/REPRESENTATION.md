@@ -4359,3 +4359,24 @@ over ℂ and then Extension 3 on the resulting graph, since
 both partials depend continuously on the point. Evaluating
 (10.101) on one gives the complex derivative throughout
 the smaller open ball.
+
+PDF 121:78–79. Hypothesis 3 on printed page 97 mentions
+the total differential. On an arbitrary topological parameter
+space this expression has no literal meaning. The exercise
+asks which structures are used in the proof. Keep precisely
+the derivative of each slice in y, continuous as an operator
+field at the base point. The lemma
+`implicitGraphByRestrictingToSlices` checks this formulation
+against all the original hypotheses and conclusions.
+
+In the supplied proof no parameter translation is needed.
+With C the inverse of the second partial at the center, the
+derivative of y ↦ y − C F(x,y) in y vanishes at the center.
+A product neighborhood bounds its norm by 1/2. Apply the
+mean value estimate on a ball in the dependent space.
+For each smaller radius, continuity of F at the center
+gives a parameter neighborhood where the center moves by
+less than half that radius. Apply §9.7 on the invariant
+closed ball and use uniqueness to compare the fixed points
+for different radii. No metric or countability condition
+on the parameter space enters the continuity argument.
