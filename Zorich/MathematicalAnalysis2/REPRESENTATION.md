@@ -4611,3 +4611,32 @@ differential. The composition of g with the arc is locally
 constant. The chain rule gives f′(x₀)h = 0 and g′(x₀)h = 0.
 The argument needs only differentiability at x₀ and does
 not assume that every kernel vector is a tangent vector.
+
+PDF 123:11–15. The displayed formula uses a continuous
+linear functional by the convention on printed page 57.
+The assertion needs more than smoothness of the set S.
+In the plane take g(s,t) = s² and f(s,t) = s + t². The
+zero set is the image of the smooth parametrization
+t ↦ (0,t) with smooth inverse given by projection.
+The restriction of f is minimized at zero. At that
+point g′ vanishes and f′ is the first projection.
+
+A distinct continuity issue appears in infinite dimensions.
+The lemma `linearLevelWithoutContinuousMultiplier` takes
+the two continuous linear maps from the obstruction in
+part (a). Every kernel vector is realized by a straight
+line inside the level. The objective vanishes there, yet
+the continuous factor required by the formula does not exist.
+
+For the supplied regular-level proof let Y be complete
+and suppose S is a continuous linear right inverse of
+g′(x₀). Write the unknown correction as S u and solve
+
+g(x₀ + z + S u) − y₀ = 0
+
+near (z,u) = (0,0). The partial in u is the identity.
+The implicit function theorem and (10.100) give u(0) = 0
+and u′(0)h = 0 whenever g′(x₀)h = 0. The corrected
+displacement therefore realizes h as a tangent velocity.
+Part (b) gives f′(x₀)h = 0. The argument of part (a)
+applied to x − S g′(x₀)x gives the multiplier f′(x₀)S.

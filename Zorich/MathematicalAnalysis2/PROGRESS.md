@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, §10.7, and §10.7.1 through Problem 6(b) (printed pp. 1–106, PDF 18:1–123:10).
-The next passage begins at PDF 123:11.
+§10.6.4, §10.7, and §10.7.1 through Problem 6(c) (printed pp. 1–106, PDF 18:1–123:15).
+The next passage begins at PDF 123:16.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -57,8 +57,8 @@ Unreviewed material is outside the current counts.
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
-| §10.7.1 Through Problem 6(b) | 121–123 | 22 | 0 | 4 | 26 |
-| Cumulative | 18–123 | 996 | 26 | 63 | 1085 |
+| §10.7.1 Through Problem 6(c) | 121–123 | 24 | 0 | 5 | 29 |
+| Cumulative | 18–123 | 998 | 26 | 64 | 1088 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1705,6 +1705,12 @@ finite-dimensional targets and a counterexample are proved.
 §10.7.1 Problem 6(b) (`exercise_10_7_6_b`) proves both
 tangent conditions at a constrained extremum by applying
 the chain rule along an arc of the surface.
+
+§10.7.1 Problem 6(c) (`exercise_10_7_6_c`) remains open
+if smoothness refers to the surface alone. The singular
+equation obstruction and the multiplier formula for a
+regular level with a continuous linear right inverse
+are both proved.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
