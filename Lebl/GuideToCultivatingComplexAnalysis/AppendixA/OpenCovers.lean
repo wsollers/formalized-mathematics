@@ -190,4 +190,26 @@ theorem exercise_A_4_3_a : ¬ IsCompact (Set.range reciprocalTerm) := by
   exact (growingCover (fun _ => isOpen_Ioi) grows covers misses).2
 abbrev ReciprocalCoverFails := @exercise_A_4_3_a -- 251:27-28
 
+/-- Exercise A.4.3(b). The cover member containing zero
+also contains all but finitely many reciprocals. Add one
+member for each of the remaining terms. -/
+theorem exercise_A_4_3_b : IsCompact (Set.range reciprocalTerm ∪ {0}) := by
+  classical
+  apply FiniteSubcoverCriterion.mpr
+  intro ι U cover
+  obtain ⟨i, atZero⟩ := Set.mem_iUnion.mp (cover.2 (Or.inr rfl))
+  obtain ⟨M, tail⟩ := OpenSetsDetermineLimits.mp reciprocalTermsToZero
+    (U i) ⟨cover.1 i, atZero⟩
+  have covered (n : ℕ) : ∃ j, reciprocalTerm n ∈ U j :=
+    Set.mem_iUnion.mp (cover.2 (Or.inl (Set.mem_range_self n)))
+  choose index inside using covered
+  refine ⟨insert i ((Finset.range M).image index), ?_⟩
+  rintro x (⟨n, rfl⟩ | (rfl : x = 0))
+  · rcases lt_or_ge n M with early | later
+    · have chosen := Finset.mem_image_of_mem index (Finset.mem_range.mpr early)
+      exact Set.mem_iUnion₂.mpr ⟨index n, Finset.mem_insert_of_mem chosen, inside n⟩
+    · exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_insert_self _ _, tail n later⟩
+  · exact Set.mem_iUnion₂.mpr ⟨i, Finset.mem_insert_self _ _, atZero⟩
+abbrev ReciprocalCoverWithZero := @exercise_A_4_3_b -- 251:29-29
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

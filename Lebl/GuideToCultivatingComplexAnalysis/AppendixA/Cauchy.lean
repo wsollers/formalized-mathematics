@@ -99,6 +99,18 @@ abbrev CompletenessBySequences := @definition_A_4_3 -- 250:13-14
 /-- Term n in Lean is term n+1 in the reciprocal sequence on p. 250. -/
 def reciprocalTerm (n : ℕ) : ℝ := 1 / ((n : ℝ) + 1)
 
+/-- The real limit used both here and in Exercise A.4.3(b). -/
+theorem reciprocalTermsToZero : SequenceLimit reciprocalTerm 0 := by
+  apply LimitByTails.mpr
+  intro ε positive
+  obtain ⟨M, small⟩ := exists_nat_one_div_lt positive
+  refine ⟨M, ?_⟩
+  intro n later
+  rw [Real.dist_eq, sub_zero, abs_of_pos (show 0 < reciprocalTerm n by unfold reciprocalTerm; positivity)]
+  have denominator : 0 < (M : ℝ) + 1 := by positivity
+  exact lt_of_le_of_lt (one_div_le_one_div_of_le denominator
+    (add_le_add_left (Nat.cast_le.mpr later) 1)) small
+
 /-- The example following Proposition A.4.4. The reciprocals
 are Cauchy because they converge to zero in the real line.
 The restricted distance is unchanged, but zero is excluded. -/
@@ -112,16 +124,7 @@ theorem p250_l46 :
     refine ⟨one_div_pos.mpr denominator, (div_le_iff₀ denominator).mpr ?_⟩
     rw [one_mul]
     exact le_add_of_nonneg_left (Nat.cast_nonneg n)
-  have toZero : SequenceLimit reciprocalTerm 0 := by
-    apply LimitByTails.mpr
-    intro ε positive
-    obtain ⟨M, small⟩ := exists_nat_one_div_lt positive
-    refine ⟨M, ?_⟩
-    intro n later
-    rw [Real.dist_eq, sub_zero, abs_of_pos (bounds n).1]
-    have denominator : 0 < (M : ℝ) + 1 := by positivity
-    exact lt_of_le_of_lt (one_div_le_one_div_of_le denominator
-      (add_le_add_left (Nat.cast_le.mpr later) 1)) small
+  have toZero := reciprocalTermsToZero
   have cauchy := ConvergenceGivesCauchy toZero
   have missing : ¬ ∃ p ∈ Set.Ioc (0 : ℝ) 1, SequenceLimit reciprocalTerm p := by
     rintro ⟨p, member, converges⟩
