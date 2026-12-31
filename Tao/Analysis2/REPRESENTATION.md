@@ -2451,7 +2451,11 @@ partial sum, then writes the partial sum as the opposite residual
 plus f. Symmetry in the mean square metric gives equal norms for
 the two residuals, and `p120_l17` makes each smaller than ε
 eventually. Applying Lemma 5.2.7(c) to both decompositions gives
-the two printed bounds. The lower inequality needs a sign check before
+the two printed bounds. For `p122_l31`, apply Corollary 5.3.6
+to a polynomial with arbitrary coefficients. Nonnegativity of
+the norm permits taking square roots. Specializing to the
+coefficients of f gives the displayed identity for every N.
+The lower inequality needs a sign check before
 squaring. The zero function and tolerance one disprove the printed
 lower bounds on PDF 122 for both finite sums and their limit
 superior. Truncation at zero repairs them. Monotonicity and

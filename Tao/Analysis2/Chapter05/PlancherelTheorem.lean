@@ -13,13 +13,6 @@ open Filter Topology
 
 variable {f : ℝ → ℂ} {ε : ℝ}
 
-theorem p122_l31 (f : ℝ → ℂ) (N : ℕ) :
-    PeriodicNorm (fourierSum N f) = Real.sqrt (coefficientEnergy N f) := by
-  rw [← show PeriodicNorm (fourierSum N f)^2 = coefficientEnergy N f from
-    extendedTrigNormSquared N (FourierTransform f),Real.sqrt_sq (extendedNormNonneg _)]
-
-abbrev PartialFourierNorm := p122_l31
-
 theorem p122_l47_counterexample :
     ContinuousPeriodic (0:ℝ → ℂ) ∧
     (∀ N, coefficientEnergy N 0 < (PeriodicNorm 0 - 1)^2) ∧

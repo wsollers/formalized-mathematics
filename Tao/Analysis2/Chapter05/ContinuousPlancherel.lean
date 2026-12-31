@@ -40,6 +40,22 @@ theorem p122_l20 (f : ContinuousPeriodicFunction) {ε : ℝ} (positive : 0 < ε)
 
 abbrev FourierNormSqueeze := @p122_l20
 
+/-- Corollary 5.3.6 computes the squared norm of a polynomial.
+The root mean square is nonnegative, fixing the sign of its root. -/
+theorem normOfTrigSum (N : ℕ) (coefficients : ℤ → ℂ) :
+    ContinuousPeriodicNorm (trigSumFunction N coefficients) =
+      Real.sqrt (∑ n ∈ frequencyBand N, ‖coefficients n‖ ^ 2) := by
+  rw [← corollary_5_3_6_norm N coefficients, Real.sqrt_sq (p111_l43 _)]
+
+/-- PDF 122, lines 31–46. Use the Fourier coefficients of f as
+the polynomial coefficients on the interval from −N to N. -/
+theorem p122_l31 (f : ContinuousPeriodicFunction) (N : ℕ) :
+    ContinuousPeriodicNorm (continuousProjection N f) =
+      Real.sqrt (continuousCoefficientEnergy N f) :=
+  normOfTrigSum N (ContinuousFourierTransform f)
+
+abbrev PartialFourierNorm := p122_l31
+
 end
 
 end Tao.Analysis2.Chapter05
