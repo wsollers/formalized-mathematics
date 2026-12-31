@@ -73,7 +73,7 @@ lemma upOrigin (n : ℤ) (x : ℝ) : (up ^ n : Deck planeProjection).val (x,0) =
     change up.val ((up ^ (i : ℤ) : Deck planeProjection).val (x,0)) = _
     rw [ih]
     change (x,(i : ℝ) + 1) = _
-    simp
+    simp [add_comm]
   | pred i ih =>
     rw [sub_eq_add_neg,add_comm (-(i : ℤ)),zpow_add,zpow_neg_one]
     change (up⁻¹ : Deck planeProjection).val

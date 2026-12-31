@@ -201,6 +201,12 @@ Neither status indicates successful elaboration.
   subspace and separates its two axis orbits by distinct sections, not by
   disjoint neighborhoods.
 
+- For `p103_l25_higher` (p. 95, PDF 103:25–26), use the later
+  `Chapter07.projectivePhase` and multiply the phases of the unordered
+  lines. Fixing all but one phase at one splits this map. Exercise 117
+  and Example 8.5.4 then distinguish the two spaces. This supplied proof
+  does not identify the fibers with simplices or include degree one.
+
 ## Chapter06
 
 - `Paths X` and `FreeLoops X` carry the compact-open topology. `Path x y`
@@ -376,6 +382,11 @@ Neither status indicates successful elaboration.
   circle gives a product. Its height changes to one minus itself at the
   opposite root, which forces two sections to intersect. Marked fiber
   coordinates invert the action label to match the path-product convention.
+- At `p200_l09` (p. 193, PDF 200:9–12), `DeckAssociation.assemble`
+  uses the simultaneous left action on the total space and the discrete
+  labels. The equality `[u,gm] = [g⁻¹u,m]` matches inverse precomposition.
+  The natural label comparison transports the equivalence of Chapter08
+  to one whose inverse is this specific associated-cover functor.
 - Lens-space moduli use positive natural orders; a negative modulus changes
   both generator phases by inversion, and zero does not define the stated
   phases. Weights are units modulo the order. The sphere is the unit locus
@@ -439,6 +450,19 @@ Neither status indicates successful elaboration.
   a kernel argument for pointed sets. `LatitudeSphere`
   separates the suspension height from the remaining Euclidean coordinates;
   the radial extension is continuous even at the poles.
+
+- The supplied approximation in `p211_l31` (p. 204, PDF 211:30–33)
+  clamps real coordinates to the cube before smoothing. Sweeping the
+  approximant along the base vector still has dimension at most `m+1`,
+  below the ambient `n+1`. A small translation avoids this whole line.
+  The cutoff is the distance to the basepoint capped at one, so the
+  radial homotopies fix all faces. This also works in degrees zero and one.
+- For Exercise 160 (`exercise_9_5_160`, p. 205, PDF 212:35–37), the
+  Hopf projection uses `realSphereModel` and homogeneous coordinates.
+  Removing `[0:1]` gives the affine chart `[1:z]`. Dividing a lift by
+  the phase of a nonzero component gives a local section independent
+  of the lift. Exactness uses the actual marked fiber in degrees two
+  and three; the answer inverts the induced map as printed.
 
 ## Chapter10
 

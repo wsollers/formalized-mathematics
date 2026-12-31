@@ -81,11 +81,15 @@ lemma step {K : Frame X} {L : Frame Y} {f g : X → Y}
   have left : Linked ((Morph.vertex p'.2.1).thenMap L.project)
       (K.project.thenMap (Morph.vertex p.2.1)) := by
     rw [Frame.project,Frame.project,compose,compose]
-    exact theorem_8_16_chains (exercise_8_11 p' L.projection) (exercise_8_11 K.projection p)
+    have fine := exercise_8_11 p' L.projection
+    have coarse := exercise_8_11 K.projection p
+    exact theorem_8_16_chains (f := f) fine coarse
   have right : Linked ((Morph.vertex q'.2.1).thenMap L.project)
       (K.project.thenMap (Morph.vertex q.2.1)) := by
     rw [Frame.project,Frame.project,compose,compose]
-    exact theorem_8_16_chains (exercise_8_11 q' L.projection) (exercise_8_11 K.projection q)
+    have fine := exercise_8_11 q' L.projection
+    have coarse := exercise_8_11 K.projection q
+    exact theorem_8_16_chains (f := g) fine coarse
   have bridge := afterMap (join left (join (beforeMap K.project h) (reverse right))) L.subdivide
   exact join (reverse (beforeMap (Morph.vertex p'.2.1) L.rightChain))
     (join bridge (beforeMap (Morph.vertex q'.2.1) L.rightChain))
@@ -134,7 +138,7 @@ def prismCarrier : Carrier K.support (triangulation K).support where
         exact Set.mem_toFinset.mp hv
       · exact ht.1 w hw
     · rintro i j hi (eq|hj)
-      · simp [top,bottom] at eq
+      · exact (Bool.false_ne_true (congrArg (fun w : K.V × Bool => w.2) eq)).elim
       rcases hi with eq|hi
       · have h : i = v := congrArg Prod.fst eq
         rw [h]
@@ -145,15 +149,18 @@ private lemma carried (e : Bool)
     (p : OnFaces K.support (triangulation K).support (fun v => (v,e))) :
     (prismCarrier K).carries (Morph.vertex p) := by
   intro t _
-  change push (fun v => (v,e)) (word t) ∈ _
+  change push (fun v => (v,e)) (word t) ∈ block (Under K (letters t)) t.length
   rw [pushWord]
-  apply inBlock (by simp)
+  refine inBlock (V := K.V × Bool) (B := Under K (letters t)) (t := t.map (fun v => (v,e)))
+    (n := t.length) List.length_map ?_
   rw [lettersMap]
   constructor
   · rintro _ ⟨v,hv,rfl⟩
     exact hv
   · rintro i j ⟨v,_,hv⟩ ⟨u,_,hu⟩
-    cases e <;> simp [top,bottom] at hv hu
+    have a : e = true := congrArg Prod.snd hv
+    have b : e = false := congrArg Prod.snd hu
+    exact (Bool.false_ne_true (b.symm.trans a)).elim
 
 lemma ends (k : ℕ) :
     ∃ i j, ∃ p : FullFace (K.iter k) ((triangulation K).iter k) (fun x => (0,x)) i,
@@ -193,8 +200,9 @@ theorem p192_l24 {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
   have q := b.approx (continuous_const.prodMk continuous_id)
   have chain := EndChains.afterMap bridge (Morph.vertex h.2.1)
   rw [EndChains.compose,EndChains.compose] at chain
-  exact ⟨i,j,p192_l15 (K := K.iter k) h 0 i p.2.2,
-    p192_l15 (K := K.iter k) h 1 j q.2.2,chain⟩
+  have first := exercise_8_11 p h
+  have last := exercise_8_11 q h
+  exact ⟨i,j,first,last,chain⟩
 abbrev ProductApproximationCylinder := @p192_l24
 
 end

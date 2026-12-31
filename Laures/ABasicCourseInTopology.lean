@@ -81,6 +81,7 @@ import Laures.ABasicCourseInTopology.Chapter05.Stabilizers
 import Laures.ABasicCourseInTopology.Chapter05.Lines
 import Laures.ABasicCourseInTopology.Chapter05.FixedPoints
 import Laures.ABasicCourseInTopology.Chapter05.Weyl
+import Laures.ABasicCourseInTopology.Chapter05.SymmetricCircle
 import Laures.ABasicCourseInTopology.Chapter05.Flags
 import Laures.ABasicCourseInTopology.Chapter05.Proper
 import Laures.ABasicCourseInTopology.Chapter05.HalfPlane
@@ -180,6 +181,7 @@ import Laures.ABasicCourseInTopology.Chapter09.Principal
 import Laures.ABasicCourseInTopology.Chapter09.BundleMaps
 import Laures.ABasicCourseInTopology.Chapter09.Associated
 import Laures.ABasicCourseInTopology.Chapter09.Discrete
+import Laures.ABasicCourseInTopology.Chapter09.DeckAssociation
 import Laures.ABasicCourseInTopology.Chapter09.Reflections
 import Laures.ABasicCourseInTopology.Chapter09.Strip
 import Laures.ABasicCourseInTopology.Chapter09.Monodromy
@@ -201,7 +203,9 @@ import Laures.ABasicCourseInTopology.Chapter09.HigherGroups
 import Laures.ABasicCourseInTopology.Chapter09.Connecting
 import Laures.ABasicCourseInTopology.Chapter09.Exactness
 import Laures.ABasicCourseInTopology.Chapter09.FibrationSequence
+import Laures.ABasicCourseInTopology.Chapter09.SphereConnectivity
 import Laures.ABasicCourseInTopology.Chapter09.Suspension
+import Laures.ABasicCourseInTopology.Chapter09.Hopf
 import Laures.ABasicCourseInTopology.Chapter10.Sections
 import Laures.ABasicCourseInTopology.Chapter10.Limits
 import Laures.ABasicCourseInTopology.Chapter10.Restriction

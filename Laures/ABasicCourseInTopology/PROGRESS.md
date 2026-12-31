@@ -27,9 +27,9 @@ close a false original statement.
 | 4.5 | 52 | 2 | 3 | 57 |
 | Chapter04, PDF 63–92, printed 55–84 | 212 | 7 | 8 | 227 |
 | 5.1 | 47 | 7 | 1 | 55 |
-| 5.2 | 70 | 4 | 6 | 80 |
+| 5.2 | 71 | 4 | 5 | 80 |
 | 5.3 | 42 | 1 | 0 | 43 |
-| Chapter05, PDF 93–108, printed 85–100 | 159 | 12 | 7 | 178 |
+| Chapter05, PDF 93–108, printed 85–100 | 160 | 12 | 6 | 178 |
 | 6.1 | 26 | 4 | 0 | 30 |
 | 6.2 | 48 | 5 | 1 | 54 |
 | 6.3 | 50 | 8 | 4 | 62 |
@@ -46,11 +46,11 @@ close a false original statement.
 | 8.5 | 70 | 1 | 12 | 83 |
 | Chapter08, PDF 162–189, printed 155–182 | 199 | 13 | 16 | 228 |
 | 9.1 | 48 | 2 | 1 | 51 |
-| 9.2 | 27 | 1 | 2 | 30 |
+| 9.2 | 28 | 1 | 1 | 30 |
 | 9.3 | 15 | 7 | 1 | 23 |
 | 9.4 | 29 | 3 | 7 | 39 |
-| 9.5 | 34 | 0 | 18 | 52 |
-| Chapter09, PDF 190–212, printed 183–205 | 153 | 13 | 29 | 195 |
+| 9.5 | 36 | 0 | 16 | 52 |
+| Chapter09, PDF 190–212, printed 183–205 | 156 | 13 | 26 | 195 |
 | 10.1 | 26 | 8 | 2 | 36 |
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 62 | 16 | 10 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 126 | 50 | 18 | 194 |
-| Book total | 1697 | 189 | 139 | 2025 |
+| Book total | 1701 | 189 | 135 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -119,14 +119,16 @@ frames, Grassmannians, fixed loci, Weyl groups and proper actions. Exercises
 flag stabilizers, the two origin charts and descent of properness.
 The supplied [inversion proof](Chapter05/SmoothInversion.lean) for
 Remark 5.1.3 (`p094_l35`) applies the implicit function theorem at the
-identity without assuming continuity of inversion. Seven records remain open:
+identity without assuming continuity of inversion. The supplied
+[symmetric product proof](Chapter05/SymmetricCircle.lean) on p. 95
+(`p103_l25_higher`) splits off the circle using doubled phases, then
+compares fundamental groups in degrees at least two. Six records remain open:
 
 - Existence of faithful finite-dimensional representations of compact Lie groups.
 - A projective dimension mismatch, with a separate corrected phase criterion.
-- Five symmetric-product items: the complex homeomorphism and its misindexed
-  formula, the real non-homeomorphism claim and its higher-degree version,
-  and the circle projection with simplex fibers. Two counterexamples address
-  the degree errors without counting the original assertions as proved.
+- Four symmetric-product items: the complex homeomorphism, its misindexed
+  formula, the unqualified real non-homeomorphism claim and the simplex
+  fibers of the circle projection. The two counterexamples remain separate.
 
 Chapter06 covers paths and loops, Moore composition, the path-component
 functor, open-cover gluing, homotopy classes, circle lifting and degree,
@@ -224,13 +226,14 @@ corrections and finite action calculations from their original claims.
 
 Chapter09 covers local products, structure groups and gluing, principal
 and associated bundles, discrete actions and monodromy, linear charts,
-and cubical lifting. Exercises 149–160 have 13 unverified drafts in 14
+and cubical lifting. Exercises 149–160 have unverified drafts for all 14
 exercise records. The three identities in 149 are counted separately.
 Exercise 153 includes the pullback statement despite its caption. The
 lens calculation in 157 uses positive order, with the unrestricted
-modulus issue recorded separately. Exercise 160 remains open: vanishing
-of the higher circle groups alone does not identify the Hopf map on
-third homotopy groups.
+modulus issue recorded separately. In [Exercise 160](Chapter09/Hopf.lean)
+(`exercise_9_5_160`, p. 205), affine coordinates identify the projective
+line with the two-sphere. The phase charts and exact sequence give the
+inverse of the homomorphism induced by the Hopf projection.
 
 The supplied proof on printed p. 197 (`p204_l16`) transports addition and
 scalar multiplication along a chart at each point. Linear transitions
@@ -268,10 +271,15 @@ In Example 9.1.5 (`p192_l32`, p. 185), the supplied
 [nontriviality proof](Chapter09/Reflections.lean) rules out a product
 chart by the noncommuting deck transformations of the plane cover.
 
-The other 28 open items besides Exercise 160 include continuity of inverse
-families, the frame projection and universal-cover functor,
-bundle classification, the printed inclusion in
-Remark 9.5.2, cofibrations, sphere computations, stabilization
+The [associated-cover functor](Chapter09/DeckAssociation.lean)
+(`p200_l09`, p. 193) recovers labels by evaluation on the universal
+cover. The [sphere argument](Chapter09/SphereConnectivity.lean)
+(`p211_l31`, p. 204) deforms each cube relative to its boundary to one
+whose directions contract to the basepoint. These drafts await Lean CI.
+
+The 26 open items include continuity of inverse families, the frame
+projection, bundle classification, the printed inclusion in
+Remark 9.5.2, cofibrations, degree in the sphere dimension, stabilization
 and the nine stable stems. The ledger distinguishes ill-typed printed
 formulas from corrections and counterexamples.
 
@@ -326,14 +334,14 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 139 open items in
+Outlook. There is no next chapter. The 135 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 
-All 175 numbered exercises occur. Their 299 records comprise 282 unverified
-drafts, two direct references and 15 open records. Counting a label with
-any open part as open gives 159 fully drafted labels, two referenced labels
-(163 and 164), and 14 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
-102, 123, 124, 125, 126, 147 and 160. Only Exercise 75
+All 175 numbered exercises occur. Their 299 records comprise 283 unverified
+drafts, two direct references and 14 open records. Counting a label with
+any open part as open gives 160 fully drafted labels, two referenced labels
+(163 and 164), and 13 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
+102, 123, 124, 125, 126 and 147. Only Exercise 75
 contributes two open records. Counterexamples and repairs are not additional
 exercise labels. The [default build](../../BUILD.md) now includes Laures.
