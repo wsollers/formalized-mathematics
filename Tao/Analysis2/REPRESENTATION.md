@@ -2442,6 +2442,9 @@ Theorem 5.5.3 substitutes that equality in the uniform convergence
 statement of the bilateral M-test. The hypothesis is summability over
 all integer frequencies of the nonnegative coefficient norms. The
 conclusion uses the symmetric sums from −N to N, as on PDF 121.
+For the closing display `p121_l60` the same substitution F = f
+in the norm limit of `p121_l28` gives the supremum norm of f minus
+the symmetric sum, in the printed order.
 
 For Plancherel, apply the reverse triangle inequalities to the
 partial sums. The lower inequality needs a sign check before

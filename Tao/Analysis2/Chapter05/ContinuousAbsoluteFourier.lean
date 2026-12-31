@@ -37,6 +37,17 @@ theorem theorem_5_5_3 (f : ContinuousPeriodicFunction)
 
 abbrev AbsoluteFourierUniformConvergence := theorem_5_5_3
 
+/-- Lines 59–70. Replace the uniform limit F by f in the supremum
+norm estimate obtained from the bilateral M-test. -/
+theorem p121_l60 (f : ContinuousPeriodicFunction)
+    (absolute : Summable (fun n => ‖ContinuousFourierTransform f n‖)) :
+    Tendsto (fun N => PeriodicSup (f.val - continuousFourierSum N f)) atTop (𝓝 0) := by
+  obtain ⟨F, uniform, normLimit⟩ := p121_l28 (ContinuousFourierTransform f) absolute
+  rw [(p121_l44 f uniform).2] at normLimit
+  exact normLimit
+
+abbrev FourierUniformNormLimit := p121_l60
+
 end
 
 end Tao.Analysis2.Chapter05
