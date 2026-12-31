@@ -8,9 +8,6 @@ open Lebl.BasicAnalysis1.Chapter07 Set
 abbrev p231_l11 := @remark_7_3_8
 abbrev PointwiseLimitsBeyondMetrics := @p231_l11 -- 231:9-12
 
-abbrev proposition_A_3_11 := @proposition_7_3_12
-abbrev NoLimitOutsideClosedSet := @proposition_A_3_11 -- 249:11-17
-
 abbrev proposition_A_3_12 := @proposition_7_3_13
 abbrev SequentialClosure := @proposition_A_3_12 -- 249:20-28
 

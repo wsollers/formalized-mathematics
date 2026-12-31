@@ -884,4 +884,16 @@ theorem proposition_A_3_10 {u : ℕ → X} {p : X} :
     exact ⟨M, fun n later => Metric.mem_ball.mp (inside n later)⟩
 abbrev OpenSetsDetermineLimits := @proposition_A_3_10 -- 248:100-249:9
 
+/-- Proposition A.3.11. A limit in the open complement would
+force a whole tail of the sequence into that complement. -/
+theorem proposition_A_3_11 {s : Set X} {u : ℕ → X} {p : X}
+    (closed : IsClosed s) (terms : ∀ n, u n ∈ s) (converges : SequenceLimit u p) :
+    p ∈ s := by
+  by_contra outside
+  have neighborhood : OpenAroundPoint p sᶜ :=
+    ⟨(OpenAndClosedCriteria s).2.mp closed, outside⟩
+  obtain ⟨M, tail⟩ := OpenSetsDetermineLimits.mp converges sᶜ neighborhood
+  exact tail M le_rfl (terms M)
+abbrev NoLimitOutsideClosedSet := @proposition_A_3_11 -- 249:11-17
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
