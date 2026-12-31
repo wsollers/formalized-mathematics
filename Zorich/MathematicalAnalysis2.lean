@@ -488,6 +488,9 @@ import Zorich.MathematicalAnalysis2.Chapter10.SmoothFixedPointFamily
 import Zorich.MathematicalAnalysis2.Chapter10.ContinuousFamilyObstruction
 import Zorich.MathematicalAnalysis2.Chapter10.LocalInverseFromImplicit
 import Zorich.MathematicalAnalysis2.Chapter10.SmoothLocalInverse
+import Zorich.MathematicalAnalysis2.Chapter10.GlobalInverseObstruction
+import Zorich.MathematicalAnalysis2.Chapter10.InverseIncrement
+import Zorich.MathematicalAnalysis2.Chapter10.GlobalInverseBySegments
 import Zorich.MathematicalAnalysis2.Chapter10.EulerTestPolynomial
 import Zorich.MathematicalAnalysis2.Chapter10.EulerParabolas
 import Zorich.MathematicalAnalysis2.Chapter10.EulerVariationValues

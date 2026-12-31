@@ -4518,3 +4518,37 @@ a rectangle around this graph point F has the given order,
 and the inverse identities give the local graph equation.
 Apply the smoothness proposition of §10.7. These local
 conclusions cover U.
+
+PDF 122:39–41. The displayed sign on printed page 105
+is >. The supplied counterexample acts on Euclidean
+one-space by arctangent in its sole coordinate. Its
+inverse derivative is multiplication by 1 + x², yet
+π/2 is omitted. The original record remains open.
+
+For the separately proved correction take a uniform
+upper bound C > 0 for ‖(f′(x))⁻¹‖. Continuous
+differentiability suffices. Part (a) gives local inverses
+and their derivatives. On a sufficiently small image ball
+the mean value estimate of §10.4 bounds the displacement
+of an inverse by C times the displacement in the image.
+
+The supplied proof continues these local inverses over
+straight segments. Starting at x and taking a short image
+increment h, choose y with f(y) = f(x) + h and
+‖y − x‖ ≤ C‖h‖. Near (x,0) the local inverse supplies
+such a y. The distance condition places every candidate
+in its injectivity neighborhood. Thus the choice is
+continuous there. Compactness gives one allowed step
+size for all x in the closed ball of radius CR about 0.
+
+For ‖z‖ ≤ R use N steps of size z/N starting at 0 in
+the source. After k steps the distance traveled is at
+most kCR/N, so one N works for the whole target ball.
+The endpoints form a continuous map g with g(0) = 0
+and f(g(z)) = f(0) + z. Taking all R proves surjectivity.
+For injectivity take a closed source ball centered at 0
+containing both points in question and take R large enough
+to contain its translated image. There g(f(x) − f(0))
+and x agree at 0 and have equal images under f. Their
+coincidence set is closed by continuity and open by local
+injectivity, hence the whole ball by connectedness.

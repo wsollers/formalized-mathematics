@@ -1,8 +1,8 @@
 # Mathematical Analysis II
 
 The source pass covers Chapter 9, §10.1, §10.2, §10.3, §10.4, §10.5, §10.6.1, §10.6.2, §10.6.3
-§10.6.4, §10.7, and §10.7.1 through Problem 5(b) (printed pp. 1–105, PDF 18:1–122:38).
-The next passage begins at PDF 122:39.
+§10.6.4, §10.7, and §10.7.1 through Problem 5(c) (printed pp. 1–105, PDF 18:1–122:41).
+The next passage begins at PDF 122:42.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -57,8 +57,8 @@ Unreviewed material is outside the current counts.
 | §10.6.3 Some examples | 106–111 | 42 | 1 | 7 | 50 |
 | §10.6.4 Through Problem 6(c) | 111–113 | 23 | 0 | 2 | 25 |
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
-| §10.7.1 Through Problem 5(b) | 121–122 | 15 | 0 | 2 | 17 |
-| Cumulative | 18–122 | 989 | 26 | 61 | 1076 |
+| §10.7.1 Through Problem 5(c) | 121–122 | 17 | 0 | 3 | 20 |
+| Cumulative | 18–122 | 991 | 26 | 62 | 1079 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1687,6 +1687,11 @@ alone.
 §10.7.1 Problem 5(b) (`exercise_10_7_5_b`) proves
 preservation of smoothness on one pair of local inverse
 neighborhoods chosen independently of the order.
+
+§10.7.1 Problem 5(c) (`exercise_10_7_5_c`) remains open as
+printed. Arctangent disproves the lower bound criterion.
+The corrected global inverse theorem with a uniform upper
+bound is proved by lifting straight segments.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
