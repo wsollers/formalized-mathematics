@@ -4346,3 +4346,16 @@ identify the selected branch. Every common parameter
 neighborhood contains a positive point where the other
 branch takes value one. Part (a) now rules out continuity
 of the competing solution at zero.
+
+PDF 121:72–77. The problem refers to the theorem and
+its extensions. Thus we work at a zero of F with invertible
+second partial, expressed on the complex line as nonvanishing
+of the derivative in y. The C¹ assumption is over ℂ as in
+§10.4. In the supplied proof the second partial acts by
+multiplication by its value on one. Multiplication by the
+reciprocal gives a continuous complex linear inverse.
+Inscribe a rectangle in the open domain. Apply the theorem
+over ℂ and then Extension 3 on the resulting graph, since
+both partials depend continuously on the point. Evaluating
+(10.101) on one gives the complex derivative throughout
+the smaller open ball.
