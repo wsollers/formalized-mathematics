@@ -172,4 +172,22 @@ theorem exercise_A_4_2 {K : Set X} (finite : K.Finite) : IsCompact K := by
   exact Set.mem_iUnion₂.mpr ⟨index point, chosen, inside point⟩
 abbrev CompactFiniteSet := @exercise_A_4_2 -- 251:25-26
 
+/-- Exercise A.4.3(a). The rays to the right of the successive
+reciprocals cover the set, but each ray misses its endpoint.
+The finite-subfamily argument of Example A.4.8 applies. -/
+theorem exercise_A_4_3_a : ¬ IsCompact (Set.range reciprocalTerm) := by
+  let rays (n : ℕ) := Set.Ioi (reciprocalTerm n)
+  have grows : Monotone rays := by
+    intro i j earlier
+    apply Set.Ioi_subset_Ioi
+    exact one_div_le_one_div_of_le (show 0 < (i : ℝ) + 1 by positivity)
+      (add_le_add_left (Nat.cast_le.mpr earlier) 1)
+  have covers (x : ℝ) (member : x ∈ Set.range reciprocalTerm) : ∃ n, x ∈ rays n := by
+    obtain ⟨k, rfl⟩ := member
+    exact exists_nat_one_div_lt (ReciprocalsLoseLimit.1 k).1
+  have misses (n : ℕ) : ∃ x ∈ Set.range reciprocalTerm, x ∉ rays n :=
+    ⟨reciprocalTerm n, Set.mem_range_self n, lt_irrefl (reciprocalTerm n)⟩
+  exact (growingCover (fun _ => isOpen_Ioi) grows covers misses).2
+abbrev ReciprocalCoverFails := @exercise_A_4_3_a -- 251:27-28
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

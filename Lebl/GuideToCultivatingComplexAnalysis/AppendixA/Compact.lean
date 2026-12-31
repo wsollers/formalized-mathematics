@@ -23,9 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev exercise_A_4_3_a := @exercise_7_4_2_a
-abbrev ReciprocalCoverFails := @exercise_A_4_3_a -- 251:27-28
-
 abbrev exercise_A_4_3_b := @exercise_7_4_2_b
 abbrev ReciprocalCoverWithZero := @exercise_A_4_3_b -- 251:29-29
 
