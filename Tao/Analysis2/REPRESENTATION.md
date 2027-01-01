@@ -2619,7 +2619,16 @@ identity gives the sum of the imaginary parts. Combine it with the
 real series identity to get convergence to the inner product in ℂ.
 Writing this inner product as an integral gives the display on PDF 124.
 
-Arbitrary periods use the substitution x ↦ Lx.
+Exercise 5.5.6(a) assumes L > 0 as part of `Periodic L f`.
+The function t ↦ f(Lt) is continuous with period one. Apply the
+increasing substitution of Remark 5.2.2 with x = Lt and constant
+derivative L. The factor L cancels the 1/L in the coefficient
+formula and the characters have argument t. The partial sums at
+Lt therefore agree with the unit period sums at t. Applied to the
+continuous squared error, the same substitution gives L times the
+squared norm of the unit period residual. The residual norm tends
+to zero by Theorem 5.5.1, so the unnormalized squared error integral
+on [0,L] tends to zero as printed.
 
 The square wave extension on PDF 115 is supplied here. Define
 `waveInner` by integrating the square wave times the conjugate
