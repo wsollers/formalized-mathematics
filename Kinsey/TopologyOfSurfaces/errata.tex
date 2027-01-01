@@ -18,7 +18,10 @@
 \noindent
 These entries are in page order. The numbers record the order of discovery, so
 they are out of sequence and have gaps; missing numbers are still being
-researched in \texttt{OBJECTION.md} or were withdrawn. Pages are printed pages,
+researched in \texttt{OBJECTION.md} or were withdrawn. They cover the first
+printing (Springer-Verlag, 1993; number line ending in 1). A corrected second
+printing is reported to exist but was not available, so some of these entries
+may already be fixed there. Pages are printed pages,
 with the PDF page in parentheses. Lean files are relative to
 \texttt{Kinsey/TopologyOfSurfaces}. ``Proved'' means that the corrected
 statement has a complete Lean proof.
@@ -140,14 +143,17 @@ counterexample.
 \field{Status:} Proved.
 
 \erratum{Kinsey-001}{Theorem 9.15, p.~195 (PDF 201); Theorem 9.17, p.~197 (PDF 203)}
-\field{Provisional:} A search for an unstated convention is still open in
-\texttt{OBJECTION.md}.
 \field{Printed:} Both theorems assume a connected topological space.
 \field{Problem:} The proof of 9.15 chooses a path between two points.
 Connectedness in the sense of Definition 3.14 does not provide one. A spiral
 together with its limiting circle is connected but has non-isomorphic
-fundamental groups at two basepoints.
-\field{Fix:} Replace ``connected'' by ``path-connected'' in both theorems.
+fundamental groups at two basepoints. Chapter 9 assumes only that spaces are
+Hausdorff (p.~184, PDF 190), which this example is. The finite complexes of
+Section 5.3 (p.~97, PDF 103) would be enough, but Chapter 9 does not restrict
+itself to them.
+\field{Fix:} Replace ``connected'' by ``path-connected'' in both theorems. For
+9.17 this uses singular homology. The book defines homology only for complexes
+(p.~197, PDF 203); for a complex, ``connected'' is already enough.
 \field{Affects:} Theorems 9.15 and 9.17.
 \field{Lean:} \lean{theorem_9_15_counterexample}
 (\texttt{Chapter09/Spiral.lean}), \lean{theorem_9_15_corrected}

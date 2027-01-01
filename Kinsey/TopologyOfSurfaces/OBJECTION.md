@@ -2,7 +2,7 @@
 
 Places where the printed book appears to be wrong, or to rely on something it
 does not say. Entries marked `waiting` need a search of the full text; entries
-marked `closed` were settled from the page itself and need no reply.
+marked `closed` have a verdict and need no reply.
 
 - Answers go in `REPLY.md`, headed `## Kinsey-NNN, round N`. This file is not
   edited by the responder.
@@ -11,7 +11,7 @@ marked `closed` were settled from the page itself and need no reply.
 - Confirmed problems are written up in page order in `errata.tex`.
 
 ## Kinsey-001: Connected used where path-connected is needed
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Theorem 9.15, printed p. 195, PDF p. 201
 - Also affects: Theorem 9.17, printed p. 197, PDF p. 203
@@ -19,6 +19,7 @@ marked `closed` were settled from the page itself and need no reply.
 - Why we doubt it: The proof of 9.15 begins by choosing a path between the two basepoints. Definition 3.14 (p. 43, PDF 49) defines connected by open sets, which does not guarantee such a path. A spiral together with its limiting circle is connected, but has a trivial fundamental group at one basepoint and a nontrivial one at another.
 - Please search for: Any definition of "path-connected", "pathwise connected" or "arcwise connected"; any statement that spaces in Chapter 9 are path-connected, locally path-connected, surfaces or complexes; any later redefinition of "connected"; later uses of 9.15 or 9.17 and the spaces they are applied to.
 - What would change our mind: A standing assumption covering Chapter 9 that makes connected spaces path-connected.
+- Verdict: error. The reply found no definition of path-connected and no assumption that supplies one. The strongest candidate is Section 5.3 (p. 97, PDF 103), where all spaces are represented by finite complexes, and a connected complex is path-connected. That does not carry into Chapter 9, which assumes only that spaces are "at least Hausdorff" (p. 184, PDF 190) and says homotopy groups are defined for "any T2 space" (p. 197, PDF 203); the spiral with its limiting circle is Hausdorff. So 9.15 is false as printed. Theorem 9.17 also says "connected topological space" and fails for the same example. It is not refuted for complexes, the only spaces for which the book defines homology (p. 197, PDF 203). Checked against our scan, which is also the first printing.
 
 ## Kinsey-002: The empty set counts as connected
 - Status: closed
