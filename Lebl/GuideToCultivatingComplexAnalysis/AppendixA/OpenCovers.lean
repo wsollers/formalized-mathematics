@@ -1673,4 +1673,48 @@ theorem zeroHausdorffOnCompactSets {A B : Set X} (nonemptyA : A.Nonempty)
   exact ⟨fun same => congrArg (fun S : CompactDistanceDomain X => S.val.val) same,
     fun same => Subtype.ext (Subtype.ext same)⟩
 
+/-- Exercise A.4.15, supplied proof. Take the closure of
+the range of a Cauchy sequence without a limit. A closed
+ball contains this closure, but compactness would make the
+subspace complete and force a limit in the original space. -/
+theorem exercise_A_4_15 (incomplete : ¬ CompleteSpace X) :
+    ∃ E : Set X, IsClosed E ∧ BoundedAboutSomePoint E ∧ ¬ IsCompact E := by
+  have bad : ∃ u : ℕ → X, CauchySeq u ∧ ¬ ∃ p, SequenceLimit u p := by
+    by_contra none
+    apply incomplete
+    apply CompletenessBySequences.mpr
+    intro u cauchy
+    by_contra noLimit
+    exact none ⟨u, cauchy, noLimit⟩
+  obtain ⟨u, cauchy, noLimit⟩ := bad
+  obtain ⟨M, tail⟩ := CauchyTailTest.mp cauchy 1 zero_lt_one
+  -- Enlarge the unit radius to include all the terms before M.
+  let distance (n : ℕ) := dist (u n) (u M)
+  obtain ⟨B, bound⟩ := ((Set.finite_Iio M).image distance).bddAbove
+  let R := max 1 B
+  have positive : 0 < R := zero_lt_one.trans_le (le_max_left _ _)
+  have contains : Set.range u ⊆ Metric.closedBall (u M) R := by
+    rintro _ ⟨n, rfl⟩
+    apply Metric.mem_closedBall.mpr
+    rcases lt_or_ge n M with early | late
+    · have first : distance n ≤ B := bound (Set.mem_image_of_mem distance early)
+      exact first.trans (le_max_right _ _)
+    · exact (tail n late M le_rfl).le.trans (le_max_left _ _)
+  let E := closure (Set.range u)
+  obtain ⟨closed, subset, _⟩ := ClosureProperties (Set.range u)
+  have inBall : E ⊆ Metric.closedBall (u M) R :=
+    closure_minimal contains (BallMarginAndClosedBall (u M) positive).2.1
+  refine ⟨E, closed, ⟨u M, R, ?_⟩, ?_⟩
+  · intro x inside
+    rw [dist_comm]
+    exact Metric.mem_closedBall.mp (inBall inside)
+  intro compact
+  let v (n : ℕ) : E := ⟨u n, subset (Set.mem_range_self n)⟩
+  have ambientTails := CauchyTailTest.mp cauchy
+  have restricted : CauchySeq v := CauchyTailTest.mpr ambientTails
+  obtain ⟨p, converges⟩ := CompletenessBySequences.mp (CompactImpliesComplete compact) v restricted
+  have subspaceLimit := LimitByTails.mp converges
+  exact noLimit ⟨p.val, LimitByTails.mpr subspaceLimit⟩
+abbrev IncompletenessObstructsHeineBorel := @exercise_A_4_15 -- 257:12-13
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
