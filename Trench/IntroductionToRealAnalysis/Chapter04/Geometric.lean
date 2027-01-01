@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Forward
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {r : ℝ}
 

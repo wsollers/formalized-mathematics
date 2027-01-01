@@ -4,18 +4,18 @@ import Mathlib.Data.Nat.Dist
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {a b w : ℕ → ℝ} {A θ ε : ℝ}
 
 lemma sineHarmonic (θ : ℝ) : seriesConv (fun n => sin (n*θ)/n) := by
   obtain ⟨f,h⟩ := example_4_3_22 (p := 1) one_pos
-  rw [proposition_2_5_6 1]
+  rw [tailConv 1]
   refine ⟨f θ,?_⟩
-  unfold OrderedSum definition_2_5_1 Lim
+  unfold OrderedSum Lim
   convert! h θ (mem_univ θ) using 1
   funext n
-  simp [prefixSum,Tail,definition_2_1_14,FunctionSums.SinePowerTerm,
+  simp [prefixSum,Tail,FunctionSums.SinePowerTerm,
     FunctionSums.FunctionPartialSum,Ordered.index]
 
 lemma sinePerturbation (θ : ℝ) (g : ℕ → ℝ)
@@ -26,7 +26,7 @@ lemma sinePerturbation (θ : ℝ) (g : ℕ → ℝ)
     filter_upwards [eventually_ge_atTop 2] with n hn
     rw [abs_mul]
     exact (mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)).trans (e n hn)
-  convert plusSeries (sineHarmonic θ) (proposition_2_5_15 d) using 1
+  convert plusSeries (sineHarmonic θ) (absoluteConv d) using 1
   ext n; ring
 
 -- @228:39-45 AlternatingDenominatorVariationBound
@@ -90,7 +90,7 @@ theorem example_4_3_21 (θ : ℝ) :
       exact ⟨0,fun n => by simp [prefixSum,k]⟩
     exact ⟨1/|sin (θ/2)|,fun n => (p228_l46 h n).2⟩
   have t : Lim v 0 := by
-    apply exercise_4_1_2_b (t := example_2_1_4)
+    apply exercise_4_1_2_b (t := reciprocalZero)
     filter_upwards with i
     have d : -1 ≤ (-1:ℝ)^(i+2) := (abs_le.mp (by simp [abs_pow] :
         |(-1:ℝ)^(i+2)| ≤ 1)).1
@@ -108,12 +108,12 @@ theorem example_4_3_21 (θ : ℝ) :
       (by nlinarith [Nat.cast_nonneg (α := ℝ) i]))
   convert theorem_4_3_20 b t d using 1
   ext i
-  simp only [Tail,definition_2_1_14,u,v,Nat.cast_add,Nat.cast_ofNat]; ring
+  simp only [Tail,u,v,Nat.cast_add,Nat.cast_ofNat]; ring
 
 -- @242:22-28 SineWithAlternatingQuadraticCorrection
 theorem exercise_4_3_26_a (θ : ℝ) :
     seriesConv (Tail (fun n => n*sin (n*θ)/((n:ℝ)^2+(-1)^n)) 2) := by
-  apply (proposition_2_5_6 2).mp
+  apply (tailConv 2).mp
   simp_rw [mul_div_right_comm]
   apply sinePerturbation θ (fun n => (n:ℝ)/(n^2+(-1)^n))
   intro n hn
@@ -132,7 +132,7 @@ lemma cosineTelescope (θ : ℝ) (n : ℕ) :
     induction n with
     | zero => simp [prefixSum,one_div,div_eq_mul_inv,mul_comm]
     | succ n ih =>
-      rw [remark_2_5_3,add_mul,ih]
+      rw [prefixSucc,add_mul,ih]
       push_cast
       rw [show ((n:ℝ)+1+1/2)*θ = idx n*θ + θ/2 by unfold idx; ring,
         show ((n:ℝ)+1/2)*θ = idx n*θ - θ/2 by unfold idx; ring,sin_add,sin_sub]; ring
@@ -143,7 +143,7 @@ theorem exercise_4_3_26_b (h : sin (θ/2) ≠ 0) :
   have m : Antitone reciprocal := fun i j e =>
     one_div_le_one_div_of_le (idxPos _) (by unfold idx; gcongr)
   simp_rw [div_eq_mul_one_div (cos _) (idx _)]
-  apply corollary_4_3_21 (M := 2/|2*sin (θ/2)|) m example_2_1_4
+  apply corollary_4_3_21 (M := 2/|2*sin (θ/2)|) m reciprocalZero
   intro n
   rw [le_div_iff₀ (abs_pos.mpr (mul_ne_zero (by norm_num) h)),← abs_mul,cosineTelescope]
   exact (abs_sub _ _).trans (by linarith [abs_sin_le_one ((n+1/2:ℝ)*θ),abs_sin_le_one (θ/2)])
@@ -224,7 +224,7 @@ theorem exercise_4_3_32_a (p : 0 < 2*ε) (q : 2*ε < θ) (r : θ < π-2*ε) :
   have b (n : ℕ) : (n:ℝ)*sin ε ≤ 2*prefixSum (sineSize θ) n + sineSize θ n := by
     induction n with
     | zero => simp [prefixSum,sineSize]
-    | succ n ih => rw [remark_2_5_3]; push_cast; linarith [h n]
+    | succ n ih => rw [prefixSucc]; push_cast; linarith [h n]
   have t : Lim (fun n => (sin ε - 1/(n:ℝ))/2) (sin ε/2) := by
     simpa using (invN.const_sub (sin ε)).div_const 2
   rw [← (EReal.tendsto_coe.mpr t).liminf_eq]
@@ -240,7 +240,7 @@ theorem exercise_4_3_41_a (p : ∀ n, 0 ≤ a n) (t : OrderedSum a A) :
     Lim (fun n => (n⁻¹:ℝ)*∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, a (i+j)) 0 := by
   have l : Lim (fun n => A-prefixSum a n) 0 := by
     simpa using (show Lim (prefixSum a) A from t).const_sub A
-  have k := (p092_l30 p).2.1 A t
+  have k := (nonnegPrefixes p).2.1 A t
   apply squeeze_zero (fun n => mul_nonneg (by positivity) (Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => p _)) _ (by simpa [smul_eq_mul] using l.cesaro :
     Lim (fun n => (n⁻¹:ℝ)*∑ i ∈ Finset.range n, (A-prefixSum a i)) 0)
   intro n
@@ -272,7 +272,7 @@ lemma reflectedRow (a : ℕ → ℝ) (n i : ℕ) (hi : i < n) :
 theorem exercise_4_3_41_b_corrected (t : OrderedSum a A) :
     Lim (fun n => (n⁻¹:ℝ)*∑ i ∈ Finset.range n, ∑ j ∈ Finset.range n, a (Nat.dist i j))
       (2*A-a 0) := by
-  have l := (p087_l38.mp t).cesaro
+  have l := (shiftedPrefix.mp t).cesaro
   have d := (l.const_mul 2).sub_const (a 0)
   refine d.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with n hn
@@ -293,7 +293,7 @@ theorem exercise_4_3_41_b_counterexample :
   let u := fun k : ℤ => if k = -1 then (1:ℝ) else 0
   have z (k : ℕ) : u k = 0 := if_neg (by omega)
   refine ⟨u,fun k => (z k).symm.le,?_,fun t => ?_⟩
-  · unfold OrderedSum definition_2_5_1 Lim prefixSum; simp [z]
+  · unfold OrderedSum Lim prefixSum; simp [z]
   have row (n i : ℕ) : (∑ j ∈ Finset.range (n+1), u ((i:ℤ)-j)) =
       if i < n then 1 else 0 := by
     split
@@ -303,7 +303,7 @@ theorem exercise_4_3_41_b_counterexample :
     exact Finset.sum_eq_zero fun j hj => if_neg (by rw [Finset.mem_range] at hj; omega)
   have l : Lim (fun n => (↑(n+1:ℕ):ℝ)⁻¹*∑ i ∈ Finset.range (n+1),
       ∑ j ∈ Finset.range (n+1), u ((i:ℤ)-j)) 1 := by
-    have w := example_2_1_4.const_sub 1
+    have w := reciprocalZero.const_sub 1
     rw [sub_zero] at w
     refine w.congr' (Eventually.of_forall fun n => ?_)
     simp_rw [row]

@@ -1,15 +1,12 @@
 import Trench.IntroductionToRealAnalysis.Chapter02.CompactIntervals
-import Lebl.BasicAnalysis1.Chapter04.Inverse
-import Lebl.BasicAnalysis1.Chapter04.MeanValueExercises
 import Mathlib.Analysis.Real.Pi.Bounds
-import Lebl.BasicAnalysis1.Chapter04.Oscillation
 import Mathlib.Analysis.Calculus.Deriv.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc
 
 /-! §2.3. Finite slopes at a point and the one-sided traces at the ends. -/
 namespace Trench.IntroductionToRealAnalysis.Chapter02
 noncomputable section
-open Set Filter Topology Real Lebl.BasicAnalysis1.Chapter04
+open Set Filter Topology Real RealFunctions
 variable {f g F G : ℝ → ℝ} {a b c d e : ℝ} {S : Set ℝ}
 
 -- @82:20-33 SlopeLimitDefinition
@@ -36,7 +33,7 @@ theorem example_2_3_1 (n : ℕ) (x : ℝ) :
     HasDerivAt (fun y => y^n) ((n:ℝ)*x^(n-1)) x := hasDerivAt_pow n x
 
 -- @83:40-84:4 SecantApproachesTangent
-abbrev p083_l40 := @Lebl.BasicAnalysis1.Chapter04.p155_l28
+abbrev p083_l40 := @secantLine
 
 -- @84:21-29 TangencyByFirstOrderError
 def p084_l21 (f : ℝ → ℝ) (c m : ℝ) :=
@@ -45,10 +42,9 @@ def p084_l21 (f : ℝ → ℝ) (c m : ℝ) :=
 -- @85:6-11 PointwiseFirstOrderExpansion
 theorem lemma_2_3_2 (h : HasDerivAt f d c) :
     ∃ E : ℝ → ℝ, ContinuousAt E c ∧ E c = 0 ∧ ∀ x, f x = f c + (d + E x)*(x-c) := by
-  obtain ⟨t,u⟩ := p159_l23 (h.hasDerivWithinAt (s := univ))
-  refine ⟨fun x => filledSlope f c d x-d, (continuousWithinAt_univ _ _ |>.mp t).sub continuousAt_const,
-    by simp [filledSlope], fun x => ?_⟩
-  rw [add_sub_cancel,← u]; ring
+  refine ⟨fun x => filledSlope f c d x-d,(filledContinuous h).sub continuousAt_const,
+    by simp [filledSlope],fun x => ?_⟩
+  rw [add_sub_cancel,← filledError]; ring
 
 -- @85:30-30 DerivativeImpliesContinuity
 abbrev theorem_2_3_3 := @HasDerivAt.continuousAt
@@ -58,13 +54,13 @@ theorem example_2_3_2 :
     Continuous (abs : ℝ → ℝ) ∧ ¬ DifferentiableAt ℝ abs (0:ℝ) ∧
     (∀ x : ℝ, 0 < x → HasDerivAt abs 1 x) ∧ (∀ x : ℝ, x < 0 → HasDerivAt abs (-1) x) ∧
     Tendsto (slope abs (0:ℝ)) (𝓝[>] 0) (𝓝 1) ∧ Tendsto (slope abs (0:ℝ)) (𝓝[<] 0) (𝓝 (-1)) := by
-  refine ⟨continuous_abs,example_4_1_5.2.2,fun x h => (hasDerivAt_id' x).congr_of_eventuallyEq ?_,
+  refine ⟨continuous_abs,absoluteCorner.2.2,fun x h => (hasDerivAt_id' x).congr_of_eventuallyEq ?_,
     fun x h => (hasDerivAt_id' x).neg.congr_of_eventuallyEq ?_,
     tendsto_const_nhds.congr' ?_,tendsto_const_nhds.congr' ?_⟩
   · filter_upwards [Ioi_mem_nhds h] with y hy using abs_of_pos hy
   · filter_upwards [Iio_mem_nhds h] with y hy using abs_of_neg hy
-  · filter_upwards [self_mem_nhdsWithin] with y hy using (example_4_1_5.1 y hy).symm
-  · filter_upwards [self_mem_nhdsWithin] with y hy using (example_4_1_5.2.1 y hy).symm
+  · filter_upwards [self_mem_nhdsWithin] with y hy using (absoluteCorner.1 y hy).symm
+  · filter_upwards [self_mem_nhdsWithin] with y hy using (absoluteCorner.2.1 y hy).symm
 
 -- @86:14-15 DerivativeSum
 theorem theorem_2_3_4_a (u : HasDerivAt f d c) (v : HasDerivAt g e c) :
@@ -99,7 +95,7 @@ theorem theorem_2_3_5 (u : HasDerivAt f d (g c)) (v : HasDerivAt g e c) :
 theorem example_2_3_3 (h : c ≠ 0) :
     HasDerivAt (fun x : ℝ => sin (1/x)) (cos (1/c)*(-1/c^2)) c := by
   have w := waveDerivative h
-  unfold Lebl.BasicAnalysis1.Chapter03.wave at w
+  unfold wave at w
   simpa [neg_div,one_div] using w
 
 -- @87:40-49 MissingInnerPrimeAtOne
@@ -159,7 +155,7 @@ theorem p089_l03 : ¬ ∃ l, Tendsto (deriv splice) (𝓝[>] 0) (𝓝 l) := by
   have a := w 0; have b := w π; rw [cos_zero] at a; rw [cos_pi] at b; linarith
 
 -- @89:10-14 SegmentDerivative
-abbrev definition_2_3_6_a := Lebl.BasicAnalysis1.Chapter04.DerivativesOn
+abbrev definition_2_3_6_a := RealFunctions.DerivativesOn
 
 -- @89:15-19 SegmentContinuousDerivative
 def definition_2_3_6_b (f F : ℝ → ℝ) (a b : ℝ) :=
@@ -171,13 +167,13 @@ theorem segmentSlopes (p : a < b) :
   constructor
   · intro h
     exact ⟨fun x hx => (h x (Ioo_subset_Icc_self hx)).hasDerivAt (Icc_mem_nhds hx.1 hx.2),
-      (p155_l39 p).1.mp (h a (left_mem_Icc.mpr p.le)),
-      (p155_l39 p).2.mp (h b (right_mem_Icc.mpr p.le))⟩
+      (segmentEnds p).1.mp (h a (left_mem_Icc.mpr p.le)),
+      (segmentEnds p).2.mp (h b (right_mem_Icc.mpr p.le))⟩
   · rintro ⟨h,l,r⟩ x ⟨u,v⟩
     rcases u.eq_or_lt with e|u
-    · subst x; exact (p155_l39 p).1.mpr l
+    · subst x; exact (segmentEnds p).1.mpr l
     rcases v.eq_or_lt with e|v
-    · subst x; exact (p155_l39 p).2.mpr r
+    · subst x; exact (segmentEnds p).2.mpr r
     exact (h x ⟨u,v⟩).hasDerivWithinAt
 
 theorem segmentSlopeTraces (p : a < b) :
@@ -196,11 +192,11 @@ theorem segmentSlopeTraces (p : a < b) :
     rintro x ⟨u,v⟩
     rcases u.eq_or_lt with e|u
     · subst x
-      apply Lebl.BasicAnalysis1.Chapter03.punctContinuous.mpr
+      apply punctured.mpr
       exact l.mono_left (nhdsWithin_mono _ fun _ m => lt_of_le_of_ne m.1.1 (Ne.symm m.2))
     rcases v.eq_or_lt with e|v
     · subst x
-      apply Lebl.BasicAnalysis1.Chapter03.punctContinuous.mpr
+      apply punctured.mpr
       exact r.mono_left (nhdsWithin_mono _ fun _ m => lt_of_le_of_ne m.1.2 m.2)
     exact (t.continuousAt (Ioo_mem_nhds u v)).continuousWithinAt
 
@@ -226,18 +222,18 @@ theorem p090_l48 : HasDerivAt (fun x : ℝ => x^3) 0 0 ∧ ¬ IsLocalExtr (fun x
     exact not_lt.mpr e ((show Odd 3 from by decide).strictMono_pow h)
 
 -- @91:9-11 Rolle
-abbrev theorem_2_3_8 := @Lebl.BasicAnalysis1.Chapter04.theorem_4_2_3
+abbrev theorem_2_3_8 := @rolle
 
 -- @91:20-22 DerivativesTakeIntermediateValues
-abbrev theorem_2_3_9 := @Lebl.BasicAnalysis1.Chapter04.theorem_4_2_11
+abbrev theorem_2_3_9 := @darboux
 
 -- @92:8-12 TwoFunctionMeanValue
-abbrev theorem_2_3_10 := @Lebl.BasicAnalysis1.Chapter04.theorem_4_2_5
+abbrev theorem_2_3_10 := @twoFunctions
 
 -- @92:22-26 SecantEqualsDerivative
 theorem theorem_2_3_11 (p : a < b) (u : ContinuousOn f (Icc a b)) (v : InteriorD f F a b) :
     ∃ x ∈ Ioo a b, F x = (f b-f a)/(b-a) := by
-  obtain ⟨x,h,t⟩ := theorem_4_2_4 p u v
+  obtain ⟨x,h,t⟩ := meanValue p u v
   exact ⟨x,h,(eq_div_iff (sub_ne_zero.mpr p.ne')).mpr t.symm⟩
 
 -- @92:32-37 UnorderedIncrementFormula
@@ -251,13 +247,13 @@ theorem p092_l32 (i : S.OrdConnected) (u : DerivativesOn f F S) (x y : ℝ)
     exact ⟨z,by simpa [uIoo,min_eq_right e.le,max_eq_left e.le] using m,by linarith⟩
 
 -- @93:3-3 ZeroDerivativeForcesConstancy
-abbrev theorem_2_3_12 := @Lebl.BasicAnalysis1.Chapter04.proposition_4_2_6
+abbrev theorem_2_3_12 := @constancy
 
 -- @93:4-11 FourMonotonicityTests
 theorem theorem_2_3_13 (i : S.OrdConnected) (h : DerivativesOn f F S) :
     ((∀ x ∈ S, 0 < F x) → StrictMonoOn f S) ∧ ((∀ x ∈ S, 0 ≤ F x) → MonotoneOn f S) ∧
     ((∀ x ∈ S, F x < 0) → StrictAntiOn f S) ∧ ((∀ x ∈ S, F x ≤ 0) → AntitoneOn f S) := by
-  obtain ⟨p,q⟩ := proposition_4_2_8 i h
+  obtain ⟨p,q⟩ := strictSigns i h
   refine ⟨p,?_,q,?_⟩ <;> intro u x hx y hy e <;>
     rcases e.eq_or_lt with rfl|v
   · exact le_rfl
@@ -268,10 +264,10 @@ theorem theorem_2_3_13 (i : S.OrdConnected) (h : DerivativesOn f F S) :
     exact sub_nonpos.mp (w.symm ▸ mul_nonpos_of_nonpos_of_nonneg (u z hz) (sub_nonneg.mpr v.le))
 
 -- @93:12-18 BoundedSlopeGivesLipschitzControl
-abbrev theorem_2_3_14 := @Lebl.BasicAnalysis1.Chapter04.boundedSlopes
+abbrev theorem_2_3_14 := @RealFunctions.boundedSlopes
 
 -- @93:19-20 LipschitzCondition
-abbrev p093_l19 := Lebl.BasicAnalysis1.Chapter03.Lip
+abbrev p093_l19 := RealFunctions.Lip
 
 abbrev SlopeLimitDefinition := @definition_2_3_1
 abbrev DerivativeOnAnInteriorDomain := @p082_l20

@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {p r : ℝ} {u v : ℕ → ℝ}
 
@@ -16,9 +16,9 @@ lemma plusSeries (h : seriesConv u) (k : seriesConv v) : seriesConv (fun n => u 
 theorem example_4_3_2 :
     seriesConv (fun n => (16+(-2:ℝ)^n)/(n*2^n)) := by
   have h : seriesConv (fun n => (-1:ℝ)^n/n) := by
-    rw [proposition_2_5_6 1]
-    convert! exercise_2_5_8 using 1
-    funext i; simp [Tail,definition_2_1_14,alternating,swing,reciprocal,idx,div_eq_mul_inv]
+    rw [tailConv 1]
+    convert! alternatingHarmonic using 1
+    funext i; simp [Tail,alternating,swing,reciprocal,idx,div_eq_mul_inv]
   obtain ⟨s,t⟩ := example_4_3_5 (r := 1/2) (by norm_num) (by norm_num)
   convert plusSeries (u := fun n => 16*((1/2:ℝ)^n/n)) ⟨_,scaleOrdered 16 t⟩ h using 1
   ext n
@@ -50,7 +50,7 @@ theorem p213_l24 :
       (abs_le.mp (by simp [abs_pow] : |(-1:ℝ)^n| ≤ 1)).1]
   have mag (n : ℕ) (h : 9 ≤ n) : |f n| = (2^n+16*(-1:ℝ)^n)/(n*2^n) := by
     rw [← formula,← abs_of_pos (sign n h),abs_mul,abs_pow]; simp
-  refine ⟨by norm_num [f],proposition_2_5_9 example_4_3_2,fun n h => ⟨sign n h,?_⟩⟩
+  refine ⟨by norm_num [f],termsVanish example_4_3_2,fun n h => ⟨sign n h,?_⟩⟩
   rw [mag _ (by omega),mag _ h,Nat.cast_succ,pow_succ (2:ℝ),pow_succ (-1:ℝ),
     div_lt_div_iff₀ (by positivity) (by positivity)]
   have z := (abs_le.mp (by simp [abs_pow] : |(-1:ℝ)^n| ≤ 1)).1
@@ -74,9 +74,9 @@ theorem example_4_3_10 (p : ℝ) :
 theorem example_4_3_8 (p : ℝ) :
     seriesConv (fun n => 1/((n:ℝ)^2+n)^p) ↔ 1/2 < p := by
   have h : seriesConv (fun n => 1/(n:ℝ)^(2*p)) ↔ 1/2 < p := by
-    rw [proposition_2_5_6 1]
-    convert (proposition_2_5_17 (2*p)).trans (show 1 < 2*p ↔ 1/2 < p by constructor <;> intro t <;> linarith) using 2
-    ext i; simp [Tail,definition_2_1_14,pTerm,idx]
+    rw [tailConv 1]
+    convert (pSeries (2*p)).trans (show 1 < 2*p ↔ 1/2 < p by constructor <;> intro t <;> linarith) using 2
+    ext i; simp [Tail,pTerm,idx]
   exact (corollary_4_3_12 (by
     filter_upwards [eventually_gt_atTop 0] with n hn; constructor <;> positivity)
     one_pos (example_4_3_10 p)).trans h
@@ -107,7 +107,7 @@ theorem example_4_3_12 (h : 0 < r) :
 -- @225:31-53 AllInversePowersHaveUnitRootLimit
 theorem example_4_3_15 (p : ℝ) :
     Lim (fun n => (1/(n:ℝ)^p)^(1/(n:ℝ))) 1 ∧ (seriesConv (pTerm p) ↔ 1 < p) := by
-  refine ⟨?_,proposition_2_5_17 p⟩
+  refine ⟨?_,pSeries p⟩
   have t := ((logRatio.comp (tendsto_natCast_atTop_atTop (R := ℝ))).const_mul (-p)).rexp
   simp only [mul_zero,exp_zero] at t
   refine t.congr' ?_
@@ -140,9 +140,9 @@ theorem exercise_4_3_21_b :
     (∀ n ≥ 1, b n ≠ 0) ∧ Lim (disturbed/b) 1 ∧ seriesConv b ∧ ¬seriesConv disturbed := by
   intro b
   have h : seriesConv b := by
-    rw [proposition_2_5_6 1]
-    convert! exercise_2_5_8 using 1
-    funext i; simp [b,Tail,definition_2_1_14,alternating,swing,reciprocal,idx,div_eq_mul_inv]
+    rw [tailConv 1]
+    convert! alternatingHarmonic using 1
+    funext i; simp [b,Tail,alternating,swing,reciprocal,idx,div_eq_mul_inv]
   refine ⟨fun n hn => div_ne_zero (by simp) (by positivity),?_,h,?_⟩
   · have d := tendsto_log_atTop.comp (tendsto_natCast_atTop_atTop (R := ℝ))
     apply tendsto_iff_norm_sub_tendsto_zero.mpr
@@ -159,9 +159,9 @@ theorem exercise_4_3_21_b :
     have k : seriesConv (fun n => 1/((n:ℝ)*log n)) := by
       refine ⟨a-s,?_⟩
       simpa [Pi.sub_def,disturbed,b] using (theorem_4_3_3 t w 1).2.2
-    rw [proposition_2_5_6 2] at k
+    rw [tailConv 2] at k
     exact lt_irrefl (1:ℝ) ((example_4_3_7_log 1).mp (by
-      unfold Tail definition_2_1_14 at k
+      unfold Tail at k
       simpa [Ordered.next] using! k))
 
 lemma threeHalvesMajorant (C : ℝ) :
@@ -201,7 +201,7 @@ theorem exercise_4_3_27_d (θ : ℝ) :
     absolute (fun n => (∏ i ∈ Finset.range (n+1), (2*(i:ℝ)+1))/
       (∏ i ∈ Finset.range (n+1), (2*(i:ℝ)+4))*sin (n*θ)) := by
   have k := (exercise_4_3_19_d (a := 1/2) (b := 2) (by norm_num) (by norm_num)).mpr (by norm_num)
-  apply (proposition_2_5_16 (fun _ => abs_nonneg _) _).1 ((proposition_2_5_6 1).mp k)
+  apply (comparison (fun _ => abs_nonneg _) _).1 ((tailConv 1).mp k)
   intro n
   have e (a : ℝ) : (∏ i ∈ Finset.range (n+1), (2*(i:ℝ)+2*a)) = 2^(n+1)*rising a (n+1) := by
     simp_rw [show ∀ i : ℕ, 2*(i:ℝ)+2*a = 2*(a+i) by intro; ring]

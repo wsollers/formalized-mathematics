@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Comparison
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
 open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
-open Lebl.BasicAnalysis1.Chapter04 (DerivativesOn)
+open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {s : Set ℝ} {a M L : ℝ} {r : Filter ℝ} [r.NeBot] {u v f g d : ℝ → ℝ}
 

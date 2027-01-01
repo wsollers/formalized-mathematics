@@ -1,12 +1,9 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Subsequences
 import Trench.IntroductionToRealAnalysis.Chapter04.OrderedSeries
-import Lebl.BasicAnalysis1.Chapter02.Rearrangements
-import Lebl.BasicAnalysis1.Chapter02.SeriesExercises
-import Lebl.BasicAnalysis1.Chapter02.MoreSeries
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {x y : ℕ → ℝ} {a b r : ℝ}
 
@@ -18,10 +15,10 @@ def p211_l03 (x : ℕ → ℝ) (s : EReal) := Tendsto (liftSeq (prefixSum x)) at
 theorem example_4_3_1 (r : ℝ) :
     (seriesConv (fun n => r^n) ↔ |r| < 1) ∧
     (|r| < 1 → OrderedSum (fun n => r^n) (1/(1-r))) := by
-  have h := fun p : |r| < 1 => proposition_2_5_5 (abs_lt.mp p).1 (abs_lt.mp p).2
+  have h := fun p : |r| < 1 => geometricSum (abs_lt.mp p).1 (abs_lt.mp p).2
   exact ⟨⟨fun t => by
     by_contra k
-    exact example_2_5_10 (r := r) (by rw [not_lt,le_abs] at k; exact k.imp_right (by intro e; linarith)) t,
+    exact geometricDiverges (r := r) (by rw [not_lt,le_abs] at k; exact k.imp_right (by intro e; linarith)) t,
     fun p => ⟨_,h p⟩⟩,h⟩
 -- @212:3-23 ZeroExtendedFiniteSum
 theorem p212_l03 (n : ℕ) (h : ∀ i ≥ n, x i = 0) : OrderedSum x (prefixSum x n) := by
@@ -34,12 +31,12 @@ theorem theorem_4_3_2 (u : OrderedSum x a) (v : OrderedSum x b) : a = b :=
 -- @212:27-54 OrderedSumArithmetic
 theorem theorem_4_3_3 (u : OrderedSum x a) (v : OrderedSum y b) (r : ℝ) :
     OrderedSum (fun i => r*x i) (r*a) ∧ OrderedSum (x+y) (a+b) ∧ OrderedSum (x-y) (a-b) :=
-  ⟨scaleOrdered r u,addOrdered u v,by unfold OrderedSum definition_2_5_1 prefixSum; simpa [prefixSum,
+  ⟨scaleOrdered r u,addOrdered u v,by unfold OrderedSum prefixSum; simpa [prefixSum,
     Finset.sum_sub_distrib] using! (show Lim (prefixSum x) a from u).sub (show Lim (prefixSum y) b from v)⟩
 -- @212:55-213:11 TailAndInitialSum
-abbrev p212_l55 := @p089_l24
+abbrev p212_l55 := @tailOrdered
 -- @213:12-19 DroppingAnyFinitePrefix
-abbrev lemma_4_3_4 := @proposition_2_5_6
+abbrev lemma_4_3_4 := @tailConv
 -- @213:39-64 EquivalentStartingIndices
 theorem p213_l39 (k j : ℕ) (e : j ≤ k) :
     Tail (fun n => x (n+j)) (k-j) = Tail x k := by
@@ -47,7 +44,7 @@ theorem p213_l39 (k j : ℕ) (e : j ≤ k) :
 -- @214:6-24 CauchyBlocks
 theorem theorem_4_3_5 : seriesConv x ↔
     ∀ ε : ℝ, 0 < ε → ∃ M, ∀ n ≥ M, ∀ k > n, |∑ i ∈ Finset.Ico n k, x i| < ε :=
-  p089_l49.symm.trans proposition_2_5_8
+  cauchySeriesConv.symm.trans cauchyBlocks
 -- @214:25-43 GeometricSeriesViaBlocks
 theorem example_4_3_3 (r : ℝ) :
     (∀ ε : ℝ, 0 < ε → ∃ M, ∀ n ≥ M, ∀ k > n, |∑ i ∈ Finset.Ico n k, r^i| < ε)
@@ -65,23 +62,23 @@ theorem p214_l27_corrected (h : |r| < 1) (n k : ℕ) :
   exact div_le_div_of_nonneg_right (mul_le_of_le_one_right (by positivity)
     (sub_le_self _ (by positivity))) (sub_nonneg.mpr h.le)
 -- @214:44-44 TermsMustVanish
-abbrev corollary_4_3_6 := @proposition_2_5_9
+abbrev corollary_4_3_6 := @termsVanish
 -- @215:3-6 VanishingIsNotSufficient
-abbrev p215_l03 := example_2_5_11
+abbrev p215_l03 := harmonicDiverges
 -- @215:7-23 SmallInfiniteRemainders
 abbrev corollary_4_3_7 := @Ordered.tails
 -- @215:24-57 GeometricRemainder
 theorem example_4_3_4 (h : |r| < 1) :
     (∀ m, OrderedSum (fun i => r^(m+i)) (r^m/(1-r))) ∧
-    Lim (fun m => r^m/(1-r)) 0 := ⟨p091_l100 h,by
+    Lim (fun m => r^m/(1-r)) 0 := ⟨geometricTail h,by
       simpa using ((example_4_1_8 r).1 h).div_const (1-r)⟩
 -- @215:63-216:5 NonnegativePartialSums
 theorem theorem_4_3_8 (p : ∀ n, 0 ≤ x n) :
     (seriesConv x ↔ BddAbove (range (prefixSum x))) ∧
     (¬seriesConv x → Tendsto (prefixSum x) atTop atTop) ∧
     p211_l03 x (⨆ n, liftSeq (prefixSum x) n) := by
-  obtain ⟨m,_,e⟩ := p092_l30 p
-  exact ⟨⟨fun h => (p051_l14.mp (proposition_2_1_7 h)).1,fun h =>
+  obtain ⟨m,_,e⟩ := nonnegPrefixes p
+  exact ⟨⟨fun h => (boundedSides.mp (convBounded h)).1,fun h =>
     ⟨_,tendsto_atTop_ciSup m h⟩⟩,e,theorem_4_1_6_a m⟩
 
 -- @216:6-8 NonnegativeTailDivergenceIsEscape
@@ -89,10 +86,10 @@ theorem p216_l06 (p : ∀ᶠ n in atTop, 0 ≤ x n) (h : ¬seriesConv x) :
     Tendsto (prefixSum x) atTop atTop := by
   obtain ⟨N,t⟩ := eventually_atTop.mp p
   have u := (theorem_4_3_8 (x := Tail x N) fun i => t _ (by omega : N ≤ i+N)).2.1
-    (mt (proposition_2_5_6 N).mpr h)
+    (mt (tailConv N).mpr h)
   rw [← tendsto_add_atTop_iff_nat N]
   have e (n) : prefixSum x (n+N) = prefixSum x N + prefixSum (Tail x N) n := by
-    unfold prefixSum Tail definition_2_1_14
+    unfold prefixSum Tail
     rw [add_comm n N,Finset.sum_range_add]; simp [add_comm]
   simp_rw [e]
   exact tendsto_atTop_add_const_left _ _ u
@@ -135,14 +132,14 @@ theorem p216_l09 (m : ℕ) :
 theorem theorem_4_3_9 (p : ∀ i, 0 ≤ x i) (h : ∀ i, x i ≤ y i) :
     (seriesConv y → seriesConv x) ∧
     (Tendsto (prefixSum x) atTop atTop → Tendsto (prefixSum y) atTop atTop) :=
-  ⟨(proposition_2_5_16 p h).1,fun t => tendsto_atTop_mono
+  ⟨(comparison p h).1,fun t => tendsto_atTop_mono
     (fun n => Finset.sum_le_sum (fun i _ => h i)) t⟩
 
 lemma eventualCompare (p : ∀ᶠ i in atTop, 0 ≤ x i ∧ x i ≤ y i) (t : seriesConv y) : seriesConv x := by
   obtain ⟨N,e⟩ := eventually_atTop.mp p
-  exact (proposition_2_5_6 N).mpr ((proposition_2_5_16
+  exact (tailConv N).mpr ((comparison
     (fun i => (e (i+N) (by omega)).1) (fun i => (e (i+N) (by omega)).2)).1
-    ((proposition_2_5_6 N).mp t))
+    ((tailConv N).mp t))
 
 -- @216:34-41 GeometricOverIndex
 theorem example_4_3_5 (p : 0 < r) (h : r < 1) : seriesConv (fun n => r^n/(n:ℝ)) := by
@@ -163,7 +160,7 @@ theorem p216_l42_corrected (p : 0 < r) (n : ℕ) (h : 1 < n) :
 -- @216:42-46 IndexTimesGeometricDiverges
 theorem example_4_3_6 (p : 1 ≤ r) : ¬seriesConv (fun n => (n:ℝ)*r^n) := by
   intro h
-  apply example_2_5_10 (.inl p)
+  apply geometricDiverges (.inl p)
   apply eventualCompare _ h
   filter_upwards [eventually_ge_atTop 1] with n hn
   have : 0 ≤ r := zero_le_one.trans p
@@ -204,7 +201,7 @@ theorem theorem_4_3_13 (p : ∀ n, 0 < x n) (q : ∀ n, 0 < y n)
 -- @238:91-94 FiniteAlterations
 theorem exercise_4_3_3_a (h : x =ᶠ[atTop] y) : seriesConv x ↔ seriesConv y := by
   obtain ⟨N,p⟩ := eventually_atTop.mp h
-  rw [proposition_2_5_6 N,proposition_2_5_6 (x := y) N,
+  rw [tailConv N,tailConv (x := y) N,
     show Tail x N = Tail y N from funext fun i => p _ (by omega : N ≤ i+N)]
 
 -- @220:53-221:51 UpperAndLowerRatioTests
@@ -235,8 +232,8 @@ theorem corollary_4_3_15 (p : ∀ᶠ n in atTop, 0 < x n) {L : EReal}
 theorem theorem_4_3_17 (p : ∀ᶠ n in atTop, 0 ≤ x n) :
     (eHigh (roots x) < 1 → seriesConv x) ∧
     (1 < eHigh (roots x) → Tendsto (prefixSum x) atTop atTop) :=
-  ⟨fun h => proposition_2_5_15 (proposition_2_6_1.1 h),
-    fun h => p216_l06 p (proposition_2_6_1.2 h)⟩
+  ⟨fun h => absoluteConv (rootTest.1 h),
+    fun h => p216_l06 p (rootTest.2 h)⟩
 -- @225:31-53 RootBoundaryInconclusive
 abbrev p225_l31 := Ordered.rootBoundary
 -- @225:78-79 AbsoluteConvergence
@@ -247,7 +244,7 @@ theorem example_4_3_17 (p : ∀ n, 0 ≤ x n) : seriesConv x ↔ absolute x :=
 -- @226:6-23 SineWithSummablePowers
 theorem example_4_3_18 (θ : ℝ) (p : 1 < r) :
     absolute (fun i => sin (idx i*θ)/(idx i)^r) := by
-  apply (proposition_2_5_16 (fun _ => abs_nonneg _) _).1 ((proposition_2_5_17 r).mpr p)
+  apply (comparison (fun _ => abs_nonneg _) _).1 ((pSeries r).mpr p)
   intro i
   have := idxPos i
   rw [abs_div,abs_of_pos (rpow_pos_of_pos this r)]
@@ -255,11 +252,11 @@ theorem example_4_3_18 (θ : ℝ) (p : 1 < r) :
 -- @226:24-37 AlternatingPowerClassification
 abbrev example_4_3_19 := Ordered.alternatingPowers
 -- @227:5-11 AbsoluteImpliesOrdinary
-abbrev theorem_4_3_19 := @proposition_2_5_15
+abbrev theorem_4_3_19 := @absoluteConv
 -- @227:12-14 ConditionalConvergence
 abbrev p227_l12 := Conditional
 -- @227:18-228:24 DirichletWithSummableVariation
-abbrev theorem_4_3_20 := @exercise_2_5_17
+abbrev theorem_4_3_20 := @variationTest
 -- @227:36-228:13 DiscretePartsIdentity
 abbrev p227_l36 := Ordered.parts
 -- @229:31-51 DecreasingWeightTest
@@ -308,10 +305,10 @@ theorem p230_l33 (t : OrderedSum (fun n => (-1:ℝ)^n*x n) a) (m : ℕ) :
       (a-prefixSum (fun n => (-1:ℝ)^n*x n) m) := by
   have h : OrderedSum (Tail (fun n => (-1:ℝ)^n*x n) m)
       (a-prefixSum (fun n => (-1:ℝ)^n*x n) m) := by
-    rw [p089_l24]; simpa using t
+    rw [tailOrdered]; simpa using t
   convert orderedPairs h using 1
   ext j
-  simp only [pairs,Tail,definition_2_1_14,show 2*j+1+m = 2*j+m+1 by omega,
+  simp only [pairs,Tail,show 2*j+1+m = 2*j+m+1 by omega,
     pow_succ,pow_add,pow_mul]
   norm_num; ring
 
@@ -324,7 +321,7 @@ theorem p230_l45_corrected (t : OrderedSum (fun n => (-1:ℝ)^n*x n) a) (k : ℕ
     rw [show 2*j+(k+2) = 2*j+k+2 by omega,show k+2 = k+1+1 by omega,
       pow_succ _ (k+1)]
     ring
-  · rw [remark_2_5_3 _ (k+1)]; ring
+  · rw [prefixSucc _ (k+1)]; ring
 
 -- @230:45-57 WrongOffsetInSecondPairing
 theorem p230_l45_counterexample :
@@ -352,14 +349,14 @@ theorem example_4_3_24 :
     induction n with
     | zero => simp [prefixSum]
     | succ n ih =>
-      rw [show 2*(n+1) = 2*n+1+1 by omega,remark_2_5_3,remark_2_5_3,ih]
+      rw [show 2*(n+1) = 2*n+1+1 by omega,prefixSucc,prefixSucc,ih]
       simp [z,pow_succ]
-  exact ⟨example_2_5_10 (.inr le_rfl),e,fun n => by
-    rw [remark_2_5_3,e]; simp [z,pow_mul]⟩
+  exact ⟨geometricDiverges (.inr le_rfl),e,fun n => by
+    rw [prefixSucc,e]; simp [z,pow_mul]⟩
 -- @231:21-28 RearrangeByPermutation
 abbrev p231_l21 := Rearrange
 -- @231:29-232:15 AbsoluteReordering
-abbrev theorem_4_3_24 := @proposition_2_6_3
+abbrev theorem_4_3_24 := @rearranged
 -- @232:17-36 BothSignMassesEscape
 theorem theorem_4_3_25 (h : Conditional x) :
     Tendsto (prefixSum (fun n => max (x n) 0)) atTop atTop ∧
@@ -387,7 +384,7 @@ abbrev definition_4_3_28 := Convolution
 -- @237:3-31 AbsoluteDiagonalSeriesProduct
 theorem theorem_4_3_29 (p : absolute x) (q : absolute y) (t : OrderedSum x a) (u : OrderedSum y b) :
     absolute (Convolution x y) ∧ OrderedSum (Convolution x y) (a*b) :=
-  ⟨exercise_2_6_2 p q,theorem_2_6_5 t u (.inl p)⟩
+  ⟨convolutionAbsolute p q,mertens t u (.inl p)⟩
 -- @237:32-62 GeometricSquare
 abbrev example_4_3_25 := Ordered.geometricSquare
 -- @237:63-238:20 ExponentialSeriesCoefficients
@@ -397,7 +394,7 @@ abbrev p238_l21 := Ordered.expProduct
 -- @238:41-45 ExponentialAdditionLaw
 abbrev p238_l41 := @Real.exp_add
 -- @238:46-49 OneAbsoluteFactorSufficesForConvolution
-abbrev p238_l46 := @theorem_2_6_5
+abbrev p238_l46 := @mertens
 
 abbrev SumInEnumerationOrder := @definition_4_3_1 -- 210:51-211:30
 abbrev ExtendedSeriesLimit := @p211_l03 -- 211:3-30

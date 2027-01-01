@@ -4,8 +4,8 @@ import Lebl.BasicAnalysis1.Chapter05.Grids
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter05
-open Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences Lebl.BasicAnalysis1.Chapter05
+open PowerFunctions
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
 open scoped Topology ENNReal
@@ -51,7 +51,7 @@ theorem p246_l29 :
     · exact (example_4_4_1 x hx.2).2.1 ‹_›
     · exact (example_4_4_1 x hx.2).2.2 (lt_of_le_of_ne hx.1 (Ne.symm ‹_›))
   · have u : Tendsto reciprocal atTop (𝓝[Icc 0 1] 0) :=
-      tendsto_nhdsWithin_iff.mpr ⟨example_2_1_4,Eventually.of_forall fun n =>
+      tendsto_nhdsWithin_iff.mpr ⟨reciprocalZero,Eventually.of_forall fun n =>
         ⟨(p190_l26.1 n).le,(div_le_one (idxPos n)).mpr (by unfold idx; simp)⟩⟩
     have h := t.tendsto.comp u
     simp only [Function.comp_def,if_neg (p190_l26.1 _).ne',if_true] at h
@@ -62,7 +62,7 @@ lemma normError (u : UC F f S) : Tendsto (fun n => p246_l35 S (F n-f)) atTop (�
   obtain ⟨d,p,q⟩ := exists_between h
   have k := ne_top_of_lt q
   have z := ENNReal.toReal_pos p.ne' k
-  obtain ⟨N,t⟩ := p229_l35.mp u d.toReal z
+  obtain ⟨N,t⟩ := uniformlyEps.mp u d.toReal z
   filter_upwards [eventually_ge_atTop N] with n hn
   refine lt_of_le_of_lt (mag_le fun x hx => ?_) q
   rw [Pi.sub_apply,Real.enorm_eq_ofReal_abs,← ENNReal.ofReal_toReal k]
@@ -70,7 +70,7 @@ lemma normError (u : UC F f S) : Tendsto (fun n => p246_l35 S (F n-f)) atTop (�
 
 -- @247:3-11 UniformityByVanishingExtendedError
 theorem p247_l03 : UC F f S ↔ Tendsto (fun n => p246_l35 S (F n-f)) atTop (𝓝 0) := by
-  refine ⟨normError,fun t => p229_l35.mpr fun ε he => ?_⟩
+  refine ⟨normError,fun t => uniformlyEps.mpr fun ε he => ?_⟩
   obtain ⟨N,k⟩ := eventually_atTop.mp (t.eventually (gt_mem_nhds (ENNReal.ofReal_pos.mpr he)))
   refine ⟨N,fun n hn x hx => ?_⟩
   have w := (at_le_mag hx (F n-f)).trans_lt (k n hn)
@@ -118,12 +118,12 @@ lemma integralError (p : RI f a b) (q : RI g a b)
 theorem exercise_4_4_15 (p : ∀ n, RI (F n) a b) (u : UC F f (Icc a b)) :
     conv (fun n => area (F n) a b) := by
   have e := (p 0).1
-  apply theorem_2_4_5.mp
-  refine definition_2_4_1.mpr fun ε h => ?_
+  apply cauchyConv.mp
+  refine cauchyEps.mpr fun ε h => ?_
   let d := ε/(2*(b-a)+1)
   have w : 0 < 2*(b-a)+1 := by linarith
   have hd : 0 < d := div_pos h w
-  obtain ⟨N,t⟩ := p229_l35.mp u d hd
+  obtain ⟨N,t⟩ := uniformlyEps.mp u d hd
   refine ⟨N,fun i hi j hj => lt_of_le_of_lt (integralError (p i) (p j) (r := 2*d) ?_) ?_⟩
   · intro x hx
     linarith [abs_sub_le (F i x) (f x) (F j x),t i hi x hx,t j hj x hx,abs_sub_comm (f x) (F j x)]
@@ -133,11 +133,11 @@ theorem exercise_4_4_15 (p : ∀ n, RI (F n) a b) (u : UC F f (Icc a b)) :
 theorem exercise_4_4_16 (p : a ≤ b) (m : ∀ n, MonotoneOn (F n) (Icc a b))
     (u : UC F f (Icc a b)) : Lim (fun n => area (F n) a b) (area f a b) := by
   have q := exercise_5_2_14_a p (exercise_4_4_2 (fun x hx => u.tendsto_at hx) m)
-  refine definition_2_1_2.mpr fun ε he => ?_
+  refine limitEps.mpr fun ε he => ?_
   have w : 0 < b-a+1 := by linarith
   let d := ε/(b-a+1)
   have hd := div_pos he w
-  obtain ⟨N,t⟩ := p229_l35.mp u d hd
+  obtain ⟨N,t⟩ := uniformlyEps.mp u d hd
   refine ⟨N,fun n hn => lt_of_le_of_lt (integralError (exercise_5_2_14_a p (m n)) q
     fun x hx => (t n hn x hx).le) ?_⟩
   nlinarith [show d*(b-a+1) = ε from div_mul_cancel₀ _ w.ne']
@@ -152,7 +152,7 @@ theorem exercise_4_4_19_b_counterexample :
   · unfold strongAbs p257_l45
     rw [FunctionSums.blocks]
     intro ε he
-    obtain ⟨N,hN⟩ := eventually_atTop.mp (example_2_1_4.eventually (gt_mem_nhds he))
+    obtain ⟨N,hN⟩ := eventually_atTop.mp (reciprocalZero.eventually (gt_mem_nhds he))
     refine ⟨N,fun m hm n hn x _ => ?_⟩
     by_cases e : ∃ i ∈ Finset.Icc m n, x = (i:ℝ)
     · obtain ⟨i,p,rfl⟩ := e

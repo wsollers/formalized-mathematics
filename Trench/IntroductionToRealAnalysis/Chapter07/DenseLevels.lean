@@ -1,9 +1,10 @@
+import Trench.IntroductionToRealAnalysis.Chapter02.RealFunctions
 import Trench.IntroductionToRealAnalysis.Chapter07.Layers
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
 open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Real
-open Lebl.BasicAnalysis1.Chapter03 (rationals)
+open Chapter02.RealFunctions (rationals)
 open Lebl.BasicAnalysis1.Chapter05 (Has area RI)
 open scoped Classical Matrix
 

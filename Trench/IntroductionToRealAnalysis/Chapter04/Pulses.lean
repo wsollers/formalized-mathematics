@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Integrals
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Set Real MeasureTheory Filter Lebl.BasicAnalysis1.Chapter02
+open Set Real MeasureTheory Filter RealSequences
 open scoped Topology Interval
 
 def pulse (n : ℕ) (x : ℝ) : ℝ :=

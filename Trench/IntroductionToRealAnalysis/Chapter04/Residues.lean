@@ -3,7 +3,7 @@ import Mathlib.Tactic.FinCases
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Lebl.BasicAnalysis1.Chapter02 Filter Set Real
+open RealSequences Filter Set Real
 open scoped Topology
 variable {x y : ℕ → ℝ} {a b : EReal} {r : ℝ}
 
@@ -37,7 +37,7 @@ lemma extremes {d} {v : Fin d → EReal} (H : Table x v) (i j : Fin d)
     change v k ∈ {z | ClusterValue x z}; rw [H.2]; exact mem_range_self k
   obtain ⟨φ,f,t⟩ := m i
   obtain ⟨ψ,g,s⟩ := m j
-  obtain ⟨h,k⟩ := exercise_2_3_20 x
+  obtain ⟨h,k⟩ := extendedExtraction x
   obtain ⟨r,e⟩ : eHigh x ∈ range v := by rw [← H.2]; exact h
   obtain ⟨w,q⟩ : eLow x ∈ range v := by rw [← H.2]; exact k
   exact ⟨le_antisymm (e ▸ u r) (t.limsup_eq.symm.trans_le f.tendsto_atTop.limsup_comp_le_limsup),

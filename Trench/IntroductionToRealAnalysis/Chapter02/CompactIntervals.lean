@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter02.ContinuousMaps
 /-! §2.2. Ranges, uniformity, inverse functions and the exponential law. -/
 namespace Trench.IntroductionToRealAnalysis.Chapter02
 noncomputable section
-open Set Filter Topology Real Lebl.BasicAnalysis1.Chapter03
+open Set Filter Topology Real RealFunctions
 variable {a b c L : ℝ} {f g : ℝ → ℝ} {S T : Set ℝ}
 
 -- @69:4-15 LowerBoundAndAttainment
@@ -60,10 +60,10 @@ theorem example_2_2_10 :
   · exact fun _ h => sub_le_sub_left h.2 _
 
 -- @71:3-4 CompactIntervalBoundedness
-abbrev theorem_2_2_8 := @Lebl.BasicAnalysis1.Chapter03.lemma_3_3_1
+abbrev theorem_2_2_8 := @compactBounded
 
 -- @71:44-57 AttainedCompactExtrema
-abbrev theorem_2_2_9 := @Lebl.BasicAnalysis1.Chapter03.theorem_3_3_2
+abbrev theorem_2_2_9 := @attained
 
 -- @72:28-45 TwoNoncompactMissingExtrema
 theorem example_2_2_12 :
@@ -102,7 +102,7 @@ theorem p073_l25 (s : S ⊆ T) (h : ∀ x ∈ S, ContinuousWithinAt f T x) :
     ContinuousOn f S := fun x hx => (h x hx).mono s
 
 -- @73:34-38 UniformRadiusOnSet
-abbrev definition_2_2_11 := @Lebl.BasicAnalysis1.Chapter03.definition_3_4_1
+abbrev definition_2_2_11 := @uniformEps
 
 -- @73:39-74:6 DoubleIsUniform
 theorem example_2_2_13 : UniformContinuous (fun x : ℝ => 2*x) := by
@@ -114,14 +114,14 @@ theorem example_2_2_14 (r : ℝ) : UniformContinuousOn (fun x : ℝ => x^2) (Icc
   isCompact_Icc.uniformContinuousOn_of_continuous (by fun_prop)
 
 -- @74:17-22 UniformFailureCriterion
-abbrev p074_l17 := @Lebl.BasicAnalysis1.Chapter03.p139_l08
+abbrev p074_l17 := @notUniform
 
 -- @74:23-38 SquareNotUniformOnLine
-theorem example_2_2_15 : ¬ UniformContinuous (fun x : ℝ => x^2) := example_3_4_2.2.2
+theorem example_2_2_15 : ¬ UniformContinuous (fun x : ℝ => x^2) := squareNotUniform
 
 -- @74:39-53 ReciprocalCosineNotUniform
 theorem example_2_2_16 : ¬ UniformContinuousOn (fun x => cos (1/x)) (Ioc 0 1) := by
-  apply p139_l08.mpr
+  apply notUniform.mpr
   refine ⟨1,one_pos,fun δ d => ?_⟩
   have p := lt_min d (one_pos : (0:ℝ)<1)
   have pick (a : ℝ) := ((tendsto_inv_atTop_nhdsGT_zero.comp (phase a)).eventually
@@ -134,7 +134,7 @@ theorem example_2_2_16 : ¬ UniformContinuousOn (fun x => cos (1/x)) (Ioc 0 1) :
     norm_num
 
 -- @75:3-4 CompactUniformity
-abbrev theorem_2_2_12 := @Lebl.BasicAnalysis1.Chapter03.theorem_3_4_4
+abbrev theorem_2_2_12 := @compactUniform
 
 -- @75:51-52 UniformityOnSubsegments
 theorem corollary_2_2_13 (h : ContinuousOn f S) (s : Icc a b ⊆ S) :
@@ -175,10 +175,14 @@ theorem theorem_2_2_15 (p : a ≤ b) (u : StrictMonoOn f (Icc a b)) (h : Continu
       ContinuousOn g (Icc (f a) (f b)) ∧
       ∀ k, LeftInvOn k f (Icc a b) → EqOn g k (Icc (f a) (f b)) := by
   rw [← h.image_Icc_of_monotoneOn p u.monotoneOn]
-  obtain ⟨g,v,m⟩ := (p152_l05 (Or.inl u)).2
-  have t := p152_l11 v.1
-  refine ⟨g,v,m,t.1 u,orderContinuous (.inl (t.1 u).monotoneOn)
-    (by rw [t.2.2]; exact ordConnected_Icc),?_⟩
+  have s := surjOn_image f (Icc a b)
+  have v : InvOn (Function.invFunOn f (Icc a b)) f (Icc a b) (f '' Icc a b) :=
+    ⟨u.injOn.leftInvOn_invFunOn,s.rightInvOn_invFunOn⟩
+  have t : StrictMonoOn (Function.invFunOn f (Icc a b)) (f '' Icc a b) := by
+    rintro _ ⟨x,hx,rfl⟩ _ ⟨y,hy,rfl⟩ e
+    rw [v.1 hx,v.1 hy]; exact (u.lt_iff_lt hx hy).mp e
+  refine ⟨_,v,s.mapsTo_invFunOn,t,orderContinuous (.inl t.monotoneOn)
+    (by rw [v.1.image_image]; exact ordConnected_Icc),?_⟩
   rintro k w _ ⟨x,hx,rfl⟩; exact (v.1 hx).trans (w hx).symm
 
 -- @77:37-39 InverseSymmetry
@@ -237,7 +241,7 @@ theorem exercise_2_2_28_d : UniformContinuous (id : ℝ → ℝ) ∧ UniformCont
     (∀ x ∈ Ioo (0:ℝ) 1, x ≠ 0) ∧ ¬ UniformContinuous (fun x : ℝ => x*x) ∧
     ¬ UniformContinuousOn (fun x : ℝ => 1/x) (Ioo 0 1) :=
   ⟨uniformContinuous_id,uniformContinuous_const,fun _ h => h.1.ne',
-    by simpa [sq] using example_2_2_15,example_3_4_3⟩
+    by simpa [sq] using example_2_2_15,reciprocalNotUniform⟩
 
 -- @81:29-31 CompactRangeControlForProductsAndRatios
 theorem exercise_2_2_28_e (u : UniformContinuousOn f S) (v : UniformContinuousOn g S)
@@ -279,12 +283,12 @@ theorem exercise_2_2_30_a {ι : Type*} [Finite ι] (I : ι → Set ℝ)
     (c : ∀ i, IsClosed (I i)) (o : ∀ i, (I i).OrdConnected)
     (p : Pairwise (fun i j => Disjoint (I i) (I j))) (h : ∀ i, UniformContinuousOn f (I i)) :
     UniformContinuousOn f (⋃ i, I i) := by
-  refine definition_3_4_1.mpr fun ε e => ?_
+  refine uniformEps.mpr fun ε e => ?_
   have pair (i j : ι) : ∀ᶠ δ in 𝓝[>] (0:ℝ),
       ∀ x ∈ I i, ∀ y ∈ I j, |x-y| < δ → |f x-f y| < ε := by
     by_cases eq : i = j
     · subst j
-      obtain ⟨r,w,v⟩ := definition_3_4_1.mp (h i) ε e
+      obtain ⟨r,w,v⟩ := uniformEps.mp (h i) ε e
       filter_upwards [Ioo_mem_nhdsGT w] with δ hd
       exact fun x hx y hy z => v x hx y hy (z.trans hd.2)
     rcases (I i).eq_empty_or_nonempty with z|⟨u,hu⟩
@@ -316,7 +320,7 @@ theorem exercise_2_2_30_b :
   refine ⟨(uniformContinuous_const (b := (0:ℝ))).uniformContinuousOn.congr
       (fun _ h => (if_pos h.2).symm),
     (uniformContinuous_const (b := (1:ℝ))).uniformContinuousOn.congr
-      (fun _ h => (if_neg h.1.not_gt).symm),p139_l08.mpr ?_⟩
+      (fun _ h => (if_neg h.1.not_gt).symm),notUniform.mpr ?_⟩
   refine ⟨1,one_pos,fun δ d => ?_⟩
   obtain ⟨x,p,q⟩ := exists_between (lt_min one_pos (half_pos d))
   rw [lt_min_iff] at q
@@ -325,11 +329,7 @@ theorem exercise_2_2_30_b :
 
 -- @81:43-44 UniformFiniteEndpointLimits
 theorem exercise_2_2_31_a (p : a < b) (u : UniformContinuousOn f (Ioo a b)) :
-    (∃ l, Tendsto f (𝓝[>] a) (𝓝 l)) ∧ ∃ r, Tendsto f (𝓝[<] b) (𝓝 r) := by
-  obtain ⟨g,_,l,r,_⟩ := (proposition_3_4_6 p).mp u
-  refine ⟨⟨_,l.mono_left (nhdsWithin_le_iff.mpr ?_)⟩,⟨_,r.mono_left (nhdsWithin_le_iff.mpr ?_)⟩⟩
-  · exact mem_of_superset (Ioo_mem_nhdsGT p) fun _ h => ⟨h,h.1.ne'⟩
-  · exact mem_of_superset (Ioo_mem_nhdsLT p) fun _ h => ⟨h,h.2.ne⟩
+    (∃ l, Tendsto f (𝓝[>] a) (𝓝 l)) ∧ ∃ r, Tendsto f (𝓝[<] b) (𝓝 r) := endpointExtension p u
 
 -- @81:45-46 IdentityAtUnboundedEndpoint
 theorem exercise_2_2_31_b : UniformContinuousOn (id : ℝ → ℝ) (Ioi 0) ∧
@@ -338,9 +338,9 @@ theorem exercise_2_2_31_b : UniformContinuousOn (id : ℝ → ℝ) (Ioi 0) ∧
 -- @81:47-49 UniformRayFromFiniteTail
 theorem exercise_2_2_32 (h : ContinuousOn f (Ici a)) (t : Tendsto f atTop (𝓝 L)) :
     UniformContinuousOn f (Ici a) := by
-  refine definition_3_4_1.mpr fun ε e => ?_
+  refine uniformEps.mpr fun ε e => ?_
   obtain ⟨B,w⟩ := eventually_atTop.1 (Metric.tendsto_nhds.mp t _ (half_pos e))
-  obtain ⟨δ,d,k⟩ := definition_3_4_1.mp (corollary_2_2_13 h
+  obtain ⟨δ,d,k⟩ := uniformEps.mp (corollary_2_2_13 h
     (show Icc a (B+1) ⊆ Ici a from fun _ z => z.1)) ε e
   refine ⟨min δ 1,lt_min d one_pos,fun x hx y hy p => ?_⟩
   have q := abs_lt.mp (lt_min_iff.mp p).2
@@ -363,7 +363,7 @@ theorem exercise_2_2_33_a (x : ℝ) : 0 < f x := by
 
 theorem character (x : ℝ) : f x = exp (log (f 1)*x) := by
   have p := exercise_2_2_33_a u h
-  obtain ⟨k,w⟩ := exercise_3_2_16 (f := fun y => log (f y))
+  obtain ⟨k,w⟩ := additiveLinear (f := fun y => log (f y))
     ((exercise_2_2_12 u h).continuousAt.log (p 0).ne')
     (fun y z => by rw [h,log_mul (p y).ne' (p z).ne'])
   rw [w 1,mul_one,← w x,exp_log (p x)]

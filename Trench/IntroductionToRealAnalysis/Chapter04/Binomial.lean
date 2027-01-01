@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.BinomialSums
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 variable {x q : ℝ}
 
@@ -16,22 +16,22 @@ lemma binInside (q : ℝ) : inside (Ring.choose q) 1 := by
 
 lemma constByDerivative {f : ℝ → ℝ} {I : Set ℝ} {a x : ℝ} (s : I.OrdConnected)
     (d : ∀ t ∈ I, HasDerivAt f 0 t) (ha : a ∈ I) (hx : x ∈ I) : f x = f a := by
-  have h := derivativeControl (g := fun _ => 0) (f := f) s
-    (fun t ht => (d t ht).hasDerivWithinAt) le_rfl (by simp)
+  have h := Chapter02.RealFunctions.boundedSlopes (K := 0) s
+    (fun t ht => (d t ht).hasDerivWithinAt) (by simp)
   simpa [sub_eq_zero] using h x hx a ha
 
 lemma binODE (q : ℝ) (hx : |x| < 1) :
     (1+x)*value (dc (Ring.choose q)) 0 x = q*value (Ring.choose q) 0 x := by
   let u := Ring.choose q
   have e : |x-0| < 1 := by simpa using hx
-  have t := (p240_l142 (binInside q) e).2
-  have d := (p240_l142 (dcInside (binInside q)) e).2
+  have t := (evaluates (binInside q) e).2
+  have d := (evaluates (dcInside (binInside q)) e).2
   have w : OrderedSum (fun n => (n:ℝ)*u n*(x-0)^n) (x*value (dc u) 0 x) := by
     have k := weightTail u (x-0)
-    have l := (p089_l24 (x := Power (fun n => n*u n) (x-0)) 1).mp
+    have l := (tailOrdered (x := Power (fun n => n*u n) (x-0)) 1).mp
       (show OrderedSum (Tail (Power (fun n => n*u n) (x-0)) 1) (x*value (dc u) 0 x) by
         rw [k]; simpa using scaleOrdered x d)
-    simpa [Power,p106_l65,prefixSum,u] using! l
+    simpa [Power,prefixSum,u] using! l
   have j : (fun n => dc u n*(x-0)^n) + (fun (n : ℕ) => (n:ℝ)*u n*(x-0)^n) =
       fun n => q*(u n*(x-0)^n) := by
     ext n
@@ -52,7 +52,7 @@ theorem exercise_4_5_20 (q : ℝ) (hx : |x| < 1) :
   let f := fun x : ℝ => (1+x)^(-q)*value (Ring.choose q) 0 x
   have d (t : ℝ) (ht : t ∈ Ioo (-1:ℝ) 1) : HasDerivAt f 0 t := by
     have p : 0 < 1+t := by linarith [ht.1]
-    have h := (corollary_6_2_13 (binInside q) (x := t) (a := 0)
+    have h := (differentiates (binInside q) (x := t) (a := 0)
       (by simpa using abs_lt.mpr ht)).1
     have k := (((hasDerivAt_id' t).const_add (1:ℝ)).rpow_const (p := -q) (Or.inl p.ne')).mul h
     convert! k using 1
@@ -65,7 +65,7 @@ theorem exercise_4_5_20 (q : ℝ) (hx : |x| < 1) :
 -- @276:42-277:56 GeneralizedBinomialExpansion
 theorem example_4_5_10 (q : ℝ) (hx : |x| < 1) :
     OrderedSum (Power (Ring.choose q) x) ((1+x)^q) := by
-  have t := (p240_l142 (binInside q) (x := x) (a := 0) (by simpa using hx)).2
+  have t := (evaluates (binInside q) (x := x) (a := 0) (by simpa using hx)).2
   rw [sub_zero] at t
   have p : 0 < 1+x := by linarith [(abs_lt.mp hx).1]
   have e := exercise_4_5_20 q hx
@@ -78,15 +78,15 @@ theorem example_4_5_12 (p q : ℝ) :
     Convolution (Ring.choose p) (Ring.choose q) = Ring.choose (p+q) := by
   let c := Convolution (Ring.choose p) (Ring.choose q)
   have d : inside c 1 := fun x hx => by
-    unfold c; rw [powerProduct]; exact exercise_2_6_2 (binInside p _ hx) (binInside q _ hx)
+    unfold c; rw [powerProduct]; exact convolutionAbsolute (binInside p _ hx) (binInside q _ hx)
   apply corollary_4_5_7 (a := 0) d (binInside _) one_pos
   filter_upwards [Ioo_mem_nhds (by norm_num : (-1:ℝ) < 0) one_pos] with t ht
   have hx : |t| < 1 := abs_lt.mpr ht
   have h : |t-0| < 1 := by simpa using hx
-  have u := theorem_2_6_5 (example_4_5_10 p hx) (example_4_5_10 q hx) (.inl (binInside p t hx))
+  have u := mertens (example_4_5_10 p hx) (example_4_5_10 q hx) (.inl (binInside p t hx))
   rw [← powerProduct,← rpow_add (show 0 < 1+t by linarith [ht.1])] at u
-  have i := (p240_l142 d h).2
-  have j := (p240_l142 (binInside (p+q)) h).2
+  have i := (evaluates d h).2
+  have j := (evaluates (binInside (p+q)) h).2
   rw [sub_zero] at i j
   exact (theorem_4_3_2 i u).trans (theorem_4_3_2 (example_4_5_10 _ hx) j)
 
@@ -109,7 +109,7 @@ theorem example_4_5_17 (h : 0 ≤ q) :
     absolute (Power (Ring.choose q) 1) ∧ absolute (Power (Ring.choose q) (-1)) ∧
       OrderedSum (Ring.choose q) ((2:ℝ)^q) := by
   have t : absolute (Power (Ring.choose q) 1) :=
-    absoluteBridge.mpr ((BinomialSums.absoluteOne h).of_abs.congr fun n => by simp [p106_l65])
+    absoluteBridge.mpr ((BinomialSums.absoluteOne h).of_abs.congr fun n => by simp [Power])
   exact ⟨t,(exercise_4_5_1 _ _).mpr t,binAtOne (by linarith)⟩
 -- @285:80-89 BinomialZeroExponentException
 theorem p285_l81_counterexample : OrderedSum (Power (Ring.choose (0:ℝ)) (-1)) 1 ∧

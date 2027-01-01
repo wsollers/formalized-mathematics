@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Algebra
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
 open Lebl.BasicAnalysis1.Chapter05 Set Filter
-open Lebl.BasicAnalysis1.Chapter04 (InteriorD DerivativesOn segmentIncrement)
+open Chapter02.RealFunctions (InteriorD DerivativesOn segmentIncrement)
 open scoped Topology
 variable {a b c d x y M : ℝ} {f g F G : ℝ → ℝ}
 

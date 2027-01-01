@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Exp
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {x y : ℕ → ℝ} {a b r : ℝ}
 
@@ -19,13 +19,13 @@ lemma harmonicFails : ¬seriesConv (fun n => 1/(n:ℝ)) :=
   mt (nonnegBridge (fun _ => by positivity)).mp Real.not_summable_one_div_natCast
 lemma angleZero : Lim (fun n => π/(n:ℝ)) 0 := tendsto_const_div_atTop_nhds_zero_nat _
 lemma noSumOfNonzero (t : Lim x a) (h : a ≠ 0) : ¬seriesConv x :=
-  fun k => h (tendsto_nhds_unique t (proposition_2_5_9 k))
+  fun k => h (tendsto_nhds_unique t (termsVanish k))
 
 -- @229:52-58 SineSeriesWithPositivePower
 abbrev example_4_3_22 := @FunctionSums.sinePowers
 -- @239:37-43 QuotientOfRadicals
 theorem exercise_4_3_8_a : seriesConv (fun n => √((n:ℝ)^2-1)/√(n^5+1)) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply majorize (Real.summable_one_div_nat_rpow.mpr (by norm_num : (1:ℝ) < 3/2))
   filter_upwards [eventually_ge_atTop 1] with n hn
   have p : 1 ≤ (n:ℝ) := by exact_mod_cast hn
@@ -38,7 +38,7 @@ theorem exercise_4_3_8_a : seriesConv (fun n => √((n:ℝ)^2-1)/√(n^5+1)) := 
   nlinarith [sqrt_nonneg ((n:ℝ)^5+1)]
 -- @239:44-48 HalfSineDenominator
 theorem exercise_4_3_8_b : seriesConv (fun n => 1/((n:ℝ)^2*(1+1/2*sin (n*π/4)))) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply squareMajor 2
   filter_upwards [eventually_gt_atTop 0] with n hn
   have p := neg_one_le_sin (n*π/4)
@@ -67,13 +67,13 @@ theorem exercise_4_3_8_d : ¬seriesConv (fun n => cos (π/(n:ℝ)^2)) :=
     simpa [Function.comp_def] using ((continuous_cos.tendsto 0).comp (angleZero.comp (tendsto_pow_atTop (by decide : 2 ≠ 0))))) one_ne_zero
 -- @239:56-59 SineOfInverseSquares
 theorem exercise_4_3_8_e : seriesConv (fun n => sin (π/(n:ℝ)^2)) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply squareMajor π
   filter_upwards with n
   exact (abs_sin_le_abs (x := π/(n:ℝ)^2)).trans_eq (abs_of_nonneg (by positivity))
 -- @239:60-63 TangentWithHarmonicWeight
 theorem exercise_4_3_8_f : seriesConv (fun n => 1/(n:ℝ)*tan (π/n)) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply squareMajor (2*π)
   have t : Lim (fun n => cos (π/(n:ℝ))) 1 := by simpa [Function.comp_def] using (continuous_cos.tendsto 0).comp angleZero
   filter_upwards [eventually_gt_atTop 0,t.eventually (lt_mem_nhds (by norm_num : (1:ℝ)/2 < 1))]
@@ -96,16 +96,16 @@ theorem exercise_4_3_8_g : ¬seriesConv (fun n => 1/(n:ℝ)*(cos (π/n)/sin (π/
   simp [div_eq_mul_inv,mul_assoc,mul_comm,mul_left_comm]
 -- @239:68-70 LogarithmicNumerator
 theorem exercise_4_3_8_h : seriesConv (fun n => log n/(n:ℝ)^2) := by
-  rw [proposition_2_5_6 2]
+  rw [tailConv 2]
   have h := (Ordered.logPowers 2 (-1)).mpr
     (.inl (by norm_num))
-  unfold Tail definition_2_1_14
+  unfold Tail
   simpa [Ordered.next,
     rpow_neg_one,div_eq_mul_inv,mul_comm] using! h
 
 -- @240:61-65 OscillationInBothQuadraticTerms
 theorem exercise_4_3_15_a (θ : ℝ) : seriesConv (fun n => (2+sin (n*θ))/((n:ℝ)^2+sin (n*θ))) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply squareMajor 6
   filter_upwards [eventually_ge_atTop 2] with n hn
   have p : 2 ≤ (n:ℝ) := by exact_mod_cast hn
@@ -129,13 +129,13 @@ theorem exercise_4_3_15_b (p : 0 < r) :
 theorem exercise_4_3_15_c (p : 0 < r) :
     ¬seriesConv (fun n => exp (-(n:ℝ)*r)*cosh (n*r)) := by
   intro k
-  have u : (1:ℝ)/2 ≤ 0 := ge_of_tendsto (proposition_2_5_9 k) (Eventually.of_forall fun n => by
+  have u : (1:ℝ)/2 ≤ 0 := ge_of_tendsto (termsVanish k) (Eventually.of_forall fun n => by
     rw [cosh_eq,neg_mul,← mul_div_assoc,mul_add,← exp_add,neg_add_cancel,exp_zero]
     linarith [mul_pos (exp_pos (-(n*r))) (exp_pos (-(n*r)))])
   norm_num at u
 lemma logShift (p : ℝ) : seriesConv (fun n => ((n:ℝ)+log n)/(n^2*log n^p)) ↔ 1 < p := by
   let m := Ordered.next
-  rw [proposition_2_5_6 2,← example_4_3_7_log]
+  rw [tailConv 2,← example_4_3_7_log]
   have d (n) : 1 < m n := by
     unfold m Ordered.next
     exact_mod_cast (by omega : 1 < n+2)
@@ -158,8 +158,8 @@ theorem exercise_4_3_15_e : ¬seriesConv (fun n => ((n:ℝ)+log n)/(n^2*log n)) 
   simpa using mt (logShift 1).mp (lt_irrefl _)
 -- @240:79-81 BoundedExponentialNumerator
 theorem exercise_4_3_15_f : seriesConv (fun n => (1+1/(n:ℝ))^n/2^n) := by
-  obtain ⟨B,h⟩ := proposition_2_1_7 ⟨_,example_4_1_7⟩
-  apply proposition_2_5_15
+  obtain ⟨B,h⟩ := convBounded ⟨_,example_4_1_7⟩
+  apply absoluteConv
   apply majorize (summable_geometric_two.mul_left B)
   filter_upwards with n
   rw [abs_div,abs_of_pos (by positivity : (0:ℝ) < 2^n),div_pow,one_pow,← mul_div_assoc,mul_one]
@@ -167,7 +167,7 @@ theorem exercise_4_3_15_f : seriesConv (fun n => (1+1/(n:ℝ))^n/2^n) := by
 
 -- @241:10-14 ThreePowerDenominator
 theorem exercise_4_3_17_a : seriesConv (fun n => (2+sin (n*π/4)^2)/3^n) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply majorize ((summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 1/3)
     (by norm_num)).mul_left 3)
   filter_upwards with n
@@ -182,7 +182,7 @@ theorem exercise_4_3_17_b : seriesConv (fun n => (n:ℝ)*(n+1)/4^n) := by
   exact ((t 2).add (t 1)).congr fun n => by simp [div_pow]; ring
 -- @241:18-20 BoundedNumeratorOverConsecutiveIndices
 theorem exercise_4_3_17_c : seriesConv (fun n => (3-sin (n*π/2))/((n:ℝ)*(n+1))) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply squareMajor 4
   filter_upwards [eventually_gt_atTop 0] with n hn
   have p : 0 < (n:ℝ) := by positivity
@@ -203,7 +203,7 @@ theorem exercise_4_3_17_d : ¬seriesConv (fun n => ((n:ℝ)+(-1)^n)/(n*(n+1))) :
 -- @241:24-28 FactorialOverGeometric
 theorem exercise_4_3_18_a (p : 0 < r) : ¬seriesConv (fun n => (n.factorial:ℝ)/r^n) := by
   intro h
-  have t := (proposition_2_5_9 h).mul (FloorSemiring.tendsto_pow_div_factorial_atTop r)
+  have t := (termsVanish h).mul (FloorSemiring.tendsto_pow_div_factorial_atTop r)
   have e : Lim (fun n => (n.factorial:ℝ)/r^n*(r^n/n.factorial)) 1 :=
     tendsto_const_nhds.congr' (Eventually.of_forall fun n => by field_simp)
   exact one_ne_zero (show (1:ℝ) = 0 by simpa using tendsto_nhds_unique e t)
@@ -220,7 +220,7 @@ theorem exercise_4_3_18_e (r : ℝ) : seriesConv (fun n => r^(2*n)/(2*n).factori
 -- @241:60-64 GrowthDespiteAlternatingCoefficient
 theorem exercise_4_3_20_a : ¬seriesConv (fun n => (n:ℝ)^n*(2+(-1)^n)/2^n) := by
   intro h
-  have k : (1:ℝ) ≤ 0 := ge_of_tendsto (proposition_2_5_9 h) (by
+  have k : (1:ℝ) ≤ 0 := ge_of_tendsto (termsVanish h) (by
     filter_upwards [eventually_ge_atTop 2] with n hn
     rw [le_div_iff₀ (by positivity),one_mul]
     exact (pow_le_pow_left₀ (by norm_num) (by exact_mod_cast hn : (2:ℝ) ≤ n) n).trans
@@ -232,14 +232,14 @@ lemma twoThirds (z : ℝ) : |(1+sin z)/3| ≤ 2/3 := by
   rw [abs_le]; constructor <;> linarith [sin_le_one z,neg_one_le_sin z]
 -- @241:65-68 OscillatingBaseBelowOne
 theorem exercise_4_3_20_b (θ : ℝ) : seriesConv (fun n => ((1+sin (3*n*θ))/3)^n) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply majorize (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 2/3) (by norm_num))
   filter_upwards with n; rw [abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) (twoThirds _) _
 -- @241:69-74 WeightedOscillatingBase
 theorem exercise_4_3_20_c : seriesConv (fun n => ((n:ℝ)+1)*((1+sin (n*π/6))/3)^n) := by
   have t := (summable_pow_mul_geometric_of_norm_lt_one 1 (by norm_num : ‖(2/3:ℝ)‖ < 1)).add
     (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 2/3) (by norm_num))
-  apply proposition_2_5_15
+  apply absoluteConv
   apply majorize t
   filter_upwards with n
   simp only [abs_mul,abs_pow,abs_of_pos (by positivity : (0:ℝ) < n+1),pow_one]
@@ -247,7 +247,7 @@ theorem exercise_4_3_20_c : seriesConv (fun n => ((n:ℝ)+1)*((1+sin (n*π/6))/3
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) (twoThirds _) _) (by positivity)
 -- @241:75-79 SquaredExponentDecay
 theorem exercise_4_3_20_d : seriesConv (fun n => (1-1/(n:ℝ))^(n^2)) := by
-  apply proposition_2_5_15
+  apply absoluteConv
   apply majorize (summable_geometric_of_lt_one (exp_pos (-1)).le (exp_lt_one_iff.mpr (by norm_num)))
   filter_upwards [eventually_ge_atTop 1] with n hn
   have h : 1 ≤ (n:ℝ) := by exact_mod_cast hn
@@ -258,13 +258,13 @@ theorem exercise_4_3_20_d : seriesConv (fun n => (1-1/(n:ℝ))^(n^2)) := by
 -- @242:3-9 AlternatingLogSquareAbsolute
 theorem exercise_4_3_25_a : absolute (fun n => (-1:ℝ)^n*(1/(n*log n^2))) := by
   unfold absolute
-  rw [proposition_2_5_6 2]
+  rw [tailConv 2]
   have h := (example_4_3_7_log 2).mpr (by norm_num)
   have e (n : ℕ) : |1/((n:ℝ)*log n^2)| = 1/((n:ℝ)*log n^2) :=
     abs_of_nonneg (by positivity)
-  simp only [Tail,definition_2_1_14,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
+  simp only [Tail,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
     e]
-  unfold definition_2_1_14
+  unfold Tail
   simpa [Ordered.next] using! h
 -- @242:10-12 GeometricallyDampedSine
 theorem exercise_4_3_25_b (θ : ℝ) : absolute (fun n => sin (n*θ)/2^n) := by

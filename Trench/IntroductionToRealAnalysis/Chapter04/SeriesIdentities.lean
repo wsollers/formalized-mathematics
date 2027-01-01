@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.Choose.Sum
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 
 def logarithmicSlope (n : ℕ) := (-1:ℝ)^n/idx n
@@ -15,7 +15,7 @@ lemma logarithmicRadii :
     have d (n : ℕ) : logarithmicSlope n ≠ 0 :=
       div_ne_zero (pow_ne_zero n (by norm_num)) (idxPos _).ne'
     have t : Lim (ratio logarithmicSlope) 1 := by
-      refine exercise_2_1_5.congr fun n => ?_
+      refine nextRatio.congr fun n => ?_
       simp only [ratio,logarithmicSlope,abs_div,abs_pow,abs_neg,abs_one,one_pow,
         abs_of_pos (idxPos _),idx,Nat.cast_succ]
       field_simp; exact abs_of_pos (by positivity)
@@ -25,7 +25,7 @@ lemma logarithmicRadii :
   have g := dcInside (innerOfConv t)
   rw [dcIc] at g
   exact h.2.2 x (by rwa [abs_of_pos (one_pos.trans hx)])
-    (proposition_2_5_15 (g _ (by rwa [abs_of_pos (one_pos.trans hx)])))
+    (absoluteConv (g _ (by rwa [abs_of_pos (one_pos.trans hx)])))
 
 -- @287:93-99 IntegratedLogarithmicSlopeAndUnitRadius
 theorem exercise_4_5_16 {x : ℝ} (p : |x-1| < 1) :
@@ -41,10 +41,17 @@ theorem exercise_4_5_16 {x : ℝ} (p : |x-1| < 1) :
     rw [eq_div_iff (sub_ne_zero.mpr e),mul_comm]
     have v := p285_l14 ht
     rw [show 1+(t-1) = t by ring] at v
-    apply theorem_4_3_2 (scaleOrdered (t-1) (p240_l142 h ht).2)
+    apply theorem_4_3_2 (scaleOrdered (t-1) (evaluates h ht).2)
     convert v using 1
-    ext n; rw [Power,p106_l65,logarithmicSlope,pow_succ]; ring
-  convert (corollary_6_2_12 h p).2.2 using 1
+    ext n; rw [Power,logarithmicSlope,pow_succ]; ring
+  have q : (1:ℝ) ∈ Ioo (1-1) (1+1) ∧ x ∈ Ioo (1-1:ℝ) (1+1) := by
+    have := abs_lt.mp p; constructor <;> constructor <;> linarith
+  have w := p254_l03 ordConnected_Ioo (fun y hy => ((primitiveValue h (a := 1) (x := y)
+    (abs_lt.mpr ⟨by linarith [hy.1],by linarith [hy.2]⟩)).2.1).hasDerivWithinAt)
+    (coreUniform h 1).2 q.1 q.2
+  rw [centerValue,show ic logarithmicSlope 0 = 0 from rfl,zero_add] at w
+  rw [← w]
+  convert (primitiveValue h p).2.2 using 1
   ext n; unfold logarithmicSlope; field_simp <;> ring
 
 def jetsAtZero (f : ℝ → ℝ) (n : ℕ) := iteratedDeriv n f 0/(n.factorial:ℝ)
@@ -63,19 +70,19 @@ theorem exercise_4_5_22 (x : ℝ) :
   let a := fun n : ℕ => 1/(n.factorial:ℝ)
   let b := fun n : ℕ => (-1:ℝ)^n/n.factorial
   have z (t : ℝ) : Power a t = fun n => t^n/n.factorial := by
-    ext n; unfold Power p106_l65 a; ring
+    ext n; unfold Power a; ring
   have w (t : ℝ) : Power b t = fun n => (-t)^n/n.factorial := by
-    ext n; rw [Power,p106_l65,neg_pow]; unfold b; ring
-  have h : inside a (|x|+1) := fun t _ => by rw [z]; exact (example_2_6_7 t).1
-  have k : inside b (|x|+1) := fun t _ => by rw [w]; exact (example_2_6_7 (-t)).1
+    ext n; rw [Power,neg_pow]; unfold b; ring
+  have h : inside a (|x|+1) := fun t _ => by rw [z]; exact (exponentialSum t).1
+  have k : inside b (|x|+1) := fun t _ => by rw [w]; exact (exponentialSum (-t)).1
   have p : |x-0| < |x|+1 := by simp
-  have u := (p240_l142 h p).2
-  have v := (p240_l142 k p).2
+  have u := (evaluates h p).2
+  have v := (evaluates k p).2
   rw [sub_zero,z] at u
   rw [sub_zero,w] at v
   have r (s : ℝ) := theorem_4_5_10 h k p (1/2) s
-  simp only [sub_zero,theorem_4_3_2 u (example_2_6_7 x).2,
-    theorem_4_3_2 v (example_2_6_7 (-x)).2] at r
+  simp only [sub_zero,theorem_4_3_2 u (exponentialSum x).2,
+    theorem_4_3_2 v (exponentialSum (-x)).2] at r
   refine ⟨d,?_,?_⟩
   · convert r (1/2) using 1
     · congr 1; ext n; rw [(d _).1]; unfold a b; ring
@@ -125,7 +132,7 @@ lemma doubleProduct (x : ℝ) (n : ℕ) :
       show x^(2*n+1) = x^(2*i+1)*x^(2*(n-i)) by rw [← pow_add]; congr 1; omega]
     field_simp
     rw [← q]; ring
-  rw [Convolution,p104_l38,Finset.sum_congr rfl v,← Finset.sum_mul,e]
+  rw [Convolution,Finset.sum_congr rfl v,← Finset.sum_mul,e]
   unfold trigTerm
   rw [mul_pow,pow_succ (2:ℝ)]; ring
 

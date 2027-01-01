@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {x : ℕ → ℝ} {a b r : ℝ}
 
@@ -59,7 +59,7 @@ theorem p223_l09 (p : 0 < a) (q : 0 < b) :
 
 -- @222:36-42 DecreasingHarmonicTermsStillDiverge
 theorem p222_l36 : (∀ i, reciprocal (i+1)/reciprocal i < 1) ∧ ¬seriesConv reciprocal := by
-  refine ⟨fun i => ?_,example_2_5_11.2⟩
+  refine ⟨fun i => ?_,harmonicDiverges.2⟩
   rw [div_lt_one (one_div_pos.mpr (idxPos _))]
   apply one_div_lt_one_div_of_lt (idxPos _)
   simp [idx]
@@ -77,7 +77,7 @@ theorem p222_l42 (p : ∀ᶠ n in atTop, 0 < x n) (d : 0 < a)
       by_contra! h'
       nlinarith [mul_nonneg (Nat.cast_nonneg (α := ℝ) i) (sub_nonneg.mpr h'.le),mul_pos d z]
     nlinarith
-  rw [proposition_2_5_6 N]
+  rw [tailConv N]
   apply (theorem_4_3_8 (x := Tail x N) fun i => (q _ (by omega : N ≤ i+N)).1.le).1.mpr
   refine ⟨N*x N/a,?_⟩
   rintro _ ⟨n,rfl⟩
@@ -85,7 +85,7 @@ theorem p222_l42 (p : ∀ᶠ n in atTop, 0 < x n) (d : 0 < a)
     induction n with
     | zero => simp [prefixSum]
     | succ n ih =>
-      simp only [prefixSum,Finset.sum_range_succ,Tail,definition_2_1_14,
+      simp only [prefixSum,Finset.sum_range_succ,Tail,
         show n.succ+N = n+N+1 by omega,Nat.cast_add,Nat.cast_one] at ih ⊢
       have w := k (n+N) (by omega)
       push_cast at w
@@ -151,7 +151,7 @@ theorem p222_l75 :
     (Eventually.of_forall fun n => ⟨(q n).le,mul_le_mul_of_nonneg_right (b n).2 (by positivity)⟩)
     ⟨_,scaleOrdered 2 t⟩
   have k : ¬seriesConv v := fun h => not_le_of_gt one_pos
-    (ge_of_tendsto (proposition_2_5_9 h) (Eventually.of_forall fun n => (b n).1))
+    (ge_of_tendsto (termsVanish h) (Eventually.of_forall fun n => (b n).1))
   refine ⟨u,v,fun n => ⟨q n,p n⟩,s,k,le_of_not_gt ?_,le_of_not_gt ?_,
     le_of_not_gt ?_,le_of_not_gt ?_⟩
   · intro h

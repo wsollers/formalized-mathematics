@@ -3,7 +3,7 @@ import Lebl.BasicAnalysis1.Chapter05.PowerTest
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {p q r : ℝ}
 
@@ -17,13 +17,13 @@ lemma integralPowerCriterion (p : ℝ) : seriesConv (fun n => 1/(n:ℝ)^p) ↔ 1
         exact one_div_le_one_div_of_le (rpow_pos_of_pos z _) (rpow_le_rpow z.le e (by linarith))
       have s := (theorem_4_3_10 (f := kernel p) 1 (by simpa using d)
         (fun x hx => by unfold kernel; positivity)).1.mpr ⟨_,by simpa using upperPower t⟩
-      rw [proposition_2_5_6 1]
+      rw [tailConv 1]
       obtain ⟨v,hv⟩ := s
       refine ⟨v,?_⟩
-      unfold OrderedSum definition_2_5_1 Lim
+      unfold OrderedSum Lim
       unfold SampleSum at hv
       convert! hv using 1
-      funext n; simp [prefixSum,Tail,definition_2_1_14,samples,kernel,add_comm]
+      funext n; simp [prefixSum,Tail,samples,kernel,add_comm]
   refine ⟨fun s => lt_of_not_ge fun t => harmonicFails (eventualCompare ?_ s),h⟩
   filter_upwards [eventually_ge_atTop 1] with n hn
   have e : 1 ≤ (n:ℝ) := by exact_mod_cast hn
@@ -170,12 +170,12 @@ theorem exercise_4_3_27_a : Conditional (fun n => pairedSigns n/√(n:ℝ)) := b
   have h := corollary_4_3_21 (a := fun n => pairedSigns (n+1)) m t
     (M := 1) (fun n => by rw [k]; unfold s; split_ifs <;> norm_num <;> omega)
   constructor
-  · rw [proposition_2_5_6 1]
+  · rw [tailConv 1]
     obtain ⟨v,hv⟩ := h
     refine ⟨v,?_⟩
-    unfold OrderedSum definition_2_5_1 Lim
+    unfold OrderedSum Lim
     convert! hv using 1
-    funext n; simp [prefixSum,Tail,definition_2_1_14,idx,div_eq_mul_inv]
+    funext n; simp [prefixSum,Tail,idx,div_eq_mul_inv]
   intro z
   apply harmonicFails
   apply eventualCompare _ z

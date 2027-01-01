@@ -187,7 +187,7 @@ theorem answer_5_3_8_counterexample :
     ∃ (g : E 2 → ℝ) (h : ℝ → ℝ), (∀ y, ¬DifferentiableAt ℝ h y) ∧
       (∀ x, HasPartial g 0 x 0 ∧ HasPartial (slice g 0) 0 x 1) ∧
       ∀ x, HasPartial (fun y => g y+h (y 1)) 0 x 1 := by
-  obtain ⟨h,_,a⟩ := Lebl.BasicAnalysis1.Chapter04.p157_l11
+  obtain ⟨h,_,a⟩ := nowhereDifferentiable
   let g := fun x : E 2 => -h (x 1)
   have d (x) : HasPartial g 0 x 0 := by
     change HasDerivAt (fun t : ℝ => g (x+t • axis 0)) 0 0

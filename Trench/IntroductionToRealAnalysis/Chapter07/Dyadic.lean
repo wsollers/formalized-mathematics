@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.DenseLevels
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
 open Set MeasureTheory Lebl.BasicAnalysis2.Chapter10
-open Lebl.BasicAnalysis1.Chapter03 (rationals)
+open Chapter02.RealFunctions (rationals)
 open Lebl.BasicAnalysis1.Chapter05 (Has proposition_5_2_10)
 open scoped Classical
 

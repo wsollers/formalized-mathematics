@@ -3,7 +3,7 @@ import Mathlib.Algebra.Polynomial.Degree.Operations
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology Polynomial
 
 def representsUnit (u : ℕ → ℝ) (f : ℝ → ℝ) :=
@@ -24,7 +24,7 @@ lemma inner (h : representsUnit u f) : inside u 1 := by
 lemma eq (h : representsUnit u f) {x : ℝ} (p : |x| < 1) :
     value u 0 =ᶠ[𝓝 x] f := by
   filter_upwards [isOpen_Ioo.mem_nhds (abs_lt.mp p)] with y hy
-  have t := (p240_l142 h.inner (show |y-0| < 1 by simpa using abs_lt.mpr hy)).2
+  have t := (evaluates h.inner (show |y-0| < 1 by simpa using abs_lt.mpr hy)).2
   rw [sub_zero] at t
   exact theorem_4_3_2 t (h y (abs_lt.mpr hy))
 
@@ -39,10 +39,10 @@ lemma shift (h : representsUnit u f) :
     representsUnit (stepCoeff u) (fun x => x*f x) := by
   intro x hx
   have e : Tail (Power (stepCoeff u) x) 1 = fun n => x*Power u x n := by
-    ext n; simp [Tail,definition_2_1_14,Power,p106_l65,stepCoeff,pow_succ]; ring
+    ext n; simp [Tail,Power,stepCoeff,pow_succ]; ring
   have s := scaleOrdered x (h x hx)
   rw [← e] at s
-  simpa [prefixSum,Power,p106_l65,stepCoeff] using (p089_l24 1).mp s
+  simpa [prefixSum,Power,stepCoeff] using (tailOrdered 1).mp s
 
 lemma diff (h : representsUnit u f) : representsUnit (dc u) (deriv f) := by
   intro x hx

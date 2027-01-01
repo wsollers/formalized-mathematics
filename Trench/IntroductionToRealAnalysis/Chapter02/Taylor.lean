@@ -1,6 +1,6 @@
 import Trench.IntroductionToRealAnalysis.Chapter02.Indeterminate
 import Trench.IntroductionToRealAnalysis.Chapter02.DerivativeExercises
-import Lebl.BasicAnalysis1.Chapter04.Peano
+import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 
 /-! §2.5. Only lower derivatives need to exist in a neighborhood. -/
@@ -62,12 +62,19 @@ theorem p108_l27 (f : ℝ → ℝ) (n : ℕ) (a : ℝ) :
     p108_l19 f n a = p107_l35 (jet f a) n a ∧
     (∀ k ≤ n, iteratedDeriv k (p108_l19 f n a) a = iteratedDeriv k f a) ∧
     ∃ p : Polynomial ℝ, p.natDegree ≤ n ∧ ∀ x, p.eval x = p108_l19 f n a x := by
-  refine ⟨funext fun x => ?_,fun k hk => ?_,
-    Lebl.BasicAnalysis1.Chapter04.p171_l28 f n univ a⟩
-  · simp only [p108_l19,Lebl.BasicAnalysis1.Chapter04.definition_4_3_1,
-      iteratedDerivWithin_univ,p107_l35,jet]
-  · simpa only [iteratedDerivWithin_univ] using
-      Lebl.BasicAnalysis1.Chapter04.p172_l31 f univ a hk
+  have e : p108_l19 f n a = p107_l35 (jet f a) n a := funext (RealFunctions.taylorSum f n a)
+  have p := p107_l41 (jet f a) n a
+  refine ⟨e,fun k hk => ?_,_,Polynomial.natDegree_le_iff_degree_le.mpr p.2.1,
+    fun x => (p.1 x).trans (congrFun e x).symm⟩
+  rw [e]; change iteratedDeriv k (fun x => ∑ j ∈ Finset.range (n+1), jet f a j*(x-a)^j) a = _
+  rw [iteratedDeriv_fun_sum fun _ _ => by fun_prop,
+    Finset.sum_eq_single_of_mem k (Finset.mem_range.mpr (by omega)) fun j _ h => ?_]
+  all_goals
+    rw [iteratedDeriv_const_mul_field,iteratedDeriv_comp_sub_const k (fun x : ℝ => x^_) a]
+    dsimp only
+    rw [sub_self,iteratedDeriv_fun_pow_zero]
+  · rw [if_pos rfl,jet,div_mul_cancel₀ _ (by positivity)]
+  · rw [if_neg h.symm,Nat.cast_zero,mul_zero]
 
 theorem pointFirst (h : p082_l40 (n+1) f a) : DifferentiableAt ℝ f a := by
   induction n with
@@ -159,8 +166,8 @@ theorem exercise_2_5_2 (h : p082_l40 (n+1) f a) :
     HasDerivAt (p110_l03 f n a) (jet f a (n+1)) a := by
   rw [hasDerivAt_iff_tendsto_slope]
   refine (firstCoefficient h).congr' (Eventually.of_forall fun x => ?_)
-  simp only [slope_def_field,p110_l03,p108_l19,taylorWithinEval_self,sub_self,zero_div,
-    sub_zero,pow_succ,div_eq_mul_inv,mul_inv_rev]
+  simp only [slope_def_field,p110_l03,p108_l19,taylorWithinEval_self,sub_self,
+    pow_succ,div_eq_mul_inv,mul_inv_rev]
   ring
 
 -- @116:45-52 ReadOffAffineApproximation

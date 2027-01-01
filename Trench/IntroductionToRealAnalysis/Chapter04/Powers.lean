@@ -2,14 +2,14 @@ import Trench.IntroductionToRealAnalysis.Chapter04.FunctionSeries
 import Trench.IntroductionToRealAnalysis.Chapter02.EndpointTaylor
 import Trench.IntroductionToRealAnalysis.Chapter02.SeriesModels
 import Trench.IntroductionToRealAnalysis.Chapter02.Convolution
-import Lebl.BasicAnalysis1.Chapter06.Series
 import Trench.IntroductionToRealAnalysis.Chapter04.PowerSums
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
+open Lebl.BasicAnalysis1.Chapter06 (p240_l03)
 open scoped Topology ENNReal
 variable {u v : ℕ → ℝ} {a x y r R : ℝ}
 
@@ -23,24 +23,24 @@ theorem p267_l34 (p : 0 ≤ r) (h : absolute (Power u r)) (a : ℝ) :
   apply byMajorant (absoluteBridge.mp h).abs
   intro n x hx
   have e : |x-a| ≤ r := abs_le.mpr ⟨by linarith [hx.1],by linarith [hx.2]⟩
-  simp only [definition_4_5_1,Power,p106_l65,abs_mul,abs_pow,abs_of_nonneg p]
+  simp only [definition_4_5_1,Power,abs_mul,abs_pow,abs_of_nonneg p]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) e _) (abs_nonneg _)
 -- @267:22-23 PowerSeriesOnlyAtCenter
 theorem theorem_4_5_2_a (h : rootRate u = ⊤) : seriesConv (Power u x) ↔ x = 0 :=
-  ⟨fun s => by_contra fun p => ((proposition_2_6_11 u).1 h).2.2 x (abs_pos.mpr p) s,
-    fun e => e.symm ▸ ⟨_,(p106_l73 u).2⟩⟩
+  ⟨fun s => by_contra fun p => ((rootRadii u).1 h).2.2 x (abs_pos.mpr p) s,
+    fun e => e.symm ▸ ⟨_,(atCenter u).2⟩⟩
 
 lemma uniformPowers (h : inside u R) (hr : 0 ≤ r) (e : r < R) (a : ℝ) :
     strongAbs (definition_4_5_1 u a) (Icc (a-r) (a+r)) := by
-  obtain ⟨s,t⟩ := p241_l03 (a := a) h hr e
+  obtain ⟨s,t⟩ := coreBound (a := a) h hr e
   exact byMajorant s (fun n x hx => by simpa [Real.norm_eq_abs] using! t n x hx)
 -- @267:24-25 EntireSeriesOnBoundedSets
 theorem theorem_4_5_2_b (h : rootRate u = 0) :
     entire (Power u) ∧ ∀ a : ℝ, ∀ S : Set ℝ, (∃ r : ℝ, ∀ x ∈ S, |x-a| ≤ r) →
       strongAbs (definition_4_5_1 u a) S := by
-  have t := (proposition_2_6_11 u).2.1 h
+  have t := (rootRadii u).2.1 h
   refine ⟨t,fun a S ⟨r,hr⟩ => ?_⟩
-  obtain ⟨s,k⟩ := p241_l03 (a := a) (u := u) (fun z _ => t z) (abs_nonneg r) (lt_add_one |r|)
+  obtain ⟨s,k⟩ := coreBound (a := a) (u := u) (fun z _ => t z) (abs_nonneg r) (lt_add_one |r|)
   apply byMajorant s
   intro n x hx
   have e := abs_le.mp ((hr x hx).trans (le_abs_self r))
@@ -49,7 +49,7 @@ theorem theorem_4_5_2_b (h : rootRate u = 0) :
 theorem theorem_4_5_2_c (p : 0 < R) (e : rootRate u = R) :
     Radius (Power u) (1/R) ∧ ∀ a : ℝ, ∀ S : Set ℝ, IsClosed S →
       S ⊆ Ioo (a-1/R) (a+1/R) → strongAbs (definition_4_5_1 u a) S := by
-  have h := (proposition_2_6_11 u).2.2 R p e
+  have h := (rootRadii u).2.2 R p e
   refine ⟨h,fun a S hc hs => ?_⟩
   rcases S.eq_empty_or_nonempty with z|ne
   · subst S; exact byMajorant (M := fun _ => 0) summable_zero (by simp)
@@ -65,36 +65,36 @@ theorem theorem_4_5_2_c (p : 0 < R) (e : rootRate u = R) :
 -- @267:29-32 AllBoundaryPairings
 abbrev p267_l29 := PowerSums.endpoints
 -- @267:33-34 ConstantTermAtCenter
-abbrev p267_l33 := p106_l73
+abbrev p267_l33 := atCenter
 -- @268:17-23 RadiusFromOrderedDomain
 abbrev p268_l17 := PowerSums.domainRadius
 -- @268:46-64 LogarithmicBoundaryAsymmetry
-abbrev example_4_5_2 := example_2_6_8
+abbrev example_4_5_2 := logEndpoints
 -- @269:5-64 ExtendedCoefficientRatioRadius
-abbrev theorem_4_5_3 := @exercise_2_6_9
+abbrev theorem_4_5_3 := @ratioRadii
 -- @270:3-19 EntireFactorialDenominator
 theorem example_4_5_3 : entire (Power expCoeff) ∧
     ∀ r : ℝ, 0 ≤ r → strongAbs (fun k x => x^k/k.factorial) (Icc (-r) r) := by
   refine ⟨fun x => ?_,fun r hr => ?_⟩
-  · unfold Power p106_l65
-    simpa [expCoeff,div_eq_mul_inv,mul_comm] using (example_2_6_7 x).1
+  · unfold Power
+    simpa [expCoeff,div_eq_mul_inv,mul_comm] using (exponentialSum x).1
   · apply byMajorant (summable_pow_div_factorial r)
     intro k x hx
     rw [abs_div,abs_pow,abs_of_nonneg (Nat.cast_nonneg (α := ℝ) k.factorial)]
     exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr hx) k)
       (Nat.cast_nonneg _)
 -- @270:20-34 FactorialNumeratorRadiusZero
-abbrev example_4_5_4 := exercise_2_6_5_c
+abbrev example_4_5_4 := factorialRadius
 -- @270:70-271:46 TermwisePowerDerivative
-abbrev theorem_4_5_4 := @corollary_6_2_13
+abbrev theorem_4_5_4 := @differentiates
 -- @271:9-46 DifferentiationPreservesRadius
-abbrev p271_l09 := p242_l30
+abbrev p271_l09 := derivativeRadius
 -- @271:48-272:34 AllPowerDerivatives
-abbrev theorem_4_5_5 := @p241_l69
+abbrev theorem_4_5_5 := @iteratedValue
 -- @271:48-272:34 UniformHigherDerivativeSeries
-abbrev p271_l48 := @p240_l144
+abbrev p271_l48 := @derivativePolynomials
 -- @272:35-67 DifferentiatedGeometric
-abbrev example_4_5_6 := @example_6_2_15
+abbrev example_4_5_6 := @weightedGeometric
 
 lemma derivativeCoefficient (u : ℕ → ℝ) (k n : ℕ) :
     (dc^[k] u) n * n.factorial = ((n+k).factorial:ℝ)*u (n+k) := by
@@ -111,7 +111,7 @@ theorem p272_l03 (u : ℕ → ℝ) (k n : ℕ) :
 -- @273:29-42 RecoverCoefficientsAtCenter
 theorem corollary_4_5_6 (h : inside u R) (p : 0 < R) (a : ℝ) (n : ℕ) :
     iteratedDeriv n (value u a) a = (n.factorial:ℝ)*u n := by
-  rw [(p241_l69 h a n).1 (show a ∈ Ioo (a-R) (a+R) by constructor <;> linarith),
+  rw [(iteratedValue h a n).1 (show a ∈ Ioo (a-R) (a+R) by constructor <;> linarith),
     centerValue,p272_l03]
   simp
 -- @273:43-274:6 CoefficientsUniqueNearCenter
@@ -126,26 +126,18 @@ theorem corollary_4_5_7 (h : inside u R) (k : inside v R) (p : 0 < R)
 theorem theorem_4_5_8 (h : inside u R) (hx : |x-a| < R) (hy : |y-a| < R) :
     OrderedSum (fun n => u n/idx n*((y-a)^(n+1)-(x-a)^(n+1)))
       (Lebl.BasicAnalysis1.Chapter05.area (value u a) x y) := by
-  have t := (theorem_4_3_3 (corollary_6_2_12 h hy).2.2 (corollary_6_2_12 h hx).2.2 1).2.2
+  have t := (theorem_4_3_3 (primitiveValue h hy).2.2 (primitiveValue h hx).2.2 1).2.2
   let I := Ioo (a-R) (a+R)
   have mem (z : ℝ) : |z-a| < R ↔ z ∈ I := by
     rw [abs_lt]; unfold I; simp only [mem_Ioo]; constructor <;> rintro ⟨l,r⟩ <;>
       constructor <;> linarith
-  have p : a ∈ I := (mem a).mp (by simpa using (abs_nonneg _).trans_lt hx)
-  have d : Lebl.BasicAnalysis1.Chapter04.DerivativesOn (value (ic u) a) (value u a) I := by
+  have d : Chapter02.RealFunctions.DerivativesOn (value (ic u) a) (value u a) I := by
     intro z hz
-    have q := (corollary_6_2_13 (icInside h) ((mem z).mpr hz)).1
+    have q := (differentiates (icInside h) ((mem z).mpr hz)).1
     rw [dcIc] at q
     exact q.hasDerivWithinAt
-  have eq := fun {c z} (hc : c ∈ I) (hz : z ∈ I) =>
-    p240_l03 ordConnected_Ioo d (proposition_6_2_11 h a).2 hc hz
-  have l := (mem x).mp hx
-  have m := (mem y).mp hy
-  have j : Lebl.BasicAnalysis1.Chapter05.area (value u a) x y =
-      Lebl.BasicAnalysis1.Chapter05.area (value u a) a y -
-        Lebl.BasicAnalysis1.Chapter05.area (value u a) a x := by
-    linarith [eq p l,eq p m,eq l m]
-  rw [j]
+  rw [show Lebl.BasicAnalysis1.Chapter05.area (value u a) x y = value (ic u) a y-value (ic u) a x by
+    linarith [p240_l03 ordConnected_Ioo d (coreUniform h a).2 ((mem x).mp hx) ((mem y).mp hy)]]
   simpa [Pi.sub_def,mul_sub] using t
 -- @274:28-274:47 FormalTaylorCoefficients
 abbrev p274_l28 := Chapter02.jet
@@ -181,7 +173,7 @@ theorem p275_l11 {f : ℝ → ℝ} {c : ℕ → ℝ}
   have k (n : ℕ) : Chapter02.p108_l19 f n a x = s (n+1) := by
     rw [(Chapter02.p108_l27 f n a).1]; rfl
   simp_rw [← e,k]
-  rw [p087_l38]
+  rw [shiftedPrefix]
   constructor
   · intro t
     simpa [s] using t.const_sub (f x)
@@ -258,7 +250,7 @@ theorem p273_l04_counterexample :
   intro t
   let g := fun n : ℕ => (-1:ℝ)^n*(-1:ℝ)^n/(2*n).factorial
   have p (n : ℕ) : 0 ≤ g n := div_nonneg (mul_self_nonneg _) (by positivity)
-  have h := ((p092_l30 p).2.1 _ t).1 (mem_range_self 2)
+  have h := ((nonnegPrefixes p).2.1 _ t).1 (mem_range_self 2)
   have k : prefixSum g 2 = 3/2 := by
     norm_num [prefixSum,g,Finset.sum_range_succ,Nat.factorial]
   rw [k] at h
@@ -269,30 +261,30 @@ abbrev example_4_5_9 := example_4_4_18
 -- @277:61-83 PowerSeriesLinearity
 theorem theorem_4_5_10 (h : inside u R) (k : inside v R) (e : |x-a| < R) (s t : ℝ) :
     OrderedSum (Power (fun n => s*u n+t*v n) (x-a)) (s*value u a x+t*value v a x) := by
-  unfold Power p106_l65
-  simpa [Power,p106_l65,Pi.add_def,add_mul,mul_assoc] using
-    addOrdered (scaleOrdered s (p240_l142 h e).2) (scaleOrdered t (p240_l142 k e).2)
+  unfold Power
+  simpa [Power,Pi.add_def,add_mul,mul_assoc] using
+    addOrdered (scaleOrdered s (evaluates h e).2) (scaleOrdered t (evaluates k e).2)
 -- @278:3-35 PowerSeriesConvolution
 theorem theorem_4_5_11 (h : inside u R) (k : inside v R) (e : |x-a| < R) :
     absolute (Power (Convolution u v) (x-a)) ∧
     OrderedSum (Power (Convolution u v) (x-a)) (value u a x*value v a x) := by
   rw [powerProduct]
-  exact theorem_4_3_29 (h _ e) (k _ e) (p240_l142 h e).2 (p240_l142 k e).2
+  exact theorem_4_3_29 (h _ e) (k _ e) (evaluates h e).2 (evaluates k e).2
 -- @278:36-62 PartialSumsAsPowerCoefficients
 theorem example_4_5_11 (h : inside u R) (e : |x| < R) (p : |x| < 1) :
     OrderedSum (fun n => prefixSum u (n+1)*x^n) ((∑' n, u n*x^n)/(1-x)) := by
-  have t := theorem_2_6_5 (absoluteBridge.mp (h _ e)).hasSum.tendsto_sum_nat
-    (p109_l17.2 _ p) (.inl (h _ e))
+  have t := mertens (absoluteBridge.mp (h _ e)).hasSum.tendsto_sum_nat
+    (geometricRadius.2 _ p) (.inl (h _ e))
   have k := powerProduct u (fun _ => 1) x
   have eq : (fun n => prefixSum u (n+1)*x^n) = Convolution (Power u x) (fun i => x^i) := by
     convert! k using 1
-    · funext n; simp [Power,p106_l65,Convolution,p104_l38,prefixSum]
-    · congr 1; funext n; simp [Power,p106_l65]
+    · funext n; simp [Power,Convolution,prefixSum]
+    · congr 1; funext n; simp [Power]
   rw [eq,div_eq_mul_inv]; rw [one_div] at t; exact t
 -- @282:3-283:13 ExponentialReciprocal
 theorem example_4_5_15 (x : ℝ) :
     OrderedSum (fun n => (-1:ℝ)^n*x^n/n.factorial) (exp x)⁻¹ := by
-  have h := (example_2_6_7 (-x)).2
+  have h := (exponentialSum (-x)).2
   rw [exp_neg] at h
   convert! h using 1
   funext n; rw [neg_pow x]
@@ -301,9 +293,9 @@ theorem example_4_5_15 (x : ℝ) :
 theorem exercise_4_5_3_a (h : bounded (Power u r)) (e : |x-a| < r) : absolute (Power u (x-a)) := by
   have p := (abs_nonneg _).trans_lt e
   have q : |(x-a)/r| < 1 := by rwa [abs_div,abs_of_pos p,div_lt_iff₀ p,one_mul]
-  unfold Power p106_l65
-  simpa [Power,p106_l65,mul_assoc,← mul_pow,mul_div_cancel₀ _ p.ne'] using
-    boundedProduct h (p109_l17.1.2.1 _ q)
+  unfold Power
+  simpa [Power,mul_assoc,← mul_pow,mul_div_cancel₀ _ p.ne'] using
+    boundedProduct h (geometricRadius.1.2.1 _ q)
 -- @286:28-30 UnboundedEvaluationOutsideRadius
 theorem exercise_4_5_3_b (h : Radius (Power u) R) (e : R < |x-a|) : ¬bounded (Power u (x-a)) := by
   intro t
@@ -311,8 +303,8 @@ theorem exercise_4_5_3_b (h : Radius (Power u) R) (e : R < |x-a|) : ¬bounded (P
   have p := h.1.trans_lt l
   have b : bounded (Power u |x-a|) := by
     obtain ⟨B,g⟩ := t
-    exact ⟨B,fun n => by simpa [Power,p106_l65,abs_mul,abs_pow] using g n⟩
-  exact h.2.2 z (by rwa [abs_of_pos p]) (proposition_2_5_15 (by
+    exact ⟨B,fun n => by simpa [Power,abs_mul,abs_pow] using g n⟩
+  exact h.2.2 z (by rwa [abs_of_pos p]) (absoluteConv (by
     simpa using exercise_4_5_3_a b (x := z) (a := 0) (by simpa [abs_of_pos p] using m)))
 -- @286:62-65 InfiniteRatioZeroRadius
 theorem exercise_4_5_7_a (h : ∀ᶠ n in atTop, u n ≠ 0) (t : Tendsto (ratio u) atTop atTop) :
@@ -329,13 +321,21 @@ theorem exercise_4_5_18 {f : ℝ → ℝ} (h : inside u R) (e : |x-a| < R)
   have p := (abs_nonneg _).trans_lt e
   have ha : a ∈ Ioo (a-R) (a+R) := by constructor <;> linarith
   have hx : x ∈ Ioo (a-R) (a+R) := by obtain ⟨l,r⟩ := abs_lt.mp e; constructor <;> linarith
-  rw [p240_l03 ordConnected_Ioo (fun y hy => (d y hy).hasDerivWithinAt)
-    (proposition_6_2_11 h a).2 ha hx,add_sub_cancel_left]
-  exact (corollary_6_2_12 h e).2.2
+  have D (y) (hy : y ∈ Ioo (a-R) (a+R)) : HasDerivAt (fun z => f z-value (ic u) a z) 0 y := by
+    have k := (d y hy).sub (primitiveValue h (a := a) (x := y)
+      (abs_lt.mpr ⟨by linarith [hy.1],by linarith [hy.2]⟩)).2.1
+    rwa [sub_self] at k
+  have c := Chapter02.RealFunctions.boundedSlopes ordConnected_Ioo
+    (fun y hy => (D y hy).hasDerivWithinAt) (K := 0) (by simp) x hx a ha
+  rw [zero_mul,abs_nonpos_iff] at c
+  dsimp only at c
+  rw [centerValue] at c
+  rw [show f x-f a = value (ic u) a x by simp only [ic] at c; linarith]
+  exact (primitiveValue h e).2.2
 -- @288:48-49 PowerLinearityExercise
 abbrev exercise_4_5_21 := @theorem_4_5_10
 -- @288:53-55 ProductWithLargerRadius
-abbrev exercise_4_5_23 := exercise_2_6_8_b
+abbrev exercise_4_5_23 := cancellingProduct
 
 abbrev CenteredPowerTerms := @definition_4_5_1 -- 267:6-13
 abbrev ReciprocalUpperRootRate := @p267_l14 -- 267:14-21

@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.DenseLevels
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
 open Lebl.BasicAnalysis2.Chapter10 Set Filter MeasureTheory Real
-open Lebl.BasicAnalysis1.Chapter03 (rationals)
+open Chapter02.RealFunctions (rationals)
 open Lebl.BasicAnalysis1.Chapter05 (Has area RI continuousBridge p188_l43)
 open scoped Classical Topology Matrix
 

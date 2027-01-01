@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Envelopes
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
 open scoped Topology
@@ -16,7 +16,7 @@ theorem exercise_4_4_3 (e : a < b) :
   classical
   refine ⟨fun n => ?_,?_,fun h => ?_⟩
   · obtain ⟨M,k⟩ := exists_nat_gt (max (-a) b)
-    have d := Lebl.BasicAnalysis1.Chapter03.boundedSmallDen (n+1) M
+    have d := Chapter02.RealFunctions.boundedSmallDen (n+1) M
     apply (proposition_5_2_10 (g := denominatorFlag n)
       (lemma_5_2_7 (f := fun _ => 0) e.le continuousOn_const) d ?_).1
     rintro x ⟨hx,v⟩
@@ -103,8 +103,8 @@ lemma fourierContinuity {A : ℕ → ℝ → ℝ} (h : Monotone u ∨ Antitone u
   have w : s ∈ 𝓝 x := (show Continuous (fun y : ℝ => |sin (y/2)|) by fun_prop).continuousAt
     (x := x) |>.eventually (lt_mem_nhds (half_lt_self (abs_pos.mpr p)))
   have l : UC (fun i _ => u i) (fun _ => 0) s :=
-    p229_l35.mpr fun ε he => by
-      obtain ⟨N,d⟩ := definition_2_1_2.mp t ε he
+    uniformlyEps.mpr fun ε he => by
+      obtain ⟨N,d⟩ := limitEps.mp t ε he
       exact ⟨N,fun n hn _ _ => d n hn⟩
   obtain ⟨f,j⟩ := FunctionSums.monotoneFactors (A := A) (M := 1/(|sin (x/2)|/2))
     (fun n y hy => (b n y (abs_pos.mp ((half_pos (abs_pos.mpr p)).trans hy))).trans
@@ -144,7 +144,7 @@ theorem p261_l07 (x : ℝ) (h : sin (x/2) ≠ 0) :
     let F := fun n x => sin (idx n*x)*reciprocal n
     OrderedSum (fun n => F n x) (localSum F x) ∧ ContinuousAt (localSum F) x :=
   exercise_4_4_24 (.inr (fun _ _ k => one_div_le_one_div_of_le (idxPos _) (idxMono k)))
-    example_2_1_4 sin (by simp) x h
+    reciprocalZero sin (by simp) x h
 
 abbrev FiniteDenominatorIndicatorsAndDirichletLimit := @exercise_4_4_3 -- 264:24-26
 abbrev ReciprocalPowerRatioSeparatedAtBothUnitPoints := @answer_4_4_7_e -- 566:21-21

@@ -1,3 +1,4 @@
+import Trench.IntroductionToRealAnalysis.Chapter02.RealFunctions
 import Trench.IntroductionToRealAnalysis.Chapter03.Partitions
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
@@ -33,7 +34,7 @@ private theorem tag_error (p : Part a b) (hp : p.fine d) (hv : p.tag f v) (hu : 
     exact (abs_add_le _ _).trans ((add_le_add l m).trans_eq (by ring))
 
 theorem direct_primitive (hc : ContinuousOn f (Icc a b)) (h : ContinuousOn F (Icc a b))
-    (k : Lebl.BasicAnalysis1.Chapter04.InteriorD F f a b) :
+    (k : Chapter02.RealFunctions.InteriorD F f a b) :
     TaggedLimit f a b (F b-F a) := by
   intro ε he
   obtain ⟨η,t,j⟩ := smallProduct (b-a) he
@@ -67,7 +68,7 @@ theorem p135_l21 (x : ℕ → ℝ) (n : ℕ) (h : ∀ j < n, x j < x (j+1)) :
   have E (j : ℕ) : ∃ z, j < n → z ∈ Ioo (x j) (x (j+1)) ∧
       F (x (j+1))-F (x j) = z^2*(x (j+1)-x j) := by
     by_cases k : j < n
-    · obtain ⟨z,hz,w⟩ := Lebl.BasicAnalysis1.Chapter04.theorem_4_2_4 (h _ k)
+    · obtain ⟨z,hz,w⟩ := Chapter02.RealFunctions.meanValue (h _ k)
         (f := F) (F := fun t => t^2) (by unfold F; fun_prop) (fun t _ => D t)
       exact ⟨z,fun _ => ⟨hz,w⟩⟩
     exact ⟨0,fun w => (k w).elim⟩

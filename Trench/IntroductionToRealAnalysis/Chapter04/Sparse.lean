@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Binomial
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 variable {u : ℕ → ℝ} {a x R : ℝ}
 
@@ -14,9 +14,9 @@ lemma paddedIdentity {k : ℕ} (p : 0 < k) (u : ℕ → ℝ) (x : ℝ) (a : ℝ)
   have d : StrictMono (fun n => k*n) := fun _ _ e => Nat.mul_lt_mul_of_pos_left e p
   apply exercise_4_3_3_b d
   · intro n
-    simp only [Power,p106_l65,padded,d.injective.extend_apply,pow_mul]
+    simp only [Power,padded,d.injective.extend_apply,pow_mul]
   intro j hj
-  rw [Power,p106_l65,padded,Function.extend_apply' _ _ j hj]; simp
+  rw [Power,padded,Function.extend_apply' _ _ j hj]; simp
 
 lemma paddedInside {k : ℕ} (p : 0 < k) (h : inside u R) {r : ℝ} (q : r^k ≤ R) :
     inside (padded k u) r := by
@@ -28,8 +28,8 @@ lemma paddedInside {k : ℕ} (p : 0 < k) (h : inside u R) {r : ℝ} (q : r^k ≤
   apply absoluteBridge.mpr
   rw [← d.summable_iff (by
     intro i hi
-    rw [Power,p106_l65,padded,Function.extend_apply' _ _ i hi]; simp)]
-  simpa only [Function.comp_def,Power,p106_l65,padded,d.extend_apply,pow_mul]
+    rw [Power,padded,Function.extend_apply' _ _ i hi]; simp)]
+  simpa only [Function.comp_def,Power,padded,d.extend_apply,pow_mul]
     using! absoluteBridge.mp (h _ w)
 
 lemma centeredJet {f : ℝ → ℝ} (h : inside u R) (p : 0 < R)
@@ -37,7 +37,7 @@ lemma centeredJet {f : ℝ → ℝ} (h : inside u R) (p : 0 < R)
     iteratedDeriv n f 0 = (n.factorial:ℝ)*u n := by
   have k : f =ᶠ[𝓝 0] value u 0 := by
     filter_upwards [Ioo_mem_nhds (neg_lt_zero.mpr p) p] with x hx
-    have t := (p240_l142 h (show |x-0| < R by simpa using abs_lt.mpr hx)).2
+    have t := (evaluates h (show |x-0| < R by simpa using abs_lt.mpr hx)).2
     rw [sub_zero] at t
     exact theorem_4_3_2 (e x (abs_lt.mpr hx)) t
   exact (k.iteratedDeriv_eq n).trans (corollary_4_5_6 h p _ n)
@@ -57,7 +57,7 @@ theorem exercise_4_5_13 (h : inside u R) (p : 0 < R) {k : ℕ} (q : 0 < k) :
     apply (paddedIdentity q u x _).mp
     have z : |x^k-0| < R := by
       rw [sub_zero,abs_pow]; exact (pow_lt_pow_left₀ hx (abs_nonneg _) q.ne').trans_le w
-    simpa [g] using (p240_l142 h z).2
+    simpa [g] using (evaluates h z).2
   constructor
   · intro i hi
     rw [centeredJet j v e,padded,Function.extend_apply' _ _ i
@@ -70,15 +70,15 @@ theorem exercise_4_5_13 (h : inside u R) (p : 0 < R) {k : ℕ} (q : 0 < k) :
 lemma evenGeometric : inside (padded 2 (fun n => (-1:ℝ)^n)) 1 := by
   apply paddedInside (R := 1) (by decide) _ (by simp)
   intro z hz
-  unfold Power p106_l65; simpa [← mul_pow] using! absoluteBridge.mpr
+  unfold Power; simpa [← mul_pow] using! absoluteBridge.mpr
     (summable_geometric_of_abs_lt_one (r := -z) (by rwa [abs_neg]))
 
 lemma atanDerivativeSeries (y : ℝ) (p : |y| < 1) :
     HasDerivAt arctan (value (padded 2 (fun n => (-1:ℝ)^n)) 0 y) y := by
-  have t := (p240_l142 evenGeometric (show |y-0| < 1 by simpa using p)).2
+  have t := (evaluates evenGeometric (show |y-0| < 1 by simpa using p)).2
   rw [sub_zero,← paddedIdentity (by decide : 0 < 2)] at t
   have d := (example_4_3_1 (-y^2)).2 (by rw [abs_neg,abs_pow]; nlinarith [abs_nonneg y])
-  have e := theorem_4_3_2 t (by unfold Power p106_l65; simpa [← mul_pow] using! d :
+  have e := theorem_4_3_2 t (by unfold Power; simpa [← mul_pow] using! d :
     OrderedSum (Power (fun n => (-1:ℝ)^n) (y^2)) (1/(1- -y^2)))
   rw [e,sub_neg_eq_add]
   simpa [one_div] using hasDerivAt_arctan y
@@ -99,7 +99,7 @@ theorem exercise_4_5_17 :
     simpa [v] using t
   have d (x : ℝ) (p : |x| < 1) : OrderedSum (Power (ic v) x) (arctan x) := by
     have t : OrderedSum (Tail (Power (ic v) x) 1) (arctan x) := e x p
-    simpa [prefixSum,Power,p106_l65,ic] using (p089_l24 1).mp t
+    simpa [prefixSum,Power,ic] using (tailOrdered 1).mp t
   have c := centeredJet (icInside evenGeometric) one_pos d
   refine ⟨fun x p => ?_,fun n => ⟨?_,?_⟩,(p288_l03 (x := 0) (by norm_num)).2⟩
   · refine (exercise_4_3_3_b m ?_ ?_ _).mpr (e x p)
@@ -135,16 +135,16 @@ lemma primitiveExpansion {f : ℝ → ℝ} (h : inside u R)
     apply absoluteBridge.mpr
     refine (absoluteBridge.mp (icInside h z hz)).congr_atTop ?_
     filter_upwards [eventually_gt_atTop 0] with n hn
-    simp [Power,p106_l65,w,hn.ne']
+    simp [Power,w,hn.ne']
   refine ⟨w,v,fun x hx => ?_⟩
   have p : |x-a| < R := abs_lt.mpr ⟨by linarith [hx.1],by linarith [hx.2]⟩
   have d := exercise_4_5_18 h p t
   have e : OrderedSum (Tail (Power w (x-a)) 1) (f x-f a) := by
     exact d
-  have k := (p089_l24 1).mp e
-  rw [show prefixSum (Power w (x-a)) 1 = f a by simp [w,prefixSum,Power,p106_l65],
+  have k := (tailOrdered 1).mp e
+  rw [show prefixSum (Power w (x-a)) 1 = f a by simp [w,prefixSum,Power],
     add_sub_cancel] at k
-  exact theorem_4_3_2 k (p240_l142 v p).2
+  exact theorem_4_3_2 k (evaluates v p).2
 
 -- @288:32-34 DescendAndDifferentiatePowerRepresentations
 theorem exercise_4_5_19 {f : ℝ → ℝ} (n : ℕ) (p : 0 < R)
@@ -163,9 +163,9 @@ theorem exercise_4_5_19 {f : ℝ → ℝ} (n : ℕ) (p : 0 < R)
       exact (d m h x hx).hasDerivAt
   obtain ⟨v,q,w⟩ := lower n le_rfl e
   intro k
-  refine ⟨dc^[k] v,(p240_l144 q a k).1,fun x hx => ?_⟩
+  refine ⟨dc^[k] v,(derivativePolynomials q a k).1,fun x hx => ?_⟩
   have z : f =ᶠ[𝓝 x] value v a := (isOpen_Ioo.eventually_mem hx).mono fun y hy => w hy
-  exact (z.iteratedDeriv_eq k).trans ((p241_l69 q a k).1 hx)
+  exact (z.iteratedDeriv_eq k).trans ((iteratedValue q a k).1 hx)
 
 abbrev VanishingAndRescaledDerivativesAfterMonomialSubstitution := @exercise_4_5_13 -- 287:64-80
 abbrev GeometricAntiderivativeAndArctangentJet := @exercise_4_5_17 -- 288:3-14

@@ -4,7 +4,7 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Set Filter Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Set Filter Real RealSequences PowerFunctions
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
 open scoped Topology
@@ -83,10 +83,10 @@ theorem p284_l03 (h : OrderedSum u s) (e : |x| < 1) :
     OrderedSum (fun n => prefixSum u (n+1)*x^n) (g/(1-x)) ∧
     OrderedSum (fun n => (prefixSum u (n+1)-s)*x^n) ((g-s)/(1-x)) := by
   intro g
-  have t : seriesConv (Power u 1) := by rw [show Power u 1 = u by funext n; simp [Power,p106_l65]]; exact (show seriesConv u from ⟨s,h⟩)
+  have t : seriesConv (Power u 1) := by rw [show Power u 1 = u by funext n; simp [Power]]; exact (show seriesConv u from ⟨s,h⟩)
   have a := example_4_5_11 (innerOfConv t) (by simpa using e) e
   refine ⟨a,?_⟩
-  convert addOrdered a (scaleOrdered (-s) (p109_l17.2 _ e)) using 1
+  convert addOrdered a (scaleOrdered (-s) (geometricRadius.2 _ e)) using 1
   · ext n; ring
   · dsimp [g]; ring
 -- @285:3-14 ConverseToAbelFails
@@ -116,15 +116,15 @@ theorem p285_l20_counterexample :
 
 -- @285:91-95 EndpointAbsoluteSymmetry
 theorem exercise_4_5_1 (u : ℕ → ℝ) (R : ℝ) : absolute (Power u (-R)) ↔ absolute (Power u R) := by
-  simp [absolute,Power,p106_l65,abs_mul,abs_pow]
+  simp [absolute,Power,abs_mul,abs_pow]
 -- @286:20-23 ReciprocalDiagonalInfiniteRadius
 abbrev exercise_4_5_2_e := PowerSums.inverseDiagonal
 -- @286:31-33 ZeroRationalMultiplier
 theorem exercise_4_5_4_counterexample :
     Radius (Power (fun _ => 1)) 1 ∧ entire (Power (fun _ => 1*0)) := by
-  unfold Power p106_l65
-  refine ⟨by simpa using p109_l17.1,fun x => absoluteBridge.mpr ?_⟩
-  simp [Power,p106_l65]
+  unfold Power
+  refine ⟨by simpa using geometricRadius.1,fun x => absoluteBridge.mpr ?_⟩
+  simp [Power]
 -- @286:48-61 SubstitutionOfPositivePower
 theorem exercise_4_5_6 {k : ℕ} (hk : 0 < k) (h : Radius (Power u) R)
     (e : 0 ≤ r) (z : r^k = R) : Radius (fun x n => u n*x^(k*n)) r := by
@@ -136,11 +136,11 @@ theorem exercise_4_5_6 {k : ℕ} (hk : 0 < k) (h : Radius (Power u) R)
 theorem p286_l48 {k : ℕ} (hk : 0 < k) (h : entire (Power u)) :
     entire (fun x n => u n*x^(k*n)) := by
   intro x
-  simpa only [Power,p106_l65,pow_mul] using! h (x^k)
+  simpa only [Power,pow_mul] using! h (x^k)
 -- @286:68-70 LogCoefficientRadius
 theorem exercise_4_5_8_a : Radius (Power (fun n => log n)) 1 := by
   have e (x) : seriesConv (Power (fun n => log n) x) ↔ |x| < 1 := by
-    rw [proposition_2_5_6 2]
+    rw [tailConv 2]
     exact PowerSums.logSeries x
   refine ⟨zero_le_one,fun x hx => ?_,fun x hx h => hx.not_ge ((e x).mp h).le⟩
   obtain ⟨y,l,p⟩ := exists_between hx
@@ -175,7 +175,7 @@ theorem answer_4_5_22 (x : ℝ) :
   ⟨(hasSum_cosh x).tendsto_sum_nat,(hasSum_sinh x).tendsto_sum_nat⟩
 
 -- @567:70-70 TelescopingValue
-abbrev answer_4_5_29 := exercise_2_5_3_d
+abbrev answer_4_5_29 := telescoping
 
 -- @289:64-72 WeightedTailBoundByDiscreteParts
 theorem hint_4_5_31_a {ε : ℝ} {m n : ℕ} (p : 0 < ε) (h : m ≤ n)
@@ -235,9 +235,9 @@ theorem exercise_4_5_32 {b c : ℝ} (h : OrderedSum u a) (k : OrderedSum v b)
   filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with x hx
   have p : x ∈ Icc (0:ℝ) 1 := ⟨hx.1.le,hx.2.le⟩
   have s : seriesConv (Power u 1) := by
-    rw [show Power u 1 = u by funext n; simp [Power,p106_l65]]; exact (show seriesConv u from ⟨a,h⟩)
+    rw [show Power u 1 = u by funext n; simp [Power]]; exact (show seriesConv u from ⟨a,h⟩)
   have ax : absolute (Power u x) := innerOfConv s x (by simpa [abs_of_pos hx.1] using hx.2)
-  have prod := theorem_2_6_5 (x := Power u x) (y := Power v x)
+  have prod := mertens (x := Power u x) (y := Power v x)
     (u₁.tendsto_at p) (v₁.tendsto_at p) (.inl ax)
   rw [← powerProduct] at prod
   exact theorem_4_3_2 prod (w₁.tendsto_at p)

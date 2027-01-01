@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real MeasureTheory Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real MeasureTheory RealSequences
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
 open scoped Topology Interval
@@ -107,7 +107,7 @@ lemma orientedIntegral {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ}
   rcases lt_trichotomy a b with k|k|k
   · rw [uIcc_of_le k.le] at u
     exact (FunctionSums.integralSum k (fun n => (h n).continuousOn) u).2
-  · subst b; simp [OrderedSum,definition_2_5_1,prefixSum,Lim]; exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => by simp [prefixSum])
+  · subst b; simp [OrderedSum,prefixSum,Lim]; exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => by simp [prefixSum])
   · rw [uIcc_of_ge k.le] at u
     have t := scaleOrdered (-1) (FunctionSums.integralSum k (fun n => (h n).continuousOn) u).2
     simpa only [neg_one_mul,← intervalIntegral.integral_symm] using t
@@ -119,8 +119,8 @@ theorem exercise_4_4_27_a (x : ℝ) :
   let F := fun n : ℕ => fun t : ℝ => (-1:ℝ)^n*t^(2*n)/n.factorial
   have h : UniformSeriesOn F (fun t => exp (-t^2)) (uIcc 0 x) := by
     have k := FunctionSums.exponential (x^2)
-    refine Lebl.BasicAnalysis1.Chapter06.p229_l35.mpr fun ε p => ?_
-    obtain ⟨N,w⟩ := Lebl.BasicAnalysis1.Chapter06.p229_l35.mp k ε p
+    refine PowerFunctions.uniformlyEps.mpr fun ε p => ?_
+    obtain ⟨N,w⟩ := PowerFunctions.uniformlyEps.mp k ε p
     refine ⟨N,fun n hn y hy => ?_⟩
     have l : y^2 ≤ x^2 := by
       rcases mem_uIcc.mp hy with e|e <;> nlinarith [e.1,e.2]
@@ -163,7 +163,7 @@ theorem exercise_4_4_29 (p : 0 ≤ r) :
     apply (((hasDerivAt_id' x).div_const (idx n)).sin.const_mul ((-1:ℝ)^n)).congr_deriv
     unfold ac; ring
   have z : OrderedSum (fun n => (-1:ℝ)^n*sin (0/idx n)) 0 := by
-    simp [OrderedSum,definition_2_5_1,prefixSum,Lim]; exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => by simp [prefixSum])
+    simp [OrderedSum,prefixSum,Lim]; exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => by simp [prefixSum])
   obtain ⟨f,h,_⟩ := theorem_4_4_20 (fun n x _ => (d n x).hasDerivWithinAt) u
     (show (0:ℝ) ∈ Icc (-r) r from ⟨by linarith,p⟩) z
   exact ⟨f,h⟩
@@ -173,8 +173,8 @@ theorem exercise_4_4_30 (p : 0 ≤ r) (hp : ∀ i, 0 < u i) (hu : StrictAnti u)
     {k : ℕ} (hk : 0 < k) (s : seriesConv (fun i => u i^k)) :
     ∃ f, UniformSeriesOn (fun n x => (-1:ℝ)^n*sin (u n*x)) f (Icc (-r) r) := by
   have t : Lim u 0 := by
-    refine definition_2_1_2.mpr fun ε e => ?_
-    obtain ⟨N,h⟩ := definition_2_1_2.mp (proposition_2_5_9 s) (ε^k) (pow_pos e k)
+    refine limitEps.mpr fun ε e => ?_
+    obtain ⟨N,h⟩ := limitEps.mp (termsVanish s) (ε^k) (pow_pos e k)
     refine ⟨N,fun n hn => ?_⟩
     rw [sub_zero,abs_of_pos (hp n)]
     by_contra! a

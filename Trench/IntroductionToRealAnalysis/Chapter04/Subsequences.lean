@@ -1,16 +1,14 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Residues
-import Lebl.BasicAnalysis1.Chapter03.Uniform
-import Lebl.BasicAnalysis1.Chapter03.Extrema
 import Mathlib.Analysis.Calculus.Deriv.Slope
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {x : ℕ → ℝ} {φ : ℕ → ℕ} {s : EReal} {f : ℝ → ℝ} {a b c : ℝ}
 
 -- @205:47-51 IncreasingIndexSelection
-abbrev definition_4_2_1 := definition_2_1_16
+abbrev definition_4_2_1 := Subsequence
 -- @205:52-54 IdentitySelection
 theorem p205_l52 (x : ℕ → ℝ) : Subsequence x x := ⟨id,strictMono_id,rfl⟩
 -- @205:55-93 OddAndEvenReciprocals
@@ -27,23 +25,22 @@ theorem theorem_4_2_2 {α : Type*} {u : ℕ → α} {F : Filter α}
 -- @206:57-207:16 MonotoneLimitFromSubsequence
 theorem theorem_4_2_3 (h : monoSeq x) (u : ClusterValue x s) :
     Tendsto (liftSeq x) atTop (𝓝 s) := by
-  obtain ⟨l,t⟩ := p079_l31 h
+  obtain ⟨l,t⟩ := monotoneExtended h
   obtain ⟨φ,m,v⟩ := u
   rwa [← tendsto_nhds_unique (theorem_4_2_2 t m) v]
 -- @207:20-31 AccumulationBySequences
-abbrev theorem_4_2_4 := @Lebl.BasicAnalysis1.Chapter03.proposition_3_1_2
+abbrev theorem_4_2_4 := @Chapter02.RealFunctions.clusterSeq
 -- @207:33-208:25 BoundedExtraction
-abbrev theorem_4_2_5_a := @theorem_2_3_8
+abbrev theorem_4_2_5_a := @boundedSublimit
 -- @207:33-43 UnboundedAboveExtraction
 theorem theorem_4_2_5_b (h : ¬BddAbove (range x)) : ClusterValue x ⊤ :=
-  ((definition_4_1_10 x).1.mpr h) ▸ (exercise_2_3_20 x).1
+  ((definition_4_1_10 x).1.mpr h) ▸ (extendedExtraction x).1
 -- @207:33-43 UnboundedBelowExtraction
 theorem theorem_4_2_5_c (h : ¬BddBelow (range x)) : ClusterValue x ⊥ :=
-  ((definition_4_1_10 x).2.2.1.mpr h) ▸ (exercise_2_3_20 x).2
+  ((definition_4_1_10 x).2.2.1.mpr h) ▸ (extendedExtraction x).2
 -- @208:28-209:6 RelativeContinuityBySequences
 theorem theorem_4_2_6 {S : Set ℝ} : ContinuousWithinAt f S c ↔
-    ∀ u : ℕ → ℝ, (∀ n, u n ∈ S) → Lim u c → Lim (f ∘ u) (f c) :=
-  Lebl.BasicAnalysis1.Chapter03.withinSeq
+    ∀ u : ℕ → ℝ, (∀ n, u n ∈ S) → Lim u c → Lim (f ∘ u) (f c) := Chapter02.RealFunctions.withinSeq
 -- @209:11-29 ContinuousImageBound
 theorem theorem_4_2_7 (h : ContinuousOn f (Icc a b)) : IsCompact (f '' Icc a b) ∧
     Bornology.IsBounded (f '' Icc a b) :=
@@ -133,16 +130,17 @@ theorem exercise_4_2_8 :
     (bounded x → (∀ b, sublimit x b → b = a) → Lim x a) ∧
     ∃ y : ℕ → ℝ, sublimit y 0 ∧ (∀ b, sublimit y b → b = 0) ∧ ¬conv y := by
   obtain ⟨p,q,r⟩ := answer_4_2_8 (show Lim (fun _ => 0) 0 from tendsto_const_nhds)
-  exact ⟨fun h => (proposition_2_3_7 h).mpr,_,p,q,mt proposition_2_1_7 r⟩
+  exact ⟨fun h => (uniqueSublimit h).mpr,_,p,q,mt convBounded r⟩
 
-open Lebl.BasicAnalysis1.Chapter03
+open Chapter02.RealFunctions (Cluster Limit)
 -- @210:19-25 DeletedSequenceTest
-abbrev exercise_4_2_9_a := @lemma_3_1_7
+theorem exercise_4_2_9_a {S : Set ℝ} (_ : Cluster S c) : Limit S f c a ↔
+    ∀ u : ℕ → ℝ, (∀ n, u n ∈ S \ {c}) → Lim u c → Lim (f ∘ u) a := Chapter02.RealFunctions.limitSeq
 -- @210:26-27 BothOneSidedSequenceTests
 theorem exercise_4_2_9_b :
     (Tendsto f (𝓝[<] c) (𝓝 a) ↔ ∀ u : ℕ → ℝ, (∀ n, u n < c) → Lim u c → Lim (f ∘ u) a) ∧
     (Tendsto f (𝓝[>] c) (𝓝 a) ↔ ∀ u : ℕ → ℝ, (∀ n, c < u n) → Lim u c → Lim (f ∘ u) a) :=
-  ⟨withinSeq,withinSeq⟩
+  ⟨Chapter02.RealFunctions.withinSeq,Chapter02.RealFunctions.withinSeq⟩
 
 lemma attainedBySequence (e : a ≤ b) (h : ContinuousOn f (Icc a b)) :
     ∃ x ∈ Icc a b, IsMaxOn f (Icc a b) x := by
@@ -165,11 +163,11 @@ theorem exercise_4_2_10 (e : a ≤ b) (h : ContinuousOn f (Icc a b)) :
 -- @210:31-32 UniformityByPairedSequences
 theorem exercise_4_2_11 (h : ContinuousOn f (Icc a b)) : UniformContinuousOn f (Icc a b) := by
   by_contra k
-  obtain ⟨ε,p,H⟩ := p139_l08.mp k
+  obtain ⟨ε,p,H⟩ := Chapter02.RealFunctions.notUniform.mp k
   choose x u y v w g using fun n => H _ (one_div_pos.mpr (idxPos n))
   obtain ⟨z,l,φ,m,t⟩ := isCompact_Icc.tendsto_subseq u
   have q : Lim (y ∘ φ) z := exercise_4_1_7 t fun δ e =>
-    ((example_2_1_4.comp m.tendsto_atTop).eventually (gt_mem_nhds e)).mono fun n i => (w _).trans i
+    ((reciprocalZero.comp m.tendsto_atTop).eventually (gt_mem_nhds e)).mono fun n i => (w _).trans i
   have d := ((theorem_4_2_6.mp (h _ l) _ (fun n => u _) t).sub
     (theorem_4_2_6.mp (h _ l) _ (fun n => v _) q)).abs
   have := ge_of_tendsto d (Eventually.of_forall fun n => g (φ n))
@@ -178,8 +176,8 @@ theorem exercise_4_2_11 (h : ContinuousOn f (Icc a b)) : UniformContinuousOn f (
 theorem exercise_4_2_12 {S : Set ℝ} (p : Cluster S c)
     (h : ∀ u : ℕ → ℝ, (∀ n, u n ∈ S \ {c}) → Lim u c → conv (f ∘ u)) :
     ∃ L, Limit S f c L ∧ ∀ u : ℕ → ℝ, (∀ n, u n ∈ S \ {c}) → Lim u c → Lim (f ∘ u) L := by
-  obtain ⟨L,t⟩ := exercise_3_1_11 p h
-  exact ⟨L,t,(lemma_3_1_7 p).mp t⟩
+  obtain ⟨L,t⟩ := Chapter02.RealFunctions.commonLimit p h
+  exact ⟨L,t,(Chapter02.RealFunctions.limitSeq).mp t⟩
 -- @210:38-46 SequentialDerivative
 theorem exercise_4_2_13 {S : Set ℝ} (h : S ∈ 𝓝 c) :
     DifferentiableAt ℝ f c ↔ ∀ u : ℕ → ℝ, (∀ n, u n ∈ S \ {c}) → Lim u c →
@@ -190,7 +188,7 @@ theorem exercise_4_2_13 {S : Set ℝ} (h : S ∈ 𝓝 c) :
   simp_rw [← slope_def_field]
   constructor
   · intro d u m t
-    exact ⟨_,(withinSeq (S := S \ {c}) (c := c) (f := slope f c)).mp (by rw [k]; exact hasDerivAt_iff_tendsto_slope.mp d.hasDerivAt) u m t⟩
+    exact ⟨_,(Chapter02.RealFunctions.withinSeq (S := S \ {c}) (c := c) (f := slope f c)).mp (by rw [k]; exact hasDerivAt_iff_tendsto_slope.mp d.hasDerivAt) u m t⟩
   · intro H
     obtain ⟨l,t,_⟩ := exercise_4_2_12 (f := slope f c) p H
     exact (hasDerivAt_iff_tendsto_slope.mpr (by rw [← k]; exact t :

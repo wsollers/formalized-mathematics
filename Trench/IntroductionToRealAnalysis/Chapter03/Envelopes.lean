@@ -18,7 +18,7 @@ theorem example_3_1_5 (e : a ≤ b) :
   simpa using And.intro w (allSums e w)
 abbrev RationalIndicatorAllPartitions := @example_3_1_5 -- 131:3-34
 
-open Lebl.BasicAnalysis1.Chapter03 (popcorn popcorn_rat rationals smallDen boundedSmallDen)
+open Chapter02.RealFunctions (popcorn popcorn_rat rationals smallDen boundedSmallDen)
 
 theorem p131_l54 (h : 0 < x) : {t ∈ Icc (1:ℝ) 2 | x ≤ popcorn t}.Finite := by
   obtain ⟨N,n⟩ := exists_nat_gt (1/x)

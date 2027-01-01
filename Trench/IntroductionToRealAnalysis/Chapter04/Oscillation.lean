@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Integrals
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real MeasureTheory Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real MeasureTheory RealSequences PowerFunctions
 open scoped Topology Interval ENNReal
 
 def chirp (n : ℕ) (x : ℝ) := x^(n+1)*sin ((x^n)⁻¹)
@@ -14,7 +14,7 @@ def chirpSlope (n : ℕ) (x : ℝ) :=
 theorem example_4_4_9 {S : Set ℝ} (h : IsCompact S) (s : S ⊆ Ioo 0 1) :
     UC chirp (fun _ => 0) S := by
   rcases S.eq_empty_or_nonempty with e|e
-  · subst S; exact p229_l35.mpr fun _ _ => ⟨0,by simp⟩
+  · subst S; exact uniformlyEps.mpr fun _ _ => ⟨0,by simp⟩
   obtain ⟨r,p,k⟩ := h.exists_isMaxOn e continuousOn_id
   apply smallOn ((tendsto_pow_atTop_nhds_zero_of_lt_one (s p).1.le (s p).2).comp
     (tendsto_add_atTop_nat 1))
@@ -43,7 +43,7 @@ theorem p253_l45_half : ¬conv (fun n => chirpSlope n (1/2)) := by
   have k : Lim (fun n => idx n*(1/2:ℝ)^n*sin (((1/2:ℝ)^n)⁻¹)) 0 := by
     have b : Lim (fun n => idx n*(1/2:ℝ)^n) 0 := by
       simpa [idx,add_mul] using q.add p
-    apply (exercise_2_1_7_a).mpr
+    apply (zeroAbs).mpr
     refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds b
       (fun _ => abs_nonneg _) (fun n => ?_)
     rw [abs_mul,abs_of_nonneg (by unfold idx; positivity : 0 ≤ idx n*(1/2:ℝ)^n)]

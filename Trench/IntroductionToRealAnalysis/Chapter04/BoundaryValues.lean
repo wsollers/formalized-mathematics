@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Averages
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
 open scoped Topology Interval
@@ -46,13 +46,13 @@ def sixthCoeff (n : ℕ) := sin (n*π/6)/2^n
 lemma sixthDiverges (e : |x| = 2) : ¬seriesConv (Power sixthCoeff x) := by
   intro h
   have m : StrictMono (fun n : ℕ => 12*n+3) := by intro i j k; dsimp; omega
-  have t := (proposition_2_5_9 h).abs.comp m.tendsto_atTop
+  have t := (termsVanish h).abs.comp m.tendsto_atTop
   have k : Lim (fun _ => (1:ℝ)) 0 := by
     refine (show Lim _ 0 by simpa only [abs_zero] using t).congr' (Eventually.of_forall fun n => ?_)
     have v := angle 6 (by decide) 3 n
     change (↑(12*n+3:ℕ):ℝ)*π/6 = _ at v
     norm_num only [Nat.cast_ofNat] at v
-    simp only [Function.comp_apply,Power,p106_l65,sixthCoeff,v,sin_add_nat_mul_two_pi,
+    simp only [Function.comp_apply,Power,sixthCoeff,v,sin_add_nat_mul_two_pi,
       show 3*π/6 = π/2 by ring,sin_pi_div_two,abs_mul,abs_div,abs_pow,
       abs_of_pos (by norm_num : (0:ℝ)<2),abs_one,e]
     field_simp
@@ -67,7 +67,7 @@ theorem example_4_5_1 :
     intro z hz
     apply majorize (summable_geometric_of_lt_one (by positivity : 0 ≤ |z|/2) (by linarith))
     filter_upwards with n
-    simp only [Power,p106_l65,sixthCoeff,abs_mul,abs_div,abs_pow,
+    simp only [Power,sixthCoeff,abs_mul,abs_div,abs_pow,
       abs_of_pos (by norm_num : (0:ℝ)<2),div_pow]
     rw [div_mul_eq_mul_div]
     exact div_le_div_of_nonneg_right (mul_le_of_le_one_left (by positivity)
@@ -75,7 +75,7 @@ theorem example_4_5_1 :
   refine ⟨⟨by norm_num,h,fun z hz t => ?_⟩,fun r hr e => uniformPowers h hr e _,
     sixthDiverges (by norm_num),sixthDiverges (by norm_num)⟩
   exact sixthDiverges (x := 2) (by norm_num)
-    (proposition_2_5_15 (innerOfConv t 2 (by simpa using hz)))
+    (absoluteConv (innerOfConv t 2 (by simpa using hz)))
 
 def evenWeighted (p x : ℝ) (n : ℕ) := (-1:ℝ)^n/(4^n*(n:ℝ)^p)*x^(2*n)
 
@@ -87,7 +87,7 @@ theorem example_4_5_5 (p : ℝ) :
       (Conditional (evenWeighted p x) ↔ 0 < p ∧ p ≤ 1) := by
   have m (x : ℝ) : evenWeighted p x = Power (fun n => (n:ℝ)^(-p)) (-x^2/4) := by
     ext n
-    rw [evenWeighted,Power,p106_l65,div_pow,neg_pow,pow_mul,rpow_neg (Nat.cast_nonneg _)]
+    rw [evenWeighted,Power,div_pow,neg_pow,pow_mul,rpow_neg (Nat.cast_nonneg _)]
     simp only [div_eq_mul_inv,mul_inv_rev]; ring
   have k := weightedRadius (-p)
   refine ⟨⟨by norm_num,fun x h => ?_,fun x h => ?_⟩,fun x hx => ?_⟩
@@ -98,20 +98,20 @@ theorem example_4_5_5 (p : ℝ) :
   have e : Tail (evenWeighted p x) 1 = fun n => -1*f n := by
     ext n
     have z : x^2 = 4 := by rw [← sq_abs,hx]; norm_num
-    simp only [Tail,definition_2_1_14,evenWeighted,pow_mul,z,f,
+    simp only [Tail,evenWeighted,pow_mul,z,f,
       Ordered.alternating,idx,Nat.cast_add,Nat.cast_one,
       pow_succ]
     field_simp <;> ring
   have c : seriesConv (evenWeighted p x) ↔ 0 < p := by
-    rw [proposition_2_5_6 1,e]
+    rw [tailConv 1,e]
     refine Iff.trans ?_ (example_4_3_19 p).2.1
     constructor <;> rintro ⟨s,t⟩ <;> exact ⟨-s,by simpa [f,idx,Ordered.index] using! scaleOrdered (-1) t⟩
   have d : absolute (evenWeighted p x) ↔ 1 < p := by
     unfold absolute
-    rw [proposition_2_5_6 1,show Tail (fun n => |evenWeighted p x n|) 1 = fun n => |f n| by
+    rw [tailConv 1,show Tail (fun n => |evenWeighted p x n|) 1 = fun n => |f n| by
       ext n; change |Tail (evenWeighted p x) 1 n| = _; rw [e]; simp]
     exact (example_4_3_19 p).1
-  exact ⟨c,d,by simp only [Conditional,definition_2_5_14,c,d,not_lt]⟩
+  exact ⟨c,d,by simp only [Conditional,c,d,not_lt]⟩
 
 def reciprocalPair (n : ℕ) := 1/(idx n*(idx n+1))
 
@@ -122,7 +122,7 @@ lemma logarithmPair (p : |x| < 1) :
   have k := (theorem_4_3_3 (scaleOrdered x t) d 1).2.2
   convert k using 1
   · ext n
-    simp only [Pi.sub_apply,Tail,definition_2_1_14,reciprocalPair,idx,Nat.cast_add,Nat.cast_one,
+    simp only [Pi.sub_apply,Tail,reciprocalPair,idx,Nat.cast_add,Nat.cast_one,
       pow_succ]
     field_simp <;> ring
   · simp [prefixSum]; ring

@@ -3,13 +3,13 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Order
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 variable {u : ℕ → ℝ} {a b r R x : ℝ}
 
 lemma remainderOrdered (h : OrderedSum u a) (n : ℕ) :
     OrderedSum (Tail u n) (a-prefixSum u n) := by
-  rw [p089_l24]; simpa using h
+  rw [tailOrdered]; simpa using h
 
 -- @286:34-47 UniformGeometricRemainder
 theorem exercise_4_5_5 (p : 0 < r) (q : r < b) (h : seriesConv (Power u b)) (a : ℝ) :
@@ -18,11 +18,11 @@ theorem exercise_4_5_5 (p : 0 < r) (q : r < b) (h : seriesConv (Power u b)) (a :
         (r/b)^(k+1)*b/(b-r) := by
   have z := p.trans q
   have w : |r/b| < 1 := by rw [abs_of_pos (by positivity),div_lt_one z]; exact q
-  obtain ⟨N,t⟩ := definition_2_1_2.mp (proposition_2_5_9 h) 1 one_pos
+  obtain ⟨N,t⟩ := limitEps.mp (termsVanish h) 1 one_pos
   refine ⟨N,fun k hk x hx => ?_⟩
-  have j := p240_l142 (innerOfConv h) (show |x-a| < |b| by rw [abs_of_pos z]; exact hx.trans_lt q)
+  have j := evaluates (innerOfConv h) (show |x-a| < |b| by rw [abs_of_pos z]; exact hx.trans_lt q)
   have s := remainderOrdered j.2 (k+1)
-  have g := p091_l100 w (k+1)
+  have g := geometricTail w (k+1)
   have e : (r/b)^(k+1)*b/(b-r) = (r/b)^(k+1)/(1-r/b) := by
     have : 0 < 1-r/b := sub_pos.mpr (lt_of_abs_lt w)
     field_simp [sub_pos.mpr q] <;> ring
@@ -33,7 +33,7 @@ theorem exercise_4_5_5 (p : 0 < r) (q : r < b) (h : seriesConv (Power u b)) (a :
   let m := i+(k+1)
   have l : |u m| * b^m ≤ 1 := by
     have v := t m (by unfold m; omega)
-    simp only [Power,p106_l65,sub_zero,abs_mul,abs_pow,abs_of_pos z] at v
+    simp only [Power,sub_zero,abs_mul,abs_pow,abs_of_pos z] at v
     exact v.le
   change |u m*(x-a)^m| ≤ _
   rw [show k+1+i = m by unfold m; omega,abs_mul,abs_pow,div_pow,
@@ -64,17 +64,17 @@ theorem exercise_4_5_8_d :
 theorem exercise_4_5_10 (h : |x| < 1) :
     OrderedSum (fun n => (n:ℝ)^2*x^n) (x*(1+x)/(1-x)^3) := by
   let v := fun n : ℕ => (n:ℝ)
-  have t : inside v 1 := exercise_2_6_5_b.2.1
+  have t : inside v 1 := linearRadius.2.1
   have w (y : ℝ) (p : |y| < 1) : value v 0 y = y/(1-y)^2 := by
-    have e := (p240_l142 t (show |y-0| < 1 by simpa using p)).2
+    have e := (evaluates t (show |y-0| < 1 by simpa using p)).2
     apply tendsto_nhds_unique e
     rw [sub_zero]
     have k := (example_4_5_6 (abs_lt.mp p)).2
     have j : OrderedSum (Tail (Power v y) 1) (y/(1-y)^2) := by
       rw [show Tail (Power v y) 1 = (fun i : ℕ => ((i:ℝ)+1)*y^(i+1)) by
-        funext i; simp [Tail,definition_2_1_14,Power,p106_l65,v]]
+        funext i; simp [Tail,Power,v]]
       simpa [idx] using k
-    simpa [prefixSum,v,Power,p106_l65] using! (p089_l24 1).mp j
+    simpa [prefixSum,v,Power] using! (tailOrdered 1).mp j
   have k := theorem_4_5_4 t (show |x-0| < 1 by simpa using h)
   have e : value v 0 =ᶠ[𝓝 x] fun y => y/(1-y)^2 :=
     (continuous_abs.continuousAt.eventually (gt_mem_nhds h)).mono w
@@ -86,24 +86,24 @@ theorem exercise_4_5_10 (h : |x| < 1) :
     norm_num; field_simp; ring
   have j := scaleOrdered x k.2
   rw [sub_zero,z,← weightTail] at j
-  simpa [prefixSum,v,Power,p106_l65,sq,mul_div_assoc] using! (p089_l24 1).mp j
+  simpa [prefixSum,v,Power,sq,mul_div_assoc] using! (tailOrdered 1).mp j
 
 lemma removeConstant (h : inside u R) :
     inside (Tail u 1) R ∧ ∀ x, |x-a| < R →
       value u a x = u 0+(x-a)*value (Tail u 1) a x := by
   have e (z : ℝ) : Tail (Power u z) 1 = fun n => z*Power (Tail u 1) z n := by
-    ext n; simp [Tail,definition_2_1_14,Power,p106_l65,pow_succ]; ring
+    ext n; simp [Tail,Power,pow_succ]; ring
   have k : inside (Tail u 1) R := by
     intro z hz
     by_cases w : z = 0
-    · subst z; exact (p106_l73 _).1
+    · subst z; exact (atCenter _).1
     have t : Summable (Tail (Power u z) 1) := (summable_nat_add_iff 1).mpr (absoluteBridge.mp (h z hz))
     rw [e] at t
     exact absoluteBridge.mpr (by simpa [← mul_assoc,w] using t.mul_left z⁻¹)
   refine ⟨k,fun x hx => ?_⟩
-  have d := scaleOrdered (x-a) (p240_l142 k hx).2
-  rw [← e,p089_l24] at d
-  simpa [prefixSum,Power,p106_l65] using tendsto_nhds_unique (p240_l142 h hx).2 d
+  have d := scaleOrdered (x-a) (evaluates k hx).2
+  rw [← e,tailOrdered] at d
+  simpa [prefixSum,Power] using tendsto_nhds_unique (evaluates h hx).2 d
 
 -- @287:81-90 AccumulatingZerosAtCenter
 theorem exercise_4_5_14 (h : inside u R) (p : 0 < R)
@@ -121,7 +121,7 @@ theorem exercise_4_5_14 (h : inside u R) (p : 0 < R)
         rw [← centerValue (Tail u n) a]
         exact tendsto_nhds_unique c (tendsto_const_nhds.congr' (EventuallyEq.symm ih.2))
       rw [show Tail u (n+1) = Tail (Tail u n) 1 by
-        ext i; simp [Tail,definition_2_1_14]; congr 1; omega]
+        ext i; simp [Tail]; congr 1; omega]
       refine ⟨y.1,?_⟩
       filter_upwards [b,ih.2] with i hi e
       rw [y.2 _ hi,d,zero_add] at e
@@ -129,9 +129,9 @@ theorem exercise_4_5_14 (h : inside u R) (p : 0 < R)
   have zero (n) : u n = 0 := by
     have c := (theorem_4_5_4 (k n).1 (show |a-a| < R by simpa using p)).1.continuousAt.tendsto.comp l
     have d := tendsto_nhds_unique c (tendsto_const_nhds.congr' (EventuallyEq.symm (k n).2))
-    simpa [centerValue,Tail,definition_2_1_14] using d
+    simpa [centerValue,Tail] using d
   intro x _
-  simp [value,Power,p106_l65,zero]
+  simp [value,Power,zero]
 
 -- @290:26-40 NonnegativeAbelFiniteOrInfinite
 theorem exercise_4_5_33 (h : inside u 1) (p : ∀ n, 0 ≤ u n) :
@@ -140,19 +140,19 @@ theorem exercise_4_5_33 (h : inside u 1) (p : ∀ n, 0 ≤ u n) :
   · obtain ⟨s,t⟩ := k
     refine ⟨s,EReal.tendsto_coe.mpr t,EReal.tendsto_coe.mpr ?_⟩
     simpa using theorem_4_5_12_a (u := u) (a := 0) one_pos
-      (show OrderedSum (Power u 1) s by rw [show Power u 1 = u by funext i; simp [Power,p106_l65]]; exact t)
+      (show OrderedSum (Power u 1) s by rw [show Power u 1 = u by funext i; simp [Power]]; exact t)
   have v := (theorem_4_3_8 p).2.1 k
   refine ⟨⊤,EReal.tendsto_coe_nhds_top_iff.mpr v,EReal.tendsto_coe_nhds_top_iff.mpr ?_⟩
   refine tendsto_atTop.mpr fun b => ?_
   obtain ⟨n,hn⟩ := (v.eventually (eventually_gt_atTop b)).exists
   have d : Continuous (fun x => prefixSum (Power u x) n) := by
-    unfold prefixSum Power p106_l65; fun_prop
-  have g : b < prefixSum (Power u 1) n := by rw [show Power u 1 = u by funext i; simp [Power,p106_l65]]; exact hn
+    unfold prefixSum Power; fun_prop
+  have g : b < prefixSum (Power u 1) n := by rw [show Power u 1 = u by funext i; simp [Power]]; exact hn
   filter_upwards [Ioo_mem_nhdsLT zero_lt_one,
     d.continuousWithinAt.eventually (lt_mem_nhds g)] with x hx e
-  have s := (p240_l142 h (show |x-0| < 1 by rw [sub_zero,abs_of_pos hx.1]; exact hx.2)).2
+  have s := (evaluates h (show |x-0| < 1 by rw [sub_zero,abs_of_pos hx.1]; exact hx.2)).2
   rw [sub_zero] at s
-  exact e.le.trans (((p092_l30 (x := Power u x) fun i =>
+  exact e.le.trans (((nonnegPrefixes (x := Power u x) fun i =>
     mul_nonneg (p i) (pow_nonneg hx.1.le _)).2.1 _ s).1 (mem_range_self n))
 
 abbrev UniformGeometricRemainder := @exercise_4_5_5 -- 286:34-47

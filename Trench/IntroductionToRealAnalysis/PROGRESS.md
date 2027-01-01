@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The pinned toolchain compiled all 265 modules and the book and author
+The pinned toolchain compiled all 269 modules and the book and author
 aggregates with `lake build Trench`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -20,12 +20,12 @@ totals include separate records for corrections and counterexamples.
 | 1 | The Real Numbers, §§1.1–1.3, PDF 10–38, printed 1–29 | 59 | 256 | 7 | 8 |
 | 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 524 | 58 | 34 |
 | 3 | Integral Calculus of Functions of One Variable, §§3.1–3.5, PDF 122–187, printed 113–178 | 88 | 300 | 30 | 17 |
-| 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 540 | 89 | 30 |
+| 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 591 | 38 | 30 |
 | 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 436 | 46 | 38 |
 | 6 | Vector-Valued Functions of Several Variables, §§6.1–6.4, PDF 371–444, printed 361–434 | 88 | 333 | 34 | 29 |
 | 7 | Integrals of Functions of Several Variables, §§7.1–7.3, PDF 445–527, printed 435–517 | 80 | 271 | 45 | 22 |
 | 8 | Metric Spaces, §§8.1–8.3, PDF 528–559, printed 518–549 | 50 | 198 | 52 | 24 |
-| **Total** | **3,421 records** | **792** | **2,858** | **361** | **202** |
+| **Total** | **3,421 records** | **792** | **2,909** | **310** | **202** |
 
 ## Chapter 1
 
@@ -132,12 +132,12 @@ independent answer claims, corrections and counterexamples.
 
 | Section | Headings | Exercise records | Implemented | Referenced | Open |
 |---|---:|---:|---:|---:|---:|
-| 4.1 Real sequences | 35 | 64 | 51 | 13 | 0 |
-| 4.2 Subsequences and sequential criteria | 13 | 19 | 16 | 3 | 0 |
-| 4.3 Numerical series | 43 | 89 | 81 | 5 | 3 |
-| 4.4 Function sequences and series | 31 | 65 | 54 | 9 | 2 |
-| 4.5 Power series | 34 | 58 | 53 | 3 | 2 |
-| **Total** | **156** | **295** | **251** | **37** | **7** |
+| 4.1 Real sequences | 35 | 64 | 54 | 10 | 0 |
+| 4.2 Subsequences and sequential criteria | 13 | 19 | 17 | 2 | 0 |
+| 4.3 Numerical series | 43 | 89 | 82 | 4 | 3 |
+| 4.4 Function sequences and series | 31 | 65 | 57 | 6 | 2 |
+| 4.5 Power series | 34 | 58 | 54 | 2 | 2 |
+| **Total** | **156** | **295** | **264** | **24** | **7** |
 
 The [30 open originals](coverage/issues.json) comprise:
 
@@ -177,7 +177,7 @@ corrections and supporting witnesses.
 | 5.2 Limits and continuity | 15 | 40 | 35 | 3 | 2 |
 | 5.3 Partial derivatives and the differential | 25 | 52 | 46 | 3 | 3 |
 | 5.4 Chain rule and Taylor expansion | 25 | 37 | 35 | 0 | 2 |
-| **Total** | **98** | **191** | **167** | **15** | **9** |
+| **Total** | **98** | **191** | **168** | **14** | **9** |
 
 The [38 open originals](coverage/issues.json) are distinct from the
 drafted corrections:

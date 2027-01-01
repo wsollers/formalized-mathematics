@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Forward
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 open Rearranging (pos neg toTop prescribe diff)
 variable {x y : ℕ → ℝ} {a b : ℝ}
@@ -42,13 +42,13 @@ theorem exercise_4_3_33 :
   let k := fun n : ℕ => 2*n
   let f := fun n => (-1:ℝ)^n/idx n
   have t : OrderedSum (block f k) (log 2) := by
-    unfold OrderedSum definition_2_5_1
+    unfold OrderedSum
     rw [blockSum k rfl]; exact h.comp oddsStrict.tendsto_atTop
   refine ⟨h,?_⟩
   convert scaleOrdered 2 t using 1
   ext n
   unfold block k
-  rw [show 2*(n+1) = 2*n+1+1 by omega,remark_2_5_3,remark_2_5_3]
+  rw [show 2*(n+1) = 2*n+1+1 by omega,prefixSucc,prefixSucc]
   simp [f,idx,pow_succ,pow_mul]
   have e : (0:ℝ) < 2*((n:ℝ)+1)-1 := by linarith [Nat.cast_nonneg (α := ℝ) n]
   field_simp; ring
@@ -64,7 +64,7 @@ theorem exercise_4_3_34_corrected
       (show Summable (fun i => 1/(idx i)^2) by
         rw [show (fun i => 1 / idx i ^ 2) = pTerm 2 by funext i; simp [pTerm]]
         exact (nonnegBridge (fun i => (show 0 ≤ pTerm (2:ℝ) i by
-          unfold pTerm idx; positivity))).mp ((proposition_2_5_17 _).mpr (by norm_num)))
+          unfold pTerm idx; positivity))).mp ((pSeries _).mpr (by norm_num)))
     intro i
     apply one_div_le_one_div_of_le (pow_pos (idxPos _) _)
     unfold idx
@@ -73,21 +73,21 @@ theorem exercise_4_3_34_corrected
   have m : block x k = fun n => 2/3*f n := by
     ext n
     unfold block k
-    rw [show 3*(n+1) = 3*n+2+1 by omega,remark_2_5_3,remark_2_5_3,remark_2_5_3,
+    rw [show 3*(n+1) = 3*n+2+1 by omega,prefixSucc,prefixSucc,prefixSucc,
       (e n).1,(e n).2.1,(e n).2.2]
     unfold f idx; field_simp; ring
   have t := scaleOrdered (2/3) v.hasSum.tendsto_sum_nat
   rw [← m] at t
-  unfold OrderedSum definition_2_5_1 at t
+  unfold OrderedSum at t
   rw [blockSum k rfl] at t
   have z (j : ℝ) : Lim (fun n => 1/(3*(n:ℝ)+j)) 0 := by
     apply tendsto_const_nhds.div_atTop
     exact tendsto_atTop_add_const_right _ _ (tendsto_natCast_atTop_atTop.const_mul_atTop (by norm_num))
-  refine ⟨_,v.hasSum.tendsto_sum_nat,definition_2_1_2.mpr fun ε p => ?_⟩
+  refine ⟨_,v.hasSum.tendsto_sum_nat,limitEps.mpr fun ε p => ?_⟩
   have h : Lim (fun n => prefixSum x (3*n+1)) (2/3*∑' i, f i) := by
-    simpa [remark_2_5_3,e,k,Function.comp_def] using t.add (z 1)
+    simpa [prefixSucc,e,k,Function.comp_def] using t.add (z 1)
   have l : Lim (fun n => prefixSum x (3*n+2)) (2/3*∑' i, f i) := by
-    simpa [remark_2_5_3,e,div_eq_mul_inv] using h.add ((z 2).const_mul (-2))
+    simpa [prefixSucc,e,div_eq_mul_inv] using h.add ((z 2).const_mul (-2))
   obtain ⟨N,H⟩ := eventually_atTop.mp ((Metric.tendsto_nhds.mp t ε p).and
     ((Metric.tendsto_nhds.mp h ε p).and (Metric.tendsto_nhds.mp l ε p)))
   refine ⟨3*N,fun n hn => ?_⟩

@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Endpoints
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 
 def blockStart : ℕ → ℕ
@@ -46,13 +46,13 @@ theorem answer_4_5_23 (x : ℝ) :
   have e (n) (h : 1 ≤ n) : Convolution f (fun _ => 1) n = 0 := by
     obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
     induction k with
-    | zero => norm_num [Convolution,p104_l38,Finset.sum_range_succ,f]
+    | zero => norm_num [Convolution,Finset.sum_range_succ,f]
     | succ k ih =>
-      simp only [Convolution,p104_l38,mul_one] at ih ⊢
+      simp only [Convolution,mul_one] at ih ⊢
       rw [Finset.sum_range_succ,ih (by omega)]; simp [f]
   have t := p212_l03 (x := Power (Convolution f (fun _ => 1)) x) 1
-    (fun n h => by simp [Power,p106_l65,e n h])
-  simpa [prefixSum,Power,p106_l65,Convolution,p104_l38,f] using t
+    (fun n h => by simp [Power,e n h])
+  simpa [prefixSum,Power,Convolution,f] using t
 
 -- @287:22-22 RatioLimitsForceTheSameRootLimit
 theorem p287_l22_sandwich (u : ℕ → ℝ) (h : ∀ᶠ n in atTop, u n ≠ 0) (L : EReal)

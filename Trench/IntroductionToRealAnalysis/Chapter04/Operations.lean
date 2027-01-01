@@ -5,14 +5,14 @@ import Mathlib.Analysis.Normed.Group.Tannery
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {x y : ℕ → ℝ} {a b r : ℝ}
 
 -- @217:6-52 IntegralTestOnIntegerRay
 abbrev theorem_4_3_10 := @Lebl.BasicAnalysis1.Chapter05.proposition_5_5_13
 -- @217:53-79 PowerSeriesOfReciprocals
-abbrev example_4_3_7_power := proposition_2_5_17
+abbrev example_4_3_7_power := pSeries
 -- @217:53-79 SingleLogarithmDenominatorThreshold
 abbrev example_4_3_7_log := Ordered.logThreshold
 -- @238:49-50 ConvergentProductValue
@@ -26,9 +26,9 @@ theorem example_4_3_27 :
   intro z
   have e : z = fun i => -halfPower i := by ext n; simp [z,halfPower,pow_succ,neg_div]
   have c : Convolution z z = Convolution halfPower halfPower := by
-    ext n; simp [e,Convolution,p104_l38]
+    ext n; simp [e,Convolution]
   rw [c,e]
-  obtain ⟨⟨⟨s,t⟩,h⟩,k⟩ := example_2_6_6
+  obtain ⟨⟨⟨s,t⟩,h⟩,k⟩ := inverseRootProduct
   exact ⟨⟨⟨_,by simpa using scaleOrdered (-1) t⟩,by simpa [absolute] using h⟩,k⟩
 -- @238:87-88 OrderedUniquenessExercise
 abbrev exercise_4_3_1 := @theorem_4_3_2
@@ -39,15 +39,15 @@ abbrev exercise_4_3_3_b := @Ordered.insertion
 -- @239:19-24 FixedLengthBlocksVanish
 theorem exercise_4_3_4_a (h : seriesConv x) (k : ℕ) :
     Lim (fun n => ∑ i ∈ Finset.range (k+1), x (n+i)) 0 := by
-  have t := proposition_2_5_9 h
+  have t := termsVanish h
   simpa using (tendsto_finset_sum (Finset.range (k+1)) fun i _ =>
     t.comp (tendsto_add_atTop_nat i))
 -- @239:25-26 VanishingBlocksDoNotSuffice
 theorem exercise_4_3_4_b : ¬seriesConv reciprocal ∧
     ∀ k : ℕ, Lim (fun n => ∑ i ∈ Finset.range (k+1), reciprocal (n+i)) 0 := by
-  refine ⟨example_2_5_11.2,fun k => ?_⟩
+  refine ⟨harmonicDiverges.2,fun k => ?_⟩
   simpa using (tendsto_finset_sum (Finset.range (k+1)) fun i _ =>
-    example_2_1_4.comp (tendsto_add_atTop_nat i))
+    reciprocalZero.comp (tendsto_add_atTop_nat i))
 -- @239:27-28 TailRemainderExercise
 abbrev exercise_4_3_5 := @corollary_4_3_7
 
@@ -58,7 +58,7 @@ lemma smallOfConv (h : seriesConv x) : SmallRemainder x := by
   exact corollary_4_3_7 t
 -- @239:29-32 PowerRemaindersVanish
 theorem exercise_4_3_6_a (p : 1 < r) : SmallRemainder (pTerm r) :=
-  smallOfConv ((proposition_2_5_17 r).mpr p)
+  smallOfConv ((pSeries r).mpr p)
 -- @239:33-34 AlternatingHarmonicRemainders
 theorem exercise_4_3_6_b : SmallRemainder (fun n => (-1:ℝ)^(n+1)/idx n) := by
   apply smallOfConv
@@ -69,9 +69,9 @@ theorem exercise_4_3_6_b : SmallRemainder (fun n => (-1:ℝ)^(n+1)/idx n) := by
 -- @239:35-36 InterleavingComparison
 theorem exercise_4_3_7 (h : ∀ n, 0 ≤ y n ∧ y n ≤ x n ∧ x n ≤ y (n+1)) :
     seriesConv x ↔ seriesConv y :=
-  ⟨(proposition_2_5_16 (fun _ => (h _).1) (fun _ => (h _).2.1)).1,fun t =>
-    (proposition_2_5_16 (fun _ => (h _).1.trans (h _).2.1) (fun _ => (h _).2.2)).1
-      ((proposition_2_5_6 1).mp t)⟩
+  ⟨(comparison (fun _ => (h _).1) (fun _ => (h _).2.1)).1,fun t =>
+    (comparison (fun _ => (h _).1.trans (h _).2.1) (fun _ => (h _).2.2)).1
+      ((tailConv 1).mp t)⟩
 
 open Lebl.BasicAnalysis1.Chapter05 in
 -- @239:71-81 PositiveIntegralByUnitCells
@@ -82,11 +82,11 @@ theorem exercise_4_3_9 {f : ℝ → ℝ} (u : Ray f a) (p : ∀ z ≥ a, 0 ≤ f
     induction n with
     | zero => simp [prefixSum,(point f a).2]
     | succ n ih =>
-      rw [remark_2_5_3,ih,u.split (show a ≤ a+n by simp)
+      rw [prefixSucc,ih,u.split (show a ≤ a+n by simp)
         (show a+n ≤ a+((n+1:ℕ):ℝ) by simp)]
       simp [add_assoc]
   have t := tendsto_atTop_add_const_left atTop a (tendsto_natCast_atTop_atTop (R := ℝ))
-  simp only [seriesConv,OrderedSum,definition_2_5_1,e]
+  simp only [seriesConv,OrderedSum,e]
   constructor
   · rintro ⟨L,_,h⟩; exact ⟨_,h.comp t⟩
   · rintro ⟨L,h⟩
@@ -107,7 +107,7 @@ theorem exercise_4_3_21_c :
   have u (n) : z (n+1)/z n = -2 := by
     rw [div_eq_iff (k n)]; unfold z; rw [pow_succ,pow_succ]; ring
   refine ⟨k,by simp [eHigh,liftSeq,u]; exact EReal.coe_lt_coe_iff.mpr (by norm_num : (-2:ℝ) < 1),?_⟩
-  simpa only [z,mul_pow] using (example_2_5_10 (r := -1*2) (.inr (by norm_num)))
+  simpa only [z,mul_pow] using (geometricDiverges (r := -1*2) (.inr (by norm_num)))
 -- @241:90-91 SignedRaabeCounterexample
 theorem exercise_4_3_21_d :
     let z := fun n : ℕ => (-1:ℝ)^n
@@ -118,7 +118,7 @@ theorem exercise_4_3_21_d :
     refine ((tendsto_natCast_atTop_atTop (R := ℝ)).atTop_mul_const_of_neg
       (by norm_num : (-2:ℝ) < 0)).congr' (Eventually.of_forall fun n => ?_)
     unfold z; dsimp only; rw [pow_succ,mul_div_cancel_left₀ _ (by simp)]; ring
-  rw [exercise_2_3_14_b.mp h]; simpa using EReal.bot_lt_coe (-1)
+  rw [bottomLimit.mp h]; simpa using EReal.bot_lt_coe (-1)
 -- @241:92-94 EventuallyOneSign
 theorem exercise_4_3_22 (h : seriesConv x)
     (p : (∀ᶠ n in atTop, 0 ≤ x n) ∨ (∀ᶠ n in atTop, x n ≤ 0)) : absolute x := by
@@ -143,14 +143,14 @@ theorem exercise_4_3_29 (h : seriesConv (fun n => x n^2)) (k : seriesConv (fun n
     absolute (x*y) := by
   obtain ⟨s,t⟩ := h
   obtain ⟨l,u⟩ := k
-  apply (proposition_2_5_16 (fun _ => abs_nonneg _) _).1 ⟨_,addOrdered t u⟩
+  apply (comparison (fun _ => abs_nonneg _) _).1 ⟨_,addOrdered t u⟩
   intro n; rw [Pi.mul_apply,abs_le]
   constructor <;> nlinarith [sq_nonneg (x n-y n),sq_nonneg (x n+y n),sq_nonneg (x n)]
 -- @242:58-61 DivergentSquaresForceConditional
 theorem exercise_4_3_30_a (h : seriesConv x) (k : ¬seriesConv (fun i => x i^2)) :
     Conditional x := by
   refine ⟨h,fun e => k ?_⟩
-  have t := (proposition_2_5_9 h).abs
+  have t := (termsVanish h).abs
   rw [abs_zero] at t
   apply eventualCompare _ e
   filter_upwards [t.eventually (gt_mem_nhds zero_lt_one)] with n hn
@@ -158,7 +158,7 @@ theorem exercise_4_3_30_a (h : seriesConv x) (k : ¬seriesConv (fun i => x i^2))
 -- @242:62-63 AlternatingInverseRootSquares
 theorem exercise_4_3_30_b : Conditional halfPower ∧
     Tendsto (prefixSum (fun i => halfPower i^2)) atTop atTop := by
-  refine ⟨example_2_6_6.1,?_⟩
+  refine ⟨inverseRootProduct.1,?_⟩
   have e (i : ℕ) : halfPower i^2 = reciprocal i := by
     unfold halfPower; rw [div_pow,← pow_mul,mul_comm i 2,pow_mul]; simp [sq_sqrt (idxPos i).le,reciprocal]
   simp_rw [e]; exact Real.tendsto_sum_range_one_div_nat_succ_atTop
@@ -197,7 +197,7 @@ abbrev exercise_4_3_40 := @mertensLeft
 theorem p243_l90 (x y : ℕ → ℝ) (n : ℕ) (B : ℝ) :
     prefixSum (Convolution x y) n-prefixSum x n*B =
       ∑ i ∈ Finset.range n, x i*(prefixSum y (n-i)-B) := by
-  rw [p105_l10]; simp [prefixSum,mul_sub,Finset.sum_sub_distrib,Finset.sum_mul]
+  rw [convolutionPrefix]; simp [prefixSum,mul_sub,Finset.sum_sub_distrib,Finset.sum_mul]
 -- @244:23-34 DominatedSeriesLimit
 theorem exercise_4_3_42 (f : ℕ → ℕ → ℝ) (t : ∀ k, Lim (fun n => f n k) (x k))
     (p : ∀ n k, |f n k| ≤ y k) (s : seriesConv y) :
@@ -213,11 +213,11 @@ theorem exercise_4_3_42 (f : ℕ → ℕ → ℝ) (t : ∀ k, Lim (fun n => f n 
 -- @244:35-38 SaturatingDivergentTerms
 theorem exercise_4_3_43 (p : ∀ n, 0 < x n) (h : ¬seriesConv x) :
     Tendsto (prefixSum (fun n => x n/(1+x n))) atTop atTop := by
-  apply (p092_l30 (fun n => div_nonneg (p n).le (by have := p n; positivity))).2.2
+  apply (nonnegPrefixes (fun n => div_nonneg (p n).le (by have := p n; positivity))).2.2
   rintro ⟨s,t⟩
   apply h
   apply eventualCompare _ ⟨_,scaleOrdered 2 t⟩
-  filter_upwards [(proposition_2_5_9 ⟨_,t⟩).eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/2))]
+  filter_upwards [(termsVanish ⟨_,t⟩).eventually (gt_mem_nhds (by norm_num : (0:ℝ) < 1/2))]
     with n hn
   have d := p n
   have q : 0 < 1+x n := by positivity

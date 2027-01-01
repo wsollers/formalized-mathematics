@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Oscillatory
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
 open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
-open Lebl.BasicAnalysis1.Chapter04 (DerivativesOn)
+open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 
 theorem exercise_3_4_19 {g d h : ℝ → ℝ} (G : DerivativesOn g d (Ici 0))

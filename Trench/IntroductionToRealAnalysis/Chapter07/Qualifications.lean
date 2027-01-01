@@ -19,7 +19,7 @@ theorem exercise_7_2_10_counterexample :
     ∃ F : ℝ → ℝ → ℝ,
       Riemann (planeBox 0 1 2 3) (fun x => F (x 0) (x 1)) ∧
       ¬ RI (fun x => upper (segmentBox 0 1) (fun y => F x (y 0))) 0 1 := by
-  let g := fun x : ℝ => if x ∈ Lebl.BasicAnalysis1.Chapter03.rationals then (0:ℝ) else 1
+  let g := fun x : ℝ => if x ∈ Chapter02.RealFunctions.rationals then (0:ℝ) else 1
   let F := fun x y : ℝ => if y ≤ 1 then g x else 0
   have r := theorem_10_1_15 (s := planeBox 0 1 2 3) (f := fun _ => 0)
     isCompact_Icc continuousOn_const

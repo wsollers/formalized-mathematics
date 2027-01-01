@@ -5,7 +5,7 @@ import Mathlib.Topology.Instances.EReal.Lemmas
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Lebl.BasicAnalysis1.Chapter02
+open RealSequences
 open Filter Set Real
 open scoped Topology
 variable {x y : ℕ → ℝ} {a b r : ℝ} {s t : EReal}
@@ -87,12 +87,12 @@ theorem theorem_4_1_9_b (u : BddBelow (range x)) (v : ¬ Tendsto x atTop atTop) 
     exact ⟨N,fun n hn => by linarith [g n hn],k.mono fun n hn => ⟨hn.1,by linarith [hn.2]⟩⟩
 
 -- @197:51-198:7 MonotoneTailEnvelopes
-abbrev p197_l51 := proposition_2_3_13
+abbrev p197_l51 := envelopeLimits
 -- @198:60-199:8 OrderedUniqueTailLimits
 theorem theorem_4_1_11 (x : ℕ → ℝ) :
     (∃! z, Tendsto (eUpper x) atTop (𝓝 z)) ∧
     (∃! z, Tendsto (eLower x) atTop (𝓝 z)) ∧ eLow x ≤ eHigh x := by
-  obtain ⟨_,_,p,q⟩ := proposition_2_3_13 x
+  obtain ⟨_,_,p,q⟩ := envelopeLimits x
   exact ⟨⟨_,p,fun _ h => tendsto_nhds_unique h p⟩,
     ⟨_,q,fun _ h => tendsto_nhds_unique h q⟩,liminf_le_limsup⟩
 -- @199:64-82 EqualEnvelopesCriterion
@@ -149,7 +149,7 @@ theorem exercise_4_1_22 (u : Tendsto (liftSeq x) atTop (𝓝 s))
         (h.eventually (eventually_gt_atTop 0)).mono fun _ z => z.ne'⟩
     · rw [inv_zero]; exact ⟨tendsto_inv_atBot_zero.comp h,
         (h.eventually (eventually_lt_atBot 0)).mono fun _ z => z.ne⟩
-  refine ⟨⟨?_,e.2⟩,by simpa using example_2_1_4.neg,?_⟩
+  refine ⟨⟨?_,e.2⟩,by simpa using reciprocalZero.neg,?_⟩
   · unfold liftSeq; simpa [liftSeq,div_eq_mul_inv] using EReal.Tendsto.mul u (EReal.tendsto_coe.mpr e.1)
       (.inr (by simp)) (.inr (by simp)) (by simpa) (by simpa)
   · simpa [reciprocal,Function.comp_def] using tendsto_neg_atTop_atBot.comp idxTop
@@ -229,8 +229,8 @@ theorem exercise_4_1_32 (t : Lim x a) (p : (range x).Finite) : ∀ᶠ n in atTop
   by_contra e; exact h ⟨mem_range_self n,e⟩
 -- @204:68-74 TwoTermAverageCauchy
 theorem exercise_4_1_33 (s : ∀ n, x (n+2) = (x (n+1)+x n)/2) : conv x := by
-  apply theorem_2_4_5.mp
-  apply exercise_2_4_2 (by norm_num : (0:ℝ) < 1/2) (by norm_num)
+  apply cauchyConv.mp
+  apply contractiveCauchy (by norm_num : (0:ℝ) < 1/2) (by norm_num)
   intro i
   rw [s,show (x (i+1)+x i)/2-x (i+1) = -(1/2)*(x (i+1)-x i) by ring,abs_mul]
   norm_num
@@ -243,7 +243,7 @@ theorem exercise_4_1_34_b :
   intro z
   constructor
   · rintro ⟨l,t⟩
-    exact example_2_1_5 ⟨_,((t.const_mul 2).const_sub 1).congr'
+    exact swingDiverges ⟨_,((t.const_mul 2).const_sub 1).congr'
       (Eventually.of_forall fun i => by unfold z; ring)⟩
   · have e (n : ℕ) : ∑ i ∈ Finset.range n, z i = (n:ℝ)/2+(1-(-1:ℝ)^n)/4 := by
       induction n with

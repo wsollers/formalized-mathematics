@@ -4,7 +4,7 @@ import Mathlib.Topology.Algebra.Polynomial
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Polynomial Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Polynomial RealSequences PowerFunctions
 open scoped Topology Polynomial
 variable {P Q : ℝ[X]} {u v : ℕ → ℝ} {x r : ℝ}
 
@@ -52,11 +52,11 @@ lemma weightRadius (p : P ≠ 0) (q : Q ≠ 0) : Radius (Power (weight P Q)) 1 :
 lemma insideMult (t : seriesConv (Power u r)) (g : Radius (Power v) 1)
     (e : |x| < |r|) : absolute (Power (u*v) x) := by
   have p : r ≠ 0 := abs_pos.mp ((abs_nonneg x).trans_lt e)
-  have b := proposition_2_1_7 ⟨_,proposition_2_5_9 t⟩
+  have b := convBounded ⟨_,termsVanish t⟩
   have a := g.2.1 (x/r) (by rw [abs_div,div_lt_iff₀ (abs_pos.mpr p),one_mul]; exact e)
   convert boundedProduct b a using 1
   ext n
-  simp only [Power,p106_l65,Pi.mul_apply,div_pow]
+  simp only [Power,Pi.mul_apply,div_pow]
   field_simp
 
 lemma weightTransport (p : P ≠ 0) (q : Q ≠ 0)
@@ -65,7 +65,7 @@ lemma weightTransport (p : P ≠ 0) (q : Q ≠ 0)
   apply absoluteBridge.mpr
   refine (absoluteBridge.mp h).congr_atTop ?_
   filter_upwards [eventualEval p,eventualEval q] with n a b
-  simp only [Power,p106_l65,Pi.mul_apply,weight]
+  simp only [Power,Pi.mul_apply,weight]
   field_simp
 
 -- @286:31-33 NonzeroRationalWeightsPreserveAllRadii
@@ -97,7 +97,7 @@ lemma weightSquares (q : Q ≠ 0) (d : P.natDegree+2 ≤ Q.natDegree) :
     absolute (weight P Q) := by
   by_cases p : P = 0
   · subst P; exact absoluteBridge.mpr (by unfold weight; simp)
-  obtain ⟨C,h⟩ := proposition_2_1_7 ⟨_,(normalizedEval p).div (normalizedEval q)
+  obtain ⟨C,h⟩ := convBounded ⟨_,(normalizedEval p).div (normalizedEval q)
     (leadingCoeff_ne_zero.mpr q)⟩
   apply squareMajor C
   filter_upwards [eventually_ge_atTop 1,eventualEval q] with n hn e
@@ -113,13 +113,13 @@ lemma weightSquares (q : Q ≠ 0) (d : P.natDegree+2 ≤ Q.natDegree) :
   exact pow_le_pow_right₀ k (by omega)
 
 lemma unitWeight (h : |r| = 1) : absolute (Power u r) ↔ absolute u := by
-  simp [absolute,Power,p106_l65,abs_mul,abs_pow,h]
+  simp [absolute,Power,abs_mul,abs_pow,h]
 
 lemma weightObstruction (p : P ≠ 0) (q : Q ≠ 0) (h : |r| = 1)
     (k : seriesConv (Power (weight P Q) r)) : P.natDegree < Q.natDegree := by
   by_contra! d
-  have v := (proposition_2_5_9 k).abs
-  simp only [Power,p106_l65,abs_mul,abs_pow,h,one_pow,mul_one,abs_zero] at v
+  have v := (termsVanish k).abs
+  simp only [Power,abs_mul,abs_pow,h,one_pow,mul_one,abs_zero] at v
   have t := ((normalizedEval p).div (normalizedEval q) (leadingCoeff_ne_zero.mpr q)).abs
   have e : Lim (fun n => |P.eval (n:ℝ)/(n:ℝ)^P.natDegree /
       (Q.eval (n:ℝ)/(n:ℝ)^Q.natDegree)|) 0 := by
@@ -176,12 +176,12 @@ lemma simpleUnit (p : P ≠ 0) (q : Q ≠ 0) (d : Q.natDegree = P.natDegree+1)
   · rintro ⟨b,l⟩
     refine ⟨c⁻¹*(b+(-1)*s),?_⟩
     convert scaleOrdered c⁻¹ (addOrdered l (scaleOrdered (-1) t)) using 1
-    ext n; simp only [Power,p106_l65,← show c = P.leadingCoeff/Q.leadingCoeff from rfl]
+    ext n; simp only [Power,← show c = P.leadingCoeff/Q.leadingCoeff from rfl]
     field_simp <;> ring
   rintro ⟨b,l⟩
   refine ⟨s+c*b,?_⟩
   convert addOrdered t (scaleOrdered c l) using 1
-  ext n; simp only [Power,p106_l65,c]; ring
+  ext n; simp only [Power,c]; ring
 
 -- @242:50-53 RationalGeometricClassification
 theorem exercise_4_3_28_corrected (p : P ≠ 0) (q : Q ≠ 0) :

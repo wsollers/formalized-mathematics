@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Lebl.BasicAnalysis1.Chapter02 Filter Set Real
+open RealSequences Filter Set Real
 open scoped Topology
 variable {x y : ℕ → ℝ} {a b r : ℝ}
 
@@ -12,10 +12,10 @@ variable {x y : ℕ → ℝ} {a b r : ℝ}
 theorem exercise_4_1_1 (h : ∀ᶠ n in atTop, 0 ≤ x n) (t : Lim x a) : 0 ≤ a :=
   le_of_tendsto_of_tendsto tendsto_const_nhds t h
 -- @202:6-8 VanishingAbsoluteError
-abbrev exercise_4_1_2_a := @p067_l70
+abbrev exercise_4_1_2_a := @distanceLimit
 -- @202:9-11 TailErrorSqueeze
 theorem exercise_4_1_2_b (h : ∀ᶠ n in atTop, |x n-a| ≤ y n) (t : Lim y 0) : Lim x a :=
-  p067_l70.mpr (tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds t
+  distanceLimit.mpr (tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds t
     (Eventually.of_forall fun _ => abs_nonneg _) h)
 
 def Eps (x : ℕ → ℝ) (a : ℝ) := ∀ ε : ℝ, 0 < ε → ∃ N, ∀ n ≥ N, |x n-a| < ε
@@ -28,7 +28,7 @@ lemma invN : Lim (fun n => 1/(n:ℝ)) 0 := by
 
 -- @202:12-16 TwoPlusReciprocalTolerance
 theorem exercise_4_1_3_a : Eps (fun n => 2+1/((n:ℝ)+1)) 2 :=
-  epsBound example_2_1_4 (Eventually.of_forall fun n => by
+  epsBound reciprocalZero (Eventually.of_forall fun n => by
     simp [reciprocal,idx,abs_of_pos (show 0 < (n:ℝ)+1 by positivity)])
 -- @202:12-18 ShiftRatioTolerance
 theorem exercise_4_1_3_b (a b : ℝ) : Eps (fun n => (a+n)/(b+n)) 1 := by
@@ -99,18 +99,18 @@ theorem exercise_4_1_4_d : Eps (fun n => √((n:ℝ)^2+n)-n) (1/2) := by
 -- @564:95-95 QuadraticAnswerRefuted
 theorem answer_4_1_4_b_counterexample : ¬ Eps (fun n => ((n:ℝ)^2+2*n+2)/(n^2+n)) (1/2) :=
   fun h => (by norm_num : (1:ℝ) ≠ 1/2) (tendsto_nhds_unique
-    (definition_2_1_2.mpr exercise_4_1_4_b) (definition_2_1_2.mpr h))
+    (limitEps.mpr exercise_4_1_4_b) (limitEps.mpr h))
 -- @564:96-97 RootSineAnswerRefuted
 theorem answer_4_1_4_c_counterexample : ¬ Eps (fun n => sin n/√(n:ℝ)) (1/2) :=
   fun h => (by norm_num : (0:ℝ) ≠ 1/2) (tendsto_nhds_unique
-    (definition_2_1_2.mpr exercise_4_1_4_c) (definition_2_1_2.mpr h))
+    (limitEps.mpr exercise_4_1_4_c) (limitEps.mpr h))
 
 -- @195:54-77 DampedSineAndShiftedFraction
 theorem example_4_1_9 :
     Lim (fun n => 1/(n:ℝ)*sin (n*π/4)+2*(1+3/n)/(1+1/n)) 2 := by
   have h : Lim (fun n => 1+3/(n:ℝ)) 1 := by
     simpa [div_eq_mul_inv] using (invN.const_mul 3).const_add 1
-  simpa using (definition_2_1_2.mpr exercise_4_1_3_c).add
+  simpa using (limitEps.mpr exercise_4_1_3_c).add
     ((h.const_mul 2).div (invN.const_add 1) (by norm_num))
 
 -- @196:3-24 LogRootRatio
@@ -133,11 +133,11 @@ theorem exercise_4_1_5 :
     by_contra d; exact lt_irrefl _ (h _ (abs_pos.mpr (sub_ne_zero.mpr d)) n hn)⟩,
     fun ⟨N,h⟩ => ⟨N,fun ε e n hn => by simpa [h n hn]⟩⟩
 -- @202:37-38 AbsoluteValueLimit
-abbrev exercise_4_1_6 := @proposition_2_2_7
+abbrev exercise_4_1_6 := @absLimit
 -- @202:39-41 SmallDifferenceTransfer
 theorem exercise_4_1_7 (t : Lim x a) (h : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, |x n-y n| < ε) :
     Lim y a := by
-  have u : Lim (x-y) 0 := definition_2_1_2.mpr fun ε p =>
+  have u : Lim (x-y) 0 := limitEps.mpr fun ε p =>
     eventually_atTop.mp (by simpa using h ε p)
   simpa using t.sub u
 -- @202:42-43 MonotoneProofCompletion
@@ -216,7 +216,7 @@ theorem exercise_4_1_11_c : conv x := ⟨_,(newtonData p q s).2.2⟩
 theorem exercise_4_1_11_d : Lim x (√a) := (newtonData p q s).2.2
 end
 -- @202:81-83 MonotoneEscape
-abbrev exercise_4_1_12 := @proposition_2_3_10
+abbrev exercise_4_1_12 := @monotoneEscape
 -- @202:84-85 TailSamplingProof
 abbrev exercise_4_1_13 := @theorem_4_1_7
 

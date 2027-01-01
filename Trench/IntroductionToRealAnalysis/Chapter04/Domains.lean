@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Averages
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 variable {S : Set ℝ} {a r x : ℝ}
 
@@ -96,8 +96,8 @@ theorem exercise_4_4_5_b :
     gcongr
   intro u
   have k : UC F (fun _ => 1) (Ioo (0:ℝ) 1) := by
-    refine p229_l35.mpr fun ε he => ?_
-    obtain ⟨N,t⟩ := p229_l35.mp u ε he
+    refine uniformlyEps.mpr fun ε he => ?_
+    obtain ⟨N,t⟩ := uniformlyEps.mp u ε he
     exact ⟨N,fun n hn x hx => by simpa [f,abs_of_pos hx.1,hx.2] using t n hn x ⟨hx.2.ne,by linarith [hx.1]⟩⟩
   have l : Lim (fun _ => (1:ℝ)/2) 1 := boundarySmall (Ioo_mem_nhdsLT zero_lt_one) k
     (fun n => by
@@ -173,7 +173,7 @@ theorem exercise_4_4_7_f :
     UC (fun n x => (n:ℝ)*sin (x/n)) id S ↔ ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r := by
   constructor
   · intro u
-    obtain ⟨N,t⟩ := p229_l35.mp u 1 one_pos
+    obtain ⟨N,t⟩ := uniformlyEps.mp u 1 one_pos
     refine ⟨N+1,fun x hx => ?_⟩
     have v := t N le_rfl x hx
     rw [id_eq,abs_sub_comm] at v
@@ -200,8 +200,8 @@ theorem answer_4_4_7_g (h : ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r) :
   obtain ⟨r,b⟩ := h
   have k := (exercise_4_4_7_f (S := (fun x : ℝ => x/2) '' S)).mpr
     ⟨r/2,by rintro _ ⟨x,hx,rfl⟩; rw [abs_div,abs_of_pos (by norm_num : (0:ℝ)<2)]; gcongr; exact b x hx⟩
-  refine p229_l35.mpr fun ε he => ?_
-  obtain ⟨N,t⟩ := p229_l35.mp k (ε/(2*(|r|+1))) (by positivity)
+  refine uniformlyEps.mpr fun ε he => ?_
+  obtain ⟨N,t⟩ := uniformlyEps.mp k (ε/(2*(|r|+1))) (by positivity)
   refine ⟨N,fun n hn x hx => ?_⟩
   have v := t n hn _ (mem_image_of_mem (fun x : ℝ => x/2) hx)
   simp only [id_eq] at v

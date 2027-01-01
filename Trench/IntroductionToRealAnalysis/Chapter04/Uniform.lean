@@ -1,20 +1,21 @@
+import Trench.IntroductionToRealAnalysis.Chapter04.PowerFunctions
 import Trench.IntroductionToRealAnalysis.Chapter04.Tests
 import Lebl.BasicAnalysis1.Chapter06.Derivatives
 import Lebl.BasicAnalysis1.Chapter06.BoundedConvergence
-import Lebl.BasicAnalysis1.Chapter06.UniformExercises
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
+open Lebl.BasicAnalysis1.Chapter06 (p236_l56 theorem_6_2_4 theorem_6_2_10 p240_l03)
 open scoped Topology ENNReal NNReal
 variable {S : Set ℝ} {F G : ℕ → ℝ → ℝ} {f g : ℝ → ℝ} {a b c r : ℝ}
 
 -- @244:47-52 PointwiseFunctionLimit
-abbrev definition_4_4_1 := @definition_6_1_1
+abbrev definition_4_4_1 := @PW
 
 lemma smallOn {d : ℕ → ℝ} (t : Lim d 0)
     (h : ∀ᶠ n in atTop, ∀ x ∈ S, |F n x - f x| ≤ d n) : UC F f S := by
-  refine p229_l35.mpr fun ε he => eventually_atTop.mp ?_
+  refine uniformlyEps.mpr fun ε he => eventually_atTop.mp ?_
   filter_upwards [h,t.eventually (gt_mem_nhds he)] with n hn e x hx
   exact (hn x hx).trans_lt e
 
@@ -109,15 +110,15 @@ theorem lemma_4_4_2 (S : Set ℝ) (f g : ℝ → ℝ) :
     exact (magDiff S g f).trans_eq h
 
 -- @247:3-12 UniformFunctionLimit
-abbrev definition_4_4_3 := @definition_6_1_6
+abbrev definition_4_4_3 := @UC
 -- @247:13-19 UniformGraphStrip
-abbrev p247_l13 := @p230_l05
+abbrev p247_l13 := @uniformBand
 -- @248:14-21 PointwiseEpsilonIndex
-abbrev theorem_4_4_4_a := @proposition_6_1_5
+abbrev theorem_4_4_4_a := @pointwiseEps
 -- @248:22-32 SimultaneousEpsilonIndex
-abbrev theorem_4_4_4_b := @p229_l35
+abbrev theorem_4_4_4_b := @uniformlyEps
 -- @249:3-5 UniformImpliesEachPoint
-abbrev theorem_4_4_5 := @proposition_6_1_7
+abbrev theorem_4_4_5 := @uniformPointwise
 -- @249:8-19 OppositePeaksAndExactMagnitude
 theorem p249_l08 (n : ℕ) (hn : 0 < n) :
     peak n (1/n) = n ∧ peak n (-1/n) = -(n:ℝ) ∧
@@ -144,7 +145,7 @@ theorem example_4_4_6 : ¬ UC peak (fun _ => 0) univ ∧
     ∀ r : ℝ, 0 < r → UC peak (fun _ => 0) {x | r ≤ |x|} := by
   constructor
   · intro u
-    obtain ⟨N,h⟩ := p229_l35.mp u 1 one_pos
+    obtain ⟨N,h⟩ := uniformlyEps.mp u 1 one_pos
     have e := h (N+1) (by omega) (1/((N:ℝ)+1)) (mem_univ _)
     have p : ((N:ℝ)+1)*(1/(N+1)) = 1 := by field_simp
     rw [← Nat.cast_add_one, (p249_l08 (N+1) (by omega)).1] at e
@@ -192,7 +193,7 @@ theorem example_4_4_7 : PW (fun n x => x^n) endpoint (Icc 0 1) ∧
   · by_cases z : x = 1
     · subst x; simp [endpoint,Lim]
     simpa [endpoint,z] using tendsto_pow_atTop_nhds_zero_of_lt_one hx.1 (lt_of_le_of_ne hx.2 z)
-  · obtain ⟨n,w⟩ := p229_l35.mp h (1/2) (by norm_num)
+  · obtain ⟨n,w⟩ := uniformlyEps.mp h (1/2) (by norm_num)
     have u : Tendsto (fun x : ℝ => x^n) (𝓝[<] 1) (𝓝 1) := by
       simpa [Pi.pow_def] using ((continuous_id.pow n).continuousWithinAt (x := (1:ℝ)) (s := Iio 1)).tendsto
     obtain ⟨x,⟨hx,hx'⟩,e⟩ := (((eventually_mem_set.mpr self_mem_nhdsWithin).and
@@ -236,7 +237,7 @@ theorem p249_l41 (n : ℕ) (hr : 0 ≤ r) (h : r < 1) :
 theorem p249_l45 (c : IsClosed S) (h : S ⊆ Ico 0 1) :
     UC (fun n x => x^n) endpoint S := by
   rcases S.eq_empty_or_nonempty with rfl|k
-  · exact p229_l35.mpr fun _ _ => ⟨0,by simp⟩
+  · exact uniformlyEps.mpr fun _ _ => ⟨0,by simp⟩
   have m := isCompact_Icc.of_isClosed_subset c (h.trans Ico_subset_Icc_self)
   obtain ⟨r,hr,b⟩ := m.exists_isMaxOn k continuousOn_id
   exact (example_4_4_7.2.2 r (h hr).1 (h hr).2).mono fun x hx => ⟨(h hx).1,b hx⟩
@@ -264,7 +265,7 @@ theorem example_4_4_8 (d : Differentiable ℝ g) (p : r < 1)
 theorem theorem_4_4_7 (u : UC F f S) (ha : a ∈ S)
     (h : ∀ n, ContinuousWithinAt (F n) S a) : ContinuousWithinAt f S a := by
   refine Metric.continuousWithinAt_iff.mpr fun ε he => ?_
-  obtain ⟨n,w⟩ := p229_l35.mp u (ε/3) (by linarith)
+  obtain ⟨n,w⟩ := uniformlyEps.mp u (ε/3) (by linarith)
   obtain ⟨δ,hδ,d⟩ := Metric.continuousWithinAt_iff.mp (h n) (ε/3) (by linarith)
   refine ⟨δ,hδ,fun x hx e => ?_⟩
   have v := d hx e
@@ -273,7 +274,7 @@ theorem theorem_4_4_7 (u : UC F f S) (ha : a ∈ S)
   rw [abs_sub_comm (f x) (F n x)] at l
   linarith [abs_sub_le (F n x) (F n a) (f a),w n le_rfl x hx,w n le_rfl a ha]
 -- @252:28-31 UniformLimitContinuity
-abbrev corollary_4_4_8 := @theorem_6_2_2
+abbrev corollary_4_4_8 := @uniformContinuity
 -- @252:32-253:5 UniformRiemannIntegralLimit
 abbrev theorem_4_4_9 := @theorem_6_2_4
 open Lebl.BasicAnalysis1.Chapter05 in
@@ -299,13 +300,13 @@ theorem exercise_4_4_2 (u : PW F f S) (m : ∀ n, MonotoneOn (F n) S) : Monotone
 -- @264:27-28 MagnitudeExercise
 abbrev exercise_4_4_4 := lemma_4_4_2
 -- @264:44-47 RestrictUniformity
-abbrev exercise_4_4_6_a := @exercise_6_1_3
+abbrev exercise_4_4_6_a := @uniformSubset
 -- @264:48-51 FiniteUnionUniformity
 theorem exercise_4_4_6_b {ι : Type*} [Finite ι] {T : ι → Set ℝ}
     (h : ∀ i, UC F f (T i)) : UC F f (⋃ i, T i) := by
-  refine p229_l35.mpr fun ε he => eventually_atTop.mp ?_
+  refine uniformlyEps.mpr fun ε he => eventually_atTop.mp ?_
   have e : ∀ᶠ n in atTop, ∀ i, ∀ x ∈ T i, |F n x-f x| < ε :=
-    eventually_all.mpr fun i => eventually_atTop.mpr (p229_l35.mp (h i) ε he)
+    eventually_all.mpr fun i => eventually_atTop.mpr (uniformlyEps.mp (h i) ε he)
   filter_upwards [e] with n hn x hx
   obtain ⟨i,hi⟩ := mem_iUnion.mp hx
   exact hn i x hi
@@ -314,8 +315,8 @@ theorem exercise_4_4_6_c : ∃ T : ℕ → Set ℝ,
     (∀ i, UC peak (fun _ => 0) (T i)) ∧ ¬ UC peak (fun _ => 0) (⋃ i, T i) := by
   refine ⟨fun i => {x | 1/idx i ≤ |x|},fun i => example_4_4_6.2 _ (by positivity),fun h => ?_⟩
   apply example_4_4_6.1
-  refine p229_l35.mpr fun ε he => ?_
-  obtain ⟨N,w⟩ := p229_l35.mp h ε he
+  refine uniformlyEps.mpr fun ε he => ?_
+  obtain ⟨N,w⟩ := uniformlyEps.mp h ε he
   refine ⟨N,fun n hn x _ => ?_⟩
   by_cases hx : x = 0
   · simpa [hx,peak] using he
@@ -323,16 +324,16 @@ theorem exercise_4_4_6_c : ∃ T : ℕ → Set ℝ,
     (gt_mem_nhds (abs_pos.mpr hx))).exists
   exact w n hn x (mem_iUnion.mpr ⟨i,hi.le⟩)
 -- @264:69-71 SumOfUniformFunctionLimits
-abbrev exercise_4_4_11 := @exercise_6_1_5
+abbrev exercise_4_4_11 := @uniformAdd
 -- @264:72-265:2 ProductOfBoundedUniformLimits
 theorem exercise_4_4_12_a (u : UC F f S) (v : UC G g S)
     (h : ∀ x ∈ S, |f x| ≤ a) (k : ∀ x ∈ S, |g x| ≤ b) :
     UC (fun n x => F n x*G n x) (fun x => f x*g x) S := by
-  refine p229_l35.mpr fun ε he => ?_
+  refine uniformlyEps.mpr fun ε he => ?_
   let d := min 1 (ε/(|a|+|b|+2))
   have hd : 0 < d := by unfold d; positivity
-  obtain ⟨N,w⟩ := p229_l35.mp u d hd
-  obtain ⟨M,z⟩ := p229_l35.mp v d hd
+  obtain ⟨N,w⟩ := uniformlyEps.mp u d hd
+  obtain ⟨M,z⟩ := uniformlyEps.mp v d hd
   refine ⟨max N M,fun n hn x hx => ?_⟩
   have l := w n (le_trans (le_max_left _ _) hn) x hx
   have m := z n (le_trans (le_max_right _ _) hn) x hx
@@ -345,7 +346,7 @@ theorem exercise_4_4_12_a (u : UC F f S) (v : UC G g S)
   nlinarith [mul_le_mul l.le j (abs_nonneg _) hd.le,
     mul_le_mul ((h x hx).trans (le_abs_self _)) m.le (abs_nonneg _) (abs_nonneg _)]
 -- @265:3-5 UnboundedLimitProductFailure
-abbrev exercise_4_4_12_b := exercise_6_1_6
+abbrev exercise_4_4_12_b := slideProduct
 
 abbrev PointwiseFunctionLimit := @definition_4_4_1 -- 244:47-52
 abbrev DampedMaximumAtOne := @example_4_4_2 -- 244:79-245:16

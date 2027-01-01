@@ -1,15 +1,14 @@
-import Lebl.BasicAnalysis1.Chapter02.InfiniteLimits
-import Lebl.BasicAnalysis1.Chapter02.Recursions
-import Lebl.BasicAnalysis1.Chapter02.Cauchy
+import Trench.IntroductionToRealAnalysis.Chapter04.RealSequences
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Topology.MetricSpace.Contracting
+import Mathlib.Topology.Algebra.Order.Floor
 import Mathlib.Analysis.Calculus.MeanValue
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Lebl.BasicAnalysis1.Chapter02 Filter Set Real
+open RealSequences Filter Set Real
 open scoped Topology NNReal
 variable {x y : ℕ → ℝ} {a b r : ℝ}
 
@@ -31,12 +30,12 @@ theorem p189_l57 : IsLeast {k : ℕ | ∀ n ≥ k, ((n:ℝ)-1)*(n-5) ≠ 0} 6 :=
   · intro k hk; by_contra! h; exact hk 5 (by omega) (by norm_num)
 
 -- @189:68-77 FiniteSequenceCriterion
-abbrev definition_4_1_1 := @definition_2_1_2
+abbrev definition_4_1_1 := @limitEps
 
 -- @190:3-8 RescaleTolerance
 theorem p190_l03 (p : 0 < r) :
     Lim x a ↔ ∀ ε : ℝ, 0 < ε → ∃ N, ∀ n ≥ N, |x n-a| < r*ε := by
-  rw [definition_2_1_2]
+  rw [limitEps]
   exact ⟨fun t ε e => t _ (mul_pos p e),fun t ε e => by
     simpa [mul_div_cancel₀ _ p.ne'] using t (ε/r) (div_pos e p)⟩
 
@@ -45,7 +44,7 @@ theorem example_4_1_1 (a : ℝ) : Lim (fun _ => a) a := tendsto_const_nhds
 
 -- @190:10-25 TwiceIndexRatio
 theorem example_4_1_2 : Lim (fun n => (2*(n:ℝ)+1)/(n+1)) 2 := by
-  convert (example_2_1_4.const_sub 2) using 1
+  convert (reciprocalZero.const_sub 2) using 1
   · ext n; unfold reciprocal idx; field_simp; ring
   · norm_num
 
@@ -56,9 +55,9 @@ theorem p190_l26 : (∀ n, 0 < reciprocal n) ∧ ∀ n : ℕ, 8 ≤ n → 0 < 1-
   exact sub_pos.mpr ((div_lt_one (by linarith)).mpr (by linarith))
 
 -- @190:39-191:8 UniqueSequenceLimit
-abbrev theorem_4_1_2 := @proposition_2_1_6
+abbrev theorem_4_1_2 := @limitUnique
 -- @191:9-18 EscapeThresholds
-abbrev p191_l09 := @definition_2_3_9
+abbrev p191_l09 := @infiniteBounds
 
 theorem quadraticEscape : Tendsto (fun n : ℕ => (n:ℝ)^2-n) atTop atTop := by
   refine tendsto_atTop_mono' atTop ?_ tendsto_natCast_atTop_atTop
@@ -75,15 +74,15 @@ theorem example_4_1_3 :
   simpa [Function.comp_def] using tendsto_neg_atTop_atBot.comp quadraticEscape
 
 -- @191:45-54 TwoSidedSequenceBounds
-abbrev definition_4_1_3 := @p051_l14
+abbrev definition_4_1_3 := @boundedSides
 -- @192:6-19 FiniteLimitBounds
-abbrev theorem_4_1_4 := @proposition_2_1_7
+abbrev theorem_4_1_4 := @convBounded
 
 -- @192:21-24 FourMonotonicities
 theorem definition_4_1_5 :
     (Monotone x ↔ ∀ n, x n ≤ x (n+1)) ∧ (Antitone x ↔ ∀ n, x (n+1) ≤ x n) ∧
     (StrictMono x ↔ ∀ n, x n < x (n+1)) ∧ (StrictAnti x ↔ ∀ n, x (n+1) < x n) :=
-  ⟨definition_2_1_9.1,definition_2_1_9.2,
+  ⟨monotoneSteps.1,monotoneSteps.2,
     ⟨fun h n => h (Nat.lt_succ_self n),strictMono_nat_of_lt_succ⟩,
     ⟨fun h n => h (Nat.lt_succ_self n),strictAnti_nat_of_succ_lt⟩⟩
 
@@ -154,7 +153,7 @@ abbrev example_4_1_12 := @FloorSemiring.tendsto_pow_div_factorial_atTop
 
 -- @200:8-40 SequenceCauchyCriterion
 theorem theorem_4_1_13 : conv x ↔ ∀ ε : ℝ, 0 < ε → ∃ N, ∀ m ≥ N, ∀ n ≥ N, |x m-x n| < ε := by
-  rw [← theorem_2_4_5,Metric.cauchySeq_iff]
+  rw [← cauchyConv,Metric.cauchySeq_iff]
   simp only [Real.dist_eq]
 
 -- @200:41-201:48 DerivativeContraction

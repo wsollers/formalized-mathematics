@@ -4,20 +4,19 @@ import Mathlib.Topology.Order.Lattice
 /-! §2.2. Discrete images, compositions and continuous characters. -/
 namespace Trench.IntroductionToRealAnalysis.Chapter02
 noncomputable section
-open Set Filter Topology Real Lebl.BasicAnalysis1.Chapter03
+open Set Filter Topology Real RealFunctions
 variable {f g : ℝ → ℝ} {a b c L : ℝ} {S D : Set ℝ}
 
 -- @79:3-10 SignedRationalIndicator
 theorem exercise_2_2_6 (x : ℝ) : ¬ ContinuousAt (fun t => 2*dirichlet t-1) x := by
   intro h
   have e : (fun t => (2*dirichlet t-1+1)/2) = dirichlet := by ext; ring
-  apply example_3_2_11 x
+  apply dirichletJumps x
   rw [← e]
   exact (h.add continuousAt_const).div_const _
 
 -- @79:11-14 DenominatorWeightsOnPositiveRay
-theorem exercise_2_2_7 : ContinuousAt popcorn c ↔ Irrational c :=
-  (continuousWithinAt_univ popcorn c).symm.trans (popcornAtCluster (clusterReal c))
+theorem exercise_2_2_7 : ContinuousAt popcorn c ↔ Irrational c := popcornContinuity
 
 -- @79:15-18 FiniteRangeLocalConstancy
 theorem exercise_2_2_8 (d : D ∈ 𝓝 c) (h : (f '' D).Finite) :

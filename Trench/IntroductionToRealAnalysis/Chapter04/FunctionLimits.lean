@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Uniform
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Set Filter Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Set Filter Real RealSequences PowerFunctions
 open scoped Topology
 variable {x r t : ℝ}
 
@@ -143,7 +143,7 @@ theorem exercise_4_4_1_i (x : ℝ) : Lim (fun n => (x+n)^2/(x^2+(n:ℝ)^2)) 1 :=
 
 -- @264:56-59 WholeClosedUnitUniformity
 theorem exercise_4_4_7_a : UC (fun n x => x^n*(1-x^2)) (fun _ => 0) (Icc (-1) 1) := by
-  apply exercise_6_2_11 (by intro n; fun_prop) continuousOn_const
+  apply diniDistance (by intro n; fun_prop) continuousOn_const
     (fun x hx => (exercise_4_4_1_a x).2 (abs_le.mpr hx))
   intro x hx
   right
@@ -163,7 +163,7 @@ theorem exercise_4_4_13_a_counterexample :
     ∃ F : ℕ → ℝ → ℝ, UC F (fun _ => 0) (Ioo 1 2) ∧
     (∀ n, Tendsto (F n) (𝓝[≠] 0) (𝓝 (n:ℝ))) ∧ ¬ conv (fun n => (n:ℝ)) := by
   refine ⟨fun n x => if x < 1 then (n:ℝ) else 0,?_,?_,?_⟩
-  · exact p229_l35.mpr fun ε he =>
+  · exact uniformlyEps.mpr fun ε he =>
       ⟨0,fun n _ x hx => by simp [not_lt.mpr hx.1.le,he]⟩
   · intro n
     exact tendsto_const_nhds.congr' (((eventually_lt_nhds (zero_lt_one : (0:ℝ) < 1)).filter_mono (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))).mono
@@ -178,7 +178,7 @@ theorem exercise_4_4_13_b {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ} {S : Set �
   have t : conv z := by
     apply theorem_4_1_13.mpr
     intro ε he
-    obtain ⟨N,w⟩ := p229_l35.mp u (ε/3) (by linarith)
+    obtain ⟨N,w⟩ := uniformlyEps.mp u (ε/3) (by linarith)
     refine ⟨N,fun m hm n hn => lt_of_le_of_lt ?_ (by linarith : ε/3+ε/3 < ε)⟩
     apply le_of_tendsto ((h m).sub (h n)).abs
     filter_upwards [hs] with x hx
@@ -186,7 +186,7 @@ theorem exercise_4_4_13_b {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ} {S : Set �
       (by rw [abs_sub_comm]; exact (w n hn x hx).le))
   obtain ⟨L,t⟩ := t
   refine ⟨L,t,Metric.tendsto_nhds.mpr fun ε he => ?_⟩
-  obtain ⟨N,w⟩ := p229_l35.mp u (ε/3) (by linarith)
+  obtain ⟨N,w⟩ := uniformlyEps.mp u (ε/3) (by linarith)
   obtain ⟨n,hn,e⟩ := ((eventually_ge_atTop N).and
     (Metric.tendsto_nhds.mp t (ε/3) (by linarith))).exists
   filter_upwards [hs,Metric.tendsto_nhds.mp (h n) (ε/3) (by linarith)] with x hx k

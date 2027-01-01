@@ -2,7 +2,8 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Uniform
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
+open Lebl.BasicAnalysis1.Chapter06 (supN p236_l56)
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
 open scoped Topology
@@ -17,7 +18,7 @@ abbrev p255_l03 := UniformSeriesOn
 -- @255:6-255:52 GeometricSeriesFailureOnFullInterval
 abbrev example_4_4_10 := FunctionSums.geometric
 -- @255:38-255:52 GeometricSeriesOnClosedCore
-abbrev p255_l38 := @exercise_6_1_14_a
+abbrev p255_l38 := @geometricCore
 -- @256:3-7 PointwiseFiniteAlteration
 theorem p256_l03_pointwise (h : ∀ᶠ n in atTop, EqOn (F n) (G n) S) (x : ℝ) (hx : x ∈ S) :
     seriesConv (fun n => F n x) ↔ seriesConv (fun n => G n x) :=
@@ -26,7 +27,7 @@ theorem p256_l03_pointwise (h : ∀ᶠ n in atTop, EqOn (F n) (G n) S) (x : ℝ)
 -- @256:3-7 PointwiseSeriesWithoutInitialTerms
 theorem p256_l04_pointwise (k : ℕ) (x : ℝ) :
     seriesConv (fun n => F n x) ↔ seriesConv (fun n => F (n+k) x) :=
-  proposition_2_5_6 k
+  tailConv k
 
 -- @256:3-7 UniformFiniteAlteration
 theorem p256_l03 (h : ∀ᶠ n in atTop, EqOn (F n) (G n) S) :
@@ -173,7 +174,7 @@ theorem p257_l42 (p : -1/2 < b) (q : -1/2 < a) :
       (h : ∀ n : ℕ, p246_l35 D (fun x => (x/(1+x))^n) = 1) :
       ¬∃ f, UniformSeriesOn (fun n x => (x/(1+x))^n) f D := by
     rintro ⟨f,u⟩
-    obtain ⟨n,k⟩ := p229_l35.mp (corollary_4_4_14 u) (1/2) (by norm_num)
+    obtain ⟨n,k⟩ := uniformlyEps.mp (corollary_4_4_14 u) (1/2) (by norm_num)
     have z : (1 : ENNReal) ≤ ENNReal.ofReal (1/2) := by
       rw [← h n]
       apply mag_le
@@ -221,7 +222,7 @@ theorem example_4_4_13 (p : 0 < r) (h : ∀ x ∈ S, r ≤ |sin (x/2)|) :
     ring
   rw [e]
   exact FunctionSums.scalarFactors k (.inr (fun _ _ t => one_div_le_one_div_of_le (idxPos _) (idxMono t)))
-    example_2_1_4
+    reciprocalZero
 -- @260:4-14 HarmonicSineOnPeriodicClosedCores
 theorem p260_l04 (p : 0 < r) (q : r < π) :
     ∃ f, UniformSeriesOn HarmonicSineTerm f
@@ -425,8 +426,8 @@ theorem exercise_4_4_19_a {u : ℕ → ℝ} (h : Conditional u) :
     (∀ n, p246_l35 univ (fun _ => |u n|) = p246_l35 univ (fun _ => u n)) ∧
     ¬ ∃ g, UniformSeriesOn (fun n _ => |u n|) g univ := by
   obtain ⟨⟨a,t⟩,k⟩ := h
-  refine ⟨⟨fun _ => a,p229_l35.mpr fun ε he => ?_⟩,fun n => ?_,?_⟩
-  · obtain ⟨N,w⟩ := definition_2_1_2.mp t ε he
+  refine ⟨⟨fun _ => a,uniformlyEps.mpr fun ε he => ?_⟩,fun n => ?_,?_⟩
+  · obtain ⟨N,w⟩ := limitEps.mp t ε he
     exact ⟨N,fun n hn _ _ => w n hn⟩
   · simp [p246_l35,Real.enorm_eq_ofReal_abs]
   · rintro ⟨g,hg⟩
@@ -463,7 +464,7 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
       split
       · exact (p190_l26.1 _).le
       · exact le_rfl
-    · apply smallOn (d := reciprocal) example_2_1_4
+    · apply smallOn (d := reciprocal) reciprocalZero
       filter_upwards with n x _
       simp only [b,sub_zero]
       split <;> simp [abs_of_pos (p190_l26.1 n),(p190_l26.1 n).le,(idxPos n).le,abs_of_pos (idxPos n)]
@@ -472,7 +473,7 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
     refine ⟨_,p212_l03 N fun i hi => ?_⟩
     simp [A,b,not_le.mpr (h.trans_le (Nat.cast_le.mpr hi))]
   intro h
-  apply example_2_5_11.2
+  apply harmonicDiverges.2
   refine theorem_4_3_5.mpr fun ε p => ?_
   obtain ⟨N,t⟩ := (FunctionSums.blocks _ _).mp h ε p
   refine ⟨N,fun m hm n hn => ?_⟩

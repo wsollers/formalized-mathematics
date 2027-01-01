@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.LocalLimits
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 variable {S : Set ℝ}
 
@@ -26,7 +26,7 @@ theorem exercise_4_4_7_b :
     UC (fun n x => (n:ℝ)*x^n*(1-x^2)) (fun _ => 0) S ↔
       ∃ r ∈ Ioo (0:ℝ) 1, ∀ x ∈ S, |x| ≤ r ∨ |x| = 1 := by
   refine ⟨fun u => ?_,fun ⟨_,h,k⟩ => answer_4_4_7_b h.1 h.2 k⟩
-  obtain ⟨N,k⟩ := p229_l35.mp u (1/8) (by norm_num)
+  obtain ⟨N,k⟩ := uniformlyEps.mp u (1/8) (by norm_num)
   have t : 0 < 1/(4*idx N) := by unfold idx; positivity
   have v : 1/(4*idx N) < 1 := by
     rw [div_lt_iff₀ (by unfold idx; positivity)]; unfold idx; linarith [Nat.cast_nonneg (α := ℝ) N]
@@ -81,7 +81,7 @@ theorem exercise_4_4_7_c :
     UC (fun n x => x^n*(1-x^n)) (fun _ => 0) S ↔
       ∃ r ∈ Ioo (0:ℝ) 1, ∀ x ∈ S, |x| ≤ r ∨ x = 1 := by
   refine ⟨fun u => ?_,fun ⟨_,h,k⟩ => answer_4_4_7_c h.1 h.2 k⟩
-  obtain ⟨N,k⟩ := p229_l35.mp u (1/8) (by norm_num)
+  obtain ⟨N,k⟩ := uniformlyEps.mp u (1/8) (by norm_num)
   refine ⟨_,gapRadius N,fun x hx => ?_⟩
   have e := (exercise_4_4_1_c x).1.mp ⟨_,u.tendsto_at hx⟩
   by_contra! h
@@ -95,7 +95,7 @@ theorem exercise_4_4_7_e :
     UC (fun n x => (1+x^n)/(1+x^(2*n))) (fun x => if |x| ≤ 1 then 1 else 0) S ↔
       ∃ r ∈ Ioo (0:ℝ) 1, ∀ x ∈ S, |x| ≤ r ∨ 1/r ≤ |x| ∨ x = 1 := by
   refine ⟨fun u => ?_,fun ⟨_,h,k⟩ => answer_4_4_7_e h.1 h.2 k⟩
-  obtain ⟨N,k⟩ := p229_l35.mp u (1/16) (by norm_num)
+  obtain ⟨N,k⟩ := uniformlyEps.mp u (1/16) (by norm_num)
   refine ⟨_,gapRadius N,fun x hx => ?_⟩
   have e := (exercise_4_4_1_e x).1.mp ⟨_,u.tendsto_at hx⟩
   by_contra! h
@@ -123,7 +123,7 @@ theorem exercise_4_4_7_g :
     UC (fun n x => (n:ℝ)^2*(1-cos (x/n))) (fun x => x^2/2) S ↔
       ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r := by
   refine ⟨fun u => ?_,answer_4_4_7_g⟩
-  obtain ⟨N,t⟩ := p229_l35.mp u 1 one_pos
+  obtain ⟨N,t⟩ := uniformlyEps.mp u 1 one_pos
   refine ⟨2*(N:ℝ)+2,fun x hx => ?_⟩
   have h := (abs_lt.mp (t N le_rfl x hx)).1
   have v := mul_le_mul_of_nonneg_left (show 1-cos (x/N) ≤ 2 by linarith [neg_one_le_cos (x/N)])
@@ -135,7 +135,7 @@ theorem exercise_4_4_7_h :
     UC (fun n x => n*x*exp (-(n:ℝ)*x^2)) (fun _ => 0) S ↔
       ∃ r : ℝ, 0 < r ∧ ∀ x ∈ S, x = 0 ∨ r ≤ |x| := by
   refine ⟨fun u => ?_,fun ⟨_,p,k⟩ => answer_4_4_7_h p k⟩
-  obtain ⟨N,t⟩ := p229_l35.mp u (1/4*exp (-1)) (by positivity)
+  obtain ⟨N,t⟩ := uniformlyEps.mp u (1/4*exp (-1)) (by positivity)
   refine ⟨1/(4*idx N),by unfold idx; positivity,fun x hx => ?_⟩
   by_contra! h
   obtain ⟨n,e,a,b⟩ := fromBelow N (abs_pos.mpr h.1) h.2
@@ -151,7 +151,7 @@ theorem exercise_4_4_7_i :
     UC (fun n x => (x+n)^2/(x^2+(n:ℝ)^2)) (fun _ => 1) S ↔
       ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r := by
   refine ⟨fun u => ?_,answer_4_4_7_i⟩
-  obtain ⟨N,k⟩ := p229_l35.mp u (1/2) (by norm_num)
+  obtain ⟨N,k⟩ := uniformlyEps.mp u (1/2) (by norm_num)
   refine ⟨idx N,fun x hx => le_of_not_gt fun t => ?_⟩
   let n := ⌈|x|⌉₊
   have p : |x| ≤ (n:ℝ) := Nat.le_ceil _
@@ -189,7 +189,7 @@ theorem exercise_4_4_7_d :
     UC (fun n x => sin ((1+1/(n:ℝ))*x)) sin S ↔ ∃ r : ℝ, ∀ x ∈ S, |x| ≤ r := by
   refine ⟨fun u => ?_,answer_4_4_7_d⟩
   have j : 0 < sin (1/8) := sin_pos_of_pos_of_lt_pi (by norm_num) (by linarith [pi_gt_three])
-  obtain ⟨N,k⟩ := p229_l35.mp u (sin (1/8)^2) (by positivity)
+  obtain ⟨N,k⟩ := uniformlyEps.mp u (sin (1/8)^2) (by positivity)
   refine ⟨idx N,fun x hx => le_of_not_gt fun t => ?_⟩
   let n := ⌈|x|⌉₊
   have p : |x| ≤ (n:ℝ) := Nat.le_ceil _
@@ -241,9 +241,9 @@ theorem answer_4_4_6_c :
     filter_upwards with n x hx
     rw [sub_zero,abs_pow]; exact pow_le_pow_left₀ (abs_nonneg _) hx n
   intro u
-  obtain ⟨n,b⟩ := p229_l35.mp u (1/2) (by norm_num)
+  obtain ⟨n,b⟩ := uniformlyEps.mp u (1/2) (by norm_num)
   have h : Lim (fun k => (k/idx k)^n) 1 := by
-    have l := (example_2_1_4.const_sub 1).pow n
+    have l := (reciprocalZero.const_sub 1).pow n
     rw [sub_zero,one_pow] at l
     refine l.congr' (Eventually.of_forall fun i => ?_)
     unfold reciprocal idx; congr 1; field_simp; ring

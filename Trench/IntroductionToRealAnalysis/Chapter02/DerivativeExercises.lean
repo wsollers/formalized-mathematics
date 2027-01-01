@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter02.Differentiation
 /-! §2.3. Locality, quotient limits without a derivative ratio rule, endpoint recovery. -/
 namespace Trench.IntroductionToRealAnalysis.Chapter02
 noncomputable section
-open Set Filter Topology Real Lebl.BasicAnalysis1.Chapter04
+open Set Filter Topology Real RealFunctions
 variable {f g F : ℝ → ℝ} {a b c d e : ℝ}
 
 -- @93:32-39 CharacterizeTangentByError
@@ -131,16 +131,17 @@ theorem exercise_2_3_13 (u : HasDerivAt f d (g c)) (v : HasDerivAt g e c) :
     (∀ x ≠ c, slope (f ∘ g) c x = filledSlope f (g c) d (g x) * filledSlope g c e x) ∧
       HasDerivAt (f ∘ g) (d*e) c :=
   ⟨⟨fun _ => 0,hasDerivAt_const ..,hasDerivAt_id _,fun _ _ => sub_self _⟩,
-    p159_l41 (v.hasDerivWithinAt (s := univ))
-    (u.hasDerivWithinAt (s := univ)),theorem_2_3_5 u v⟩
+    filledChain,theorem_2_3_5 u v⟩
 
 theorem inwardInverseSlope (w : a < b) (m : StrictMonoOn f (Icc a b)) (u : ContinuousOn f (Icc a b))
     (v : InvOn g f (Icc a b) (Icc (f a) (f b))) (p : c ∈ Icc a b)
     (h : HasDerivWithinAt f d (Icc a b) c) (q : d ≠ 0) :
     HasDerivWithinAt g (1/d) (Icc (f a) (f b)) (f c) := by
-  rw [← u.image_Icc_of_monotoneOn w.le m.monotoneOn]
-  exact Lebl.BasicAnalysis1.Chapter04.lemma_4_4_1
-    (.inl ⟨a,b,w,.inl rfl⟩) (.inl m) v.1 p h q
+  obtain ⟨k,_,r,_,t,z⟩ := theorem_2_2_15 w.le m u
+  have e := z g v.1
+  have s : f c ∈ Icc (f a) (f b) := ⟨m.monotoneOn (left_mem_Icc.mpr w.le) p p.1,
+    m.monotoneOn p (right_mem_Icc.mpr w.le) p.2⟩
+  exact inverseSlope (t.congr e.symm (f c) s) (r.congr e) v.2 (v.1 p) h q
 
 -- @95:23-26 InteriorInverseSlope
 theorem exercise_2_3_14 (m : StrictMonoOn f (Icc a b)) (u : ContinuousOn f (Icc a b))
@@ -158,15 +159,8 @@ theorem exercise_2_3_14 (m : StrictMonoOn f (Icc a b)) (u : ContinuousOn f (Icc 
 -- @95:35-39 RightContinuityRecoversSlope
 theorem exercise_2_3_15_c (p : a < b) (v : InteriorD f F a b)
     (t : Tendsto F (𝓝[>] a) (𝓝 d)) (k : ContinuousWithinAt f (Ici a) a) :
-    HasDerivWithinAt f d (Ici a) a := by
-  have u : ContinuousOn f (Ico a b) := by
-    intro x hx
-    rcases hx.1.eq_or_lt with e|e
-    · subst x; exact k.mono (fun _ h => h.1)
-    · exact (v x ⟨e,hx.2⟩).continuousAt.continuousWithinAt
-  have z := (proposition_4_2_10 p v).1 u (t.mono_left (nhdsWithin_mono _ fun _ h => h.1.1))
-  exact z.mono_of_mem_nhdsWithin (inter_mem self_mem_nhdsWithin
-    (mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds p)))
+    HasDerivWithinAt f d (Ici a) a :=
+  leftEndpointSlope p v (k.mono fun _ h => h.1.le) t
 
 -- @95:28-29 ExistingRightSlopesAgree
 theorem exercise_2_3_15_a (p : a < b) (v : InteriorD f F a b)
@@ -194,7 +188,7 @@ theorem exercise_2_3_15_b :
 theorem exercise_2_3_16 (p : a < b) (v : InteriorD f F a b) (k : p056_l11 F (Ioo a b)) :
     (∃ l, Tendsto f (𝓝[>] a) (𝓝 l)) ∧ ∃ r, Tendsto f (𝓝[<] b) (𝓝 r) := by
   obtain ⟨M,w⟩ := k
-  exact exercise_2_2_31_a p (Lebl.BasicAnalysis1.Chapter03.proposition_3_4_8
+  exact exercise_2_2_31_a p (lipUniform
     ⟨M,boundedSlopes ordConnected_Ioo (fun x hx => (v x hx).hasDerivWithinAt) w⟩)
 
 -- @95:61-62 SincAtZeroBySecants
@@ -250,12 +244,11 @@ def p096_l19 (f : ℝ → ℝ) (S : Set ℝ) (n : ℕ) :=
 theorem exercise_2_3_22 (v : InteriorD f F a b) (p : c ∈ Ioo a b)
     (l : Tendsto F (𝓝[<] c) (𝓝 d)) (r : Tendsto F (𝓝[>] c) (𝓝 e)) :
     d = F c ∧ e = F c := by
-  have q : HasDerivWithinAt f d (Ioc a c) c := (proposition_4_2_10 p.1
-    (f := f) (F := F) (fun x h => v x ⟨h.1,h.2.trans p.2⟩)).2
-    (fun x h => (v x ⟨h.1,h.2.trans_lt p.2⟩).continuousAt.continuousWithinAt)
-    (l.mono_left (nhdsWithin_mono _ fun _ h => h.1.2))
-  have t : HasDerivWithinAt f d (Iic c) c := q.mono_of_mem_nhdsWithin
-    (inter_mem (mem_nhdsWithin_of_mem_nhds (Ioi_mem_nhds p.1)) self_mem_nhdsWithin)
+  have q (x) (h : x ∈ Ioo a c) := v x ⟨h.1,h.2.trans p.2⟩
+  have t : HasDerivWithinAt f d (Iic c) c := hasDerivWithinAt_Iic_of_tendsto_deriv
+    (fun x h => (q x h).differentiableAt.differentiableWithinAt)
+    (v c p).continuousAt.continuousWithinAt (Ioo_mem_nhdsLT p.1)
+    (l.congr' (mem_of_superset (Ioo_mem_nhdsLT p.1) fun x h => (q x h).deriv.symm))
   exact ⟨tendsto_nhds_unique (p088_l11.2.mp t) (p088_l11.2.mp (v c p).hasDerivWithinAt),
     exercise_2_3_15_a p.2 (fun x h => v x ⟨p.1.trans h.1,h.2⟩) r (v c p).hasDerivWithinAt⟩
 

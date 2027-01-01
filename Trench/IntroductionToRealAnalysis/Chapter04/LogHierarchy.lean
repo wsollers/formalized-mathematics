@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.RayApplications
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open Chapter02 (p106_l63)
 open Chapter03 (logProduct)
 open scoped Topology

@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real MeasureTheory Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter05
+open Filter Set Real MeasureTheory RealSequences Lebl.BasicAnalysis1.Chapter05
 open scoped Topology Interval
 
 lemma displacedPower (p c : ℝ) (k : ℕ) :
@@ -52,7 +52,7 @@ lemma exponentialIntegral (p : ℝ) :
   constructor
   · intro s
     by_contra! h
-    have e : 1 ≤ (0:ℝ) := ge_of_tendsto (proposition_2_5_9 s)
+    have e : 1 ≤ (0:ℝ) := ge_of_tendsto (termsVanish s)
       (Eventually.of_forall fun n => one_le_exp_iff.mpr (mul_nonneg (sub_nonneg.mpr h)
         (Nat.cast_nonneg _)))
     norm_num at e
@@ -75,7 +75,7 @@ lemma exponentialIntegral (p : ℝ) :
   obtain ⟨y,hy⟩ := (theorem_4_3_10 (f := f) 0 (by simpa using a)
       (fun _ _ => (exp_pos _).le)).1.mpr ⟨_,by simpa using e⟩
   refine ⟨y,?_⟩
-  unfold OrderedSum definition_2_5_1 Lim
+  unfold OrderedSum Lim
   unfold SampleSum at hy
   convert! hy using 1
   funext n; simp [prefixSum,samples,f]
@@ -128,11 +128,11 @@ theorem exercise_4_3_12 {g d e : ℝ → ℝ} {R : ℝ}
     exact div_neg_of_neg_of_pos (by nlinarith [(k x q).2.2.2.2])
       (sq_pos_of_pos (k x q).2.2.1)
   have j : seriesConv (fun n => d n/g n) ↔ ∃ L, HasTail f m L := by
-    rw [proposition_2_5_6 m]
+    rw [tailConv m]
     refine Iff.trans ?_ (theorem_4_3_10 (f := f) m (by simpa using c.antitoneOn) (by simpa using w)).1
-    unfold seriesConv OrderedSum definition_2_5_1 Lim SampleSum
+    unfold seriesConv OrderedSum Lim SampleSum
     have E : prefixSum (Tail (fun n => d n/g n) m) = samples f m := by
-      funext n; simp [prefixSum,samples,f,Tail,definition_2_1_14,add_comm]
+      funext n; simp [prefixSum,samples,f,Tail,add_comm]
     rw [E]; simp
   rw [j]
   have r (x : ℝ) (q : (m:ℝ) ≤ x) : area f m x = log (g x)-log (g m) :=
@@ -167,7 +167,7 @@ lemma translatedPowerError {p S : ℝ} (h : 1 < p) (t : OrderedSum (pTerm p) S) 
   obtain ⟨_,_,c,hc,l⟩ := exercise_4_3_14_a f d (fun x hx => one_div_pos.mpr (rpow_pos_of_pos (pos x hx) _))
   have w : Lim (fun n => ∑ i ∈ Finset.range (n+1), f (1+i)) (S-prefixSum (pTerm p) N) := by
     have k := remainderOrdered t N
-    simpa [Function.comp_def,prefixSum,Tail,definition_2_1_14,pTerm,idx,f,add_assoc,
+    simpa [Function.comp_def,prefixSum,Tail,pTerm,idx,f,add_assoc,
       add_left_comm,add_comm] using k.comp (tendsto_add_atTop_nat 1)
   have j : Tendsto (fun n : ℕ => 1+(n:ℝ)+N) atTop atTop :=
     tendsto_atTop_mono (fun _ => by linarith [Nat.cast_nonneg (α := ℝ) N]) tendsto_natCast_atTop_atTop
@@ -195,7 +195,7 @@ lemma translatedPowerError {p S : ℝ} (h : 1 < p) (t : OrderedSum (pTerm p) S) 
 theorem exercise_4_3_13 {p : ℝ} (h : 1 < p) {N : ℕ} (z : 0 < N) :
     ∃ S, OrderedSum (pTerm p) S ∧
       S-prefixSum (pTerm p) N ∈ Ioo (integralRemainder p (N+1)) (integralRemainder p N) := by
-  obtain ⟨S,t⟩ := (proposition_2_5_17 p).mpr h
+  obtain ⟨S,t⟩ := (pSeries p).mpr h
   refine ⟨S,t,sub_pos.mp (translatedPowerError h t N).1,?_⟩
   obtain ⟨n,rfl⟩ := Nat.exists_eq_succ_of_ne_zero z.ne'
   have v := (translatedPowerError h t n).2

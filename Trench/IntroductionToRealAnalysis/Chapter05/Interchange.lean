@@ -1,5 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Tables
-import Lebl.BasicAnalysis1.Chapter04.RoughCurve
+import Trench.IntroductionToRealAnalysis.Chapter05.RoughCurve
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 noncomputable section
@@ -164,7 +164,7 @@ theorem exercise_5_3_12_b_counterexample :
 
 theorem exercise_5_3_8 : ∃ f : E 2 → ℝ, (∀ x, HasPartial f 0 x 0 ∧
     HasPartial (fun y => part f y 0) 0 x 1) ∧ ∀ x a, ¬HasPartial f a x 1 := by
-  obtain ⟨g,_,r⟩ := Lebl.BasicAnalysis1.Chapter04.p157_l11
+  obtain ⟨g,_,r⟩ := nowhereDifferentiable
   let f := fun x : E 2 => g (x 1)
   have h (x) : HasPartial f 0 x 0 := by
     change HasDerivAt (fun t : ℝ => f (x+t • axis 0)) 0 0

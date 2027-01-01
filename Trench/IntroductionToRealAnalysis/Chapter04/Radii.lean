@@ -4,7 +4,7 @@ import Mathlib.Data.Nat.Choose.Central
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02
+open Filter Set Real RealSequences
 open scoped Topology
 variable {u v : ℕ → ℝ} {a b r p : ℝ}
 
@@ -23,7 +23,7 @@ lemma peakRate (t : Lim v a) (h : ∀ᶠ n in atTop, |u n| ≤ v n ^ n ∧ 0 ≤
   · have z : Tendsto (liftSeq (roots (Tail u 1)) ∘ φ) atTop (𝓝 (a:EReal)) := by
       refine (l.comp m.tendsto_atTop).congr' ?_
       filter_upwards [e,m.tendsto_atTop.eventually w] with n hn q
-      simp only [Function.comp_apply,liftSeq,Tail,definition_2_1_14,roots,hn,k _ q.2]
+      simp only [Function.comp_apply,liftSeq,Tail,roots,hn,k _ q.2]
     exact z.limsup_eq.symm.trans_le m.tendsto_atTop.limsup_comp_le_limsup
 
 lemma rootLimit (t : Lim v a) (e : ∀ᶠ n in atTop, |u n| = v n^n ∧ 0 ≤ v n) :
@@ -48,7 +48,7 @@ lemma peakSin (d : ℕ) (p : 0 < d) (i : ℕ) (h : 2*(i+1) = d) :
       exact ⟨pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr (by
         constructor <;> linarith [neg_one_le_sin (n*π/d),sin_le_one (n*π/d)])) _,by norm_num⟩
   · intro s
-    have l := (proposition_2_5_9 s).comp ((tendsto_add_atTop_nat 1).comp m.tendsto_atTop)
+    have l := (termsVanish s).comp ((tendsto_add_atTop_nat 1).comp m.tendsto_atTop)
     have t : Lim (fun _ => (1:ℝ)) 0 := by
       simp only [Function.comp_def,w,← mul_pow,show ((2:ℝ)+1)*(1/3) = 1 by norm_num,one_pow] at l
       exact l
@@ -58,8 +58,8 @@ lemma peakSin (d : ℕ) (p : 0 < d) (i : ℕ) (h : 2*(i+1) = d) :
 theorem example_4_3_16 (p : 0 < r) :
     seriesConv (fun n => (2+sin (n*π/4))^n*r^n) ↔ r < 1/3 := by
   obtain ⟨u,v⟩ := peakSin 4 (by decide) 1 rfl
-  have h := (proposition_2_6_11 _).2.2 3 (by norm_num) u
-  refine ⟨fun k => ?_,fun k => proposition_2_5_15 (h.2.1 r (by rwa [abs_of_pos p]))⟩
+  have h := (rootRadii _).2.2 3 (by norm_num) u
+  refine ⟨fun k => ?_,fun k => absoluteConv (h.2.1 r (by rwa [abs_of_pos p]))⟩
   by_contra! e
   rcases e.eq_or_lt with z|z
   · exact v (z.symm ▸ k)
@@ -68,7 +68,7 @@ theorem example_4_3_16 (p : 0 < r) :
 -- @286:3-9 SquaredExponentWithParityPeaks
 theorem exercise_4_5_2_a :
     Radius (Power (fun n => (((n:ℝ)+1)/n)^(n^2)*(2+(-1)^n)^n)) (1/(3*exp 1)) := by
-  apply (proposition_2_6_11 _).2.2 _ (by positivity)
+  apply (rootRadii _).2.2 _ (by positivity)
   apply peakRate (example_4_1_7.const_mul 3) _ evens evensStrict
   · filter_upwards with n
     have e : 0 < evens n+1 := Nat.succ_pos _
@@ -86,7 +86,7 @@ lemma slowExp (g : ℕ → ℝ) (h : Lim (fun n => log (g n)/√(n:ℝ)) 0)
     (q : ∀ᶠ n in atTop, 0 < g n) : Radius (Power (fun n => g n ^ √(n:ℝ))) 1 := by
   have t : Lim (fun n => exp (log (g n)/√(n:ℝ))) 1 := by simpa using h.rexp
   suffices z : rootRate (fun n : ℕ => g n ^ √(n:ℝ)) = 1 from by
-    simpa using (proposition_2_6_11 _).2.2 1 one_pos (by simpa using z)
+    simpa using (rootRadii _).2.2 1 one_pos (by simpa using z)
   apply rootLimit t
   filter_upwards [q,eventually_gt_atTop 0] with n p hn
   rw [abs_of_pos (rpow_pos_of_pos p _),rpow_def_of_pos p,← exp_nat_mul]
@@ -101,7 +101,7 @@ theorem exercise_4_5_2_b : Radius (Power (fun n => (2:ℝ)^√(n:ℝ))) 1 := by
 
 -- @286:12-17 TwelfthTurnPeaks
 theorem exercise_4_5_2_c : Radius (Power (fun n => (2+sin (n*π/6))^n)) (1/3) :=
-  (proposition_2_6_11 _).2.2 3 (by norm_num) (peakSin 6 (by decide) 2 rfl).1
+  (rootRadii _).2.2 3 (by norm_num) (peakSin 6 (by decide) 2 rfl).1
 
 -- @286:18-19 SubexponentialSelfBase
 theorem exercise_4_5_2_d : Radius (Power (fun n => (n:ℝ)^√(n:ℝ))) 1 := by
@@ -130,20 +130,20 @@ theorem exercise_4_3_18_b (h : 0 < r) (p : ℝ) :
     seriesConv (fun n => (n:ℝ)^p*r^n) ↔ r < 1 ∨ r = 1 ∧ p < -1 := by
   have k := weightedRadius p
   rcases lt_trichotomy r 1 with e|e|e
-  · exact iff_of_true (proposition_2_5_15 (k.2.1 r (by rwa [abs_of_pos h]))) (.inl e)
+  · exact iff_of_true (absoluteConv (k.2.1 r (by rwa [abs_of_pos h]))) (.inl e)
   · subst r
     simp only [one_pow,mul_one,lt_self_iff_false,false_or,true_and]
-    rw [proposition_2_5_6 1]
+    rw [tailConv 1]
     have w : Tail (fun n => (n:ℝ)^p) 1 = pTerm (-p) := by
-      ext n; simp [Tail,definition_2_1_14,pTerm,idx,rpow_neg (by positivity : 0 ≤ (n:ℝ)+1)]
-    rw [w,proposition_2_5_17]; constructor <;> intro q <;> linarith
+      ext n; simp [Tail,pTerm,idx,rpow_neg (by positivity : 0 ≤ (n:ℝ)+1)]
+    rw [w,pSeries]; constructor <;> intro q <;> linarith
   exact iff_of_false (k.2.2 r (by rwa [abs_of_pos h])) (by simp [e.ne',e.not_gt])
 
 -- @286:71-71 DoubledPolynomialCoefficients
 theorem exercise_4_5_8_b (p : ℝ) : Radius (Power (fun n => 2^n*(n:ℝ)^p)) (1/2) := by
   have k := weightedRadius p
   have e (x : ℝ) : Power (fun n => 2^n*(n:ℝ)^p) x = Power (fun n => (n:ℝ)^p) (2*x) := by
-    ext n; simp [Power,p106_l65,mul_pow]; ring
+    ext n; simp [Power,mul_pow]; ring
   refine ⟨by norm_num,fun x hx => ?_,fun x hx => ?_⟩ <;> rw [e]
   · apply k.2.1; rw [abs_mul]; norm_num; linarith
   · apply k.2.2; rw [abs_mul]; norm_num; linarith
@@ -196,7 +196,7 @@ theorem exercise_4_5_8_f_counterexample :
   refine ⟨by simp [rising],fun x => ?_⟩
   have z (n : ℕ) (h : 1 ≤ n) : rising 0 n = 0 :=
     Finset.prod_eq_zero (Finset.mem_range.mpr h) (by simp)
-  exact ⟨_,p212_l03 1 (fun n h => by simp [Power,p106_l65,z n h])⟩
+  exact ⟨_,p212_l03 1 (fun n h => by simp [Power,z n h])⟩
 
 abbrev EighthTurnRootThreshold := @example_4_3_16 -- 225:54-74
 abbrev SquaredExponentWithParityPeaks := @exercise_4_5_2_a -- 286:3-9

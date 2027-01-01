@@ -66,8 +66,8 @@ source records. A conjunction can express several outputs of one part.
   uses `ContinuousOn` on each member. Included ends therefore test the
   inward trace. Continuity across a join and the existence of two finite
   traces are different requirements. The compact interval, uniformity,
-  monotonicity and inverse arguments reuse Lebl’s `BasicAnalysis1`
-  results when the domains and hypotheses agree.
+  monotonicity and inverse arguments use `Chapter02/RealFunctions.lean`,
+  which rests on Mathlib alone.
 - **Derivatives.** `HasDerivAt` records a finite derivative; extended
   derivatives use limits of `slope` instead. `segmentSlopes` and
   `segmentSlopeTraces` separate the two inward endpoint conditions from
@@ -184,7 +184,7 @@ license and page conventions.
   a strictly increasing selector. For 4.1.22 the reciprocal limit is
   zero for either escaping denominator, not for a denominator tending
   to zero. Approach filters in 4.4.13 can be one-sided.
-- **Series of numbers.** `Lebl.BasicAnalysis1.Chapter02.OrderedSum`
+- **Series of numbers.** `RealSequences.OrderedSum`
   takes the limit of `prefixSum` over `Finset.range n`, excluding index
   `n`. A tail starting at `m` and ending before `n` uses `Ico m n`.
   `p211_l03` permits extended limits. `absolute` asks for convergence

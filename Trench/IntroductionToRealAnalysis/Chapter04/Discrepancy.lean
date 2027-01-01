@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real MeasureTheory Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter05
+open Filter Set Real MeasureTheory RealSequences Lebl.BasicAnalysis1.Chapter05
 open Chapter02 (p106_l63)
 open Chapter03 (logProduct)
 open scoped Topology Interval
@@ -53,15 +53,15 @@ theorem exercise_4_3_11 (k : ℕ) (p : ℝ) :
     have q (x : ℝ) (hx : (m:ℝ) ≤ x) : 0 ≤ logScaleTerm k s x :=
       (one_div_pos.mpr (mul_pos (l x hx) (rpow_pos_of_pos (f x hx _ le_rfl) s))).le
     have j := (theorem_4_3_10 (f := logScaleTerm k s) m (by simpa using d) (by simpa using q)).1
-    rw [proposition_2_5_6 m,← Chapter03.exercise_3_4_10 (a := m) k s
+    rw [tailConv m,← Chapter03.exercise_3_4_10 (a := m) k s
       (fun x hx => f x hx _ le_rfl)]
     have eq : (samples (logScaleTerm k s) (m:ℝ)) = prefixSum (Tail (fun i => logScaleTerm k s i) m) := by
-      funext n; simp [samples,prefixSum,Tail,definition_2_1_14,add_comm]
+      funext n; simp [samples,prefixSum,Tail,add_comm]
     unfold SampleSum at j
     push_cast at j
     rw [eq] at j
     unfold logScaleTerm at j
-    simpa [seriesConv,OrderedSum,definition_2_5_1,Lim,prefixSum,Tail,definition_2_1_14,
+    simpa [seriesConv,OrderedSum,Lim,prefixSum,Tail,
       SampleSum,samples,logScaleTerm,add_comm] using! j
   rcases le_total 0 p with h|h
   · exact b p h

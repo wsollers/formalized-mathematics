@@ -4,7 +4,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Asymptotics
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
 open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
-open Lebl.BasicAnalysis1.Chapter04 (DerivativesOn)
+open Chapter02.RealFunctions (DerivativesOn)
 open Chapter02 (p106_l63)
 open scoped Topology
 variable {f g d : ℝ → ℝ} {a b L : ℝ} {s : Set ℝ}
@@ -167,7 +167,7 @@ theorem exercise_3_4_10 (k : ℕ) (p : ℝ)
     intro x hx y hy e
     rcases e.eq_or_lt with rfl|e
     · exact le_rfl
-    obtain ⟨z,hz,_,w⟩ := Lebl.BasicAnalysis1.Chapter04.segmentIncrement ordConnected_Ici
+    obtain ⟨z,hz,_,w⟩ := Chapter02.RealFunctions.segmentIncrement ordConnected_Ici
       (fun t ht => (D t ht).hasDerivWithinAt) hx hy e
     exact sub_nonneg.mp (w.symm ▸ mul_nonneg (one_div_pos.mpr (Z _ (hx.trans hz.1.le))).le
       (sub_nonneg.mpr e.le))

@@ -5,7 +5,7 @@ import Trench.IntroductionToRealAnalysis.Chapter02.EndpointTaylor
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
 open Lebl.BasicAnalysis1.Chapter05 Set
-open Lebl.BasicAnalysis1.Chapter04 (DerivativesOn segmentIncrement)
+open Chapter02.RealFunctions (DerivativesOn segmentIncrement)
 variable {a b c d K M v δ : ℝ} {f g G : ℝ → ℝ}
 
 private theorem close_sums (p : Part a b) (h : ∀ x ∈ Icc a b, |f x| ≤ M)

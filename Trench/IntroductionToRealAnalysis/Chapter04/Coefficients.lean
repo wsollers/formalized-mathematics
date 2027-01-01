@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Binomial
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open PowerSums (RepresentsOn zeroSeries absoluteInterior LongDivision divisionStep exponential sine cosine
   quadratic exponentialSeries sineSeries cosineSeries quadraticSeries)
 open scoped Topology
@@ -19,7 +19,7 @@ lemma reciprocalExpansion {k : ℕ} (p : 0 < k) :
     RepresentsOn (reciprocalEven k) 0 (fun x => 1/(1+x^k)) (Ioo (-1) 1) := by
   refine zeroSeries.mpr fun x hx => ?_
   have d : StrictMono (fun n => k*n) := fun _ _ h => Nat.mul_lt_mul_of_pos_left h p
-  have t := p109_l17.2 (-x^k) (by
+  have t := geometricRadius.2 (-x^k) (by
     rw [abs_neg,abs_pow]
     exact pow_lt_one₀ (abs_nonneg _) (abs_lt.mpr hx) p.ne')
   rw [sub_neg_eq_add] at t
@@ -36,9 +36,9 @@ lemma logExpansion : RepresentsOn logOne 0 (fun x => log (1+x)) (Ioo (-1) 1) := 
   refine zeroSeries.mpr fun x hx => ?_
   have t : OrderedSum (Tail (Power logOne x) 1) (log (1+x)) := by
     convert! p285_l14 (abs_lt.mpr hx) using 1
-    funext n; simp [Tail,definition_2_1_14,Power,p106_l65,logOne,idx,div_mul_eq_mul_div₀]
+    funext n; simp [Tail,Power,logOne,idx,div_mul_eq_mul_div₀]
   change OrderedSum (Power logOne x) (log (1+x))
-  simpa [prefixSum,Power,p106_l65,logOne] using! (p089_l24 1).mp t
+  simpa [prefixSum,Power,logOne] using! (tailOrdered 1).mp t
 
 lemma productExpansion {u v : ℕ → ℝ} {f g : ℝ → ℝ} {r : ℝ}
     (h : RepresentsOn u 0 f (Ioo (-r) r)) (k : RepresentsOn v 0 g (Ioo (-r) r)) :
@@ -51,8 +51,8 @@ lemma productExpansion {u v : ℕ → ℝ} {f g : ℝ → ℝ} {r : ℝ}
   intro x hx
   have e : |x-0| < r := by simpa using abs_lt.mpr hx
   have m := (theorem_4_5_11 (inner h) (inner k) e).2
-  rw [theorem_4_3_2 (p240_l142 (inner h) e).2 (h x hx),
-    theorem_4_3_2 (p240_l142 (inner k) e).2 (k x hx)] at m
+  rw [theorem_4_3_2 (evaluates (inner h) e).2 (h x hx),
+    theorem_4_3_2 (evaluates (inner k) e).2 (k x hx)] at m
   exact m
 
 lemma unitExpansion : RepresentsOn unitCoeff 0 (fun _ => 1) (Ioo (-1) 1) := by
@@ -61,14 +61,14 @@ lemma unitExpansion : RepresentsOn unitCoeff 0 (fun _ => 1) (Ioo (-1) 1) := by
 lemma sincExpansion : RepresentsOn sineOver 0 sinc (Ioo (-1) 1) := by
   refine zeroSeries.mpr fun x hx => ?_
   by_cases ex : x = 0
-  · subst x; change OrderedSum (Power sineOver 0) (sinc 0); simpa [sineOver,sine,Power,p106_l65] using! (p106_l73 sineOver).2
+  · subst x; change OrderedSum (Power sineOver 0) (sinc 0); simpa [sineOver,sine,Power] using! (atCenter sineOver).2
   have t : OrderedSum (Tail (Power sine x) 1) (sin x) := by
-    rw [p089_l24]
+    rw [tailOrdered]
     have e : OrderedSum (Power sine x) (sin x) := zeroSeries.mp (sineSeries univ) x (mem_univ x)
-    simpa [Power,p106_l65,prefixSum,sine] using e
+    simpa [Power,prefixSum,sine] using e
   change OrderedSum (fun k => sineOver k*x^k) (sinc x)
   convert! scaleOrdered x⁻¹ t using 1
-  · ext n; simp only [Tail,definition_2_1_14,Power,p106_l65,sineOver,pow_succ]
+  · ext n; simp only [Tail,Power,sineOver,pow_succ]
     field_simp
   · rw [sinc_of_ne_zero ex,div_eq_inv_mul]
 
@@ -132,10 +132,10 @@ theorem exercise_4_5_24_a :
     row (Convolution exponential sine) 6 = [0,1,1,1/3,0,-1/30] := by
   refine ⟨fun r => productExpansion (exponentialSeries _) (sineSeries _),?_⟩
   rw [rowSix]
-  norm_num [Convolution,p104_l38,Finset.sum_range_succ,exponential,sine,Nat.factorial]
+  norm_num [Convolution,Finset.sum_range_succ,exponential,sine,Nat.factorial]
 -- @567:26-28 ExponentialSineFifthCoefficientRefuted
 theorem answer_4_5_24_a_counterexample : Convolution exponential sine 5 ≠ -3/40 := by
-  norm_num [Convolution,p104_l38,Finset.sum_range_succ,exponential,sine,Nat.factorial]
+  norm_num [Convolution,Finset.sum_range_succ,exponential,sine,Nat.factorial]
 -- @288:59-61 NegativeExponentialQuadratic
 theorem exercise_4_5_24_b :
     RepresentsOn (Convolution alternatingExp (reciprocalEven 2)) 0
@@ -149,7 +149,7 @@ theorem exercise_4_5_24_b :
   refine ⟨by simpa only [mul_one_div] using
     productExpansion h (reciprocalExpansion (by decide : 0 < 2)),?_⟩
   rw [rowFour]
-  norm_num [Convolution,p104_l38,Finset.sum_range_succ,reciprocalEven,alternatingExp,exponential,Nat.factorial]
+  norm_num [Convolution,Finset.sum_range_succ,reciprocalEven,alternatingExp,exponential,Nat.factorial]
 -- @288:62-63 CosineSixthPowerDenominator
 theorem exercise_4_5_24_c :
     RepresentsOn (Convolution cosine (reciprocalEven 6)) 0
@@ -159,14 +159,14 @@ theorem exercise_4_5_24_c :
   refine ⟨by simpa only [mul_one_div] using
     productExpansion (cosineSeries _) (reciprocalExpansion (by decide : 0 < 6)),?_⟩
   rw [rowSeven]
-  norm_num [Convolution,p104_l38,Finset.sum_range_succ,reciprocalEven,cosine,Nat.factorial]
+  norm_num [Convolution,Finset.sum_range_succ,reciprocalEven,cosine,Nat.factorial]
 -- @288:64-64 SineTimesLogarithm
 theorem exercise_4_5_24_d :
     RepresentsOn (Convolution sine logOne) 0 (fun x => sin x*log (1+x)) (Ioo (-1) 1) ∧
     row (Convolution sine logOne) 6 = [0,0,1,-1/2,1/6,-1/6] := by
   refine ⟨productExpansion (sineSeries _) logExpansion,?_⟩
   rw [rowSix]
-  norm_num [Convolution,p104_l38,Finset.sum_range_succ,sine,logOne,Nat.factorial]
+  norm_num [Convolution,Finset.sum_range_succ,sine,logOne,Nat.factorial]
 
 lemma sincRemoval (f : ℝ → ℝ) (h : ContinuousAt f 0) :
     ContinuousAt (fun x => f x / sinc x) 0 ∧
@@ -225,14 +225,14 @@ theorem exercise_4_5_28_a {u : ℕ → ℝ} {x a : ℝ} (h : recur u)
     (t : OrderedSum (Power u x) a) : a = 5/(1-x+6*x^2) := by
   have d : 0 < 1-x+6*x^2 := by nlinarith [sq_nonneg (12*x-1)]
   have k : OrderedSum (Tail (Power u x) 1) (a-5) := by
-    rw [p089_l24]; simpa [Power,p106_l65,prefixSum,h.1] using t
+    rw [tailOrdered]; simpa [Power,prefixSum,h.1] using t
   have m : OrderedSum (Tail (Power u x) 2) (a-(5+5*x)) := by
-    rw [p089_l24]; simpa [Power,p106_l65,prefixSum,h.1,h.2.1,Finset.sum_range_succ] using t
+    rw [tailOrdered]; simpa [Power,prefixSum,h.1,h.2.1,Finset.sum_range_succ] using t
   have j := (theorem_4_3_3 (scaleOrdered x k) (scaleOrdered (6*x^2) t) 1).2.2
   have e : a-(5+5*x) = x*(a-5)-6*x^2*a := by
     apply theorem_4_3_2 m
     convert j using 1
-    ext n; simp only [Tail,definition_2_1_14,Power,p106_l65,h.2.2,Pi.sub_apply,pow_add]; ring
+    ext n; simp only [Tail,Power,h.2.2,Pi.sub_apply,pow_add]; ring
   rw [eq_div_iff d.ne']; linarith
 -- @567:59-69 WrongRecurrenceAtSecondDegree
 theorem answer_4_5_28_counterexample :
@@ -279,7 +279,7 @@ theorem p289_l31 {u : ℕ → ℝ} (h : recur u) (x : ℝ) :
   intro z w p q
   have e (n : ℕ) : (Power u x n:ℂ) =
       5*z/(z-w)*(z*x)^n - 5*w/(z-w)*(w*x)^n := by
-    rw [Power,p106_l65,Complex.ofReal_mul,Complex.ofReal_pow,(exercise_4_5_28_b h).2 n]
+    rw [Power,Complex.ofReal_mul,Complex.ofReal_pow,(exercise_4_5_28_b h).2 n]
     change 5*(z^(n+1)-w^(n+1))/(z-w)*(x:ℂ)^n = _
     rw [mul_pow,mul_pow,pow_succ,pow_succ]; ring
   have t : HasSum (fun n => (Power u x n:ℂ))

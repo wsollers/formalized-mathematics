@@ -4,11 +4,11 @@ import Mathlib.Topology.Algebra.Order.LiminfLimsup
 /-! §2.1. Either orientation and either infinite endpoint are allowed. -/
 namespace Trench.IntroductionToRealAnalysis.Chapter02
 noncomputable section
-open Set Filter Topology Lebl.BasicAnalysis1.Chapter03
+open Set Filter Topology RealFunctions
 variable {f g : ℝ → ℝ} {F : Filter ℝ} {D : Set ℝ} {c : ℝ}
 
 -- @53:25-35 WeakAndStrictDirections
-abbrev p053_l25 := definition_3_6_1
+abbrev p053_l25 := @orderDirections
 
 -- @53:36-54:13 FourMonotoneExamples
 theorem example_2_1_16 :
@@ -66,7 +66,7 @@ theorem theorem_2_1_9_c (h : D ∈ 𝓝 c) (m : MonotoneOn f D ∨ AntitoneOn f 
   have aux : ∃ l r, Tendsto f (𝓝[<] c) (𝓝 l) ∧ Tendsto f (𝓝[>] c) (𝓝 r) := by
     rcases m with m|m
     · obtain ⟨l,r,u,v,_⟩ := inside h m; exact ⟨l,r,u,v⟩
-    · obtain ⟨l,r,u,v,_⟩ := inside h (p149_l15.2.mp m)
+    · obtain ⟨l,r,u,v,_⟩ := inside h m.neg
       exact ⟨-l,-r,by simpa using u.neg,by simpa using v.neg⟩
   obtain ⟨l,r,u,v⟩ := aux
   have a : ∀ᶠ x in 𝓝[<] c, x ∈ D ∧ x < c :=

@@ -4,7 +4,7 @@ import Trench.IntroductionToRealAnalysis.Chapter02.EndpointTaylor
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
 open Lebl.BasicAnalysis1.Chapter05 Set Real
-open Lebl.BasicAnalysis1.Chapter04 (DerivativesOn segmentIncrement)
+open Chapter02.RealFunctions (DerivativesOn segmentIncrement)
 open Trench.IntroductionToRealAnalysis.Chapter02 (partialJet p107_l35)
 variable {a b c : ℝ} {F G H f g : ℝ → ℝ}
 

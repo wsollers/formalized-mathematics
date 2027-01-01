@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.LogGrowth
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
 open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
-open Lebl.BasicAnalysis1.Chapter04 (DerivativesOn segmentIncrement)
+open Chapter02.RealFunctions (DerivativesOn segmentIncrement)
 open scoped Topology
 variable {w d : ℝ → ℝ} {a b p q : ℝ}
 

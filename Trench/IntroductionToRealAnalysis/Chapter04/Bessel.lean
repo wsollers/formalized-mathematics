@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.BoundaryValues
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
+open Filter Set Real RealSequences PowerFunctions
 open scoped Topology
 
 def cylindricalCoeff (p k : ℕ) : ℝ := 1/(k.factorial*(k+p).factorial:ℝ)
@@ -14,13 +14,13 @@ lemma cylindricalInside (p : ℕ) (r : ℝ) : inside (cylindricalCoeff p) r := b
   apply majorize (summable_pow_div_factorial |z|)
   filter_upwards with k
   have h : (1:ℝ) ≤ (k+p).factorial := by exact_mod_cast Nat.factorial_pos _
-  rw [Power,p106_l65,cylindricalCoeff,abs_mul,abs_pow,abs_of_pos (by positivity)]
+  rw [Power,cylindricalCoeff,abs_mul,abs_pow,abs_of_pos (by positivity)]
   field_simp
   nlinarith [mul_le_mul_of_nonneg_left h (pow_nonneg (abs_nonneg z) k)]
 
 lemma cylindricalValue (p : ℕ) (z : ℝ) :
     OrderedSum (Power (cylindricalCoeff p) z) (auxiliaryB p z) := by
-  simpa [auxiliaryB] using (p240_l142 (cylindricalInside p (|z|+1))
+  simpa [auxiliaryB] using (evaluates (cylindricalInside p (|z|+1))
     (show |z-0| < |z|+1 by simp)).2
 
 -- @287:34-46 BesselSeriesAtEveryRealArgument
@@ -29,7 +29,7 @@ theorem p287_l34 (p : ℕ) (x : ℝ) :
       (cylindrical p x) := by
   convert! scaleOrdered ((x/2)^p) (cylindricalValue p (-(x/2)^2)) using 1
   ext k
-  rw [Power,p106_l65,cylindricalCoeff,pow_add,pow_mul,neg_pow]; ring_nf
+  rw [Power,cylindricalCoeff,pow_add,pow_mul,neg_pow]; ring_nf
   rw [show (-1/4:ℝ) = -1*(1/4) by ring, mul_pow]; ring
   all_goals rfl
 
@@ -50,14 +50,14 @@ lemma auxiliaryBShift (p : ℕ) (z : ℝ) :
   let f (k : ℕ) := (k:ℝ)*Power (cylindricalCoeff (p+1)) z k
   have e : Tail f 1 = fun k => z*Power (cylindricalCoeff (p+2)) z k := by
     ext k
-    simp only [Tail,definition_2_1_14,f,Power,p106_l65,cylindricalCoeff,pow_succ,
+    simp only [Tail,f,Power,cylindricalCoeff,pow_succ,
       Nat.factorial_succ k,show k+1+(p+1) = k+(p+2) by omega]
     push_cast; field_simp
-  rw [← e,p089_l24,show prefixSum f 1 = 0 by simp [prefixSum,f],zero_add] at t
+  rw [← e,tailOrdered,show prefixSum f 1 = 0 by simp [prefixSum,f],zero_add] at t
   apply theorem_4_3_2 (cylindricalValue p z)
   convert addOrdered (scaleOrdered (p+1:ℝ) (cylindricalValue (p+1) z)) t using 1
   ext k
-  simp only [f,Power,p106_l65,cylindricalCoeff,← Nat.add_assoc,Nat.factorial_succ (k+p)]
+  simp only [f,Power,cylindricalCoeff,← Nat.add_assoc,Nat.factorial_succ (k+p)]
   push_cast; field_simp; ring
 
 lemma scaledBDeriv (p : ℕ) (x : ℝ) :

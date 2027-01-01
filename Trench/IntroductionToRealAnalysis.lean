@@ -10,6 +10,7 @@ import Trench.IntroductionToRealAnalysis.Chapter01.IntervalGeometry
 import Trench.IntroductionToRealAnalysis.Chapter01.LimitExamples
 import Trench.IntroductionToRealAnalysis.Chapter01.AlternatingBands
 import Trench.IntroductionToRealAnalysis.Chapter01.Covers
+import Trench.IntroductionToRealAnalysis.Chapter02.RealFunctions
 import Trench.IntroductionToRealAnalysis.Chapter02.Functions
 import Trench.IntroductionToRealAnalysis.Chapter02.Limits
 import Trench.IntroductionToRealAnalysis.Chapter02.Oscillation
@@ -83,6 +84,8 @@ import Trench.IntroductionToRealAnalysis.Chapter03.LogPhase
 import Trench.IntroductionToRealAnalysis.Chapter03.PowerChange
 import Trench.IntroductionToRealAnalysis.Chapter03.WaveWeights
 import Trench.IntroductionToRealAnalysis.Chapter03.QuarterWaves
+import Trench.IntroductionToRealAnalysis.Chapter04.PowerFunctions
+import Trench.IntroductionToRealAnalysis.Chapter04.RealSequences
 import Trench.IntroductionToRealAnalysis.Chapter04.Sequences
 import Trench.IntroductionToRealAnalysis.Chapter04.Computations
 import Trench.IntroductionToRealAnalysis.Chapter04.Envelopes
@@ -130,6 +133,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Pulses
 import Trench.IntroductionToRealAnalysis.Chapter04.Separation
 import Trench.IntroductionToRealAnalysis.Chapter04.SeriesIdentities
 import Trench.IntroductionToRealAnalysis.Chapter04.Oscillation
+import Trench.IntroductionToRealAnalysis.Chapter05.RoughCurve
 import Trench.IntroductionToRealAnalysis.Chapter05.Vectors
 import Trench.IntroductionToRealAnalysis.Chapter05.Convergence
 import Trench.IntroductionToRealAnalysis.Chapter05.Coordinates
