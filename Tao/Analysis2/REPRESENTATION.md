@@ -2584,7 +2584,12 @@ of (1−2x)⁴ on [0,1], which is 1/5. Theorem 5.5.4 identifies this value
 with the limit of the symmetric sums. Subtract 1/9 and multiply by π⁴/8
 to get π⁴/90.
 
-For convolution, coefficients outside the band are extended by zero.
+The first assertion of Exercise 5.5.3 uses the given expansion
+of P on the band from −N to N. Lemma 5.4.4(a) puts f ∗ P in the
+same continuous periodic space. The formula on PDF 117 gives the
+expansion of f ∗ P by multiplying each coefficient by the corresponding
+Fourier coefficient of f. Apply Corollary 5.3.6 to both expansions.
+At every frequency outside the band both coefficients are zero.
 Uniform polynomial approximation and an integral bound pass the
 finite formula to general inputs. Parseval follows by polarization
 of the sum and difference and a second application to i times the

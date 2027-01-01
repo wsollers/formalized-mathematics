@@ -1005,6 +1005,9 @@ uniform convergence of the displayed cosine series.
 Part (c) now uses the continuous periodic space throughout. Splitting
 each cosine between the two exponential frequencies and applying
 Theorem 5.5.4 gives the sum of the reciprocal fourth powers.
+The first assertion of Exercise 5.5.3 now follows directly from the
+finite convolution formula and Corollary 5.3.6, with all functions in
+the continuous periodic space.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

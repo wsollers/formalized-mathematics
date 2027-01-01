@@ -1,29 +1,16 @@
+import Tao.Analysis2.Chapter05.PolynomialConvolutionTransform
 import Tao.Analysis2.Chapter05.UnboundedFourierSums
 import Tao.Analysis2.Chapter05.FiniteFourierInversion
 
-/-! Exercise 5.5.3, PDF 123. First compute the transform of
-a convolution with a trigonometric polynomial, extending the
-coefficients by zero. Then approximate a general second factor
-uniformly and bound the convolution error in the supremum norm. -/
+/-! Exercise 5.5.3, second assertion (PDF 123).
+Approximate the second factor uniformly by polynomials
+and bound the convolution error in the supremum norm. -/
 
 namespace Tao.Analysis2.Chapter05
 
 noncomputable section
 
 variable {f g P : ℝ → ℂ}
-
-theorem exercise_5_5_3_polynomial (hf : ContinuousPeriodic f) (N : ℕ) (c : ℤ → ℂ)
-    (hP : P = trigSum N c) (n : ℤ) :
-    FourierTransform (PeriodicConvolution f P) n = FourierTransform f n * truncated N c n ∧
-    FourierTransform (PeriodicConvolution f P) n = FourierTransform f n * FourierTransform P n := by
-  subst P
-  rw [p117_l18 hf, ← fourierTransformExtension ⟨f, hf⟩]
-  unfold FourierTransform
-  rw [extendedTrigCoefficient,extendedTrigCoefficient]
-  unfold truncated
-  split <;> simp
-
-abbrev ConvolutionTransformPolynomial := @exercise_5_5_3_polynomial
 
 theorem coefficientSupBound (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (n : ℤ) :
     dist (FourierTransform f n) (FourierTransform g n) ≤ PeriodicSup (f-g) := by
@@ -67,7 +54,9 @@ theorem exercise_5_5_3 (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) (
     exact (mul_div_cancel₀ _ (by positivity : M + ‖FourierTransform f n‖ ≠ 0)).symm
   rw [heq]
   apply add_le_add hu
-  rw [(exercise_5_5_3_polynomial hf N c he n).2,dist_comm,dist_eq_norm,← mul_sub,norm_mul]
+  have product := (exercise_5_5_3_polynomial ⟨f, hf⟩ ⟨P, hP⟩ N c he n).2
+  simp only [← fourierTransformExtension, convolutionInput] at product
+  rw [product,dist_comm,dist_eq_norm,← mul_sub,norm_mul]
   rw [dist_eq_norm] at hv
   exact mul_le_mul_of_nonneg_left hv (norm_nonneg _)
 
