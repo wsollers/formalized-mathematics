@@ -131,7 +131,7 @@ lemma contract (dim : m < n) (a : ↥(GenLoop (Fin m) (↥(UnitSphere n)) b)) :
                 (show move (1,z) = v z by simp [move,blend]))
               prop' := ?_ }⟩
     intro t z hz
-    apply roundAt
+    refine roundAt (x := a.val z) (hv := nz (t,z)) ?_
     change (1-t.val) • (a.val z).val + t.val • v z = (a.val z).val
     rw [onEdge z hz,a.property z hz,← add_smul,sub_add_cancel,one_smul]
   let time (p : I × Box m) := (1-p.1.val) * u p.2
