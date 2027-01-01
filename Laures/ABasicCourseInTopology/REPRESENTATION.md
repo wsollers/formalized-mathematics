@@ -228,6 +228,12 @@ Neither status indicates successful elaboration.
   ambient dimension as `m+k`, using a Euclidean two-block norm; `Rim 0`
   is empty. Exercise 106 uses Chapter05's rotation stabilizer, and 107
   indexes signs or circles by the selected coordinates themselves.
+- The trefoil in the note to Exercise 105 is the set of pairs `(a,b)` on the
+  unit sphere for which `x³+ax+b` has a repeated root, parametrized by that
+  root. It is not identified with the diagram in Figure 2.2. `Suspended X` is
+  the unreduced suspension, a quotient of `X × [-1,1]`; it is used only for
+  nonempty spaces. "Stably" is proved in the strong form that one suspension
+  suffices.
 - `Wrap` uses one full turn per real unit and restricts to Chapter02's
   `turn`. `travel` continuously lifts the quotient of a loop by its value
   at one, starting at zero. Its final integer agrees with the increment of

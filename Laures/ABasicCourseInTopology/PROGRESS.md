@@ -37,9 +37,9 @@ including two that we had misread.
 | Chapter05, PDF 93–108, printed 85–100 | 163 | 12 | 3 | 1 | 179 |
 | 6.1 | 26 | 4 | 0 | 0 | 30 |
 | 6.2 | 48 | 5 | 1 | 0 | 54 |
-| 6.3 | 50 | 8 | 2 | 2 | 62 |
+| 6.3 | 52 | 8 | 2 | 0 | 62 |
 | 6.4 | 58 | 1 | 1 | 0 | 60 |
-| Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 4 | 2 | 206 |
+| Chapter06, PDF 109–133, printed 101–125 | 184 | 18 | 4 | 0 | 206 |
 | 7.1 | 63 | 13 | 0 | 0 | 76 |
 | 7.2 | 61 | 6 | 0 | 0 | 67 |
 | 7.3 | 83 | 2 | 2 | 8 | 95 |
@@ -64,7 +64,7 @@ including two that we had misread.
 | 11.2 | 67 | 16 | 4 | 2 | 89 |
 | 11.3 (Outlook) | 45 | 15 | 3 | 2 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 133 | 50 | 7 | 5 | 195 |
-| Book total | 1754 | 189 | 54 | 36 | 2033 |
+| Book total | 1756 | 189 | 54 | 34 | 2033 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -160,9 +160,12 @@ Theorem 6.2.2, the convex-set assertion and Exercise 102 need nonempty spaces,
 sets or domains respectively (Laures-003, Laures-016 and Laures-017). A
 compact-open image equality in the proof of 6.4.11 fails for a one-point test
 set (Laures-018); the homeomorphism is proved by continuous path lifting
-instead. Two records are open: the knot-complement assertion and its stable
-version in the note to Exercise 105. The standard inclusion is treated
-separately.
+instead. No record is open. The note to Exercise 105 (p. 117) is proved for the
+trefoil: the [covering by ordered roots](Chapter09/Trefoil.lean)
+(`p125_l10_knot`) maps the fundamental group of its complement onto the
+symmetric group on three letters, and no sphere has a noncommutative fundamental
+group. The [suspension proof](Chapter09/StableComplements.lean)
+(`p125_l11_stable`) covers every embedded circle and uses Theorem 3.2.6.
 
 Chapter07 covers path groupoids, basepoint transport, higher loops, the
 three van Kampen statements, free products, cell attachments, and selected
@@ -441,7 +444,7 @@ suitable covers.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 36 open and 54 corrected records in
+Outlook. There is no next chapter. The 34 open and 54 corrected records in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions.
 

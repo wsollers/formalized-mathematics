@@ -225,6 +225,8 @@ import Laures.ABasicCourseInTopology.Chapter09.Strip
 import Laures.ABasicCourseInTopology.Chapter09.Monodromy
 import Laures.ABasicCourseInTopology.Chapter09.Lens
 import Laures.ABasicCourseInTopology.Chapter09.LensGluing
+import Laures.ABasicCourseInTopology.Chapter09.Trefoil
+import Laures.ABasicCourseInTopology.Chapter09.StableComplements
 import Laures.ABasicCourseInTopology.Chapter09.VectorBundles
 import Laures.ABasicCourseInTopology.Chapter09.BundleOperations
 import Laures.ABasicCourseInTopology.Chapter09.DoubledLine
