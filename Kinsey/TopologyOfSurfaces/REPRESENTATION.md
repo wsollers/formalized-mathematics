@@ -252,6 +252,24 @@ of intermediate facts and imported Mathlib files are not separate book items.
   Definition 4.6, a torus with a doubled point meets the local boundary
   hypotheses. Neither obstruction proves or refutes classification for
   nonempty Hausdorff surfaces. Those intended results remain open.
+* `Pasted W` is the quotient of one closed disc for each word in the
+  list `W`, with equal letters glued along their arrows. `Same W V` says
+  that the two pasted spaces are homeomorphic. Cutting, regluing, folding
+  and relabelling are proved as homeomorphisms of these spaces, so a
+  reduction of a word never rests on a picture or an Euler number.
+* `SumOf X Y S` says that `S` is homeomorphic to a connected sum of `X`
+  and `Y` for some pair of patches and some circle homeomorphism between
+  the rims. Statements such as Lemma 4.15 therefore produce one space that
+  is a sum in both ways. They do not say that the sum is independent of
+  the patches or of the rim map, which Kinsey leaves to the reader's trust.
+* A finite triangle list becomes a list of three-letter words. For the
+  lists of Exercises 4.13(5) and 4.16 and the ten triangles on p. 80 a
+  written sequence of moves reduces this to a standard word. Lean checks
+  every move by evaluation. The general development (`develop_mesh`) and
+  the normal form of a paired word (`word_types`) do not use such lists.
+* `triangulated_standard` is Theorem 4.14 for a nonempty connected
+  Hausdorff space with a finite closed triangulation. The theorem as
+  printed speaks of all compact connected surfaces and remains open.
 
 ## Chapter 5
 

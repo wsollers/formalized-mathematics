@@ -581,3 +581,13 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Nothing needed.
 - What would change our mind: The zero contour being treated separately.
 - Verdict: our misreading. The sentence before treats the zero contour, so this one is about k not 0, where nothing is lost. Our ledger now records that case.
+
+## Kinsey-053: A sentence about even-sided polygons breaks off
+- Status: waiting
+- Round: 1
+- Where: text after Figure 4.28, printed p. 70, PDF p. 76, last line; continues at the top of printed p. 71, PDF p. 77
+- Also affects: none
+- Book says: "Indeed, any even-sided polygon with the edges identified in" and then, on the next page, a new paragraph on Figure 4.29.
+- Why we doubt it: The end of the sentence is missing from our scan. It probably says that identifying the edges in pairs gives a surface. We can prove that, but we do not want to guess the wording.
+- Please search for: the full sentence; any condition on the pairs (direction, adjacency); any later place that refers back to this remark.
+- What would change our mind: a source with the complete sentence. If it says more than "a surface" or "a compact connected surface", we need to prove that too.
