@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 189 | 98 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 190 | 97 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 59 | 131 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1930 | 347 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1931 | 346 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1473,6 +1473,14 @@ Theorem A.4.11 then gives compactness. The supplied proof
 of the cited real sequence theorem (p254_l49) generalizes
 the monotone subsequence argument first used in Example
 A.4.8 to any sequence bounded about a point.
+
+Proposition A.4.13 (proposition_A_4_13, p. 255) uses the
+closedness argument of Proposition A.4.9, which works even
+in an empty space, and Proposition A.2.11 to identify the
+relative and ambient readings. Theorem A.4.11 supplies a
+subsequence converging in the compact set. Proposition
+A.3.11 puts the limit in the closed subset, so Theorem
+A.4.11 gives compactness of the subset.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

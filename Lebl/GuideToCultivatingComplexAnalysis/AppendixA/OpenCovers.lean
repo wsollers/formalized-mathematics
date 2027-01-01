@@ -797,4 +797,32 @@ theorem p252_l39 {a b : ℝ} (ordered : a < b) :
   exact (lt_irrefl _) tooClose
 abbrev NoncompactContinuousFunctionBall := @p252_l39 -- 252:39-44
 
+/-- The first sentence of Proposition A.4.13. Since K is
+closed, relative and ambient closedness agree for E ⊆ K. -/
+theorem closedInCompact_iff {K E : Set X} (compact : IsCompact K) (subset : E ⊆ K) :
+    IsClosed ((Subtype.val : K → X) ⁻¹' E) ↔ IsClosed E := by
+  have trace : (Subtype.val : K → X) '' (Subtype.val ⁻¹' E) = E := by
+    ext x
+    constructor
+    · rintro ⟨y, member, rfl⟩
+      exact member
+    · intro member
+      exact ⟨⟨x, subset member⟩, member, rfl⟩
+  have transfer := TransferThroughClosedSets (closedByMissingPointCover compact)
+    ((Subtype.val : K → X) ⁻¹' E)
+  rwa [trace] at transfer
+
+/-- Proposition A.4.13. A subsequence furnished by compactness
+of K still has all its terms in E. Closedness keeps its limit
+in E as well. -/
+theorem proposition_A_4_13 {K E : Set X} (compact : IsCompact K)
+    (closed : IsClosed E) (subset : E ⊆ K) : IsCompact E := by
+  apply CompactnessBySubsequences.mpr
+  intro u member
+  obtain ⟨p, _, indices, increasing, converges⟩ :=
+    CompactnessBySubsequences.mp compact u (fun n => subset (member n))
+  have selected (n : ℕ) : (u ∘ indices) n ∈ E := member (indices n)
+  exact ⟨p, NoLimitOutsideClosedSet closed selected converges, indices, increasing, converges⟩
+abbrev ClosedSubsetOfCompact := @proposition_A_4_13 -- 255:6-12
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
