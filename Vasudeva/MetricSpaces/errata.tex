@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% \erratum{ID}{location}
+\newcommand{\erratum}[2]{\subsection*{#1\quad\normalfont #2}}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title{Errata for S.~Shirali and H.~L.~Vasudeva, \emph{Metric Spaces}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent
+These entries are in page order. Missing numbers are still being researched in
+\texttt{OBJECTION.md}, where the numbers were assigned. The entries cover the 2006 Springer edition (number line ending in 0); later printings were
+not checked. Pages are printed pages, with the PDF page in parentheses. Lean
+files are relative to \texttt{Vasudeva/MetricSpaces}. ``Proved'' means that the
+corrected statement has a complete Lean proof. Where only a step in a proof is
+wrong, the named Lean result is the corrected step or a proof that avoids it.
+
+\erratum{Vasudeva-001}{Images and intersections, Section 0.1, p.~3 (PDF 10)}
+\field{Printed:} The image of an intersection of sets equals the intersection
+of their images.
+\field{Problem:} Only one inclusion holds. A constant map sends two disjoint
+one-point sets to the same point, so the images meet although the sets do not.
+\field{Fix:} Replace equality by $\subseteq$, or assume that $f$ is one-to-one.
+\field{Affects:} This formula only.
+\field{Lean:} \lean{p010_l50_counterexample}, \lean{p010_l50_corrected}
+(\texttt{Chapter00/Sets.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-002}{Equivalence classes and partitions, Section 0.2, p.~4
+(PDF 11)}
+\field{Printed:} If a pairwise disjoint family partitions $X$, the equivalence
+classes of the induced relation are precisely the members of the family.
+\field{Problem:} A member of the family may be empty, but an equivalence class
+never is.
+\field{Fix:} Require the members to be nonempty, or say that the classes are
+the nonempty members.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p011_l22_counterexample}, \lean{p011_l18}
+(\texttt{Chapter00/Relations.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-003}{Triangle inequality, Section 0.3, p.~5 (PDF 12)}
+\field{Printed:} $|x-y|\le|x-z|+|z-x|$.
+\field{Problem:} For $z=x$ the right side is zero, whatever $y$ is.
+\field{Fix:} The last term should be $|z-y|$.
+\field{Affects:} Misprint in this display only.
+\field{Lean:} \lean{p012_l30_counterexample}, \lean{p012_l30_corrected}
+(\texttt{Chapter00/Numbers.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-004}{Proof of Proposition 0.8.4, p.~13 (PDF 20)}
+\field{Printed:} $\sqrt n(1-\delta^2)^n=\sqrt n/(1+b)^n\le b^{-1}/\sqrt n$,
+where $1-\delta^2=1/b$.
+\field{Problem:} The display needs $1-\delta^2=1/(1+b)$. With $1/b$ the first
+equality is false.
+\field{Fix:} Replace $1/b$ by $1/(1+b)$.
+\field{Affects:} Misprint in the proof. The proposition is correct.
+\field{Lean:} \lean{p020_l47_counterexample}, \lean{p020_l47_corrected}
+(\texttt{Chapter00/Approximation.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-005}{Proof of Proposition 0.11.1, p.~19 (PDF 26)}
+\field{Printed:} From $|x_n-x_m|<2\alpha$ it is concluded that
+$\alpha-|x_n-x_m|>\alpha$.
+\field{Problem:} Subtracting a nonnegative number from $\alpha$ cannot give
+more than $\alpha$. The bound $2\alpha$ is also too weak for the later estimate
+(0.4).
+\field{Fix:} Take the tail so that $|x_n-x_m|<\alpha/2$; then
+$\alpha-|x_n-x_m|>\alpha/2$.
+\field{Affects:} The proof only. The proposition is correct.
+\field{Lean:} \lean{p026_l36_counterexample}, \lean{equation_0_4_corrected}
+(\texttt{Chapter00/Completeness.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-006}{Proof of Theorem 0.11.5, p.~21 (PDF 28)}
+\field{Printed:} $|\xi_n-x_n+x_n-\xi|<|\xi_n-x_n|+|x_n-\xi|$.
+\field{Problem:} The two sides can be equal, for example when all the terms are
+zero.
+\field{Fix:} Replace the first $<$ by $\le$. The final bound by $\varepsilon$
+is still strict.
+\field{Affects:} Misprint in the proof. The theorem is correct.
+\field{Lean:} \lean{p028_l25_counterexample}, \lean{p027_l33}
+(\texttt{Chapter00/Completeness.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-007}{Proof of Theorem 0.11.6, p.~21 (PDF 28)}
+\field{Printed:} For an upper bound $b$ of $A$: $a+m/n\ge b\in A$.
+\field{Problem:} An upper bound need not belong to the set.
+\field{Fix:} Delete ``$\in A$''. Only the inequality is used.
+\field{Affects:} Misprint in the proof. The theorem is correct.
+\field{Lean:} \lean{p028_l33_counterexample}, \lean{p028_l31}
+(\texttt{Chapter00/Completeness.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-008}{Proof of Theorem 0.11.6, p.~22 (PDF 29)}
+\field{Printed:} $x_n<x$ for some $x\in A$, where $x_n$ is one grid step below
+the least upper bound on the grid.
+\field{Problem:} If $a$ is the largest element of $A$ then $x_n=a$, and no
+element of $A$ is larger.
+\field{Fix:} Replace $x_n<x$ by $x_n\le x$. The argument continues, because
+$\eta<x_n$.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p029_l44_counterexample}, \lean{p028_l31}
+(\texttt{Chapter00/Completeness.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-010}{Proof of Proposition 1.2.3, p.~35 (PDF 42)}
+\field{Printed:} $t/(1+t)$ is rewritten as $1/(1+1/t)$ with $t$ a distance or a
+sum of distances.
+\field{Problem:} The distance may be zero.
+\field{Fix:} Treat zero distance separately, or use that $t/(1+t)$ is
+increasing.
+\field{Affects:} The proof only. The proposition is correct.
+\field{Lean:} \lean{p042_l47_counterexample}, \lean{p042_l47_corrected}
+(\texttt{Chapter01/Estimates.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-012}{Exercise 1.6.2, hint, p.~58 (PDF 65)}
+\field{Printed:} $d_p$ with $0<p<1$ is not a metric on $\mathbf C^n$; the hint
+uses the points $(1,1,0,\dots)$, $(0,1,0,\dots)$ and $0$.
+\field{Problem:} These points need $n\ge2$. For $n=1$ the formula is the usual
+distance, which is a metric.
+\field{Fix:} Assume $n\ge2$.
+\field{Affects:} The hint and the answer to this exercise.
+\field{Lean:} \lean{p065_l25_counterexample}, \lean{exercise_1_6_2}
+(\texttt{Chapter01/PowerExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-013}{Exercise 1.6.6, hint to (b), p.~59 (PDF 66)}
+\field{Printed:} The metric of 6(a) comes from $f(x)=x$ for $x<0$ and
+$f(x)=x+1$ for $x\ge0$.
+\field{Problem:} In 6(a) the extra 1 is added when exactly one point is
+strictly positive, so zero belongs with the negative numbers. The printed $f$
+gives distance 2 between $-1$ and $0$; 6(a) gives 1.
+\field{Fix:} Use $f(x)=x$ for $x\le0$ and $f(x)=x+1$ for $x>0$.
+\field{Affects:} The hint only.
+\field{Lean:} \lean{p066_l28_counterexample}, \lean{p066_l28_corrected}
+(\texttt{Chapter01/MetricExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-014}{Second countability of subspaces, after Examples 2.3.7,
+p.~83 (PDF 90)}
+\field{Printed:} The intersections of the sets of a base with a subspace form a
+base for the subspace.
+\field{Problem:} An intersection can be empty, and Definition 2.3.4 requires
+the members of a base to be nonempty.
+\field{Fix:} Discard the empty intersections.
+\field{Affects:} This remark only. Subspaces of second countable spaces are
+second countable.
+\field{Lean:} \lean{p090_l36_counterexample}, \lean{p090_l36_corrected}
+(\texttt{Chapter02/Bases.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-015}{Remark after Definition 2.3.12, p.~85 (PDF 92)}
+\field{Printed:} A subset \emph{of} $X_0$ is dense if and only if $X_0^c$ has
+empty interior.
+\field{Problem:} The condition does not mention the subset. For $X_0=\mathbf R$
+it would make the empty set dense.
+\field{Fix:} Delete ``of'': the subset $X_0$ is dense if and only if $X_0^c$
+has empty interior.
+\field{Affects:} Misprint in this remark only.
+\field{Lean:} \lean{p092_l03_counterexample}, \lean{p092_l03_corrected}
+(\texttt{Chapter02/Density.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-016}{Proof of Theorem 2.4.7, p.~91 (PDF 98)}
+\field{Printed:} For $x_0$ in the interior of a subset of $[0,1]$ there is
+$\varepsilon>0$ with $[x_0-\varepsilon,x_0+\varepsilon]$ inside the subset.
+\field{Problem:} The interior is taken in $[0,1]$, so $x_0$ may be $0$ or $1$,
+and then no such interval lies in $[0,1]$.
+\field{Fix:} Intersect the interval with $[0,1]$ and use one-sided derivatives
+at the ends.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p098_l37_counterexample}, \lean{theorem_2_4_7}
+(\texttt{Chapter02/Category.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-017}{Generic non-differentiability, Section 2.4, p.~92 (PDF
+99)}
+\field{Printed:} $A$ is the set of $f\in C[0,1]$ having a finite right-hand
+derivative at some $x\in[0,1]$, tested by all $h>0$ with $x+h\in[0,1]$.
+\field{Problem:} At $x=1$ there is no such $h$, so the condition holds for
+every function and $A$ is the whole space. It is then not of category I.
+\field{Fix:} Take $x\in[0,1)$. The sets $E_n$ on the same page already do this.
+\field{Affects:} The definition of $A$. The conclusion is correct with this
+change.
+\field{Lean:} \lean{p099_l02_counterexample}, \lean{p099_l20}
+(\texttt{Chapter02/GenericCurves.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-018}{Proof that $E_n$ is nowhere dense, Section 2.4, p.~93
+(PDF 100)}
+\field{Printed:} The points $(x_{k-1},f(x_{k-1})\pm\frac12\varepsilon)$ and
+$(x_k,f(x_k)\pm\frac12\varepsilon)$ are the vertices of a rectangle.
+\field{Problem:} They form a parallelogram. It is a rectangle only if
+$f(x_{k-1})=f(x_k)$.
+\field{Fix:} Replace ``rectangle'' by ``parallelogram'' in both places.
+\field{Affects:} The wording of the proof. The sawtooth function can still be
+drawn inside.
+\field{Lean:} \lean{p100_l24_counterexample}, \lean{p100_l17}
+(\texttt{Chapter02/GenericCurves.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-019}{Proof of Proposition 2.4.12, p.~96 (PDF 103)}
+\field{Printed:} If $f(a)-\varepsilon/2<f(x)<f(a)+\varepsilon/2$ on $I$, then
+$\sup_If-\inf_If<\varepsilon$.
+\field{Problem:} The supremum and infimum may equal the two bounds, which gives
+$\varepsilon$ exactly.
+\field{Fix:} Replace $<\varepsilon$ by $\le\varepsilon$ in the two conclusions.
+\field{Affects:} The proof only. The proposition is correct.
+\field{Lean:} \lean{p103_l15_counterexample}, \lean{proposition_2_4_12}
+(\texttt{Chapter02/Oscillation.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-020}{Proof of Proposition 2.4.12, p.~96 (PDF 103)}
+\field{Printed:} If every interval $I$ about $a$ contains $x$ with
+$|f(x)-f(a)|\ge\varepsilon$, then $\sup_If-\inf_If\ge2\varepsilon$.
+\field{Problem:} The values may differ from $f(a)$ on one side only. A function
+with a single jump of height 1 has oscillation 1, not 2.
+\field{Fix:} Replace $2\varepsilon$ by $\varepsilon$.
+\field{Affects:} The proof only. The proposition is correct.
+\field{Lean:} \lean{p103_l23_counterexample}, \lean{proposition_2_4_12}
+(\texttt{Chapter02/Oscillation.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-021}{Exercise 2.5.3, p.~98 (PDF 105); Exercise 4.4.4, p.~168
+(PDF 175)}
+\field{Printed:} Any two points $x$, $y$ have disjoint open balls about them
+(2.5.3). A space is totally disconnected if each pair of points is separated by
+a disconnection (4.4.4).
+\field{Problem:} For $x=y$ both are impossible. The hints use $d(x,y)>0$ and
+$x<y$.
+\field{Fix:} Say ``distinct points''.
+\field{Affects:} The wording of these two exercises.
+\field{Lean:} \lean{p105_l17_counterexample}, \lean{exercise_2_5_3}
+(\texttt{Chapter02/BallExercises.lean}); \lean{p175_l14_counterexample},
+\lean{exercise_4_4_4} (\texttt{Chapter04/Exercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-022}{Exercise 2.5.16, hint, p.~101 (PDF 108)}
+\field{Printed:} Every interval $(a,b)$ contains an interval of the form (2.3),
+where $k$ and $m$ are positive integers.
+\field{Problem:} With $k$ positive, every interval (2.3) lies to the right of
+zero. An interval $(a,b)$ of negative numbers contains none.
+\field{Fix:} Let $k$ be any integer, or take $(a,b)\subseteq(0,1)$, which is
+all that the exercise needs.
+\field{Affects:} The hint only.
+\field{Lean:} \lean{p108_l30_counterexample}, \lean{p108_l30_corrected}
+(\texttt{Chapter02/CantorExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-023}{Exercise 2.5.19, hint, p.~101 (PDF 108)}
+\field{Printed:} $A$ is open if and only if $A^c$ is open.
+\field{Problem:} The complement of an open set is closed.
+\field{Fix:} Replace the second ``open'' by ``closed''.
+\field{Affects:} Misprint in the hint.
+\field{Lean:} \lean{p108_l58_counterexample}, \lean{exercise_2_5_19_thin}
+(\texttt{Chapter02/BoundaryExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-024}{Exercise 2.5.21, p.~102 (PDF 109)}
+\field{Printed:} $E$ is nowhere dense if and only if for every open subset $G$
+there is a ball contained in $G\setminus E$.
+\field{Problem:} For $G$ empty there is no such ball.
+\field{Fix:} Take $G$ nonempty.
+\field{Affects:} This exercise.
+\field{Lean:} \lean{p109_l23_counterexample}, \lean{exercise_2_5_21}
+(\texttt{Chapter02/BoundaryExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-025}{Proof that (ii) implies (iii), Section 3.1, p.~107 (PDF
+114)}
+\field{Printed:} $f(f^{-1}(\overline B))=\overline B$.
+\field{Problem:} The left side contains only values of $f$, and the closure of
+$B$ may contain other points.
+\field{Fix:} Replace $=$ by $\subseteq$, which is what the proof needs.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p114_l21_counterexample}, \lean{p114_l21_corrected}
+(\texttt{Chapter03/Continuity.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-026}{Example 3.2.5(iii), p.~111 (PDF 118)}
+\field{Printed:} The limits of $f$ and of its restriction to the irrationals do
+not exist at rational points of $[0,1]$.
+\field{Problem:} At $0$ and $1$ only one side is available, and the limit from
+that side exists.
+\field{Fix:} Say ``rational points of $(0,1)$''.
+\field{Affects:} This example. Its conclusion is correct, since one interior
+rational point is enough.
+\field{Lean:} \lean{p118_l80_counterexample}, \lean{example_3_2_5_iii_jump}
+(\texttt{Chapter03/Jumps.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-027}{Remark after Example 3.5.3, p.~120 (PDF 127); Exercise
+3.8.18, p.~148 (PDF 155)}
+\field{Printed:} An isometry is necessarily a homeomorphism; an isometry
+between $X_1$ and $X_2$ is a homeomorphism between them.
+\field{Problem:} Definition 1.5.2, p.~55 (PDF 62), allows an isometry that is
+not onto, and Exercise 3.8.16 uses one. The inclusion of $(0,\infty)$ in
+$\mathbf R$ is an isometry but not a homeomorphism onto $\mathbf R$.
+\field{Fix:} Add ``onto'', or say that it is a homeomorphism onto its image.
+\field{Affects:} These two statements.
+\field{Lean:} \lean{p127_l23_counterexample}, \lean{p127_l23}
+(\texttt{Chapter03/Homeomorphisms.lean});
+\lean{exercise_3_8_18_counterexample}, \lean{exercise_3_8_18_corrected}
+(\texttt{Chapter03/MetricExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-028}{Example 3.6.4, p.~126 (PDF 133)}
+\field{Printed:} If $n_0\ge(\cot\varepsilon)/\alpha$, then
+$|f_n(x)-f(x)|<\varepsilon$ for all $n\ge n_0$ and $x\ge\alpha$.
+\field{Problem:} If $(\cot\varepsilon)/\alpha$ is an integer, taking $n=n_0$
+and $x=\alpha$ gives equality.
+\field{Fix:} Take $n_0>(\cot\varepsilon)/\alpha$, as in the sentence before.
+For $\varepsilon\ge\pi/2$ nothing needs proof.
+\field{Affects:} This estimate. The convergence is uniform as claimed.
+\field{Lean:} \lean{p133_l31_counterexample}, \lean{p133_l31_corrected}
+(\texttt{Chapter03/UniformLimits.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-029}{Remark 3.7.5, p.~134 (PDF 141); Exercise 3.8.7, hint,
+p.~145 (PDF 152); Exercise 5.6.14, hint, p.~197 (PDF 204)}
+\field{Printed:} $d(Tx,Ty)<d(x,y)$ for all $x,y$ (3.7.5); $|f(x)-f(y)|<|x-y|$
+for $x,y>0$ (3.8.7); $d(T^{n+1}x_0,x)<d(T^nx_0,x)$ for the fixed point $x$
+(5.6.14).
+\field{Problem:} Each fails when the two points are equal, since both sides are
+zero. In 5.6.14 this happens once the iterates reach $x$.
+\field{Fix:} Require distinct points in the first two and use $\le$ in the
+third. Exercise 5.6.13 does say $x\neq y$.
+\field{Affects:} The wording of these three places. Their conclusions are
+correct.
+\field{Lean:} \lean{p141_l19_counterexample}, \lean{remark_3_7_5}
+(\texttt{Chapter03/Contractions.lean}); \lean{p152_l48_counterexample},
+\lean{p152_l48_corrected} (\texttt{Chapter03/MapExercises.lean});
+\lean{p204_l44_counterexample}, \lean{p204_l44_corrected}
+(\texttt{Chapter05/Iteration.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-030}{Theorem 3.7.12, p.~139 (PDF 146)}
+\field{Printed:} $\delta=\min\{a,b/K\}$ with $K=\sup|f|$.
+\field{Problem:} If $f$ is identically zero then $K=0$ and $b/K$ is undefined.
+\field{Fix:} Take $\delta=a$ when $K=0$.
+\field{Affects:} The formula for $\delta$.
+\field{Lean:} \lean{p146_l19_counterexample}, \lean{p146_l11}
+(\texttt{Chapter03/Picard.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-031}{Exercise 3.8.9, pp.~145--146 (PDF 152--153)}
+\field{Printed:} $X=[0,2\pi]$, with $f(t)=e^{it}$ for $0\le t<2\pi$ one-to-one
+and onto the unit circle.
+\field{Problem:} The function is not defined at $2\pi$. If it is extended by
+the same formula, it is not one-to-one.
+\field{Fix:} Take $X=[0,2\pi)$.
+\field{Affects:} Misprint in this exercise.
+\field{Lean:} \lean{exercise_3_8_9_counterexample},
+\lean{exercise_3_8_9_corrected} (\texttt{Chapter03/MapExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-032}{Exercise 3.8.11, p.~146 (PDF 153)}
+\field{Printed:} A one-to-one function from $X_1$ to $X_2$ is a homeomorphism
+if and only if it is continuous and either open or closed.
+\field{Problem:} Page 3 (PDF 10) defines one-to-one without onto. The inclusion
+of $(0,\infty)$ in $\mathbf R$ is one-to-one, continuous and open, but not
+onto.
+\field{Fix:} Assume that the function is one-to-one and onto.
+\field{Affects:} This exercise.
+\field{Lean:} \lean{exercise_3_8_11_counterexample},
+\lean{exercise_3_8_11_corrected} (\texttt{Chapter03/MapExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-033}{Exercise 3.8.16, hint, p.~148 (PDF 155)}
+\field{Printed:} $d(\varphi(x),\varphi(y))=\sum|x_i-y_i|^p=d(x,y)$.
+\field{Problem:} The distance in $\ell_p$ is the $p$-th root of this sum.
+\field{Fix:} Put the sum to the power $1/p$.
+\field{Affects:} Misprint in the hint.
+\field{Lean:} \lean{p155_l01_counterexample}, \lean{exercise_3_8_16}
+(\texttt{Chapter03/MetricExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-034}{Exercise 3.8.22, p.~150 (PDF 157)}
+\field{Printed:} If $|f(x)|\le M$ on the closed set $F$, then the extension
+satisfies $|f^*(x)|\le M$ on $\mathbf R$.
+\field{Problem:} If $F$ is empty, the hypothesis holds for negative $M$, but
+the conclusion cannot.
+\field{Fix:} Assume $M\ge0$ or $F$ nonempty.
+\field{Affects:} This exercise.
+\field{Lean:} \lean{p157_l25_counterexample}, \lean{exercise_3_8_22_bound}
+(\texttt{Chapter03/LimitExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-035}{Theorem 4.1.3(iv), pp.~157--158 (PDF 164--165)}
+\field{Printed:} $X$ is disconnected if and only if a proper subset of $X$ is
+both open and closed.
+\field{Problem:} Page 2 (PDF 9) calls $Y\subseteq X$ proper when $Y\neq X$, so
+the empty set is proper. It is open and closed in every space.
+\field{Fix:} Say ``nonempty proper subset''.
+\field{Affects:} Part (iv) of this theorem.
+\field{Lean:} \lean{theorem_4_1_3_iv_counterexample},
+\lean{theorem_4_1_3_iv_corrected} (\texttt{Chapter04/Separations.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-036}{Theorem 4.1.16, p.~161 (PDF 168)}
+\field{Printed:} The union of a family of connected sets with nonempty
+intersection is connected.
+\field{Problem:} If the family is empty, its intersection in $X$ is all of $X$,
+while its union is the empty set.
+\field{Fix:} Take the family nonempty. This matters only if the empty set is
+not counted as connected.
+\field{Affects:} This theorem.
+\field{Lean:} \lean{theorem_4_1_16_counterexample},
+\lean{theorem_4_1_16_corrected} (\texttt{Chapter04/Components.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-037}{Example 4.2.2(iii), p.~164 (PDF 171)}
+\field{Printed:} For $a=(3/4,0)$, $S(a,r)\cap Y$ meets a ray from $(0,0)$ in a
+set that is open and closed in $S(a,r)\cap Y$.
+\field{Problem:} No bound on $r$ is given. A ball containing $(0,0)$ meets the
+rays in pieces joined at that point, and these are not open.
+\field{Fix:} Take $r<3/4$, so that the ball does not contain the origin.
+\field{Affects:} This argument. The space is not locally connected, as claimed.
+\field{Lean:} \lean{p171_l03_counterexample}, \lean{p171_l03_corrected}
+(\texttt{Chapter04/LocalFan.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-038}{Example 5.1.9(i), p.~174 (PDF 181)}
+\field{Printed:} For an integer $n>(b-a)/\varepsilon$, the $n-1$ interior
+division points form an $\varepsilon$-net.
+\field{Problem:} If $b-a<\varepsilon$, then $n=1$ is allowed and there are no
+interior points.
+\field{Fix:} Take $n\ge2$ as well.
+\field{Affects:} This example.
+\field{Lean:} \lean{p181_l08_counterexample}, \lean{p181_l08_corrected}
+(\texttt{Chapter05/Nets.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-039}{Opening of Section 5.2, p.~178 (PDF 185)}
+\field{Printed:} Every bounded point set in $\mathbf R$ has at least one limit
+point.
+\field{Problem:} A finite set is bounded and has no limit points.
+\field{Fix:} Say ``every bounded infinite point set''.
+\field{Affects:} This sentence. The sequence version given next is correct.
+\field{Lean:} \lean{p185_l38_counterexample}, \lean{p185_l38_corrected}
+(\texttt{Chapter05/Criteria.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-040}{Proposition 5.3.4, p.~183 (PDF 190)}
+\field{Printed:} If $K\subseteq\mathbf R$ is closed and bounded, then $\sup K$
+and $\inf K$ are in $K$.
+\field{Problem:} The empty set is closed and bounded.
+\field{Fix:} Take $K$ nonempty.
+\field{Affects:} This proposition.
+\field{Lean:} \lean{proposition_5_3_4_counterexample},
+\lean{proposition_5_3_4_corrected} (\texttt{Chapter05/Images.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-041}{Proof of Proposition 5.4.3, p.~185 (PDF 192)}
+\field{Printed:} For $z\in A$: $d(y,A)\le d(y,x)+d(x,z)<r-d(x,A)+d(x,A)=r$.
+\field{Problem:} The last step replaces $d(x,z)$ by $d(x,A)$, which may be
+smaller.
+\field{Fix:} Take the infimum over $z$ first: $d(y,A)\le d(y,x)+d(x,A)<r$.
+\field{Affects:} The proof only. The proposition is correct.
+\field{Lean:} \lean{p192_l27_counterexample}, \lean{p192_l27_corrected}
+(\texttt{Chapter05/Local.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-042}{Proof of Theorem 5.4.4, p.~186 (PDF 193)}
+\field{Printed:} $x\mapsto d(x,X\setminus U)$ is a strictly positive continuous
+function on $K$.
+\field{Problem:} The set $U$ may be all of $X$, and then the distance to its
+complement is not defined.
+\field{Fix:} If $U=X$, any $r>0$ will do. Otherwise argue as printed.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p193_l27_counterexample}, \lean{p193_l27_corrected}
+(\texttt{Chapter05/Local.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-043}{Proof of Theorem 5.5.5, p.~190 (PDF 197)}
+\field{Printed:} $\bigcup_i(x_i-\delta,x_i-\delta)\supseteq[0,1]$.
+\field{Problem:} These intervals are empty.
+\field{Fix:} The right endpoint should be $x_i+\delta$, as in the line before.
+\field{Affects:} Misprint in the proof.
+\field{Lean:} \lean{p197_l34_counterexample}, \lean{p197_l34_corrected}
+(\texttt{Chapter05/Ascoli.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-044}{Proof of Theorem 5.5.6, p.~193 (PDF 200)}
+\field{Printed:} The truncated points $y^{(j)}=(u_1,\dots,u_N,0,0,\dots)$ form
+an $\varepsilon$-net for $Y$.
+\field{Problem:} Definition 5.1.7, p.~173 (PDF 180), requires the points of a
+net to lie in the space, and Definition 5.1.8 applies it to $Y$ itself.
+Truncated points need not be in $Y$.
+\field{Fix:} Each truncated point is the head of some point of $Y$. Use those
+points, with smaller tolerances.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p200_l39_counterexample}, \lean{p200_l39_corrected}
+(\texttt{Chapter05/Tails.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-045}{Exercise 5.6.9, p.~196 (PDF 203)}
+\field{Printed:} $d(f,g)=\sup\{|f(s)-f(t)|:0\le t\le1\}$.
+\field{Problem:} The right side does not contain $g$, and $s$ is not specified.
+\field{Fix:} Replace $|f(s)-f(t)|$ by $|f(t)-g(t)|$.
+\field{Affects:} Misprint in this exercise.
+\field{Lean:} \lean{exercise_5_6_9_counterexample},
+\lean{exercise_5_6_9_corrected} (\texttt{Chapter05/CurveExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-046}{Exercise 5.6.19, hint, p.~198 (PDF 205)}
+\field{Printed:} For $y\neq x$ there is $\xi$ with $x<\xi<y$.
+\field{Problem:} This is impossible when $y<x$.
+\field{Fix:} Assume $x<y$, or say that $\xi$ lies between $x$ and $y$.
+\field{Affects:} The hint only.
+\field{Lean:} \lean{p205_l41_counterexample}, \lean{p205_l41_corrected}
+(\texttt{Chapter05/SmoothFamilies.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-047}{Finite intersections of cylinders, Section 6.1, p.~202
+(PDF 209)}
+\field{Printed:} $\langle A_{i_1}\rangle\cap\dots\cap\langle
+A_{i_n}\rangle=\prod_{j=1}^n(A_{i_j}\times\prod\{X_i:i\neq i_1,\dots,i_n\})$.
+\field{Problem:} The product over the free coordinates is repeated $n$ times.
+\field{Fix:} Move it outside: $(\prod_{j=1}^nA_{i_j})\times\prod\{X_i:i\neq
+i_1,\dots,i_n\}$.
+\field{Affects:} This display only.
+\field{Lean:} \lean{p209_l52_counterexample}, \lean{p209_l46}
+(\texttt{Chapter06/Products.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-048}{Proof of Proposition 6.2.10, p.~207 (PDF 214)}
+\field{Printed:} $f^{-1}(G_i\times\prod_{j\neq i}X_j)$ is open in
+$\prod_{j=1}^nX_j$.
+\field{Problem:} A preimage under $f$ is a subset of the domain of $f$, not of
+the product.
+\field{Fix:} It is open in the domain.
+\field{Affects:} Misprint in the proof.
+\field{Lean:} \lean{p214_l27_counterexample}, \lean{p214_l27_corrected}
+(\texttt{Chapter06/FiniteTopology.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-049}{Proof of Proposition 6.2.12, p.~208 (PDF 215)}
+\field{Printed:} $\delta=\min\{\delta_1,\delta_1,\dots,\delta_n\}$.
+\field{Problem:} This leaves out $\delta_2$.
+\field{Fix:} The second entry should be $\delta_2$.
+\field{Affects:} Misprint in the proof.
+\field{Lean:} \lean{p215_l18_counterexample}, \lean{p215_l18_corrected}
+(\texttt{Chapter06/FiniteTopology.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-050}{Proof of Proposition 6.3.2, p.~210 (PDF 217)}
+\field{Printed:} $d_n(y_n,x_n)+d_n(x_n,x_n^{(1)})<r+d_n(x_n,x_n^{(1)})<r_1$.
+\field{Problem:} The definition of $r$ as a minimum allows equality in the
+second step.
+\field{Fix:} Replace the second $<$ by $\le$. The combined inequality is still
+strict.
+\field{Affects:} The proof only. The proposition is correct.
+\field{Lean:} \lean{p217_l24_counterexample}, \lean{p217_l24_corrected}
+(\texttt{Chapter06/Cylinders.lean}).
+\field{Status:} Proved.
+
+\end{document}
