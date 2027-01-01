@@ -4888,3 +4888,23 @@ The boxes of Example 2 over the kept cells give
 a countable graph cover of total volume at most
 2ε|I|. Apply Lemma 2(b) to the graph pieces over
 the cubes [−m,m]ⁿ. No regularity of M is needed.
+
+PDF 128:3–9, 13–20 and 48–49. For dilation about
+the center by a factor t > 1, move both endpoints
+of each side outward by (t − 1) times half the side
+length. The new volume is tⁿ times the old one by
+Lemma 1(a). If all side lengths are positive, every
+point of the original box lies in the new interior.
+
+The printed proof overlooks intervals with a side
+of length zero. On the line the single interval
+[0,0] covers the origin, and every dilation about
+its center leaves its interior empty. The supplied
+repair takes a cover of total volume at most
+ε/(3tⁿ), fixes the same dilation factor for every
+nondegenerate box and uses the enlargement from
+Lemma 2(d) for flat boxes. A geometric series
+allows at most ε/3 in extra volume. The resulting
+interiors cover the set, with total volume strictly
+less than ε. The equivalence itself keeps the
+non-strict inequality of Definition 9.
