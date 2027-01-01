@@ -20,8 +20,8 @@ including two that we had misread.
 | 2.1 | 25 | 2 | 0 | 1 | 28 |
 | 2.2 | 28 | 0 | 0 | 0 | 28 |
 | 2.3 | 14 | 0 | 0 | 0 | 14 |
-| 2.4 | 59 | 5 | 0 | 6 | 70 |
-| Chapter02, PDF 29–49, printed 19–39 | 126 | 7 | 0 | 7 | 140 |
+| 2.4 | 60 | 5 | 0 | 5 | 70 |
+| Chapter02, PDF 29–49, printed 19–39 | 127 | 7 | 0 | 6 | 140 |
 | 3.1 | 44 | 2 | 5 | 0 | 51 |
 | 3.2 | 75 | 3 | 5 | 2 | 85 |
 | Chapter03, PDF 50–62, printed 41–53 | 119 | 5 | 10 | 2 | 136 |
@@ -42,8 +42,8 @@ including two that we had misread.
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 4 | 2 | 206 |
 | 7.1 | 63 | 13 | 0 | 0 | 76 |
 | 7.2 | 60 | 6 | 0 | 1 | 67 |
-| 7.3 | 77 | 2 | 1 | 13 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 200 | 21 | 1 | 14 | 236 |
+| 7.3 | 80 | 2 | 1 | 10 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 203 | 21 | 1 | 11 | 236 |
 | 8.1 | 69 | 5 | 4 | 0 | 78 |
 | 8.2 | 13 | 1 | 0 | 0 | 14 |
 | 8.3 | 22 | 5 | 0 | 0 | 27 |
@@ -64,7 +64,7 @@ including two that we had misread.
 | 11.2 | 67 | 16 | 4 | 2 | 89 |
 | 11.3 (Outlook) | 45 | 15 | 3 | 2 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 133 | 50 | 7 | 5 | 195 |
-| Book total | 1746 | 189 | 53 | 43 | 2031 |
+| Book total | 1750 | 189 | 53 | 39 | 2031 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -79,14 +79,16 @@ exercises, 52 are proved and two are corrected:
 Chapter02 covers the universal properties of induced and coinduced
 topologies, products, pullbacks, sums, identifications and pushouts, with
 the cell and surgery supplements. Exercises 24–48 have 37 exercise records:
-36 proved and one open (29, the planar alphabet classification). The six
-other gaps concern surgery dimension,
-the sphere-to-torus construction, bounding manifolds, three- and
+36 proved and one open (29, the planar alphabet classification). The five
+other gaps concern surgery dimension, bounding manifolds, three- and
 four-dimensional presentations, and the smooth exotic-sphere claim.
 Exercise 45's topological result is separate from that smooth claim.
 The supplied embeddings for `figure_2_2` and `figure_2_3` in
 `Chapter02/Knots.lean` have exhaustive overpass tables. These
 realize the diagrams; they do not classify the complements in Chapter03.
+The supplied [torus surgery](Chapter02/TorusSurgery.lean) for Figure 2.10
+(printed 37) cuts the two polar caps of the sphere at height four fifths, glues
+in a tube and gives an explicit homeomorphism with the torus.
 
 Chapter03 covers connectedness, components, local connectedness, separation
 and extension, including the dyadic and series constructions, complements
@@ -165,12 +167,7 @@ separately.
 Chapter07 covers path groupoids, basepoint transport, higher loops, the
 three van Kampen statements, free products, cell attachments, and selected
 space and presentation computations. Exercises 111–126 have 31
-exercise records, 29 of them proved. The two open exercise records occur in 7.3:
-
-- 124: the diagonal cut and regluing to the two-crosscap surface.
-  The change of generators does not give this homeomorphism.
-- 126: identifying the open collars and the induced maps for the two solid
-  tori. The group pushout calculation is separate from its geometric input.
+exercise records, all proved.
 
 The supplied [infinite-stage proof](Chapter07/InfiniteProjective.lean)
 for Exercise 123 (`exercise_7_3_123_infinite`, p. 153) uses compactness
@@ -190,7 +187,20 @@ The supplied [group calculation](Chapter07/KleinPresentation.lean) for
 Exercise 124 (`exercise_7_3_124_group`, p. 153) identifies the actual
 [square](Chapter07/KleinSquare.lean) with the glide quotient, then uses
 the later [plane cover](Chapter08/KleinMotions.lean) to read off the two
-exponents of a reduced word from the endpoint over the origin.
+exponents of a reduced word from the endpoint over the origin. The
+[homeomorphism](Chapter07/KleinCrosscaps.lean) with two crosscaps
+(`exercise_7_3_124_homeo`) cuts the glide quotient into two Möbius bands and
+matches each with a projective plane minus a disk. It holds for one explicit
+pair of disks; other choices would need independence of the disks (p. 150).
+
+For Exercise 126 (`exercise_7_3_126_group`, p. 154) the two solid tori are
+enlarged by [open collars](Chapter07/Collars.lean), so van Kampen applies, and
+the matrix gives the relation: the group is ℤ modulo the first entry.
+
+The supplied [cell attachment](Chapter07/TorusAttachment.lean) in §7.3
+(`p155_l20_attachment`, p. 148) presses the disk onto the square and glues it to
+the two axes. The result is the torus, and in the free generators given by the
+two axis loops the attaching loop is the commutator.
 
 The supplied [graph proof](Chapter07/GraphLoops.lean) in §7.3 (`p154_l34`,
 p. 147) shows that the fundamental group of any graph realization is free at
@@ -205,8 +215,8 @@ genus and crosscap number are homotopy invariants and the two families are
 disjoint. Exercise 125 is proved by [amalgamation](Chapter07/NeckGroups.lean)
 of two punctured tori along the neck (`exercise_7_3_125_double`, p. 153).
 
-The other 12 open records are functorial realization of arbitrary groups,
-the punctured-plane comparison, the torus as a cell attachment to its axes, the
+The 11 open records are functorial realization of arbitrary groups,
+the punctured-plane comparison, the
 spines and polygons drawn for the pretzel and two-crosscap surfaces, independence
 of the chosen disks, surface classification, the based torus kernel and mapping
 classes, and lens spaces and general three-manifold splittings. The claim that
@@ -419,13 +429,13 @@ suitable covers.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 43 open and 53 corrected records in
+Outlook. There is no next chapter. The 39 open and 53 corrected records in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions.
 
-All 175 numbered exercises occur. Their 299 records comprise 286 proved, two
-direct references, eight corrected and three open. By label, 163 exercises are
+All 175 numbered exercises occur. Their 299 records comprise 288 proved, two
+direct references, eight corrected and one open. By label, 165 exercises are
 proved in full, two are references (163 and 164), seven are corrected (4, 12,
-52, 53, 70, 75 and 102) and three have an open part (29, 124 and 126).
+52, 53, 70, 75 and 102) and one has an open part (29).
 Counterexamples and repairs are not additional
 exercise labels. The [default build](../../BUILD.md) includes Laures.

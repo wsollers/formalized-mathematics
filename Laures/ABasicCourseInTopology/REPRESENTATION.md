@@ -266,6 +266,11 @@ Neither status indicates successful elaboration.
   computation to the original attaching map, with normal closure in
   the old vertex group. A signed degree gives modulus its absolute
   value; modulus zero denotes the infinite cyclic case.
+- At `p155_l20_attachment` (p. 148, PDF 155:20–26) the point one of the rim
+  goes to the corner `(1,1)` of the square. The product in the fundamental
+  group is Mathlib's, where the later path is the left factor. With that
+  convention the attaching loop is exactly $aba^{-1}b^{-1}$; starting at the
+  corner `(0,0)` and reading paths left to right gives the same word.
 - At `p155_l16` (p. 148, PDF 155:15–17) both circle marks are 1.
   The supplied proof keeps the first circle fixed. At time t the second
   loop starts at position t on the interval, travels to its far end,

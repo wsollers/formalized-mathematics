@@ -21,6 +21,7 @@ import Laures.ABasicCourseInTopology.Chapter02.Products
 import Laures.ABasicCourseInTopology.Chapter02.Pullback
 import Laures.ABasicCourseInTopology.Chapter02.ProductExercises
 import Laures.ABasicCourseInTopology.Chapter02.Sums
+import Laures.ABasicCourseInTopology.Chapter02.TorusSurgery
 import Laures.ABasicCourseInTopology.Chapter02.Identifications
 import Laures.ABasicCourseInTopology.Chapter02.Projective
 import Laures.ABasicCourseInTopology.Chapter02.Pushout
@@ -157,6 +158,10 @@ import Laures.ABasicCourseInTopology.Chapter07.SurfaceShapes
 import Laures.ABasicCourseInTopology.Chapter07.PlaneShape
 import Laures.ABasicCourseInTopology.Chapter07.SurfaceGroups
 import Laures.ABasicCourseInTopology.Chapter07.NeckGroups
+import Laures.ABasicCourseInTopology.Chapter07.Collars
+import Laures.ABasicCourseInTopology.Chapter07.Heegaard
+import Laures.ABasicCourseInTopology.Chapter07.KleinCrosscaps
+import Laures.ABasicCourseInTopology.Chapter07.TorusAttachment
 import Laures.ABasicCourseInTopology.Chapter08.Sheets
 import Laures.ABasicCourseInTopology.Chapter08.Category
 import Laures.ABasicCourseInTopology.Chapter08.Operations
