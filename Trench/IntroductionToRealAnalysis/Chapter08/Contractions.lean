@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter08.Functions
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Topology.Order.ProjIcc
-import Lebl.BasicAnalysis1.Chapter05.Averages
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter08
@@ -102,7 +102,7 @@ abbrev UnitKernelConstantDataObstruction := p558_l43_counterexample
 theorem example_8_3_2 {M : ℝ} (hM : 0 < M) (k : ∀ z, |K z| ≤ M)
     (ab : a < b) (small : |l| < 1/(M*(b-a))) :
     ∃! u : SegmentMap a b, ∀ x,
-      u x = h x + l * Lebl.BasicAnalysis1.Chapter05.area (integrand ab.le K u x) a b := by
+      u x = h x + l * Chapter03.Darboux.area (integrand ab.le K u x) a b := by
   have w := sub_pos.mpr ab
   let q : ℝ≥0 := ⟨|l| * M * (b-a),by positivity⟩
   have p : q < 1 := by
@@ -112,17 +112,17 @@ theorem example_8_3_2 {M : ℝ} (hM : 0 < M) (k : ∀ z, |K z| ≤ M)
   have c : ContractingWith q (fredholm ab.le K h l) :=
     ⟨p,lipschitzWith_iff_dist_le_mul.mpr (p558_l43_corrected ab.le K h l hM.le k)⟩
   have eq (u : SegmentMap a b) : fredholm ab.le K h l u = u ↔ ∀ x,
-      u x = h x + l * Lebl.BasicAnalysis1.Chapter05.area (integrand ab.le K u x) a b := by
+      u x = h x + l * Chapter03.Darboux.area (integrand ab.le K u x) a b := by
     have t (x : Icc a b) : Continuous (integrand ab.le K u x) :=
       (kernelCont ab.le K u).comp (continuous_const.prodMk continuous_id)
     constructor
     · intro r x
-      rw [Lebl.BasicAnalysis1.Chapter05.continuousBridge ab.le (t x).continuousOn]
+      rw [Chapter03.Darboux.continuousBridge ab.le (t x).continuousOn]
       exact (DFunLike.congr_fun r x).symm
     intro r
     ext x
     have j := r x
-    rw [Lebl.BasicAnalysis1.Chapter05.continuousBridge ab.le (t x).continuousOn] at j
+    rw [Chapter03.Darboux.continuousBridge ab.le (t x).continuousOn] at j
     exact j.symm
   exact ⟨_,(eq _).mp c.fixedPoint_isFixedPt,fun u hu => c.fixedPoint_unique ((eq u).mpr hu)⟩
 abbrev SmallFredholmUniqueSolution := @example_8_3_2

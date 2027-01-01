@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Evaluations
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {p q : ℝ} {f F : ℝ → ℝ}
@@ -61,7 +61,7 @@ theorem nondecay (C : Continuous f) (H : ¬ Conv f 1 atTop) (p : ℝ) (e : p ≤
     k m (rp_zero (neg_pos.mpr e))
   refine H ⟨_,t.congr' ?_⟩
   filter_upwards [eventually_ge_atTop (1:ℝ)] with x hx
-  exact (p188_l43 (lemma_5_2_7 hx C.continuousOn) (fun y hy => by
+  exact (RI.congr (continuousRI hx C.continuousOn) (fun y hy => by
     have l := zero_lt_one.trans_le hy.1
     have z := rpow_pos_of_pos l p
     simp only [Pi.mul_apply,kernel,rpow_neg l.le]; field_simp)).2
@@ -88,7 +88,7 @@ theorem example_3_4_15 (q : ℝ) (e : 0 < q) : ¬ Conv (fun x => x^q*sin x) 1 at
   have C : ContinuousOn (fun t => sin t*kernel (-q) t) (Icc 1 x) :=
     continuous_sin.continuousOn.mul (kernelContinuous _ zero_lt_one)
   symm
-  exact (p188_l43 (g := fun t => t^q*sin t) (lemma_5_2_7 hx C) (fun t ht => by
+  exact (RI.congr (g := fun t => t^q*sin t) (continuousRI hx C) (fun t ht => by
     simp [kernel,rpow_neg (zero_le_one.trans ht.1),mul_comm])).2.symm
 abbrev GrowingAmplitudeCannotRestoreConvergence := example_3_4_15 -- 173:39-57
 
@@ -111,7 +111,7 @@ theorem phase_mass (C : Continuous f) (D : ∀ x, HasDerivAt F (f x) x) {c : ℝ
   refine ⟨x,h,fun n => by unfold x; exact u.trans (le_add_of_nonneg_right (by positivity)),
     T,fun n => (k n).le,fun n => ?_⟩
   have i := (h (Nat.lt_succ_self n)).le
-  apply le_trans _ (exercise_5_2_15 (lemma_5_2_7 i C.continuousOn)).2
+  apply le_trans _ (RI.abs (continuousRI i C.continuousOn)).2
   rw [primitive i C.continuousOn (fun t _ => D t)]
   change 2 ≤ |F (c+↑(n+1)*π)-F (c+n*π)|
   rw [v,v,pow_succ,show (-1:ℝ)^n * -1-(-1)^n = (-1)^n*(-2) by ring,abs_mul,abs_pow]
@@ -139,7 +139,7 @@ theorem p171_l34 (n : ℕ) :
   have C : Continuous (fun t => sin (t-n*π)) := by fun_prop
   have D (x : ℝ) : HasDerivAt F (sin (x-n*π)) x := by
     simpa [F] using! ((hasDerivAt_id' x).sub_const (n*π)).cos.neg
-  rw [(p188_l43 (lemma_5_2_7 e C.continuousOn) E).2,everywhere C D]
+  rw [(RI.congr (continuousRI e C.continuousOn) E).2,everywhere C D]
   norm_num [F,show (n+1:ℝ)*π-n*π = π by ring]
 abbrev AbsoluteSineAreaOnEachHalfTurn := p171_l34 -- 171:33-40
 
@@ -167,7 +167,7 @@ theorem p171_l41 (n : ℕ) :
     have X : 1 ≤ x := by unfold x; nlinarith [pi_pos, Nat.cast_nonneg (α := ℝ) n]
     have Y : x ≤ y := by unfold x y; linarith [pi_pos]
     have p := zero_lt_one.trans_le (X.trans Y)
-    have A := (lemma_5_2_7 Y continuous_sin.abs.continuousOn).scale (1/y)
+    have A := (continuousRI Y continuous_sin.abs.continuousOn).scale (1/y)
     have B := A.1.mono (I x X y (X.trans Y) Y) (fun t ht => by
       change 1/y * |sin t| ≤ |sin t|/t
       rw [mul_comm,← mul_div_assoc,mul_one]
@@ -259,8 +259,8 @@ abbrev CosinePowerBothConvergenceClasses := exercise_3_4_18_a -- 178:21-29
 theorem p172_l34 (p : ℝ) (x : ℝ) (hx : 1 ≤ x) :
     area (fun t => sin t*kernel p t) 1 x =
       cos 1-cos x*kernel p x-p*area (fun t => cos t*kernel (p+1) t) 1 x := by
-  have s := lemma_5_2_7 hx continuous_sin.continuousOn
-  have c := lemma_5_2_7 hx continuous_cos.continuousOn
+  have s := continuousRI hx continuous_sin.continuousOn
+  have c := continuousRI hx continuous_cos.continuousOn
   have i := (example_3_4_3 (p+1)).1 _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx
   have d : DerivativesOn (fun t => -cos t) sin (Icc 1 x) :=
     fun t _ => by simpa using! (hasDerivAt_cos t).neg.hasDerivWithinAt (s := Icc 1 x)
@@ -281,8 +281,8 @@ theorem p172_l55 (e : 0 < p) :
   obtain ⟨L,T⟩ := theorem_3_4_9 (infEnd 1) C
   have Z := bounded_zero (Eventually.of_forall abs_cos_le_one) (rp_zero e)
   refine ⟨C,L,⟨fun _ hx => C.1 _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx,T⟩,
-    fun _ hx => (lemma_5_2_7 hx continuous_sin.continuousOn).mul
-      (lemma_5_2_7 hx (kernelContinuous _ zero_lt_one)),?_⟩
+    fun _ hx => (continuousRI hx continuous_sin.continuousOn).mul
+      (continuousRI hx (kernelContinuous _ zero_lt_one)),?_⟩
   have W := (Z.const_sub (cos 1)).sub (T.const_mul p)
   rw [sub_zero] at W
   exact W.congr' ((eventually_ge_atTop (1:ℝ)).mono fun x hx => (p172_l34 p x hx).symm)

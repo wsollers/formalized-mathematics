@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Ends
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter
+open Chapter03.Darboux Set Filter
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {a x y c M L : ℝ} {f g u : ℝ → ℝ} {s : Set ℝ} {r : Filter ℝ} [r.NeBot]
@@ -24,13 +24,13 @@ theorem compare_late (E : RightEnd a s r) (h : LocalOn f s) (i : LocalOn g s)
   have p {x y} (hx : x ∈ s) (X : max b c ≤ x) (hy : y ∈ s) (l : x ≤ y) :
       |area f x y| < ε := by
     obtain ⟨l₁,l₂⟩ := max_le_iff.mp X
-    exact (p216_l116 (h x hx y hy l) (i x hx y hy l)
+    exact (dominatedArea (h x hx y hy l) (i x hx y hy l)
       (fun z hz => W z (E.segment.out hx hy hz) (l₂.trans hz.1))).trans_lt
         ((le_abs_self _).trans_lt (v _ hx l₁ _ hy (l₁.trans l)))
   intro x hx X y hy Y
   rcases le_total x y with e|e
   · exact p hx X hy e
-  rw [(p188_l49 f x y).1,abs_neg]; exact p hy Y hx e
+  rw [(reversal f x y).1,abs_neg]; exact p hy Y hx e
 
 theorem theorem_3_4_6_a (E : RightEnd a s r) (h : LocalOn f s) (i : LocalOn g s)
     (w : ∀ᶠ t in r, 0 ≤ f t ∧ f t ≤ g t) : Conv g a r → Conv f a r :=
@@ -67,11 +67,11 @@ abbrev EventualPositivityLeavesOnlyPositiveEscape := @p168_l10 -- 168:3-16
 
 theorem p166_l29 (E : RightEnd a s r) (h : LocalOn f s) (w : ∀ᶠ t in r, f t ≤ 0) :
     ¬ Conv f a r ↔ Tendsto (area f a) r atBot := by
-  have i : LocalOn (fun x => -f x) s := fun _ X _ Y e => (exercise_5_2_1 (h _ X _ Y e)).1
+  have i : LocalOn (fun x => -f x) s := fun _ X _ Y e => (RI.neg (h _ X _ Y e)).1
   refine ⟨fun k => ?_,fun t ⟨L,l⟩ => not_tendsto_nhds_of_tendsto_atBot t L l⟩
   have e : (fun x => -area (fun y => -f y) a x) =ᶠ[r] area f a := by
     filter_upwards [E.mem] with x hx
-    rw [(exercise_5_2_1 (h _ E.start _ hx (E.lower x hx))).2,neg_neg]
+    rw [(RI.neg (h _ E.start _ hx (E.lower x hx))).2,neg_neg]
   have t : ¬ Conv (fun x => -f x) a r := fun ⟨_,t⟩ => k ⟨_,t.neg.congr' e⟩
   exact (tendsto_neg_atTop_atBot.comp
     ((p168_l10 E i (w.mono fun _ hx => neg_nonneg.mpr hx)).mp t)).congr' e
@@ -197,13 +197,13 @@ theorem exercise_3_4_14 (E : RightEnd a s r) (h : LocalOn f s) (i : LocalOn g s)
     obtain ⟨x,hx,l⟩ := ((eventually_mem_set.mpr E.mem).and
       (((p168_l10 E h z).mp n).eventually (eventually_gt_atTop L))).exists
     exact l.not_ge ((le_abs_self _).trans (u _ hx))
-  have H : LocalOn (fun t => -f t) s := fun _ X _ Y e => (exercise_5_2_1 (h _ X _ Y e)).1
+  have H : LocalOn (fun t => -f t) s := fun _ X _ Y e => (RI.neg (h _ X _ Y e)).1
   have t : Conv (fun t => -f t) a r := by
     by_contra n
     have D := (p168_l10 E H (z.mono fun _ q => neg_nonneg.mpr q)).mp n
     obtain ⟨x,hx,l⟩ := ((eventually_mem_set.mpr E.mem).and
       (D.eventually (eventually_gt_atTop L))).exists
-    rw [(exercise_5_2_1 (h _ E.start _ hx (E.lower _ hx))).2] at l
+    rw [(RI.neg (h _ E.start _ hx (E.lower _ hx))).2] at l
     exact l.not_ge ((neg_le_abs _).trans (u _ hx))
   simpa using scaled E H t (-1)
 abbrev BoundedWeightAgainstOneSignTail := @exercise_3_4_14 -- 177:98-105
@@ -215,14 +215,14 @@ theorem exercise_3_4_15 (E : RightEnd a s r) (h : Absolute f a s r)
     ∃ L, Tendsto (area (fun t => f t*g t) a) r (𝓝 L) ∧
       Tendsto (fun x => (L-area (fun t => f t*g t) a x)/g x) r (𝓝 0) := by
   have i : LocalOn g s := fun _ X _ Y e =>
-    exercise_5_2_14_b e (w.mono (E.segment.out X Y))
+    decreasingRI e (w.mono (E.segment.out X Y))
   have k := bounded_factor E h i (M := g a)
     (fun x hx => by rw [abs_of_pos (p _ hx)]; exact w E.start hx (E.lower _ hx))
   obtain ⟨L,t⟩ := theorem_3_4_9 E k
   obtain ⟨M,U⟩ := h.2
   have D := exercise_3_4_6 E k.1 t
   have B := exercise_3_4_6 E (local_abs h.1) U
-  refine ⟨L,t,p202_l118 (fun ε H => ?_)⟩
+  refine ⟨L,t,limitOfLe (fun ε H => ?_)⟩
   filter_upwards [E.mem,B.2.eventually (gt_mem_nhds H)] with x hx l
   rw [sub_zero,abs_div,abs_of_pos (p _ hx)]
   apply le_trans _ (le_of_lt l)
@@ -230,7 +230,7 @@ theorem exercise_3_4_15 (E : RightEnd a s r) (h : Absolute f a s r)
   apply le_of_tendsto_of_tendsto (D.1 _ hx).abs ((B.1 _ hx).const_mul (g x))
   filter_upwards [E.mem,E.late x hx] with y hy e
   have A := (local_abs h.1 x hx y hy e.le).scale (g x)
-  rw [← A.2]; apply p216_l116 (k.1 _ hx _ hy e.le) A.1
+  rw [← A.2]; apply dominatedArea (k.1 _ hx _ hy e.le) A.1
   intro z hz
   have Z := E.segment.out hx hy hz
   rw [abs_mul,abs_of_pos (p z Z),mul_comm]
@@ -243,8 +243,8 @@ theorem p177_l107 {b : ℝ} (e : a < b) (h : RI f a b)
       Tendsto (fun x => (L-area (fun t => f t*g t) a x)/g x) (𝓝[<] b) (𝓝 0) := by
   obtain ⟨L,t,k⟩ := exercise_3_4_15 (finiteEnd e) (p162_l28 e h).2.2 p w
   refine ⟨L,⟨e,fun x hx => ?_,t⟩,k⟩
-  exact (corollary_5_2_3 h le_rfl hx.1 hx.2.le).mul
-    (exercise_5_2_14_b hx.1 (w.mono (fun _ hy => ⟨hy.1,hy.2.trans_lt hx.2⟩)))
+  exact (RI.part h le_rfl hx.1 hx.2.le).mul
+    (decreasingRI hx.1 (w.mono (fun _ hy => ⟨hy.1,hy.2.trans_lt hx.2⟩)))
 abbrev ProperInputWithADecreasingWeight := @p177_l107 -- 177:106-178:9
 
 end Trench.IntroductionToRealAnalysis.Chapter03

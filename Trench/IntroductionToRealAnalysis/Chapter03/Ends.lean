@@ -1,11 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter03.Fundamental
 import Trench.IntroductionToRealAnalysis.Chapter02.Envelopes
-import Lebl.BasicAnalysis1.Chapter05.Endpoints
-import Lebl.BasicAnalysis1.Chapter05.PowerTest
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 variable {a b c d L M : ℝ} {f g : ℝ → ℝ} {s : Set ℝ} {l r : Filter ℝ}
 
@@ -13,7 +12,7 @@ abbrev p162_l08 := LocalOn
 abbrev LocalRiemann := p162_l08 -- 162:8-9
 
 theorem local_cont (o : s.OrdConnected) (h : ContinuousOn f s) : LocalOn f s :=
-  fun _ i _ j e => lemma_5_2_7 e (h.mono (o.out i j))
+  fun _ i _ j e => continuousRI e (h.mono (o.out i j))
 
 theorem p162_l10 :
     LocalOn sin univ ∧ LocalOn sqrt (Ici 0) ∧
@@ -46,12 +45,12 @@ abbrev SplitLimit := definition_3_4_3 -- 163:13-23
 theorem exercise_3_4_1_a (e : a < b) (h : Bd f a b) (j : LocalOn f (Ico a b)) :
     RI f a b ∧ AtRight f a b (area f a b) ∧
       ∀ g, EqOn f g (Ico a b) → Has g a b (area f a b) := by
-  obtain ⟨i,t⟩ := p214_l42 e h (fun x hx => j a ⟨le_rfl,e⟩ x hx hx.1)
+  obtain ⟨i,t⟩ := endpointFree e h (fun x hx => j a ⟨le_rfl,e⟩ x hx hx.1)
   refine ⟨i,t,fun g w => ?_⟩
   have z := flat e.le 0 (f := fun x => g x-f x)
     (fun x hx => sub_eq_zero.mpr (w ⟨hx.1.le,hx.2⟩).symm)
-  have r := exercise_5_2_2 z.1 i
-  have k := p188_l43 r.1 (g := g) (fun _ _ => by ring)
+  have r := RI.add z.1 i
+  have k := RI.congr r.1 (g := g) (fun _ _ => by ring)
   exact ⟨k.1,by rw [k.2,r.2,z.2,zero_mul,zero_add]⟩
 abbrev ArbitraryRightEndpointValue := @exercise_3_4_1_a -- 175:45-56
 
@@ -60,7 +59,7 @@ theorem exercise_3_4_1_b (e : a < b) (h : Bd f a b) (j : LocalOn f (Ioc a b)) :
       ∀ g, EqOn f g (Ioc a b) → Has g a b (area f a b) := by
   have k : ∀ x ∈ Ioc a b, RI f x b := fun x hx => j x hx b ⟨e,le_rfl⟩ hx.2
   obtain ⟨u,_,w,l,_⟩ := exhaust e
-  have i := (lemma_5_2_8 h (u := u) (v := fun _ => b)
+  have i := (exhaustion h (u := u) (v := fun _ => b)
     (fun n => ⟨(w n).1.le,((w n).2.1.trans (w n).2.2).le,le_rfl⟩)
     l tendsto_const_nhds (fun n => k _ ⟨(w n).1,((w n).2.1.trans (w n).2.2).le⟩)).1
   refine ⟨i,⟨e,k,((exercise_3_3_15 i (right_mem_Icc.mpr e.le)).1 a
@@ -68,8 +67,8 @@ theorem exercise_3_4_1_b (e : a < b) (h : Bd f a b) (j : LocalOn f (Ioc a b)) :
       (le_principal_iff.mpr (Icc_mem_nhdsGT_of_mem ⟨le_rfl,e⟩)))⟩,fun g w => ?_⟩
   have z := flat e.le 0 (f := fun x => g x-f x)
     (fun x hx => sub_eq_zero.mpr (w ⟨hx.1,hx.2.le⟩).symm)
-  have r := exercise_5_2_2 z.1 i
-  have k := p188_l43 r.1 (g := g) (fun _ _ => by ring)
+  have r := RI.add z.1 i
+  have k := RI.congr r.1 (g := g) (fun _ _ => by ring)
   exact ⟨k.1,by rw [k.2,r.2,z.2,zero_mul,zero_add]⟩
 abbrev ArbitraryLeftEndpointValue := @exercise_3_4_1_b -- 175:57-65
 
@@ -97,7 +96,7 @@ theorem p175_l58 (e : a < b) (h : LocalOn f (Ioc a b))
   exact (exercise_3_4_1_b e B h).2
 abbrev FillALeftEndpointUsingOnlyAnInteriorBound := @p175_l58 -- 175:57-65
 
-abbrev p167_l65 := @p215_l24
+abbrev p167_l65 := @tailShift
 abbrev ShiftFiniteBasePoint := @p167_l65 -- 167:65-168:16
 theorem exercise_3_4_2 (i : c ∈ s) (j : d ∈ s) (u : s ∈ l) (v : s ∈ r) :
     SplitLimit f s l r c L ↔ SplitLimit f s l r d L := by
@@ -106,7 +105,7 @@ theorem exercise_3_4_2 (i : c ∈ s) (j : d ∈ s) (u : s ∈ l) (v : s ∈ r) :
     obtain ⟨hx,k,A,B,t,w,rfl⟩ := h
     exact ⟨hy,k,A+area f x y,B-area f x y,
       (t.add_const _).congr' (by filter_upwards [u] with z hz using (k.split hz hx hy).symm),
-      (p215_l24 k hx hy v).1.mp w,by ring⟩
+      (tailShift k hx hy v).1.mp w,by ring⟩
   exact ⟨W j,W i⟩
 abbrev SplitPointDoesNotAffectEitherLimit := @exercise_3_4_2 -- 175:66-68
 abbrev p163_l24 := @exercise_3_4_2
@@ -121,9 +120,9 @@ theorem exercise_3_4_3 (i : c ∈ s) (u : s ∈ l) (v : s ∈ r) (h : LocalOn f 
   rintro (⟨j,k,e,t⟩|⟨j,k,e,t⟩)
   · exact ⟨i,h,area f a c,L-area f a c,
       ((exercise_3_3_15 (h _ j _ i e) (right_mem_Icc.mpr e)).1 _
-        (left_mem_Icc.mpr e)).tendsto.mono_left k,(p215_l24 h j i v).1.mp t,by ring⟩
-  exact ⟨i,h,L-area f c b,area f c b,(p215_l24 h i j u).2.mp t,
-    ((theorem_5_3_3 (h _ i _ j e)).1 _ (right_mem_Icc.mpr e)).tendsto.mono_left k,by ring⟩
+        (left_mem_Icc.mpr e)).tendsto.mono_left k,(tailShift h j i v).1.mp t,by ring⟩
+  exact ⟨i,h,L-area f c b,area f c b,(tailShift h i j u).2.mp t,
+    ((areaDerivative (h _ i _ j e)).1 _ (right_mem_Icc.mpr e)).tendsto.mono_left k,by ring⟩
 abbrev RegularEndpointCanAlsoBeTruncated := @exercise_3_4_3 -- 176:3-9
 
 -- A common interface for [a,b) at b− and [a,∞) at infinity. The final
@@ -161,9 +160,9 @@ theorem p162_l28 (e : a < b) (h : RI f a b) :
       Absolute f a (Ico a b) (𝓝[<] b) := by
   have W {u : ℝ → ℝ} (i : RI u a b) :
       LocalOn u (Ico a b) ∧ Tendsto (area u a) (𝓝[<] b) (𝓝 (area u a b)) := by
-    have k : LocalOn u (Ico a b) := fun _ hx _ hy z => corollary_5_2_3 i hx.1 z hy.2.le
+    have k : LocalOn u (Ico a b) := fun _ hx _ hy z => RI.part i hx.1 z hy.2.le
     exact ⟨k,(exercise_3_4_1_a e i.2.1 k).2.1.2.2⟩
-  exact ⟨(W h).1,(W h).2,(W h).1,_,(W (exercise_5_2_15 h).1).2⟩
+  exact ⟨(W h).1,(W h).2,(W h).1,_,(W (RI.abs h).1).2⟩
 abbrev ProperIntegralsAlsoHaveAbsoluteTruncationLimits := @p162_l28 -- 162:28-31
 
 theorem p176_l11_unbounded (a : ℝ) : ¬ ∃ b, Ici a ⊆ Icc a b := by
@@ -183,7 +182,7 @@ variable [r.NeBot]
 theorem exercise_3_4_6 (E : RightEnd a s r) (h : LocalOn f s) (w : Tendsto (area f a) r (𝓝 L)) :
     (∀ c ∈ s, Tendsto (area f c) r (𝓝 (L-area f a c))) ∧
     Tendsto (fun x => L-area f a x) r (𝓝 0) :=
-  ⟨fun _ i => (p215_l24 h E.start i E.mem).1.mp w,by simpa using w.const_sub L⟩
+  ⟨fun _ i => (tailShift h E.start i E.mem).1.mp w,by simpa using w.const_sub L⟩
 abbrev ConvergentIntegralHasVanishingRemainder := @exercise_3_4_6 -- 176:84-90
 
 theorem p176_l85 (e : a < b) (h : RI f a b) :
@@ -229,14 +228,14 @@ abbrev ImproperFiniteLinearity := @theorem_3_4_4 -- 165:60-95
 
 theorem theorem_3_4_5 (E : RightEnd a s r) (h : LocalOn f s) (w : ∀ x ∈ s, 0 ≤ f x) :
     EndpointLaw (area f a) s r ∧ (Conv f a r ↔ BddAbove (area f a '' s)) := by
-  have R := (p215_l63 h E.start E.mem (fun _ i _ j _ z => w _ (E.segment.out i j z))).1
+  have R := (signedEndpoint h E.start E.mem (fun _ i _ j _ z => w _ (E.segment.out i j z))).1
     (fun x hx => (E.late _ hx).mono fun _ i => i.le)
   exact ⟨R,⟨by rintro ⟨L,t⟩; exact ⟨L,((R.1 _).mp t).1⟩,fun k =>
     ⟨_,(R.1 _).mpr (isLUB_csSup ⟨_,a,E.start,rfl⟩ k)⟩⟩⟩
 abbrev PositivePrimitiveSupremumOrEscape := @theorem_3_4_5 -- 166:5-26
 
 theorem local_abs (h : LocalOn f s) : LocalOn (fun x => |f x|) s :=
-  fun _ i _ j e => (exercise_5_2_15 (h _ i _ j e)).1
+  fun _ i _ j e => (RI.abs (h _ i _ j e)).1
 
 theorem exercise_3_4_30 (E : RightEnd a s r) (h : ContinuousOn f s) (i : LocalOn g s)
     {ρ : ℝ} (p : 0 < ρ) (w : ∀ x ∈ s, ρ ≤ f x) (q : 0 < M)
@@ -256,11 +255,11 @@ theorem exercise_3_4_30 (E : RightEnd a s r) (h : ContinuousOn f s) (i : LocalOn
     (p.le.trans (w z (E.segment.out hx hy hz)))
   rw [← B] at D
   rcases Z with Z|Z
-  · rw [(p188_l43 (v _ hx _ hy Y.le) (g := fun t => f t*|g t|)
+  · rw [(RI.congr (v _ hx _ hy Y.le) (g := fun t => f t*|g t|)
       (fun t ht => by dsimp only; rw [abs_of_nonneg (Z _ ht)])).2] at D
     exact t.not_ge (D.trans (le_abs_self _))
-  have N := exercise_5_2_1 (v _ hx _ hy Y.le)
-  rw [(p188_l43 N.1 (g := fun t => f t*|g t|)
+  have N := RI.neg (v _ hx _ hy Y.le)
+  rw [(RI.congr N.1 (g := fun t => f t*|g t|)
     (fun t ht => by dsimp only; rw [abs_of_nonpos (Z _ ht),mul_neg])).2,N.2] at D
   exact t.not_ge (D.trans (neg_le_abs _))
 abbrev FixedMassOnArbitrarilyLateSignIntervals := @exercise_3_4_30 -- 181:32-39

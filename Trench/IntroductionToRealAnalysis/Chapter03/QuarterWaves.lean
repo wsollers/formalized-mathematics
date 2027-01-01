@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.PowerChange
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 
 private def pulse (x : ℝ) := sin x^2*sin (2*x)
@@ -68,7 +68,7 @@ theorem exercise_3_4_18_e (p : ℝ) :
     (PositiveRay (fun x => |f x|) ↔ 1 < p ∧ p < 4) ∧
     (PositiveRay f ∧ ¬ PositiveRay (fun x => |f x|) ↔ 0 < p ∧ p ≤ 1) := by
   intro f
-  have H : LocalOn f (Ioi 0) := fun _ X _ Y e => (lemma_5_2_7 e pulse_cont.continuousOn).mul
+  have H : LocalOn f (Ioi 0) := fun _ X _ Y e => (continuousRI e pulse_cont.continuousOn).mul
     (power_local p _ X _ Y e)
   have I : LocalOn f (Ici 1) := fun _ X _ Y e =>
     H _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp X))) _ (mem_Ioi.mpr (zero_lt_one.trans_le (mem_Ici.mp Y))) e
@@ -94,7 +94,7 @@ theorem exercise_3_4_18_e (p : ℝ) :
       exact not_tendsto_nhds_of_tendsto_atTop (theorem_3_4_12 (infEnd 1)
         (local_cont ordConnected_Ici pulse_cont.continuousOn) B ((example_3_4_3 p).2.2.2 z)
         (by norm_num : (0:ℝ) < 1/2) x l i w d (fun n => (m n).trans
-          (exercise_5_2_15 (lemma_5_2_7 (l.monotone (Nat.le_succ n)) pulse_cont.continuousOn)).2)) L t
+          (RI.abs (continuousRI (l.monotone (Nat.le_succ n)) pulse_cont.continuousOn)).2)) L t
     intro h
     apply compare_late (infEnd 1) (local_abs I) (example_3_4_3 p).1 _ ((conv_power _).mpr h)
     filter_upwards [eventually_gt_atTop (0:ℝ)] with x hx

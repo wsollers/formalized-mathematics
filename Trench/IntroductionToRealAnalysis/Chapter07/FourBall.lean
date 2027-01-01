@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Radial
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Real Matrix WithLp
+open Boxes MeasureTheory Set Real Matrix WithLp
 open scoped Classical Matrix
 
 abbrev FourSpace := X (Fin 4)
@@ -35,7 +35,7 @@ private lemma fourJac (x : FourSpace) :
       ext y; norm_num [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ,Matrix.cons_val_two,Matrix.cons_val_three]; ring!
     convert! (d 0).mul (d 3).sin using 1
     ext y; norm_num [A,r,c,s,mulVec,dotProduct,Fin.sum_univ_succ,Matrix.cons_val_two,Matrix.cons_val_three]; ring!
-  rw [Jac,p134_l65,l.fderiv]
+  rw [Jac,l.fderiv]
   change A.toLin'.det = _
   rw [LinearMap.det_toLin']
   calc
@@ -158,7 +158,7 @@ private lemma injectFour (a : ℝ) : InjOn fourMap (interior (fourRange a)) := b
 
 theorem exercise_7_3_23 (a : ℝ) :
     let T := {x : FourSpace | fourSq x ≤ a^2}
-    Jordan T ∧ Lebl.BasicAnalysis2.Chapter10.Content T = π^2*a^4/2 := by
+    Jordan T ∧ Boxes.Content T = π^2*a^4/2 := by
   intro T
   have j : Jordan T := by
     have E : T = toLp 2 ⁻¹' Metric.closedBall (0 : EuclideanSpace ℝ (Fin 4)) |a| := by
@@ -172,7 +172,7 @@ theorem exercise_7_3_23 (a : ℝ) :
       exact sq_le_sq₀ (norm_nonneg _) (abs_nonneg _)
     rw [E]
     let e := PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 4 => ℝ)
-    exact exercise_10_5_2 (e.symm.toHomeomorph.isCompact_preimage.mpr
+    exact convexJordan (e.symm.toHomeomorph.isCompact_preimage.mpr
       (isCompact_closedBall _ _)).isBounded ((convex_closedBall _ _).linear_preimage
         e.symm.toLinearEquiv.toLinearMap)
   have E : fourMap '' fourRange |a| = T := by rw [ontoFour (abs_nonneg a),sq_abs]

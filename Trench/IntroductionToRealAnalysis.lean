@@ -45,6 +45,10 @@ import Trench.IntroductionToRealAnalysis.Chapter02.PowerLimits
 import Trench.IntroductionToRealAnalysis.Chapter02.Quotients
 import Trench.IntroductionToRealAnalysis.Chapter02.Readings
 import Trench.IntroductionToRealAnalysis.Chapter02.Ripples
+import Trench.IntroductionToRealAnalysis.Chapter03.DarbouxSums
+import Trench.IntroductionToRealAnalysis.Chapter03.RiemannCriterion
+import Trench.IntroductionToRealAnalysis.Chapter03.RiemannAlgebra
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 import Trench.IntroductionToRealAnalysis.Chapter03.Partitions
 import Trench.IntroductionToRealAnalysis.Chapter03.Criteria
 import Trench.IntroductionToRealAnalysis.Chapter03.Samples
@@ -149,6 +153,8 @@ import Trench.IntroductionToRealAnalysis.Chapter05.LimitTransfers
 import Trench.IntroductionToRealAnalysis.Chapter05.Curves
 import Trench.IntroductionToRealAnalysis.Chapter05.Poles
 import Trench.IntroductionToRealAnalysis.Chapter05.Radial
+import Trench.IntroductionToRealAnalysis.Chapter05.Partials
+import Trench.IntroductionToRealAnalysis.Chapter05.SmoothPartials
 import Trench.IntroductionToRealAnalysis.Chapter05.Differential
 import Trench.IntroductionToRealAnalysis.Chapter05.PowerTrace
 import Trench.IntroductionToRealAnalysis.Chapter05.Directions
@@ -185,10 +191,12 @@ import Trench.IntroductionToRealAnalysis.Chapter06.Stretch
 import Trench.IntroductionToRealAnalysis.Chapter06.Estimates
 import Trench.IntroductionToRealAnalysis.Chapter06.Charts
 import Trench.IntroductionToRealAnalysis.Chapter06.ChainChecks
+import Trench.IntroductionToRealAnalysis.Chapter06.LocalMaps
 import Trench.IntroductionToRealAnalysis.Chapter06.Inverse
 import Trench.IntroductionToRealAnalysis.Chapter06.Invertibility
 import Trench.IntroductionToRealAnalysis.Chapter06.InverseTables
 import Trench.IntroductionToRealAnalysis.Chapter06.Orthants
+import Trench.IntroductionToRealAnalysis.Chapter06.PlaneMaps
 import Trench.IntroductionToRealAnalysis.Chapter06.Turns
 import Trench.IntroductionToRealAnalysis.Chapter06.Arguments
 import Trench.IntroductionToRealAnalysis.Chapter06.Cuts
@@ -206,6 +214,10 @@ import Trench.IntroductionToRealAnalysis.Chapter06.Curvature
 import Trench.IntroductionToRealAnalysis.Chapter06.Minors
 import Trench.IntroductionToRealAnalysis.Chapter06.SingularGraphs
 import Trench.IntroductionToRealAnalysis.Chapter06.MultipleGraphs
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxSums
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxCriterion
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxRegions
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxProducts
 import Trench.IntroductionToRealAnalysis.Chapter07.Tags
 import Trench.IntroductionToRealAnalysis.Chapter07.Refinement
 import Trench.IntroductionToRealAnalysis.Chapter07.Criterion

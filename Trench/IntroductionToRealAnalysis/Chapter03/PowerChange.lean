@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {f g : ℝ → ℝ} {p c : ℝ}
@@ -26,7 +26,7 @@ theorem sine_origin (p : ℝ) :
     (Origin (fun t => sin t*kernel p t) 1 ↔ p < 2) ∧
     (Origin (fun t => |sin t*kernel p t|) 1 ↔ p < 2) := by
   have H : LocalOn (fun t => sin t*kernel p t) (Ioc 0 (π/2)) := fun _ X _ Y e =>
-    (lemma_5_2_7 e continuous_sin.continuousOn).mul (power_local _ _ X.1 _ Y.1 e)
+    (continuousRI e continuous_sin.continuousOn).mul (power_local _ _ X.1 _ Y.1 e)
   have M : (1:ℝ) ≤ π/2 := by linarith [pi_gt_three]
   have U := exercise_3_4_9_a p
   simp only [div_eq_mul_inv] at U
@@ -48,7 +48,7 @@ private theorem wave_power_change (n : p ≠ 0) (C : Continuous f) :
   have H : LocalOn (fun x => f (x^p)) s := local_cont ordConnected_Ioi
     (fun x hx => (C.continuousAt.comp (continuousAt_rpow_const _ _ (.inl (ne_of_gt hx)))).continuousWithinAt)
   have J : LocalOn (fun t => f t*kernel (1-p⁻¹) t) s :=
-    fun _ X _ Y e => (lemma_5_2_7 e C.continuousOn).mul (power_local _ _ X _ Y e)
+    fun _ X _ Y e => (continuousRI e C.continuousOn).mul (power_local _ _ X _ Y e)
   have D : DerivativesOn v d s :=
     fun _ hx => (hasDerivAt_rpow_const (.inl (ne_of_gt hx))).hasDerivWithinAt
   have I : LocalOn d s := local_cont ordConnected_Ioi
@@ -94,12 +94,12 @@ theorem exercise_3_4_25_e (p : ℝ) :
       apply tendsto_atTop.mpr
       intro M
       filter_upwards [eventually_ge_atTop (1:ℝ),eventually_ge_atTop (M/sin 1+1)] with x hx v
-      rw [(example_5_1_11 hx _).2,mul_comm]
+      rw [(constantArea hx _).2,mul_comm]
       exact (div_le_iff₀ h).mp (by linarith)
     norm_num [f,abs_of_pos h,N]
   let r := 1-p⁻¹
   have H : LocalOn (fun t => sin t*kernel r t) (Ioi 0) :=
-    fun _ X _ Y e => (lemma_5_2_7 e continuous_sin.continuousOn).mul (power_local _ _ X _ Y e)
+    fun _ X _ Y e => (continuousRI e continuous_sin.continuousOn).mul (power_local _ _ X _ Y e)
   have J : PositiveRay f ↔ r < 2 ∧ 0 < r :=
     (wave_power_change n continuous_sin).trans ((both H).trans
       (and_congr (sine_origin r).1 (example_3_4_14 r).1))

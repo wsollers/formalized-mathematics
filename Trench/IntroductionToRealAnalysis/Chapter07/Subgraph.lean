@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Layers
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter
+open Boxes MeasureTheory Set Filter
 open scoped Topology Classical
 
 variable {ι : Type} [Fintype ι] {a b : X ι} {f : X ι → ℝ}
@@ -12,7 +12,7 @@ variable {ι : Type} [Fintype ι] {a b : X ι} {f : X ι → ℝ}
 -- boundary itself for Fubini; the height need not be Borel measurable.
 theorem exercise_7_1_4 (r : Riemann (Icc a b) f) (p : ∀ x ∈ Icc a b, 0 ≤ f x) :
     let S := column (Icc a b) (fun _ => 0) f
-    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = RInt (Icc a b) f := by
+    Jordan S ∧ Boxes.Content S = RInt (Icc a b) f := by
   intro S
   have c : Continuous (base (ι := ι)) := by unfold base; fun_prop
   have d : Continuous (height (ι := ι)) := continuous_apply _
@@ -59,14 +59,14 @@ theorem exercise_7_1_4 (r : Riemann (Icc a b) f) (p : ∀ x ∈ Icc a b, 0 ≤ f
     rw [← w.map_eq,MeasurableEquiv.map_apply,e.preimage_image] at t
     exact t
   have v (x) (hx : x ∈ Icc a b) :
-      Jordan (fiber S x) ∧ Lebl.BasicAnalysis2.Chapter10.Content (fiber S x) = f x := by
+      Jordan (fiber S x) ∧ Boxes.Content (fiber S x) = f x := by
     have E : fiber S x = segmentBox 0 (f x) := by
       ext y; rw [segmentMem]; exact and_iff_right hx
     rw [E]
     simpa only [sub_zero,one_mul] using! lineValue (constant (p x hx) 1)
   have t := theorem_7_2_6 (f := fun _ => 1) J (fun _ h => h.1)
     (fun x hx => (v x hx).1)
-  exact ⟨J,t.2.symm.trans (p096_l60 r (fun x hx => (v x hx).2)).2⟩
+  exact ⟨J,t.2.symm.trans (congrBox r (fun x hx => (v x hx).2)).2⟩
 
 abbrev IntegralAsSolidContent := @exercise_7_1_4 -- 470:25-29
 end Trench.IntroductionToRealAnalysis.Chapter07

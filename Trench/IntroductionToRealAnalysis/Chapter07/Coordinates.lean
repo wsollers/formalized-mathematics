@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Boundaries
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Matrix Real WithLp
+open Boxes Set MeasureTheory Matrix Real WithLp
 open scoped Classical Matrix
 
 def plain {n : ℕ} (g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin n))
@@ -17,7 +17,7 @@ lemma plainJac {n : ℕ} {g : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ 
     have w := e.toContinuousLinearMap.hasFDerivAt.comp x
       (p.comp x e.symm.toContinuousLinearMap.hasFDerivAt)
     convert! w using 1 <;> ext u i <;> rfl
-  rw [Jac,p134_l65,v.fderiv,Chapter06.J,Chapter06.p394_l40,Chapter06.valueOfDerivative p]
+  rw [Jac,v.fderiv,Chapter06.J,Chapter06.p394_l40,Chapter06.valueOfDerivative p]
   exact LinearMap.det_toLin' A
 
 abbrev p515_l23 := plain Chapter06.polar
@@ -43,8 +43,8 @@ theorem p515_l31 {s : Set Plane} (c : IsCompact s) (j : Jordan s)
     ext x; by_cases h : x ∈ s
     · simp [h,p513_l03,abs_of_nonneg (p x h)]
     simp [h]
-  exact ⟨r,by simpa only [OnRegion,definition_10_5_4,a] using w,
-    by simpa only [RegionInt,p125_l03,a] using e⟩
+  exact ⟨r,by simpa only [OnRegion,a] using w,
+    by simpa only [RegionInt,a] using e⟩
 
 theorem p517_l70 {s : Set (X (Fin 3))} (c : IsCompact s) (j : Jordan s)
     (i : InjOn p517_l34 (interior s)) (p : ∀ x ∈ s, 0 ≤ x 0 ∧ x 2 ∈ Icc (-(π/2)) (π/2))
@@ -59,8 +59,8 @@ theorem p517_l70 {s : Set (X (Fin 3))} (c : IsCompact s) (j : Jordan s)
     ext x; by_cases h : x ∈ s
     · simp only [indicator_of_mem h,p517_l48,abs_of_nonneg (mul_nonneg (sq_nonneg (x 0)) (cos_nonneg_of_mem_Icc (p x h).2))]
     simp [h]
-  exact ⟨r,by simpa only [OnRegion,definition_10_5_4,a] using w,
-    by simpa only [RegionInt,p125_l03,a] using e⟩
+  exact ⟨r,by simpa only [OnRegion,a] using w,
+    by simpa only [RegionInt,a] using e⟩
 
 theorem p513_l26 : ¬ InjOn p515_l23 (planeBox 0 1 0 (2*π)) := by
   intro h
@@ -131,7 +131,7 @@ lemma annulusIntegral {a b : ℝ} (ha : 0 ≤ a) (hb : a ≤ b) {f : Plane → �
   obtain ⟨r,w,e⟩ := p515_l31 isCompact_Icc j i (fun x hx => ha.trans (hx.1 0)) m h
   exact ⟨r,e.trans (regionBridge j w)⟩
 
-theorem p512_l27 : Jordan (ballOne (Fin 2)) ∧ Lebl.BasicAnalysis2.Chapter10.Content (ballOne (Fin 2)) = π := by
+theorem p512_l27 : Jordan (ballOne (Fin 2)) ∧ Boxes.Content (ballOne (Fin 2)) = π := by
   have v := annulusIntegral le_rfl (show (0:ℝ) ≤ 1 from zero_le_one)
     (f := fun _ => 1) continuousOn_const
   have w : annulus 0 1 = ballOne (Fin 2) := by

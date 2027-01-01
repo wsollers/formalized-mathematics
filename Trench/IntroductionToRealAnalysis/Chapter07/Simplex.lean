@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Layers
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Set MeasureTheory Lebl.BasicAnalysis2.Chapter10
+open Set MeasureTheory Boxes
 open scoped Classical
 
 abbrev Three := Fin 1 ⊕ PairAxis
@@ -25,7 +25,7 @@ lemma simplexData {w : X Three} {r : ℝ} (p : ∀ i, 0 < w i) :
     exact (Finset.single_le_sum (f := fun i => w i*x i)
       (fun i _ => mul_nonneg (p i).le (hx.1 i)) (Finset.mem_univ i)).trans hx.2
   have k := isCompact_Icc.of_isClosed_subset c b
-  refine ⟨k,exercise_10_5_2 k.isBounded ?_⟩
+  refine ⟨k,convexJordan k.isBounded ?_⟩
   intro x hx y hy a b ha hb e
   refine ⟨fun i => add_nonneg (mul_nonneg ha (hx.1 i)) (mul_nonneg hb (hy.1 i)),?_⟩
   calc
@@ -138,10 +138,10 @@ lemma simplexOrders {w : X Three} {r : ℝ} {f : X Three → ℝ}
       exact fun _ h => h.1
     obtain ⟨p,q⟩ := theorem_7_2_6 (slices x hx) sub (fun y hy => by
       rw [innerEq x hx y hy]; exact inner x hx y hy)
-    obtain ⟨i,l⟩ := p096_l60 p (g := g x) (fun y hy => by rw [innerEq x hx y hy]; rfl)
+    obtain ⟨i,l⟩ := congrBox p (g := g x) (fun y hy => by rw [innerEq x hx y hy]; rfl)
     exact ⟨i,l.trans q⟩
   obtain ⟨o,l⟩ := theorem_7_2_6 t outer slices
-  obtain ⟨i,q⟩ := p096_l60 o (g := h) (fun x hx => (mid x hx).2)
+  obtain ⟨i,q⟩ := congrBox o (g := h) (fun x hx => (mid x hx).2)
   exact ⟨inner,fun x hx => (mid x hx).1,i,q.trans (l.trans v)⟩
 
 def weights (a b c : ℝ) : X Three := Sum.elim (fun _ => a) (Sum.elim (fun _ => b) (fun _ => c))

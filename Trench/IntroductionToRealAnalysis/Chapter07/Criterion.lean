@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Refinement
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter
+open Boxes MeasureTheory Set Filter
 open scoped Topology Classical ENNReal
 variable {ι : Type} [Fintype ι] {a b : X ι} {s : Set (X ι)} {f : X ι → ℝ} {I : ℝ}
 
@@ -35,7 +35,7 @@ lemma positiveCell (p : ∀ i, a i < b i) (P : Grid ι) {x} (hx : x ∈ Icc a b)
     exact hu.2 (mem_iUnion.mpr ⟨⟨code P u,lt_of_not_ge fun l =>
       nu _ l (inCell P w)⟩,inCell P w⟩)
   have k : x ∈ closure (OpenBox a b) := by
-    rw [OpenBox,p091_l16,closure_pi_set]
+    rw [OpenBox,closure_pi_set]
     intro i _
     dsimp only; rw [closure_Ioo (p i).ne]
     exact ⟨hx.1 i,hx.2 i⟩
@@ -82,8 +82,8 @@ theorem theorem_7_1_3 (p : ∀ i, a i < b i) (h : ¬ Limited (Icc a b) f) :
   obtain ⟨_,⟨u,hu,rfl⟩,_,⟨v,hv,rfl⟩,l⟩ := p451_l21 p h P 2 (by norm_num)
   exact l.not_gt (abs_lt.mpr (by constructor <;> linarith [abs_lt.mp (k P r u hu),abs_lt.mp (k P r v hv)]))
 
-abbrev p453_l13 := @proposition_10_1_2
-abbrev p453_l20 := @proposition_10_1_6
+abbrev p453_l13 := @gridBounds
+abbrev p453_l20 := @darbouxBounds
 
 theorem theorem_7_1_7 (c : IsCompact s) (h : Limited s f) : lower s f ≤ upper s f :=
   (bracket c h ∅).2.1
@@ -136,12 +136,12 @@ theorem lemma_7_1_9 (p : ∀ i, a i < b i) (h : Limited (Icc a b) f)
   refine ⟨a₂,?_,a₁,?_⟩
   · have w : cost a b M Q ≤ C := by
       unfold C; linarith [le_abs_self (cost a b M Q),abs_nonneg (cost a b M R)]
-    have z := (proposition_10_1_5 isCompact_Icc h (show Refines Q (P ∪ Q) from
+    have z := (refineOrder isCompact_Icc h (show Refines Q (P ∪ Q) from
       Finset.subset_union_right)).2
     linarith [(lemma_7_1_6 p m bnd d r Q).2.1,mul_le_mul_of_nonneg_right w d.le]
   have w : cost a b M R ≤ C := by
     unfold C; linarith [le_abs_self (cost a b M R),abs_nonneg (cost a b M Q)]
-  have z := (proposition_10_1_5 isCompact_Icc h (show Refines R (P ∪ R) from
+  have z := (refineOrder isCompact_Icc h (show Refines R (P ∪ R) from
     Finset.subset_union_right)).1
   linarith [(lemma_7_1_6 p m bnd d r R).2.2.2,mul_le_mul_of_nonneg_right w d.le]
 
@@ -166,11 +166,11 @@ theorem theorem_7_1_12 (p : ∀ i, a i < b i) (h : Limited (Icc a b) f) :
     (∃ z, Tagged (Icc a b) f z) ↔
       ∀ ε : ℝ, 0 < ε → ∃ P, U (Icc a b) f P - L (Icc a b) f P < ε := by
   simp_rw [theorem_7_1_11 p]
-  simp [← proposition_10_1_12 isCompact_Icc h]
+  simp [← smallGap isCompact_Icc h]
 
 theorem theorem_7_1_13 (p : ∀ i, a i < b i) (c : ContinuousOn f (Icc a b)) :
     Tagged (Icc a b) f (RInt (Icc a b) f) :=
-  (theorem_7_1_11 p).mpr ⟨theorem_10_1_15 isCompact_Icc c,rfl⟩
+  (theorem_7_1_11 p).mpr ⟨continuousBox isCompact_Icc c,rfl⟩
 
 abbrev exercise_7_1_7 := @lemma_7_1_6
 abbrev exercise_7_1_8 := @theorem_7_1_7

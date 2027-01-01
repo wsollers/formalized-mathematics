@@ -4,7 +4,7 @@ import Mathlib.Topology.MetricSpace.Thickening
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Set Metric MeasureTheory Lebl.BasicAnalysis2.Chapter10
+open Set Metric MeasureTheory Boxes
 open scoped Classical ENNReal
 variable {ι : Type} [Fintype ι] {s u : Set (X ι)} {r ρ : ℝ}
 

@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Asymptotics
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 
 theorem exercise_3_4_8_a :
@@ -13,7 +13,7 @@ theorem exercise_3_4_8_a :
     exact (((continuousAt_log e.ne').add continuous_sin.continuousAt).div
       continuous_sqrt.continuousAt (sqrt_pos.mpr e).ne').continuousWithinAt
   apply theorem_3_4_6_b (infEnd 1) (example_3_4_3 1).1 (local_cont ordConnected_Ici C) _
-    p214_l66.1
+    kernelOneDiverges.1
   filter_upwards [eventually_ge_atTop (1:ℝ),tendsto_log_atTop.eventually
     (eventually_ge_atTop 2)] with x hx k
   have e := zero_lt_one.trans_le hx
@@ -45,7 +45,7 @@ theorem exercise_3_4_8_c :
     nlinarith [mul_nonneg (sq_nonneg (cos x)) e.le]
   apply (p168_l10 (infEnd 0) h (Eventually.of_forall fun x => by unfold f; positivity)).mp
   rintro ⟨L,t⟩
-  exact D ⟨_,(p215_l24 h (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (Ici_mem_atTop 0)).1.mp t⟩
+  exact D ⟨_,(tailShift h (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (Ici_mem_atTop 0)).1.mp t⟩
 abbrev CosineSquareCannotRemoveLogDivergence := exercise_3_4_8_c -- 176:115-121
 
 theorem exercise_3_4_8_d :
@@ -142,7 +142,7 @@ theorem answer_3_4_11_b_counterexample :
     area f (-1) 0,area f 0 1,?_,?_,rfl⟩
   · exact ((exercise_3_3_15 I (right_mem_Icc.mpr E.le)).1 _ (left_mem_Icc.mpr E.le)).tendsto.mono_left
       (le_inf nhdsWithin_le_nhds (le_principal_iff.mpr (Icc_mem_nhdsGT_of_mem ⟨le_rfl,E⟩)))
-  exact ((theorem_5_3_3 J).1 _ (right_mem_Icc.mpr zero_le_one)).tendsto.mono_left
+  exact ((areaDerivative J).1 _ (right_mem_Icc.mpr zero_le_one)).tendsto.mono_left
     (le_inf nhdsWithin_le_nhds (le_principal_iff.mpr (Icc_mem_nhdsLT_of_mem ⟨zero_lt_one,le_rfl⟩)))
 abbrev UnitExponentsGiveRegularPolynomial := answer_3_4_11_b_counterexample -- 564:45-45
 

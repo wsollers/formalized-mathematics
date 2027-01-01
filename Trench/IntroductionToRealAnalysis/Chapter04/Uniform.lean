@@ -1,12 +1,11 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.PowerFunctions
 import Trench.IntroductionToRealAnalysis.Chapter04.Tests
-import Lebl.BasicAnalysis1.Chapter06.Derivatives
-import Lebl.BasicAnalysis1.Chapter06.BoundedConvergence
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real RealSequences PowerFunctions
-open Lebl.BasicAnalysis1.Chapter06 (p236_l56 theorem_6_2_4 theorem_6_2_10 p240_l03)
+open Chapter03.Darboux (boundedLimit uniformIntegral derivativeLimit segmentIntegral)
 open scoped Topology ENNReal NNReal
 variable {S : Set ℝ} {F G : ℕ → ℝ → ℝ} {f g : ℝ → ℝ} {a b c r : ℝ}
 
@@ -276,22 +275,22 @@ theorem theorem_4_4_7 (u : UC F f S) (ha : a ∈ S)
 -- @252:28-31 UniformLimitContinuity
 abbrev corollary_4_4_8 := @uniformContinuity
 -- @252:32-253:5 UniformRiemannIntegralLimit
-abbrev theorem_4_4_9 := @theorem_6_2_4
-open Lebl.BasicAnalysis1.Chapter05 in
+abbrev theorem_4_4_9 := @uniformIntegral
+open Chapter03.Darboux in
 -- @253:3-4 UniformIntegrationOfContinuousFunctions
 theorem p253_l03 (p : a ≤ b) (h : ∀ n, ContinuousOn (F n) (Icc a b))
     (u : UC F f (Icc a b)) :
     RI f a b ∧ Lim (fun n => area (F n) a b) (area f a b) :=
-  theorem_6_2_4 (fun n => lemma_5_2_7 p (h n)) u
+  uniformIntegral (fun n => continuousRI p (h n)) u
 
 -- @253:8-11 UniformLimitIsIntegrable
-abbrev theorem_4_4_10_a := @theorem_6_2_4
+abbrev theorem_4_4_10_a := @uniformIntegral
 -- @253:12-17 BoundedPointwiseRiemannLimit
-abbrev theorem_4_4_10_b := @p236_l56
+abbrev theorem_4_4_10_b := @boundedLimit
 -- @253:47-254:49 UniformDerivativeAndAnchor
-abbrev theorem_4_4_11 := @theorem_6_2_10
+abbrev theorem_4_4_11 := @derivativeLimit
 -- @254:3-14 RecoverFunctionFromDerivative
-abbrev p254_l03 := @p240_l03
+abbrev p254_l03 := @segmentIntegral
 
 -- @264:21-23 PreserveNondecreasingFunctions
 theorem exercise_4_4_2 (u : PW F f S) (m : ∀ n, MonotoneOn (F n) S) : MonotoneOn f S :=

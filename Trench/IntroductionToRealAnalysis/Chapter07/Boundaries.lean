@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Areas
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Real Set
+open Boxes MeasureTheory Real Set
 open scoped Classical Topology
 
 def signedHeight (x : Plane) :=

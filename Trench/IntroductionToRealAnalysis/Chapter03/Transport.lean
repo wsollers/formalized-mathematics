@@ -4,7 +4,7 @@ import Trench.IntroductionToRealAnalysis.Chapter02.EndpointTaylor
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set
+open Chapter03.Darboux Set
 open Chapter02.RealFunctions (DerivativesOn segmentIncrement)
 variable {a b c d K M v δ : ℝ} {f g G : ℝ → ℝ}
 
@@ -52,14 +52,14 @@ theorem rs_derivative (h : Bd f a b) (i : DerivativesOn G g (Icc a b)) (j : RI g
   obtain ⟨M,m,H⟩ := absoluteBound h
   constructor <;> intro k ε t
   · obtain ⟨d,u,D⟩ := k _ (half_pos t)
-    obtain ⟨c,l,C⟩ := exercise_3_2_4 j.1 (remark_5_1_15 j) (div_pos (half_pos t) m)
+    obtain ⟨c,l,C⟩ := exercise_3_2_4 j.1 (RI.tagged j) (div_pos (half_pos t) m)
     refine ⟨min d c,lt_min u l,fun p hp y hy => ?_⟩
     obtain ⟨x,hx,z⟩ := (close_sums p H i j.2.1).2 y hy
     obtain ⟨w,r⟩ := lt_min_iff.mp ((width_lt p (lt_min u l)).mpr hp)
     have B := (lt_div_iff₀ m).mp (C p ((width_lt p l).mp r))
     linarith [D p ((width_lt p u).mp w) x hx,abs_sub_le y x v,abs_sub_comm x y]
   obtain ⟨d,u,D⟩ := k _ (half_pos t)
-  obtain ⟨c,l,C⟩ := exercise_3_2_4 j.1 (remark_5_1_15 j) (div_pos (half_pos t) m)
+  obtain ⟨c,l,C⟩ := exercise_3_2_4 j.1 (RI.tagged j) (div_pos (half_pos t) m)
   refine ⟨min d c,lt_min u l,fun p hp x hx => ?_⟩
   obtain ⟨y,hy,z⟩ := (close_sums p H i j.2.1).1 x hx
   obtain ⟨w,r⟩ := lt_min_iff.mp ((width_lt p (lt_min u l)).mpr hp)
@@ -68,8 +68,8 @@ theorem rs_derivative (h : Bd f a b) (i : DerivativesOn G g (Icc a b)) (j : RI g
 
 theorem exercise_3_3_22 (h : ContinuousOn f (Icc a b)) (i : DerivativesOn G g (Icc a b))
     (j : RI g a b) : HasStieltjes f G a b (area (fun x => f x*g x) a b) := by
-  have k := lemma_5_2_7 j.1 h
-  exact (rs_derivative k.2.1 i j).mp (remark_5_1_15 (k.mul j))
+  have k := continuousRI j.1 h
+  exact (rs_derivative k.2.1 i j).mp (RI.tagged (k.mul j))
 abbrev ContinuousAgainstDifferentiable := @exercise_3_3_22 -- 161:57-62
 
 -- Expand at the tag rather than a cell endpoint. The endpoint form of
@@ -140,7 +140,7 @@ theorem exercise_3_3_23 (h : Bd f a b) (i : DerivativesOn G g (Icc a b))
   obtain ⟨M,_,m⟩ := absoluteBound h
   obtain ⟨K,_,n⟩ := absoluteBound k
   obtain ⟨δ,hδ,w⟩ := smallProduct (M*K*(b-a)) (half_pos t)
-  obtain ⟨η,hη,H⟩ := remark_5_1_15 j _ (half_pos t)
+  obtain ⟨η,hη,H⟩ := RI.tagged j _ (half_pos t)
   refine ⟨min δ η,lt_min hδ hη,fun p hp v hv => ?_⟩
   obtain ⟨l,r⟩ := lt_min_iff.mp ((width_lt p (lt_min hδ hη)).mpr hp)
   obtain ⟨x,hx,q⟩ := taylor_samples i d n m p ((width_lt p hδ).mp l) hv
@@ -201,7 +201,7 @@ theorem p157_l43 (m : MonotoneOn G (Icc c d)) (i : DerivativesOn G g (Icc c d))
   intro ε t
   obtain ⟨δ,v,V⟩ := lemma_3_2_4 e h (show 0 < ε/3 by positivity)
   obtain ⟨η,o,O⟩ := lemma_3_2_4 j.1 T (show 0 < ε/3 by positivity)
-  obtain ⟨ρ,s,S⟩ := exercise_3_2_4 j.1 (remark_5_1_15 j)
+  obtain ⟨ρ,s,S⟩ := exercise_3_2_4 j.1 (RI.tagged j)
     (show 0 < ε/3/M by positivity)
   have P := lt_min (lt_min o s) (div_pos v z)
   obtain ⟨p,hp⟩ := smallGrid j.1 P
@@ -249,7 +249,7 @@ private theorem signed_reduction (e : a ≤ b) (h : Bd f a b)
       ∀ y, Has u a b y ↔ Has (fun t => u (G t)*g t) c d y) :
     Has f a b v ↔ Has (fun t => f (G t)*g t) c d v := by
   obtain ⟨K,k,w⟩ := absoluteBound h
-  have C := example_5_1_11 e K
+  have C := constantArea e K
   have T := (nonneg _ C.1.2.1 (fun _ _ => k.le) _).mp C
   have R := nonneg _ (h.add C.1.2.1)
     (fun x hx => by linarith [(abs_le.mp (w x hx)).1]) (v+K*(b-a))
@@ -270,7 +270,7 @@ private theorem nonnegative_transport (m : MonotoneOn G (Icc c d))
       ⟨m (left_mem_Icc.mpr j.1) hx hx.1,m hx (right_mem_Icc.mpr j.1) hx.2⟩
     rw [abs_mul,abs_of_nonneg (w _ hx')]
     exact mul_le_mul (le_trans (le_abs_self _) (H _ hx')) (B _ hx) (abs_nonneg _) u.le
-  simp only [Has,RI,RiemannIntegrable,definition_5_1_9,e,j.1,h,T,true_and,
+  simp only [Has,RI,e,j.1,h,T,true_and,
     area_of_le e,area_of_le j.1,l,r]
 
 theorem exercise_3_3_20 (m : MonotoneOn G (Icc c d)) (i : DerivativesOn G g (Icc c d))
@@ -290,11 +290,11 @@ theorem exercise_3_3_21 (m : AntitoneOn G (Icc c d)) (i : DerivativesOn G g (Icc
   have D : DerivativesOn U (fun x => -g (-x)) (Icc (-d) (-c)) := by
     intro x hx
     simpa [U,Function.comp] using! (i _ (A hx)).comp x (hasDerivAt_id' x).neg.hasDerivWithinAt A
-  have R := (exercise_5_1_13 (neg_le_neg j.1) _).mpr
-    (exercise_3_1_6.mp (remark_5_1_15 (exercise_5_2_1 j).1))
+  have R := (taggedIff (neg_le_neg j.1) _).mpr
+    (exercise_3_1_6.mp (RI.tagged (RI.neg j).1))
   have w := exercise_3_3_20 (v := v) M D R.1 (f := f) (by simpa [U] using h)
-  rw [exercise_5_1_13 (neg_le_neg j.1)] at w
-  rw [exercise_5_1_13 j.1,exercise_3_1_6]
+  rw [taggedIff (neg_le_neg j.1)] at w
+  rw [taggedIff j.1,exercise_3_1_6]
   simpa [U] using w
 abbrev DecreasingByDomainReflection := @exercise_3_3_21 -- 161:52-56
 
@@ -307,8 +307,8 @@ theorem theorem_3_3_18 (e : c < d) (i : DerivativesOn G g (Icc c d)) (j : RI g c
   have L := left_mem_Icc.mpr j.1
   have R := right_mem_Icc.mpr j.1
   have E {u w : ℝ → ℝ} (z : EqOn u w (Icc c d)) (v : ℝ) : Has u c d v ↔ Has w c d v :=
-    ⟨fun t => ⟨(p188_l43 t.1 z).1,(p188_l43 t.1 z).2.trans t.2⟩,
-      fun t => ⟨(p188_l43 t.1 z.symm).1,(p188_l43 t.1 z.symm).2.trans t.2⟩⟩
+    ⟨fun t => ⟨(RI.congr t.1 z).1,(RI.congr t.1 z).2.trans t.2⟩,
+      fun t => ⟨(RI.congr t.1 z.symm).1,(RI.congr t.1 z.symm).2.trans t.2⟩⟩
   rcases m with m|m
   · rw [min_eq_left (m L R j.1),max_eq_right (m L R j.1)] at h ⊢
     have T := fun v => exercise_3_3_20 (v := v) m i j h
@@ -321,9 +321,9 @@ theorem theorem_3_3_18 (e : c < d) (i : DerivativesOn G g (Icc c d)) (j : RI g c
   have T := fun v => exercise_3_3_21 (v := v) m i j h
   refine ⟨?_,fun v => (T v).trans (E (fun t ht => ?_) v)⟩
   · constructor
-    · intro k; simpa using (exercise_5_2_1 ((T _).mp ⟨k,rfl⟩).1).1
+    · intro k; simpa using (RI.neg ((T _).mp ⟨k,rfl⟩).1).1
     intro k
-    have r : RI (fun t => f (G t)*(-g t)) c d := by simpa using (exercise_5_2_1 k).1
+    have r : RI (fun t => f (G t)*(-g t)) c d := by simpa using (RI.neg k).1
     exact ((T _).mpr ⟨r,rfl⟩).1
   have n : MonotoneOn (fun x => -G x) (Icc c d) := fun _ hx _ hy r => neg_le_neg (m hx hy r)
   have z := n.derivWithin_nonneg (x := t)

@@ -153,7 +153,7 @@ theorem exercise_5_4_1 {A : Set (E m)} {B : Set (E n)} (a : u ∈ interior A)
   mem_interior_iff_mem_nhds.mpr (inter_mem (mem_interior_iff_mem_nhds.mp a)
     (d.continuousAt (mem_interior_iff_mem_nhds.mp b)))
 
-open Lebl.BasicAnalysis1.Chapter05 (area lemma_5_2_7)
+open Chapter03.Darboux (area continuousRI)
 
 theorem exercise_5_4_7 {a b F : ℝ → ℝ} {x s t : ℝ}
     (c : Continuous F) (p : HasDerivAt a s x) (q : HasDerivAt b t x) :
@@ -163,7 +163,7 @@ theorem exercise_5_4_7 {a b F : ℝ → ℝ} {x s t : ℝ}
     have u : 0 < r := by unfold r; positivity
     have v : z ∈ Ioo (-r) r := by
       unfold r; constructor <;> linarith [le_abs_self z,neg_le_abs z]
-    have i := lemma_5_2_7 (neg_le_self u.le) c.continuousOn
+    have i := continuousRI (neg_le_self u.le) c.continuousOn
     exact (Chapter03.theorem_3_3_11 i ⟨neg_nonpos.mpr u.le,u.le⟩
       (Ioo_subset_Icc_self v) c.continuousAt.continuousWithinAt).hasDerivAt
         (Icc_mem_nhds v.1 v.2)
@@ -171,7 +171,7 @@ theorem exercise_5_4_7 {a b F : ℝ → ℝ} {x s t : ℝ}
   refine Eventually.of_forall fun z => ?_
   let r := |a z|+|b z|
   have u : 0 ≤ r := by unfold r; positivity
-  have i := lemma_5_2_7 (neg_le_self u) c.continuousOn
+  have i := continuousRI (neg_le_self u) c.continuousOn
   have e := Chapter03.exercise_3_3_9 i (show (0:ℝ) ∈ Icc (-r) r from ⟨neg_nonpos.mpr u,u⟩)
     (show a z ∈ Icc (-r) r by unfold r; constructor <;> linarith [le_abs_self (a z),neg_le_abs (a z),abs_nonneg (b z)])
     (show b z ∈ Icc (-r) r by unfold r; constructor <;> linarith [le_abs_self (b z),neg_le_abs (b z),abs_nonneg (a z)])

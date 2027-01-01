@@ -5,7 +5,7 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 variable {a b d η v u : ℝ} {f F : ℝ → ℝ}
 
@@ -41,7 +41,7 @@ theorem direct_primitive (hc : ContinuousOn f (Icc a b)) (h : ContinuousOn F (Ic
   obtain ⟨δ,l,r⟩ := Metric.uniformContinuousOn_iff.mp
     (isCompact_Icc.uniformContinuousOn_of_continuous hc) η t
   exact ⟨δ,l,fun p hp v hv =>
-    (tag_error p hp hv (p200_l23 h k p) r).trans_lt (by rwa [mul_comm])⟩
+    (tag_error p hp hv (incrementTag h k p) r).trans_lt (by rwa [mul_comm])⟩
 
 theorem exercise_3_1_5 (a b : ℝ) (m : ℕ) :
     TaggedLimit (fun x => x^m) a b ((b^(m+1)-a^(m+1))/(m+1:ℝ)) := by

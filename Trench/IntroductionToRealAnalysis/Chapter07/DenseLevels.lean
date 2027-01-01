@@ -3,9 +3,9 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Layers
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Real
+open Boxes Set MeasureTheory Real
 open Chapter02.RealFunctions (rationals)
-open Lebl.BasicAnalysis1.Chapter05 (Has area RI)
+open Chapter03.Darboux (Has area RI)
 open scoped Classical Matrix
 
 variable {ι : Type} [Fintype ι] {a b : X ι} {f : X ι → ℝ} {m M : ℝ}
@@ -21,7 +21,7 @@ lemma denseExtremes (h : ∀ x ∈ Icc a b, f x ∈ Icc m M)
       sSup (f '' B) * volume.real B = M * volume.real B := by
     intro B
     have sub : B ⊆ Icc a b := fun _ z => z.1
-    obtain ⟨u,v,e,w⟩ := p092_l45 a b P d
+    obtain ⟨u,v,e,w⟩ := blockBox a b P d
     change B = Icc u v at e
     by_cases l : volume.real B = 0
     · simp [l]
@@ -38,10 +38,10 @@ lemma denseExtremes (h : ∀ x ∈ Icc a b, f x ∈ Icc m M)
     have z : IsGreatest (f '' B) M := ⟨j,by rintro _ ⟨x,hx,rfl⟩; exact (h _ (sub hx)).2⟩
     exact ⟨congrArg (· * volume.real B) y.csInf_eq,congrArg (· * volume.real B) z.csSup_eq⟩
   have l : L (Icc a b) f = fun _ => m * volume.real (Icc a b) := by
-    funext P; rw [← (p092_l50 isCompact_Icc P).2,Finset.mul_sum]
+    funext P; rw [← (blocksCover isCompact_Icc P).2,Finset.mul_sum]
     exact Finset.sum_congr rfl fun d _ => (t P d).1
   have u : U (Icc a b) f = fun _ => M * volume.real (Icc a b) := by
-    funext P; rw [← (p092_l50 isCompact_Icc P).2,Finset.mul_sum]
+    funext P; rw [← (blocksCover isCompact_Icc P).2,Finset.mul_sum]
     exact Finset.sum_congr rfl fun d _ => (t P d).2
   change sSup (range (L (Icc a b) f)) = _ ∧ sInf (range (U (Icc a b) f)) = _
   simp [l,u]
@@ -69,7 +69,7 @@ theorem exercise_7_1_6 {a b c d : ℝ} (p : a ≤ b) (q : c ≤ d) :
       ![y,t],by simp [Pi.le_def,Fin.forall_fin_two,r.1,r.2,g.1,g.2],
         by norm_num [fourLevels,n,b]⟩)
   have l : (![a,c] : Plane) ≤ ![b,d] := by simp [Pi.le_def,Fin.forall_fin_two,p,q]
-  simpa [planeBox,(volumes l).1,BoxVolume,p091_l17,Fin.prod_univ_two,mul_assoc] using k.symm
+  simpa [planeBox,(volumes l).1,BoxVolume,Fin.prod_univ_two,mul_assoc] using k.symm
 
 def rationalTrace := {x : Line | x ∈ cube (Fin 1) ∧ x 0 ∈ rationals}
 
@@ -101,7 +101,7 @@ theorem exercise_7_3_1 :
     ext x; simp only [t,mem_union,mem_diff]; grind
   have V : volume.real R = 1 := by simp [measureReal_def,R,cubeVolume]
   have b (z : Set Line) : ∀ x ∈ R, Chi z x ∈ Icc 0 1 := by
-    intro x _; by_cases h : x ∈ z <;> simp [Chi,p123_l08,h]
+    intro x _; by_cases h : x ∈ z <;> simp [Chi,h]
   have p (a b : Line) (h : Icc a b ⊆ R) (w : ∀ i, a i < b i) :
       (∃ x ∈ Icc a b, x ∈ s ∧ x ∉ t) ∧ (∃ y ∈ Icc a b, y ∉ s ∧ y ∈ t) := by
     obtain ⟨⟨x,l,e⟩,y,r,n⟩ := bothKinds (w 0)
@@ -117,7 +117,7 @@ theorem exercise_7_3_1 :
     intro a b h w; obtain ⟨⟨x,l,_,e⟩,y,r,_,n⟩ := p a b h w
     exact ⟨⟨_,l,indicator_of_notMem e _⟩,_,r,indicator_of_mem n _⟩)
   have C := denseExtremes (a := (0:Line)) (b := 1) (m := 1) (M := 1) (f := Chi R)
-    (fun x hx => by simp [Chi,p123_l08,show x ∈ R from hx]) (by
+    (fun x hx => by simp [Chi,show x ∈ R from hx]) (by
       intro a b h w
       have l : a ∈ Icc a b := left_mem_Icc.mpr (fun i => (w i).le)
       exact ⟨⟨_,l,indicator_of_mem (h l) _⟩,_,l,indicator_of_mem (h l) _⟩)
@@ -167,7 +167,7 @@ theorem exercise_7_2_8_c :
     refine rows (fun y => y+z) (fun y _ => ?_) ?_
     · obtain ⟨p,h⟩ := switchAcross y
       obtain ⟨q,k⟩ := switchAcross z
-      simpa only [h,k] using Lebl.BasicAnalysis1.Chapter05.exercise_5_2_2 p q
+      simpa only [h,k] using Chapter03.Darboux.RI.add p q
     convert affine zero_le_one 1 z using 1 <;> simp <;> ring
   convert affine zero_le_one 1 (1/2) using 1 <;> norm_num
 

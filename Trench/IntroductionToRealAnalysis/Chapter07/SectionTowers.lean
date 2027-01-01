@@ -3,8 +3,8 @@ import Mathlib.Data.Fintype.Perm
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set
-open Lebl.BasicAnalysis1.Chapter05 (area RI)
+open Boxes MeasureTheory Set
+open Chapter03.Darboux (area RI)
 open scoped Classical
 
 theorem p476_l30 {ι κ : Type} [Fintype ι] [Fintype κ] {s : Set (X ι)} {t : Set (X κ)}
@@ -14,7 +14,7 @@ theorem p476_l30 {ι κ : Type} [Fintype ι] [Fintype κ] {s : Set (X ι)} {t : 
     (∀ x ∈ s, Riemann t (f x)) ∧ (∀ y ∈ t, Riemann s (fun x => f x y)) := by
   have z : IsCompact (crossBox s t) :=
     (Homeomorph.sumPiEquivProdPi ι κ (fun _ => ℝ)).isCompact_preimage.mpr (c.prod d)
-  refine ⟨theorem_10_1_15 z h,fun x hx => theorem_10_1_15 d ?_,fun y hy => theorem_10_1_15 c ?_⟩
+  refine ⟨continuousBox z h,fun x hx => continuousBox d ?_,fun y hy => continuousBox c ?_⟩
   · exact h.comp (f := fun y => Sum.elim x y) (by
       apply Continuous.continuousOn; rw [continuous_pi_iff]; rintro (i|j)
       · exact continuous_const
@@ -80,9 +80,9 @@ theorem p482_l05 {a b : ℝ} {l u : ℝ → ℝ} {F : ℝ → ℝ → ℝ} (p : 
     exact lineValue ⟨q _ (segmentMem.mp hx),rfl⟩
   obtain ⟨k,t⟩ := theorem_7_2_6 r (show ∀ z ∈ S, base z ∈ segmentBox a b from fun _ hz => hz.1)
     (fun x hx => (v x hx).1)
-  obtain ⟨i,e⟩ := p096_l60 k (g := fun x => g (x 0)) (fun x hx => (v x hx).2.symm)
-  obtain ⟨_,_,h,w⟩ := p091_l07 p g
-  exact ⟨q,h.mp i,w.symm.trans (e.trans t)⟩
+  obtain ⟨i,e⟩ := congrBox k (g := fun x => g (x 0)) (fun x hx => (v x hx).2.symm)
+  obtain ⟨h,w⟩ := intervalBox p g
+  exact ⟨q,h.mp i,(w (h.mp i)).symm.trans (e.trans t)⟩
 
 def stages : ℕ → Type
   | 0 => Fin 1
@@ -116,8 +116,8 @@ theorem p486_l03_corrected {n} {S : Set (X (stages n))} {f : X (stages n) → �
     (h : SectionData n S f) : OnRegion S f ∧ SectionResult n S f (RegionInt S f) := by
   induction h with
   | @last a b f r =>
-    obtain ⟨i,e⟩ := p125_l10 r Subset.rfl
-    obtain ⟨j,q⟩ := p096_l60 i (g := f) (fun x hx => (indicator_of_mem hx _).symm)
+    obtain ⟨i,e⟩ := regionBox r Subset.rfl
+    obtain ⟨j,q⟩ := congrBox i (g := f) (fun x hx => (indicator_of_mem hx _).symm)
     refine ⟨r,?_⟩
     exact (congrArg (SectionResult 0 (Icc a b) f) (e.trans q.symm)).mpr (.last j)
   | @step n S f a b r k q ih =>

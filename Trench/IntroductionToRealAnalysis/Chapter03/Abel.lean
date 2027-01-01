@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Weights
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {s : Set ℝ} {a x y M L : ℝ} {r : Filter ℝ} [r.NeBot] {f g d : ℝ → ℝ}
@@ -22,10 +22,10 @@ private theorem parts_bound (E : RightEnd a s r) (F : ContinuousOn f s)
     rw [show (fun t => f t*g t) = (fun t => g t*f t) from funext fun _ => mul_comm _ _]
     rcases S with S|S
     · exact theorem_3_3_16 G I (fun _ hz => S _ (H hz)) A
-    obtain ⟨c,hc,w⟩ := theorem_3_3_16 (fun t ht => (G t ht).neg) (exercise_5_2_1 I).1
+    obtain ⟨c,hc,w⟩ := theorem_3_3_16 (fun t ht => (G t ht).neg) (RI.neg I).1
       (fun _ hz => neg_nonneg.mpr (S _ (H hz))) A
-    have U := lemma_5_2_7 e (f := g) (fun z hz => (G z hz).continuousWithinAt)
-    have V := (exercise_5_2_1 (U.mul (lemma_5_2_7 e A))).2
+    have U := continuousRI e (f := g) (fun z hz => (G z hz).continuousWithinAt)
+    have V := (RI.neg (U.mul (continuousRI e A))).2
     simp only [Pi.neg_apply,neg_mul] at w
     refine ⟨c,hc,?_⟩; linarith
   obtain ⟨c,hc,w⟩ := K
@@ -75,7 +75,7 @@ theorem exercise_3_4_23 (E : RightEnd a s r) (F : ContinuousOn f s) (C : Conv f 
     Tendsto (fun x => area (fun z => f z*g z) a x/g x) r (𝓝 0) := by
   let U := fun z => f z*g z
   have I : LocalOn U s := local_cont E.segment (F.mul (fun _ hz => (D _ hz).continuousWithinAt))
-  apply p202_l118
+  apply limitOfLe
   intro ε e
   obtain ⟨c,hc,_,w⟩ := (exercise_3_4_7 E (local_cont E.segment F)).mp C (ε/4) (by positivity)
   have t := T.inv_tendsto_atTop.const_mul (area U a c)
@@ -107,7 +107,7 @@ theorem exercise_3_4_24 (E : RightEnd a s r) (F : ContinuousOn f s) (C : Conv f 
     intro x hx y hy e
     apply sub_nonpos.mp
     rw [deriv_order E D J hx hy e]
-    have z := example_5_1_11 e 0
+    have z := constantArea e 0
     simpa [z.2] using (J _ hx _ hy e).mono z.1 (fun _ hz => S _ (E.segment.out hx hy hz))
   have I : LocalOn U s := local_cont E.segment (F.mul (fun _ hz => (D _ hz).continuousWithinAt))
   have H (ε : ℝ) (p : 0 < ε) : ∃ c ∈ s, a < c ∧ ∀ x ∈ s, c ≤ x → ∀ y ∈ s, x ≤ y →
@@ -132,9 +132,9 @@ theorem exercise_3_4_24 (E : RightEnd a s r) (F : ContinuousOn f s) (C : Conv f 
     refine ⟨c,hc,l,fun x hx X y hy Y => ?_⟩
     rcases le_total x y with l|l
     · exact R x hx X y hy l
-    rw [(p188_l49 U x y).1,abs_neg]; exact R y hy Y x hx l
+    rw [(reversal U x y).1,abs_neg]; exact R y hy Y x hx l
   obtain ⟨L,t⟩ := W
-  refine ⟨L,t,p202_l118 (fun ε p => ?_)⟩
+  refine ⟨L,t,limitOfLe (fun ε p => ?_)⟩
   obtain ⟨c,hc,_,w⟩ := H ε p
   filter_upwards [E.mem,E.late _ hc] with x hx X
   rw [sub_zero,abs_div,abs_of_pos (P _ hx),div_le_iff₀ (P _ hx),mul_comm ε]

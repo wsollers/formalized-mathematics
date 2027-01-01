@@ -1,23 +1,22 @@
 import Trench.IntroductionToRealAnalysis.Chapter07.Regions
-import Lebl.BasicAnalysis2.Chapter10.Change
-import Lebl.BasicAnalysis2.Chapter10.Exceptional
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxProducts
 import Mathlib.Topology.Compactness.Lindelof
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
 open MeasureTheory hiding Content
-open Set Bornology Lebl.BasicAnalysis2.Chapter10
+open Set Bornology Boxes
 open scoped Classical ENNReal Topology
 variable {ι : Type} [Fintype ι] {s t u : Set (X ι)} {g : X ι → X ι} {f : X ι → ℝ}
 
 abbrev p495_l14 := @Chi
-abbrev p495_l23 := @p123_l18
+abbrev p495_l23 := @jordanBox
 abbrev p495_l24 := @Jordan
-abbrev corollary_7_3_2 := @proposition_10_5_5
+abbrev corollary_7_3_2 := @continuousRegion
 
 theorem theorem_7_3_1 [Nonempty ι] (h : IsBounded s) :
     Jordan s ↔ Small (frontier s) := by
-  rw [small_iff,isClosed_frontier.closure_eq,proposition_10_5_1 h]
+  rw [small_iff,isClosed_frontier.closure_eq,jordanIff h]
   exact ⟨fun z => ⟨h.closure.subset frontier_subset_closure,z⟩,And.right⟩
 
 theorem exercise_7_3_2 [Nonempty ι] :
@@ -34,11 +33,11 @@ theorem exercise_7_3_2 [Nonempty ι] :
   exact ⟨h,e.resolve_right (measure_ne_top_of_subset subset_closure h.isCompact_closure.measure_lt_top.ne)⟩
 
 theorem exercise_7_3_3 (a : Jordan s) (b : Jordan t) : Jordan (s ∪ t) ∧ Jordan (s ∩ t) :=
-  ⟨joinJordan a b,(proposition_10_5_2 a b).2.2.2.1⟩
+  ⟨joinJordan a b,(jordanAlgebra a b).2.2.2.1⟩
 
 theorem exercise_7_3_4_a (a : Jordan s) :
     Jordan (closure s) ∧ Content (closure s) = Content s := by
-  have h := (proposition_10_5_2 a a).1
+  have h := (jordanAlgebra a a).1
   exact ⟨h,by rw [contentVolume h,contentVolume a,measureReal_def,measureReal_def,
     measure_congr (closure_ae_eq_of_null_frontier (nullBoundary a))]⟩
 
@@ -86,14 +85,14 @@ theorem theorem_7_3_5 (c : IsCompact s) (j : Jordan s) (h : chart g s) :
     IsCompact (g '' s) ∧ Jordan (g '' s) := by
   obtain ⟨u,o,k,d,_,z⟩ := h
   exact ⟨c.image_of_continuousOn (d.continuousOn.mono k),
-    (proposition_10_5_9 o k c j d (fun x hx => z x (k hx))).2⟩
+    (imageJordan o k c j d (fun x hx => z x (k hx))).2⟩
 
 theorem theorem_7_3_7 (c : IsCompact s) (j : Jordan s) (A : X ι →ₗ[ℝ] X ι)
     (e : A.det ≠ 0) :
     Jordan (A '' s) ∧ Content (A '' s) = |A.det| * Content s := by
   let B := A.toContinuousLinearMap
-  have h : Jordan (A '' s) := (proposition_10_5_9 (g := B) isOpen_univ (subset_univ s)
-    c j B.contDiff.contDiffOn (fun x _ => by rw [Jac,p134_l65,B.fderiv]; exact e)).2
+  have h : Jordan (A '' s) := (imageJordan (g := B) isOpen_univ (subset_univ s)
+    c j B.contDiff.contDiffOn (fun x _ => by rw [Jac,B.fderiv]; exact e)).2
   exact ⟨h,by rw [contentVolume h,contentVolume j,measureReal_def,measureReal_def,
     Measure.addHaar_image_linearMap,ENNReal.toReal_mul,ENNReal.toReal_ofReal (abs_nonneg _)]⟩
 

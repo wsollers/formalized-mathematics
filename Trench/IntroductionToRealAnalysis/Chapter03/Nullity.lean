@@ -2,10 +2,11 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Algebra
 import Mathlib.Topology.Instances.CantorSet
 import Mathlib.Analysis.Oscillation
 import Mathlib.Topology.UnitInterval
+import Mathlib.Analysis.Real.Cardinality
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter MeasureTheory
+open Chapter03.Darboux Set Filter MeasureTheory
 open scoped Topology ENNReal NNReal
 variable {a b x y ρ δ v : ℝ} {f g : ℝ → ℝ} {s t : Set ℝ}
 
@@ -68,8 +69,8 @@ theorem exceptional_cost (p : Part a b) (h : Bd f a b) {E : Set ℝ} (r : 0 < ρ
     have u := j (h.sub p.le le_rfl)
     rw [show (p.join q).U f-(p.join q).L f = (p.U f-p.L f)+(q.U f-q.L f) by
       change p.U f+q.U f-(p.L f+q.L f) = _; ring,add_div,
-      ENNReal.ofReal_add (div_nonneg (sub_nonneg.mpr ((p184_l81 p p (h.sub le_rfl q.le)))) r.le)
-        (div_nonneg (sub_nonneg.mpr ((p184_l81 q q (h.sub p.le le_rfl)))) r.le)]
+      ENNReal.ofReal_add (div_nonneg (sub_nonneg.mpr ((crossOrder p p (h.sub le_rfl q.le)))) r.le)
+        (div_nonneg (sub_nonneg.mpr ((crossOrder q q (h.sub p.le le_rfl)))) r.le)]
     refine (measure_mono ?_).trans ((measure_union_le _ _).trans (add_le_add l u))
     rw [← inter_union_distrib_left,Icc_union_Icc_eq_Icc p.le q.le]
 
@@ -127,10 +128,10 @@ theorem smallGap (e : a < b) (h : Bd f a b)
             unfold m
             rw [inter_eq_right.mpr (Ioc_subset_Icc_self.trans (c'.trans k)),Real.volume_real_Ioc_of_le le]
           rw [this]
-          have w := Lebl.BasicAnalysis1.Chapter05.oscillation le (h.sub (t n).2.1 (t (n+1)).2.2) (d := W) fun x hx y hy => by
+          have w := Darboux.gapBound le (h.sub (t n).2.1 (t (n+1)).2.2) (d := W) fun x hx y hy => by
             have := B x (sb hx); have := B y (sb hy); unfold W; linarith
           nlinarith
-        have w := Lebl.BasicAnalysis1.Chapter05.oscillation le (h.sub (t n).2.1 (t (n+1)).2.2) (d := η) fun x hx y hy =>
+        have w := Darboux.gapBound le (h.sub (t n).2.1 (t (n+1)).2.2) (d := η) fun x hx y hy =>
           k x ⟨c' hx,sb hx⟩ y ⟨c' hy,sb hy⟩
         nlinarith [mul_nonneg hW mn]
       change p.U f+hi f (t n) (t (n+1))*((t (n+1):ℝ)-t n)-(p.L f+lo f (t n) (t (n+1))*((t (n+1):ℝ)-t n)) ≤ _
@@ -154,7 +155,7 @@ theorem exercise_3_5_1 (e : a ≤ b) (h : Bd f a b) :
     IsLUB {r | ∃ x ∈ Icc a b, ∃ y ∈ Icc a b, r = |f x-f y|} (hi f a b-lo f a b) ∧
     OscillationOn f (Icc a b) = ENNReal.ofReal (hi f a b-lo f a b) := by
   obtain ⟨M,_,H⟩ := absoluteBound h
-  refine ⟨⟨?_,fun t ht => Lebl.BasicAnalysis1.Chapter05.oscillation e h (fun x hx y hy => (le_abs_self _).trans
+  refine ⟨⟨?_,fun t ht => Darboux.gapBound e h (fun x hx y hy => (le_abs_self _).trans
     (ht ⟨x,hx,y,hy,rfl⟩))⟩,Real.ediam_eq
     (isBounded_iff_forall_norm_le.mpr ⟨M,by rintro _ ⟨t,ht,rfl⟩; exact H t ht⟩)⟩
   rintro _ ⟨x,hx,y,hy,rfl⟩
@@ -456,12 +457,12 @@ abbrev ReciprocalLevelsExhaustDiscontinuities := p186_l34 -- 186:30-46
 theorem theorem_3_5_6 (e : a < b) (h : Bd f a b) :
     RI f a b ↔ NullByPrefixes (disc f a b) := by
   rw [prefix_iff]
-  refine ⟨fun i => ?_,fun z => (proposition_5_1_13 h).mpr fun _ => smallGap e h z⟩
+  refine ⟨fun i => ?_,fun z => (smallGapIff h).mpr fun _ => smallGap e h z⟩
   rw [p186_l34]
   refine measure_iUnion_null fun n => ?_
   have r : (0:ℝ) < 1/(n+1:ℝ) := by positivity
   refine nonpos_iff_eq_zero.mp (ENNReal.le_of_forall_pos_le_add fun ε t _ => ?_)
-  obtain ⟨p,hp⟩ := (proposition_5_1_13 h).mp i (ε*(1/(n+1:ℝ))) (mul_pos t r)
+  obtain ⟨p,hp⟩ := (smallGapIff h).mp i (ε*(1/(n+1:ℝ))) (mul_pos t r)
   refine (measure_mono (subset_inter subset_rfl inter_subset_left)).trans
     ((exceptional_cost p h r fun _ hx _ _ => p184_l26_corrected hx).trans ?_)
   rw [zero_add,← ENNReal.ofReal_coe_nnreal]
@@ -507,7 +508,7 @@ theorem p185_l30 (e : a < b) (h : Bd f a b)
     {K : ℝ} (p : 0 ≤ K) (q : 0 < δ) (t : 0 < ρ) :
     ∃ P : Part a b, P.U f-P.L f < 2*K*δ+ρ*(b-a) := by
   have w := (lemma_3_5_4 e h).2.mpr C
-  exact (proposition_5_1_13 h).mp w _
+  exact (smallGapIff h).mp w _
     (add_pos_of_nonneg_of_pos (by positivity) (mul_pos t (sub_pos.mpr e)))
 abbrev SmallCoversYieldQuantitativeDarbouxGaps := @p185_l30 -- 185:19-44
 
@@ -559,14 +560,14 @@ theorem exercise_3_5_6 (e : a < b) (h : RI f a b) (c : ContinuousOn g (Icc (lo f
   have B := sub_pos.mpr e
   apply Metric.tendsto_nhds.mpr
   intro ε t
-  obtain ⟨δ,m,W⟩ := exercise_3_2_4 e.le (remark_5_1_15 H) (mul_pos t B)
+  obtain ⟨δ,m,W⟩ := exercise_3_2_4 e.le (RI.tagged H) (mul_pos t B)
   filter_upwards [eventually_gt_atTop (0:ℕ),
     (tendsto_const_div_atTop_nhds_zero_nat (b-a)).eventually (gt_mem_nhds m)] with n hn l
   have N : (0:ℝ) < n := by exact_mod_cast hn
   let d := (b-a)/n
   obtain ⟨p,i,j⟩ := grid e n hn
   have R := W p (p.imp i fun _ _ _ _ _ r => r.trans_lt l)
-  rw [(p182_l03 p).2,j] at R
+  rw [(gapSum p).2,j] at R
   rw [Real.dist_eq,sub_zero,abs_of_nonneg (by positivity),← mul_lt_mul_iff_left₀ B,
     div_mul_eq_mul_div,mul_div_assoc,Finset.sum_mul]
   refine lt_of_le_of_lt (Finset.sum_le_sum ?_) R
@@ -601,7 +602,7 @@ theorem exercise_3_5_7 (h : RI f a b) (k : NullByPrefixes s)
       obtain ⟨r,hr,l⟩ := not_subset.mp N
       exact ⟨r,Ioo_subset_Icc_self hr,by rw [w r (Ioo_subset_Icc_self hr) l,zero_mul]⟩
     | join p q l r =>
-      obtain ⟨i,j⟩ := (proposition_5_2_2 p.le q.le).1.mp h
+      obtain ⟨i,j⟩ := (splitIff p.le q.le).1.mp h
       exact ⟨0,0,l i (fun x hx => w x (Icc_subset_Icc le_rfl q.le hx)),
         r j (fun x hx => w x (Icc_subset_Icc p.le le_rfl hx)),by ring⟩
   exact p.sandwich h.2.1 t

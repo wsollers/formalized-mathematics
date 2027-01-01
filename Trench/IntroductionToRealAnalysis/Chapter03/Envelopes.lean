@@ -1,9 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter03.Samples
-import Lebl.BasicAnalysis1.Chapter05.Steps
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set
+open Darboux Set
+open Chapter02.RealFunctions (dirichlet)
 open scoped Classical
 variable {a b x y m M : ℝ} {f g : ℝ → ℝ}
 
@@ -14,7 +15,7 @@ theorem example_3_1_5 (e : a ≤ b) :
     (by intro t _; unfold dirichlet; split <;> norm_num) fun x y _ h _ => by
       obtain ⟨t,i,l,r⟩ := exists_irrational_btwn h
       obtain ⟨q,u,v⟩ := exists_rat_btwn h
-      exact ⟨⟨_,⟨l.le,r.le⟩,if_pos i⟩,⟨_,⟨u.le,v.le⟩,if_neg (fun k => k ⟨q,rfl⟩)⟩⟩
+      exact ⟨⟨_,⟨l.le,r.le⟩,if_neg i⟩,⟨_,⟨u.le,v.le⟩,if_pos ⟨q,rfl⟩⟩⟩
   simpa using And.intro w (allSums e w)
 abbrev RationalIndicatorAllPartitions := @example_3_1_5 -- 131:3-34
 
@@ -50,24 +51,24 @@ theorem example_3_1_6 :
     let ε := upper popcorn 1 2/2
     let s := {x ∈ Icc (1:ℝ) 2 | ε ≤ popcorn x}
     let g := s.indicator popcorn
-    have i := proposition_5_2_10 (example_5_1_11 e 0).1 (p131_l54 (half_pos t)) (g := g)
+    have i := finiteChange (constantArea e 0).1 (p131_l54 (half_pos t)) (g := g)
       (fun x hx => (indicator_of_notMem hx.2 _).symm)
-    have c := example_5_1_11 e ε
-    have k := exercise_5_2_2 i.1 c.1
-    have r := (proposition_5_2_6 e H k.1.2.1 (by
+    have c := constantArea e ε
+    have k := RI.add i.1 c.1
+    have r := (orderBoth e H k.1.2.1 (by
       intro x hx
       by_cases j : x ∈ s
       · simpa [g,j] using (half_pos t).le
       · have z : popcorn x < ε := lt_of_not_ge (fun w => j ⟨hx,w⟩)
         simpa [g,j] using z.le)).2.1
-    rw [← (p185_l36 k.1).2,k.2,i.2,c.2,(example_5_1_11 e 0).2] at r
+    rw [← (bothValues k.1).2,k.2,i.2,c.2,(constantArea e 0).2] at r
     unfold ε at r; linarith
-  obtain ⟨l,k,_⟩ := proposition_5_1_8 B e
+  obtain ⟨l,k,_⟩ := boundsOrder B e
   refine ⟨by linarith,by linarith,fun p => ⟨by
-    linarith [(H.inside p).1,(proposition_5_1_2 B p).1],?_⟩⟩
+    linarith [(H.inside p).1,(sumBounds B p).1],?_⟩⟩
   by_contra! z
-  have w := exercise_5_1_15 H p (by linarith [(proposition_5_1_2 B p).1,
-    (proposition_5_1_2 B p).2.1])
+  have w := equalSumsConstant H p (by linarith [(sumBounds B p).1,
+    (sumBounds B p).2.1])
   obtain ⟨x,hx,i,j⟩ := exists_irrational_btwn (show (1:ℝ) < 2 by norm_num)
   have r := w x ⟨i.le,j.le⟩
   have one : popcorn 1 = 1 := by simpa using popcorn_rat 1
@@ -182,9 +183,9 @@ theorem p133_l10 (p : Part a b) : p.U id = (b^2-a^2+widthsSquared p)/2 ∧
 abbrev EndpointSumsAndSquaredWidths := @p133_l10 -- 133:10-82
 
 theorem example_3_1_7 : lower id 1 2 = 3/2 ∧ upper id 1 2 = 3/2 := by
-  obtain ⟨h,v⟩ := (exercise_5_1_13 (by norm_num : (1:ℝ) ≤ 2) _).mpr
+  obtain ⟨h,v⟩ := (taggedIff (by norm_num : (1:ℝ) ≤ 2) _).mpr
     (example_3_1_2 (by norm_num))
-  rw [← (p185_l36 h).1,← (p185_l36 h).2,v]; norm_num
+  rw [← (bothValues h).1,← (bothValues h).2,v]; norm_num
 abbrev IdentityDarbouxArea := example_3_1_7 -- 133:7-134:9
 
 private theorem attain (p : Part a b)
@@ -321,12 +322,12 @@ private theorem mixed_cells (p : Part (0:ℝ) 1) :
 
 theorem exercise_3_1_9_a :
     lower (mixed (fun x => -x) id) 0 1 = -1/2 ∧ upper (mixed (fun x => -x) id) 0 1 = 1/2 := by
-  have h : Has id 0 1 (1/2) := exercise_5_1_2
-  have k := exercise_5_2_1 h.1
+  have h : Has id 0 1 (1/2) := identityArea
+  have k := RI.neg h.1
   unfold lower upper
   rw [funext (fun p => (mixed_cells p).1.1),funext (fun p => (mixed_cells p).1.2)]
-  exact ⟨(p185_l36 k.1).1.symm.trans (k.2.trans (by rw [h.2]; ring)),
-    (p185_l36 h.1).2.symm.trans h.2⟩
+  exact ⟨(bothValues k.1).1.symm.trans (k.2.trans (by rw [h.2]; ring)),
+    (bothValues h.1).2.symm.trans h.2⟩
 abbrev OppositeDenseBranches := exercise_3_1_9_a -- 136:3-12
 
 theorem answer_3_1_9_a_counterexample :
@@ -337,11 +338,11 @@ abbrev ReversedPairCannotBeLowerThenUpper := answer_3_1_9_a_counterexample -- 56
 
 theorem exercise_3_1_9_b :
     lower (mixed id (fun _ => 1)) 0 1 = 1/2 ∧ upper (mixed id (fun _ => 1)) 0 1 = 1 := by
-  have h : Has id 0 1 (1/2) := exercise_5_1_2
-  have k := example_5_1_11 zero_le_one 1
+  have h : Has id 0 1 (1/2) := identityArea
+  have k := constantArea zero_le_one 1
   unfold lower upper
   rw [funext (fun p => (mixed_cells p).2.1),funext (fun p => (mixed_cells p).2.2)]
-  exact ⟨(p185_l36 h.1).1.symm.trans h.2,(p185_l36 k.1).2.symm.trans (by rw [k.2]; norm_num)⟩
+  exact ⟨(bothValues h.1).1.symm.trans h.2,(bothValues k.1).2.symm.trans (by rw [k.2]; norm_num)⟩
 abbrev UnitAndIdentityDenseBranches := exercise_3_1_9_b -- 136:13-17
 
 end Trench.IntroductionToRealAnalysis.Chapter03

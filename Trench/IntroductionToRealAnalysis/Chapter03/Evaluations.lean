@@ -4,13 +4,13 @@ import Trench.IntroductionToRealAnalysis.Chapter02.Logarithms
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 variable {f F : ℝ → ℝ} {a b p L : ℝ}
 
 theorem tail_by_primitive (h : ContinuousOn f (Ici a)) (d : ∀ x ≥ a, HasDerivAt F (f x) x)
     (t : Tendsto F atTop (𝓝 L)) : HasTail f a (L-F a) := by
-  refine ⟨fun _ e => lemma_5_2_7 e (h.mono Icc_subset_Ici_self),(t.sub_const _).congr' ?_⟩
+  refine ⟨fun _ e => continuousRI e (h.mono Icc_subset_Ici_self),(t.sub_const _).congr' ?_⟩
   filter_upwards [eventually_ge_atTop a] with x hx
   exact (primitive hx (h.mono Icc_subset_Ici_self) (fun _ hz => d _ hz.1)).symm
 
@@ -19,7 +19,7 @@ theorem left_by_primitive (e : a < b) (h : ContinuousOn f (Ioc a b))
     AtLeft f a b (F b-L) := by
   have S (x : ℝ) (hx : x ∈ Ioc a b) : Icc x b ⊆ Ioc a b :=
     fun _ hz => ⟨hx.1.trans_le hz.1,hz.2⟩
-  refine ⟨e,fun _ hx => lemma_5_2_7 hx.2 (h.mono (S _ hx)),(t.const_sub _).congr' ?_⟩
+  refine ⟨e,fun _ hx => continuousRI hx.2 (h.mono (S _ hx)),(t.const_sub _).congr' ?_⟩
   filter_upwards [Ioc_mem_nhdsGT e] with x hx
   exact (primitive hx.2 (h.mono (S _ hx)) (fun _ hz => d _ (S x hx hz))).symm
 
@@ -108,10 +108,10 @@ theorem p165_l66_counterexample :
     HasTail z 0 0 ∧ ¬ Conv (fun x => 1 * id x + 0 * z x) 0 atTop := by
   intro z
   have A : HasTail z 0 0 := by
-    refine ⟨fun x hx => (example_5_1_11 hx 0).1,?_⟩
+    refine ⟨fun x hx => (constantArea hx 0).1,?_⟩
     apply (tendsto_const_nhds (x := (0:ℝ))).congr'
     filter_upwards [eventually_ge_atTop (0:ℝ)] with x hx
-    simpa [z] using (example_5_1_11 hx 0).2.symm
+    simpa [z] using (constantArea hx 0).2.symm
   refine ⟨A,?_⟩
   simp only [one_mul,zero_mul,add_zero]
   rintro ⟨L,t⟩
@@ -135,9 +135,9 @@ theorem exercise_3_4_4_c (p : ℝ) :
   apply tendsto_atTop.mpr
   intro M
   filter_upwards [eventually_ge_atTop (0:ℝ),eventually_ge_atTop M] with x hx k
-  have t := example_5_1_11 hx 1
+  have t := constantArea hx 1
   apply le_trans (b := area (fun _ => 1) 0 x) (by simpa [t.2] using k)
-  exact t.1.mono (lemma_5_2_7 hx (by fun_prop)) (fun y hy =>
+  exact t.1.mono (continuousRI hx (by fun_prop)) (fun y hy =>
     one_le_exp_iff.mpr (mul_nonneg (neg_nonneg.mpr h) hy.1))
 abbrev ExponentialTailCases := exercise_3_4_4_c -- 176:32-35
 
@@ -153,13 +153,13 @@ theorem exercise_3_4_5_a (n : ℕ) :
         (f := fun t => (n+1:ℝ)*t^n) (g := fun t => exp (-t))
         (fun t _ => by simpa using! ((hasDerivAt_id' t).pow (n+1)).hasDerivWithinAt (s := Icc 0 x))
         (fun t _ => by simpa using! ((hasDerivAt_id' t).neg.exp.neg.hasDerivWithinAt (s := Icc 0 x)))
-        (lemma_5_2_7 hx (by fun_prop)) (lemma_5_2_7 hx (by fun_prop))
+        (continuousRI hx (by fun_prop)) (continuousRI hx (by fun_prop))
       have S := (ih.1 x hx).scale (-(n+1:ℝ))
       rw [show (fun t : ℝ => t^(n+1)*exp (-t)) = (fun t => exp (-t)*t^(n+1)) from
         funext fun _ => mul_comm _ _,show (fun t : ℝ => -exp (-t)*((n+1:ℝ)*t^n)) =
           (fun t => -(n+1:ℝ)*(exp (-t)*t^n)) from funext fun _ => by ring,S.2] at w
       rw [w,zero_pow (Nat.succ_ne_zero n)]; ring
-    refine ⟨fun _ e => lemma_5_2_7 e (by fun_prop),?_⟩
+    refine ⟨fun _ e => continuousRI e (by fun_prop),?_⟩
     have t := (tendsto_pow_mul_exp_neg_atTop_nhds_zero (n+1)).neg.add (ih.2.const_mul (n+1:ℝ))
     rw [Nat.factorial_succ,Nat.cast_mul,Nat.cast_succ]
     simp only [neg_zero,zero_add] at t
@@ -205,7 +205,7 @@ theorem exercise_3_4_5_d : AtRight (fun x => x/√(1-x^2)) 0 1 1 := by
   have t : Tendsto (fun x : ℝ => 1-√(1-x^2)) (𝓝[<] 1) (𝓝 1) := by
     have u : Tendsto (fun x : ℝ => x) (𝓝[<] 1) (𝓝 1) := nhdsWithin_le_nhds
     simpa using (((u.pow 2).const_sub 1).sqrt.const_sub 1)
-  refine ⟨zero_lt_one,fun x hx => lemma_5_2_7 hx.1 (C.mono (E.segment.out E.start hx)),t.congr' ?_⟩
+  refine ⟨zero_lt_one,fun x hx => continuousRI hx.1 (C.mono (E.segment.out E.start hx)),t.congr' ?_⟩
   filter_upwards [E.mem] with x hx
   rw [primitive hx.1 (C.mono (E.segment.out E.start hx)) (F := fun t => -√(1-t^2))]
   · simp; ring

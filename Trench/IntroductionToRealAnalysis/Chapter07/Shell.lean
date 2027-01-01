@@ -3,8 +3,8 @@ import Mathlib.MeasureTheory.Constructions.HaarToSphere
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Metric Real Set WithLp
-open Lebl.BasicAnalysis1.Chapter05 (continuousBridge)
+open Boxes MeasureTheory Metric Real Set WithLp
+open Chapter03.Darboux (continuousBridge)
 open scoped Classical ENNReal
 
 private abbrev Space3 := EuclideanSpace ℝ (Fin 3)
@@ -23,9 +23,9 @@ theorem exercise_7_3_19 :
   have b : Bornology.IsBounded V :=
     (e.symm.toHomeomorph.isCompact_preimage.mpr (isCompact_closedBall (0 : Space3) 3)).isBounded.subset
       (preimage_mono ball_subset_closedBall)
-  have j := exercise_10_5_2 c.isBounded
+  have j := convexJordan c.isBounded
     ((convex_closedBall (0 : Space3) 5).linear_preimage e.symm.toLinearEquiv.toLinearMap)
-  have k := exercise_10_5_2 b
+  have k := convexJordan b
     ((convex_ball (0 : Space3) 3).linear_preimage e.symm.toLinearEquiv.toLinearMap)
   have w : T = U \ V := by
     ext x; simp [U,V,T,dist3,mem_closedBall,mem_ball,and_comm]

@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Iteration
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter
+open Boxes MeasureTheory Set Filter
 open scoped Classical Topology
 variable {ι : Type} [Fintype ι] {s t : Set (X ι)} {a b : X ι} {f : X ι → ℝ}
 
@@ -14,14 +14,14 @@ theorem p447_l11 (a b : ℝ) (u v : Plane) (l h : X (Fin 3)) :
     BoxVolume (fun _ : Fin 1 => a) (fun _ => b) = b-a ∧
     BoxVolume u v = (v 0-u 0)*(v 1-u 1) ∧
     BoxVolume l h = (h 0-l 0)*(h 1-l 1)*(h 2-l 2) := by
-  simp [BoxVolume,p091_l17,Fin.prod_univ_succ,mul_assoc]
+  simp [BoxVolume,Fin.prod_univ_succ,mul_assoc]
 
 theorem p447_l09_zero (z : p447_l09 a b) : BoxVolume a b = 0 := by
   obtain ⟨i,h⟩ := z
   exact Finset.prod_eq_zero (Finset.mem_univ i) (sub_eq_zero.mpr h.symm)
 
-abbrev p447_l29 := @p092_l45
-abbrev p447_l32 := @p092_l50
+abbrev p447_l29 := @blockBox
+abbrev p447_l32 := @blocksCover
 abbrev p448_l36 := @exercise_7_1_1
 abbrev p463_l03 := @exercise_7_1_27_b
 
@@ -62,7 +62,7 @@ theorem p496_l17 (R s : Set (X ι)) (P : Grid ι) :
     have e : IsGreatest (Chi s '' B) 1 := by
       refine ⟨⟨x,hx,indicator_of_mem m _⟩,?_⟩
       rintro _ ⟨y,_,rfl⟩
-      by_cases n : y ∈ s <;> simp [Chi,p123_l08,n]
+      by_cases n : y ∈ s <;> simp [Chi,n]
     rw [if_pos (show (B ∩ s).Nonempty from ⟨x,hx,m⟩),e.csSup_eq,one_mul]
   rw [if_neg k]
   rcases B.eq_empty_or_nonempty with z|⟨x,hx⟩
@@ -91,7 +91,7 @@ theorem p496_l27 (R s : Set (X ι)) (P : Grid ι) :
   have e : IsLeast (Chi s '' B) 0 := by
     refine ⟨⟨y,hy,indicator_of_notMem v _⟩,?_⟩
     rintro _ ⟨z,_,rfl⟩
-    by_cases n : z ∈ s <;> simp [Chi,p123_l08,n]
+    by_cases n : z ∈ s <;> simp [Chi,n]
   rw [e.csInf_eq,zero_mul]
 
 theorem p496_l34 (R s : Set (X ι)) (P : Grid ι) :

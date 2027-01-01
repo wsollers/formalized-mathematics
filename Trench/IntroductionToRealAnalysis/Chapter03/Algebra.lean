@@ -1,12 +1,11 @@
 import Trench.IntroductionToRealAnalysis.Chapter03.Criteria
 import Trench.IntroductionToRealAnalysis.Chapter03.Samples
-import Lebl.BasicAnalysis1.Chapter05.Oscillation
-import Lebl.BasicAnalysis1.Chapter05.Improper
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Real
+open Chapter03.Darboux Set Real
 variable {a b c d x y M : ℝ} {f g : ℝ → ℝ}
 
 theorem exercise_3_2_5 (h : RI f a b) (k : Bd g a b) (S : Set ℝ)
@@ -22,7 +21,7 @@ theorem exercise_3_2_5 (h : RI f a b) (k : Bd g a b) (S : Set ℝ)
     intro ε t
     obtain ⟨n,l,r,A,E,F⟩ := C _ (div_pos t (add_pos i j))
     let U := fun x => ∑ u ∈ Finset.range n, (K+L)*ElementaryStep (Icc (l u) (r u)) x
-    have W := exercise_5_2_13 h.1 n (fun u => Icc (l u) (r u)) l r (fun _ => K+L)
+    have W := stepsArea h.1 n (fun u => Icc (l u) (r u)) l r (fun _ => K+L)
       (fun u hu => ⟨(A u hu).2.1,Ioo_subset_Icc_self,Subset.rfl⟩)
     have R : RI U a b := W.1
     have p : area U a b < ε := by
@@ -37,21 +36,21 @@ theorem exercise_3_2_5 (h : RI f a b) (k : Bd g a b) (S : Set ℝ)
     have q (x : ℝ) (hx : x ∈ Icc a b) : |g x-f x| ≤ U x := by
       have P (u : ℕ) (_ : u ∈ Finset.range n) :
           0 ≤ (K+L)*ElementaryStep (Icc (l u) (r u)) x := by
-        unfold ElementaryStep p198_l81; rw [indicator_apply]; split <;> positivity
+        unfold ElementaryStep; rw [indicator_apply]; split <;> positivity
       by_cases t : x ∈ S
       · obtain ⟨u,hu,m⟩ := E x t
         apply le_trans _ (Finset.single_le_sum P (Finset.mem_range.mpr hu))
-        rw [ElementaryStep,p198_l81,indicator_of_mem m,mul_one]
+        rw [ElementaryStep,indicator_of_mem m,mul_one]
         linarith [abs_sub (g x) (f x),B x hx,D x hx]
       rw [w ⟨hx,t⟩,sub_self,abs_zero]; exact Finset.sum_nonneg P
     have l' := h.sub R
-    have u' := exercise_5_2_2 h R
-    have L' := (proposition_5_2_6 h.1 l'.1.2.1 k
+    have u' := RI.add h R
+    have L' := (orderBoth h.1 l'.1.2.1 k
       (fun x hx => by linarith [(abs_le.mp (q x hx)).1])).1
-    have U' := (proposition_5_2_6 h.1 k u'.1.2.1
+    have U' := (orderBoth h.1 k u'.1.2.1
       (fun x hx => by linarith [(abs_le.mp (q x hx)).2])).2.1
-    rw [← (p185_l36 l'.1).1,l'.2] at L'
-    rw [← (p185_l36 u'.1).2,u'.2] at U'
+    rw [← (bothValues l'.1).1,l'.2] at L'
+    rw [← (bothValues u'.1).2,u'.2] at U'
     constructor <;> linarith
   have l : area f a b ≤ lower g a b := by
     by_contra! p; linarith [(z _ (sub_pos.mpr p)).1]
@@ -61,7 +60,7 @@ theorem exercise_3_2_5 (h : RI f a b) (k : Bd g a b) (S : Set ℝ)
   exact ⟨⟨h.1,k,by linarith⟩,(area_of_le h.1).trans (by linarith)⟩
 abbrev FiniteShortCoversMakeChangesInvisible := @exercise_3_2_5 -- 144:34-45
 
-abbrev theorem_3_3_1 := @exercise_5_2_2
+abbrev theorem_3_3_1 := @RI.add
 abbrev IntegrateSum := @theorem_3_3_1 -- 145:55-146:70
 abbrev theorem_3_3_2 := @RI.scale
 abbrev IntegrateScalarMultiple := @theorem_3_3_2 -- 146:72-79
@@ -73,7 +72,7 @@ theorem theorem_3_3_3 (e : a ≤ b) (n : ℕ) (w : ℕ → ℝ) (u : ℕ → ℝ
     Has (fun t => ∑ i ∈ Finset.range n, w i*u i t) a b
       (∑ i ∈ Finset.range n, w i*area (u i) a b) := by
   induction n with
-  | zero => simpa using example_5_1_11 e 0
+  | zero => simpa using constantArea e 0
   | succ n ih =>
     have i := ih fun j k => h j (Nat.lt_succ_of_lt k)
     have j := (h n (Nat.lt_succ_self _)).scale (w n)
@@ -85,17 +84,18 @@ abbrev exercise_3_3_2 := @theorem_3_3_3
 abbrev FiniteLinearityByInduction := @exercise_3_3_2 -- 159:79-80
 abbrev theorem_3_3_4 := @RI.mono
 abbrev IntegralRespectsOrder := @theorem_3_3_4 -- 147:3-33
-abbrev theorem_3_3_5 := @exercise_5_2_15
+abbrev theorem_3_3_5 := @RI.abs
 abbrev IntegralModulusInequality := @theorem_3_3_5 -- 147:34-148:16
 abbrev theorem_3_3_6 := @RI.mul
 abbrev ProductIsIntegrable := @theorem_3_3_6 -- 148:17-63
 
+open Chapter02.RealFunctions (dirichlet) in
 theorem exercise_3_3_3 : ∃ f, ¬ RI f 0 1 ∧ RI (fun x => |f x|) 0 1 := by
   let f := fun x => 2*dirichlet x-1
-  refine ⟨f,fun h => example_5_1_4.2.2.2 ?_,?_⟩
-  · have w := ((exercise_5_2_2 h (example_5_1_11 zero_le_one 1).1).1.scale (1/2)).1
-    exact (p188_l43 w fun _ _ => by unfold f; ring).1
-  exact (p188_l43 (example_5_1_11 zero_le_one 1).1 fun x _ => by
+  refine ⟨f,fun h => dirichletCase ?_,?_⟩
+  · have w := ((RI.add h (constantArea zero_le_one 1).1).1.scale (1/2)).1
+    exact (RI.congr w fun _ _ => by unfold f; ring).1
+  exact (RI.congr (constantArea zero_le_one 1).1 fun x _ => by
     unfold f dirichlet; split <;> norm_num).1
 abbrev SignOscillationHiddenByAbsoluteValue := exercise_3_3_3 -- 159:81-82
 
@@ -103,11 +103,11 @@ theorem p159_l84 (i : RI f a b) (j : RI g a b)
     (u : ∀ t ∈ Icc a b, x ≤ f t) (v : ∀ t ∈ Icc a b, y ≤ g t) :
     (∀ t ∈ Icc a b, 0 ≤ f t-x ∧ 0 ≤ g t-y) ∧
       RI (fun t => (f t-x)*(g t-y)) a b := by
-  have F := (i.sub (example_5_1_11 i.1 x).1).1
-  have G := (j.sub (example_5_1_11 j.1 y).1).1
+  have F := (i.sub (constantArea i.1 x).1).1
+  have G := (j.sub (constantArea j.1 y).1).1
   refine ⟨fun t h => ⟨sub_nonneg.mpr (u t h),sub_nonneg.mpr (v t h)⟩,?_⟩
   have P := (((theorem_3_3_1 F G).1.sq.sub F.sq).1.sub G.sq).1.scale (1/2)
-  exact (p188_l43 P.1 (g := fun t => (f t-x)*(g t-y)) fun _ _ => by ring).1
+  exact (RI.congr P.1 (g := fun t => (f t-x)*(g t-y)) fun _ _ => by ring).1
 abbrev ProductsOfLowerBoundShifts := @p159_l84 -- 159:84-86
 
 theorem exercise_3_3_4 (i : RI f a b) (j : RI g a b) : RI (fun t => f t*g t) a b := by
@@ -115,7 +115,7 @@ theorem exercise_3_3_4 (i : RI f a b) (j : RI g a b) : RI (fun t => f t*g t) a b
   have k := (p159_l84 (x := m) (y := n) i j (fun x hx => (u x hx).1)
     (fun x hx => (v x hx).1)).2
   have l := theorem_3_3_1 (theorem_3_3_1 k (i.scale n).1).1 (j.scale m).1
-  exact (p188_l43 (l.1.sub (example_5_1_11 i.1 (m*n)).1).1 fun _ _ => by ring).1
+  exact (RI.congr (l.1.sub (constantArea i.1 (m*n)).1).1 fun _ _ => by ring).1
 abbrev ReduceProductsToNonnegativeFactors := @exercise_3_3_4 -- 159:83-86
 
 theorem exercise_3_3_5 (h : RI f a b) (i : 0 < c) (k : ∀ t ∈ Icc a b, c ≤ |f t|) :
@@ -126,11 +126,11 @@ theorem exercise_3_3_5 (h : RI f a b) (i : 0 < c) (k : ∀ t ∈ Icc a b, c ≤ 
     unfold g; rw [abs_div,abs_one]; exact one_div_le_one_div_of_le i (k t ht)
   apply integrableOfSmallGaps B
   intro ε t
-  obtain ⟨p,w⟩ := (proposition_5_1_13 h.2.1).mp h (ε*(c*c)) (by positivity)
+  obtain ⟨p,w⟩ := (smallGapIff h.2.1).mp h (ε*(c*c)) (by positivity)
   refine ⟨p,lt_of_le_of_lt ?_ ((div_lt_iff₀ (mul_pos i i)).mpr w)⟩
   have l (x y : ℝ) (u : a ≤ x) (z : x < y) (v : y ≤ b) :
       hi g x y-lo g x y ≤ (hi f x y-lo f x y)/(c*c) := by
-    apply oscillation z.le (B.sub u v)
+    apply gapBound z.le (B.sub u v)
     intro s hs r hr
     have m := k s (Icc_subset_Icc u v hs)
     have n := k r (Icc_subset_Icc u v hr)
@@ -143,7 +143,7 @@ theorem exercise_3_3_5 (h : RI f a b) (i : 0 < c) (k : ∀ t ∈ Icc a b, c ≤ 
       (mul_le_mul m n i.le (abs_nonneg _))).trans
     apply div_le_div_of_nonneg_right _ (by positivity)
     rw [abs_le]; constructor <;> linarith [(U s hs).1,(U s hs).2,(U r hr).1,(U r hr).2]
-  rw [(p182_l03 p (f := g)).2,(p182_l03 p (f := f)).2]
+  rw [(gapSum p (f := g)).2,(gapSum p (f := f)).2]
   have D (q : Part a b) (w : ℝ → ℝ → ℝ) :
       q.sum w/(c*c) = q.sum (fun x y => w x y/(c*c)) := by
     clear * - q c w
@@ -159,9 +159,9 @@ theorem exercise_3_3_6 (h : RI f a b) :
     area f a b = area (fun x => max (f x) 0) a b + area (fun x => min (f x) 0) a b := by
   have t := (theorem_3_3_5 h).1
   have i : RI (fun x => max (f x) 0) a b :=
-    (p188_l43 ((theorem_3_3_1 h t).1.scale (1/2)).1 fun x _ => by
+    (RI.congr ((theorem_3_3_1 h t).1.scale (1/2)).1 fun x _ => by
       rcases le_total (f x) 0 with e|e <;> simp [max_eq_left,max_eq_right,e,abs_of_nonpos,abs_of_nonneg] <;> ring).1
-  have j := p188_l43 (h.sub i).1 (g := fun x => min (f x) 0)
+  have j := RI.congr (h.sub i).1 (g := fun x => min (f x) 0)
     (fun x _ => by linarith [max_add_min (f x) 0])
   exact ⟨i,j.1,by rw [j.2,(h.sub i).2]; ring⟩
 abbrev SplitIntoSignedParts := @exercise_3_3_6 -- 160:3-25
@@ -179,7 +179,7 @@ theorem theorem_3_3_7 (j : ContinuousOn f (Icc a b)) (i : RI g a b)
     ∃ c ∈ Icc a b, area (fun t => f t*g t) a b = f c*area g a b := by
   obtain ⟨x,hx,l⟩ := isCompact_Icc.exists_isMinOn (nonempty_Icc.mpr i.1) j
   obtain ⟨y,hy,r⟩ := isCompact_Icc.exists_isMaxOn (nonempty_Icc.mpr i.1) j
-  obtain ⟨L,R⟩ := p149_l22 i h (lemma_5_2_7 i.1 j) (x := f x) (y := f y) (fun _ t => ⟨l t,r t⟩)
+  obtain ⟨L,R⟩ := p149_l22 i h (continuousRI i.1 j) (x := f x) (y := f y) (fun _ t => ⟨l t,r t⟩)
   rcases (i.nonneg h).eq_or_lt with e|e
   · exact ⟨x,hx,by rw [← e] at L R ⊢; linarith⟩
   obtain ⟨c,hc,t⟩ := isPreconnected_Icc.intermediate_value hx hy j
@@ -207,21 +207,21 @@ abbrev PositiveMassAndAttainedAverage := @p149_l46 -- 149:46-50
 
 theorem p149_l52 (e : a < b) (f : ℝ → ℝ) :
     WeightedAverage f (fun _ => 1) a b = 1/(b-a)*area f a b := by
-  simp [WeightedAverage,p149_l51,(example_5_1_11 e.le 1).2,div_eq_mul_inv,mul_comm]
+  simp [WeightedAverage,p149_l51,(constantArea e.le 1).2,div_eq_mul_inv,mul_comm]
 abbrev UnitWeightIsOrdinaryAverage := @p149_l52 -- 149:51-58
 
 theorem exercise_3_3_7_a : WeightedAverage id id 0 1 = 2/3 ∧
     (2/3:ℝ) ∈ Icc (0:ℝ) 1 ∧ id (2/3:ℝ) = 2/3 := by
-  have h : Has id 0 1 (1/2) := exercise_5_1_2
+  have h : Has id 0 1 (1/2) := identityArea
   unfold WeightedAverage p149_l51
-  rw [h.2,show (fun t : ℝ => id t*id t) = (fun t => t^2) by ext; simp [sq],example_5_3_2]
+  rw [h.2,show (fun t : ℝ => id t*id t) = (fun t => t^2) by ext; simp [sq],squareArea]
   norm_num
 abbrev LinearWeightCentroid := exercise_3_3_7_a -- 160:26-31
 
 theorem exercise_3_3_7_b : area (fun t => t^2) (-1) 1 ≠ 0 ∧
     WeightedAverage sin (fun t => t^2) (-1) 1 = 0 ∧ (0:ℝ) ∈ Icc (-1:ℝ) 1 ∧ sin 0 = 0 := by
-  have i := ((exercise_5_1_13 (show (-1:ℝ) ≤ 1 by norm_num) _).mpr (exercise_3_1_4 _ _)).2
-  have w := oddCancel zero_le_one (lemma_5_2_7 (by norm_num)
+  have i := ((taggedIff (show (-1:ℝ) ≤ 1 by norm_num) _).mpr (exercise_3_1_4 _ _)).2
+  have w := oddCancel zero_le_one (continuousRI (by norm_num)
     (show ContinuousOn (fun t => sin t*t^2) (Icc (-1:ℝ) 1) by fun_prop)) (by intro x _; simp)
   norm_num [WeightedAverage,p149_l51,i,w]
 abbrev QuadraticWeightOddSine := exercise_3_3_7_b -- 160:32-34

@@ -2,9 +2,9 @@ import Trench.IntroductionToRealAnalysis.Chapter07.DenseLevels
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set Filter MeasureTheory Real
+open Boxes Set Filter MeasureTheory Real
 open Chapter02.RealFunctions (rationals)
-open Lebl.BasicAnalysis1.Chapter05 (Has area RI continuousBridge p188_l43)
+open Chapter03.Darboux (Has area RI continuousBridge RI.congr)
 open scoped Classical Topology Matrix
 
 variable {ι : Type} [Fintype ι]
@@ -32,8 +32,8 @@ lemma envelopes (f l u A B : X ι → ℝ)
     lower (cube ι) f = ∫ x in cube ι, l x ∧ upper (cube ι) f = ∫ x in cube ι, u x := by
   let s := cube ι
   have c : IsCompact s := isCompact_Icc
-  have Lr := theorem_10_1_15 c cl.continuousOn
-  have Ur := theorem_10_1_15 c cu.continuousOn
+  have Lr := continuousBox c cl.continuousOn
+  have Ur := continuousBox c cu.continuousOn
   have b : Limited s f := by
     obtain ⟨m,_,i⟩ := Lr.2.1
     obtain ⟨M,_,j⟩ := Ur.2.1
@@ -104,13 +104,13 @@ def highSlope (x : ℝ) := max (2*x) 1
 lemma slopeAreas : Has lowSlope 0 1 (3/4) ∧ Has highSlope 0 1 (5/4) := by
   have p : (0:ℝ) ≤ 1/2 := by norm_num
   have q : (1:ℝ)/2 ≤ 1 := by norm_num
-  have a := p188_l43 (affine p 2 0).1 (g := lowSlope)
+  have a := RI.congr (affine p 2 0).1 (g := lowSlope)
     (fun x hx => by rw [lowSlope,min_eq_left (by linarith [hx.2]),add_zero])
-  have b := p188_l43 (constant q 1).1 (g := lowSlope)
+  have b := RI.congr (constant q 1).1 (g := lowSlope)
     (fun x hx => by rw [lowSlope,min_eq_right (by linarith [hx.1])])
-  have c := p188_l43 (constant p 1).1 (g := highSlope)
+  have c := RI.congr (constant p 1).1 (g := highSlope)
     (fun x hx => by rw [highSlope,max_eq_right (by linarith [hx.2])])
-  have d := p188_l43 (affine q 2 0).1 (g := highSlope)
+  have d := RI.congr (affine q 2 0).1 (g := highSlope)
     (fun x hx => by rw [highSlope,max_eq_left (by linarith [hx.1]),add_zero])
   constructor
   · convert a.join b using 1; rw [(affine p 2 0).2,(constant q 1).2]; norm_num
@@ -173,7 +173,7 @@ lemma switchLine {x : ℝ} :
     have h := coordinate (a := (0:Line)) (b := 1) zero_le_one 0 id (1/2) (by
       simp [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le zero_le_one,integral_id])
     rw [integral_const_mul]
-    simp [id_eq,BoxVolume,p091_l17] at h
+    simp [id_eq,BoxVolume] at h
     rw [cube,h]; ring
   rwa [v,v] at z
 
@@ -184,7 +184,7 @@ theorem example_7_2_3 :
   refine ⟨rows id (fun y _ => switchAcross y) ?_,exercise_7_2_7_a.2.2,?_⟩
   · convert! affine zero_le_one 1 0 using 1 <;> simp [id] <;> rfl
   rintro ⟨_,h,_⟩
-  have r := (p091_l07 zero_le_one (switched 0)).2.2.1.mpr (h 0 ⟨le_rfl,zero_le_one⟩)
+  have r := (intervalBox zero_le_one (switched 0)).1.mpr (h 0 ⟨le_rfl,zero_le_one⟩)
   have e := (switchLine (x := 0)).1.symm.trans (r.2.2.trans (switchLine (x := 0)).2)
   norm_num [lowSlope,highSlope] at e
 
@@ -193,7 +193,7 @@ theorem exercise_7_2_7_b :
     Has (fun x => upper (cube (Fin 1)) (fun y => switched x (y 0))) 0 1 (5/8) := by
   have half {g : ℝ → ℝ} {v : ℝ} (c : Continuous g) (h : Has g 0 1 v) :
       Has (fun x => g x/2) 0 1 (v/2) := by
-    refine ⟨Lebl.BasicAnalysis1.Chapter05.lemma_5_2_7 zero_le_one (by fun_prop),?_⟩
+    refine ⟨Chapter03.Darboux.continuousRI zero_le_one (by fun_prop),?_⟩
     rw [continuousBridge zero_le_one (by fun_prop),intervalIntegral.integral_div,
       ← continuousBridge zero_le_one c.continuousOn,h.2]
   simp_rw [switchLine.1,switchLine.2]
@@ -247,7 +247,7 @@ lemma shiftedIntegral {g : ℝ → ℝ} {v : ℝ} (z : ℝ) (c : Continuous g) (
   rw [integral_add,switchPair c h]
   · have w := coordinate (a := (0:Plane)) (b := 1) zero_le_one 0 (fun x => switched x z) z
       (by simpa using slopeLine k (switchAcross z))
-    simpa [cube,BoxVolume,p091_l17] using congrArg (v/2 + ·) w
+    simpa [cube,BoxVolume] using congrArg (v/2 + ·) w
   · apply ContinuousOn.integrableOn_compact isCompact_Icc; fun_prop
   exact (k.comp (continuous_apply 0)).continuousOn.integrableOn_compact isCompact_Icc
 

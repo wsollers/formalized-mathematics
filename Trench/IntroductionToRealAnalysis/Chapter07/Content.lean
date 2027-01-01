@@ -1,10 +1,9 @@
 import Trench.IntroductionToRealAnalysis.Chapter07.Criterion
-import Lebl.BasicAnalysis2.Chapter10.Oscillation
-import Lebl.BasicAnalysis2.Chapter10.Regions
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxProducts
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter Bornology
+open Boxes MeasureTheory Set Filter Bornology
 open scoped Topology Classical ENNReal
 variable {ι : Type} [Fintype ι] {s t u : Set (X ι)} {a b : X ι} {f : X ι → ℝ}
 
@@ -31,22 +30,26 @@ variable [Nonempty ι]
 lemma small_iff : Small s ↔ IsBounded s ∧ volume (closure s) = 0 := by
   refine ⟨Small.data,?_⟩
   rintro ⟨b,h⟩ ε e
-  obtain ⟨B,F,r,k,l⟩ := proposition_10_3_7 b.isCompact_closure
-    (show Null (closure s) by rwa [Null,p108_l20,outerVolume]) e
-  choose x y p eq using r
-  have q (i) : x i ≤ y i := fun j => (p i j).le
-  refine ⟨x,y,F,fun i _ => q i,subset_closure.trans (k.trans ?_),?_⟩
-  · apply iUnion₂_mono; intro i _
-    rw [eq]
-    exact fun u hu => ⟨fun j => (hu j trivial).1.le,fun j => (hu j trivial).2.le⟩
-  apply lt_of_eq_of_lt _ l
-  apply Finset.sum_congr rfl; intro i _
-  rw [eq]
-  have n := measure_ne_top_of_subset (show OpenBox (x i) (y i) ⊆ Icc (x i) (y i) from
-    fun _ hu => ⟨fun j => (hu j trivial).1.le,fun j => (hu j trivial).2.le⟩)
-    isCompact_Icc.measure_lt_top.ne (μ := volume)
-  exact (ENNReal.toReal_eq_toReal_iff' isCompact_Icc.measure_lt_top.ne n).mp
-    ((volumes (q i)).1.trans (volumes (q i)).2.symm)
+  have n : min ε 1 ≠ ∞ := ne_top_of_le_ne_top ENNReal.one_ne_top (min_le_right _ _)
+  obtain ⟨J,F,u,v,p,k,l⟩ := nullCover b.isCompact_closure h
+    (ENNReal.toReal_pos (lt_min e one_pos).ne' n)
+  have S : ∑ i ∈ F, volume (Icc (u i) (v i)) < ε := by
+    rw [show ∑ i ∈ F, volume (Icc (u i) (v i)) =
+        ENNReal.ofReal (∑ i ∈ F, volume.real (Icc (u i) (v i))) by
+      rw [ENNReal.ofReal_sum_of_nonneg fun _ _ => measureReal_nonneg]
+      exact Finset.sum_congr rfl fun i _ => (ofReal_measureReal isCompact_Icc.measure_lt_top.ne).symm]
+    exact ((ENNReal.ofReal_lt_iff_lt_toReal (Finset.sum_nonneg fun _ _ => measureReal_nonneg) n).mpr
+      l).trans_le (min_le_left _ _)
+  let q (c : J → X ι) (m : ℕ) := if h : m < F.card then c (F.equivFin.symm ⟨m,h⟩) else 0
+  refine ⟨q u,q v,Finset.range F.card,fun i m => ?_,fun z m => ?_,?_⟩
+  · simp only [q,dif_pos (Finset.mem_range.mp m)]
+    exact p _ (Subtype.coe_prop _)
+  · obtain ⟨i,w,m⟩ := mem_iUnion₂.mp (k (subset_closure m))
+    exact mem_iUnion₂.mpr ⟨F.equivFin ⟨i,w⟩,Finset.mem_range.mpr (Fin.is_lt _),by simpa [q] using m⟩
+  · rw [← Finset.sum_coe_sort F (fun i => volume (Icc (u i) (v i))),← F.equivFin.symm.sum_comp] at S
+    rw [Finset.sum_range]
+    convert S using 2 with i
+    simp [q]
 
 theorem example_7_1_3 (k : s.Finite) : Small s :=
   small_iff.mpr ⟨k.isBounded,by rw [k.isClosed.closure_eq]; exact k.countable.measure_zero _⟩
@@ -92,7 +95,7 @@ theorem exercise_7_1_13 :
 
 theorem theorem_7_1_16 (c : IsCompact s) (h : Limited s f) (z : Small t)
     (k : ContinuousOn f (s \ t)) : Riemann s f :=
-  exercise_10_4_5_a c h isClosed_closure z.data.2
+  exceptNull c h isClosed_closure z.data.2
     (k.mono (fun _ h => ⟨h.1,fun m => h.2 (subset_closure m)⟩))
 
 theorem example_7_1_6 :
@@ -117,7 +120,7 @@ theorem example_7_1_6 :
 
 abbrev definition_7_1_17 := @OnRegion
 abbrev p462_l31 := @RegionInt
-abbrev definition_7_1_18 := @Lebl.BasicAnalysis2.Chapter10.Content
+abbrev definition_7_1_18 := @Boxes.Content
 
 theorem theorem_7_1_19 (b : IsBounded s) (h : Limited s f) (z : Small t)
     (k : ContinuousOn f (s \ t)) (v : Small (frontier s)) : OnRegion s f := by

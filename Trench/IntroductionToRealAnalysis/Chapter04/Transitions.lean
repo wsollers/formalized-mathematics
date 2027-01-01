@@ -1,5 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Discrepancy
-import Lebl.BasicAnalysis1.Chapter05.PowerTest
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
@@ -7,7 +7,7 @@ open Filter Set Real RealSequences
 open scoped Topology
 variable {p q r : ℝ}
 
-open Lebl.BasicAnalysis1.Chapter05 in
+open Chapter03.Darboux in
 lemma integralPowerCriterion (p : ℝ) : seriesConv (fun n => 1/(n:ℝ)^p) ↔ 1 < p := by
   have h : 1 < p → seriesConv (fun n => 1/(n:ℝ)^p) := by
       intro t

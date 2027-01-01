@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Jordan
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
 open MeasureTheory hiding Content
-open Set Bornology Lebl.BasicAnalysis2.Chapter10
+open Set Bornology Boxes
 open scoped Classical Topology
 variable {ι : Type} [Fintype ι] {s t u : Set (X ι)} {g : X ι → X ι} {f : X ι → ℝ}
 
@@ -12,14 +12,14 @@ def substituted (s : Set (X ι)) (g : X ι → X ι) (f : X ι → ℝ) :=
     RegionInt (g '' s) f = RegionInt s (fun x => f (g x)*|Jac g x|)
 
 lemma compactRegion (c : IsCompact s) (j : Jordan s) (h : ContinuousOn f s) : OnRegion s f :=
-  corollary_7_3_2 j (theorem_10_1_15 c h).2.1 h
+  corollary_7_3_2 j (continuousBox c h).2.1 h
 
 theorem theorem_7_3_8 (c : IsCompact s) (j : Jordan s) (h : chart g s)
     (v : ContinuousOn f (g '' s)) : substituted s g f := by
   obtain ⟨b,m⟩ := theorem_7_3_5 c j h
   have r := compactRegion b m v
   obtain ⟨u,o,k,d,i,z⟩ := h
-  obtain ⟨_,w,e⟩ := theorem_10_7_2 o k c j d i (fun x hx => z x (k hx)) r
+  obtain ⟨_,w,e⟩ := changeVariables o k c j d i (fun x hx => z x (k hx)) r
   exact ⟨r,w,e.symm⟩
 
 def definition_7_3_9 [Nonempty ι] (A : Matrix ι ι ℝ) :=
@@ -30,7 +30,7 @@ theorem lemma_7_3_11 (a b : X ι) (h : chart g (Icc a b)) :
       Content (g '' Icc a b) ≤ RegionInt (Icc a b) (fun x => |Jac g x|) := by
   have v := theorem_7_3_8 (f := fun _ => 1) isCompact_Icc
     (fromBoundary isCompact_Icc.isBounded (boxNull a b)) h continuousOn_const
-  simpa [Content,p123_l28,RegionInt,p125_l03,Chi,p123_l08] using
+  simpa [Content,RegionInt,Chi] using
     And.intro v.2.1 v.2.2.le
 
 def p509_l06 (s : Set (X ι)) (g : X ι → X ι) (f : X ι → ℝ) :=
@@ -70,7 +70,7 @@ lemma substituteInterior (c : IsCompact s) (j : Jordan s) (o : IsOpen u)
   rw [regionBridge m r,regionBridge j w,← setIntegral_congr_set t₀,← setIntegral_congr_set s₀,
     integral_image_eq_integral_abs_det_fderiv_smul volume isOpen_interior.measurableSet
       (diffOnPart o (interior_subset.trans k) d) i f]
-  simp only [smul_eq_mul,mul_comm,Jac,p134_l65,Pi.mul_apply,Function.comp_apply]
+  simp only [smul_eq_mul,mul_comm,Jac,Pi.mul_apply,Function.comp_apply]
 
 theorem theorem_7_3_15 (c : IsCompact s) (j : Jordan s) (o : IsOpen u)
     (_ : IsBounded u) (k : s ⊆ u) (d : ContDiffOn ℝ 1 g u)

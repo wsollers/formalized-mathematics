@@ -2,8 +2,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Coordinates
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set Real MeasureTheory
-open Lebl.BasicAnalysis1.Chapter05 (Has)
+open Boxes Set Real MeasureTheory
+open Chapter03.Darboux (Has)
 open scoped Classical
 
 lemma integrateColumn {ι : Type} [Fintype ι] {S : Set (X ι)} {l h g : X ι → ℝ}
@@ -26,11 +26,11 @@ lemma integrateColumn {ι : Type} [Fintype ι] {S : Set (X ι)} {l h g : X ι �
       exact lineValue (k x m)
     have z : fiber (column S l h) x = ∅ := eq_empty_of_subset_empty (fun _ u => m u.1)
     rw [z,indicator_of_notMem m]
-    have j' : Jordan (∅ : Set Line) := exercise_10_5_2 Bornology.isBounded_empty convex_empty
+    have j' : Jordan (∅ : Set Line) := convexJordan Bornology.isBounded_empty convex_empty
     have i := compactRegion isCompact_empty j' (continuousOn_empty (fun u => F (Sum.elim x u)))
     exact ⟨i,by rw [regionBridge j' i]; simp⟩
   have u := theorem_7_2_6 R (fun _ hz => y hz.1) (fun x _ => (t x).1)
-  exact ⟨R,u.2.symm.trans ((p096_l60 w (fun x _ => (t x).2)).2.trans
+  exact ⟨R,u.2.symm.trans ((congrBox w (fun x _ => (t x).2)).2.trans
     ((wholeValue w (supportBox y g)).symm.trans e))⟩
 
 abbrev PairAxis := Fin 1 ⊕ Fin 1

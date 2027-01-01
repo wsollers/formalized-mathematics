@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 variable {a b p q : ℝ}
 
@@ -49,7 +49,7 @@ theorem weight_tail (e : 1 < a) (p q : ℝ) :
     have T : Conv (fun t => 1/(t*log t^(-q))) a atTop ↔ 1 < -q := by
       rw [← W]
       exact exists_congr fun L => ⟨fun t =>
-        ⟨fun _ hx => (p188_l43 (I _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx) (E.mono Icc_subset_Ici_self)).1,t⟩,fun t => t.2⟩
+        ⟨fun _ hx => (RI.congr (I _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx) (E.mono Icc_subset_Ici_self)).1,t⟩,fun t => t.2⟩
     rw [T]; simp; constructor <;> intro <;> linarith
   have t : Tendsto (fun x => kernel 1 x/weight p q x) atTop (𝓝 0) := by
     apply (isLittleO_log_rpow_rpow_atTop (-q) (sub_pos.mpr l)).tendsto_div_nhds_zero.congr'
@@ -147,7 +147,7 @@ theorem exercise_3_4_11_d (p q : ℝ) :
   have A (x : ℝ) (hx : x ∈ Ioc 0 1) : area g x 1 = area f (1+x) 2 := by
     have T := theorem_3_3_17 (G := fun t => 1+t)
       (fun t _ => ((hasDerivAt_id' t).const_add 1).hasDerivWithinAt)
-      (example_5_1_11 hx.2 1).1 (a := 1+x) (b := 2)
+      (constantArea hx.2 1).1 (a := 1+x) (b := 2)
       (fun t ht => ⟨by linarith [ht.1],by linarith [ht.2]⟩)
       (C.mono (fun _ ht => (lt_add_of_pos_right 1 hx.1).trans_le ht.1))
     norm_num [g] at T ⊢

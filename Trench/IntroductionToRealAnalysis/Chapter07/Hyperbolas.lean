@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Real Set Matrix
+open Boxes MeasureTheory Real Set Matrix
 open scoped Classical Matrix
 
 private lemma productBoundary {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
@@ -59,7 +59,7 @@ private lemma pullProduct {s : Set Plane} {a b c d : ℝ} {v : Plane → ℝ}
       convert! w using 1
       ext y; simp [A,mulVec,dotProduct,Fin.sum_univ_two,b₁]
     refine ⟨R.differentiableAt,?_⟩
-    rw [Jac,p134_l65,R.fderiv]
+    rw [Jac,R.fderiv]
     change |A.toLin'.det| * _ = _
     rw [LinearMap.det_toLin',det_fin_two]; exact b₂
   have j := fromBoundary k.isBounded n
@@ -84,7 +84,7 @@ private lemma recoverPair {x y : Plane} (p : 0 < x 0) (q : 0 < y 0)
 def slopingBand := {z : Plane | z 0*z 1 ∈ Icc 2 4 ∧ 2*z 0 ≤ z 1 ∧ z 1 ≤ 5*z 0}
 
 theorem exercise_7_3_14_b :
-    Jordan slopingBand ∧ Lebl.BasicAnalysis2.Chapter10.Content slopingBand = log (5/2) := by
+    Jordan slopingBand ∧ Boxes.Content slopingBand = log (5/2) := by
   have b (z : Plane) (hz : z ∈ slopingBand) :
       0 < z 0 ∧ 0 < z 1 ∧ z 0 ≤ 2 ∧ z 1 ≤ 10 := by
     obtain ⟨⟨p,q⟩,r,t⟩ := hz

@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Stieltjes
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set
+open Chapter03.Darboux Set
 variable {a b c d u v r s x y : ℝ} {f g h k : ℝ → ℝ}
 
 private theorem rs_split (p : Part a b) (e : ∀ x ∈ Icc a b, k x = g x+h x+c)

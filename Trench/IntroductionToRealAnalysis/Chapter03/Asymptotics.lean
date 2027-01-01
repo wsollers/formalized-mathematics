@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Oscillatory
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 variable {f g : ℝ → ℝ} {p q a b c L : ℝ}
 
@@ -13,10 +13,10 @@ theorem move_origin (e : 0 < c) (w : c ≤ b) (h : LocalOn f (Ioc 0 b)) :
   constructor
   · rintro ⟨L,_,_,t⟩
     exact ⟨_,e,fun _ hx => h _ ⟨hx.1,hx.2.trans w⟩ _ ⟨e,w⟩ hx.2,
-      (p215_l24 h ⟨e,w⟩ ⟨e.trans_le w,le_rfl⟩ (Ioc_mem_nhdsGT (e.trans_le w))).2.mp t⟩
+      (tailShift h ⟨e,w⟩ ⟨e.trans_le w,le_rfl⟩ (Ioc_mem_nhdsGT (e.trans_le w))).2.mp t⟩
   rintro ⟨L,_,_,t⟩
   exact ⟨L+area f c b,e.trans_le w,fun _ hx => h _ hx _ ⟨e.trans_le w,le_rfl⟩ hx.2,
-    (p215_l24 h ⟨e,w⟩ ⟨e.trans_le w,le_rfl⟩ (Ioc_mem_nhdsGT (e.trans_le w))).2.mpr
+    (tailShift h ⟨e,w⟩ ⟨e.trans_le w,le_rfl⟩ (Ioc_mem_nhdsGT (e.trans_le w))).2.mpr
       (by simpa using t)⟩
 
 theorem origin_compare (e : 0 < b) (h : LocalOn f (Ioc 0 b)) (i : LocalOn g (Ioc 0 b))
@@ -30,7 +30,7 @@ theorem origin_compare (e : 0 < b) (h : LocalOn f (Ioc 0 b)) (i : LocalOn g (Ioc
   have H : LocalOn f (Ioc 0 c) :=
     fun _ X _ Y e => h _ ⟨X.1,X.2.trans v.le⟩ _ ⟨Y.1,Y.2.trans v.le⟩ e
   have B := right_mem_Ioc.mpr l
-  have S := (p215_l63 H B (Ioc_mem_nhdsGT l) (fun _ hx _ hy _ hz =>
+  have S := (signedEndpoint H B (Ioc_mem_nhdsGT l) (fun _ hx _ hy _ hz =>
     (Z _ (ordConnected_Ioc.out hx hy hz)).1)).2 (fun x hx => by
       filter_upwards [Ioc_mem_nhdsGT hx.1] with y hy using hy.2)
   have U : BddAbove ((fun x => area f x c) '' Ioc 0 c) := by
@@ -106,7 +106,7 @@ theorem example_3_4_11 (p q : ℝ) :
   let f := fun x => kernel p x*kernel q (1+x)
   have i : LocalOn f (Ioi 0) := by
     intro x hx y hy e
-    exact (power_local p x hx y hy e).mul (lemma_5_2_7 e ((rp_cont q).comp
+    exact (power_local p x hx y hy e).mul (continuousRI e ((rp_cont q).comp
       (continuousOn_const.add continuousOn_id) (fun z hz => show 1 ≤ 1+z from
         le_add_of_nonneg_right ((show 0 < x from hx).le.trans hz.1))))
   rw [both i]
@@ -137,7 +137,7 @@ theorem sin_quotient : Tendsto (fun x => sin x/x) (𝓝[>] 0) (𝓝 1) := by
 theorem exercise_3_4_9_a (p : ℝ) :
     Origin (fun x => sin x/x^p) (π/2) ↔ p < 2 := by
   rw [show (p < 2) = (p-1 < 1) by apply propext; constructor <;> intro <;> linarith]
-  refine near_zero (half_pos pi_pos) (fun _ hx _ hy e => lemma_5_2_7 e
+  refine near_zero (half_pos pi_pos) (fun _ hx _ hy e => continuousRI e
     (continuous_sin.continuousOn.div (by
       intro z hz; exact (continuousAt_rpow_const _ _ (.inl (hx.1.trans_le hz.1).ne')).continuousWithinAt)
       fun z hz => (rpow_pos_of_pos (hx.1.trans_le hz.1) p).ne')) zero_lt_one ?_
@@ -150,7 +150,7 @@ abbrev SineRelaxesPowerByOneOrder := exercise_3_4_9_a -- 177:3-9
 
 theorem exercise_3_4_9_b (p : ℝ) :
     Origin (fun x => cos x/x^p) (π/2) ↔ p < 1 := by
-  refine near_zero (half_pos pi_pos) (fun _ hx _ hy e => lemma_5_2_7 e
+  refine near_zero (half_pos pi_pos) (fun _ hx _ hy e => continuousRI e
     (continuous_cos.continuousOn.div (by
       intro z hz; exact (continuousAt_rpow_const _ _ (.inl (hx.1.trans_le hz.1).ne')).continuousWithinAt)
       fun z hz => (rpow_pos_of_pos (hx.1.trans_le hz.1) p).ne')) zero_lt_one ?_

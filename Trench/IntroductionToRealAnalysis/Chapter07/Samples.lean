@@ -1,11 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter07.Regions
-import Lebl.BasicAnalysis2.Chapter10.Iteration
-import Lebl.BasicAnalysis2.Chapter10.Intervals
-import Lebl.BasicAnalysis1.Chapter05.Continuity
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxProducts
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Filter
+open Boxes Set MeasureTheory Filter
 open scoped Classical NNReal Matrix
 variable {ι : Type} [Fintype ι] {s : Set (X ι)} {a b : X ι} {f : X ι → ℝ}
 
@@ -45,24 +44,24 @@ theorem exercise_7_1_28_b (h : ContinuousOn f (Icc a b)) (P : Grid ι) :
   let B := Block (Icc a b) P
   have pick (d : Code P) : ∃ x, (B d).Nonempty →
       x ∈ B d ∧ f x * volume.real (B d) = RInt (B d) f := by
-    obtain ⟨u,v,e,_⟩ := p092_l45 a b P d
+    obtain ⟨u,v,e,_⟩ := blockBox a b P d
     change B d = Icc u v at e
     by_cases n : (B d).Nonempty
     · have k : u ≤ v := nonempty_Icc.mp (e ▸ n)
       have l := theorem_7_1_28 k (h.mono (show Icc u v ⊆ Icc a b by
-        rw [← e]; exact fun _ hx => hx.1)) (example_10_1_9 isCompact_Icc 1).1 (fun _ _ => zero_le_one)
+        rw [← e]; exact fun _ hx => hx.1)) (constantBox isCompact_Icc 1).1 (fun _ _ => zero_le_one)
       obtain ⟨x,hx,o⟩ := l
       refine ⟨x,fun _ => ?_⟩
       rw [e]
-      exact ⟨hx,by simpa [(example_10_1_9 (s := Icc u v) isCompact_Icc 1).2] using o.symm⟩
+      exact ⟨hx,by simpa [(constantBox (s := Icc u v) isCompact_Icc 1).2] using o.symm⟩
     exact ⟨0,fun p => False.elim (n p)⟩
   choose t ht using pick
   refine ⟨t,fun d z => (ht d z).1,?_⟩
-  rw [(exercise_7_1_28_a (theorem_10_1_15 isCompact_Icc h) P).2]
+  rw [(exercise_7_1_28_a (continuousBox isCompact_Icc h) P).2]
   apply Finset.sum_congr rfl; intro d _
   rcases (B d).eq_empty_or_nonempty with e|e
   · change f _ * volume.real (B d) = RInt (B d) f
-    rw [e,bridge (theorem_10_1_15 isCompact_empty (continuousOn_empty _))]
+    rw [e,bridge (continuousBox isCompact_empty (continuousOn_empty _))]
     simp
   exact (ht d e).2
 
@@ -72,7 +71,7 @@ theorem exercise_7_1_29 (h : ContDiffOn ℝ 1 f (Icc a b)) :
   obtain ⟨K,k⟩ := (h.locallyLipschitzOn (convex_Icc a b)).exists_lipschitzOnWith_of_compact isCompact_Icc
   refine ⟨K * volume.real (Icc a b),fun P δ _ m t v => ?_⟩
   obtain ⟨u,w,e⟩ := exercise_7_1_28_b h.continuousOn P
-  rw [← e,mul_right_comm,← (p092_l50 (s := Icc a b) isCompact_Icc P).2,Finset.mul_sum]
+  rw [← e,mul_right_comm,← (blocksCover (s := Icc a b) isCompact_Icc P).2,Finset.mul_sum]
   unfold sample p448_l16
   rw [← Finset.sum_sub_distrib]
   apply (Finset.abs_sum_le_sum_abs _ _).trans
@@ -98,7 +97,7 @@ lemma direct (c : IsCompact s) (h : IntegrableOn f s) (M : ℝ) (m : 0 ≤ M)
     nlinarith
   rw [decompose c h P,sample,p448_l16,← Finset.sum_sub_distrib]
   apply lt_of_le_of_lt _ q
-  rw [← (p092_l50 c P).2,Finset.mul_sum]
+  rw [← (blocksCover c P).2,Finset.mul_sum]
   apply (Finset.abs_sum_le_sum_abs _ _).trans
   apply Finset.sum_le_sum; intro d _
   let B := Block s P d
@@ -188,13 +187,13 @@ theorem exercise_7_1_2_b :
 theorem exercise_7_1_3 :
     let v := fun x : ℝ => if x = 1 then (1 : ℝ) else 0
     let p := fun i j : Fin 2 => if i = 0 ∧ j = 0 then (0 : ℝ) else 1
-    Lebl.BasicAnalysis1.Chapter05.RI v 0 2 ∧
+    Chapter03.Darboux.RI v 0 2 ∧
     (∀ i j, p i j ∈ Icc (i.val : ℝ) (i.val+1) ∧ p i j ∈ Icc (j.val : ℝ) (j.val+1)) ∧
     ∀ a b : Fin 2 → ℝ, (∑ i, ∑ j, v (p i j)*v (p i j)) ≠
       (∑ i, v (a i)) * ∑ j, v (b j) := by
   intro v p
-  refine ⟨(Lebl.BasicAnalysis1.Chapter05.proposition_5_2_10
-    (Lebl.BasicAnalysis1.Chapter05.lemma_5_2_7 (show (0:ℝ) ≤ 2 by norm_num)
+  refine ⟨(Chapter03.Darboux.finiteChange
+    (Chapter03.Darboux.continuousRI (show (0:ℝ) ≤ 2 by norm_num)
       (continuousOn_const (c := (0:ℝ)))) (finite_singleton 1)
     (g := v) (fun x hx => by simp [v,show x ≠ 1 from hx.2])).1,?_⟩
   constructor

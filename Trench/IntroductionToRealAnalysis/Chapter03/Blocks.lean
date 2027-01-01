@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Weights
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 variable {a ρ M : ℝ} {s : Set ℝ} {r : Filter ℝ} [r.NeBot] {f g : ℝ → ℝ}
 
@@ -11,11 +11,11 @@ private theorem charge {x y u v z : ℝ}
     (l : ∀ t ∈ Icc x y, z ≤ g t) (w : ∀ t ∈ Icc u v, g t ≤ z)
     (d : v-u ≤ M) (p : 0 < ρ) (q : 0 < M) (k : ρ ≤ area (fun t => |f t|) x y) :
     ρ*area g u v ≤ M*area (fun t => |f t*g t|) x y := by
-  have A := example_5_1_11 j.1 (max z 0)
+  have A := constantArea j.1 (max z 0)
   have b := j.mono A.1 (fun t ht => (w t ht).trans (le_max_left _ _))
   rw [A.2] at b
-  have U := (exercise_5_2_15 h).1.scale (max z 0)
-  have B := U.1.mono (exercise_5_2_15 (h.mul i)).1 (fun t ht => by
+  have U := (RI.abs h).1.scale (max z 0)
+  have B := U.1.mono (RI.abs (h.mul i)).1 (fun t ht => by
     rw [abs_mul,mul_comm]; exact mul_le_mul_of_nonneg_left
       (max_le ((l t ht).trans (le_abs_self _)) (abs_nonneg _)) (abs_nonneg _))
   rw [U.2] at B
@@ -35,8 +35,8 @@ theorem theorem_3_4_12 (E : RightEnd a s r) (h : LocalOn f s)
   have j : LocalOn g s := by
     intro u hu v hv e
     rcases m with b|b
-    · exact exercise_5_2_14_a e (b.mono (E.segment.out hu hv))
-    exact exercise_5_2_14_b e (b.mono (E.segment.out hu hv))
+    · exact increasingRI e (b.mono (E.segment.out hu hv))
+    exact decreasingRI e (b.mono (E.segment.out hu hv))
   let F := fun z => |f z*g z|
   have H : LocalOn F s := local_abs (fun _ X _ Y e => (h _ X _ Y e).mul (j _ X _ Y e))
   have q : 0 < M := (sub_pos.mpr (l (Nat.lt_succ_self 0))).trans_le (d 0)

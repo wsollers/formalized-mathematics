@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Primitives
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Matrix
+open Boxes Set MeasureTheory Matrix
 open scoped Classical
 variable {ι : Type} [Fintype ι] (b : ι → Bool)
 
@@ -126,7 +126,7 @@ lemma transportSign {s : Set (X ι)} {f g : X ι → ℝ} (c : Bool)
     exact Subset.antisymm (image_subset_iff.mpr (fun _ hx => l _ hx))
       (fun x hx => ⟨_,l x hx,reflectTwice b x⟩)
   have e : ∀ i : ι, (fun _ : ι => -R) i < (fun _ : ι => R) i := fun _ => neg_lt_self p
-  have y := p125_l10 r h
+  have y := regionBox r h
   have u := reflectTags b (g := (reflectAxis b '' s).indicator g) c (by
     intro x
     have m : reflectAxis b x ∈ reflectAxis b '' s ↔ x ∈ s := by

@@ -32,7 +32,7 @@ theorem exercise_4_5_16 {x : ℝ} (p : |x-1| < 1) :
     Radius (Power (ic logarithmicSlope)) 1 ∧
     (∀ t : ℝ, |t-1| < 1 → value logarithmicSlope 1 t = if t = 1 then 1 else log t/(t-1)) ∧
     OrderedSum (fun n => (-1:ℝ)^n*(x-1)^(n+1)/idx n^2)
-      (Lebl.BasicAnalysis1.Chapter05.area (value logarithmicSlope 1) 1 x) := by
+      (Chapter03.Darboux.area (value logarithmicSlope 1) 1 x) := by
   have h := logarithmicRadii.1.2.1
   refine ⟨logarithmicRadii.2,fun t ht => ?_,?_⟩
   · split

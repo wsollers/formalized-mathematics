@@ -3,8 +3,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Reversal
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Real Set
-open Lebl.BasicAnalysis1.Chapter05 (Has RI area p188_l43)
+open Boxes MeasureTheory Real Set
+open Chapter03.Darboux (Has RI area RI.congr)
 open scoped Classical
 
 variable {ι : Type} [Fintype ι] {s : Set (X ι)} {f : X ι → ℝ}
@@ -46,7 +46,7 @@ lemma halve [Nonempty ι] (i : ι) (b : ι → Bool) (bi : b i = true)
 theorem example_7_3_4 {a : ℝ} (p : 0 < a) :
     let S := {x : X (Fin 3) | (x 0)^2+(x 1)^2+(x 2)^2 ≤ a^2 ∧
       0 ≤ x 0 ∧ 0 ≤ x 1 ∧ 0 ≤ x 2}
-    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = π*a^3/6 := by
+    Jordan S ∧ Boxes.Content S = π*a^3/6 := by
   intro S
   let B := {x : X (Fin 3) | (x 0)^2+(x 1)^2+(x 2)^2 ≤ a^2}
   have E : B = {x : X (Fin 3) | (x 0)^2/a^2+(x 1)^2/a^2+(x 2)^2/a^2 ≤ 1} := by
@@ -85,7 +85,7 @@ lemma radialQuarter {a v : ℝ} (p : 0 ≤ a) (g : ℝ → ℝ) (c : Continuous 
 
 theorem exercise_7_2_18_d :
     let S := column (quarter 0 1) (fun _ => 0) (fun x => 4-4*radiusSq x)
-    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = π/2 := by
+    Jordan S ∧ Boxes.Content S = π/2 := by
   intro S
   have p : Has (fun r => (4-4*r^2)*r) 0 1 1 := by
     convert! mixedPowers zero_le_one 4 (-4) 1 3 using 1
@@ -256,7 +256,7 @@ theorem example_7_3_5 {a : ℝ} (ha : 0 < a) :
   have k (x : ℝ) (hx : x ∈ Icc 0 a) : Has (g x) 0 (u x) ((u x)^3/3) := by
     have w : (u x)^2 = a^2-x^2 := sq_sqrt (by nlinarith [hx.1,hx.2])
     have b := quadratic (show 0 ≤ u x from sqrt_nonneg _) (-1/2) 0 ((u x)^2/2)
-    have z := p188_l43 b.1 (g := g x) (by
+    have z := RI.congr b.1 (g := g x) (by
       intro y hy
       unfold g
       rw [(v x y).2]
@@ -277,7 +277,7 @@ theorem example_7_3_5 {a : ℝ} (ha : 0 < a) :
     field_simp; ring
   refine ⟨fun x _ y _ => (v x y).1,fun x hx => (k x hx).1,?_⟩
   rw [← t.2]
-  exact p188_l43 t.1 (fun x hx => by rw [(k x hx).2])
+  exact RI.congr t.1 (fun x hx => by rw [(k x hx).2])
 
 abbrev PositiveOctantBallVolume := @example_7_3_4 -- 518:3-519:31
 abbrev PositiveOctantMixedMoment := @example_7_3_5 -- 519:32-83

@@ -4,7 +4,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Matrix Set Real
+open Boxes MeasureTheory Matrix Set Real
 open scoped Matrix Classical
 
 def running (n : ℕ) : Matrix (Fin (n+1)) (Fin (n+1)) ℝ :=
@@ -97,7 +97,7 @@ theorem exercise_7_3_15 :
     simp [f,B,c,mulVec,dotProduct,Fin.sum_univ_succ]; ring
   have a : (∫ x in sym3, ∑ i, (x i)^2) = 8 := by
     obtain ⟨r,e⟩ := exercise_7_2_19_b h
-    rw [← bridge r,e]; norm_num [BoxVolume,p091_l17,Fin.prod_univ_succ,Fin.sum_univ_succ]
+    rw [← bridge r,e]; norm_num [BoxVolume,Fin.prod_univ_succ,Fin.sum_univ_succ]
   have b : (∫ x in sym3, ∑ i, c i*x i) = 0 := by rw [linearMoment h]; simp
   have t {g : X (Fin 3) → ℝ} (u : Continuous g) : IntegrableOn g sym3 :=
     u.continuousOn.integrableOn_compact isCompact_Icc

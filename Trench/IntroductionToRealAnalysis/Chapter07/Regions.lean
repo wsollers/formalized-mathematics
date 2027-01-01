@@ -3,7 +3,7 @@ import Mathlib.MeasureTheory.Integral.MeanValue
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter Bornology
+open Boxes MeasureTheory Set Filter Bornology
 open scoped Topology Classical
 variable {ι : Type} [Fintype ι] {s t u : Set (X ι)} {a b : X ι} {f g : X ι → ℝ}
 
@@ -20,33 +20,33 @@ lemma transfer (k : s ⊆ Icc a b) {g : X ι → ℝ} (r : Riemann (Icc a b) g)
 theorem theorem_7_1_23 (r : OnRegion s f) (q : OnRegion s g) :
     OnRegion s (f+g) ∧ RegionInt s (f+g) = RegionInt s f + RegionInt s g := by
   obtain ⟨a,b,k⟩ := enclose (regionBound r)
-  obtain ⟨i,l⟩ := p125_l10 r k
-  obtain ⟨j,w⟩ := p125_l10 q k
-  obtain ⟨d,v⟩ := (proposition_10_1_10 i j 1).2
+  obtain ⟨i,l⟩ := regionBox r k
+  obtain ⟨j,w⟩ := regionBox q k
+  obtain ⟨d,v⟩ := (linearBox i j 1).2
   rw [l,w,← v]
   exact transfer k d (by ext x; by_cases h : x ∈ s <;> simp [h])
 
 theorem theorem_7_1_24 (r : OnRegion s f) (c : ℝ) :
     OnRegion s (fun x => c*f x) ∧ RegionInt s (fun x => c*f x) = c*RegionInt s f := by
   obtain ⟨a,b,k⟩ := enclose (regionBound r)
-  obtain ⟨i,l⟩ := p125_l10 r k
-  obtain ⟨d,v⟩ := (proposition_10_1_10 i i c).1
+  obtain ⟨i,l⟩ := regionBox r k
+  obtain ⟨d,v⟩ := (linearBox i i c).1
   rw [l,← v]
   exact transfer k d (by ext x; by_cases h : x ∈ s <;> simp [h])
 
 theorem theorem_7_1_25 (r : OnRegion s f) (q : OnRegion s g) (p : ∀ x ∈ s, f x ≤ g x) :
     RegionInt s f ≤ RegionInt s g := by
   obtain ⟨a,b,k⟩ := enclose (regionBound r)
-  obtain ⟨i,l⟩ := p125_l10 r k
-  obtain ⟨j,w⟩ := p125_l10 q k
+  obtain ⟨i,l⟩ := regionBox r k
+  obtain ⟨j,w⟩ := regionBox q k
   rw [l,w]
-  exact proposition_10_1_11 i j fun x _ => by by_cases h : x ∈ s <;> simp [h,p]
+  exact monotoneBox i j fun x _ => by by_cases h : x ∈ s <;> simp [h,p]
 
 theorem theorem_7_1_26 (r : OnRegion s f) :
     OnRegion s (fun x => |f x|) ∧ |RegionInt s f| ≤ RegionInt s (fun x => |f x|) := by
   obtain ⟨a,b,k⟩ := enclose (regionBound r)
-  obtain ⟨i,l⟩ := p125_l10 r k
-  have j := exercise_10_4_7 i
+  obtain ⟨i,l⟩ := regionBox r k
+  have j := Riemann.abs i
   obtain ⟨w,e⟩ := transfer (f := fun x => |f x|) k j
     (by ext x; by_cases h : x ∈ s <;> simp [h])
   refine ⟨w,?_⟩
@@ -56,14 +56,14 @@ theorem theorem_7_1_26 (r : OnRegion s f) :
 theorem theorem_7_1_27 (r : OnRegion s f) (q : OnRegion s g) :
     OnRegion s (fun x => f x*g x) := by
   obtain ⟨a,b,k⟩ := enclose (regionBound r)
-  have j := (exercise_10_4_2 (p125_l10 r k).1 (p125_l10 q k).1 1).2.2
+  have j := (productsBox (regionBox r k).1 (regionBox q k).1 1).2.2
   exact (transfer (f := fun x => f x*g x) k j
     (by ext x; by_cases h : x ∈ s <;> simp [h])).1
 
 theorem theorem_7_1_28 (k : a ≤ b) (c : ContinuousOn f (Icc a b)) (r : Riemann (Icc a b) g)
     (h : ∀ x ∈ Icc a b, 0 ≤ g x) :
     ∃ x ∈ Icc a b, RInt (Icc a b) (fun y => f y*g y) = f x*RInt (Icc a b) g := by
-  have j := (exercise_10_4_2 (theorem_10_1_15 isCompact_Icc c) r 1).2.2
+  have j := (productsBox (continuousBox isCompact_Icc c) r 1).2.2
   rw [bridge j,bridge r]
   exact exists_eq_const_mul_setIntegral_of_nonneg
     ((convex_Icc a b).isConnected (nonempty_Icc.mpr k)) measurableSet_Icc c
@@ -72,7 +72,7 @@ theorem theorem_7_1_28 (k : a ≤ b) (c : ContinuousOn f (Icc a b)) (r : Riemann
 theorem lemma_7_1_29 (k : s ⊆ t) (b : IsBounded t) (r : OnRegion s f) :
     OnRegion t (s.indicator f) ∧ RegionInt t (s.indicator f) = RegionInt s f := by
   obtain ⟨a,b,h⟩ := enclose b
-  obtain ⟨i,l⟩ := p125_l10 r (k.trans h)
+  obtain ⟨i,l⟩ := regionBox r (k.trans h)
   rw [l]
   apply transfer h i
   ext x
@@ -83,17 +83,17 @@ theorem lemma_7_1_29 (k : s ⊆ t) (b : IsBounded t) (r : OnRegion s f) :
 theorem theorem_7_1_30 (r : OnRegion s f) (q : OnRegion t f) (d : Disjoint s t) :
     OnRegion (s ∪ t) f ∧ RegionInt (s ∪ t) f = RegionInt s f + RegionInt t f := by
   obtain ⟨a,b,k⟩ := enclose ((regionBound r).union (regionBound q))
-  obtain ⟨i,l⟩ := p125_l10 r (subset_union_left.trans k)
-  obtain ⟨j,w⟩ := p125_l10 q (subset_union_right.trans k)
-  obtain ⟨z,v⟩ := (proposition_10_1_10 i j 1).2
+  obtain ⟨i,l⟩ := regionBox r (subset_union_left.trans k)
+  obtain ⟨j,w⟩ := regionBox q (subset_union_right.trans k)
+  obtain ⟨z,v⟩ := (linearBox i j 1).2
   rw [l,w,← v]
   exact transfer k z (indicator_union_of_disjoint d f)
 
 theorem exercise_7_1_26 (r : Riemann s f) (c : IsCompact t) (k : t ⊆ s) : Riemann t f := by
-  apply (proposition_10_1_12 c (r.2.1.mono k)).mpr
+  apply (smallGap c (r.2.1.mono k)).mpr
   intro ε e
-  obtain ⟨P,h⟩ := (proposition_10_1_12 r.1 r.2.1).mp r ε e
-  exact ⟨P,(p097_l08 r.1 r.2.1 c k P).trans_lt h⟩
+  obtain ⟨P,h⟩ := (smallGap r.1 r.2.1).mp r ε e
+  exact ⟨P,(restrictGap r.1 r.2.1 c k P).trans_lt h⟩
 
 theorem exercise_7_1_27_a (k : Icc a b ⊆ s) (c : IsCompact s)
     (z : ∀ x ∈ s \ Icc a b, f x = 0) :
@@ -116,7 +116,7 @@ theorem exercise_7_1_27_b {c d : X ι} (k : s ⊆ Icc a b) (l : s ⊆ Icc c d) (
 
 theorem exercise_7_1_19 (r : OnRegion s f) (k : t ⊆ s) (z : Small (frontier t)) : OnRegion t f := by
   obtain ⟨a,b,h,i⟩ := r
-  have j := (p125_l14 (fromBoundary (isCompact_Icc.isBounded.subset (k.trans h)) z.null)
+  have j := (regionInBox (fromBoundary (isCompact_Icc.isBounded.subset (k.trans h)) z.null)
     (k.trans h) i).1
   have e : t.indicator (s.indicator f) = t.indicator f := by
     ext x; by_cases v : x ∈ t
@@ -164,7 +164,7 @@ theorem exercise_7_1_18_a (b : IsBounded s) (h : Limited s f) (z : Small t)
     by_cases e : x ∈ s
     · simpa [e] using v x e
     simp [e,m]⟩
-  have u := exercise_10_4_3 isCompact_Icc i isClosed_closure z.data.2 (by
+  have u := vanishBox isCompact_Icc i isClosed_closure z.data.2 (by
     intro x hx
     by_cases e : x ∈ s
     · simpa [e] using k x ⟨e,fun p => hx.2 (subset_closure p)⟩
@@ -176,7 +176,7 @@ theorem exercise_7_1_18_b (r : OnRegion s f) (h : Limited s g) (z : Small t)
     (k : EqOn f g (s \ t)) : OnRegion s g ∧ RegionInt s g = RegionInt s f := by
   obtain ⟨M,m,v⟩ := h
   obtain ⟨a,b,l⟩ := enclose (regionBound r)
-  obtain ⟨N,n,w⟩ := (p125_l10 r l).1.2.1
+  obtain ⟨N,n,w⟩ := (regionBox r l).1.2.1
   have e : Limited s (g-f) := ⟨M+N,by positivity,fun x hx =>
     (abs_sub _ _).trans (add_le_add (v x hx) (by simpa [hx] using w x (l hx)))⟩
   obtain ⟨d,u⟩ := exercise_7_1_18_a (regionBound r) e z (fun x hx => sub_eq_zero.mpr (k hx).symm)
@@ -185,14 +185,14 @@ theorem exercise_7_1_18_b (r : OnRegion s f) (h : Limited s g) (z : Small t)
 theorem exercise_7_1_31_a (r : OnRegion s f) (z : Small t) :
     OnRegion (s \ t) f ∧ RegionInt (s \ t) f = RegionInt s f := by
   obtain ⟨a,b,k⟩ := enclose (regionBound r)
-  obtain ⟨i,l⟩ := p125_l10 r k
+  obtain ⟨i,l⟩ := regionBox r k
   obtain ⟨M,m,h⟩ := i.2.1
   have v : Limited s ((s \ t).indicator f) := ⟨M,m,fun x hx => by
     by_cases w : x ∈ t
     · simp [w,m]
     simpa [hx,w] using h x (k hx)⟩
   obtain ⟨d,e⟩ := exercise_7_1_18_b r v z (fun x hx => (indicator_of_mem hx f).symm)
-  obtain ⟨j,o⟩ := p125_l10 d k
+  obtain ⟨j,o⟩ := regionBox d k
   rw [← e,o]
   exact transfer (sdiff_subset.trans k) j (by
     ext x; by_cases w : x ∈ s <;> by_cases u : x ∈ t <;> simp [w,u])

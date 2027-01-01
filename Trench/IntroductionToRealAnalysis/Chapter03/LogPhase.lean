@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.TwoTails
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 
 private theorem exp_change {f : ℝ → ℝ} (C : ContinuousOn f (Ici 1)) :
@@ -32,7 +32,7 @@ private theorem growing_cosine {s : ℝ} (h : 0 ≤ s) :
     exact cos_nonneg_of_mem_Icc ⟨by linarith [hx.1,pi_pos],by linarith [hx.2]⟩
   refine ⟨a,(show 0 ≤ c from hc).trans k.le,_,(show 0 ≤ c from hc).trans (k.trans l).le,k,l,
     .inl P,?_⟩
-  rw [(p188_l43 (lemma_5_2_7 l.le continuous_cos.continuousOn) (g := fun t => |cos t|)
+  rw [(RI.congr (continuousRI l.le continuous_cos.continuousOn) (g := fun t => |cos t|)
     (fun t ht => (abs_of_nonneg (P t ht)).symm)).2,
     primitive l.le continuous_cos.continuousOn (F := sin) (fun t _ => hasDerivAt_sin t)]
   have U : sin a = 0 := by simpa [a] using sin_add_nat_mul_two_pi 0 n

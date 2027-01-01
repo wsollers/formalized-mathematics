@@ -2,9 +2,9 @@ import Trench.IntroductionToRealAnalysis.Chapter07.DenseLevels
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Set MeasureTheory Lebl.BasicAnalysis2.Chapter10
+open Set MeasureTheory Boxes
 open Chapter02.RealFunctions (rationals)
-open Lebl.BasicAnalysis1.Chapter05 (Has proposition_5_2_10)
+open Chapter03.Darboux (Has finiteChange)
 open scoped Classical
 
 def oddSite (m : ℕ) (x : ℝ) := ∃ k : ℤ, x*2^m = 2*(k:ℝ)+1
@@ -41,7 +41,7 @@ lemma dyadicRow (x : ℝ) {c d : ℝ} (h : c ≤ d) : Has (dyadicGate x) c d (d-
     rintro y ⟨_,m,u,_⟩
     exact e ⟨m,u⟩
   have k := constant h 1
-  have z := proposition_5_2_10 k.1 f (g := dyadicGate x) (fun y hy => by
+  have z := finiteChange k.1 f (g := dyadicGate x) (fun y hy => by
     simp [dyadicGate,show ¬ sharedSite x y from fun p => hy.2 ⟨hy.1,p⟩])
   simpa only [k.2,one_mul] using z
 
@@ -94,7 +94,7 @@ theorem exercise_7_2_6 {a b c d : ℝ} (h : a < b) (p : c < d) :
   have l : (![a,c] : Plane) ≤ ![b,d] := by simp [Pi.le_def,Fin.forall_fin_two,h.le,p.le]
   rw [w.1,w.2,(volumes l).1,zero_mul,one_mul] at t
   exact (mul_pos (sub_pos.mpr h) (sub_pos.mpr p)).ne (by
-    simpa [BoxVolume,p091_l17,Fin.prod_univ_two] using t)
+    simpa [BoxVolume,Fin.prod_univ_two] using t)
 
 abbrev CommonDyadicLevelBreaksJointIntegrability := @exercise_7_2_6 -- 491:49-72
 end Trench.IntroductionToRealAnalysis.Chapter07

@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Sectors
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Filter Set Real Matrix WithLp
+open Boxes MeasureTheory Filter Set Real Matrix WithLp
 open scoped Classical Matrix Topology
 
 lemma regularInterior {ι : Type} [Fintype ι] {s : Set (X ι)} {g : X ι → X ι}
@@ -33,7 +33,7 @@ private lemma angleFirstJac (z : Plane) : Jac angleFirst z = -z 1 := by
       ext y; simp [A,mulVec,dotProduct,Fin.sum_univ_two]; ring
     convert! (d 1).mul (d 0).sin using 1
     ext y; simp [A,mulVec,dotProduct,Fin.sum_univ_two]; ring
-  rw [Jac,p134_l65,w.fderiv]
+  rw [Jac,w.fderiv]
   change A.toLin'.det = _
   rw [LinearMap.det_toLin']
   simp [A,det_fin_two]

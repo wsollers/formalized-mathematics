@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Abel
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter
+open Chapter03.Darboux Set Filter
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {p h u v U V f F : ℝ → ℝ} {a L : ℝ}
@@ -10,7 +10,7 @@ variable {p h u v U V f F : ℝ → ℝ} {a L : ℝ}
 theorem rayFTC (i : ContinuousOn f (Ici a)) : DerivativesOn (area f a) f (Ici a) := by
   intro x hx
   have e := lt_add_one x
-  have j := exercise_5_3_4 (i.mono (show Icc a (x+1) ⊆ Ici a from Icc_subset_Ici_self))
+  have j := areaPrimitive (i.mono (show Icc a (x+1) ⊆ Ici a from Icc_subset_Ici_self))
     (left_mem_Icc.mpr (le_trans hx e.le))
   apply (j x ⟨hx,e.le⟩).mono_of_mem_nhdsWithin
   filter_upwards [self_mem_nhdsWithin,nhdsWithin_le_nhds (gt_mem_nhds e)]

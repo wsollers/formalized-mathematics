@@ -3,8 +3,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.SectionTowers
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Real
-open Lebl.BasicAnalysis1.Chapter05 (Has RI area lemma_5_2_7)
+open Boxes Set MeasureTheory Real
+open Chapter03.Darboux (Has RI area continuousRI)
 open scoped Classical
 
 variable {a b c d : ℝ} {l u m n : ℝ → ℝ} {F : ℝ → ℝ → ℝ}
@@ -20,7 +20,7 @@ theorem p482_l03_exists (p : a ≤ b) (q : ∀ x ∈ Icc a b, l x ≤ u x)
     (j.comp (continuous_apply 0).continuousOn fun _ hx => segmentMem.mp hx)
   have r := compactRegion K.1 K.2 h
   have w (x : ℝ) (hx : x ∈ Icc a b) : RI (F x) (l x) (u x) := by
-    apply lemma_5_2_7 (q x hx)
+    apply continuousRI (q x hx)
     exact h.comp (f := fun y => Sum.elim (fun _ => x) (fun _ => y))
       (by apply Continuous.continuousOn; rw [continuous_pi_iff]; intro i; cases i <;> simp <;> fun_prop)
       (fun _ hy => ⟨segmentMem.mpr hx,hy⟩)
@@ -134,7 +134,7 @@ theorem exercise_7_2_23_a {f y : ℝ → ℝ} {n : ℕ} (h : zeroJet a f n y) :
     have h₁ := h.regular.2.mono (show Icc a x ⊆ Ici a from Icc_subset_Ici_self)
     have r : Has z a x (y x) := calcArea y hx h₁ (fun t ht => d t ht.1)
       (by rw [e,sub_zero]) (c.mono Icc_subset_Ici_self)
-    exact r.2.symm.trans (Lebl.BasicAnalysis1.Chapter05.p188_l43 r.1
+    exact r.2.symm.trans (Chapter03.Darboux.RI.congr r.1
       (ih.mono Icc_subset_Ici_self)).2.symm
 
 def kernel (f : ℝ → ℝ) (n : ℕ) (x t : ℝ) := (x-t)^n*f t/(n.factorial:ℝ)
@@ -163,7 +163,7 @@ lemma raiseKernel {f : ℝ → ℝ} (c : ContinuousOn f (Ici a)) (n : ℕ) {x : 
     have k : (n.factorial:ℝ) ≠ 0 := by positivity
     simp; field_simp
   exact r.1.2.2.trans (t.1.2.2.symm.trans
-    (Lebl.BasicAnalysis1.Chapter05.p188_l43 t.1.2.1 (g := kernel f (n+1) x)
+    (Chapter03.Darboux.RI.congr t.1.2.1 (g := kernel f (n+1) x)
       (fun t ht => (step t ht).2)).2.symm)
 
 theorem exercise_7_2_23_b {f y : ℝ → ℝ} {n : ℕ} (h : zeroJet a f (n+1) y) {x : ℝ}
@@ -182,7 +182,7 @@ theorem exercise_7_2_23_b {f y : ℝ → ℝ} {n : ℕ} (h : zeroJet a f (n+1) y
       unfold onPair kernel
       exact ((ContinuousOn.pow (by fun_prop) n).mul w).div_const _
     have r := columnOrders p (fun _ h => h.1) continuous_const continuous_id t
-    exact (Lebl.BasicAnalysis1.Chapter05.p188_l43 r.1.2.1
+    exact (Chapter03.Darboux.RI.congr r.1.2.1
       (g := repeated a f (n+1)) (fun s hs => (ih hs.1).symm)).2
 
 theorem example_7_2_11 {f y z : ℝ → ℝ} (c : ContinuousOn f (Ici a)) (k : ContinuousOn z (Ici a))

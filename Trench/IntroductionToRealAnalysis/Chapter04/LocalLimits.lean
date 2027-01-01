@@ -9,7 +9,7 @@ open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeri
 open scoped Topology
 variable {u : ℕ → ℝ} {a b r : ℝ} {S : Set ℝ}
 
-open Lebl.BasicAnalysis1.Chapter05 in
+open Chapter03.Darboux Chapter02.RealFunctions in
 -- @264:24-26 FiniteDenominatorIndicatorsAndDirichletLimit
 theorem exercise_4_4_3 (e : a < b) :
     (∀ n, RI (denominatorFlag n) a b) ∧ PW denominatorFlag dirichlet univ ∧ ¬RI dirichlet a b := by
@@ -17,8 +17,8 @@ theorem exercise_4_4_3 (e : a < b) :
   refine ⟨fun n => ?_,?_,fun h => ?_⟩
   · obtain ⟨M,k⟩ := exists_nat_gt (max (-a) b)
     have d := Chapter02.RealFunctions.boundedSmallDen (n+1) M
-    apply (proposition_5_2_10 (g := denominatorFlag n)
-      (lemma_5_2_7 (f := fun _ => 0) e.le continuousOn_const) d ?_).1
+    apply (finiteChange (g := denominatorFlag n)
+      (continuousRI (f := fun _ => 0) e.le continuousOn_const) d ?_).1
     rintro x ⟨hx,v⟩
     refine (if_neg ?_).symm
     rintro ⟨q,w,l⟩
@@ -27,8 +27,8 @@ theorem exercise_4_4_3 (e : a < b) :
   · intro x hx
     have d := example_4_4_4 x hx
     by_cases p : x ∈ range ((↑) : ℚ → ℝ)
-    · simpa [dirichlet,show ¬Irrational x from fun h => h p,indicator_of_mem p] using d
-    simpa [dirichlet,show Irrational x from p,indicator_of_notMem p] using d
+    · simpa [dirichlet,p,indicator_of_mem p] using d
+    simpa [dirichlet,p,indicator_of_notMem p] using d
   · obtain ⟨_,l,t⟩ := Chapter03.example_3_1_5 e.le
     linarith [h.2.2]
 

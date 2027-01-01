@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Asymptotics
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 
 theorem exercise_3_4_21 {f : ℝ → ℝ} {p A : ℝ} (H : LocalOn f (Ici 0))
@@ -20,12 +20,12 @@ theorem exercise_3_4_21 {f : ℝ → ℝ} {p A : ℝ} (H : LocalOn f (Ici 0))
       area w x y = y^(p+1)/(p+1)-x^(p+1)/(p+1) := by
     have E : EqOn (kernel (-p)) w (Icc x y) := fun t ht => by
       rw [kernel,rpow_neg (hx.trans_le ht.1).le,one_div,inv_inv]
-    rw [(p188_l43 (power_local _ _ hx _ (hx.trans_le e) e) E).2,
-      p215_l03 hx e (show -p ≠ 1 by linarith),show 1- -p = p+1 by ring]
+    rw [(RI.congr (power_local _ _ hx _ (hx.trans_le e) e) E).2,
+      kernelArea hx e (show -p ≠ 1 by linarith),show 1- -p = p+1 by ring]
   obtain ⟨M,_,m⟩ := absoluteBound (H 0 (mem_Ici.mpr le_rfl) 1 (mem_Ici.mpr zero_le_one) zero_le_one).2.1
   let u := fun t => g t+M*w t
   have I : LocalOn u (Ioc 0 1) := fun _ X _ Y e =>
-    (exercise_5_2_2 (J _ X.1 _ Y.1 e) ((K _ X.1 _ Y.1 e).scale M).1).1
+    (RI.add (J _ X.1 _ Y.1 e) ((K _ X.1 _ Y.1 e).scale M).1).1
   have W : AtLeft w 0 1 (1/(p+1)) := by
     refine ⟨zero_lt_one,fun _ hx => K _ hx.1 _ (mem_Ioi.mpr zero_lt_one) hx.2,?_⟩
     have U : Tendsto (fun x : ℝ => x) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
@@ -46,7 +46,7 @@ theorem exercise_3_4_21 {f : ℝ → ℝ} {p A : ℝ} (H : LocalOn f (Ici 0))
     filter_upwards [Ioc_mem_nhdsGT zero_lt_one] with x hx
     have R := (K _ hx.1 _ (mem_Ioi.mpr zero_lt_one) hx.2).scale M
     unfold u
-    rw [(exercise_5_2_2 (J _ hx.1 _ (mem_Ioi.mpr zero_lt_one) hx.2) R.1).2,R.2,add_sub_cancel_right]
+    rw [(RI.add (J _ hx.1 _ (mem_Ioi.mpr zero_lt_one) hx.2) R.1).2,R.2,add_sub_cancel_right]
   let F := fun x => D+area g 1 x
   refine ⟨F,fun x hx => ⟨hx,fun _ hy => J _ hy.1 _ hx hy.2,(Z.add_const _).congr' ?_⟩,?_⟩
   · filter_upwards [self_mem_nhdsWithin] with y hy using (J.split hy (mem_Ioi.mpr zero_lt_one) hx).symm
@@ -66,8 +66,8 @@ theorem exercise_3_4_21 {f : ℝ → ℝ} {p A : ℝ} (H : LocalOn f (Ici 0))
   have R := K _ a _ b hx
   have S := R.scale (-A)
   have Q := R.scale δ
-  have U := exercise_5_2_2 (J _ a _ b hx) S.1
-  have Y := p216_l116 U.1 Q.1 (fun y hy => by
+  have U := RI.add (J _ a _ b hx) S.1
+  have Y := dominatedArea U.1 Q.1 (fun y hy => by
     have h := (k y hy.1).2
     rw [Real.dist_eq] at h
     have m : 0 < w y := rpow_pos_of_pos (a.trans_le hy.1) _

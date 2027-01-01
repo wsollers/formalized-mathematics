@@ -3,8 +3,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Elementary
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Set MeasureTheory Real Lebl.BasicAnalysis2.Chapter10 Matrix
-open Lebl.BasicAnalysis1.Chapter05 (Has area)
+open Set MeasureTheory Real Boxes Matrix
+open Chapter03.Darboux (Has area)
 open scoped Classical Matrix
 
 def rootWeight (x y : ℝ) := x*y / √(x^2+y^2)
@@ -172,7 +172,7 @@ theorem exercise_7_2_21 :
 def wedge := {z : X PairAxis | let x := z (.inl 0); let y := z (.inr 0)
   y ≤ x ∧ x ≤ 4*y ∧ x+2*y ∈ Icc 1 3}
 
-theorem exercise_7_3_14_a : Jordan wedge ∧ Lebl.BasicAnalysis2.Chapter10.Content wedge = 2/3 := by
+theorem exercise_7_3_14_a : Jordan wedge ∧ Boxes.Content wedge = 2/3 := by
   let S := region 1 3 (fun u => u/6) (fun u => u/3)
   let A := transvection (Sum.inl (0:Fin 1) : PairAxis) (.inr 0) (-2:ℝ)
   have c : IsCompact S ∧ Jordan S :=
@@ -207,12 +207,12 @@ theorem exercise_7_3_14_a : Jordan wedge ∧ Lebl.BasicAnalysis2.Chapter10.Conte
     refine rows (fun u => 1/6*u+0) (fun u hu => ?_) ?_
     · convert! constant (show u/6 ≤ u/3 by linarith [hu.1]) 1 using 1; ring
     convert! affine (show (1:ℝ) ≤ 3 by norm_num) (1/6) 0 using 1; norm_num
-  have V : Lebl.BasicAnalysis2.Chapter10.Content S = 2/3 := H.2.2
+  have V : Boxes.Content S = 2/3 := H.2.2
   have k := theorem_7_3_7 c.1 c.2 A.toLin' (by rw [LinearMap.det_toLin',d]; norm_num)
   rw [w,LinearMap.det_toLin',d,V] at k
   simpa using k
 
-theorem answer_7_3_14_a_counterexample : Lebl.BasicAnalysis2.Chapter10.Content wedge ≠ 4/9 := by
+theorem answer_7_3_14_a_counterexample : Boxes.Content wedge ≠ 4/9 := by
   rw [exercise_7_3_14_a.2]; norm_num
 
 abbrev ExtendedRadialQuotient := @exercise_7_2_5_c_corrected -- 491:37-43

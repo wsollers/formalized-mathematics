@@ -5,8 +5,8 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis1.Chapter05 (Has area continuousBridge)
-open Lebl.BasicAnalysis2.Chapter10 (OnRegion RegionInt)
+open Chapter03.Darboux (Has area continuousBridge)
+open Boxes (OnRegion RegionInt)
 open MeasureTheory Filter Real Set
 open scoped Topology
 
@@ -150,9 +150,9 @@ theorem exercise_7_2_24 {a : ℝ} (p : 0 < a) :
       convert! ((hasDerivAt_id' y).div_const a).arctan using 1
       have B := t y
       field_simp; ring
-    have A := (Lebl.BasicAnalysis1.Chapter05.p188_l43 s.1.2.1
+    have A := (Chapter03.Darboux.RI.congr s.1.2.1
       (g := fun y => a/(y^2+a^2)-exp (-(R*y))*tailFactor a R y) (fun y _ => (Y y).2)).2
-    have B := (Lebl.BasicAnalysis1.Chapter05.p188_l43 r.1.2.1
+    have B := (Chapter03.Darboux.RI.congr r.1.2.1
       (g := fun x => sineWeight a x-exp (-(R*x))*sineWeight a x) (fun x _ => (X x).2)).2
     have D := d R
     rw [s.1.2.2,continuousBridge h.le (by fun_prop),intervalIntegral.integral_sub

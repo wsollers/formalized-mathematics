@@ -4,14 +4,14 @@ import Mathlib.Topology.Algebra.Polynomial
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 variable {f g : ℝ → ℝ} {a b c : ℝ}
 
 theorem shift_tail {s : Set ℝ} (H : LocalOn f s) (A : a ∈ s) (B : b ∈ s)
     (M : s ∈ (atTop : Filter ℝ)) : Conv f a atTop ↔ Conv f b atTop := by
-  exact ⟨fun ⟨_,t⟩ => ⟨_,(p215_l24 H A B M).1.mp t⟩,
-    fun ⟨_,t⟩ => ⟨_,(p215_l24 H B A M).1.mp t⟩⟩
+  exact ⟨fun ⟨_,t⟩ => ⟨_,(tailShift H A B M).1.mp t⟩,
+    fun ⟨_,t⟩ => ⟨_,(tailShift H B A M).1.mp t⟩⟩
 
 theorem scale_iff (H : LocalOn f (Ici a)) (e : c ≠ 0) :
     Conv (fun t => c*f t) a atTop ↔ Conv f a atTop := by
@@ -25,7 +25,7 @@ theorem tail_congr (H : LocalOn f (Ici a)) (e : EqOn f g (Ici a)) :
   intro L
   apply tendsto_congr'
   filter_upwards [eventually_ge_atTop a] with x hx
-  exact (p188_l43 (H _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx) (e.mono Icc_subset_Ici_self)).2.symm
+  exact (RI.congr (H _ (mem_Ici.mpr le_rfl) _ (mem_Ici.mpr hx) hx) (e.mono Icc_subset_Ici_self)).2.symm
 
 theorem whole_line (h : Continuous f) :
     (∃ L, SplitLimit f univ atBot atTop 0 L) ↔
@@ -34,13 +34,13 @@ theorem whole_line (h : Continuous f) :
   have j : LocalOn (fun t => f (-t)) univ := local_cont ordConnected_univ (h.comp continuous_id.neg).continuousOn
   have W (x : ℝ) (hx : 0 ≤ x) : area (fun t => f (-t)) 0 x = area f (-x) 0 := by
     have k := theorem_3_3_17 (G := fun t => -t) (g := fun _ => -1)
-      (fun t _ => (hasDerivAt_id' t).neg.hasDerivWithinAt) (example_5_1_11 hx _).1
+      (fun t _ => (hasDerivAt_id' t).neg.hasDerivWithinAt) (constantArea hx _).1
       (a := -x) (b := 0) (fun _ ht => ⟨neg_le_neg ht.2,neg_nonpos.mpr ht.1⟩)
       h.continuousOn
     have r := k.2
     simp only [neg_zero,mul_neg_one] at r
-    rw [(exercise_5_2_1 (j 0 (mem_univ _) x (mem_univ _) hx)).2,
-      (p188_l49 f 0 (-x)).1] at r
+    rw [(RI.neg (j 0 (mem_univ _) x (mem_univ _) hx)).2,
+      (reversal f 0 (-x)).1] at r
     exact neg_injective r
   rw [← shift_tail i (mem_univ 0) (mem_univ 1) univ_mem,
       ← shift_tail j (mem_univ 0) (mem_univ 1) univ_mem]
@@ -118,7 +118,7 @@ theorem exercise_3_4_12 (P Q : Polynomial ℝ) (k : ∀ x, Q.eval x ≠ 0) :
   · have Z : Conv (fun _ => 0) 1 atTop := by
       refine ⟨0,tendsto_const_nhds.congr' ?_⟩
       filter_upwards [eventually_ge_atTop (1:ℝ)] with x hx
-      simpa using (example_5_1_11 hx 0).2.symm
+      simpa using (constantArea hx 0).2.symm
     simp [h,Z]
   have H : P.comp (-X) ≠ 0 := by
     intro t

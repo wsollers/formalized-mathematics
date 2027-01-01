@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter06.RootBranches
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set Real WithLp Matrix Filter
+open Boxes Set Real WithLp Matrix Filter
 open Lebl.BasicAnalysis2.Chapter08 (complexSquare)
 open scoped Matrix Topology
 
@@ -147,7 +147,7 @@ theorem p522_l27 {a b : ℝ} (p : 0 < a) :
   have t := d.hasFDerivAt
   rw [← Chapter06.p392_l03 d] at t
   have j := p522_l36 d ((r.1.eventually_mem (k x hx)).mono fun _ h => l h)
-  rw [Lebl.BasicAnalysis2.Chapter08.normSquarePlane] at j
+  rw [EuclideanSpace.real_norm_sq_eq,Fin.sum_univ_two] at j
   exact (plainJac (x := p521_l77 x) t).trans j
 
 theorem p522_l29 {a b : ℝ} (p : 0 < a) (h : a ≤ b) :
@@ -207,7 +207,7 @@ theorem p522_l40 {a b : ℝ} (p : 0 < a) (h : a ≤ b) :
   refine ⟨r,e.trans ?_⟩
   change RegionInt S _ = _
   have a₀ := (theorem_7_1_24 r (1/4)).2
-  unfold RegionInt p125_l03 at a₀ ⊢
+  unfold RegionInt at a₀ ⊢
   rw [v,a₀]; ring
 
 theorem p522_l56 (a b : ℝ) :

@@ -3,7 +3,7 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real MeasureTheory RealSequences Lebl.BasicAnalysis1.Chapter05
+open Filter Set Real MeasureTheory RealSequences Chapter03.Darboux
 open scoped Topology Interval
 
 lemma displacedPower (p c : ℝ) (k : ℕ) :

@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Asymptotics
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open Chapter02 (p106_l63)
 open scoped Topology
@@ -14,11 +14,11 @@ theorem ends_congr (w : EqOn f g s) (h : a ∈ s) (o : s.OrdConnected) :
   have U {f g : ℝ → ℝ} (w : EqOn f g s) (T : EndsAt f s a L) : EndsAt g s a L := by
     obtain ⟨i,l,u,p,q,e⟩ := T
     have K {x y : ℝ} (X : x ∈ s) (Y : y ∈ s) (r : x ≤ y) :=
-      p188_l43 (i _ X _ Y r) (w.mono (o.out X Y))
+      RI.congr (i _ X _ Y r) (w.mono (o.out X Y))
     have A {x y : ℝ} (X : x ∈ s) (Y : y ∈ s) : area g x y = area f x y := by
       rcases le_total x y with z|z
       · exact (K X Y z).2
-      rw [(p188_l49 g x y).1,(p188_l49 f x y).1,(K Y X z).2]
+      rw [(reversal g x y).1,(reversal f x y).1,(K Y X z).2]
     refine ⟨fun _ X _ Y z => (K X Y z).1,l,u,?_,?_,e⟩
     · intro ε z
       obtain ⟨c,hc,k⟩ := p ε z
@@ -180,9 +180,9 @@ theorem exercise_3_4_10 (k : ℕ) (p : ℝ)
   have B : Conv (kernel p) (G a) atTop ↔ Conv (kernel p) 1 atTop := by
     constructor
     · rintro ⟨L,t⟩
-      exact ⟨_,(p215_l24 (power_local p) P (mem_Ioi.mpr zero_lt_one) (Ioi_mem_atTop 0)).1.mp t⟩
+      exact ⟨_,(tailShift (power_local p) P (mem_Ioi.mpr zero_lt_one) (Ioi_mem_atTop 0)).1.mp t⟩
     rintro ⟨L,t⟩
-    exact ⟨_,(p215_l24 (power_local p) (mem_Ioi.mpr zero_lt_one) P (Ioi_mem_atTop 0)).1.mp t⟩
+    exact ⟨_,(tailShift (power_local p) (mem_Ioi.mpr zero_lt_one) P (Ioi_mem_atTop 0)).1.mp t⟩
   rw [← conv_power,← B,← U]
   apply exists_congr
   intro L

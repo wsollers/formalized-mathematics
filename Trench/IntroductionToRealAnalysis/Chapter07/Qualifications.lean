@@ -3,8 +3,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Switching
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Real
-open Lebl.BasicAnalysis1.Chapter05 (RI)
+open Boxes Set MeasureTheory Real
+open Chapter03.Darboux (RI)
 open scoped Classical Matrix
 
 theorem p465_l17_counterexample :
@@ -21,22 +21,22 @@ theorem exercise_7_2_10_counterexample :
       ¬ RI (fun x => upper (segmentBox 0 1) (fun y => F x (y 0))) 0 1 := by
   let g := fun x : ℝ => if x ∈ Chapter02.RealFunctions.rationals then (0:ℝ) else 1
   let F := fun x y : ℝ => if y ≤ 1 then g x else 0
-  have r := theorem_10_1_15 (s := planeBox 0 1 2 3) (f := fun _ => 0)
+  have r := continuousBox (s := planeBox 0 1 2 3) (f := fun _ => 0)
     isCompact_Icc continuousOn_const
-  refine ⟨F,(p096_l60 r (g := fun x => F (x 0) (x 1)) ?_).1,?_⟩
+  refine ⟨F,(congrBox r (g := fun x => F (x 0) (x 1)) ?_).1,?_⟩
   · intro x hx
     exact if_neg (by linarith [show 2 ≤ x 1 from hx.1 1])
   have e (x : ℝ) : upper (segmentBox 0 1) (fun y => F x (y 0)) = g x := by
-    have h := proposition_10_1_6 (s := segmentBox 0 1) (f := fun y => F x (y 0))
+    have h := darbouxBounds (s := segmentBox 0 1) (f := fun y => F x (y 0))
       (m := g x) (M := g x) isCompact_Icc (by
         intro y hy; simp [F,(segmentMem.mp hy).2])
     have v : volume.real (segmentBox 0 1) = 1 := by
-      erw [(volumes (show (0:Line) ≤ 1 from zero_le_one)).1]; simp [BoxVolume,p091_l17]
+      erw [(volumes (show (0:Line) ≤ 1 from zero_le_one)).1]; simp [BoxVolume]
     rw [v,mul_one] at h
     exact le_antisymm h.2.2 (h.1.trans h.2.1)
   simp_rw [e]
   intro h
-  have q := (p091_l07 zero_le_one g).2.2.1.mpr h
+  have q := (intervalBox zero_le_one g).1.mpr h
   obtain ⟨l,u⟩ := denseExtremes (a := (0:Line)) (b := 1) (m := 0) (M := 1)
     (f := fun x => g (x 0)) (by intro x _; unfold g; split <;> simp) (by
       intro a b _ k
@@ -46,7 +46,7 @@ theorem exercise_7_2_10_counterexample :
       exact ⟨⟨_,i _ hx,if_pos p⟩,_,i _ hy,if_neg t⟩)
   have w := q.2.2
   erw [l,u,(volumes (show (0:Line) ≤ 1 from zero_le_one)).1] at w
-  norm_num [BoxVolume,p091_l17] at w
+  norm_num [BoxVolume] at w
 
 theorem answer_7_2_14_d_counterexample :
     ∃ r ∈ Ioo (-1:ℝ) 0, exp (2*r) = -2*r ∧
@@ -61,13 +61,13 @@ theorem answer_7_2_19_a_counterexample :
     RInt (planeBox 0 2 0 2) (fun x => ∑ i, x i) ≠ 3 := by
   rw [(exercise_7_2_19_a (show (![0,0] : Plane) ≤ ![2,2] by
     intro i; fin_cases i <;> norm_num)).2]
-  norm_num [BoxVolume,p091_l17,Fin.prod_univ_two,Fin.sum_univ_two]
+  norm_num [BoxVolume,Fin.prod_univ_two,Fin.sum_univ_two]
 
 theorem answer_7_2_19_b_counterexample :
     RInt (planeBox 0 2 0 2) (fun x => ∑ i, (x i)^2) ≠ 10/3 := by
   rw [(exercise_7_2_19_b (show (![0,0] : Plane) ≤ ![2,2] by
     intro i; fin_cases i <;> norm_num)).2]
-  norm_num [BoxVolume,p091_l17,Fin.prod_univ_two,Fin.sum_univ_two]
+  norm_num [BoxVolume,Fin.prod_univ_two,Fin.sum_univ_two]
 
 theorem answer_7_2_19_c_counterexample :
     RInt (planeBox 0 2 0 2) (fun x => ∏ i, x i) ≠ 1 := by
@@ -130,15 +130,15 @@ theorem answer_7_3_24_a_counterexample :
     let α : Plane := ![0,1]
     let β : Plane := ![2,2]
     let A : Matrix (Fin 2) (Fin 2) ℝ := 1
-    Lebl.BasicAnalysis2.Chapter10.Content (slabs A (fun _ => α 0) β) ≠ (∏ i, (β i-α i)) / |A.det| := by
+    Boxes.Content (slabs A (fun _ => α 0) β) ≠ (∏ i, (β i-α i)) / |A.det| := by
   intro α β A
   have w : (fun _ : Fin 2 => α 0) = (![0,0] : Plane) := by
     ext i; fin_cases i <;> rfl
   rw [w]
-  change Lebl.BasicAnalysis2.Chapter10.Content (slabs (1 : Matrix (Fin 2) (Fin 2) ℝ) ![0,0] ![2,2]) ≠ _
+  change Boxes.Content (slabs (1 : Matrix (Fin 2) (Fin 2) ℝ) ![0,0] ![2,2]) ≠ _
   rw [(exercise_7_3_24_a (A := 1) (by simp) (show (![0,0] : Plane) ≤ ![2,2] by
     intro i; fin_cases i <;> norm_num)).2]
-  norm_num [A,α,β,BoxVolume,p091_l17,Fin.prod_univ_two]
+  norm_num [A,α,β,BoxVolume,Fin.prod_univ_two]
 
 theorem exercise_7_3_24_b_counterexample :
     let α : Plane := ![0,1]
@@ -146,7 +146,7 @@ theorem exercise_7_3_24_b_counterexample :
     let A : Matrix (Fin 2) (Fin 2) ℝ := 1
     let c : Plane := ![0,1]
     let S := slabs A (fun _ => α 0) β
-    RegionInt S (fun x => c ⬝ᵥ x) ≠ Lebl.BasicAnalysis2.Chapter10.Content S / 2 * ∑ i, (Aᵀ⁻¹ *ᵥ c) i * (α i+β i) := by
+    RegionInt S (fun x => c ⬝ᵥ x) ≠ Boxes.Content S / 2 * ∑ i, (Aᵀ⁻¹ *ᵥ c) i * (α i+β i) := by
   intro α β A c S
   have w : (fun _ : Fin 2 => α 0) = (![0,0] : Plane) := by
     ext i; fin_cases i <;> rfl
@@ -157,7 +157,7 @@ theorem exercise_7_3_24_b_counterexample :
   have k := (exercise_7_3_24_b_corrected (A := 1) (by simp) h ![0,1]).2
   unfold c
   rw [k,(exercise_7_3_24_a (A := 1) (by simp) h).2]
-  norm_num [A,α,β,BoxVolume,p091_l17,Fin.prod_univ_two,Fin.sum_univ_two]
+  norm_num [A,α,β,BoxVolume,Fin.prod_univ_two,Fin.sum_univ_two]
 
 abbrev ArcExcludesItsCenter := @p465_l17_counterexample -- 465:9-20
 abbrev UndefinedRadialCorner := @exercise_7_2_5_c_counterexample -- 491:37-43

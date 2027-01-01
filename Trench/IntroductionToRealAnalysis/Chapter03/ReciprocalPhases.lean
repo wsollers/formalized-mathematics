@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Asymptotics
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open scoped Topology
 
 private theorem no_cos : ¬ ∃ L, Tendsto (fun x : ℝ => cos (1/x)) (𝓝[>] 0) (𝓝 L) := by

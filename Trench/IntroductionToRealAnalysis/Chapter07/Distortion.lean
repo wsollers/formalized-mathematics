@@ -1,12 +1,11 @@
 import Trench.IntroductionToRealAnalysis.Chapter07.Substitution
-import Lebl.BasicAnalysis2.Chapter10.Cantor
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxProducts
 
-import Lebl.BasicAnalysis2.Chapter10.SubstitutionDetails
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
 open MeasureTheory hiding Content
-open Lebl.BasicAnalysis2.Chapter10 Set Metric Matrix
+open Boxes Set Metric Matrix
 open scoped Classical Matrix ENNReal
 variable {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι]
 
@@ -37,13 +36,13 @@ theorem lemma_7_3_10 {x : X ι} {r M : ℝ} {G : X ι → X ι} (p : 0 ≤ r)
       (LinearMap.toMatrix' (fderiv ℝ (A.symm ∘ G) y).toLinearMap) ≤ M) :
     Content (G '' closedBall x r) ≤
       |A.toLinearEquiv.toLinearMap.det| * M^Fintype.card ι * Content (closedBall x r) := by
-  have j := exercise_10_5_2 (isCompact_closedBall x r).isBounded (convex_closedBall x r)
+  have j := convexJordan (isCompact_closedBall x r).isBounded (convex_closedBall x r)
   have t := (theorem_7_3_5 (isCompact_closedBall _ _) j c).2
   obtain ⟨u,o,k,d,_,_⟩ := c
   have w : ∀ y ∈ closedBall x r, DifferentiableAt ℝ (A.symm ∘ G) y :=
     fun y hy => A.symm.differentiableAt.comp y
       ((d.contDiffAt (o.mem_nhds (k hy))).differentiableAt one_ne_zero)
-  have b := p114_l31 p w (fun y hy => rowControl _ q (h y hy))
+  have b := ballImage p w (fun y hy => rowControl _ q (h y hy))
   let B := closedBall (A.symm (G x)) (M*r)
   have s : G '' closedBall x r ⊆ A.toLinearEquiv.toLinearMap '' B := by
     rintro _ ⟨y,hy,rfl⟩
@@ -68,7 +67,7 @@ theorem p508_l12_corrected {x : X ι} {r : ℝ} {G : X ι → X ι}
     exact h x (k (mem_closedBall_self p))
   obtain ⟨A,e⟩ := derivativeEquiv z
   refine ⟨A,e,fun M q h => ?_⟩
-  rw [Jac,p134_l65,← e]
+  rw [Jac,← e]
   exact lemma_7_3_10 p c A q h
 
 abbrev InverseNormalizedCubeDistortion := @lemma_7_3_10 -- 506:55-507:68

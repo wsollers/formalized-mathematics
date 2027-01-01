@@ -4,7 +4,7 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Matrix Real WithLp Metric
+open Boxes Set MeasureTheory Matrix Real WithLp Metric
 open scoped Classical Topology ENNReal Matrix
 variable {ι : Type} [Fintype ι]
 
@@ -111,15 +111,15 @@ lemma roundData : IsCompact (ballOne ι) ∧ Convex ℝ (ballOne ι) := by
     (convex_closedBall (0 : EuclideanSpace ℝ ι) 1).linear_preimage e.symm.toLinearEquiv.toLinearMap⟩
 
 lemma ballMeasure :
-    Jordan (ballOne ι) ∧ Lebl.BasicAnalysis2.Chapter10.Content (ballOne ι) = volume.real (closedBall (0 : EuclideanSpace ℝ ι) 1) := by
-  have j := exercise_10_5_2 (roundData (ι := ι)).1.isBounded roundData.2
+    Jordan (ballOne ι) ∧ Boxes.Content (ballOne ι) = volume.real (closedBall (0 : EuclideanSpace ℝ ι) 1) := by
+  have j := convexJordan (roundData (ι := ι)).1.isBounded roundData.2
   refine ⟨j,?_⟩
   rw [contentVolume j,ballCoordinates,measureReal_def,measureReal_def,
     (PiLp.volume_preserving_toLp ι).measure_preimage measurableSet_closedBall.nullMeasurableSet]
 
 theorem exercise_7_3_25 (a : X ι) (h : ∀ i, a i ≠ 0) :
     let s := {x : X ι | ∑ i, (x i)^2/(a i)^2 ≤ 1}
-    Jordan s ∧ Lebl.BasicAnalysis2.Chapter10.Content s = |∏ i, a i| * Lebl.BasicAnalysis2.Chapter10.Content (ballOne ι) := by
+    Jordan s ∧ Boxes.Content s = |∏ i, a i| * Boxes.Content (ballOne ι) := by
   intro s
   have w : (diagonal a).toLin' '' ballOne ι = s := by
     ext x
@@ -133,11 +133,11 @@ theorem exercise_7_3_25 (a : X ι) (h : ∀ i, a i ≠ 0) :
     change diagonal a *ᵥ (fun i => x i/a i) = x
     ext i; rw [mulVec_diagonal,mul_div_cancel₀ _ (h i)]
   simpa only [w,LinearMap.det_toLin',det_diagonal] using
-    proposition_10_7_1 (diagonal a).toLin' roundData.1.isBounded roundData.2
+    linearImage (diagonal a).toLin' roundData.1.isBounded roundData.2
 
 theorem exercise_7_3_18 (a b c : ℝ) (p : 0 < a) (q : 0 < b) (r : 0 < c) :
     let S := {x : X (Fin 3) | (x 0)^2/a^2+(x 1)^2/b^2+(x 2)^2/c^2 ≤ 1}
-    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = 4*π*a*b*c/3 := by
+    Jordan S ∧ Boxes.Content S = 4*π*a*b*c/3 := by
   intro S
   have h := exercise_7_3_25 ![a,b,c] (by intro i; fin_cases i <;> simp [p.ne',q.ne',r.ne'])
   simp only [Fin.sum_univ_three,Fin.prod_univ_succ,Matrix.cons_val_zero,Matrix.cons_val_one,

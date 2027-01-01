@@ -1,5 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Series
-import Lebl.BasicAnalysis1.Chapter05.IntegralTest
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 import Trench.IntroductionToRealAnalysis.Chapter04.EulerDecimal
 import Mathlib.Analysis.Normed.Group.Tannery
 
@@ -10,7 +10,7 @@ open scoped Topology
 variable {x y : ℕ → ℝ} {a b r : ℝ}
 
 -- @217:6-52 IntegralTestOnIntegerRay
-abbrev theorem_4_3_10 := @Lebl.BasicAnalysis1.Chapter05.proposition_5_5_13
+abbrev theorem_4_3_10 := @Chapter03.Darboux.integralComparison
 -- @217:53-79 PowerSeriesOfReciprocals
 abbrev example_4_3_7_power := pSeries
 -- @217:53-79 SingleLogarithmDenominatorThreshold
@@ -73,7 +73,7 @@ theorem exercise_4_3_7 (h : ∀ n, 0 ≤ y n ∧ y n ≤ x n ∧ x n ≤ y (n+1)
     (comparison (fun _ => (h _).1.trans (h _).2.1) (fun _ => (h _).2.2)).1
       ((tailConv 1).mp t)⟩
 
-open Lebl.BasicAnalysis1.Chapter05 in
+open Chapter03.Darboux in
 -- @239:71-81 PositiveIntegralByUnitCells
 theorem exercise_4_3_9 {f : ℝ → ℝ} (u : Ray f a) (p : ∀ z ≥ a, 0 ≤ f z) :
     (∃ L, HasTail f a L) ↔ seriesConv (fun n => area f (a+n) (a+n+1)) := by
@@ -92,7 +92,7 @@ theorem exercise_4_3_9 {f : ℝ → ℝ} (u : Ray f a) (p : ∀ z ≥ a, 0 ≤ f
   · rintro ⟨L,h⟩
     by_contra k
     exact not_tendsto_nhds_of_tendsto_atTop
-      (((proposition_5_5_4_i u p).2 (fun b => k (positiveConverges u p b))).comp t) L h
+      (((tailSup u p).2 (fun b => k (positiveConverges u p b))).comp t) L h
 
 -- @240:46-60 EulerDecimalBounds
 abbrev p240_l46 := EulerDecimal.bounds

@@ -2,14 +2,14 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Comparison
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {s : Set ℝ} {a M L : ℝ} {r : Filter ℝ} [r.NeBot] {u v f g d : ℝ → ℝ}
 
 theorem bounded_zero (h : ∀ᶠ x in r, |f x| ≤ M) (k : Tendsto g r (𝓝 0)) :
     Tendsto (fun x => f x*g x) r (𝓝 0) := by
-  apply p202_l118
+  apply limitOfLe
   intro ε e
   have t := k.abs.const_mul M
   rw [abs_zero,mul_zero] at t
@@ -21,7 +21,7 @@ theorem bounded_primitive (E : RightEnd a s r) (i : LocalOn f s) (k : Conv f a r
     ∃ M, ∀ x ∈ s, |area f a x| ≤ M := by
   obtain ⟨L,t⟩ := k
   obtain ⟨c,hc,e,w⟩ := E.base _ (t.abs.eventually (gt_mem_nhds (lt_add_one |L|)))
-  obtain ⟨M,m⟩ := isCompact_Icc.bddAbove_image (theorem_5_3_3 (i a E.start c hc e.le)).1.abs
+  obtain ⟨M,m⟩ := isCompact_Icc.bddAbove_image (areaDerivative (i a E.start c hc e.le)).1.abs
   refine ⟨max M (|L|+1),fun x hx => ?_⟩
   rcases le_total x c with z|z
   · exact le_max_of_le_left (m ⟨x,⟨E.lower x hx,z⟩,rfl⟩)
@@ -33,15 +33,15 @@ theorem p173_l14 (E : RightEnd a s r) (h : ContinuousOn f s) (j : DerivativesOn 
   have S := E.segment.out E.start hx
   have l := E.lower _ hx
   have w := theorem_3_3_15 (fun t ht => (j t (S ht)).mono S)
-    (exercise_5_3_4 (h.mono S) (left_mem_Icc.mpr l)) (k _ E.start x hx l)
-    (lemma_5_2_7 l (h.mono S))
+    (areaPrimitive (h.mono S) (left_mem_Icc.mpr l)) (k _ E.start x hx l)
+    (continuousRI l (h.mono S))
   rw [show (fun t => f t*g t) = (fun t => g t*f t) from funext fun _ => mul_comm _ _,
     show (fun t => d t*area f a t) = (fun t => area f a t*d t) from funext fun _ => mul_comm _ _,
     w,(point f a).2]; ring
 abbrev TruncatedPartsAtRegularBase := @p173_l14 -- 173:14-22
 
 theorem primitive_local (E : RightEnd a s r) (h : LocalOn f s) : LocalOn (area f a) s :=
-  fun x hx y hy e => lemma_5_2_7 e ((theorem_5_3_3 (h a E.start y hy (E.lower _ hy))).1.mono
+  fun x hx y hy e => continuousRI e ((areaDerivative (h a E.start y hy (E.lower _ hy))).1.mono
     (Icc_subset_Icc (E.lower _ hx) le_rfl))
 
 theorem parts_limit (E : RightEnd a s r) (h : ContinuousOn f s) (j : DerivativesOn g d s)
@@ -106,7 +106,7 @@ theorem exercise_3_4_29 (E : RightEnd a s r) (F : ContinuousOn f s) (U : Continu
   refine ⟨_,B.congr' ?_⟩
   filter_upwards [E.mem] with x hx
   have A := E.segment.out E.start hx
-  exact (p188_l43 (lemma_5_2_7 (E.lower x hx) ((U.mul G).mono A))
+  exact (RI.congr (continuousRI (E.lower x hx) ((U.mul G).mono A))
     (fun z hz => by simp only [Pi.mul_apply]; field_simp [(p _ (A hz)).ne'] <;> ring)).2
 abbrev IntegrableDerivativeOfRatioPreservesConvergence := @exercise_3_4_29 -- 181:25-31
 
@@ -116,7 +116,7 @@ theorem theorem_3_4_11 (E : RightEnd a s r) (h : ContinuousOn u s) (w : ¬ Conv 
   intro z
   have F : ContinuousOn v s := fun x hx => (j _ hx).continuousWithinAt
   have N : Absolute (fun x => -(d x/v x^2)) a s r :=
-    ⟨fun x hx y hy e => (exercise_5_2_1 (k.1 x hx y hy e)).1,by simpa using k.2⟩
+    ⟨fun x hx y hy e => (RI.neg (k.1 x hx y hy e)).1,by simpa using k.2⟩
   have D : DerivativesOn (fun x => 1/v x) (fun x => -(d x/v x^2)) s := by
     intro x hx
     simpa [neg_div,Pi.div_def] using! (hasDerivWithinAt_const x s (1:ℝ)).div (j x hx) (p _ hx).ne'

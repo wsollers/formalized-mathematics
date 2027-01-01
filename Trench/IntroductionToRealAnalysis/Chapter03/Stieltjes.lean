@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Criteria
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter
+open Chapter03.Darboux Set Filter
 open scoped Topology
 variable {a b c d ε v u r s K : ℝ} {f g : ℝ → ℝ}
 

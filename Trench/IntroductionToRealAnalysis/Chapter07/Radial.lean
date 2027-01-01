@@ -2,8 +2,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Calculations
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 Set MeasureTheory Real Matrix
-open Lebl.BasicAnalysis1.Chapter05 (Has continuousBridge)
+open Boxes Set MeasureTheory Real Matrix
+open Chapter03.Darboux (Has continuousBridge)
 open scoped Classical Matrix
 
 lemma compactRing {a b : ℝ} (ha : 0 ≤ a) (hb : a ≤ b) :
@@ -100,7 +100,7 @@ theorem exercise_7_3_12 {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (u v : ℝ)
 
 theorem exercise_7_2_18_a :
     let S := column (annulus 0 2) radiusSq (fun x => 8-radiusSq x)
-    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = 16*π := by
+    Jordan S ∧ Boxes.Content S = 16*π := by
   intro S
   have h : (0:ℝ) ≤ 2 := by norm_num
   have p : Has (fun r => (8-2*r^2)*r) 0 2 8 := by
@@ -117,7 +117,7 @@ theorem exercise_7_2_18_a :
 
 theorem exercise_7_3_20 :
     let S := column (annulus 0 2) (fun _ => 0) (fun x => √(radiusSq x))
-    Jordan S ∧ Lebl.BasicAnalysis2.Chapter10.Content S = 16*π/3 := by
+    Jordan S ∧ Boxes.Content S = 16*π/3 := by
   intro S
   have h : (0:ℝ) ≤ 2 := by norm_num
   have p : Has (fun r => √(r^2)*r) 0 2 (8/3) := by

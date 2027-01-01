@@ -1,14 +1,13 @@
-import Lebl.BasicAnalysis1.Chapter05.Fundamental
-import Lebl.BasicAnalysis1.Chapter05.Grids
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 import Mathlib.Order.Interval.Set.Infinite
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter
+open Chapter03.Darboux Set Filter
 open scoped Topology
 variable {a b c d m M u v ε : ℝ} {f g : ℝ → ℝ}
 
-abbrev p123_l07 := Lebl.BasicAnalysis1.Chapter05.Part
+abbrev p123_l07 := Darboux.Part
 abbrev IntervalPartition := p123_l07 -- 123:7-17
 
 def p123_l17 : {a b : ℝ} → Part a b → ℝ
@@ -37,8 +36,8 @@ abbrev definition_3_1_1 := TaggedLimit
 abbrev AllFineSumsConverge := definition_3_1_1 -- 123:36-44
 
 theorem p124_l03 (e : a ≤ b) : (∃ v, TaggedLimit f a b v) ↔ RI f a b :=
-  ⟨by rintro ⟨v,h⟩; exact ((exercise_5_1_13 e v).mpr h).1,
-    fun h => ⟨_,remark_5_1_15 h⟩⟩
+  ⟨by rintro ⟨v,h⟩; exact ((taggedIff e v).mpr h).1,
+    fun h => ⟨_,RI.tagged h⟩⟩
 abbrev ExistenceAndDarbouxIntegrability := @p124_l03 -- 124:3-10
 
 theorem unit_tag (p : Part a b) (h : p.tag (fun _ => 1) v) : v = b-a := by
@@ -183,16 +182,16 @@ abbrev UnboundedFunctionsFailMeshTest := @theorem_3_1_2 -- 128:3-129:5
 def definition_3_1_3 (f : ℝ → ℝ) (p : Part a b) :=
   ((lo f,hi f),(p.L f,p.U f),(lower f a b,upper f a b))
 abbrev CellExtremaSumsAndIntegrals := @definition_3_1_3 -- 129:21-51
-abbrev p130_l03 := @proposition_5_1_2
+abbrev p130_l03 := @sumBounds
 abbrev BoundsForAllSums := @p130_l03 -- 130:3-6
-abbrev p130_l07 := @proposition_5_1_8
+abbrev p130_l07 := @boundsOrder
 abbrev BoundsForBothEnvelopes := @p130_l07 -- 130:7-19
 
 theorem p129_l18 (e : a ≤ b) (h : Bd f a b) :
     IsLUB (range fun p : Part a b => p.L f) (lower f a b) ∧
     IsGLB (range fun p : Part a b => p.U f) (upper f a b) :=
-  ⟨isLUB_csSup ⟨_,single e,rfl⟩ (p182_l58 h).1,
-    isGLB_csInf ⟨_,single e,rfl⟩ (p182_l58 h).2.1⟩
+  ⟨isLUB_csSup ⟨_,single e,rfl⟩ (sumsBounded h).1,
+    isGLB_csInf ⟨_,single e,rfl⟩ (sumsBounded h).2.1⟩
 abbrev BothRealEnvelopesExist := @p129_l18 -- 129:16-20
 
 theorem theorem_3_1_4_a (h : Bd f a b) (p : Part a b) :
@@ -218,11 +217,11 @@ theorem p132_l35 (e : a ≤ b) (h : Bd f a b) (hp : ∀ x ∈ Icc a b, 0 ≤ f x
       ∀ p : Part a b, p.L f ≤ v ∧ v ≤ p.U f := by
   constructor
   · intro k
-    obtain ⟨i,rfl⟩ := (exercise_5_1_13 e _).mpr k.2
+    obtain ⟨i,rfl⟩ := (taggedIff e _).mpr k.2
     exact ⟨i.2.2,i.bounds⟩
   · rintro ⟨k,w⟩
     have i : RI f a b := ⟨e,h,k⟩
-    exact ⟨hp,(exercise_5_1_13 e _).mp ⟨i,i.determine w⟩⟩
+    exact ⟨hp,(taggedIff e _).mp ⟨i,i.determine w⟩⟩
 abbrev AreaByDarbouxEnclosure := @p132_l35 -- 132:35-133:6
 
 end Trench.IntroductionToRealAnalysis.Chapter03

@@ -1,9 +1,9 @@
 import Trench.IntroductionToRealAnalysis.Chapter07.Samples
-import Lebl.BasicAnalysis2.Chapter09.Leibniz
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxProducts
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Function Set
+open Boxes MeasureTheory Function Set
 open scoped Classical
 variable {ι κ : Type} [Fintype ι] [Fintype κ] {s : Set (X ι)} {t : Set (X κ)}
   {F : X ι → X κ → ℝ} {v : ℝ}
@@ -12,20 +12,20 @@ abbrev p472_l55 := @Sections
 def p473_l03 (s : Set (X ι)) (t : Set (X κ)) (F : X ι → X κ → ℝ) (v : ℝ) :=
   (∀ x ∈ s, Riemann t (F x)) ∧ Riemann s (fun x => RInt t (F x)) ∧
     RInt s (fun x => RInt t (F x)) = v
-abbrev theorem_7_2_1 := @p104_l69
-abbrev p474_l27 := @p105_l56
+abbrev theorem_7_2_1 := @iterated
+abbrev p474_l27 := @betweenSums
 
 theorem corollary_7_2_2 (r : Joint s t F v) (a : ∀ x ∈ s, Riemann t (F x))
     (b : ∀ y ∈ t, Riemann s (fun x => F x y)) :
     RInt s (fun x => RInt t (F x)) = RInt t (fun y => RInt s (fun x => F x y)) := by
-  obtain ⟨u,w⟩ := p106_l55 r a b
+  obtain ⟨u,w⟩ := bothOrders r a b
   exact u.trans w.symm
 
 theorem theorem_7_2_3 (c : IsCompact s) (d : IsCompact t)
     (r : Riemann (crossBox s t) (flatten F)) (q : ∀ y ∈ t, Riemann s (fun x => F x y)) :
     Riemann t (fun y => RInt s (fun x => F x y)) ∧
     RInt t (fun y => RInt s (fun x => F x y)) = RInt (crossBox s t) (flatten F) :=
-  p104_l69 (transpose ((p104_l29 c d).mpr ⟨r,rfl⟩)) q
+  iterated (transpose ((jointIff c d).mpr ⟨r,rfl⟩)) q
 
 -- Associate a coordinate list to the left. Each level requires its
 -- joint integral, recursively for *every* value of the final variable.
@@ -65,13 +65,13 @@ theorem theorem_7_2_4 {n} {S : Set (X (prefixes n))} {f : X (prefixes n) → ℝ
     erw [← e]
     exact .next (fun y hy => (ih y hy).2) i
 
-abbrev theorem_7_2_5 := @p106_l92
+abbrev theorem_7_2_5 := @everyOrder
 theorem example_7_2_5 {a b : X (Fin 3)} {f : X (Fin 3) → ℝ} (p : a ≤ b)
     (c : ContinuousOn f (Icc a b)) : allOrders 3 a b f (RInt (Icc a b) f) :=
   theorem_7_2_5 p c
 abbrev exercise_7_2_2_a := @theorem_7_2_3 (Fin 1) (Fin 2) inferInstance inferInstance
 abbrev exercise_7_2_2_b := @theorem_7_2_3 (Fin 2) (Fin 1) inferInstance inferInstance
-abbrev exercise_7_2_3 := @Lebl.BasicAnalysis2.Chapter09.p065_l13
+abbrev exercise_7_2_3 := @Boxes.continuousSlices
 
 theorem exercise_7_2_9_a (c : IsCompact s) (d : IsCompact t)
     (h : Limited (s ×ˢ t) (uncurry F)) :
@@ -81,8 +81,8 @@ theorem exercise_7_2_9_a (c : IsCompact s) (d : IsCompact t)
     fun x hx => ⟨le_rfl,k x hx⟩
   apply csSup_le (range_nonempty _)
   rintro _ ⟨P,rfl⟩
-  rw [L,p105_l14 _ d]
-  exact (p105_l56 d h w _ _).1.trans (bracket c (sectionBounds d h w) _).1
+  rw [L,splitSum]
+  exact (betweenSums d h w _ _).1.trans (bracket c (sectionBounds d h w) _).1
 
 theorem exercise_7_2_9_b (c : IsCompact s) (d : IsCompact t)
     (h : Limited (s ×ˢ t) (uncurry F)) :
@@ -91,8 +91,8 @@ theorem exercise_7_2_9_b (c : IsCompact s) (d : IsCompact t)
     fun x hx => ⟨(bracket d (sliceBd h hx) ∅).2.1,le_rfl⟩
   apply le_csInf (range_nonempty _)
   rintro _ ⟨P,rfl⟩
-  rw [U,p105_l14 _ d]
-  exact (bracket c (sectionBounds d h w) _).2.2.trans (p105_l56 d h w _ _).2
+  rw [U,splitSum]
+  exact (bracket c (sectionBounds d h w) _).2.2.trans (betweenSums d h w _ _).2
 
 theorem exercise_7_2_10_corrected (c : IsCompact s) (d : IsCompact t)
     (r : Riemann (crossBox s t) (flatten F)) :
@@ -101,7 +101,7 @@ theorem exercise_7_2_10_corrected (c : IsCompact s) (d : IsCompact t)
     Riemann s l ∧ Riemann s u ∧ RInt s l = RInt (crossBox s t) (flatten F) ∧
     RInt s u = RInt (crossBox s t) (flatten F) := by
   intro l u
-  have h := ((p104_l29 c d).mpr ⟨r,rfl⟩).2.2.1
+  have h := ((jointIff c d).mpr ⟨r,rfl⟩).2.2.1
   have k (x) (hx : x ∈ s) : l x ≤ u x := (bracket d (sliceBd h hx) ∅).2.1
   have b := sectionBounds d h (g := l) fun x hx => ⟨le_rfl,k x hx⟩
   have a := sectionBounds d h (g := u) fun x hx => ⟨k x hx,le_rfl⟩
@@ -160,22 +160,22 @@ theorem theorem_7_2_6 {a b : X ι} {S : Set (X (ι ⊕ κ))} {f : X (ι ⊕ κ) 
   have sub : S ⊆ crossBox (Icc a b) (Icc c d) := fun z hz =>
     ⟨k z hz,fun j => (h hz).1 (.inr j),fun j => (h hz).2 (.inr j)⟩
   rw [boxCross] at sub
-  obtain ⟨i,e⟩ := p125_l10 r sub
+  obtain ⟨i,e⟩ := regionBox r sub
   let G := fun (x : X ι) (y : X κ) => S.indicator f (Sum.elim x y)
   have eq : flatten G = S.indicator f := by
     ext z; change S.indicator f (Sum.elim (fun i => z (.inl i)) (fun j => z (.inr j))) = _
     congr 1; ext j; cases j <;> rfl
   have j : Joint (Icc a b) (Icc c d) G (RegionInt S f) :=
-    (p104_l29 isCompact_Icc isCompact_Icc).mpr (by rw [boxCross,eq]; exact ⟨i,e.symm⟩)
+    (jointIff isCompact_Icc isCompact_Icc).mpr (by rw [boxCross,eq]; exact ⟨i,e.symm⟩)
   have v (x) (hx : x ∈ Icc a b) : Riemann (Icc c d) (G x) ∧ g x = RInt (Icc c d) (G x) := by
     have u : fiber S x ⊆ Icc c d := fun y hy =>
       ⟨fun m => (h hy).1 (.inr m),fun m => (h hy).2 (.inr m)⟩
     have E : G x = (fiber S x).indicator (fun y => f (Sum.elim x y)) := by
       ext y; by_cases q : Sum.elim x y ∈ S <;> simp [G,fiber,q]
     rw [E]
-    exact p125_l10 (w x hx) u
-  obtain ⟨l,q⟩ := p104_l69 j fun x hx => (v x hx).1
-  obtain ⟨m,n⟩ := p096_l60 l (g := g) (fun x hx => (v x hx).2)
+    exact regionBox (w x hx) u
+  obtain ⟨l,q⟩ := iterated j fun x hx => (v x hx).1
+  obtain ⟨m,n⟩ := congrBox l (g := g) (fun x hx => (v x hx).2)
   exact ⟨m,n.trans q⟩
 
 theorem theorem_7_2_7 {a b : Line} {S : Set (X (Fin 1 ⊕ (Fin 1 ⊕ Fin 1)))}
@@ -193,7 +193,7 @@ theorem theorem_7_2_7 {a b : Line} {S : Set (X (Fin 1 ⊕ (Fin 1 ⊕ Fin 1)))}
   intro g h
   have v := fun z hz => theorem_7_2_6 (slices z hz) (mid z hz) (inner z hz)
   obtain ⟨u,e⟩ := theorem_7_2_6 r k slices
-  obtain ⟨w,l⟩ := p096_l60 u (g := h) (fun z hz => (v z hz).2)
+  obtain ⟨w,l⟩ := congrBox u (g := h) (fun z hz => (v z hz).2)
   exact ⟨fun z hz => (v z hz).1,w,l.trans e⟩
 
 abbrev CoordinateSections := @p472_l55 -- 472:55-76

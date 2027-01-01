@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Reduction
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {p h u v U V : ℝ → ℝ} {a b c W : ℝ}
@@ -17,10 +17,10 @@ theorem coefficients (H : Solves p 0 u U) (K : Solves p 0 v V)
     response u v h a b W x = coeffA v h a W x*u x+coeffB u h b W x*v x := by
   have i : ContinuousOn u (Ici 0) := fun t ht => (H.1 t ht).continuousWithinAt
   have j : ContinuousOn v (Ici 0) := fun t ht => (K.1 t ht).continuousWithinAt
-  have I := (lemma_5_2_7 e ((G.mul i).mono Icc_subset_Ici_self)).scale (v x/W)
-  have J := (lemma_5_2_7 e ((G.mul j).mono Icc_subset_Ici_self)).scale (u x/W)
+  have I := (continuousRI e ((G.mul i).mono Icc_subset_Ici_self)).scale (v x/W)
+  have J := (continuousRI e ((G.mul j).mono Icc_subset_Ici_self)).scale (u x/W)
   have R := I.1.sub J.1
-  have T := p188_l43 R.1 (g := fun t => h t*((u t*v x-u x*v t)/W))
+  have T := RI.congr R.1 (g := fun t => h t*((u t*v x-u x*v t)/W))
     (fun t _ => by simp only [Pi.mul_apply]; ring)
   unfold response coeffA coeffB
   rw [T.2,R.2,I.2,J.2]; simp only [Pi.mul_def]; ring

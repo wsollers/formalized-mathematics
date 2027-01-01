@@ -3,7 +3,7 @@
 **Build status**
 
 Lake includes this book in the [default build](../../BUILD.md).
-The pinned toolchain compiled all 269 modules and the book and author
+The pinned toolchain compiled all 281 modules and the book and author
 aggregates with `lake build Trench`. The [issue register](coverage/issues.json)
 tracks statements that remain unresolved as printed. The notes below
 describe the original source inventory.
@@ -20,12 +20,12 @@ totals include separate records for corrections and counterexamples.
 | 1 | The Real Numbers, §§1.1–1.3, PDF 10–38, printed 1–29 | 59 | 256 | 7 | 8 |
 | 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 524 | 58 | 34 |
 | 3 | Integral Calculus of Functions of One Variable, §§3.1–3.5, PDF 122–187, printed 113–178 | 88 | 300 | 30 | 17 |
-| 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 591 | 38 | 30 |
+| 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 597 | 32 | 30 |
 | 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 436 | 46 | 38 |
 | 6 | Vector-Valued Functions of Several Variables, §§6.1–6.4, PDF 371–444, printed 361–434 | 88 | 333 | 34 | 29 |
-| 7 | Integrals of Functions of Several Variables, §§7.1–7.3, PDF 445–527, printed 435–517 | 80 | 271 | 45 | 22 |
+| 7 | Integrals of Functions of Several Variables, §§7.1–7.3, PDF 445–527, printed 435–517 | 80 | 297 | 19 | 22 |
 | 8 | Metric Spaces, §§8.1–8.3, PDF 528–559, printed 518–549 | 50 | 198 | 52 | 24 |
-| **Total** | **3,421 records** | **792** | **2,909** | **310** | **202** |
+| **Total** | **3,421 records** | **792** | **2,941** | **278** | **202** |
 
 ## Chapter 1
 
@@ -90,7 +90,7 @@ correction links. They comprise:
 
 ## Chapter 3
 
-The 39 modules and 347 records cover the chapter and its selected answers
+The 43 modules and 347 records cover the chapter and its selected answers
 (PDF 563 line 59 through PDF 564 line 87). There are 55 answer links and
 31 hint links. The table below counts only the exercises, not supplemental
 claims, corrections or refutations. Each lettered integrand in 3.4.4,
@@ -125,7 +125,7 @@ The [17 open originals](coverage/issues.json) comprise:
 
 ## Chapter 4
 
-The 41 modules cover PDF 188–290 and the selected answers from 564:88
+The 49 modules cover PDF 188–290 and the selected answers from 564:88
 through 567:70. The [659 records](coverage/manifest.json) include 146
 links to selected answers and 23 hint links. The exercise counts exclude
 independent answer claims, corrections and counterexamples.
@@ -165,7 +165,7 @@ The [30 open originals](coverage/issues.json) comprise:
 
 ## Chapter 5
 
-The 39 modules cover PDF 291–370 and selected answers 567:71–569:74.
+The 42 modules cover PDF 291–370 and selected answers 567:71–569:74.
 The 520 records include 191 exercise records and 52 transfers of earlier
 questions to Euclidean space. The exercises have 113 answer links and
 18 hint links. Counts by section below exclude the transfers, separate
@@ -211,7 +211,7 @@ drafted corrections:
 ## Chapter 6
 
 Reviewed the chapter and the selected answers from PDF 569 line 75 through
-574 line 115. The 33 modules have 396 source records. The exercise records
+574 line 115. The 35 modules have 396 source records. The exercise records
 include 94 links to selected answers and 10 to hints. Part counts include
 the three identities requested by 6.1.11 and the two sets of transformations
 in 6.1.14. The two descriptions in 6.2.1 form one equivalence.
@@ -251,7 +251,7 @@ corrections and witnesses:
 
 The 31, 24 and 25 headings give 41, 52 and 34 exercise records. Of these
 127 cases, 106 have proof drafts, 17 refer to earlier results and four
-are open as printed. The 43 modules also cover the numbered results,
+are open as printed. The 47 modules also cover the numbered results,
 examples and supporting claims, with 61 answer links to PDF 575.
 
 - **Nine claims and one example.** The disputed claims concern distinct

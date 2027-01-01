@@ -4,21 +4,21 @@ import Mathlib.MeasureTheory.Integral.Pi
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set
+open Boxes MeasureTheory Set
 open scoped Classical
 variable {ι κ : Type} [Fintype ι] [Fintype κ] {s : Set (X ι)} {t : Set (X κ)}
   {f : X ι → ℝ} {g : X κ → ℝ} {a b : X ι}
 
 lemma gapCharacterization (h : Riemann s f) :
     ∀ ε : ℝ, 0 < ε → ∃ P, U s f P - L s f P < ε :=
-  (proposition_10_1_12 h.1 h.2.1).mp h
+  (smallGap h.1 h.2.1).mp h
 
 lemma smallTag (r : Riemann s f) {P Q : Grid ι} {ε : ℝ}
     (l : U s f P - L s f P < ε) (k : P ⊆ Q) {x} (h : Tags s Q x) :
     dist (sample s Q f x) (RInt s f) < ε := by
   obtain ⟨a,b⟩ := bracketsTag r.2.1 h
   obtain ⟨v,_,w⟩ := bracket r.1 r.2.1 Q
-  obtain ⟨m,n⟩ := proposition_10_1_5 r.1 r.2.1 k
+  obtain ⟨m,n⟩ := refineOrder r.1 r.2.1 k
   rw [Real.dist_eq,abs_lt]
   change -ε < sample s Q f x - lower s f ∧ sample s Q f x - lower s f < ε
   constructor <;> linarith [r.2.2]
@@ -26,11 +26,11 @@ lemma smallTag (r : Riemann s f) {P Q : Grid ι} {ε : ℝ}
 lemma ignoredSum (t : Set (X κ)) (c : IsCompact t) (f : X ι → ℝ)
     (P : Grid ι) (Q : Grid κ) (A : Set ℝ → ℝ) :
     ProductSum s t (fun x _ => f x) A P Q = DarbouxSum s P f A * volume.real t := by
-  unfold ProductSum p105_l03 DarbouxSum p092_l22
+  unfold ProductSum DarbouxSum
   rw [Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i _
-  rw [← (p092_l50 c Q).2,Finset.mul_sum]
+  rw [← (blocksCover c Q).2,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro j _
   by_cases h : (Block t Q j).Nonempty
@@ -42,14 +42,14 @@ lemma ignoredSum (t : Set (X κ)) (c : IsCompact t) (f : X ι → ℝ)
     rw [E]; ring
   simp [not_nonempty_iff_eq_empty.mp h]
 
-open Lebl.BasicAnalysis1.Chapter05 (RI proposition_5_1_13)
+open Chapter03.Darboux (RI smallGapIff)
 
 private lemma liftGap {a b : ℝ} {f : ℝ → ℝ} (h : RI f a b) {ε : ℝ} (e : 0 < ε)
     (v : ℝ) (p : 0 ≤ v) :
     ∃ P, (U (segmentBox a b) (fun x => f (x 0)) P -
       L (segmentBox a b) (fun x => f (x 0)) P)*v < ε := by
   have small := (Chapter03.theorem_3_2_7 h.1 h.2.1).mp ((Chapter03.p124_l03 h.1).mpr h)
-  have r := (p091_l07 h.1 f).2.2.1.mpr ((proposition_5_1_13 h.2.1).mpr small)
+  have r := (intervalBox h.1 f).1.mpr ((smallGapIff h.2.1).mpr small)
   obtain ⟨P,l⟩ := gapCharacterization r (ε/(v+1)) (by positivity)
   obtain ⟨a,b,c⟩ := bracket r.1 r.2.1 P
   exact ⟨P,by linarith [(lt_div_iff₀ (by positivity : 0 < v+1)).mp l]⟩
@@ -73,14 +73,14 @@ theorem exercise_7_1_30_a {a b c d : ℝ} {F G : ℝ → ℝ}
       obtain ⟨P,Q,u⟩ := gap ε e
       obtain ⟨K,l,m⟩ := combineGrids P Q
       refine ⟨K,?_⟩
-      rw [U,L,p105_l14 _ isCompact_Icc,p105_l14 _ isCompact_Icc,l,m]
+      rw [U,L,splitSum,splitSum,l,m]
       exact u
     unfold R segmentBox at *
     rw [boxCross] at B z ⊢
     obtain ⟨I,t⟩ := (theorem_7_1_12 k B).mpr z
     exact ((theorem_7_1_11 k).mp t).1
-  obtain ⟨C,i,j⟩ := ((p091_l07 r.1 F).2.2.1.mpr r).2.1
-  obtain ⟨D,l,m⟩ := ((p091_l07 q.1 G).2.2.1.mpr q).2.1
+  obtain ⟨C,i,j⟩ := ((intervalBox r.1 F).1.mpr r).2.1
+  obtain ⟨D,l,m⟩ := ((intervalBox q.1 G).1.mpr q).2.1
   constructor
   · refine lift (fun x _ => f x) ⟨C,i,fun x hx => j _ hx.1⟩ ?_
     intro ε e
@@ -100,9 +100,9 @@ theorem exercise_7_1_30_b {a b c d : ℝ} {F G : ℝ → ℝ}
   rw [boxCross] at u v ⊢
   have region {α : Type} [Fintype α] {l h : X α} {H : X α → ℝ}
       (t : Riemann (Icc l h) H) : OnRegion (Icc l h) H :=
-    ⟨l,h,Subset.rfl,(p096_l60 t (fun _ hx => indicator_of_mem hx _)).1⟩
-  have t := (p125_l10 (theorem_7_1_27 (region u) (region v)) Subset.rfl).1
-  exact (p096_l60 t (fun _ hx => (indicator_of_mem hx _).symm)).1
+    ⟨l,h,Subset.rfl,(congrBox t (fun _ hx => indicator_of_mem hx _)).1⟩
+  have t := (regionBox (theorem_7_1_27 (region u) (region v)) Subset.rfl).1
+  exact (congrBox t (fun _ hx => (indicator_of_mem hx _).symm)).1
 
 lemma pairedSample (q : IsCompact t) (P : Grid (ι ⊕ κ)) {u v}
     (hu : Tags s (lg P) u) (hv : Tags t (rg P) v) :
@@ -123,13 +123,13 @@ lemma pairedSample (q : IsCompact t) (P : Grid (ι ⊕ κ)) {u v}
   have m : MeasurePreserving (axes ι κ) := volume_measurePreserving_sumPiEquivProdPi _
   have e (S : Set (X ι × X κ)) : volume.real (axes ι κ ⁻¹' S) = volume.real S :=
     congrArg ENNReal.toReal (m.measure_preimage_equiv S)
-  rw [splitBlock,e,p105_l23 _ _ (blockClosed q.isClosed _ _).measurableSet]
+  rw [splitBlock,e,productVolume]
   simp only [tensor,w,Sum.elim_inl,Sum.elim_inr]
   ring
 
 theorem exercise_7_1_30_c (r : Riemann s f) (q : Riemann t g) :
     RInt (crossBox s t) (tensor f g) = RInt s f * RInt t g := by
-  have d := (exercise_10_4_12 r q).1
+  have d := (tensorBox r q).1
   by_contra ne
   let ε := dist (RInt (crossBox s t) (tensor f g)) (RInt s f*RInt t g)/2
   have e : 0 < ε := half_pos (dist_pos.mpr ne)
@@ -174,7 +174,7 @@ lemma coordinate (h : a ≤ b) (i : ι) (p : ℝ → ℝ) (m : ℝ)
     · simpa [F,e] using w
     simp [F,e,setIntegral_const,Real.volume_real_Icc_of_le (h j)]
   have k := boxProduct a b F
-  simpa only [z,v,Finset.prod_mul_distrib,Fintype.prod_ite_eq',BoxVolume,p091_l17] using k
+  simpa only [z,v,Finset.prod_mul_distrib,Fintype.prod_ite_eq',BoxVolume] using k
 
 lemma linearMoment (h : a ≤ b) (c : X ι) :
     (∫ x in Icc a b, ∑ i, c i*x i) = BoxVolume a b/2 * ∑ i, c i*(a i+b i) := by
@@ -193,7 +193,7 @@ theorem exercise_7_2_19_a (h : a ≤ b) :
     let F := fun x : X ι => ∑ i, x i
     Riemann (Icc a b) F ∧ RInt (Icc a b) F = BoxVolume a b/2 * ∑ i, (a i+b i) := by
   intro F
-  have r := theorem_10_1_15 (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
+  have r := continuousBox (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
   exact ⟨r,(bridge r).trans (by simpa [F] using linearMoment h (fun _ => 1))⟩
 
 theorem exercise_7_2_19_b (h : a ≤ b) :
@@ -201,7 +201,7 @@ theorem exercise_7_2_19_b (h : a ≤ b) :
     Riemann (Icc a b) F ∧ RInt (Icc a b) F =
       BoxVolume a b/3 * ∑ i, ((a i)^2+a i*b i+(b i)^2) := by
   intro F
-  have r := theorem_10_1_15 (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
+  have r := continuousBox (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
   refine ⟨r,(bridge r).trans ?_⟩
   unfold F
   rw [integral_finsetSum,Finset.mul_sum]
@@ -219,7 +219,7 @@ theorem exercise_7_2_19_c (h : a ≤ b) :
     Riemann (Icc a b) F ∧ RInt (Icc a b) F =
       (1/2 : ℝ)^Fintype.card ι * ∏ i, ((b i)^2-(a i)^2) := by
   intro F
-  have r := theorem_10_1_15 (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
+  have r := continuousBox (s := Icc a b) (f := F) isCompact_Icc (by unfold F; fun_prop)
   refine ⟨r,(bridge r).trans ?_⟩
   have v (i : ι) : (∫ x in Icc (a i) (b i), x) = 1/2*((b i)^2-(a i)^2) := by
     rw [integral_Icc_eq_integral_Ioc,← intervalIntegral.integral_of_le (h i),integral_id]

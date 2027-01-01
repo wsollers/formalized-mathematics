@@ -1,10 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter07.Solids
-import Lebl.BasicAnalysis1.Chapter05.Fundamental
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Set Real Lebl.BasicAnalysis2.Chapter10
-open Lebl.BasicAnalysis1.Chapter05 (Has RI area lemma_5_2_7 theorem_5_3_1 p188_l43)
+open Set Real Boxes
+open Chapter03.Darboux (Has RI area continuousRI evaluate RI.congr)
 open scoped Classical
 
 variable {a b v : ℝ} {f g l h : ℝ → ℝ} {F : ℝ → ℝ → ℝ}
@@ -12,15 +12,15 @@ variable {a b v : ℝ} {f g l h : ℝ → ℝ} {F : ℝ → ℝ → ℝ}
 lemma calcArea (P : ℝ → ℝ) (k : a ≤ b) (c : ContinuousOn f (Icc a b))
     (d : ∀ t ∈ Ioo a b, HasDerivAt P (f t) t) (e : P b - P a = v)
     (pc : ContinuousOn P (Icc a b) := by fun_prop) : Has f a b v :=
-  let r := lemma_5_2_7 k c
-  ⟨r,(theorem_5_3_1 pc d r).trans e⟩
+  let r := continuousRI k c
+  ⟨r,(evaluate pc d r).trans e⟩
 
 def twice (a b : ℝ) (l h : ℝ → ℝ) (F : ℝ → ℝ → ℝ) (v : ℝ) :=
   (∀ x ∈ Icc a b, RI (F x) (l x) (h x)) ∧ Has (fun x => area (F x) (l x) (h x)) a b v
 
 lemma rows (g : ℝ → ℝ) (r : ∀ x ∈ Icc a b, Has (F x) (l x) (h x) (g x))
     (s : Has g a b v) : twice a b l h F v := by
-  obtain ⟨p,e⟩ := p188_l43 s.1 (g := fun x => area (F x) (l x) (h x))
+  obtain ⟨p,e⟩ := RI.congr s.1 (g := fun x => area (F x) (l x) (h x))
     (fun x hx => (r x hx).2.symm)
   exact ⟨fun x hx => (r x hx).1,p,e.trans s.2⟩
 
@@ -36,8 +36,8 @@ lemma doubleOfRows (p : ContinuousOn l (Icc a b)) (q : ContinuousOn h (Icc a b))
     (c : ContinuousOn (onPair F) (region a b l h)) (r : twice a b l h F v) :
     double a b l h F v := by
   let g := fun x => area (F x) (l x) (h x)
-  obtain ⟨_,_,i,e⟩ := p091_l07 r.2.1.1 g
-  refine ⟨r,columnValue (f := fun x => g (x 0)) ?_ ?_ c ?_ (i.mpr r.2.1) (e.trans r.2.2)⟩
+  obtain ⟨i,e⟩ := intervalBox r.2.1.1 g
+  refine ⟨r,columnValue (f := fun x => g (x 0)) ?_ ?_ c ?_ (i.mpr r.2.1) ((e r.2.1).trans r.2.2)⟩
   · exact p.comp (continuous_apply 0).continuousOn fun _ k => segmentMem.mp k
   · exact q.comp (continuous_apply 0).continuousOn fun _ k => segmentMem.mp k
   exact fun _ k => ⟨r.1 _ (segmentMem.mp k),rfl⟩
@@ -50,7 +50,7 @@ lemma affine (p : a ≤ b) (m n : ℝ) :
     ((hasDerivAt_id' t).const_mul n) using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def] <;> ring
 
 lemma constant (k : a ≤ b) (z : ℝ) : Has (fun _ => z) a b (z*(b-a)) :=
-  Lebl.BasicAnalysis1.Chapter05.example_5_1_11 k z
+  Chapter03.Darboux.constantArea k z
 
 lemma power (p : a ≤ b) (m : ℝ) (n : ℕ) :
     Has (fun t => m*t^n) a b (m*(b^(n+1)-a^(n+1))/(n+1)) := by
@@ -106,9 +106,9 @@ theorem exercise_7_2_1_c :
         using 1 <;> norm_num [Pi.add_def,Pi.div_def,Pi.mul_def,Pi.pow_def,Pi.neg_def] <;> ring
     rw [sin_two_pi,sin_pi_div_two,show 2*(π/2) = π by ring,sin_pi,sin_two_mul,sin_two_pi]
     ring
-  refine ⟨fun x _ => lemma_5_2_7 (by norm_num) (by fun_prop),?_⟩
+  refine ⟨fun x _ => continuousRI (by norm_num) (by fun_prop),?_⟩
   rw [← l.2]
-  apply p188_l43 l.1
+  apply RI.congr l.1
   intro x hx
   have p : x ≠ 0 := by linarith [hx.1,pi_pos]
   have v : Has (fun y => sin (x*y)) 1 2 ((cos x-cos (2*x))/x) := by
@@ -127,9 +127,9 @@ theorem exercise_7_2_1_d :
       (by rw [exp_log (by norm_num : (0:ℝ) < 2),exp_zero]; ring)
     intro y _
     exact ((hasDerivAt_exp y).sub (hasDerivAt_id' y)).div_const 2
-  refine ⟨fun _ _ => lemma_5_2_7 zero_le_one (by fun_prop),?_⟩
+  refine ⟨fun _ _ => continuousRI zero_le_one (by fun_prop),?_⟩
   rw [← l.2]
-  apply p188_l43 l.1
+  apply RI.congr l.1
   intro y _
   by_cases p : y = 0
   · simp [p]

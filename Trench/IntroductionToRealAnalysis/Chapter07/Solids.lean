@@ -2,8 +2,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Iteration
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter
-open Lebl.BasicAnalysis1.Chapter05 (Has RI area)
+open Boxes MeasureTheory Set Filter
+open Chapter03.Darboux (Has RI area)
 open scoped Topology Classical
 variable {ι : Type} [Fintype ι] {s : Set (X ι)} {l h f : X ι → ℝ}
 
@@ -105,11 +105,11 @@ lemma columnData (c : IsCompact s) (j : Jordan s) (u : ContinuousOn l s) (v : Co
 lemma lineValue {a b z : ℝ} {g : ℝ → ℝ} (r : Has g a b z) :
     OnRegion (segmentBox a b) (fun x => g (x 0)) ∧
       RegionInt (segmentBox a b) (fun x => g (x 0)) = z := by
-  obtain ⟨_,_,i,e⟩ := p091_l07 r.1.1 g
+  obtain ⟨i,e⟩ := intervalBox r.1.1 g
   have j := fromBoundary (s := segmentBox a b) isCompact_Icc.isBounded (boxNull _ _)
   have q := i.mpr r.1
-  have t := (p125_l14 j Subset.rfl q).1
-  exact ⟨t,by rw [regionBridge j t,← bridge q,e,r.2]⟩
+  have t := (regionInBox j Subset.rfl q).1
+  exact ⟨t,by rw [regionBridge j t,← bridge q,e r.1,r.2]⟩
 
 theorem columnValue {a b : X ι} {G : X (ι ⊕ Fin 1) → ℝ} {I : ℝ}
     (p : ContinuousOn l (Icc a b)) (q : ContinuousOn h (Icc a b))
@@ -118,7 +118,7 @@ theorem columnValue {a b : X ι} {G : X (ι ⊕ Fin 1) → ℝ} {I : ℝ}
     (outer : Riemann (Icc a b) f) (e : RInt (Icc a b) f = I) :
     OnRegion (column (Icc a b) l h) G ∧ RegionInt (column (Icc a b) l h) G = I := by
   obtain ⟨k,j⟩ := columnData isCompact_Icc (fromBoundary isCompact_Icc.isBounded (boxNull a b)) p q
-  have r := proposition_10_5_5 j (theorem_10_1_15 k c).2.1 c
+  have r := continuousRegion j (continuousBox k c).2.1 c
   have v (x) (hx : x ∈ Icc a b) :
       OnRegion (fiber (column (Icc a b) l h) x) (fun y => G (Sum.elim x y)) ∧
       RegionInt (fiber (column (Icc a b) l h) x) (fun y => G (Sum.elim x y)) = f x := by
@@ -129,7 +129,7 @@ theorem columnValue {a b : X ι} {G : X (ι ⊕ Fin 1) → ℝ} {I : ℝ}
     rw [d,w]
     exact lineValue (inner x hx)
   obtain ⟨_,t⟩ := theorem_7_2_6 r (fun _ hz => hz.1) (fun x hx => (v x hx).1)
-  exact ⟨r,t.symm.trans ((p096_l60 outer (fun x hx => (v x hx).2)).2.trans e)⟩
+  exact ⟨r,t.symm.trans ((congrBox outer (fun x hx => (v x hx).2)).2.trans e)⟩
 
 abbrev ContinuousGraphOnCompactBase := @exercise_7_1_16 -- 471:3-5
 abbrev IntervalGraphHasZeroContent := @example_7_1_5 -- 459:52-460:13

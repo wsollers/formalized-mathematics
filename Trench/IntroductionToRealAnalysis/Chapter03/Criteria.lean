@@ -1,9 +1,9 @@
 import Trench.IntroductionToRealAnalysis.Chapter03.Partitions
-import Lebl.BasicAnalysis1.Chapter05.Steps
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set
+open Chapter03.Darboux Set
 variable {a b c d M ε v : ℝ} {f g : ℝ → ℝ}
 
 inductive InsertCut : {a b : ℝ} → Part a b → Part a b → Prop
@@ -90,8 +90,8 @@ abbrev theorem_3_2_2 := @Bd.order
 abbrev LowerEnvelopeBelowUpper := @theorem_3_2_2 -- 138:10-36
 theorem theorem_3_2_3 (e : a ≤ b) (h : TaggedLimit f a b v) :
     lower f a b = v ∧ upper f a b = v := by
-  obtain ⟨i,rfl⟩ := (exercise_5_1_13 e _).mpr h
-  exact ⟨(p185_l36 i).1.symm,(p185_l36 i).2.symm⟩
+  obtain ⟨i,rfl⟩ := (taggedIff e _).mpr h
+  exact ⟨(bothValues i).1.symm,(bothValues i).2.symm⟩
 abbrev TaggedLimitDeterminesBothEnvelopes := @theorem_3_2_3 -- 138:37-139:82
 
 theorem exercise_3_2_2 (e : a ≤ b) (h : TaggedLimit f a b v) : lower f a b = v :=
@@ -115,7 +115,7 @@ abbrev FineLowerSumsApproachFromBelow := @exercise_3_2_3 -- 144:22-30
 
 theorem theorem_3_2_5 (e : a ≤ b) (h : Bd f a b) (l : lower f a b = v)
     (r : upper f a b = v) : TaggedLimit f a b v :=
-  (exercise_5_1_13 e _).mp ⟨⟨e,h,l.trans r.symm⟩,(area_of_le e).trans l⟩
+  (taggedIff e _).mp ⟨⟨e,h,l.trans r.symm⟩,(area_of_le e).trans l⟩
 abbrev CommonEnvelopeImpliesTaggedLimit := @theorem_3_2_5 -- 141:3-142:16
 
 theorem theorem_3_2_6 (e : a ≤ b) (h : Bd f a b) :
@@ -125,12 +125,12 @@ abbrev DarbouxEqualityCriterion := @theorem_3_2_6 -- 142:18-25
 
 theorem theorem_3_2_7 (e : a ≤ b) (h : Bd f a b) :
     (∃ v, TaggedLimit f a b v) ↔ ∀ ε : ℝ, 0 < ε → ∃ p : Part a b, p.U f-p.L f < ε :=
-  (p124_l03 e).trans (proposition_5_1_13 h)
+  (p124_l03 e).trans (smallGapIff h)
 abbrev OneSmallGapPerTolerance := @theorem_3_2_7 -- 142:26-58
 
 theorem exercise_3_2_4 (e : a ≤ b) (h : TaggedLimit f a b v) (t : 0 < ε) :
     ∃ d : ℝ, 0 < d ∧ ∀ p : Part a b, p.fine d → p.U f-p.L f < ε := by
-  have B := ((exercise_5_1_13 e _).mpr h).1.2.1
+  have B := ((taggedIff e _).mpr h).1.2.1
   obtain ⟨d,hd,H⟩ := h (ε/3) (by positivity)
   refine ⟨d,hd,fun p i => ?_⟩
   have l := (theorem_3_1_4_b B p).2 (show v-ε/3 ∈ lowerBounds {r | p.tag f r}
@@ -140,9 +140,9 @@ theorem exercise_3_2_4 (e : a ≤ b) (h : TaggedLimit f a b v) (t : 0 < ε) :
   linarith
 abbrev EveryFinePartitionHasSmallGap := @exercise_3_2_4 -- 144:31-33
 
-abbrev theorem_3_2_8 := @lemma_5_2_7
+abbrev theorem_3_2_8 := @continuousRI
 abbrev ContinuousFunctionsIntegrable := @theorem_3_2_8 -- 143:3-39
-abbrev theorem_3_2_9 := @proposition_5_2_11
+abbrev theorem_3_2_9 := @monotoneRI
 abbrev MonotoneFunctionsIntegrable := @theorem_3_2_9 -- 143:40-144:8
 
 def cellTotal : {a b : ℝ} → Part a b → (ℝ → ℝ → ℝ) → ℝ
@@ -156,16 +156,16 @@ theorem exercise_3_2_6_a (h : Bd g a b) (p : Part a b) :
   | point x => exact (area_of_le le_rfl).symm.trans (point g x).2
   | cell => rfl
   | join p q i j =>
-    rw [(lemma_5_2_1 p.le q.le h).1,i (h.sub le_rfl q.le),j (h.sub p.le le_rfl)]; rfl
+    rw [(bothAdditive p.le q.le h).1,i (h.sub le_rfl q.le),j (h.sub p.le le_rfl)]; rfl
 abbrev LowerIntegralOverFixedSubdivision := @exercise_3_2_6_a -- 144:46-58
 
 theorem exercise_3_2_6_b (h : Bd g a b) (p : Part a b) :
     upper g a b = cellTotal p (upper g) := by
   induction p with
-  | point x => exact (p185_l36 (point g x).1).2.symm.trans (point g x).2
+  | point x => exact (bothValues (point g x).1).2.symm.trans (point g x).2
   | cell => rfl
   | join p q i j =>
-    rw [(lemma_5_2_1 p.le q.le h).2,i (h.sub le_rfl q.le),j (h.sub p.le le_rfl)]; rfl
+    rw [(bothAdditive p.le q.le h).2,i (h.sub le_rfl q.le),j (h.sub p.le le_rfl)]; rfl
 abbrev UpperIntegralOverFixedSubdivision := @exercise_3_2_6_b -- 144:46-68
 
 end Trench.IntroductionToRealAnalysis.Chapter03

@@ -99,13 +99,13 @@ source records. A conjunction can express several outputs of one part.
 
 ## Chapter 3
 
-- **Riemann integrals.** `Lebl.BasicAnalysis1.Chapter05.Part` represents
+- **Riemann integrals.** `Chapter03.Darboux.Part` represents
   a positive-width cell, a point, or adjacent subdivisions joined at a
   common knot. `Part.tag` is a relation on all possible numerical sums,
   not a choice of one privileged tagging. Tags may hit either endpoint.
   `width_lt` relates the maximum width to `Part.fine`. `TaggedLimit`
   quantifies over every sufficiently fine partition and every tagging.
-  The bridge `exercise_5_1_13` in Lebl relates this to `Has`, which
+  The bridge `Darboux.taggedIff` relates this to `Has`, which
   includes `RI` (boundedness and equal Darboux envelopes on an ordered
   interval) and the signed `area` value. Envelope arguments use ordinary
   real suprema and infima with bounds; no Lebesgue integral substitutes
@@ -317,7 +317,7 @@ license and page conventions.
 
 ## Chapter 7
 
-- **Boxes and samples.** `Lebl.BasicAnalysis2.Chapter10.X ι` is a finite
+- **Boxes and samples.** `Chapter07.Boxes.X ι` is a finite
   family of real coordinates. Its maximum metric measures the largest
   edge of a box, not Euclidean distance. `Grid` stores cuts and `Block`
   keeps both faces at each cut. Empty codes contribute zero. `Tags`
@@ -337,7 +337,7 @@ license and page conventions.
   by its exact compact parameter set and a smooth map there.
 - **Iteration.** `twice` and `triple` list arguments from outer to inner.
   One-coordinate integrals use the proper `RI`, `Has` and `area` of
-  Lebl, volume I, Chapter 5. `double` includes the joint integral as
+  Chapter 3 (`Chapter03.Darboux`). `double` includes the joint integral as
   well as the two stages. Sum types group coordinate blocks. `PrefixData`
   requires each prefix integral for every fixed suffix; `Nested` records
   the successive integrals. `SectionData` similarly keeps the variable
@@ -397,7 +397,7 @@ license and page conventions.
   Bounded functions on an arbitrary set use `lp` at infinity, without
   imposing continuity or measurability on that set.
 - **Integration.** `SegmentMap` uses the closed interval subtype;
-  `extendAlong` clamps real arguments to the interval. Lebl's Chapter 5
+  `extendAlong` clamps real arguments to the interval. The Chapter 3
   `RI`, `area` and `continuousBridge` give the Riemann interpretation.
   A positive interval length is required for the integral norm. The
   powers of 8.1.25(b) alone do not witness incompleteness; (c) uses

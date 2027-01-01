@@ -9,7 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real RealSequences PowerFunctions
-open Lebl.BasicAnalysis1.Chapter06 (p240_l03)
+open Chapter03.Darboux (segmentIntegral)
 open scoped Topology ENNReal
 variable {u v : ℕ → ℝ} {a x y r R : ℝ}
 
@@ -125,7 +125,7 @@ theorem corollary_4_5_7 (h : inside u R) (k : inside v R) (p : 0 < R)
 -- @274:9-27 OrientedPowerIntegralBetweenPoints
 theorem theorem_4_5_8 (h : inside u R) (hx : |x-a| < R) (hy : |y-a| < R) :
     OrderedSum (fun n => u n/idx n*((y-a)^(n+1)-(x-a)^(n+1)))
-      (Lebl.BasicAnalysis1.Chapter05.area (value u a) x y) := by
+      (Chapter03.Darboux.area (value u a) x y) := by
   have t := (theorem_4_3_3 (primitiveValue h hy).2.2 (primitiveValue h hx).2.2 1).2.2
   let I := Ioo (a-R) (a+R)
   have mem (z : ℝ) : |z-a| < R ↔ z ∈ I := by
@@ -136,8 +136,8 @@ theorem theorem_4_5_8 (h : inside u R) (hx : |x-a| < R) (hy : |y-a| < R) :
     have q := (differentiates (icInside h) ((mem z).mpr hz)).1
     rw [dcIc] at q
     exact q.hasDerivWithinAt
-  rw [show Lebl.BasicAnalysis1.Chapter05.area (value u a) x y = value (ic u) a y-value (ic u) a x by
-    linarith [p240_l03 ordConnected_Ioo d (coreUniform h a).2 ((mem x).mp hx) ((mem y).mp hy)]]
+  rw [show Chapter03.Darboux.area (value u a) x y = value (ic u) a y-value (ic u) a x by
+    linarith [segmentIntegral ordConnected_Ioo d (coreUniform h a).2 ((mem x).mp hx) ((mem y).mp hy)]]
   simpa [Pi.sub_def,mul_sub] using t
 -- @274:28-274:47 FormalTaylorCoefficients
 abbrev p274_l28 := Chapter02.jet

@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Forcing
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {h u v f g d U V p : ℝ → ℝ} {A B a b W : ℝ}
@@ -16,12 +16,12 @@ theorem decreasing_ratio (F : ContinuousOn f (Ici 0)) (G : ContinuousOn g (Ici 0
   have i := local_cont ordConnected_Ici F
   have j := local_cont ordConnected_Ici G
   have H' : Conv f 1 atTop :=
-    ⟨_,(p215_l24 i (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (Ici_mem_atTop 0)).1.mp t⟩
+    ⟨_,(tailShift i (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (Ici_mem_atTop 0)).1.mp t⟩
   obtain ⟨K,l,r⟩ := exercise_3_4_24 (infEnd 1)
     (F.mono (Ici_subset_Ici.mpr zero_le_one)) H' D (local_cont ordConnected_Ici J) P S
   have E (x : ℝ) (e : 1 ≤ x) : area g 0 x = area g 0 1+area (fun t => f t*u t) 1 x := by
     rw [j.split (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (mem_Ici.mpr (zero_le_one.trans e)),
-      (p188_l43 (j _ (mem_Ici.mpr zero_le_one) _ (mem_Ici.mpr (zero_le_one.trans e)) e)
+      (RI.congr (j _ (mem_Ici.mpr zero_le_one) _ (mem_Ici.mpr (zero_le_one.trans e)) e)
         (g := fun t => f t*u t) (fun z hz => Q z hz.1)).2]
   refine ⟨_,(l.const_add (area g 0 1)).congr' ?_,r.congr' ?_⟩
   · filter_upwards [eventually_ge_atTop (1:ℝ)] with x hx using (E x hx).symm
@@ -36,7 +36,7 @@ theorem increasing_ratio (F : ContinuousOn f (Ici 0)) (G : ContinuousOn g (Ici 0
   have i := local_cont ordConnected_Ici F
   have j := local_cont ordConnected_Ici G
   have H' : Conv f 1 atTop :=
-    ⟨_,(p215_l24 i (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (Ici_mem_atTop 0)).1.mp t⟩
+    ⟨_,(tailShift i (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (Ici_mem_atTop 0)).1.mp t⟩
   have K := exercise_3_4_23 (infEnd 1) (F.mono (Ici_subset_Ici.mpr zero_le_one))
     H' D (local_cont ordConnected_Ici J) P S T
   have R := (T.inv_tendsto_atTop.const_mul (area g 0 1)).add K
@@ -44,7 +44,7 @@ theorem increasing_ratio (F : ContinuousOn f (Ici 0)) (G : ContinuousOn g (Ici 0
   apply R.congr'
   filter_upwards [eventually_ge_atTop (1:ℝ)] with x hx
   rw [j.split (mem_Ici.mpr le_rfl) (mem_Ici.mpr zero_le_one) (mem_Ici.mpr (zero_le_one.trans hx)),
-    (p188_l43 (j _ (mem_Ici.mpr zero_le_one) _ (mem_Ici.mpr (zero_le_one.trans hx)) hx)
+    (RI.congr (j _ (mem_Ici.mpr zero_le_one) _ (mem_Ici.mpr (zero_le_one.trans hx)) hx)
       (g := fun t => f t*u t) (fun z hz => Q z hz.1)).2,add_div,div_eq_mul_inv (area g 0 1)]; rfl
 
 theorem exercise_3_4_28_b (R : BasisPair p u U v V) (H : ContinuousOn h (Ici 0))

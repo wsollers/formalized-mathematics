@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Ends
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter
+open Chapter03.Darboux Set Filter
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {s t : Set ℝ} {f g d : ℝ → ℝ} {a b L : ℝ} {r : Filter ℝ}
@@ -112,7 +112,7 @@ theorem theorem_3_4_13 (o : s.OrdConnected) (i : LocalOn f t)
         area H x y = area f (g x) (g y) := by
       rcases le_total x y with e|e
       · simpa [min_eq_left (m hx hy e),max_eq_right (m hx hy e)] using (w hx hy e).2
-      rw [(p188_l49 H x y).1,(p188_l49 f (g x) (g y)).1]
+      rw [(reversal H x y).1,(reversal f (g x) (g y)).1]
       simp [min_eq_left (m hy hx e),max_eq_right (m hy hx e),(w hy hx e).2]
     have P (l : ℝ) : Edge s (· ≥ ·) (fun x => area H x a) l ↔
         Edge t (· ≥ ·) (fun x => area f x (g a)) l :=
@@ -129,7 +129,7 @@ theorem theorem_3_4_13 (o : s.OrdConnected) (i : LocalOn f t)
       area H x y = area f (g y) (g x) := by
     rcases le_total x y with e|e
     · simpa [min_eq_right (m hx hy e),max_eq_left (m hx hy e)] using (w hx hy e).2
-    rw [(p188_l49 H x y).1,(p188_l49 f (g y) (g x)).1]
+    rw [(reversal H x y).1,(reversal f (g y) (g x)).1]
     simp [min_eq_right (m hy hx e),max_eq_left (m hy hx e),(w hy hx e).2]
   have P (l : ℝ) : Edge s (· ≥ ·) (fun x => area H x a) l ↔
       Edge t (· ≤ ·) (area f (g a)) l :=
@@ -196,11 +196,11 @@ theorem p175_l05_counterexample :
       (show y ∈ Icc (G 0) (G 1) by rw [a,b]; exact Ioo_subset_Icc_self hy)
     exact ⟨x,⟨hx.1.lt_of_ne (fun t => hy.1.ne (a.symm.trans (congrArg G t))),
       hx.2.lt_of_ne (fun t => hy.2.ne ((congrArg G t).trans b))⟩,rfl⟩
-  · have H := example_5_1_11 (by norm_num : (2:ℝ) ≤ 3) 1
+  · have H := constantArea (by norm_num : (2:ℝ) ≤ 3) 1
     have T := regular_split H.1 (c := 5/2) (by norm_num)
     rw [H.2,show (1:ℝ)*(3-2) = 1 by norm_num] at T
     exact T
-  have I := lemma_5_2_7 zero_le_one C.continuousOn
+  have I := continuousRI zero_le_one C.continuousOn
   have J := (theorem_3_3_5 I).1
   have W := J.sub I
   have V := (exercise_3_3_13 zero_lt_one W.1

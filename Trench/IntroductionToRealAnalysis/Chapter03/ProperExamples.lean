@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Primitives
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Real
+open Chapter03.Darboux Set Real
 
 theorem example_3_3_1 :
     let f := fun x : ℝ => if x ≤ 1 then x else x+1
@@ -15,7 +15,7 @@ theorem example_3_3_1 :
   have h : Monotone f := by
     intro x y h
     unfold f; split_ifs <;> linarith
-  have i := exercise_5_2_14_a (by norm_num : (0:ℝ) ≤ 2) (h.monotoneOn _)
+  have i := increasingRI (by norm_num : (0:ℝ) ≤ 2) (h.monotoneOn _)
   have A (x : ℝ) : HasDerivAt (fun t => t^2/2) x x := by
     convert! ((hasDerivAt_id' x).pow 2).div_const 2 using 1
     ring
@@ -25,17 +25,17 @@ theorem example_3_3_1 :
     intro x hx
     have w := theorem_3_3_12 (F := fun t => t^2/2) (by fun_prop)
       (fun t ht => by rw [show f t = t from if_pos (ht.2.le.trans hx.2)]; exact A t)
-      (exercise_5_2_14_a hx.1 (h.monotoneOn _))
+      (increasingRI hx.1 (h.monotoneOn _))
     simpa [F] using w
   have R : EqOn F (fun t => t^2/2+t-1) (Icc 1 2) := by
     intro x hx
     have w := theorem_3_3_12 (F := fun t => t^2/2+t-1) (by fun_prop)
       (fun t ht => by rw [show f t = t+1 from if_neg ht.1.not_ge]; exact B t)
-      (exercise_5_2_14_a hx.1 (h.monotoneOn _))
+      (increasingRI hx.1 (h.monotoneOn _))
     have l := L (right_mem_Icc.mpr zero_le_one)
     unfold F at *
-    rw [(theorem_3_3_9 (exercise_5_2_14_a zero_le_one (h.monotoneOn _))
-      (exercise_5_2_14_a hx.1 (h.monotoneOn _))).2,w,l]; ring
+    rw [(theorem_3_3_9 (increasingRI zero_le_one (h.monotoneOn _))
+      (increasingRI hx.1 (h.monotoneOn _))).2,w,l]; ring
   have d (x : ℝ) (hx : x ∈ Icc (0:ℝ) 1) : HasDerivWithinAt F x (Icc 0 1) x :=
     (A x).hasDerivWithinAt.congr L (L hx)
   have e (x : ℝ) (hx : x ∈ Icc (1:ℝ) 2) : HasDerivWithinAt F (x+1) (Icc 1 2) x :=
@@ -47,8 +47,8 @@ theorem example_3_3_1 :
     have l := ((d 1 u).derivWithin (uniqueDiffOn_Icc zero_lt_one 1 u)).symm.trans (D.hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc zero_lt_one 1 u))
     have r := ((e 1 v).derivWithin (uniqueDiffOn_Icc one_lt_two 1 v)).symm.trans (D.hasDerivAt.hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc one_lt_two 1 v))
     linarith
-  exact ⟨i,(theorem_5_3_3 i).1,fun _ hx => ⟨L hx,d _ hx⟩,fun _ hx => ⟨R hx,e _ hx⟩,N,
-    fun C => N (((theorem_5_3_3 i).2 1 ⟨zero_le_one,one_le_two⟩ C).hasDerivAt
+  exact ⟨i,(areaDerivative i).1,fun _ hx => ⟨L hx,d _ hx⟩,fun _ hx => ⟨R hx,e _ hx⟩,N,
+    fun C => N (((areaDerivative i).2 1 ⟨zero_le_one,one_le_two⟩ C).hasDerivAt
       (Icc_mem_nhds zero_lt_one one_lt_two)).differentiableAt⟩
 abbrev JoinedParabolasWithDistinctSlopes := example_3_3_1 -- 152:3-58
 
@@ -75,8 +75,8 @@ theorem example_3_3_2 :
     unfold f
     fun_prop (disch := positivity)
   have W := theorem_3_3_17 (fun t _ => (hasDerivAt_sin t).hasDerivWithinAt)
-    (lemma_5_2_7 e continuous_cos.continuousOn) D H
-  have K := p188_l43 W.1 (g := fun t => cos (2*t)) (fun t ht => by
+    (continuousRI e continuous_cos.continuousOn) D H
+  have K := RI.congr W.1 (g := fun t => cos (2*t)) (fun t ht => by
     have q := cos_pos_of_mem_Ioo (x := t) (by unfold c at ht; constructor <;> linarith [ht.1,ht.2])
     unfold f
     dsimp only

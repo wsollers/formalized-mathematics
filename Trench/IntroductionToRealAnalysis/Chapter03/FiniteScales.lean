@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Changes
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Filter Real
+open Chapter03.Darboux Set Filter Real
 open Chapter02.RealFunctions (DerivativesOn)
 open scoped Topology
 variable {a b c p q l u : ℝ} {f : ℝ → ℝ}
@@ -22,7 +22,7 @@ theorem finite_scales (A : a < c) (B : c < b) (C : ContinuousOn f (Ioo a b))
       area (fun t => f (a+t)) x (c-a) = area f (a+x) c := by
     have H := theorem_3_3_17 (G := fun t => a+t)
       (fun t _ => ((hasDerivAt_id' t).const_add a).hasDerivWithinAt)
-      (example_5_1_11 hx.2 1).1 (a := a+x) (b := c)
+      (constantArea hx.2 1).1 (a := a+x) (b := c)
       (fun t ht => ⟨by linarith [ht.1],by linarith [ht.2]⟩)
       (C.mono (fun t ht => ⟨(S hx).1.trans_le ht.1,ht.2.trans_lt B⟩))
     simpa using H.2
@@ -30,14 +30,14 @@ theorem finite_scales (A : a < c) (B : c < b) (C : ContinuousOn f (Ioo a b))
       area (fun t => f (b-t)) x (b-c) = area f c (b-x) := by
     have H := theorem_3_3_17 (G := fun t => b-t)
       (fun t _ => ((hasDerivAt_id' t).const_sub b).hasDerivWithinAt)
-      (example_5_1_11 hx.2 (-1)).1 (a := c) (b := b-x)
+      (constantArea hx.2 (-1)).1 (a := c) (b := b-x)
       (fun t ht => ⟨by linarith [ht.2],by linarith [ht.1]⟩)
       (C.mono (fun t ht => ⟨A.trans_le ht.1,ht.2.trans_lt (R hx).2⟩))
-    have D := (exercise_5_2_1 (i _ hx _ ⟨sub_pos.mpr B,le_rfl⟩ hx.2)).2
+    have D := (RI.neg (i _ hx _ ⟨sub_pos.mpr B,le_rfl⟩ hx.2)).2
     have z := H.2
     simp only [mul_neg_one,sub_sub_cancel] at z
     simp only [Function.comp_def,Pi.sub_apply,id_eq] at D
-    rw [D,(p188_l49 f (b-x) c).1] at z
+    rw [D,(reversal f (b-x) c).1] at z
     exact neg_injective z
   have d : Tendsto (fun t : ℝ => t) (𝓝[>] 0) (𝓝 0) := nhdsWithin_le_nhds
   have TA : Tendsto (fun t => a+t) (𝓝[>] 0) (𝓝[>] a) :=

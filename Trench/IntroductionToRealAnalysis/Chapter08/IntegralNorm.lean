@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter08.Contractions
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter08
-open Filter Set Topology MeasureTheory Lebl.BasicAnalysis1.Chapter05
+open Filter Set Topology MeasureTheory Chapter03.Darboux
 variable {a b : ℝ} (e : a < b)
 
 def integralNorm (f : SegmentMap a b) := area (fun t => |extendAlong e.le f t|) a b
@@ -10,7 +10,7 @@ def integralDist (f g : SegmentMap a b) := integralNorm e (f-g)
 lemma absCont (f : SegmentMap a b) : Continuous (fun t => |extendAlong e.le f t|) :=
   (extCont e.le f).abs
 lemma absInt (f : SegmentMap a b) : RI (fun t => |extendAlong e.le f t|) a b :=
-  lemma_5_2_7 e.le (absCont e f).continuousOn
+  continuousRI e.le (absCont e f).continuousOn
 lemma normIntegral (f : SegmentMap a b) :
     integralNorm e f = ∫ t in a..b, |extendAlong e.le f t| :=
   continuousBridge e.le (absCont e f).continuousOn
@@ -22,13 +22,13 @@ theorem exercise_8_1_25_a : NormLaws (integralNorm e) := by
   · constructor
     · intro q
       ext x
-      have k := exercise_5_2_5 e (absCont e f).continuousOn (fun _ _ => abs_nonneg _) q x x.property
+      have k := zeroIntegral e (absCont e f).continuousOn (fun _ _ => abs_nonneg _) q x x.property
       simpa [extendAlong,projIcc_val] using k
     rintro rfl
     rw [normIntegral]; simp [extendAlong]
   · have q := ((absInt e f).scale |r|).2
     simpa [integralNorm,extendAlong,abs_mul] using q
-  · have h := exercise_5_2_2 (absInt e f) (absInt e g)
+  · have h := RI.add (absInt e f) (absInt e g)
     exact ((absInt e (f+g)).mono h.1 fun t _ => abs_add_le _ _).trans_eq h.2
 abbrev ContinuousIntegralNorm := @exercise_8_1_25_a
 
@@ -114,7 +114,7 @@ lemma forcedPlateau {c d y : ℝ} (ca : a ≤ c) (cd : c < d) (db : d ≤ b)
     exact intervalIntegral.integral_nonneg cd.le (fun _ _ => abs_nonneg _))
   intro t ht
   exact (sub_eq_zero.mp (abs_eq_zero.mp
-    (exercise_5_2_5 cd k.continuousOn (fun _ _ => abs_nonneg _) w t ht))).symm
+    (zeroIntegral cd k.continuousOn (fun _ _ => abs_nonneg _) w t ht))).symm
 
 theorem exercise_8_1_25_c : ¬ CompleteFor (integralDist e) := by
   obtain ⟨c,ac,cb⟩ := exists_between e

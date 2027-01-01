@@ -1,10 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.FunctionSeries
 import Trench.IntroductionToRealAnalysis.Chapter04.FunctionLimits
-import Lebl.BasicAnalysis1.Chapter05.Grids
+import Trench.IntroductionToRealAnalysis.Chapter03.ImproperCore
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Filter Set Real RealSequences Lebl.BasicAnalysis1.Chapter05
+open Filter Set Real RealSequences Chapter03.Darboux
 open PowerFunctions
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
@@ -109,7 +109,7 @@ theorem exercise_4_4_10 (u : UC F f S) :
 lemma integralError (p : RI f a b) (q : RI g a b)
     (h : ∀ x ∈ Icc a b, |f x-g x| ≤ r) : |area f a b-area g a b| ≤ r*(b-a) := by
   obtain ⟨k,e⟩ := p.sub q
-  obtain ⟨l,w⟩ := proposition_5_1_10 k (m := -r) (M := r) fun x hx => abs_le.mp (h x hx)
+  obtain ⟨l,w⟩ := RI.between k (m := -r) (M := r) fun x hx => abs_le.mp (h x hx)
   rw [e,neg_mul] at l
   rw [e] at w
   exact abs_le.mpr ⟨l,w⟩
@@ -132,13 +132,13 @@ theorem exercise_4_4_15 (p : ∀ n, RI (F n) a b) (u : UC F f (Icc a b)) :
 -- @265:48-58 MonotoneUniformIntegralBySandwich
 theorem exercise_4_4_16 (p : a ≤ b) (m : ∀ n, MonotoneOn (F n) (Icc a b))
     (u : UC F f (Icc a b)) : Lim (fun n => area (F n) a b) (area f a b) := by
-  have q := exercise_5_2_14_a p (exercise_4_4_2 (fun x hx => u.tendsto_at hx) m)
+  have q := increasingRI p (exercise_4_4_2 (fun x hx => u.tendsto_at hx) m)
   refine limitEps.mpr fun ε he => ?_
   have w : 0 < b-a+1 := by linarith
   let d := ε/(b-a+1)
   have hd := div_pos he w
   obtain ⟨N,t⟩ := uniformlyEps.mp u d hd
-  refine ⟨N,fun n hn => lt_of_le_of_lt (integralError (exercise_5_2_14_a p (m n)) q
+  refine ⟨N,fun n hn => lt_of_le_of_lt (integralError (increasingRI p (m n)) q
     fun x hx => (t n hn x hx).le) ?_⟩
   nlinarith [show d*(b-a+1) = ε from div_mul_cancel₀ _ w.ne']
 

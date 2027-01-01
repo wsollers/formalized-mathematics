@@ -3,7 +3,7 @@ import Mathlib.Topology.Order.Monotone
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Filter Set
+open Boxes MeasureTheory Filter Set
 open scoped Classical
 variable {ι : Type} [Fintype ι]
 
@@ -61,7 +61,7 @@ theorem exercise_7_2_4 {a b c d : ℝ} (h : a ≤ b) (k : c ≤ d) {F : ℝ → 
     (m : ∀ x ∈ Icc a b, ∀ y ∈ Icc c d, ∀ x' ∈ Icc a b, ∀ y' ∈ Icc c d,
       x ≤ x' → y ≤ y' → F x y ≤ F x' y') :
     Riemann (planeBox a b c d) (fun z => F (z 0) (z 1)) ∧
-      ∀ y ∈ Icc c d, Lebl.BasicAnalysis1.Chapter05.RI (fun x => F x y) a b := by
+      ∀ y ∈ Icc c d, Chapter03.Darboux.RI (fun x => F x y) a b := by
   constructor
   · apply increasingBox (by intro i; fin_cases i <;> simp [h,k])
     intro x hx y hy e

@@ -2,8 +2,8 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Primitives
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open MeasureTheory Set Real Lebl.BasicAnalysis2.Chapter10
-open Lebl.BasicAnalysis1.Chapter05 (Has RI area lemma_5_2_7 p188_l43)
+open MeasureTheory Set Real Boxes
+open Chapter03.Darboux (Has RI area continuousRI RI.congr)
 open scoped Classical
 
 lemma quadratic {a b : ℝ} (p : a ≤ b) (A B C : ℝ) :
@@ -21,7 +21,7 @@ lemma mixedPowers {a b : ℝ} (p : a ≤ b) (A B : ℝ) (m n : ℕ) :
   obtain ⟨u,e⟩ := power p A m
   obtain ⟨v,w⟩ := power p B n
   rw [← e,← w]
-  exact Lebl.BasicAnalysis1.Chapter05.exercise_5_2_2 u v
+  exact Chapter03.Darboux.RI.add u v
 
 theorem example_7_2_6 :
     double 0 1 (fun y => y^2) id (fun y x => x*y) (1/24) ∧

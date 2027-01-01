@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter02.EndpointTaylor
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter03
-open Lebl.BasicAnalysis1.Chapter05 Set Real
+open Chapter03.Darboux Set Real
 open Chapter02.RealFunctions (DerivativesOn segmentIncrement)
 open Trench.IntroductionToRealAnalysis.Chapter02 (partialJet p107_l35)
 variable {a b c : ℝ} {F G H f g : ℝ → ℝ}
@@ -52,7 +52,7 @@ theorem exercise_3_3_18_a
       (show D 0 b = D 0 a+(D 0 b-D 0 a) by ring)
   | succ n ih =>
     have I := d (n+1) le_rfl
-    have J := lemma_5_2_7 h.1 (f := D (n+1)) (fun x hx => (I x hx).continuousWithinAt)
+    have J := continuousRI h.1 (f := D (n+1)) (fun x hx => (I x hx).continuousWithinAt)
     have P := ih (fun k l => d k (Nat.le_succ_of_le l)) J
     let u := fun t : ℝ => (b-t)^(n+1)
     let v := fun t : ℝ => -((n:ℝ)+1)*(b-t)^n
@@ -61,8 +61,8 @@ theorem exercise_3_3_18_a
       apply HasDerivAt.hasDerivWithinAt
       convert! ((hasDerivAt_id' x).const_sub b).fun_pow (n+1) using 1
       simp [v]; ring
-    have C := theorem_3_3_15 I T h (lemma_5_2_7 h.1 (by unfold v; fun_prop))
-    have L := (J.mul (lemma_5_2_7 h.1 (f := fun t => (b-t)^n) (by fun_prop))).scale (-((n:ℝ)+1))
+    have C := theorem_3_3_15 I T h (continuousRI h.1 (by unfold v; fun_prop))
+    have L := (J.mul (continuousRI h.1 (f := fun t => (b-t)^n) (by fun_prop))).scale (-((n:ℝ)+1))
     rw [show (fun t => D (n+1) t*v t) = (fun t => -((n:ℝ)+1)*(D (n+1) t*(b-t)^n)) by
       ext; unfold v; ring,L.2,show (fun t => u t*D (n+1+1) t) =
         (fun t => D (n+1+1) t*(b-t)^(n+1)) from funext fun _ => mul_comm _ _] at C
@@ -105,7 +105,7 @@ theorem exercise_3_3_19 (i : DerivativesOn F f (Icc a b)) (j : RI f a b)
   have S : StrictAntiOn (fun x => area g x b) (Icc a b) := by
     intro x hx y hy e
     obtain ⟨z,u,v⟩ := exists_between e
-    have r := lemma_5_2_7 j.1 k
+    have r := continuousRI j.1 k
     have G : ∀ s ∈ Icc x y, 0 ≤ g s := by
       have c := k.mono (Icc_subset_Icc hx.1 hy.2)
       intro s hs
@@ -114,7 +114,7 @@ theorem exercise_3_3_19 (i : DerivativesOn F f (Icc a b)) (j : RI f a b)
       exact (closure_minimal R (c.preimage_isClosed_of_isClosed isClosed_Icc isClosed_Ici)
         (by rwa [closure_Ioo e.ne])).2
     dsimp only
-    rw [exercise_5_2_8 r hx hy (right_mem_Icc.mpr j.1)]
+    rw [threePoints r hx hy (right_mem_Icc.mpr j.1)]
     exact lt_add_of_pos_left _ ((exercise_3_3_13 e (theorem_3_3_8 r hx.1 e.le hy.2) G).2
       z ⟨u.le,v.le⟩ ((k.mono (Icc_subset_Icc hx.1 hy.2)) z ⟨u.le,v.le⟩)
       (P _ ⟨hx.1.trans_lt u,v.trans_le hy.2⟩))

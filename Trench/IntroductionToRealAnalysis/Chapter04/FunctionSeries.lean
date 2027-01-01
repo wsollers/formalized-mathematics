@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Uniform
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real RealSequences PowerFunctions
-open Lebl.BasicAnalysis1.Chapter06 (supN p236_l56)
+open Chapter03.Darboux (supN boundedLimit)
 open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
   SinePowerTerm HarmonicSineTerm)
 open scoped Topology
@@ -284,19 +284,19 @@ theorem p261_l15 : ∃ f, UniformSeriesOn (fun n x => (-1:ℝ)^(n+1)*(1/(idx n+x
   exact continuousOn_const.mul (continuousOn_const.div
     (continuousOn_const.add (continuousOn_id.pow 2)) (by intro x _; change idx n+x^2 ≠ 0; positivity))
 -- @261:27-40 UniformTaggedTermwiseIntegral
-theorem theorem_4_4_19 (hF : ∀ n, Lebl.BasicAnalysis1.Chapter05.RI (F n) a b)
+theorem theorem_4_4_19 (hF : ∀ n, Chapter03.Darboux.RI (F n) a b)
     (hu : UniformSeriesOn F f (Icc a b)) :
-    Lebl.BasicAnalysis1.Chapter05.RI f a b ∧
-    OrderedSum (fun n => Lebl.BasicAnalysis1.Chapter05.area (F n) a b)
-      (Lebl.BasicAnalysis1.Chapter05.area f a b) := by
-  have s (n : ℕ) : Lebl.BasicAnalysis1.Chapter05.Has (fun x => ∑ k ∈ Finset.range n, F k x) a b
-      (∑ k ∈ Finset.range n, Lebl.BasicAnalysis1.Chapter05.area (F k) a b) := by
+    Chapter03.Darboux.RI f a b ∧
+    OrderedSum (fun n => Chapter03.Darboux.area (F n) a b)
+      (Chapter03.Darboux.area f a b) := by
+  have s (n : ℕ) : Chapter03.Darboux.Has (fun x => ∑ k ∈ Finset.range n, F k x) a b
+      (∑ k ∈ Finset.range n, Chapter03.Darboux.area (F k) a b) := by
     induction n with
     | zero =>
       simpa using
-        (Lebl.BasicAnalysis1.Chapter05.proposition_5_2_4 (hF 0) (hF 0) 0).1
+        (Chapter03.Darboux.linearity (hF 0) (hF 0) 0).1
     | succ n ih =>
-      have k := Lebl.BasicAnalysis1.Chapter05.exercise_5_2_2 ih.1 (hF n)
+      have k := Chapter03.Darboux.RI.add ih.1 (hF n)
       rw [ih.2] at k
       simpa only [Finset.sum_range_succ] using k
   obtain ⟨p,q⟩ := theorem_4_4_10_a (fun n => (s n).1) hu
@@ -496,18 +496,18 @@ abbrev exercise_4_4_23 := @theorem_4_4_18
 -- @266:26-27 SeriesIntegrationExercise
 abbrev exercise_4_4_25 := @theorem_4_4_19
 -- @266:28-29 UniformPrefixRiemannLimit
-theorem exercise_4_4_26_a (h : ∀ n, Lebl.BasicAnalysis1.Chapter05.RI
+theorem exercise_4_4_26_a (h : ∀ n, Chapter03.Darboux.RI
     (FunctionPartialSum F n) a b) (u : UniformSeriesOn F f (Icc a b)) :
-    Lebl.BasicAnalysis1.Chapter05.RI f a b ∧
-    Lim (fun n => Lebl.BasicAnalysis1.Chapter05.area (FunctionPartialSum F n) a b)
-      (Lebl.BasicAnalysis1.Chapter05.area f a b) := theorem_4_4_10_a h u
+    Chapter03.Darboux.RI f a b ∧
+    Lim (fun n => Chapter03.Darboux.area (FunctionPartialSum F n) a b)
+      (Chapter03.Darboux.area f a b) := theorem_4_4_10_a h u
 -- @266:28-29 BoundedPrefixRiemannLimit
-theorem exercise_4_4_26_b {M : ℝ} (h : ∀ n, Lebl.BasicAnalysis1.Chapter05.RI
-    (FunctionPartialSum F n) a b) (k : Lebl.BasicAnalysis1.Chapter05.RI f a b)
+theorem exercise_4_4_26_b {M : ℝ} (h : ∀ n, Chapter03.Darboux.RI
+    (FunctionPartialSum F n) a b) (k : Chapter03.Darboux.RI f a b)
     (u : PointwiseSeriesOn F f (Icc a b))
     (w : ∀ n, supN (Icc a b) (FunctionPartialSum F n) ≤ M) :
-    Lim (fun n => Lebl.BasicAnalysis1.Chapter05.area (FunctionPartialSum F n) a b)
-      (Lebl.BasicAnalysis1.Chapter05.area f a b) := p236_l56 h k u w
+    Lim (fun n => Chapter03.Darboux.area (FunctionPartialSum F n) a b)
+      (Chapter03.Darboux.area f a b) := boundedLimit h k u w
 -- @266:61-62 SeriesDifferentiationExercise
 abbrev exercise_4_4_28 := @theorem_4_4_20
 

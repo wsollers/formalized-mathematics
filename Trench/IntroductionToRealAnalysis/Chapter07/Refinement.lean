@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter07.Tags
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter
+open Boxes MeasureTheory Set Filter
 open scoped Topology Classical ENNReal
 variable {ι : Type} [Fintype ι] {a b : X ι} {f : X ι → ℝ}
   {P : Grid ι} {M δ I : ℝ}
@@ -65,7 +65,7 @@ private lemma slab (p : ∀ i, a i < b i) (d : 0 < δ)
     simpa [u,eq] using hx.1.2 j
   rw [(volumes ord).1]
   change BoxVolume l u ≤ BoxVolume a b / (b i-a i) * δ
-  unfold BoxVolume p091_l17
+  unfold BoxVolume
   rw [← Finset.mul_prod_erase _ _ (Finset.mem_univ i),
     ← Finset.mul_prod_erase Finset.univ (fun j => b j-a j) (Finset.mem_univ i)]
   have h : ∏ j ∈ Finset.univ.erase i, (u j-l j) =
@@ -127,7 +127,7 @@ theorem lemma_7_1_6 (p : ∀ i, a i < b i) (m : 0 ≤ M)
     let s := Icc a b
     U s f (P ∪ Q) ≤ U s f P ∧ U s f P - cost a b M Q * δ ≤ U s f (P ∪ Q) ∧
     L s f P ≤ L s f (P ∪ Q) ∧ L s f (P ∪ Q) ≤ L s f P + cost a b M Q * δ := by
-  have l := proposition_10_1_5 isCompact_Icc (show Limited (Icc a b) f from ⟨M,m,h⟩)
+  have l := refineOrder isCompact_Icc (show Limited (Icc a b) f from ⟨M,m,h⟩)
     (show Refines P (P ∪ Q) from Finset.subset_union_left)
   exact ⟨l.2,sub_le_comm.mp (abs_le.mp (stepChange p m h d k Q (Or.inr rfl))).2,
     l.1,by

@@ -1,8 +1,8 @@
-import Lebl.BasicAnalysis2.Chapter10.Jordan
+import Trench.IntroductionToRealAnalysis.Chapter07.BoxProducts
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
-open Lebl.BasicAnalysis2.Chapter10 MeasureTheory Set Filter
+open Boxes MeasureTheory Set Filter
 open scoped Topology ENNReal Classical
 
 variable {ι : Type} [Fintype ι] {s : Set (X ι)} {f : X ι → ℝ} {a b : X ι}
@@ -131,16 +131,16 @@ lemma approxEnds (c : IsCompact s) (h : Limited s f) (P : Grid ι) {e : ℝ} (p 
   refine ⟨_,⟨x,show Tags s P x from fun d z => (t d z).1,rfl⟩,
     _,⟨y,show Tags s P y from fun d z => (t d z).2.1,rfl⟩,?_,?_⟩
   · apply lt_of_le_of_lt _ (add_lt_add_right er (L s f P))
-    unfold L DarbouxSum p092_l22
-    rw [← (p092_l50 c P).2,Finset.mul_sum,← Finset.sum_add_distrib]
+    unfold L DarbouxSum
+    rw [← (blocksCover c P).2,Finset.mul_sum,← Finset.sum_add_distrib]
     apply Finset.sum_le_sum; intro d _
     rw [← add_mul]
     rcases (Block s P d).eq_empty_or_nonempty with z|z
     · simp [z]
     exact mul_le_mul_of_nonneg_right (t d z).2.2.1 measureReal_nonneg
   apply lt_of_lt_of_le (sub_lt_sub_left er (U s f P))
-  unfold U DarbouxSum p092_l22
-  rw [← (p092_l50 c P).2,Finset.mul_sum,← Finset.sum_sub_distrib]
+  unfold U DarbouxSum
+  rw [← (blocksCover c P).2,Finset.mul_sum,← Finset.sum_sub_distrib]
   apply Finset.sum_le_sum; intro d _
   rw [← sub_mul]
   rcases (Block s P d).eq_empty_or_nonempty with z|z

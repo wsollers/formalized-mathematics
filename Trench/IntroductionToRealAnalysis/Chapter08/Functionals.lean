@@ -56,7 +56,7 @@ theorem exercise_8_3_7 :
     constructor <;> linarith [(k f g).1,(k f g).2,(k g f).1,(k g f).2,dist_comm g f]
 abbrev UniformRangeExtrema := @exercise_8_3_7
 
-open Lebl.BasicAnalysis1.Chapter05
+open Chapter03.Darboux
 variable {a b : ℝ}
 def represents (f : Seq (Icc a b) ∞) (g : ℝ → ℝ) :=
   RI g a b ∧ ∀ x : Icc a b, g x = f x
@@ -70,7 +70,7 @@ theorem p559_l59 {g : ℝ → ℝ} (h : RI g a b) :
   let f : Seq (Icc a b) ∞ := ⟨fun x => g x,memℓp_infty ⟨M,by
     rintro _ ⟨x,rfl⟩; simpa using m _ x.property⟩⟩
   have r : represents f g := ⟨h,fun _ => rfl⟩
-  exact ⟨⟨f,g,r⟩,r,fun w k => (p188_l43 h (g := w) fun x hx => (k.2 ⟨x,hx⟩).symm).2⟩
+  exact ⟨⟨f,g,r⟩,r,fun w k => (RI.congr h (g := w) fun x hx => (k.2 ⟨x,hx⟩).symm).2⟩
 abbrev IntegrableRestrictionsDetermineArea := @p559_l59
 
 def integralValue (f : IntegrableProfiles a b) := area (Classical.choose f.property) a b
@@ -84,7 +84,7 @@ theorem exercise_8_3_8 (h : a ≤ b) :
   rw [Real.dist_eq]
   unfold integralValue
   rw [← (p.sub q).2,mul_comm]
-  apply p185_l74 (p.sub q).1
+  apply absoluteValueBound (p.sub q).1
   intro x hx
   have e := evalBound f.val g.val ⟨x,hx⟩
   rw [Real.dist_eq,← i,← j] at e
