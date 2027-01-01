@@ -19,11 +19,11 @@ Statements whose corrected version is unproved stay open.
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 153 | 4 | 6 | 11 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 104 | 1 | 6 | 10 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 104 | 13 | 3 | 12 | 132 | 11/13 fully drafted, 2 partial |
+| Chapter09, §§9.1–9.2 | 190–204 | 105 | 13 | 3 | 11 | 132 | 12/13 fully drafted, 1 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 111 | 2 | 5 | 16 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 211 | 4 | 10 | 33 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1670 | 61 | 51 | 161 | 1943 | 190/218 as printed, 5 repaired, 13 partial, 10 outstanding |
+| Book | 7–261 | 1671 | 61 | 51 | 160 | 1943 | 191/218 as printed, 5 repaired, 12 partial, 10 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -285,13 +285,13 @@ distinguishes the printed degree shift, orientation and noncycle claims
 from their qualified versions.
 
 Chapter 9 inventories 21 exercise records under 13 headings. Of these,
-18 have drafts as stated, including both junction checks and the full
-associating homotopy in 9.8. Exercise 9.2 has ranks for all 36 glyphs
-and the same-outline case, not the classification across outlines.
+19 have drafts as stated, including both junction checks and the full
+associating homotopy in 9.8. Exercise 9.2 [classifies](Chapter09/GlyphTypes.lean)
+all 36 letters and digits up to homotopy type.
 For 9.6 the sphere is drafted, and 9.5 handles the torus. A general
 punctured-polygon deformation and cellular spine computations do not
 identify the geometric spines of every punctured standard surface.
-Cumulatively 315 of 343 exercise records have drafts as stated.
+Cumulatively 316 of 343 exercise records have drafts as stated.
 
 The drafts cover homotopy invariance in both the finite simplicial and
 singular models, retractions, based loop arithmetic, a noncommuting example
@@ -310,7 +310,7 @@ have drafts, including three observations in 10.6, the three counts in
 10.8 and all four seam systems in 10.9. The last identification in each
 printed system acts on the lower face alone, leaving an exposed upper
 face. None is a boundaryless three-manifold, so no conditional orientation
-classification is required. Cumulatively 331 of 359 exercise records have
+classification is required. Cumulatively 332 of 359 exercise records have
 drafts as stated.
 
 The drafts derive Brouwer's theorem by subdivision, the antipodal
@@ -324,7 +324,9 @@ The full [Jordan curve theorem](Chapter10/Jordan.lean) is proved for every
 embedded circle in the plane (`theorem_10_14`, p. 208), by lifting
 logarithms. For a [simple closed polygon](Chapter10/PolygonSides.lean) the
 parity of ray crossings does not depend on the ray (`p215_l10_plane`,
-p. 209) and tells the two components apart (`theorem_10_14_polygon`). The
+p. 209) and tells the two components apart (`theorem_10_14_polygon`). That the curve is
+the boundary of [each side](Chapter10/JordanBoundary.lean) is proved as an
+addition; the book does not state it. The
 [snowflake curve](Chapter10/Snowflake.lean) is an embedded circle
 (`p216_l14`, p. 210). The detours drawn in Figures 10.10 and 10.11 are not
 constructed.
@@ -340,7 +342,7 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 74 have drafts, 2 are corrected and 8 are open (405 of 443 drafted
+`exercise`, 74 have drafts, 2 are corrected and 8 are open (406 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
 coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.15, 11.17, 11.21 and 11.22
 have partial results. The sketch exercises use formulas, directed
@@ -390,18 +392,17 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 161 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 160 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 430 have drafts, 9 are corrected
-and 29 are open.
-At heading level, 190 are fully drafted as stated. Five more have
-separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 13 are partial and
-10 remain outstanding. The partial count includes the supporting
-claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
+Of 468 records of kind `exercise`, 431 have drafts, 9 are corrected
+and 28 are open.
+At heading level, 191 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 12 are partial and
+10 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 

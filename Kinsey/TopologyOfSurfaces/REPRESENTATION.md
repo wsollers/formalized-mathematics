@@ -606,7 +606,11 @@ of intermediate facts and imported Mathlib files are not separate book items.
   of the two cellular second groups.
 * Exercise 9.2 uses the Chapter 1 stroke conventions. The rank is
   computed from integral incidence, not from an assumed equivalence of
-  spaces. For the house use three outer circles and the four passage
+  spaces. The classification (`exercise_9_2`) contracts a spanning tree of
+  each outline, leaving a bouquet of zero, one or two loops. Bouquets with
+  different numbers of loops are told apart by their circle-valued maps,
+  counted up to maps with a continuous angle. The book leaves the method
+  open. For the house use three outer circles and the four passage
   rims as cycle coordinates, with three further independent vertex
   differences in rooted coordinates. The seven sheets are two outer
   walls, two passage walls, roof, divider and floor. Opposite ends of
@@ -704,8 +708,11 @@ of intermediate facts and imported Mathlib files are not separate book items.
 * Theorem 10.14 (p. 208, PDF 214) is proved for every planar set
   homeomorphic to the circle, not only for the polygons treated in the
   book. `separates C A B` says that `A` and `B` are the unbounded and the
-  bounded component and that `C` is the boundary of both. The proof follows
-  logarithms of zero-free functions around the curve instead of detours.
+  bounded component of the complement and that there are no others. It says
+  nothing about boundaries, and neither does the printed theorem. That `C`
+  is the boundary of both sides is an addition of ours, proved separately
+  as `jordan_boundary`. The proof of 10.14 follows logarithms of zero-free
+  functions around the curve instead of detours.
 * A `SimplePolygon` (pp. 208–210, PDF 214–216) is a cyclic list of at least
   three distinct corners whose distinct sides meet only in shared corners.
   Its `trace` is shown to be an embedded circle. A ray is permitted

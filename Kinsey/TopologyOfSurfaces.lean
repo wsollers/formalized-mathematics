@@ -212,6 +212,10 @@ import Kinsey.TopologyOfSurfaces.Chapter09.EndChains
 import Kinsey.TopologyOfSurfaces.Chapter09.Examples
 import Kinsey.TopologyOfSurfaces.Chapter09.Sphere
 import Kinsey.TopologyOfSurfaces.Chapter09.Glyphs
+import Kinsey.TopologyOfSurfaces.Chapter09.GraphMaps
+import Kinsey.TopologyOfSurfaces.Chapter09.GraphTrees
+import Kinsey.TopologyOfSurfaces.Chapter09.Roses
+import Kinsey.TopologyOfSurfaces.Chapter09.GlyphTypes
 import Kinsey.TopologyOfSurfaces.Chapter09.Rooms
 import Kinsey.TopologyOfSurfaces.Chapter09.Punctures
 import Kinsey.TopologyOfSurfaces.Chapter09.Paths
@@ -237,6 +241,7 @@ import Kinsey.TopologyOfSurfaces.Chapter10.Crossings
 import Kinsey.TopologyOfSurfaces.Chapter10.Separation
 import Kinsey.TopologyOfSurfaces.Chapter10.PlaneLogs
 import Kinsey.TopologyOfSurfaces.Chapter10.Jordan
+import Kinsey.TopologyOfSurfaces.Chapter10.JordanBoundary
 import Kinsey.TopologyOfSurfaces.Chapter10.Parity
 import Kinsey.TopologyOfSurfaces.Chapter10.PolygonSides
 import Kinsey.TopologyOfSurfaces.Chapter10.Snowflake
