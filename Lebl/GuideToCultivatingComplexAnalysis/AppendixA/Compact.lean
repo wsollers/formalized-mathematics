@@ -23,15 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev lemma_A_4_10 := @lemma_7_4_10
-abbrev UniformCoverRadius := @lemma_A_4_10 -- 253:3-32
-
-abbrev p253_l08 := @p282_l26
-abbrev CentersAvoidEachPoint := @p253_l08 -- 253:8-18
-
-abbrev p253_l14 := @p283_l12
-abbrev NestHalfBalls := @p253_l14 -- 253:12-29
-
 abbrev p253_l33 := @p282_l39
 abbrev TwoGridRadii := @p253_l33 -- 253:33-45
 
@@ -40,9 +31,6 @@ abbrev CompactnessBySubsequences := @theorem_A_4_11 -- 253:46-254:48
 
 abbrev p253_l48 := @p283_l14
 abbrev FiniteVisitObstruction := @p253_l48 -- 253:48-254:10
-
-abbrev p253_l51 := @p282_l55
-abbrev LebesgueCoverNumber := @p253_l51 -- 253:51-51
 
 abbrev p254_l11 := @p283_l28
 abbrev RecurrentPointOfSequence := @p254_l11 -- 254:11-13

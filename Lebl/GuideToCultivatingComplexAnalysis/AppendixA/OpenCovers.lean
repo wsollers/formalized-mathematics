@@ -513,4 +513,74 @@ theorem inSetSubsequenceProperty_iff {K : Set X} :
     obtain ⟨p, inSet, indices, increasing, converges⟩ := compact member
     exact ⟨u ∘ indices, ⟨indices, increasing, rfl⟩, p, inSet, converges⟩
 
+/-- A Lebesgue number uses full ambient balls at all points
+of K, even if K is a proper subset of the space. -/
+def p253_l51 {ι : Type*} (K : Set X) (U : ι → Set X) (r : ℝ) : Prop :=
+  0 < r ∧ ∀ x ∈ K, ∃ i, Metric.ball x r ⊆ U i
+abbrev LebesgueCoverNumber := @p253_l51 -- 253:51
+
+/-- The half-radius inclusion in Figure A.10. -/
+theorem shiftedHalfBall {x y : X} {r : ℝ} (inside : y ∈ Metric.ball x (r / 2)) :
+    Metric.ball y (r / 2) ⊆ Metric.ball x r := by
+  intro z near
+  apply Metric.mem_ball.mpr
+  calc
+    dist z x ≤ dist z y + dist y x := dist_triangle _ _ _
+    _ < r / 2 + r / 2 := add_lt_add (Metric.mem_ball.mp near) (Metric.mem_ball.mp inside)
+    _ = r := add_halves r
+abbrev p253_l14 := @shiftedHalfBall
+abbrev NestHalfBalls := @p253_l14 -- 253:12-29
+
+/-- If no radius works, pick one failing center at each
+reciprocal scale. Near a fixed point of K, a containing
+member of the cover excludes all late centers. -/
+theorem escapingCoverCenters {K : Set X} {ι : Type*} {U : ι → Set X}
+    (cover : AmbientOpenCover K U) (failure : ¬ ∃ r, LebesgueCoverNumber K U r) :
+    ∃ u : ℕ → X, (∀ n, u n ∈ K ∧ ∀ i, ¬ Metric.ball (u n) (reciprocalTerm n) ⊆ U i) ∧
+      ∀ x ∈ K, ∃ r > 0, ∀ᶠ n in Filter.atTop, u n ∉ Metric.ball x r := by
+  have bad (n : ℕ) : ∃ y ∈ K, ∀ i, ¬ Metric.ball y (reciprocalTerm n) ⊆ U i := by
+    by_contra none
+    apply failure
+    refine ⟨reciprocalTerm n, (ReciprocalsLoseLimit.1 n).1, ?_⟩
+    intro y member
+    by_contra missed
+    exact none ⟨y, member, fun i fits => missed ⟨i, fits⟩⟩
+  choose u centers outside using bad
+  refine ⟨u, fun n => ⟨centers n, outside n⟩, ?_⟩
+  intro x member
+  obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (cover.2 member)
+  obtain ⟨ε, positive, fits⟩ := (OpenAndClosedCriteria (U i)).1.mp (cover.1 i) x inside
+  obtain ⟨M, small⟩ := exists_nat_one_div_lt (half_pos positive)
+  refine ⟨ε / 2, half_pos positive, Filter.eventually_atTop.mpr ⟨M, ?_⟩⟩
+  intro n later near
+  have smaller : reciprocalTerm n ≤ reciprocalTerm M :=
+    one_div_le_one_div_of_le (by positivity) (add_le_add_left (Nat.cast_le.mpr later) 1)
+  apply outside n i
+  calc
+    Metric.ball (u n) (reciprocalTerm n) ⊆ Metric.ball (u n) (reciprocalTerm M) :=
+      Metric.ball_subset_ball smaller
+    _ ⊆ Metric.ball (u n) (ε / 2) := Metric.ball_subset_ball small.le
+    _ ⊆ Metric.ball x ε := NestHalfBalls near
+    _ ⊆ U i := fits
+abbrev p253_l08 := @escapingCoverCenters
+abbrev CentersAvoidEachPoint := @p253_l08 -- 253:8-18
+
+/-- Lemma A.4.10. At the limit of an in-set subsequence,
+the forbidden neighborhood must contain a late center. -/
+theorem lemma_A_4_10 {K : Set X} {ι : Type*} (compact : IsSeqCompact K)
+    {U : ι → Set X} (cover : AmbientOpenCover K U) :
+    ∃ r, LebesgueCoverNumber K U r := by
+  by_contra failure
+  obtain ⟨u, centers, avoids⟩ := CentersAvoidEachPoint cover failure
+  obtain ⟨v, ⟨indices, increasing, selected⟩, p, member, converges⟩ :=
+    inSetSubsequenceProperty_iff.mpr compact u (fun n => (centers n).1)
+  subst v
+  obtain ⟨r, positive, eventuallyOutside⟩ := avoids p member
+  obtain ⟨M, outside⟩ := Filter.eventually_atTop.mp eventuallyOutside
+  obtain ⟨N, close⟩ := LimitByTails.mp converges r positive
+  let j := max M N
+  have late : M ≤ indices j := (le_max_left M N).trans (increasing.id_le j)
+  exact outside _ late (Metric.mem_ball.mpr (close j (le_max_right M N)))
+abbrev UniformCoverRadius := @lemma_A_4_10 -- 253:3-32
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
