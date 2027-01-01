@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, plus §11.1.1 through Proposition 1 (printed pp. 1–109, PDF 18:1–126:34).
-The next passage begins at PDF 126:35.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Definition 9 (printed pp. 1–110, PDF 18:1–127:8).
+The next passage begins at PDF 127:9.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -58,8 +58,9 @@ Unreviewed material is outside the current counts.
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
-| §11.1.1 Through Proposition 1 | 124–126 | 17 | 1 | 1 | 19 |
-| Cumulative | 18–126 | 1017 | 27 | 65 | 1109 |
+| §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
+| §11.1.2 Through Definition 9 | 126–127 | 2 | 0 | 0 | 2 |
+| Cumulative | 18–127 | 1019 | 27 | 65 | 1111 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1758,6 +1759,11 @@ claim stays open for unrestricted intervals. The
 counterexample on a flat rectangle and the proof
 by changing a single tag on a nondegenerate interval
 are both complete.
+
+§11.1.2 Definition 9 introduces sets of measure zero.
+The countable union assertion of Lemma 2(b)
+(`lemma_11_1_2_b`, PDF 127:10–11) is included ahead
+of the finite set argument which uses it.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

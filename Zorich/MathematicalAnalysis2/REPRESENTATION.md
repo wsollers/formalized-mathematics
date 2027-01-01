@@ -4794,3 +4794,19 @@ other tags fixed, choose a value whose absolute value
 exceeds the old absolute value by more than 2/V. The
 two sums differ by more than two, contrary to the
 Cauchy estimate obtained from the common limit.
+
+PDF 127:4–8, 10–11 and the reference at 14–16.
+The index type in Definition 9 can be empty, finite
+or countably infinite. Require summability explicitly
+so a divergent series of volumes cannot qualify.
+The inequality in the definition is non-strict.
+
+The text refers to §6.1.3(d) for Lemma 2. The
+argument there uses part (b) to finish part (a).
+Number the given sets injectively starting at zero
+and use shares ε/2, ε/4, … for their covers.
+The combined family consists of pairs of a set
+index and an interval index in its cover. The
+nonnegative series can be summed by rows, and
+its total is bounded by the geometric series,
+even if some numbers were skipped.

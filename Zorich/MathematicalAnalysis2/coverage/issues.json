@@ -258,6 +258,8 @@
     {"id":"p124_l01","pdf":[124,124],"printed":["107","107"],"lines":[1,5],"reason":"Chapter, section, subsection and paragraph headings."},
     {"id":"p125_l01","pdf":[125,125],"printed":["108","108"],"lines":[1,3],"reason":"Printed page number, running head and paragraph heading."},
     {"id":"p126_l01","pdf":[126,126],"printed":["109","109"],"lines":[1,2],"reason":"Running head and printed page number."},
-    {"id":"p126_l16","pdf":[126,126],"printed":["109","109"],"lines":[16,16],"reason":"Paragraph heading."}
+    {"id":"p126_l16","pdf":[126,126],"printed":["109","109"],"lines":[16,16],"reason":"Paragraph heading."},
+    {"id":"p126_l35","pdf":[126,126],"printed":["109","109"],"lines":[35,39],"reason":"Section heading and announcement that the proof of the Lebesgue criterion will follow."},
+    {"id":"p127_l01","pdf":[127,127],"printed":["110","110"],"lines":[1,3],"reason":"Printed page number, running head and paragraph heading."}
   ]
 }
