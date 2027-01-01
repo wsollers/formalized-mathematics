@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% \erratum{ID}{location}
+\newcommand{\erratum}[2]{\subsection*{#1\quad\normalfont #2}}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title{Errata for L.~Christine Kinsey, \emph{Topology of Surfaces}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent
+These entries are in page order. The numbers record the order of discovery, so
+they are out of sequence and have gaps; missing numbers are still being
+researched in \texttt{OBJECTION.md} or were withdrawn. Pages are printed pages,
+with the PDF page in parentheses. Lean files are relative to
+\texttt{Kinsey/TopologyOfSurfaces}. ``Proved'' means that the corrected
+statement has a complete Lean proof.
+
+\erratum{Kinsey-013}{Proofs of Theorem 2.36, p.~35 (PDF 41), and Theorem 10.13, p.~207 (PDF 213)}
+\field{Printed:} A halving position is chosen for each direction, and the
+resulting function is treated as continuous and compatible with reversing the
+direction.
+\field{Problem:} The sets need not be connected, so a whole interval of
+positions may halve a set. An arbitrary choice from these intervals need not be
+continuous or compatible with reversal.
+\field{Fix:} Choose the midpoint of the interval of halving positions, or work
+with all halving positions at once.
+\field{Affects:} The two proofs only. Both theorems are correct.
+\field{Lean:} \lean{p041_l08_counterexample}, \lean{p041_l16} and
+\lean{theorem_2_36} in Chapter 2; \lean{p213_l18_counterexample},
+\lean{p213_l18_selector} and \lean{theorem_10_13} in Chapter 10.
+\field{Status:} Proved.
+
+\erratum{Kinsey-024}{Rectangular neighborhoods, p.~39 (PDF 45); Exercise 3.6, p.~40 (PDF 46)}
+\field{Printed:} An ``open rectangle'' is given by a formula with $\le$.
+\field{Problem:} A rectangle containing its edges is not open, so these sets do
+not give the usual topology.
+\field{Fix:} Replace $\le$ by $<$.
+\field{Affects:} Exercise 3.6.
+\field{Lean:} \lean{exercise_3_6_counterexample},
+\lean{exercise_3_6_corrected} (\texttt{Chapter03/Examples.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-002}{Definition 3.14, p.~43 (PDF 49)}
+\field{Printed:} A space is connected if it cannot be written as a union of two
+non-empty disjoint open sets.
+\field{Problem:} The empty set is connected under this definition, and is an
+exception to three later results.
+\field{Fix:} Keep the definition and add ``non-empty'' to those results.
+\field{Affects:} Exercise 3.11, p.~43 (PDF 49); Theorem 4.14, p.~79 (PDF 85);
+Theorem 6.20, p.~136 (PDF 142).
+\field{Lean:} \lean{exercise_3_11_counterexample},
+\lean{exercise_3_11_corrected} (\texttt{Chapter03/Connectedness.lean});
+\lean{theorem_4_14_counterexample} (\texttt{Chapter04/NormalForms.lean}).
+\field{Status:} Proved for Exercise 3.11. Not yet proved for Theorems 4.14 and
+6.20; the exception to 6.20 is not yet recorded in Lean.
+
+\erratum{Kinsey-025}{Cover of $(0,1)$, p.~44 (PDF 50)}
+\field{Printed:} $\{(\tfrac1n,1):n\in\mathbb Z\}$ has no finite subcover.
+\field{Problem:} The interval is undefined for $n=0$, and for $n=-1$ the single
+interval $(-1,1)$ covers $(0,1)$.
+\field{Fix:} Let $n$ run over the positive integers.
+\field{Affects:} This example only. The interval $(0,1)$ is indeed not compact.
+\field{Lean:} \lean{p050_l18_counterexample}, \lean{p050_l18_corrected}
+(\texttt{Chapter03/Compactness.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-011}{Definition 6.6, p.~121 (PDF 127)}
+\field{Printed:} The boundary of a $k$-cell is the $k$-chain consisting of its
+$(k-1)$-cells.
+\field{Problem:} A combination of $(k-1)$-cells is a $(k-1)$-chain.
+\field{Fix:} Replace ``$k$-chain'' by ``$(k-1)$-chain''.
+\field{Affects:} This definition only.
+\field{Lean:} \lean{definition_6_6_corrected}
+(\texttt{Chapter06/Boundary.lean}).
+\field{Status:} Corrected definition in place.
+
+\erratum{Kinsey-021}{Exercise 8.7, p.~177 (PDF 183)}
+\field{Printed:} For an equilateral triangle,
+$\operatorname{mesh}(K^{(1)})=\tfrac23\operatorname{mesh}(K)$.
+\field{Problem:} The center is two thirds of the way along a median, and the
+median is shorter than the side.
+\field{Fix:}
+$\operatorname{mesh}(K^{(1)})=\tfrac1{\sqrt3}\operatorname{mesh}(K)$.
+\field{Affects:} This exercise only.
+\field{Lean:} \lean{exercise_8_7_counterexample},
+\lean{exercise_8_7_corrected} (\texttt{Chapter08/Equilateral.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-022}{Triangulated prisms, p.~179 (PDF 185); Exercise 8.8(2), p.~180 (PDF 186)}
+\field{Printed:} $\sigma\times I=\sum_{k}(-1)^k
+\langle\hat v_0,\dots,\hat v_k,\check v_k,\dots,\check v_n\rangle$, and the same
+signs in the display for $n=2$.
+\field{Problem:} With these signs the boundary contains the bottom minus the
+top, not the top minus the bottom as stated. The display for $n=1$ has the
+opposite signs, which are right.
+\field{Fix:} Replace $(-1)^k$ by $(-1)^{k+1}$, and reverse all three signs in
+the display for $n=2$.
+\field{Affects:} Exercise 8.8(2).
+\field{Lean:} \lean{exercise_8_8_2_counterexample},
+\lean{exercise_8_8_2_corrected} (\texttt{Chapter08/Prisms.lean}).
+\field{Status:} Proved for $n=2$, the case in the exercise.
+
+\erratum{Kinsey-009}{Lemma 8.17, p.~182 (PDF 188)}
+\field{Printed:} The formula for $k$-cells uses
+$\partial G_{k+1}+G_k\partial$.
+\field{Problem:} These maps act on $(k+1)$-cells.
+\field{Fix:} Use $\partial G_k+G_{k-1}\partial$, without the second term when
+$k=0$. The proof of Theorem 8.18 has the right indices.
+\field{Affects:} This lemma only.
+\field{Lean:} \lean{lemma_8_17_corrected} (\texttt{Chapter08/Cylinder.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-010}{End of the proof of Theorem 8.18, p.~182 (PDF 188)}
+\field{Printed:} The two images of any $k$-cell, and so of any chain, are
+homologous.
+\field{Problem:} The term containing the boundary of the chain vanishes only for
+cycles. The identity of an interval and its contraction to one end give a
+counterexample.
+\field{Fix:} State the conclusion for cycles only.
+\field{Affects:} The last step of the proof. The theorem is correct.
+\field{Lean:} \lean{p188_l33_counterexample} (\texttt{Chapter08/Prisms.lean});
+\lean{theorem_8_18} (\texttt{Chapter08/Cylinder.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-015}{Proof of Theorem 9.10, p.~193 (PDF 199)}
+\field{Printed:} $g_t(0)=x$ and $g_t(1)=y$, as for $f_t$.
+\field{Problem:} The second path starts where the first one ends.
+\field{Fix:} $g_t(0)=y$ and $g_t(1)=z$, where $z$ is the end of the second path.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p199_l02_counterexample}, \lean{figure_9_12} and
+\lean{theorem_9_10} in Chapter 9.
+\field{Status:} Proved.
+
+\erratum{Kinsey-001}{Theorem 9.15, p.~195 (PDF 201); Theorem 9.17, p.~197 (PDF 203)}
+\field{Provisional:} A search for an unstated convention is still open in
+\texttt{OBJECTION.md}.
+\field{Printed:} Both theorems assume a connected topological space.
+\field{Problem:} The proof of 9.15 chooses a path between two points.
+Connectedness in the sense of Definition 3.14 does not provide one. A spiral
+together with its limiting circle is connected but has non-isomorphic
+fundamental groups at two basepoints.
+\field{Fix:} Replace ``connected'' by ``path-connected'' in both theorems.
+\field{Affects:} Theorems 9.15 and 9.17.
+\field{Lean:} \lean{theorem_9_15_counterexample}
+(\texttt{Chapter09/Spiral.lean}), \lean{theorem_9_15_corrected}
+(\texttt{Chapter09/Loops.lean}), \lean{theorem_9_17_counterexample}
+(\texttt{Chapter09/Comparison.lean}).
+\field{Status:} Theorem 9.15 is proved. Theorem 9.17 is not yet proved.
+
+\erratum{Kinsey-014}{Proof of Corollary 10.11, p.~206 (PDF 212)}
+\field{Printed:} Since $f_i$ is a distance function, $f_i(y)=f_i(-y)$ for any
+point $y$.
+\field{Problem:} This fails when the closed set is a single point.
+\field{Fix:} Delete the sentence. Corollary 10.10 then gives one point $y$ where
+both equalities hold, which is enough.
+\field{Affects:} The proof only. The corollary is correct.
+\field{Lean:} \lean{p212_l16_counterexample}
+(\texttt{Chapter10/Antipodes.lean}), \lean{corollary_10_11}.
+\field{Status:} Proved.
+
+\erratum{Kinsey-028}{Caption of Figure 11.4, p.~222 (PDF 228)}
+\field{Printed:} $v(x,y)=(x^2-1,2xy)$.
+\field{Problem:} The text on p.~223 (PDF 229) says the figure shows the field of
+Figure 11.2, which is $(1-x^2,2xy)$, and the arrows agree with that.
+\field{Fix:} $v(x,y)=(1-x^2,2xy)$.
+\field{Affects:} The caption only.
+\field{Lean:} \lean{figure_11_4_counterexample}, \lean{figure_11_4_corrected}
+(\texttt{Chapter11/Trajectories.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-012}{Definition 11.5, p.~227 (PDF 233)}
+\field{Printed:} A region in $\mathbb R^{n+1}$ equivalent to the
+$n$-dimensional ball, with boundary $\mathbb S^n$.
+\field{Problem:} $\mathbb S^n$ is the boundary of the $(n+1)$-dimensional ball.
+\field{Fix:} Replace ``$n$-dimensional'' by ``$(n+1)$-dimensional''.
+\field{Affects:} The setting of Theorem 11.6 on the same page.
+\field{Lean:} \lean{definition_11_5_corrected}
+(\texttt{Chapter11/Degree.lean}), \lean{theorem_11_6}.
+\field{Status:} Corrected definition in place; Theorem 11.6 is proved for it.
+
+\erratum{Kinsey-008}{Theorem 11.27 (Green's Theorem), p.~244 (PDF 250)}
+\field{Printed:} The double integral contains $\partial P/\partial x$.
+\field{Problem:} With $P=y$ and $Q=0$ on the unit square, the line integral is
+$-1$ and the printed double integral is $0$.
+\field{Fix:} Replace $\partial P/\partial x$ by $\partial P/\partial y$, as in the
+next display.
+\field{Affects:} This theorem only.
+\field{Lean:} \lean{theorem_11_27_counterexample}
+(\texttt{Chapter11/Integrals.lean}), \lean{theorem_11_27_rectangle}.
+\field{Status:} Proved for rectangles. The general theorem is not yet proved.
+
+\erratum{Kinsey-026}{Definition A.5(2), pp.~250--251 (PDF 256--257)}
+\field{Printed:} A set is independent if no element is a combination of the
+others; equivalently, $n_1x_1+\cdots+n_kx_k=0$ only when every $n_i=0$.
+\field{Problem:} These are not equivalent. In $\mathbb Z/2$ the nonzero element
+alone passes the first test but fails the second.
+\field{Fix:} Use the second condition as the definition. An equivalent
+repair of the first is: if $nx$ is a combination of the other elements, then
+$n=0$.
+\field{Affects:} This definition only; the later text uses the second condition.
+\field{Lean:} \lean{p256_l31_counterexample}, \lean{p256_l31_corrected}
+(\texttt{Appendix/Rank.lean}).
+\field{Status:} Proved.
+
+\end{document}
