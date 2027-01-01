@@ -152,7 +152,7 @@ private lemma carried (e : Bool)
   change push (fun v => (v,e)) (word t) ∈ block (Under K (letters t)) t.length
   rw [pushWord]
   refine inBlock (V := K.V × Bool) (B := Under K (letters t)) (t := t.map (fun v => (v,e)))
-    (n := t.length) List.length_map ?_
+    (n := t.length) (List.length_map (fun v => (v,e))) ?_
   rw [lettersMap]
   constructor
   · rintro _ ⟨v,hv,rfl⟩

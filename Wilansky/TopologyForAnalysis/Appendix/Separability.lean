@@ -1,7 +1,9 @@
 import Wilansky.TopologyForAnalysis.Appendix.CountableCovers
 import Wilansky.TopologyForAnalysis.Appendix.CountableWitnesses
 import Wilansky.TopologyForAnalysis.Appendix.SimpleExtensions
+import Wilansky.TopologyForAnalysis.Chapter05.CompactMaps
 import Wilansky.TopologyForAnalysis.Chapter05.TangentDisks
+import Wilansky.TopologyForAnalysis.Chapter08.Remainders
 import Wilansky.TopologyForAnalysis.Chapter09.Pseudocomplete
 import Wilansky.TopologyForAnalysis.Chapter12.VectorSpaces
 import Wilansky.TopologyForAnalysis.Chapter13.CompactMetrization
@@ -150,11 +152,49 @@ theorem p383_l64 : ∃ S : Set (Beta ℕ), T35Space S ∧
     (mk_set_nat.symm.trans_le (mk_le_of_injective inj))
 abbrev HereditaryOpenClosuresNeedNotGiveNormality := p383_l64
 
+-- Table 22 cites Example 5.3.3. Its encoding needs a gap between the
+-- two power sets, not an identification of the continuum with ℵ₁.
+universe u
+theorem p370_l82_corrected {X : Type u} [TopologicalSpace X] [SeparableSpace X]
+    (gap : (𝔠 : Cardinal.{u}) < 2 ^ ℵ₁) {F : Set X}
+    (closed : IsClosed F) (discrete : IsDiscrete F) (large : ¬ F.Countable) :
+    ¬ NormalSpace X := by
+  intro normal
+  obtain ⟨encode,injective⟩ := Chapter05.p098_l49 closed discrete
+  have bound : 2 ^ #F ≤ 𝔠 := by
+    rw [← mk_set]
+    exact (mk_le_of_injective injective).trans Chapter05.problem_5_3_203
+  rw [countable_iff_lt_aleph_one] at large
+  exact gap.not_ge ((Cardinal.power_le_power_left two_ne_zero (le_of_not_gt large)).trans bound)
+abbrev UncountableClosedDiscretePreventsNormalityUnderPowerGap := @p370_l82_corrected
+
 theorem p379_l64 : CompactSpace (Beta ℕ) ∧ T2Space (Beta ℕ) ∧ SeparableSpace (Beta ℕ) ∧
     IsClosed naturalBoundary ∧ ¬ SeparableSpace naturalBoundary :=
   ⟨inferInstance,inferInstance,SeparableSpace.of_denseRange _ (etaDense (X := ℕ)),
     problem_14_1_203_b.2.1,p379_l115⟩
 abbrev ClosedNonseparableRemainderInSeparableCompactum := p379_l64
+
+-- Table 32 cannot mean any condition implied by ordinary separability.
+theorem p380_l21_counterexample :
+    CountablyCompactSpace (Beta ℕ) ∧ T35Space (Beta ℕ) ∧ SeparableSpace (Beta ℕ) ∧
+      ¬ SeqCompactSpace (Beta ℕ) :=
+  ⟨Chapter07.p144_l09 (.inl p379_l64.1),inferInstance,p379_l64.2.2.1,problem_8_3_3⟩
+abbrev SeparableCountablyCompactTychonoffNotSequentiallyCompact := p380_l21_counterexample
+
+-- This sufficient hypothesis is separate from the ambiguous abbreviation.
+theorem p380_l21_corrected {X : Type*} [TopologicalSpace X] [CountablyCompactSpace X]
+    (tests : ℕ → C(X,ℝ)) (separate : ∀ x y : X, x ≠ y → ∃ n, tests n x ≠ tests n y) :
+    SeqCompactSpace X := by
+  let evaluate (x : X) (n : ℕ) := tests n x
+  have regular : Continuous evaluate := continuous_pi fun n => (tests n).continuous
+  have injective : Function.Injective evaluate := by
+    intro x y equal
+    by_contra distinct
+    obtain ⟨n,different⟩ := separate x y distinct
+    exact different (congrFun equal n)
+  haveI := (Chapter05.problem_5_4_110_b regular injective).firstCountableTopology
+  exact Chapter07.theorem_7_1_3.mpr inferInstance
+abbrev SequentialCompactnessFromCountablyManySeparatingTests := @p380_l21_corrected
 
 theorem p364_l24 : ∃ S : Set (Beta ℕ), ¬ SeparableSpace S :=
   ⟨naturalBoundary,p379_l115⟩

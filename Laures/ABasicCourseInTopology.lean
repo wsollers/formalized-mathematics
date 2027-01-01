@@ -229,9 +229,11 @@ import Laures.ABasicCourseInTopology.Chapter11.Barycentric
 import Laures.ABasicCourseInTopology.Chapter11.Realization
 import Laures.ABasicCourseInTopology.Chapter11.Faces
 import Laures.ABasicCourseInTopology.Chapter11.Cells
+import Laures.ABasicCourseInTopology.Chapter11.DiskCells
 import Laures.ABasicCourseInTopology.Chapter11.Grid
 import Laures.ABasicCourseInTopology.Chapter11.Cuts
 import Laures.ABasicCourseInTopology.Chapter11.Triangulation
+import Laures.ABasicCourseInTopology.Chapter11.Separation
 import Laures.ABasicCourseInTopology.Chapter11.Products
 import Laures.ABasicCourseInTopology.Chapter11.Horns
 import Laures.ABasicCourseInTopology.Chapter11.Comparison

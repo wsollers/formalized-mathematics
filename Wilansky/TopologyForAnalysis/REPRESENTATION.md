@@ -664,6 +664,14 @@ aliases do not count as extra source items.
   scan. Locators use the text-layer line of the hypothesis, example or
   note body rather than a detached number or reference. Suffixes such
   as `_a` distinguish claims sharing an anchor.
+- Table 22 (`p370_l82`) cites Example 5.3.3. Its corrected contrapositive
+  uses `𝔠 < 2 ^ ℵ₁`, a consequence of CH by Cantor's theorem. The
+  power-set encoding alone does not give this strict inequality.
+- Table 32 (`p380_l21`) says “weak Σ”. The key defines Σ, not the
+  qualifier. The βℕ counterexample concerns any reading implied by
+  separability. The separate sufficient condition uses a sequence of
+  continuous real functions distinguishing points, not a dense sequence
+  of points. It is not attributed to the cited review.
 - Tables 3 and 39 (`p354_l63`, `p384_l08`): the rotated key on
   printed p. 330 reads CC as convex closure. We use `closedConvexHull`,
   not the possibly nonclosed algebraic hull. Bounded completeness is

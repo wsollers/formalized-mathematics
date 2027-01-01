@@ -95,11 +95,11 @@ confirmation by the full Lean build.
 | Chapter14, PDF 319–348, printed 299–328 | 306 | 64 | 13 | 383 |
 | Tables 1–11, PDF 353–361 | 167 | 5 | 21 | 193 |
 | Tables 12–21, PDF 362–369 | 147 | 9 | 13 | 169 |
-| Tables 22–30, PDF 370–378 | 140 | 12 | 13 | 165 |
-| Tables 31–42, PDF 379–385 | 136 | 12 | 9 | 157 |
+| Tables 22–30, PDF 370–378 | 141 | 12 | 13 | 166 |
+| Tables 31–42, PDF 379–385 | 138 | 12 | 9 | 159 |
 | Notes 1–43, PDF 386–388 | 50 | 1 | 7 | 58 |
-| Appendix, PDF 349–388, printed 329–368 | 640 | 39 | 63 | 742 |
-| Cumulative | 4909 | 426 | 193 | 5528 |
+| Appendix, PDF 349–388, printed 329–368 | 643 | 39 | 63 | 745 |
+| Cumulative | 4912 | 426 | 193 | 5531 |
 
 ## Chapter 1
 
@@ -640,8 +640,15 @@ not add to the totals. Nine of those table links point to canonical claims
 that remain open, including the Hilbert cube example. Distinct consequences
 that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 29 separate refutations and 19 corrections, give 742 records.
+plus 30 separate counterexamples and 21 corrections, give 745 records.
 Introductory illustrations reuse the corresponding entries.
+
+[Separability](Appendix/Separability.lean) supplies two qualifications
+awaiting Lean CI. Table 22 (`p370_l82`, printed p. 350) follows from the
+power-set gap at ℵ₀ and ℵ₁. For Table 32 (`p380_l21`, printed p. 360),
+Problem 8.3.3 rules out ordinary separability as sufficient, whereas
+countably many continuous real functions separating points suffice.
+Neither original claim is counted as settled.
 
 For Table 4 (`p356_l64`), the supplied [normed-space example](Appendix/WeakEvaluations.lean)
 uses Problem 12.4.203 to find a nonmeagre hyperplane of the bounded
@@ -1080,7 +1087,7 @@ and Stone–Čech remainders. The seven independent note gaps are in Notes
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,528 distinct records,
+The [inventory](coverage/manifest.json) contains 5,531 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
 all 193 open records, 130 from the chapters and 63 from the Appendix.

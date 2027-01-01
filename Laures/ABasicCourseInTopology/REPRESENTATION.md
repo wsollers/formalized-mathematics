@@ -525,9 +525,20 @@ Neither status indicates successful elaboration.
 - `Walls` describes the **relative** simplex boundary by a zero coordinate,
   not the frontier in the ambient vector space. Exercise 174 includes
   degree zero. In 175, `X.skeleton (n + 1)` includes degree `n`, and the
-  preceding stage for `n = 0` is empty. The attaching pair is expressed
-  with geometric simplices and their walls; the full topological cellular
-  comparison is not inferred from a stagewise pushout.
+  preceding stage for `n = 0` is empty. For `p233_l09_topological`, drop
+  the first coordinate so the simplex has interior in its ambient space.
+  Extending a radius beyond a zero weight leaves the convex body, so the
+  wall inclusion corresponds to Chapter02's rim inclusion under convex
+  rescaling. `realizationCW` uses the categorical `TopCat.CWComplex`:
+  the mapped filtration supplies the colimit and its stage pushouts
+  attach disks. The universe lifts in `TopCat` do not change the pairs.
+- For Hausdorffness (`p233_l10`) the supplied proof instead uses the
+  next page's common cuts. A sample at a positive level selects the first
+  vertex whose cumulative weight reaches that level. This commutes with
+  reindexing. On any chart a change of reading can occur only in finitely
+  many intervals swept out by moving cumulative weights. Their lengths
+  bound the outer measure of the exceptional shifts; no measurability
+  assumption on a set of labels or finiteness assumption on X is needed.
 - Grid paths count steps from zero. A path's cumulative coordinate sums
   replace decreasing tail sums by increasing prefix sums. Sorting the
   union of distinct positive levels omits zero-length intervals; the

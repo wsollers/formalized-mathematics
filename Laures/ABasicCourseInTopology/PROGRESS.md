@@ -56,10 +56,10 @@ close a false original statement.
 | 10.3 | 24 | 5 | 2 | 31 |
 | Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 109 |
 | 11.1 | 21 | 19 | 1 | 41 |
-| 11.2 | 62 | 16 | 10 | 88 |
+| 11.2 | 64 | 16 | 8 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
-| Chapter11, PDF 224–242, printed 219–237 | 126 | 50 | 18 | 194 |
-| Book total | 1701 | 189 | 135 | 2025 |
+| Chapter11, PDF 224–242, printed 219–237 | 128 | 50 | 16 | 194 |
+| Book total | 1703 | 189 | 133 | 2025 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -321,9 +321,17 @@ ordered image words and proves that all representatives give the same
 map in the category presented by the relations. This complements the
 earlier uniqueness proof and awaits Lean CI.
 
-Of the 18 open records in Chapter11, one concerns the comparison of
-homotopy theories in §11.1. Section 11.2 retains
-10: the topological cell-complex and separation arguments, two overbroad
+On printed p. 228 the [cell-complex construction](Chapter11/DiskCells.lean)
+(`p233_l09_topological`) follows Exercise 175. It changes the realized
+attaching pairs to disks with their rims and realizes the whole skeletal
+colimit. The supplied [separation proof](Chapter11/Separation.lean)
+(`p233_l10`) instead uses the common refinement from the product argument
+on p. 229. Moving its cuts together gives two incompatible majority
+conditions on labels, proving Hausdorffness directly. Both proofs
+await confirmation by Lean CI.
+
+Of the 16 open records in Chapter11, one concerns the comparison of
+homotopy theories in §11.1. Section 11.2 retains eight: two overbroad
 grid claims, two weak-equivalence claims, the printed horn test, the
 Serre comparison and its dimension mismatch, and recovery of the actual
 mapping space after realization. The seven Outlook gaps concern invariance
@@ -334,7 +342,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 135 open items in
+Outlook. There is no next chapter. The 133 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 
