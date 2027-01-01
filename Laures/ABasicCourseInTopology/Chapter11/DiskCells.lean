@@ -2,6 +2,7 @@ import Laures.ABasicCourseInTopology.Chapter02.Cells
 import Laures.ABasicCourseInTopology.Chapter11.Cells
 import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.CategoryTheory.Adjunction.Limits
+import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Preorder
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 import Mathlib.Tactic.Positivity
@@ -50,7 +51,8 @@ private lemma inBody (x : Rn n) : x ∈ body n ↔ ∀ i, 0 ≤ restore x i := b
 
 private lemma inside (x : Rn n) (positive : ∀ i, 0 < restore x i) :
     x ∈ interior (body n) := by
-  let U (i : Fin (n+1)) := {y : Rn n | 0 < restore y i}
+  -- Set-builder bars clash with the realization notation `|X|`.
+  let U (i : Fin (n+1)) : Set (Rn n) := setOf fun y => 0 < restore y i
   have coord (i : Fin (n+1)) : Continuous (fun y : Rn n => restore y i) := by
     cases i using Fin.cases with
     | zero =>
@@ -79,8 +81,8 @@ private lemma outside (p : GeometricSimplex n) (i : Fin (n+1)) (zero : p i = 0) 
     (dropFirst n).continuous_of_finiteDimensional.comp (by unfold ray; fun_prop)
   have near : ∀ᶠ t in 𝓝[>] (0 : ℝ), dropFirst n (ray t) ∈ body n := by
     have atZero : dropFirst n (ray 0) ∈ interior (body n) := by simpa [ray] using inner
-    exact (continuous.continuousAt (mem_interior_iff_mem_nhds.mp atZero) : ∀ᶠ t in 𝓝 (0 : ℝ),
-      dropFirst n (ray t) ∈ body n).filter_mono nhdsWithin_le_nhds
+    exact (continuous.continuousAt.eventually_mem
+      (mem_interior_iff_mem_nhds.mp atZero)).filter_mono nhdsWithin_le_nhds
   obtain ⟨t,hit,pos⟩ := (near.and (show ∀ᶠ t in 𝓝[>] (0 : ℝ), 0 < t from
     self_mem_nhdsWithin)).exists
   have total : ∑ j, ray t j = 1 := by
@@ -146,18 +148,31 @@ private def rimPoints (n : ℕ) : {x : ↥(Disk n) // x.val ∈ Rim n} ≃ₜ �
   continuous_toFun := continuous_subtype_val.subtype_val.subtype_mk _
   continuous_invFun := (rimIn n).continuous.subtype_mk _
 
+def disk (n : ℕ) : GeometricSimplex n ≃ₜ ↥(Disk n) := (pair n).choose
+
+lemma disk_rim (n : ℕ) (p : GeometricSimplex n) :
+    (∃ i ∈ (univ : Set (Fin (n+1))), p i = 0) ↔ (disk n p).val ∈ Rim n :=
+  (pair n).choose_spec p
+
+-- Seal the chosen homeomorphism so comparing the arrows never unfolds it.
+attribute [irreducible] disk
+
+private def rimWalls (n : ℕ) :
+    Walls (univ : Set (Fin (n+1))) ≃ₜ {x : ↥(Disk n) // x.val ∈ Rim n} :=
+  (disk n).subtype (disk_rim n)
+
+def wall (n : ℕ) : Walls (univ : Set (Fin (n+1))) ≃ₜ ↥(Rim n) :=
+  (rimWalls n).trans (rimPoints n)
+
 def boundaryIso (n : ℕ) :
     Arrow.mk (SSet.toTop.{u}.map ∂Δ[n].ι) ≅ Arrow.mk (TopCat.diskBoundaryInclusion.{u} n) := by
-  let e := (pair n).choose
-  let wall : Walls (univ : Set (Fin (n+1))) ≃ₜ ↥(Rim n) :=
-    (e.subtype (q := fun x => x.val ∈ Rim n) (pair n).choose_spec).trans (rimPoints n)
   let left : SSet.toTop.obj (∂Δ[n] : SSet.{u}) ≃ₜ TopCat.diskBoundary.{u} n :=
-    (RealizedBoundary n).trans (wall.trans Homeomorph.ulift.symm)
+    (RealizedBoundary n).trans ((wall n).trans Homeomorph.ulift.symm)
   let right : SSet.toTop.obj (Δ[n] : SSet.{u}) ≃ₜ TopCat.disk.{u} n :=
-    (gluedHomeomorph _).symm.trans ((gluedSimplex n).trans (e.trans Homeomorph.ulift.symm))
+    (gluedHomeomorph _).symm.trans ((gluedSimplex n).trans ((disk n).trans Homeomorph.ulift.symm))
   refine Arrow.isoMk (TopCat.isoOfHomeo left) (TopCat.isoOfHomeo right) ?_
   refine ConcreteCategory.hom_ext _ _ fun point => ?_
-  exact congrArg (fun p => ULift.up.{u} (e p)) (attachingPair n point).symm
+  exact congrArg (fun p => ULift.up.{u} (disk n p)) (attachingPair n point).symm
 
 end SimplexDisk
 
@@ -185,6 +200,7 @@ private def realizedStage (X : SSet.{u}) (n : ℕ) :
 
 -- Map the entire skeletal colimit, not just the individual pushouts.
 def realizationCW (X : SSet.{u}) : TopCat.CWComplex (SSet.toTop.obj X) := by
+  have : PreservesWellOrderContinuousOfShape ℕ SSet.toTop.{u} := ⟨fun _ _ => inferInstance⟩
   let stages := (SSet.relativeCellComplex X).toTransfiniteCompositionOfShape.map SSet.toTop
   let empty := (SSet.Subcomplex.isInitialBot (X := X)).isInitialObj SSet.toTop _
   refine {

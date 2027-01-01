@@ -19,23 +19,23 @@ confirmation by the full Lean build.
 | 1.2 | 59 | 4 | 3 | 66 |
 | 1.3 | 3 | 8 | 0 | 11 |
 | Chapter01, PDF 21–28, printed 1–8 | 123 | 28 | 4 | 155 |
-| 2.1 | 42 | 2 | 3 | 47 |
+| 2.1 | 44 | 2 | 1 | 47 |
 | 2.2 | 43 | 8 | 0 | 51 |
 | 2.3 | 37 | 0 | 0 | 37 |
 | 2.4 | 6 | 4 | 1 | 11 |
 | 2.5 | 91 | 4 | 2 | 97 |
 | 2.6 | 71 | 0 | 1 | 72 |
-| Chapter02, PDF 29–45, printed 9–25 | 290 | 18 | 7 | 315 |
+| Chapter02, PDF 29–45, printed 9–25 | 292 | 18 | 5 | 315 |
 | 3.1 | 88 | 9 | 0 | 97 |
 | 3.2 | 73 | 8 | 0 | 81 |
 | 3.3 | 71 | 11 | 3 | 85 |
 | 3.4 | 56 | 2 | 1 | 59 |
 | 3.5 | 33 | 0 | 4 | 37 |
 | Chapter03, PDF 46–65, printed 26–45 | 321 | 30 | 8 | 359 |
-| 4.1 | 122 | 6 | 7 | 135 |
+| 4.1 | 124 | 6 | 5 | 135 |
 | 4.2 | 151 | 9 | 5 | 165 |
 | 4.3 | 57 | 0 | 3 | 60 |
-| Chapter04, PDF 66–84, printed 46–64 | 330 | 15 | 15 | 360 |
+| Chapter04, PDF 66–84, printed 46–64 | 332 | 15 | 13 | 360 |
 | 5.1 | 51 | 0 | 2 | 53 |
 | 5.2 | 130 | 1 | 0 | 131 |
 | 5.3 | 66 | 3 | 1 | 70 |
@@ -99,7 +99,7 @@ confirmation by the full Lean build.
 | Tables 31–42, PDF 379–385 | 138 | 12 | 9 | 159 |
 | Notes 1–43, PDF 386–388 | 50 | 1 | 7 | 58 |
 | Appendix, PDF 349–388, printed 329–368 | 643 | 39 | 63 | 745 |
-| Cumulative | 4912 | 426 | 193 | 5531 |
+| Cumulative | 4916 | 426 | 189 | 5531 |
 
 ## Chapter 1
 
@@ -121,7 +121,7 @@ and corrected draft in [the inventory](coverage/manifest.json):
 
 Inspected the 17 rendered pages. Locators use text-layer lines, including
 the extracted body rather than detached problem labels on multi-column
-pages. The 20 modules include the four-point count. The
+pages. The 22 modules include the counts on four to six points. The
 inventory covers 98 numbered problems (46 ordinary, 39 in the 100 series
 and 13 in the 200 series), with 150 implemented and two open records of
 kind `problem`. Definitions, hints, refutations and repairs are separate.
@@ -141,9 +141,16 @@ fixed point (`p032_l25_four`). The [full build](https://github.com/wsollers/form
 verified the original proof. The same bijection now preserves a predicate
 on the reunited family for the counts in Chapters 4 and 5.
 
-Seven items remain open:
+The counts 6942 and 209527 on five and six points in the same note
+(`p032_l25_five`, `p032_l25_six`) use the bijection between finite
+topologies and [preorders](Chapter02/PreorderCounts.lean). A preorder is
+[counted](Chapter02/FinitePreorders.lean) from its restriction to all
+but two points, where each new point is a pair of a lower and an upper
+set.
 
-- The counts on five through seven points in the same note need proofs.
+Five items remain open:
+
+- The count on seven points in the same note needs a proof.
 - §2.4 Example 1 distinguishes the two integer metrics from their common
   topology; the literal identification is false.
 - §2.5 Example 1 needs a nonempty set for real infimum distance. The
@@ -207,15 +214,17 @@ separate entries.
 
 For §4.1 Problem 106 (printed p. 50, PDF 70:48), the supplied proof
 filters the compatible pairs by the T0 test, giving 219 labeled
-four-point topologies (`p070_l48_four`).
+four-point topologies (`p070_l48_four`). The counts 4231 and 130023 on
+five and six points (`p070_l49_five`, `p070_l49_six`) are the counts of
+partial orders from Chapter 2.
 
-Fifteen items remain open:
+Thirteen items remain open:
 
 - §4.1: the complementary-neighborhood test in Problem 1 characterizes
   symmetry, not T0. Problems 8 and 102 need a second point and a first
   point respectively. Problem 123 cannot glue arbitrary overlapping
-  normal clopen pieces. The three labeled T0 counts for five through
-  seven points in the note to Problem 106 still need counting proofs.
+  normal clopen pieces. The labeled T0 count for seven points in the
+  note to Problem 106 still needs a counting proof.
 - §4.2: comparison of the indiscrete function rings needs nonempty
   spaces. Problems 105, 202 and 203 need a nonempty domain, nonempty
   family and proper dense subspace respectively. In Problem 206 even
@@ -225,7 +234,7 @@ Fifteen items remain open:
   values and omit the required zero from the target.
 
 The twelve source qualifications have separate counterexample drafts;
-the three larger counts have no proof draft. [Issues and exclusions](coverage/issues.json)
+the seven-point count has no proof draft. [Issues and exclusions](coverage/issues.json)
 give the individual obstructions.
 
 ## Chapter 5
@@ -1090,7 +1099,7 @@ pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,531 distinct records,
 including 2,320 problem and subpart records (2,164 implemented, 66
 referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 193 open records, 130 from the chapters and 63 from the Appendix.
+all 189 open records, 126 from the chapters and 63 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.

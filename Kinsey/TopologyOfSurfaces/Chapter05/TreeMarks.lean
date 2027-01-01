@@ -77,7 +77,8 @@ private lemma splitLine (S : Set ℝ) :
   apply isOpen_iff_mem_nhds.mpr
   intro t ht
   rcases lt_trichotomy t 0 with lt | rfl | gt
-  · have eq : lo (-Real.log (-t)) = t := by simp [lo,Real.exp_log (neg_pos.mpr lt)]
+  · have eq : lo (-Real.log (-t)) = t := by
+      simp only [lo,neg_neg,Real.exp_log (neg_pos.mpr lt)]
     exact mem_of_superset ((openLo _ left).mem_nhds
       ⟨_,show lo (-Real.log (-t)) ∈ S by rwa [eq],eq⟩) (image_preimage_subset _ _)
   · obtain ⟨⟨r,_,hr⟩,s,_,hs⟩ := mid ht
@@ -175,7 +176,7 @@ private lemma remove (d : Fin A.strokes) (v : Fin B.vertices ≃ Option (Fin A.v
       by_cases eq : i = d
       · subst i
         rcases lt_trichotomy t 0 with h | rfl | h
-        · simp [g,f,eraseMark,stroke,lo,h,Real.exp_log (neg_pos.mpr h)]
+        · simp [g,f,eraseMark,stroke,lo,h,Real.exp_log (neg_pos.mpr h),-Real.log_neg_eq_log]
         · simp [g,f,eraseMark,vertex]
         · simp [g,f,eraseMark,stroke,h,not_lt.mpr h.le,Real.exp_log h]
       · simp [g,f,eraseMark,stroke,eq]
@@ -191,7 +192,7 @@ private lemma remove (d : Fin A.strokes) (v : Fin B.vertices ≃ Option (Fin A.v
         (vertex (A := A) d (v (ports B i true))) ↔ _
       rw [inc,inc]
     simp_rw [rewriteTest]
-    rw [e.surjective.forall]
+    refine (e.surjective.forall (p := T)).symm.trans ?_
     have both : Trace U (edge d) (node (ports A d false)) (node (ports A d true)) ↔
         T (some d) ∧ T none := by
       simpa [T,stroke,cut,vertex] using
@@ -395,7 +396,9 @@ private lemma realize {A B : Drawing} (iso : Isomorphic A B) : Nonempty (A.Point
   have quotient : IsQuotientMap f := by
     refine ⟨isCoinducing_iff.mpr ?_,forth.surjective⟩
     intro U
-    rw [traceTest (f ⁻¹' U),traceTest U,← e.surjective.forall]
+    rw [traceTest (f ⁻¹' U),traceTest U]
+    refine Iff.trans ?_ (e.surjective.forall (p := fun j =>
+      Trace U (edge j) (node (ports B j false)) (node (ports B j true)))).symm
     apply forall_congr'
     intro i
     change Trace U (fun t => edge (e i) (turn (b i) t))
@@ -417,13 +420,13 @@ private def edges : Fin 5 ≃ Option (Fin 4) :=
 private lemma longArm : Nonempty (long.Point ≃ₜ fork.Point) := by
   let v : Fin 6 ≃ Option (Fin 5) := Equiv.ofBijective
     ![some 0,some 1,some 2,some 3,none,some 4] (by unfold Bijective Injective Surjective; decide)
-  obtain ⟨h,_⟩ := remove (A := fork) (B := long) 3 v edges (by unfold v edges; decide +kernel)
+  obtain ⟨h,_⟩ := remove (A := fork) (B := long) (show Fin 4 from 3) v edges (by unfold v edges; decide +kernel)
   exact ⟨h⟩
 
 private lemma twoArms : Nonempty (branched.Point ≃ₜ fork.Point) := by
   let v : Fin 6 ≃ Option (Fin 5) := Equiv.ofBijective
     ![some 0,some 1,none,some 3,some 4,some 2] (by unfold Bijective Injective Surjective; decide)
-  obtain ⟨h,_⟩ := remove (A := fork) (B := branched) 1 v edges (by unfold v edges; decide +kernel)
+  obtain ⟨h,_⟩ := remove (A := fork) (B := branched) (show Fin 4 from 1) v edges (by unfold v edges; decide +kernel)
   exact ⟨h⟩
 
 end TreeMarks

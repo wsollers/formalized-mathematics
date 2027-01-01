@@ -1,6 +1,7 @@
 import Wilansky.TopologyForAnalysis.Chapter04.Hereditary
 import Wilansky.TopologyForAnalysis.Chapter02.ClopenBases
 import Wilansky.TopologyForAnalysis.Chapter02.PointSplit
+import Wilansky.TopologyForAnalysis.Chapter02.PreorderCounts
 
 noncomputable section
 namespace Wilansky.TopologyForAnalysis.Chapter04
@@ -111,6 +112,21 @@ theorem p070_l48_four : LabeledKolmogorovCount 4 = 219 := by
     ∀ x y : Fin 4, x ≠ y → ∃ U ∈ family, ¬ (x ∈ U ↔ y ∈ U))).trans ?_
   decide +kernel
 abbrev FourPointTZeroCount := p070_l48_four
+
+theorem labeledKolmogorovCount_eq (n : ℕ) :
+    LabeledKolmogorovCount n = FinitePreorders.preorderCount true (Fin n) := by
+  rw [← count_eq_preorderCount]
+  simp [LabeledKolmogorovCount, p070_l45, DistinguishesPoints]
+
+theorem p070_l49_five : LabeledKolmogorovCount 5 = 4231 :=
+  (labeledKolmogorovCount_eq 5).trans FinitePreorders.partialOrders_five
+
+abbrev FivePointTZeroCount := p070_l49_five
+
+theorem p070_l49_six : LabeledKolmogorovCount 6 = 130023 :=
+  (labeledKolmogorovCount_eq 6).trans FinitePreorders.partialOrders_six
+
+abbrev SixPointTZeroCount := p070_l49_six
 
 open Classical in
 def p070_l65 (x y : X) : ℝ := if 𝓝 x = 𝓝 y then 0 else 1

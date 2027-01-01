@@ -11,6 +11,8 @@ import Wilansky.TopologyForAnalysis.Chapter02.OpenFamilies
 import Wilansky.TopologyForAnalysis.Chapter02.TopologyProblems
 import Wilansky.TopologyForAnalysis.Chapter02.FiniteCounts
 import Wilansky.TopologyForAnalysis.Chapter02.PointSplit
+import Wilansky.TopologyForAnalysis.Chapter02.FinitePreorders
+import Wilansky.TopologyForAnalysis.Chapter02.PreorderCounts
 import Wilansky.TopologyForAnalysis.Chapter02.Semimetrics
 import Wilansky.TopologyForAnalysis.Chapter02.MetricProblems
 import Wilansky.TopologyForAnalysis.Chapter02.DistanceTopology

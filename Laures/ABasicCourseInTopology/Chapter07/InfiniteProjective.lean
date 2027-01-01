@@ -54,8 +54,8 @@ def advance (i j : ℕ) (h : i ≤ j) : C(Stage i,Stage j) :=
   ⟨climb i j h,(climbClosed i j h).continuous⟩
 
 instance : DirectedSystem Stage (advance · · ·) where
-  map_self x := Nat.leRecOn_self (C := Stage) (next := @successor) x
-  map_map h k x := (Nat.leRecOn_trans (C := Stage) (next := @successor) h k x).symm
+  map_self _ x := Nat.leRecOn_self (C := Stage) (next := @successor) x
+  map_map _ _ _ h k x := (Nat.leRecOn_trans (C := Stage) (next := @successor) h k x).symm
 
 lemma finiteIso (n : ℕ) (x : Stage 0) :
     Function.Bijective (FundamentalGroup.map (advance 0 n (Nat.zero_le n)) x) := by
@@ -74,7 +74,7 @@ lemma finiteIso (n : ℕ) (x : Stage 0) :
     let f := advance 0 n (Nat.zero_le n)
     have eq : advance 0 (n+1) (Nat.zero_le _) = (step n).comp f :=
       DFunLike.ext _ _ fun y =>
-        Nat.leRecOn_succ (C := Stage) (next := @successor) (Nat.zero_le n) y
+        Nat.leRecOn_succ (C := Stage) (next := @successor) (Nat.zero_le n) (h2 := Nat.zero_le (n+1)) y
     rw [eq]
     have comp : ⇑(FundamentalGroup.map ((step n).comp f) x) =
         FundamentalGroup.map (step n) (f x) ∘ FundamentalGroup.map f x := by
@@ -165,7 +165,7 @@ lemma compactStage {K : Set Space} (compact : IsCompact K) :
   have decreasing : Antitone tail := fun _ _ h => image_mono (Ici_subset_Ici.mpr h)
   obtain ⟨n,hn⟩ := compact.elim_directed_family_closed tail closed empty
     (fun i j => ⟨max i j,decreasing (le_max_left _ _),decreasing (le_max_right _ _)⟩)
-  exact Set.notMem_empty (x n) (hn ▸ (show x n ∈ K ∩ tail n from ⟨inside n,n,le_rfl,rfl⟩))
+  exact Set.notMem_empty (x n) (hn ▸ (show x n ∈ K ∩ tail n from ⟨inside n,n,self_mem_Ici,rfl⟩))
 
 lemma factor {T : Type} [TopologicalSpace T] [CompactSpace T] (f : C(T,Space)) :
     ∃ n, ∃ g : C(T,Stage n), ∀ t, intoLimit n (g t) = f t := by
