@@ -235,6 +235,11 @@ import Kinsey.TopologyOfSurfaces.Chapter10.RoomSectors
 import Kinsey.TopologyOfSurfaces.Chapter10.HalfBall
 import Kinsey.TopologyOfSurfaces.Chapter10.Crossings
 import Kinsey.TopologyOfSurfaces.Chapter10.Separation
+import Kinsey.TopologyOfSurfaces.Chapter10.PlaneLogs
+import Kinsey.TopologyOfSurfaces.Chapter10.Jordan
+import Kinsey.TopologyOfSurfaces.Chapter10.Parity
+import Kinsey.TopologyOfSurfaces.Chapter10.PolygonSides
+import Kinsey.TopologyOfSurfaces.Chapter10.Snowflake
 import Kinsey.TopologyOfSurfaces.Chapter10.Exterior
 import Kinsey.TopologyOfSurfaces.Chapter10.Ceiling
 import Kinsey.TopologyOfSurfaces.Chapter10.Twists

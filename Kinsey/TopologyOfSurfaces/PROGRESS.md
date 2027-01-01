@@ -1,7 +1,7 @@
 # Topology of Surfaces — progress
 
-The source pass produced **unverified drafts**. Kinsey is now part of
-the [default build](../../BUILD.md). `implemented`
+Every script here is compiled by the [default build](../../BUILD.md), so
+"drafted" below means written and compiled. `implemented`
 counts original declarations with complete scripts; `referenced` counts
 direct Mathlib notions. Counts include separately identified corrections
 and counterexamples, not aliases or internal lemmas. `corrected` counts
@@ -20,10 +20,10 @@ Statements whose corrected version is unproved stay open.
 | Chapter07, §§7.1–7.4 | 150–175 | 153 | 4 | 6 | 11 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 104 | 1 | 6 | 10 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 104 | 13 | 3 | 12 | 132 | 11/13 fully drafted, 2 partial |
-| Chapter10, §§10.1–10.3 | 205–226 | 107 | 2 | 5 | 20 | 134 | 9/9 fully drafted |
+| Chapter10, §§10.1–10.3 | 205–226 | 111 | 2 | 5 | 16 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 211 | 4 | 10 | 33 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1666 | 61 | 51 | 165 | 1943 | 190/218 as printed, 5 repaired, 13 partial, 10 outstanding |
+| Book | 7–261 | 1670 | 61 | 51 | 161 | 1943 | 190/218 as printed, 5 repaired, 13 partial, 10 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -44,7 +44,7 @@ give a unit vector at zero; that claim is corrected (Errata Kinsey-031). An arbi
 parallel bisectors need not produce a continuous odd imbalance; that claim
 is corrected (Errata Kinsey-013). The
 radial homeomorphism and Theorem 2.36 each have independent draft proofs
-that avoid the respective obstruction. **Lean was not run.**
+that avoid the respective obstruction.
 
 Chapter 3 has 46 exercise records covering all 36 numbered exercises,
 including both projections, all three product separation cases and each of
@@ -54,7 +54,7 @@ repairs: use strict rectangle bounds and require the subset itself to be
 nonempty, respectively (Errata Kinsey-024 and Kinsey-002). The
 integer-indexed reciprocal cover is corrected too (Errata Kinsey-025).
 Boundedness of the ambient sequence space and infinite overlap without
-excluding empty opens are corrected (Errata Kinsey-032 and Kinsey-033). **Lean was not run.**
+excluding empty opens are corrected (Errata Kinsey-032 and Kinsey-033).
 
 Chapter 4 inventories all 21 exercises in 59 records: 50 drafted, 9 open.
 The fully drafted headings are 4.1, 4.2, 4.4, 4.5, 4.8–4.10, 4.12–4.14,
@@ -111,7 +111,7 @@ The empty space is an exception to the literal 4.14 and 4.17 (Errata
 Kinsey-002). Non-Hausdorff spaces are excluded on p. 65, so
 `theorem_4_17_local` shows why that assumption is needed and is not an
 exception. See
-`coverage/issues.json` for each unresolved statement. **Lean was not run.**
+`coverage/issues.json` for each unresolved statement.
 
 Chapter 5 inventories all 20 exercises in 46 records: 42 drafted, 4 open.
 The complete headings are 5.2–5.10, 5.12–5.16, 5.18 and 5.19; 5.11 has
@@ -193,8 +193,7 @@ universal upper bound for projective maps is separate. Chapter 1's torus
 preview remains open: arbitrary
 toroidal maps still need compatible incidence data and the characteristic
 calculation. The remaining geometric lower bounds, planar four-color theorem and
-general sharpness also remain open. **Lean was not run; all proofs are
-unverified drafts.**
+general sharpness also remain open.
 
 Chapter 6 has 43 exercise records across 18 headings. Of these, 40 are
 drafted as stated, including all nine parts of Exercise 6.10. Exercise
@@ -236,7 +235,6 @@ classification steps are not inferred from the calculations. Triangulated
 closed connected surfaces with isomorphic groups are
 [homeomorphic](Chapter06/SurfaceGroups.lean) (`homology_names_surface`); the
 remark on p. 140 about any complex (`p146_l20`) stays open.
-**No Lean execution or compilation; all scripts are unverified drafts.**
 
 Chapter 7 inventories 39 exercise records across 15 headings. There are 35
 drafted records. Exercises 7.1–7.10, 7.12 and 7.15 have drafts throughout.
@@ -264,7 +262,6 @@ the identification of the glued surface by genus are not
 inferred from these constructions. The supplied proof that sphere loops
 contract (`p172_l22_homotopy`, p. 166) uses the Chapter 9 chart argument,
 not vanishing first homology.
-**No Lean execution or compilation; all scripts are unverified drafts.**
 
 Chapter 8 inventories 26 exercise records under 13 headings; 23 have
 drafts as stated. Exercises 8.1, 8.2, 8.4–8.6 and 8.9–8.13 have drafts
@@ -285,8 +282,7 @@ remain open. The supplied [staircase construction](Chapter08/Staircase.lean)
 (`p185_l18`, pp. 179–180) realizes the cylinder by cutting the ordered
 weights at the specified height. The ledger also
 distinguishes the printed degree shift, orientation and noncycle claims
-from their qualified versions. **Lean was not run; all proofs are
-unverified drafts.**
+from their qualified versions.
 
 Chapter 9 inventories 21 exercise records under 13 headings. Of these,
 18 have drafts as stated, including both junction checks and the full
@@ -307,8 +303,7 @@ Connectedness alone is insufficient for 9.15 and 9.17 (Errata Kinsey-001).
 The path-connected version of 9.15 is proved, but the degree-one Hurewicz
 comparison and the sphere recognition results remain open. The fundamental
 group and the homology groups are [equally good](Chapter09/SurfaceLoops.lean)
-at telling the standard surfaces apart (`p203_l22`, p. 197). **No compilation or Lean execution; all scripts are unverified
-drafts.**
+at telling the standard surfaces apart (`p203_l22`, p. 197).
 
 Chapter 10 inventories 16 exercise records under nine headings. All 16
 have drafts, including three observations in 10.6, the three counts in
@@ -323,8 +318,16 @@ obstruction by logarithm lifting and simultaneous bisection by continuous
 selection of median planes. They also cover convex planar separation,
 half-ball charts, the three-torus, the twisted cube in 10.7 and the
 incidence-count part of the Euler argument. Open items include gaps in
-the cellular proof, general Jordan and ambient extension theorems, the
+the cellular proof, separation in higher dimensions, ambient extension, the
 horned sphere, general geometric links and the manifold recognition claims.
+The full [Jordan curve theorem](Chapter10/Jordan.lean) is proved for every
+embedded circle in the plane (`theorem_10_14`, p. 208), by lifting
+logarithms. For a [simple closed polygon](Chapter10/PolygonSides.lean) the
+parity of ray crossings does not depend on the ray (`p215_l10_plane`,
+p. 209) and tells the two components apart (`theorem_10_14_polygon`). The
+[snowflake curve](Chapter10/Snowflake.lean) is an embedded circle
+(`p216_l14`, p. 210). The detours drawn in Figures 10.10 and 10.11 are not
+constructed.
 In the untwisted cube, the supplied displacement charts identify the
 interior and face balls (`figure_10_17`, p. 214), the four edge lunes
 (`figure_10_18`, pp. 214–215) and the eight vertex triangles (`p222_l04`,
@@ -334,9 +337,7 @@ images. Supplied proofs identify the complementary intervals on the
 transverse line (`p214_l23`, pp. 208–209) and contract loops in the round
 exterior (Figure 10.14, `figure_10_14`, pp. 211–212).
 The degree-zero groups, the ray from a boundary point and the loop that turns
-back are corrected (Errata Kinsey-043 to Kinsey-045). **Lean was not
-run; no compilation or tests were performed. All scripts are unverified
-drafts.**
+back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
 `exercise`, 74 have drafts, 2 are corrected and 8 are open (405 of 443 drafted
@@ -370,8 +371,6 @@ theorems. Corrections include the portrait sign, contours with several flow
 lines, the smoothness of an island height, the circle parameter, the order of
 integration (Errata Kinsey-028 and Kinsey-046 to Kinsey-049) and regularity
 for successive differentials. The displayed Green formula remains open.
-**All scripts are unverified drafts. No Lean execution, compilation or
-tests were performed.**
 
 The Appendix (printed 247–255) includes all 13 exercise headings in 25
 draft records. These separate the three sums in A.3, both conclusions
@@ -391,7 +390,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 165 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 161 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -409,7 +408,6 @@ alone do not reproduce the heading breakdown.
 The largest gaps are in Chapters 4–5 (69 open items): triangulation,
 surfaces with boundary, arbitrary cell complexes and map coloring.
 Later gaps include general cellular invariance and refinements, covering
-and spine identifications, Hurewicz and recognition results, ambient
-separation and extension, intrinsic index theory and geometric Stokes.
-The remaining work is issue resolution and a separate verification pass,
-not more pages. The source pass did not include Lean compilation.
+and spine identifications, Hurewicz and recognition results, separation in
+higher dimensions, ambient extension, intrinsic index theory and geometric Stokes.
+The remaining work is issue resolution, not more pages.

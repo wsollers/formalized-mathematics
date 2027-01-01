@@ -697,11 +697,27 @@ of intermediate facts and imported Mathlib files are not separate book items.
   transverse line. For `p214_l23` (pp. 208–209, PDF 214:23–215:4), the
   set of crossings ahead identifies each interval, not just its parity.
   A line missing the polygon has one unbounded component, not two.
-  Independence of the line and the required planar
-  detours are distinct open claims. The snowflake starts at index one,
-  with directed edges and outward equilateral bumps. Ambient
-  straightening gives both complementary components and their closures;
-  only the bounded convex case supplies such a straightening here.
+  The snowflake starts at index one, with directed edges and outward
+  equilateral bumps. Ambient straightening gives both complementary
+  components and their closures; only the bounded convex case supplies such
+  a straightening here.
+* Theorem 10.14 (p. 208, PDF 214) is proved for every planar set
+  homeomorphic to the circle, not only for the polygons treated in the
+  book. `separates C A B` says that `A` and `B` are the unbounded and the
+  bounded component and that `C` is the boundary of both. The proof follows
+  logarithms of zero-free functions around the curve instead of detours.
+* A `SimplePolygon` (pp. 208–210, PDF 214–216) is a cyclic list of at least
+  three distinct corners whose distinct sides meet only in shared corners.
+  Its `trace` is shown to be an embedded circle. A ray is permitted
+  (`Generic`) when the line containing it misses every corner. `crossings` counts points, not sides. `Inside` and `Outside`
+  are defined by parity, as in the book. That each is connected comes from
+  the general Theorem 10.14, so the paths of Figures 10.10 and 10.11 stay
+  separate open records.
+* The snowflake (p. 210, PDF 216) is the uniform limit of parametrizations
+  of the stages `p216_l09 (n+1)`. Every stage and the limit run through each
+  quarter of an edge in a quarter of its time. Injectivity of the limit
+  comes from triangles containing the pieces, which meet only at the
+  prescribed corners.
 * The ball charts (p. 134, PDF 140:2–4; p. 212, PDF 218:11–12) use a
   convex closed half-ball and a reflection moving the center of its flat
   face to a prescribed rim point. To see why it cannot also have a full
