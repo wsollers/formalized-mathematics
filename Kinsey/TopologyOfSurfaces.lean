@@ -162,6 +162,17 @@ import Kinsey.TopologyOfSurfaces.Chapter05.AngleCells
 import Kinsey.TopologyOfSurfaces.Chapter05.EulerInvariance
 import Kinsey.TopologyOfSurfaces.Chapter05.AngleTotals
 import Kinsey.TopologyOfSurfaces.Chapter05.SimplexCells
+import Kinsey.TopologyOfSurfaces.Chapter04.ThreeSheets
+import Kinsey.TopologyOfSurfaces.Chapter04.Rims
+import Kinsey.TopologyOfSurfaces.Chapter04.RimCones
+import Kinsey.TopologyOfSurfaces.Chapter04.HalfDiscs
+import Kinsey.TopologyOfSurfaces.Chapter04.Wedges
+import Kinsey.TopologyOfSurfaces.Chapter04.RimCharts
+import Kinsey.TopologyOfSurfaces.Chapter04.RimMesh
+import Kinsey.TopologyOfSurfaces.Chapter05.RimCircles
+import Kinsey.TopologyOfSurfaces.Chapter05.NaturalStars
+import Kinsey.TopologyOfSurfaces.Chapter05.CappedSpaces
+import Kinsey.TopologyOfSurfaces.Chapter05.SameDiagram
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter06.EdgeEnds
