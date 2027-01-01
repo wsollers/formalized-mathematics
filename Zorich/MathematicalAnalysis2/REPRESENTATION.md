@@ -4846,3 +4846,20 @@ the coordinatewise inclusion of ℚⁿ in ℝⁿ exactly
 when each coordinate has a rational representative.
 The image is countable, so Lemma 2 applies to the
 union of its singletons in positive dimension.
+
+PDF 127:19–39. The last coordinate of a graph
+point is the function value. The domain dimension
+in Lean is n and the graph lies in dimension n + 1.
+Uniform continuity on the compact interval is the
+fact from §9.6. The proof uses its metric form in
+Mathlib to keep the imports within this volume and
+Mathlib.
+
+Choose the mesh bound with variation ε/2. Euclidean
+diameter controls the coordinate product distance.
+Every value over a cell lies between its tagged
+value minus ε and that value plus ε. The volume
+of the resulting box is 2ε times its base volume,
+so Lemma 1(b) makes the total 2ε|I|. For a requested
+bound η use ε = η/(2(|I| + 1)), also valid if the
+base has zero volume.
