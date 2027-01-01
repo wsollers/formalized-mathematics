@@ -132,24 +132,24 @@ lemma edge_arc [CompactSpace X] [T2Space X] (hK : CellComplex C K) {i : I} (hi :
 
 abbrev Layer (C : Cells I X) (K : Set I) (n : ℕ) := {i : I // i ∈ K ∧ C.dim i = n}
 
-theorem cells_rank [CompactSpace X] [T2Space X] [PreconnectedSpace X] (hK : CellComplex C K)
-    (hR : Realization C K = univ) (hd : HasDimension C K 2) (hX : definition_4_6 1 X) :
-    ∃ p : X, Flat p ∧ Module.Finite ℤ (Winding ({p}ᶜ : Set X)) ∧
-      CellEuler C K hK = 2-finrank ℤ (Winding ({p}ᶜ : Set X)) := by
+lemma layer_finite (hK : CellComplex C K) (n : ℕ) : Finite (Layer C K n) :=
+  (hK.1.subset fun i (h : i ∈ K ∧ C.dim i = n) => h.1).to_subtype
+
+lemma layer_card (hK : CellComplex C K) (n : ℕ) [Fintype (Layer C K n)] :
+    Fintype.card (Layer C K n) = level C.dim hK.1.toFinset n :=
+  Fintype.card_of_subtype _ fun i => by
+    rw [Finset.mem_filter,hK.1.mem_toFinset]
+
+/-- The open faces, and the net of vertices and edges, of a complex that fills the space. -/
+theorem cells_pieces [CompactSpace X] [T2Space X] (hK : CellComplex C K)
+    (hR : Realization C K = univ) (le : ∀ i ∈ K, C.dim i ≤ 2) :
+    ∃ (P : Patches (Layer C K 2) X) (N : Net (Layer C K 0) (Layer C K 1) X),
+      P.frame = N.carrier := by
   classical
-  have le : ∀ i ∈ K, C.dim i ≤ 2 := fun i hi => hd.2 (mem_image_of_mem _ hi)
-  have fl (n : ℕ) : Finite (Layer C K n) := (hK.1.subset fun i (h : i ∈ K ∧ C.dim i = n) => h.1).to_subtype
-  letI (n : ℕ) : Fintype (Layer C K n) := Fintype.ofFinite _
-  have cardL (n : ℕ) : Fintype.card (Layer C K n) = level C.dim hK.1.toFinset n :=
-    Fintype.card_of_subtype _ fun i => by
-      rw [Finset.mem_filter,hK.1.mem_toFinset]
   have same {i j : I} (hi : i ∈ K) (hj : j ∈ K) {x : X} (a : x ∈ C.core i) (b : x ∈ C.core j) :
       i = j := by
     by_contra ne
     exact disjoint_left.mp (hK.2.2.2 hi hj ne) a b
-  have : Nonempty (Layer C K 2) := by
-    obtain ⟨i,hi,h⟩ := hd.1
-    exact ⟨⟨i,hi,h⟩⟩
   choose ψ oψ rψ using fun i : Layer C K 2 => face_chart hK hR le i.2.1 i.2.2
   have vertex (v : Layer C K 0) : ∃ x, C.core v.val = {x} :=
     (definition_4_1_0 C (hK.2.1 v v.2.1) v.2.2).1
@@ -216,9 +216,22 @@ theorem cells_rank [CompactSpace X] [T2Space X] [PreconnectedSpace X] (hK : Cell
           · have q := same hi e.2.1 hx (on e ht)
             have := e.2.2
             rw [← q,h] at this; omega
+  exact ⟨P,N,frame⟩
+
+theorem cells_rank [CompactSpace X] [T2Space X] [PreconnectedSpace X] (hK : CellComplex C K)
+    (hR : Realization C K = univ) (hd : HasDimension C K 2) (hX : definition_4_6 1 X) :
+    ∃ p : X, Flat p ∧ Module.Finite ℤ (Winding ({p}ᶜ : Set X)) ∧
+      CellEuler C K hK = 2-finrank ℤ (Winding ({p}ᶜ : Set X)) := by
+  have le : ∀ i ∈ K, C.dim i ≤ 2 := fun i hi => hd.2 (mem_image_of_mem _ hi)
+  have (n : ℕ) := layer_finite hK n
+  letI (n : ℕ) : Fintype (Layer C K n) := Fintype.ofFinite _
+  have : Nonempty (Layer C K 2) := by
+    obtain ⟨i,hi,h⟩ := hd.1
+    exact ⟨⟨i,hi,h⟩⟩
+  obtain ⟨P,N,frame⟩ := cells_pieces hK hR le
   obtain ⟨p,fp,fin,rk⟩ := count_rank P N frame hX
   refine ⟨p,fp,fin,?_⟩
-  rw [cardL,cardL,cardL] at rk
+  rw [layer_card hK,layer_card hK,layer_card hK] at rk
   rw [← rk]
   exact p103_l17 C.dim hK.1.toFinset fun i hi => le i (hK.1.mem_toFinset.mp hi)
 

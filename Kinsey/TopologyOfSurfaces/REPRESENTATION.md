@@ -523,7 +523,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
   `some i` marks upper lips, where the sheet permutation for cut `i` is
   applied. Labels in `Fin n` are shifted down by one. `Cut.Linked`
   requires a connected body and preconnected subsets joining the lips
-  in the collars. It does not construct a genus-two atlas.
+  in the collars. `HandleCuts` supplies this on the two-handled polygon,
+  which is a connected sum of two tori (`figure_4_27`). In each handle the
+  chord joining the midpoints of two sides with the same label closes up to
+  a circle; the upper lip is the side away from the center. Nothing is
+  claimed about the position of the circles relative to the gluing circle
+  of the sum.
   The Euler lift uses a chart containing each **closed** base cell.
   For the refinement assumed on p. 167 (PDF 173:13–16), `SmallCells`
   uses the later open-star bound on the given compact `Frame`. In the
@@ -533,6 +538,20 @@ of intermediate facts and imported Mathlib files are not separate book items.
   A connected lifted cell touching a face determines its sheet on that
   chart, giving the frontier relation. This yields `CellEuler` for that
   pair of decompositions, not a classification by Euler characteristic.
+* `theorem_7_19` has no such restriction. The open faces, edges and vertices
+  of any finite two-complex on the base lift to n copies each, and the count
+  is compared with the given complex upstairs by the argument of Theorem
+  5.13. Compactness of both surfaces is a hypothesis.
+* The classifications in Exercise 7.11(2) and (3) use the convention of
+  p. 162 (PDF 168) that covering and base are triangulable complexes, which
+  are finite here. In (2) the base has a finite triangulation; in (3) the
+  covering space is compact but may be disconnected, and each component is
+  identified. Noncompact covers, such as those of Exercise 7.12, are outside.
+* In `p173_l09` a surface is closed and triangulated, and nonorientable means
+  that no choice of directions for the triangles is consistent along the
+  edges. The equivalence with an embedded twisted band is not used or
+  claimed. For a surface with boundary only the band of Example 7.18 is
+  treated.
 
 ## Chapter 8
 

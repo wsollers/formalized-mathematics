@@ -152,6 +152,8 @@ import Kinsey.TopologyOfSurfaces.Chapter05.AngleNets
 import Kinsey.TopologyOfSurfaces.Chapter05.AngleArcs
 import Kinsey.TopologyOfSurfaces.Chapter05.AngleCells
 import Kinsey.TopologyOfSurfaces.Chapter05.EulerInvariance
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleTotals
+import Kinsey.TopologyOfSurfaces.Chapter05.SimplexCells
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter06.EdgeEnds
@@ -195,6 +197,12 @@ import Kinsey.TopologyOfSurfaces.Chapter07.Seams
 import Kinsey.TopologyOfSurfaces.Chapter07.Euler
 import Kinsey.TopologyOfSurfaces.Chapter07.LiftedComplex
 import Kinsey.TopologyOfSurfaces.Chapter07.SmallCells
+import Kinsey.TopologyOfSurfaces.Chapter07.CoverEuler
+import Kinsey.TopologyOfSurfaces.Chapter07.SphereCovers
+import Kinsey.TopologyOfSurfaces.Chapter07.LiftedMesh
+import Kinsey.TopologyOfSurfaces.Chapter07.OrientationCover
+import Kinsey.TopologyOfSurfaces.Chapter07.GenusTwoCovers
+import Kinsey.TopologyOfSurfaces.Chapter07.HandleCuts
 import Kinsey.TopologyOfSurfaces.Chapter08.Triangle
 import Kinsey.TopologyOfSurfaces.Chapter08.Moves
 import Kinsey.TopologyOfSurfaces.Chapter08.Stars
