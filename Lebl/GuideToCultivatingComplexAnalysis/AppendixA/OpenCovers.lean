@@ -374,31 +374,53 @@ theorem theorem_A_4_11 {K : Set X} :
   exact NoCauchySubsequence uniform.1 separated increasing (proposition_A_4_2 limit)
 abbrev CompactnessBySubsequences := @theorem_A_4_11 -- 253:46-254:48
 
-/-- The forward reference on p. 251 to Example A.4.12.
-Real Bolzano–Weierstrass follows here by choosing a monotone
-subsequence. Both weak bounds persist at its limit. -/
-private theorem closedSegmentCompact (a b : ℝ) : IsCompact (Set.Icc a b) := by
-  apply CompactnessBySubsequences.mpr
-  intro u member
+/-- Supplied proof of real Bolzano–Weierstrass, invoked on
+p. 254. A monotone subsequence has a supremum or infimum
+limit by the two bounds from Definition A.1.10. -/
+theorem p254_l49 {u : ℕ → ℝ} (bounded : BoundedAboutSomePoint (Set.range u)) :
+    ∃ p, ∃ indices : ℕ → ℕ, StrictMono indices ∧ SequenceLimit (u ∘ indices) p := by
+  obtain ⟨center, radius, bound⟩ := bounded
   obtain ⟨indices, order⟩ := exists_increasing_or_nonincreasing_subseq (· < ·) u
-  have lower (n : ℕ) : a ≤ (u ∘ indices) n := (member _).1
-  have upper (n : ℕ) : (u ∘ indices) n ≤ b := (member _).2
+  have bounds (n : ℕ) :
+      center - radius ≤ (u ∘ indices) n ∧ (u ∘ indices) n ≤ center + radius := by
+    have close := bound ((u ∘ indices) n) (Set.mem_range_self _)
+    rw [Real.dist_eq, abs_le] at close
+    constructor <;> linarith
   have limit : ∃ p, SequenceLimit (u ∘ indices) p := by
     rcases order with increasing | decreasing
     · have strict : StrictMono (u ∘ indices) := fun _ _ earlier => increasing _ _ earlier
       exact ⟨_, tendsto_atTop_ciSup strict.monotone
-        ⟨b, by rintro _ ⟨n, rfl⟩; exact upper n⟩⟩
+        ⟨center + radius, by rintro _ ⟨n, rfl⟩; exact (bounds n).2⟩⟩
     · have falling : Antitone (u ∘ indices) := by
         intro i j earlier
         rcases earlier.eq_or_lt with rfl | before
         · exact le_rfl
         · exact le_of_not_gt (decreasing _ _ before)
       exact ⟨_, tendsto_atTop_ciInf falling
-        ⟨a, by rintro _ ⟨n, rfl⟩; exact lower n⟩⟩
+        ⟨center - radius, by rintro _ ⟨n, rfl⟩; exact (bounds n).1⟩⟩
   obtain ⟨p, converges⟩ := limit
-  exact ⟨p, ⟨ge_of_tendsto converges (Filter.Eventually.of_forall lower),
-    le_of_tendsto converges (Filter.Eventually.of_forall upper)⟩,
-    indices, indices.strictMono, converges⟩
+  exact ⟨p, indices, indices.strictMono, converges⟩
+abbrev BoundedRealSubsequence := @p254_l49 -- 254:49-50
+
+/-- Example A.4.12, also used on p. 251. The two weak
+inequalities for the selected terms pass to their limit. -/
+theorem example_A_4_12 (a b : ℝ) :
+    IsSeqCompact (Set.Icc a b) ∧ IsCompact (Set.Icc a b) := by
+  have sequential : IsSeqCompact (Set.Icc a b) := by
+    intro u member
+    have bounded : BoundedAboutSomePoint (Set.range u) := by
+      refine ⟨a, b - a, ?_⟩
+      rintro _ ⟨n, rfl⟩
+      rw [dist_comm, Real.dist_eq, abs_of_nonneg (sub_nonneg.mpr (member n).1)]
+      exact sub_le_sub (member n).2 le_rfl
+    obtain ⟨p, indices, increasing, converges⟩ := BoundedRealSubsequence bounded
+    have lower (n : ℕ) : a ≤ (u ∘ indices) n := (member _).1
+    have upper (n : ℕ) : (u ∘ indices) n ≤ b := (member _).2
+    exact ⟨p, ⟨ge_of_tendsto converges (Filter.Eventually.of_forall lower),
+      le_of_tendsto converges (Filter.Eventually.of_forall upper)⟩,
+      indices, increasing, converges⟩
+  exact ⟨sequential, CompactnessBySubsequences.mpr (fun _ member => sequential member)⟩
+abbrev SegmentSequentialAndCoverCompactness := @example_A_4_12 -- 254:49-255:5
 
 /-- Example A.4.8. The increasing covers exhaust the line
 and the open interval respectively. One member covers {0}. -/
@@ -437,7 +459,8 @@ theorem example_A_4_8 :
         rw [div_lt_iff₀ positive, one_mul]
         linarith [Nat.cast_nonneg (α := ℝ) n]
       exact ⟨_, ⟨one_div_pos.mpr positive, below⟩, fun inside => (lt_irrefl _) inside.1⟩
-  refine ⟨line.1, interval.1, line.2, interval.2, ?_, closedSegmentCompact⟩
+  refine ⟨line.1, interval.1, line.2, interval.2, ?_,
+    fun a b => (SegmentSequentialAndCoverCompactness a b).2⟩
   apply FiniteSubcoverCriterion.mpr
   intro ι U cover
   obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (cover.2 (Set.mem_singleton (0 : ℝ)))

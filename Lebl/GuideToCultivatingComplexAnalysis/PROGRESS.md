@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 188 | 99 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 189 | 98 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 59 | 131 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1929 | 348 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1930 | 347 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1373,10 +1373,8 @@ Example A.4.8 uses Lebl's expanding symmetric intervals on
 the line and the intervals (1/n, 1 − 1/n) starting at n = 3
 on (0,1). An endpoint of a containing member escapes each
 finite family. One member covers the singleton. For the
-forward reference to Example A.4.12, take a monotone
-subsequence and pass both weak bounds to its limit. The
-last step now applies the Guide's proof of Theorem A.4.11
-to obtain compactness from sequential compactness.
+forward reference to Example A.4.12, apply that example's
+compactness conclusion directly.
 
 For Exercise A.4.2 the supplied proof repeats the singleton
 argument of Example A.4.8 at each point. The selected indices
@@ -1467,6 +1465,14 @@ convergent subsequence promised by sequential compactness.
 The five intermediate claims share this proof in OpenCovers.
 Its declarations precede Example A.4.8 for the forward
 reference on p. 251.
+
+Example A.4.12 (example_A_4_12, pp. 254–255) applies
+Bolzano–Weierstrass to a sequence in a closed interval.
+Both endpoint inequalities hold at the subsequence limit.
+Theorem A.4.11 then gives compactness. The supplied proof
+of the cited real sequence theorem (p254_l49) generalizes
+the monotone subsequence argument first used in Example
+A.4.8 to any sequence bounded about a point.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

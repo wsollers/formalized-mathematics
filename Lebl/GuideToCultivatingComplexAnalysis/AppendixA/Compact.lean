@@ -23,16 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-theorem p254_l49 {u : ℕ → ℝ} (h : definition_7_1_12 (range u)) :
-    ∃ x, ∃ φ : ℕ → ℕ, StrictMono φ ∧ SeqLim (u ∘ φ) x := by
-  obtain ⟨x, _, k⟩ := tendsto_subseq_of_bounded (x := u) (boundBridge.mp h)
-    (fun i => mem_range_self i)
-  exact ⟨x, k⟩
-abbrev BoundedRealSubsequence := @p254_l49 -- 254:49-50
-
-abbrev example_A_4_12 := @example_7_4_12
-abbrev SegmentSequentialAndCoverCompactness := @example_A_4_12 -- 254:49-255:5
-
 abbrev proposition_A_4_13 := @proposition_7_4_13
 abbrev ClosedSubsetOfCompact := @proposition_A_4_13 -- 255:6-12
 
