@@ -212,7 +212,11 @@ import Laures.ABasicCourseInTopology.Chapter09.Exactness
 import Laures.ABasicCourseInTopology.Chapter09.FibrationSequence
 import Laures.ABasicCourseInTopology.Chapter09.SphereConnectivity
 import Laures.ABasicCourseInTopology.Chapter09.Suspension
+import Laures.ABasicCourseInTopology.Chapter09.SuspensionGroups
 import Laures.ABasicCourseInTopology.Chapter09.Hopf
+import Laures.ABasicCourseInTopology.Chapter09.AcyclicLifting
+import Laures.ABasicCourseInTopology.Chapter09.CellCofibrations
+import Laures.ABasicCourseInTopology.Chapter09.AcyclicCofibrations
 import Laures.ABasicCourseInTopology.Chapter10.Sections
 import Laures.ABasicCourseInTopology.Chapter10.Limits
 import Laures.ABasicCourseInTopology.Chapter10.Restriction
@@ -246,9 +250,11 @@ import Laures.ABasicCourseInTopology.Chapter11.Horns
 import Laures.ABasicCourseInTopology.Chapter11.Comparison
 import Laures.ABasicCourseInTopology.Chapter11.SingularFibrations
 import Laures.ABasicCourseInTopology.Chapter11.MovingBasepoint
+import Laures.ABasicCourseInTopology.Chapter11.Whitehead
 import Laures.ABasicCourseInTopology.Chapter11.SineEquivalence
 import Laures.ABasicCourseInTopology.Chapter11.MappingSpaces
 import Laures.ABasicCourseInTopology.Chapter11.Linearization
+import Laures.ABasicCourseInTopology.Chapter11.LinearizationInvariance
 import Laures.ABasicCourseInTopology.Chapter11.Nerves
 import Laures.ABasicCourseInTopology.Chapter11.Classifying
 import Laures.ABasicCourseInTopology.Chapter11.Groupoids

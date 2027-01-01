@@ -22,7 +22,7 @@ private lemma extendFaces (bottom : C(Box n,X)) (side : I × Box n → X)
     ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)⟩,
     low (),fun t z edge => high (t,()) ⟨z,edge⟩⟩
 
-private lemma moveAlong (p : Path x y) (a : ↥(GenLoop (Fin n) X x)) :
+lemma moveAlong (p : Path x y) (a : ↥(GenLoop (Fin n) X x)) :
     ∃ b : ↥(GenLoop (Fin n) X y), ∃ H : a.val.Homotopy b.val,
       ∀ t z, z ∈ Cube.boundary (Fin n) → H (t,z) = p t := by
   obtain ⟨F,low,side⟩ := extendFaces a.val (fun u => p u.1)
@@ -35,7 +35,7 @@ private lemma moveAlong (p : Path x y) (a : ↥(GenLoop (Fin n) X x)) :
 
 -- Put a homotopy between the initial loops on the bottom, the two
 -- motions on opposite faces and their common track on the other faces.
-private lemma sameTrack (p : Path x y) {a b : ↥(GenLoop (Fin n) X x)}
+lemma sameTrack (p : Path x y) {a b : ↥(GenLoop (Fin n) X x)}
     {c d : ↥(GenLoop (Fin n) X y)} (F : a.val.Homotopy c.val) (G : b.val.Homotopy d.val)
     (first : ∀ t z, z ∈ Cube.boundary (Fin n) → F (t,z) = p t)
     (last : ∀ t z, z ∈ Cube.boundary (Fin n) → G (t,z) = p t)

@@ -170,7 +170,7 @@ lemma joinSplit (point : Glued (X ⊗ Y)) :
       Y.map (𝟙 (op degree)) pair.2) weights = _
     rw [X.map_id, Y.map_id]; rfl
 
-private lemma continuousOnPiecesProduct {K Z : Type*} [TopologicalSpace K] [LocallyCompactSpace K]
+lemma continuousOnPiecesProduct {K Z : Type*} [TopologicalSpace K] [LocallyCompactSpace K]
     [TopologicalSpace Z] (function : Glued X × K → Z)
     (charts : ∀ (degree : SimplexCategory) (label : X.obj (op degree)),
       Continuous (fun pair : GeometricSimplex degree.len × K => function (chart label pair.1,pair.2))) :

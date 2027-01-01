@@ -482,6 +482,17 @@ Neither status indicates successful elaboration.
   the phase of a nonzero component gives a local section independent
   of the lift. Exactness uses the actual marked fiber in degrees two
   and three; the answer inverts the induced map as printed.
+- Cofibrations (p. 204, PDF 211) are tested against acyclic Serre
+  fibrations in the same universe as the spaces. Attaching disks is
+  Mathlib's relative cell complex for the disk boundary inclusions, in any
+  number at each stage of a well-ordered filtration. `p211_l25_cell` states
+  the case of one disk for Chapter02's adjunction space.
+- The suspension in `p212_l14` (p. 205, PDF 212) is reduced. In the next
+  sphere, the circle over a point `v` has the segment from the marked point
+  to `v` as its diameter, so the circle over the marked point is constant. For
+  a sphere map, the height has the same sign before and after the change from
+  this model to the radial one in `p211_l35`. The two cubes are never
+  opposite, and the normalized segment between them fixes the boundary.
 
 ## Chapter10
 
@@ -575,6 +586,9 @@ Neither status indicates successful elaboration.
   are arbitrary points of the vertical line and the positive graph. The
   contraction uses a coordinate on one branch, not a continuous map
   selecting branches on the entire connected space.
+- `p239_l20` takes a homotopy equivalence as input and gives a weak
+  equivalence, so all components and homotopy groups agree at every mark.
+  `linearHomotopic` is the stronger statement for two homotopic maps.
 - The Outlook distinguishes normalized Dold–Kan from the unnormalized
   alternating complex. Linearization applies the free abelian functor
   **once**, to singular simplices. Classifying spaces use the categorical

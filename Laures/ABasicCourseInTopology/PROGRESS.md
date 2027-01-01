@@ -54,17 +54,17 @@ including two that we had misread.
 | 9.2 | 28 | 1 | 0 | 1 | 30 |
 | 9.3 | 17 | 7 | 1 | 0 | 25 |
 | 9.4 | 30 | 3 | 2 | 5 | 40 |
-| 9.5 | 37 | 0 | 1 | 15 | 53 |
-| Chapter09, PDF 190–212, printed 183–205 | 160 | 13 | 5 | 21 | 199 |
+| 9.5 | 40 | 0 | 1 | 12 | 53 |
+| Chapter09, PDF 190–212, printed 183–205 | 163 | 13 | 5 | 18 | 199 |
 | 10.1 | 26 | 8 | 2 | 0 | 36 |
 | 10.2 | 32 | 6 | 4 | 0 | 42 |
 | 10.3 | 24 | 5 | 2 | 0 | 31 |
 | Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 0 | 109 |
 | 11.1 | 21 | 19 | 0 | 1 | 41 |
-| 11.2 | 66 | 16 | 4 | 3 | 89 |
-| 11.3 (Outlook) | 43 | 15 | 3 | 4 | 65 |
-| Chapter11, PDF 224–242, printed 219–237 | 130 | 50 | 7 | 8 | 195 |
-| Book total | 1719 | 189 | 53 | 70 | 2031 |
+| 11.2 | 67 | 16 | 4 | 2 | 89 |
+| 11.3 (Outlook) | 44 | 15 | 3 | 3 | 65 |
+| Chapter11, PDF 224–242, printed 219–237 | 132 | 50 | 7 | 6 | 195 |
+| Book total | 1724 | 189 | 53 | 65 | 2031 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -309,10 +309,15 @@ Five statements are corrected (Laures-027 to Laures-031): continuity of the
 inverse family, the lens modulus, the tautological bundle over the spheres, the
 Möbius strip as its disk bundle, and the inclusion in Remark 9.5.2.
 
-The 21 open records are the frame projection, the tautological bundle as an
-associated bundle, four classification statements for vector bundles, two
-statements about cofibrations, degree in the sphere dimension, three
-stabilization statements and the nine stable stems.
+Attaching disks gives a cofibration (`p211_l25`, p. 204), and an acyclic
+cofibration lifts against every Serre fibration (`p211_l25_acyclic`). The
+[suspension homomorphism](Chapter09/SuspensionGroups.lean) (`p212_l14`,
+p. 205) agrees with the suspension of sphere maps in `p211_l35`.
+
+The 18 open records are the frame projection, the tautological bundle as an
+associated bundle, four classification statements for vector bundles, degree
+in the sphere dimension, two stabilization statements and the nine stable
+stems.
 
 Chapter10 covers descent on open sets, stalks and étalé realization, the
 sheaf equivalence, geometric sheafification and inverse image, and the
@@ -370,17 +375,21 @@ free-group operation in the chain formula (Laures-044), the empty point
 resolution (Laures-045) and the nerve of a cover with an empty intersection
 (Laures-046).
 
-Eight records are open. The dimension in the identification of a horn with the
+The Whitehead theorem (`p236_l08`, p. 231) uses the two lifting properties of
+Chapter09. Homotopy invariance of the realized linearization (`p239_l20`,
+p. 234) comes from a simplicial homotopy on singular chains.
+
+Six records are open. The dimension in the identification of a horn with the
 bottom of a cylinder is wrong (`p236_l37`, Laures-042), but the corrected
 identification is not proved yet. The others are the comparison of homotopy
-theories in §11.1, two weak-equivalence theorems in §11.2, and four Outlook
-statements: homotopy invariance and the homology comparison for linearization,
-the groupoid fundamental group, and the nerve theorem for suitable covers.
+theories in §11.1, one weak-equivalence theorem in §11.2, and three Outlook
+statements: the homology comparison for linearization, the groupoid fundamental
+group, and the nerve theorem for suitable covers.
 
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 70 open and 53 corrected records in
+Outlook. There is no next chapter. The 65 open and 53 corrected records in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions.
 
