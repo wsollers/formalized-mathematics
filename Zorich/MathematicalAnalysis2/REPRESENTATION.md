@@ -4863,3 +4863,28 @@ of the resulting box is 2ε times its base volume,
 so Lemma 1(b) makes the total 2ε|I|. For a requested
 bound η use ε = η/(2(|I| + 1)), also valid if the
 base has zero volume.
+
+PDF 127:40–43. For a function on all of ℝⁿ the
+countable union in Lemma 2(b) allows an exhaustion
+by cubes. For a subset M, the intersection with
+a cube need not be a coordinate interval, and a
+continuous function there need not be uniformly
+continuous. The following argument supplies this
+step in the comparison with Example 2.
+
+Within one cube I keep a cell when all function
+values on its intersection with M lie within ε of
+one height. Subdivide every other cell at stage m
+by a partition of mesh below 1/(m + 1). The
+kept volume plus the volume still to subdivide
+equals |I| by Lemma 1(b). The sum of all kept
+volumes is consequently at most |I|. For each
+point x in M ∩ I, continuity gives a radius inside
+which f(x) itself works as the height. Hence x
+belongs to some kept cell by the time the mesh
+falls below that radius.
+
+The boxes of Example 2 over the kept cells give
+a countable graph cover of total volume at most
+2ε|I|. Apply Lemma 2(b) to the graph pieces over
+the cubes [−m,m]ⁿ. No regularity of M is needed.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Example 2 (printed pp. 1–110, PDF 18:1–127:39).
-The next passage begins at PDF 127:40.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Remark 1 (printed pp. 1–110, PDF 18:1–127:45).
+The next passage begins at PDF 128:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Example 2 | 126–127 | 7 | 1 | 0 | 8 |
-| Cumulative | 18–127 | 1024 | 28 | 65 | 1117 |
+| §11.1.2 Through Remark 1 | 126–127 | 8 | 1 | 0 | 9 |
+| Cumulative | 18–127 | 1025 | 28 | 65 | 1118 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1785,6 +1785,12 @@ rational coordinates.
 §11.1.2 Example 2 (`example_11_1_2`) gives an
 explicit finite cover of a continuous graph by
 boxes of arbitrarily small total volume.
+
+§11.1.2 Remark 1 (`remark_11_1_1`) extends the
+graph cover to a continuous function on an arbitrary
+subset. The supplied subdivision argument keeps
+the total volume under control without assuming
+uniform continuity on that subset.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

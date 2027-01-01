@@ -514,3 +514,5 @@ import Zorich.MathematicalAnalysis2.Chapter11.MeasureZeroCovers
 import Zorich.MathematicalAnalysis2.Chapter11.FiniteMeasureZeroSets
 import Zorich.MathematicalAnalysis2.Chapter11.NondegenerateIntervalMeasure
 import Zorich.MathematicalAnalysis2.Chapter11.ContinuousGraphCover
+import Zorich.MathematicalAnalysis2.Chapter11.AdaptiveGraphSubdivision
+import Zorich.MathematicalAnalysis2.Chapter11.GeneralContinuousGraph

@@ -54,7 +54,7 @@ The scan and its extracts stay outside Git.
 | §10.7 The general implicit function theorem | 113–121 | 96–104 |
 | §10.7.1 Problems and exercises | 121–123 | 104–106 |
 | §11.1.1 Definition of the integral | 124–126 | 107–109 |
-| §11.1.2 Through Example 2 | 126–127 | 109–110 |
+| §11.1.2 Through Remark 1 | 126–127 | 109–110 |
 
 Chapter 9 starts at printed page 1. The book continues the numbering
 of the first volume. The scan for this volume belongs to the earlier
