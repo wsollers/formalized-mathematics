@@ -67,7 +67,93 @@ theorem p274_l89 (p : a < b)
   exact fun z hz => ⟨⟨by linarith [hz.1.1,recPos n],by linarith [hz.1.2,recPos n]⟩,hz.2⟩
 abbrev InteriorCutoffContinuity := @p274_l89
 
-abbrev p274_l109 := Lebl.BasicAnalysis2.Chapter10.example_10_2_1
+open Lebl.BasicAnalysis2.Chapter10 (Grid Code Block DarbouxSum BadMiddle Riemann RInt cube X L U half)
+
+/-- A function between zero and one that vanishes off a middle segment is Riemann integrable. -/
+theorem thinSegment {F : X (Fin 2) → ℝ} (p : ∀ x, 0 ≤ F x ∧ F x ≤ 1)
+    (v : ∀ x, x 0 ≠ 1/2 → F x = 0) :
+    Riemann (cube (Fin 2)) F ∧ RInt (cube (Fin 2)) F = 0 := by
+  have n : volume {x : X (Fin 2) | x 0 = 1/2} = 0 :=
+    Measure.pi_hyperplane (fun _ : Fin 2 => volume) 0 (1/2)
+  have low (P) : L (cube (Fin 2)) F P = 0 := by
+    refine Finset.sum_eq_zero fun d _ => ?_
+    rcases eq_or_ne (volume.real (Block (cube (Fin 2)) P d)) 0 with e|e
+    · rw [e,mul_zero]
+    suffices h : ∃ x ∈ Block (cube (Fin 2)) P d, x 0 ≠ 1/2 by
+      obtain ⟨x,hx,n⟩ := h
+      have l : IsLeast (F '' Block (cube (Fin 2)) P d) 0 :=
+        ⟨⟨x,hx,v x n⟩,by rintro _ ⟨y,_,rfl⟩; exact (p y).1⟩
+      rw [l.csInf_eq,zero_mul]
+    by_contra! h
+    exact e (by rw [Measure.real,measure_mono_null (fun x hx => h x hx) n,ENNReal.toReal_zero])
+  have nonneg (P) : 0 ≤ U (cube (Fin 2)) F P := Finset.sum_nonneg fun d _ =>
+    mul_nonneg (Real.sSup_nonneg (by rintro _ ⟨y,_,rfl⟩; exact (p y).1)) measureReal_nonneg
+  have high {e : ℝ} (h : 0 < e) : ∃ P, U (cube (Fin 2)) F P ≤ 2*e := by
+    let P : Grid (Fin 2) := {(0,1/2-e),(0,1/2+e)}
+    let D : Code P := fun w => decide (1/2 < w.val.2)
+    refine ⟨P,?_⟩
+    have m : U (cube (Fin 2)) F P = sSup (F '' Block (cube (Fin 2)) P D) *
+        volume.real (Block (cube (Fin 2)) P D) := by
+      refine Finset.sum_eq_single D (fun d _ n => ?_) (by simp)
+      have z : sSup (F '' Block (cube (Fin 2)) P d) = 0 := by
+        refine le_antisymm (Real.sSup_nonpos ?_) (Real.sSup_nonneg ?_) <;> rintro _ ⟨y,hy,rfl⟩
+        · refine (v y fun c => n (funext fun ⟨w,hw⟩ => ?_)).le
+          have k := hy.2 ⟨w,hw⟩
+          simp only [P,Finset.mem_insert,Finset.mem_singleton] at hw
+          rcases hw with rfl|rfl <;> cases u : d _ <;>
+            simp only [half,u,c,D,if_true,if_false,Bool.false_eq_true] at k ⊢ <;> simp <;> linarith
+        · exact (p y).1
+      rw [z,zero_mul]
+    rw [m]
+    have s : Block (cube (Fin 2)) P D ⊆ Icc ![1/2-e,0] ![1/2+e,1] := by
+      intro y hy
+      have l := hy.2 ⟨(0,1/2-e),by simp [P]⟩
+      have r := hy.2 ⟨(0,1/2+e),by simp [P]⟩
+      simp [half,D,h,h.le,not_lt.mpr] at l r
+      constructor <;> intro i <;> fin_cases i
+      · simpa using l
+      · simpa using hy.1.1 1
+      · simpa using r
+      · simpa using hy.1.2 1
+    have q : volume.real (Icc ![1/2-e,0] ![1/2+e,1]) = 2*e := by
+      rw [Measure.real,Real.volume_Icc_pi]
+      simp [Fin.prod_univ_two]; ring_nf; simp [h.le]
+    calc _ ≤ 1*volume.real (Block (cube (Fin 2)) P D) :=
+          mul_le_mul_of_nonneg_right (Real.sSup_le (by rintro _ ⟨y,_,rfl⟩; exact (p y).2) zero_le_one)
+            measureReal_nonneg
+      _ ≤ 2*e := by
+          rw [one_mul,← q]
+          exact measureReal_mono s (by simp [Real.volume_Icc_pi])
+  have a : sSup (range (L (cube (Fin 2)) F)) = 0 := by simp [funext low,range_const]
+  have b : sInf (range (U (cube (Fin 2)) F)) = 0 := by
+    refine le_antisymm (le_of_forall_pos_le_add fun e h => ?_)
+      (Real.sInf_nonneg (forall_mem_range.mpr nonneg))
+    obtain ⟨P,k⟩ := high (half_pos h)
+    exact (csInf_le ⟨0,forall_mem_range.mpr nonneg⟩ (mem_range_self P)).trans (by linarith)
+  exact ⟨⟨isCompact_Icc,⟨1,zero_le_one,fun x _ => abs_le.mpr ⟨by linarith [(p x).1],(p x).2⟩⟩,
+    a.trans b.symm⟩,a⟩
+
+theorem p274_l109 :
+    let F : X (Fin 2) → ℝ := fun x => BadMiddle (x 0) (x 1)
+    (Riemann (cube (Fin 2)) F ∧ RInt (cube (Fin 2)) F = 0) ∧
+    (∀ y, Has (fun x => BadMiddle x y) 0 1 0) ∧
+    Has (fun y => area (fun x => BadMiddle x y) 0 1) 0 1 0 ∧
+    ¬RI (BadMiddle (1/2)) 0 1 ∧ ∀ x : ℝ, x ≠ 1/2 → Has (BadMiddle x) 0 1 0 := by
+  have off {x : ℝ} (h : x ≠ 1/2) (y) : BadMiddle x y = 0 := if_neg fun u => h u.1
+  have z : Has (fun _ => 0) 0 1 0 := by simpa using example_5_1_11 zero_le_one 0
+  have row (y : ℝ) : Has (fun x => BadMiddle x y) 0 1 0 := by
+    have h := proposition_5_2_10 (g := fun x => BadMiddle x y) z.1 (finite_singleton (1/2:ℝ))
+      (fun x hx => (off hx.2 y).symm)
+    rwa [z.2] at h
+  refine ⟨thinSegment (fun x => ?_) (fun x h => off h _),row,?_,?_,fun x h => ?_⟩
+  · unfold BadMiddle Lebl.BasicAnalysis2.Chapter10.p103_l31; split <;> norm_num
+  · simp_rw [(row _).2]; exact z
+  · have e : BadMiddle (1/2) = dirichlet := by
+      funext y; by_cases h : y ∈ Chapter03.rationals <;>
+        simp [BadMiddle,Lebl.BasicAnalysis2.Chapter10.p103_l31,dirichlet,Irrational,
+          Chapter03.rationals] at h ⊢ <;> grind
+    rw [e]; exact example_5_1_4.2.2.2
+  · rwa [funext (off h)]
 abbrev JointRiemannIntegralWithUndefinedSlice := p274_l109
 abbrev p274_l114 := @Lebl.BasicAnalysis2.Chapter10.p103_l11
 abbrev ProperNestedIntegralBridge := @p274_l114

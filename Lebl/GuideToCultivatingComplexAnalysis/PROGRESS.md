@@ -28,9 +28,9 @@ results of proof checking.
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
 | Appendix A, Metric Spaces | 231–265 | 79 | 188 | 99 | 6 | 293 |
-| Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
+| Appendix B, Results From Basic Analysis | 266–293 | 38 | 59 | 131 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1927 | 350 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1929 | 348 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1479,6 +1479,12 @@ parameter integrals, and real multivariable differentiation through
 the inverse function theorem. Its 38 exercise headings (15, 10, 13)
 give 67 exercise records (18, 16, 33). All have drafts or direct
 references.
+
+The page 272 counterexample repeats x² sin(1/x): its derivative takes
+the values −1 and 1 along reciprocal multiples of π tending to zero.
+For the page 274 example, each positive-area block of a partition has a
+point off the middle segment, so lower sums vanish, and a strip of width
+2ε around the segment bounds an upper sum by 2ε.
 
 Six source items remain open. The continuous-map extension on page 268
 needs a domain qualification; a metric domain works, an indiscrete one
