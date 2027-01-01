@@ -1597,4 +1597,19 @@ theorem exercise_A_4_12 :
   exact ⟨cover, noRadius, fun compact => noRadius (UniformCoverRadius compact cover)⟩
 abbrev IntegerCoverWithoutUniformRadius := @exercise_A_4_12 -- 257:3-4
 
+/-- Exercise A.4.13, supplied proof of Bolzano–Weierstrass
+in every finite dimension. Enclose the range in the compact
+box from the Heine–Borel proof. The limit can lie outside
+the range, so no closedness of the range is required. -/
+theorem exercise_A_4_13 {n : ℕ} {u : ℕ → RealCoordinates n}
+    (bounded : BoundedAboutSomePoint (Set.range u)) :
+    ∃ p, ∃ indices : ℕ → ℕ, StrictMono indices ∧ SequenceLimit (u ∘ indices) p := by
+  obtain ⟨a, b, contains⟩ := encloseInBox bounded
+  have inside (j : ℕ) : ∀ i, u j i ∈ Set.Icc (a i) (b i) :=
+    contains (Set.mem_range_self j)
+  obtain ⟨p, _, indices, increasing, converges⟩ :=
+    CompactnessBySubsequences.mp (compactCoordinateBox a b) u inside
+  exact ⟨p, indices, increasing, converges⟩
+abbrev BoundedTupleSubsequence := @exercise_A_4_13 -- 257:5-6
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
