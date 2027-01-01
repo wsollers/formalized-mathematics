@@ -4752,3 +4752,21 @@ the mesh is strictly below d. Marking the lower
 corner of each cell proves that each base member
 is nonempty. The smaller of any two bounds gives
 a common refinement of the base members.
+
+PDF 125:26–44 and 126:3–15. A function takes as
+argument a point of the original interval. Each tag
+lies in its cell and hence in this domain. Real
+scalar multiplication by the volume implements the
+footnote for real or complex normed vector spaces.
+For real values, `realRiemannSum` recovers the
+order of the factors printed in Definition 6.
+
+Definition 7 is a relation between a function and
+its proposed integral. The limit is unique because
+the mesh filter is nontrivial. Unpacking the filter
+gives a single positive mesh bound for each positive
+tolerance, simultaneously for every partition and
+every choice of distinguished points. Completeness
+of the value space is unnecessary for this criterion.
+The expanded notation with n integral signs denotes
+this same limit over a multidimensional interval.

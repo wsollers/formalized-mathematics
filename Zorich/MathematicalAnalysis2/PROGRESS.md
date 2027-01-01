@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, plus §11.1.1 through the mesh base (printed pp. 1–108, PDF 18:1–125:25).
-The next passage begins at PDF 125:26.
+The source pass covers Chapters 9 and 10, plus §11.1.1 through the multiple integral notation (printed pp. 1–109, PDF 18:1–126:15).
+The next passage begins at PDF 126:16.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -58,8 +58,8 @@ Unreviewed material is outside the current counts.
 | §10.7 The general implicit function theorem | 113–121 | 34 | 2 | 5 | 41 |
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
-| §11.1.1 Through the mesh base | 124–125 | 11 | 0 | 0 | 11 |
-| Cumulative | 18–125 | 1011 | 26 | 64 | 1101 |
+| §11.1.1 Through the multiple integral notation | 124–126 | 14 | 1 | 0 | 15 |
+| Cumulative | 18–126 | 1014 | 27 | 64 | 1105 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1745,6 +1745,12 @@ the original interval with disjoint interiors.
 distinguished points. The proof of `p125_l24`
 constructs arbitrarily fine tagged partitions and
 verifies that the mesh base is nontrivial.
+
+§11.1.1 Definitions 6 and 7 give tagged sums and
+their limit. The proof for the footnote (`p125_l42`)
+spells out the mesh estimate in a normed vector
+space. The coordinate notation on printed page 109
+refers to this same integral.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

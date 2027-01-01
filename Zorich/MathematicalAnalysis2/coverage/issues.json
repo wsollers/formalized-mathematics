@@ -255,6 +255,7 @@
     {"id":"p122_l01","pdf":[122,122],"printed":["105","105"],"lines":[1,2],"reason":"Running head and printed page number."},
     {"id":"p123_l01","pdf":[123,123],"printed":["106","106"],"lines":[1,2],"reason":"Printed page number and running head."},
     {"id":"p124_l01","pdf":[124,124],"printed":["107","107"],"lines":[1,5],"reason":"Chapter, section, subsection and paragraph headings."},
-    {"id":"p125_l01","pdf":[125,125],"printed":["108","108"],"lines":[1,3],"reason":"Printed page number, running head and paragraph heading."}
+    {"id":"p125_l01","pdf":[125,125],"printed":["108","108"],"lines":[1,3],"reason":"Printed page number, running head and paragraph heading."},
+    {"id":"p126_l01","pdf":[126,126],"printed":["109","109"],"lines":[1,2],"reason":"Running head and printed page number."}
   ]
 }

@@ -508,3 +508,4 @@ import Zorich.MathematicalAnalysis2.Chapter11.IntervalSubdivision
 import Zorich.MathematicalAnalysis2.Chapter11.IntervalCover
 import Zorich.MathematicalAnalysis2.Chapter11.IntervalPartitions
 import Zorich.MathematicalAnalysis2.Chapter11.PartitionMesh
+import Zorich.MathematicalAnalysis2.Chapter11.RiemannSums
