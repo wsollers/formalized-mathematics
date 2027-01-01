@@ -206,6 +206,10 @@ Neither status indicates successful elaboration.
   lines. Fixing all but one phase at one splits this map. Exercise 117
   and Example 8.5.4 then distinguish the two spaces. This supplied proof
   does not identify the fibers with simplices or include degree one.
+- In `p103_l17` (p. 95, PDF 103:17) the unordered lines are sent to the
+  coefficients of the product of their `n` linear forms. In `p103_l26`
+  (PDF 103:26) the map to the circle is the product of the doubled phases of
+  the `m+1` unordered lines, so its fibers are simplices of dimension `m`.
 
 ## Chapter06
 
@@ -299,6 +303,10 @@ Neither status indicates successful elaboration.
   fundamental group of the model are distinct assertions. In particular,
   comparisons of abstract presentations and algebraic pushouts do not
   close the corresponding geometric records.
+- `GraphRealization` allows any sets of vertices and edges, loops and
+  repeated edges included, and need not be connected. In `p154_l34` the
+  path groupoid is restricted to the vertices of one component; it is free
+  on the edges there. A point inside an edge is joined to the source.
 
 ## Chapter08
 
@@ -375,6 +383,15 @@ Neither status indicates successful elaboration.
   by nontrivial parity characters. The geometric application is kept
   separate. The circle–sphere wedge is the union of the two coordinate
   axes in the product, with universal cover given by based path classes.
+- The book gives Figure 8.8 as a picture. `wordGraph` has the free group on
+  two letters as its vertices and an edge from `w` to `w * g` for each
+  letter. `unroll` winds the edges of each letter once around its circle.
+  `Directions w` lists pairs of an edge and one of its ends at `w`.
+- For `p188_l18` (p. 181, PDF 188:18–20) the book asks for suitable
+  conditions without stating them. Here `E` is a separably closed Galois
+  extension of `k`, the algebras are finite étale over `k`, and the sets are
+  finite with a continuous action of the automorphisms of `E` over `k`.
+  Fields correspond to nonempty transitive actions.
 
 ## Chapter09
 
@@ -621,3 +638,6 @@ Neither status indicates successful elaboration.
   the empty family is finite. Its intersection is terminal for a nonempty
   space (`p242_l31_poset`), even for the two-point open singleton cover
   (`p242_l31_counterexample`). This is not a statement about the ordered nerve.
+- `p241_l08` (p. 236, PDF 241:8–11) uses arrows out of a fixed object as a
+  category of its own. Its nerve has contractible realization, and the
+  automorphisms of the object act on it by precomposition.

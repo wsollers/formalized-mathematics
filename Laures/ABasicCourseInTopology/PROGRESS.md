@@ -32,9 +32,9 @@ including two that we had misread.
 | 4.5 | 52 | 2 | 3 | 0 | 57 |
 | Chapter04, PDF 63–92, printed 55–84 | 212 | 7 | 7 | 0 | 226 |
 | 5.1 | 47 | 7 | 0 | 1 | 55 |
-| 5.2 | 72 | 4 | 3 | 2 | 81 |
+| 5.2 | 74 | 4 | 3 | 0 | 81 |
 | 5.3 | 42 | 1 | 0 | 0 | 43 |
-| Chapter05, PDF 93–108, printed 85–100 | 161 | 12 | 3 | 3 | 179 |
+| Chapter05, PDF 93–108, printed 85–100 | 163 | 12 | 3 | 1 | 179 |
 | 6.1 | 26 | 4 | 0 | 0 | 30 |
 | 6.2 | 48 | 5 | 1 | 0 | 54 |
 | 6.3 | 50 | 8 | 2 | 2 | 62 |
@@ -42,14 +42,14 @@ including two that we had misread.
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 4 | 2 | 206 |
 | 7.1 | 63 | 13 | 0 | 0 | 76 |
 | 7.2 | 60 | 6 | 0 | 1 | 67 |
-| 7.3 | 67 | 2 | 1 | 23 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 190 | 21 | 1 | 24 | 236 |
+| 7.3 | 68 | 2 | 1 | 22 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 191 | 21 | 1 | 23 | 236 |
 | 8.1 | 69 | 5 | 4 | 0 | 78 |
 | 8.2 | 13 | 1 | 0 | 0 | 14 |
 | 8.3 | 22 | 5 | 0 | 0 | 27 |
 | 8.4 | 26 | 1 | 0 | 0 | 27 |
-| 8.5 | 77 | 1 | 2 | 3 | 83 |
-| Chapter08, PDF 162–189, printed 155–182 | 207 | 13 | 6 | 3 | 229 |
+| 8.5 | 79 | 1 | 2 | 1 | 83 |
+| Chapter08, PDF 162–189, printed 155–182 | 209 | 13 | 6 | 1 | 229 |
 | 9.1 | 48 | 2 | 1 | 0 | 51 |
 | 9.2 | 29 | 1 | 0 | 0 | 30 |
 | 9.3 | 17 | 7 | 1 | 0 | 25 |
@@ -62,9 +62,9 @@ including two that we had misread.
 | Chapter10, PDF 213–223, printed 207–217 | 82 | 19 | 8 | 0 | 109 |
 | 11.1 | 21 | 19 | 0 | 1 | 41 |
 | 11.2 | 67 | 16 | 4 | 2 | 89 |
-| 11.3 (Outlook) | 44 | 15 | 3 | 3 | 65 |
-| Chapter11, PDF 224–242, printed 219–237 | 132 | 50 | 7 | 6 | 195 |
-| Book total | 1730 | 189 | 53 | 59 | 2031 |
+| 11.3 (Outlook) | 45 | 15 | 3 | 2 | 65 |
+| Chapter11, PDF 224–242, printed 219–237 | 133 | 50 | 7 | 5 | 195 |
+| Book total | 1736 | 189 | 53 | 53 | 2031 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -133,16 +133,19 @@ Remark 5.1.3 (`p094_l35`) applies the implicit function theorem at the
 identity without assuming continuity of inversion. The supplied
 [symmetric product proof](Chapter05/SymmetricCircle.lean) on p. 95
 (`p103_l25_higher`) splits off the circle using doubled phases, then
-compares fundamental groups in degrees at least two.
+compares fundamental groups in degrees at least two. Two more supplied
+proofs finish that page. [Products of linear forms](Chapter05/SymmetricProjective.lean)
+identify the nth symmetric product of the complex projective line with complex
+projective n-space (`p103_l17`, with n factors as in Laures-014). The
+[gaps between ordered points](Chapter05/SymmetricFibers.lean) on the circle give
+the simplex fibers in the real case (`p103_l26`).
 
 Three statements are corrected: the dimension of the projective space that
 classifies lines (Laures-013), the index in the symmetric-product formula
 (Laures-014) and the real non-homeomorphism claim, which fails in degree one
-(Laures-015). Three records are open:
+(Laures-015). One record is open:
 
 - Existence of faithful finite-dimensional representations of compact Lie groups.
-- The homeomorphism from the symmetric product of the complex projective line.
-- The simplex fibers of the circle projection.
 
 Chapter06 covers paths and loops, Moore composition, the path-component
 functor, open-cover gluing, homotopy classes, circle lifting and degree,
@@ -190,8 +193,13 @@ Exercise 124 (`exercise_7_3_124_group`, p. 153) identifies the actual
 the later [plane cover](Chapter08/KleinMotions.lean) to read off the two
 exponents of a reduced word from the endpoint over the origin.
 
-The other 21 open records include functorial realization of arbitrary groups,
-graph and punctured-plane comparisons, geometric surface presentations
+The supplied [graph proof](Chapter07/GraphLoops.lean) in §7.3 (`p154_l34`,
+p. 147) shows that the fundamental group of any graph realization is free at
+every point. It computes the whole path groupoid, which the edges generate
+freely.
+
+The other 20 open records include functorial realization of arbitrary groups,
+the punctured-plane comparison, geometric surface presentations
 and classification, the based torus kernel and mapping classes,
 and lens spaces and general three-manifold splittings. The claim that
 translation is a homomorphism is corrected (Laures-019): it is a homeomorphism.
@@ -246,8 +254,11 @@ a trivial fundamental group whenever it has a universal covering. Our first
 reading allowed a different sheet count over each component (Laures-026, a
 misreading of ours).
 
-Three records are open: the four-valent tree of Figure 8.8, the precise
-category for the algebraic analogy, and Exercise 147.
+The [tree of Figure 8.8](Chapter08/WedgeTree.lean) (`figure_8_8`, p. 178) is
+built from the words in two letters and proved to be the universal cover of the
+wedge of two circles. The analogy with field theory (`p188_l18`, p. 181) is made
+precise as an [equivalence](Chapter08/EtaleAlgebras.lean) between finite étale
+algebras and finite continuous Galois sets. Only Exercise 147 is open.
 
 Chapter09 covers local products, structure groups and gluing, principal
 and associated bundles, discrete actions and monodromy, linear charts,
@@ -385,17 +396,22 @@ The Whitehead theorem (`p236_l08`, p. 231) uses the two lifting properties of
 Chapter09. Homotopy invariance of the realized linearization (`p239_l20`,
 p. 234) comes from a simplicial homotopy on singular chains.
 
-Six records are open. The dimension in the identification of a horn with the
+For a groupoid, the fundamental group of the realized nerve at an object is the
+object's automorphism group (`p241_l08`, p. 236). The
+[proof](Chapter11/GroupoidLoops.lean) covers the component by the realization of
+the arrows out of that object.
+
+Five records are open. The dimension in the identification of a horn with the
 bottom of a cylinder is wrong (`p236_l37`, Laures-042), but the corrected
 identification is not proved yet. The others are the comparison of homotopy
-theories in §11.1, one weak-equivalence theorem in §11.2, and three Outlook
-statements: the homology comparison for linearization, the groupoid fundamental
-group, and the nerve theorem for suitable covers.
+theories in §11.1, one weak-equivalence theorem in §11.2, and two Outlook
+statements: the homology comparison for linearization and the nerve theorem for
+suitable covers.
 
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 59 open and 53 corrected records in
+Outlook. There is no next chapter. The 53 open and 53 corrected records in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions.
 

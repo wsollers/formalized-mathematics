@@ -82,6 +82,8 @@ import Laures.ABasicCourseInTopology.Chapter05.Lines
 import Laures.ABasicCourseInTopology.Chapter05.FixedPoints
 import Laures.ABasicCourseInTopology.Chapter05.Weyl
 import Laures.ABasicCourseInTopology.Chapter05.SymmetricCircle
+import Laures.ABasicCourseInTopology.Chapter05.SymmetricFibers
+import Laures.ABasicCourseInTopology.Chapter05.SymmetricProjective
 import Laures.ABasicCourseInTopology.Chapter05.Flags
 import Laures.ABasicCourseInTopology.Chapter05.Proper
 import Laures.ABasicCourseInTopology.Chapter05.HalfPlane
@@ -137,6 +139,8 @@ import Laures.ABasicCourseInTopology.Chapter07.Surgery
 import Laures.ABasicCourseInTopology.Chapter07.Symmetries
 import Laures.ABasicCourseInTopology.Chapter07.Lattice
 import Laures.ABasicCourseInTopology.Chapter07.Nails
+import Laures.ABasicCourseInTopology.Chapter07.GraphPaths
+import Laures.ABasicCourseInTopology.Chapter07.GraphLoops
 import Laures.ABasicCourseInTopology.Chapter08.Sheets
 import Laures.ABasicCourseInTopology.Chapter08.Category
 import Laures.ABasicCourseInTopology.Chapter08.Operations
@@ -179,6 +183,8 @@ import Laures.ABasicCourseInTopology.Chapter08.Golden
 import Laures.ABasicCourseInTopology.Chapter08.Icosahedron
 import Laures.ABasicCourseInTopology.Chapter08.IcosahedralGroup
 import Laures.ABasicCourseInTopology.Chapter08.Poincare
+import Laures.ABasicCourseInTopology.Chapter08.EtaleAlgebras
+import Laures.ABasicCourseInTopology.Chapter08.WedgeTree
 import Laures.ABasicCourseInTopology.Chapter09.Charts
 import Laures.ABasicCourseInTopology.Chapter09.Circle
 import Laures.ABasicCourseInTopology.Chapter09.Atlases
@@ -266,3 +272,4 @@ import Laures.ABasicCourseInTopology.Chapter11.Groupoids
 import Laures.ABasicCourseInTopology.Chapter11.Resolutions
 import Laures.ABasicCourseInTopology.Chapter11.UniversalSpace
 import Laures.ABasicCourseInTopology.Chapter11.Covers
+import Laures.ABasicCourseInTopology.Chapter11.GroupoidLoops
