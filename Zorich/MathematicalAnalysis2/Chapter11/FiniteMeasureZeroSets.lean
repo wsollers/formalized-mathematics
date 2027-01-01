@@ -37,4 +37,25 @@ theorem lemma_11_1_2_a (x : Fin n → ℝ) {E : Set (Fin n → ℝ)} (finite : E
 
 abbrev PointsAndFiniteSetsHaveMeasureZero := @lemma_11_1_2_a
 
+-- PDF 127:17–18. Taking a rational representative in each
+-- coordinate identifies the set with the image of ℚⁿ in ℝⁿ.
+def rationalPoints (n : ℕ) : Set (Fin n → ℝ) :=
+  {x | ∀ i, ∃ q : ℚ, (q : ℝ) = x i}
+
+theorem example_11_1_1 (n : ℕ) [NeZero n] :
+    (rationalPoints n).Countable ∧ MeasureZero (rationalPoints n) := by
+  let includeTuple := fun q : Fin n → ℚ => fun i => (q i : ℝ)
+  have image : rationalPoints n = range includeTuple := by
+    ext x
+    constructor
+    · intro rational
+      choose q represents using (show ∀ i, ∃ q : ℚ, (q : ℝ) = x i from rational)
+      exact ⟨q, funext represents⟩
+    · rintro ⟨q, rfl⟩ i
+      exact ⟨q i, rfl⟩
+  have countable : (rationalPoints n).Countable := image ▸ Set.countable_range includeTuple
+  exact ⟨countable, countableMeasureZero countable⟩
+
+abbrev RationalPointsAreCountableAndNull := example_11_1_1
+
 end Zorich.MathematicalAnalysis2.Chapter11

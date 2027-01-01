@@ -4840,3 +4840,9 @@ now admit a finite subcover. The corresponding
 enlarged boxes cover I, yet their total volume is
 at most 2|I|/3. Lemma 1(c) gives the contradiction
 since every side of I has positive length.
+
+PDF 127:17–18. A point belongs to the image of
+the coordinatewise inclusion of ℚⁿ in ℝⁿ exactly
+when each coordinate has a rational representative.
+The image is countable, so Lemma 2 applies to the
+union of its singletons in positive dimension.

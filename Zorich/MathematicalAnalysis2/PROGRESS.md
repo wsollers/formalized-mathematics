@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 2(d) (printed pp. 1–110, PDF 18:1–127:16).
-The next passage begins at PDF 127:17.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Example 1 (printed pp. 1–110, PDF 18:1–127:18).
+The next passage begins at PDF 127:19.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Lemma 2(d) | 126–127 | 5 | 1 | 0 | 6 |
-| Cumulative | 18–127 | 1022 | 28 | 65 | 1115 |
+| §11.1.2 Through Example 1 | 126–127 | 6 | 1 | 0 | 7 |
+| Cumulative | 18–127 | 1023 | 28 | 65 | 1116 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1777,6 +1777,10 @@ all the covering intervals.
 that a nondegenerate interval cannot have measure
 zero. The footnote (`p127_l44`) records the endpoint
 condition used in the proof of Proposition 1.
+
+§11.1.2 Example 1 (`example_11_1_1`) proves
+countability and measure zero for the points with
+rational coordinates.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
