@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the common subdivision in Theorem 1 (printed pp. 1–113, PDF 18:1–130:26).
-The next passage begins at PDF 130:27.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the two sum estimates in Theorem 1 (printed pp. 1–113, PDF 18:1–130:39).
+The next passage begins at PDF 130:40.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through the common subdivision in Theorem 1 | 126–130 | 27 | 4 | 2 | 33 |
-| Cumulative | 18–130 | 1044 | 31 | 67 | 1142 |
+| §11.1.2 Through the two sum estimates in Theorem 1 | 126–130 | 30 | 4 | 2 | 36 |
+| Cumulative | 18–130 | 1047 | 31 | 67 | 1145 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1853,6 +1853,12 @@ distance bound for differences of function values.
 §11.1.2 The common subdivision in Lebesgue’s criterion
 (`p130_l18`) recovers every original cell volume in
 both orders and supplies a symmetric tagged sum.
+
+§11.1.2 Lebesgue’s criterion (`p130_l27`). The error
+in replacing a tagged sum by the common subdivision
+sum splits by original cell. The first part uses the
+tripled cover (`p130_l34`) and the second uses the
+compact remainder (`p130_l37`).
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

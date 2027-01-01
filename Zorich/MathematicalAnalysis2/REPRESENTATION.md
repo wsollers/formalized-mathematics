@@ -5088,3 +5088,27 @@ zero. The maximum of the two lower corners still lies
 in the original interval and its function value does
 not affect the sum. No empty set is treated as a
 coordinate interval.
+
+PDF 130:27–39. In the display on line 27 the original
+tags ξ′ belong to P′, as specified on lines 23–24.
+Read the first sum there as σ(f,P′,ξ′). The other
+sum uses the common subdivision P. In line 37 both
+tags ξ′ᵢ and ξᵢⱼ belong to I′ᵢ, since Iᵢⱼ is the
+intersection of I′ᵢ with I″ⱼ. The printed I′ⱼ uses
+the column index in place of the row index.
+
+Expand each original cell volume as a row sum.
+After the triangle inequality, split the rows
+according to containment in the tripled cover.
+On those contained in the cover, the factor 2M
+times the total volume of the tripled boxes bounds
+the first sum. Keep this total before replacing the
+original covering volume by ε.
+
+For the remaining rows, apply the diameter alternative
+to the original cells, whose mesh is below d. Every
+such cell lies in K and has diameter below δ, so
+the difference between the values at its original tag
+and each intersection tag is less than 2ε. Empty
+intersections have zero weight. Additivity bounds
+the total remaining volume by that of I.
