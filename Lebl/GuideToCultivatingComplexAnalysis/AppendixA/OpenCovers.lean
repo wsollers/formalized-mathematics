@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.HausdorffDistance
 import Mathlib.SetTheory.Cardinal.SchroederBernstein
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Order.OrderIsoNat
@@ -1611,5 +1612,65 @@ theorem exercise_A_4_13 {n : ℕ} {u : ℕ → RealCoordinates n}
     CompactnessBySubsequences.mp (compactCoordinateBox a b) u inside
   exact ⟨p, indices, increasing, converges⟩
 abbrev BoundedTupleSubsequence := @exercise_A_4_13 -- 257:5-6
+
+/-- In Exercise A.1.5 the distance is defined for nonempty
+bounded sets. A point of a nonempty compact set provides
+the ambient point needed for the bound in Proposition A.4.9. -/
+abbrev CompactDistanceDomain (X : Type*) [MetricSpace X] :=
+  {A : NonemptyBoundedSet X // IsCompact A.val}
+
+def compactDistanceArgument {A : Set X} (nonempty : A.Nonempty)
+    (compact : IsCompact A) : CompactDistanceDomain X := by
+  letI : Nonempty X := ⟨nonempty.choose⟩
+  exact ⟨⟨A, nonempty, (CompactBoundInNonemptySpace compact).2⟩, compact⟩
+
+/-- If a point of A were outside B, the open complement
+of B would contain a whole ball around that point. But
+distance zero gives a point of B even in that ball. -/
+private theorem subsetOfZeroHausdorff (A B : CompactDistanceDomain X)
+    (zero : symmetricDistance A.val B.val = 0) : A.val.val ⊆ B.val.val := by
+  intro x inside
+  by_contra outside
+  have closed := closedByMissingPointCover B.property
+  obtain ⟨r, positive, fits⟩ :=
+    (OpenAndClosedCriteria B.val.valᶜ).1.mp closed.isOpen_compl x outside
+  have bound : Metric.infDist x B.val.val ≤ symmetricDistance A.val B.val := by
+    rw [(DirectedAndSymmetricDistances A.val B.val).2]
+    exact Metric.infDist_le_hausdorffDist_of_mem inside
+      (finiteHausdorffDistance A.val B.val)
+  rw [zero] at bound
+  obtain ⟨y, member, close⟩ :=
+    (Metric.infDist_lt_iff (x := x) B.val.property.1).mp (bound.trans_lt positive)
+  exact fits (Metric.mem_ball.mpr ((dist_comm y x).trans_lt close)) member
+
+/-- Exercise A.4.14, supplied proof. Use both inclusions
+for separation. All other laws hold already by Exercise A.1.5. -/
+theorem exercise_A_4_14 (X : Type*) [MetricSpace X] :
+    MetricConditions (fun A B : CompactDistanceDomain X => symmetricDistance A.val B.val) := by
+  have laws (A B C : CompactDistanceDomain X) :=
+    HausdorffPseudometricLaws A.val B.val C.val
+  refine ⟨fun A B => (laws A B A).1, ?_, fun A B => (laws A B A).2.2.1,
+    fun A B C => (laws A B C).2.2.2⟩
+  intro A B
+  constructor
+  · intro zero
+    have reversed := (laws A B A).2.2.1.symm.trans zero
+    exact Subtype.ext (Subtype.ext (Set.Subset.antisymm
+      (subsetOfZeroHausdorff A B zero) (subsetOfZeroHausdorff B A reversed)))
+  · rintro rfl
+    exact (laws A A A).2.1
+abbrev HausdorffSeparatesCompacts := @exercise_A_4_14 -- 257:7-11
+
+/-- The last sentence of the exercise, with only the printed
+nonemptiness and compactness assumptions on the two sets. -/
+theorem zeroHausdorffOnCompactSets {A B : Set X} (nonemptyA : A.Nonempty)
+    (compactA : IsCompact A) (nonemptyB : B.Nonempty) (compactB : IsCompact B) :
+    max (directedDistance A B) (directedDistance B A) = 0 ↔ A = B := by
+  let L := compactDistanceArgument nonemptyA compactA
+  let K := compactDistanceArgument nonemptyB compactB
+  change symmetricDistance L.val K.val = 0 ↔ A = B
+  rw [(HausdorffSeparatesCompacts X).2.1 L K]
+  exact ⟨fun same => congrArg (fun S : CompactDistanceDomain X => S.val.val) same,
+    fun same => Subtype.ext (Subtype.ext same)⟩
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

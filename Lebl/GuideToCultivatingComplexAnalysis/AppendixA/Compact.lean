@@ -23,9 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev exercise_A_4_14 := @exercise_7_4_15
-abbrev HausdorffSeparatesCompacts := @exercise_A_4_14 -- 257:7-11
-
 abbrev exercise_A_4_15 := @exercise_7_4_17
 abbrev IncompletenessObstructsHeineBorel := @exercise_A_4_15 -- 257:12-13
 
