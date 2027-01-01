@@ -23,16 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-theorem remark_A_4_17 {d : X → X → ℝ} (m : definition_7_1_1 d)
-    (h : ∀ s, IsOpen s ↔ Opens d s) :
-    (∀ s, IsCompact s ↔ CompactBy d s) ∧ (∀ u p, SeqLim u p ↔ LimBy d u p) ∧
-    definition_7_1_1 chartDist ∧ (∀ s, IsOpen s ↔ Opens chartDist s) ∧
-    (∃ u, CauchyBy chartDist u ∧ ¬CauchySeq u) ∧
-    (CompleteSpace ℝ ∧ ¬∀ u, CauchyBy chartDist u → ∃ x, LimBy chartDist u x) := by
-  obtain ⟨c, t, k⟩ := remark_7_4_16 m h
-  exact ⟨c, t, exercise_7_4_19_a, exercise_7_4_19_b, k⟩
-abbrev TopologyVersusCauchyStructure := @remark_A_4_17 -- 256:17-20
-
 abbrev exercise_A_4_7 := @exercise_7_4_6
 abbrev CompactImpliesComplete := @exercise_A_4_7 -- 256:24-25
 

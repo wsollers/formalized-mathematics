@@ -1053,4 +1053,133 @@ theorem example_A_4_16 [Infinite X] (unit : ∀ x y : X, x ≠ y → dist x y = 
   exact same.symm ▸ contains
 abbrev DiscreteSpacesAllSmallRadii := @example_A_4_16 -- 256:9-16
 
+/-- The finite subcover condition with the distance explicit. -/
+def CompactForDistance {Y : Type u} (d : Y → Y → ℝ) (K : Set Y) : Prop :=
+  ∀ {ι : Type u} (U : ι → Set Y), (∀ i, OpenForDistance d (U i)) →
+    K ⊆ ⋃ i, U i → ∃ t : Finset ι, K ⊆ ⋃ i ∈ t, U i
+
+/-- Only the open sets enter the finite subcover criterion.
+For convergence use Proposition A.3.10 and the fact that an
+open ball for d is a neighborhood of its center. -/
+private theorem compactnessAndLimitsFromOpens {d : X → X → ℝ}
+    (metric : MetricConditions d) (opens : ∀ S, IsOpen S ↔ OpenForDistance d S) :
+    (∀ K, IsCompact K ↔ CompactForDistance d K) ∧
+    (∀ u p, SequenceLimit u p ↔ LimitByDistance d u p) := by
+  constructor
+  · intro K
+    constructor
+    · intro compact ι U openSets cover
+      exact FiniteSubcoverCriterion.mp compact U ⟨fun i => (opens _).mpr (openSets i), cover⟩
+    · intro finite
+      apply FiniteSubcoverCriterion.mpr
+      intro ι U cover
+      exact finite U (fun i => (opens _).mp (cover.1 i)) cover.2
+  intro u p
+  rw [OpenSetsDetermineLimits]
+  constructor
+  · intro converges ε positive
+    let B := {y | d y p < ε}
+    have openBall : OpenForDistance d B := by
+      intro x inside
+      refine ⟨ε - d x p, sub_pos.mpr inside, ?_⟩
+      intro y near
+      exact (metric.2.2.2 y x p).trans_lt (lt_sub_iff_add_lt.mp near)
+    exact converges B ⟨(opens B).mpr openBall, ((metric.2.1 p p).mpr rfl).trans_lt positive⟩
+  · intro converges S around
+    obtain ⟨r, positive, fits⟩ := (opens S).mp around.1 p around.2
+    obtain ⟨M, close⟩ := converges r positive
+    exact ⟨M, fun n later => fits (u n) (close n later)⟩
+
+/-- A point with no suitable d-ball gives a sequence outside
+S converging to that point. Thus if d-limits are e-limits,
+each e-open set is d-open. -/
+private theorem transferOpenByLimits {Y : Type*} {d e : Y → Y → ℝ}
+    (transfer : ∀ u p, LimitByDistance d u p → LimitByDistance e u p)
+    {S : Set Y} (openSet : OpenForDistance e S) : OpenForDistance d S := by
+  intro p inside
+  by_contra noBall
+  have bad (n : ℕ) : ∃ x, d x p < reciprocalTerm n ∧ x ∉ S := by
+    by_contra none
+    apply noBall
+    refine ⟨reciprocalTerm n, (ReciprocalsLoseLimit.1 n).1, ?_⟩
+    intro x near
+    by_contra outside
+    exact none ⟨x, near, outside⟩
+  choose u near outside using bad
+  have limit : LimitByDistance d u p := by
+    intro ε positive
+    obtain ⟨M, small⟩ := LimitByTails.mp reciprocalTermsToZero ε positive
+    refine ⟨M, ?_⟩
+    intro n later
+    have bound := small n later
+    rw [Real.dist_eq, sub_zero, abs_of_pos (ReciprocalsLoseLimit.1 n).1] at bound
+    exact (near n).trans bound
+  obtain ⟨r, positive, fits⟩ := openSet p inside
+  obtain ⟨M, close⟩ := transfer u p limit r positive
+  exact outside M (fits (u M) (close M le_rfl))
+
+/-- Restrict the distance of Exercise A.3.8 to finite points. -/
+def compressedRealDistance (x y : ℝ) : ℝ := |compressReal x - compressReal y|
+
+/-- Remark A.4.17, supplied proof. The natural numbers
+approach the missing upper endpoint in the compressed
+coordinate. They form a Cauchy sequence in this metric
+but have no finite limit. -/
+theorem remark_A_4_17 {d : X → X → ℝ} (metric : MetricConditions d)
+    (opens : ∀ S, IsOpen S ↔ OpenForDistance d S) :
+    (∀ K, IsCompact K ↔ CompactForDistance d K) ∧
+    (∀ u p, SequenceLimit u p ↔ LimitByDistance d u p) ∧
+    MetricConditions compressedRealDistance ∧
+    (∀ S, IsOpen S ↔ OpenForDistance compressedRealDistance S) ∧
+    (∃ u, CauchyByDistance compressedRealDistance u ∧ ¬CauchySeq u) ∧
+    (CompleteSpace ℝ ∧ ¬∀ u, CauchyByDistance compressedRealDistance u →
+      ∃ x, LimitByDistance compressedRealDistance u x) := by
+  obtain ⟨compact, limits⟩ := compactnessAndLimitsFromOpens metric opens
+  have restricted : MetricConditions compressedRealDistance := by
+    obtain ⟨nonnegative, zero, symmetric, triangle⟩ := MetricWithInfiniteEndpoints
+    exact ⟨fun x y => nonnegative x y, fun x y => (zero x y).trans EReal.coe_eq_coe_iff,
+      fun x y => symmetric x y, fun x y z => triangle x y z⟩
+  have same (u : ℕ → ℝ) (p : ℝ) :
+      LimitByDistance compressedRealDistance u p ↔ LimitByDistance dist u p :=
+    (OrdinaryLimitsAreFiniteLimits u p).trans LimitByTails
+  have sameOpens (S : Set ℝ) : IsOpen S ↔ OpenForDistance compressedRealDistance S := by
+    have ordinary : IsOpen S ↔ OpenForDistance dist S := by
+      rw [(OpenAndClosedCriteria S).1]
+      constructor
+      · intro h p member
+        obtain ⟨r, positive, inside⟩ := h p member
+        exact ⟨r, positive, fun _ near => inside (Metric.mem_ball.mpr near)⟩
+      · intro h p member
+        obtain ⟨r, positive, inside⟩ := h p member
+        exact ⟨r, positive, fun y near => inside y (Metric.mem_ball.mp near)⟩
+    rw [ordinary]
+    exact ⟨transferOpenByLimits (fun u p => (same u p).mp),
+      transferOpenByLimits (fun u p => (same u p).mpr)⟩
+  let u (n : ℕ) : ℝ := n
+  have escapes (M : ℝ) : ∃ N : ℕ, ∀ n ≥ N, M ≤ u n := by
+    obtain ⟨N, large⟩ := exists_nat_gt M
+    exact ⟨N, fun n later => large.le.trans (Nat.cast_le.mpr later)⟩
+  have approaches : SequenceLimit (fun n => compressReal (u n)) 1 := by
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, close⟩ := EscapeToUpperEndpoint u escapes ε positive
+    refine ⟨M, ?_⟩
+    intro n later
+    rw [Real.dist_eq]
+    exact close n later
+  have compressedCauchy : CauchyByDistance compressedRealDistance u := by
+    have tail := CauchyTailTest.mp (ConvergenceGivesCauchy approaches)
+    simpa only [CauchyByDistance, Real.dist_eq, compressedRealDistance] using tail
+  have notCauchy : ¬ CauchySeq u := by
+    intro cauchy
+    obtain ⟨M, close⟩ := CauchyTailTest.mp cauchy 1 zero_lt_one
+    have near := close (M + 1) (Nat.le_succ M) M le_rfl
+    simp [u] at near
+  refine ⟨compact, limits, restricted, sameOpens, ⟨u, compressedCauchy, notCauchy⟩,
+    inferInstance, ?_⟩
+  intro complete
+  obtain ⟨p, converges⟩ := complete u compressedCauchy
+  exact notCauchy (ConvergenceGivesCauchy (LimitByTails.mpr ((same u p).mp converges)))
+abbrev TopologyVersusCauchyStructure := @remark_A_4_17 -- 256:17-20
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

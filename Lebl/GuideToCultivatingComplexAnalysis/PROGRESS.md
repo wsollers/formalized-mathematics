@@ -1510,6 +1510,17 @@ member contains the center. Exercise A.4.6(a,b) references
 the completeness and compactness arguments, which do not
 require the space to be infinite.
 
+Remark A.4.17 (remark_A_4_17, p. 256) has a supplied proof
+from the finite subcover criterion and Proposition A.3.10.
+For the distinction about Cauchy sequences, restrict the
+metric of Exercise A.3.8 to finite points. Its finite limits
+agree with ordinary limits. A point with no suitable ball
+would yield a sequence of counterexamples at reciprocal
+radii, so the open sets also agree. The natural numbers
+approach the missing upper endpoint in the compressed
+coordinate. They are Cauchy in this distance and have no
+real limit.
+
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The
