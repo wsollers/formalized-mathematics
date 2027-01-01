@@ -23,57 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev theorem_A_4_14 := @theorem_7_4_14
-abbrev CompactEuclideanSets := @theorem_A_4_14 -- 255:13-49
-
-theorem p255_l18 {K : Set ℝ} (c : IsClosed K) (b : definition_7_1_12 K) :
-    IsCompact K := by
-  obtain ⟨_, _, _, i, k⟩ := p284_l36 b
-  exact k.of_isClosed_subset c i
-abbrev ClosedBoundedRealSet := @p255_l18 -- 255:18-20
-
-theorem p255_l21 {K : Set (E 2)} (b : definition_7_1_12 K) :
-    (∃ a b : Fin 2 → ℝ, K ⊆ {x | ∀ i, x i ∈ Icc (a i) (b i)}) ∧
-    ∀ a b : Fin 2 → ℝ, IsCompact {x : E 2 | ∀ i, x i ∈ Icc (a i) (b i)} := by
-  obtain ⟨p, r, h⟩ := b
-  constructor
-  · refine ⟨fun i => p i - r, fun i => p i + r, fun x hx i => ?_⟩
-    have d := abs_le.mp ((p248_l25 p x i).trans (h x hx))
-    exact ⟨by linarith [d.2], by linarith [d.1]⟩
-  intro a b
-  let e : E 2 ≃ₜ (Fin 2 → ℝ) := PiLp.homeomorph 2 _
-  have c : IsCompact (univ.pi (fun i => Icc (a i) (b i))) :=
-    isCompact_univ_pi fun _ => isCompact_Icc
-  have t : {x : E 2 | ∀ i, x i ∈ Icc (a i) (b i)} =
-      e.symm '' (univ.pi (fun i => Icc (a i) (b i))) := by
-    ext x
-    constructor
-    · exact fun hx => ⟨e x, fun i _ => hx i, e.symm_apply_apply x⟩
-    · rintro ⟨y, hy, rfl⟩ i
-      exact hy i (mem_univ i)
-  rw [t]
-  exact c.image e.symm.continuous
-abbrev CompactEuclideanRectangles := @p255_l21 -- 255:21-49
-
-theorem p255_l29 {a b c d : ℝ} {u : ℕ → E 2}
-    (h : ∀ n, u n 0 ∈ Icc a b ∧ u n 1 ∈ Icc c d) :
-    ∃ x ∈ Icc a b, ∃ y ∈ Icc c d, ∃ φ ψ : ℕ → ℕ, StrictMono φ ∧ StrictMono ψ ∧
-      SeqLim (fun j => u (φ j) 0) x ∧ SeqLim (fun j => u (φ (ψ j)) 1) y ∧
-      SeqLim (u ∘ (φ ∘ ψ)) (WithLp.toLp 2 ![x,y]) := by
-  obtain ⟨x, hx, φ, m, t⟩ := isCompact_Icc.tendsto_subseq
-    (x := fun n => u n 0) (fun n => (h n).1)
-  obtain ⟨y, hy, ψ, l, s⟩ := isCompact_Icc.tendsto_subseq
-    (x := fun n => u (φ n) 1) (fun n => (h (φ n)).2)
-  refine ⟨x, hx, y, hy, φ, ψ, m, l, t, s, proposition_7_3_9.mpr ?_⟩
-  intro i
-  fin_cases i
-  · exact t.comp l.tendsto_atTop
-  · exact s
-abbrev RefineOncePerCoordinate := @p255_l29 -- 255:24-48
-
-abbrev exercise_A_4_5 := @exercise_7_4_5
-abbrev HeineBorelAllDimensions := @exercise_A_4_5 -- 255:50-52
-
 abbrev proposition_A_4_15 := @exercise_7_4_10
 abbrev NestedNonemptyCompacts := @proposition_A_4_15 -- 255:53-256:8
 

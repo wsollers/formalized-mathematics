@@ -825,4 +825,119 @@ theorem proposition_A_4_13 {K E : Set X} (compact : IsCompact K)
   exact ⟨p, NoLimitOutsideClosedSet closed selected converges, indices, increasing, converges⟩
 abbrev ClosedSubsetOfCompact := @proposition_A_4_13 -- 255:6-12
 
+/-- First, the real case on p. 255. The selected limit
+belongs to K because K is closed. -/
+theorem p255_l18 {K : Set ℝ} (closed : IsClosed K)
+    (bounded : BoundedAboutSomePoint K) : IsCompact K := by
+  apply CompactnessBySubsequences.mpr
+  intro u member
+  obtain ⟨center, radius, bound⟩ := bounded
+  have rangeBound : BoundedAboutSomePoint (Set.range u) := by
+    refine ⟨center, radius, ?_⟩
+    rintro _ ⟨n, rfl⟩
+    exact bound _ (member n)
+  obtain ⟨p, indices, increasing, converges⟩ := BoundedRealSubsequence rangeBound
+  have selected (j : ℕ) : (u ∘ indices) j ∈ K := member (indices j)
+  exact ⟨p, NoLimitOutsideClosedSet closed selected converges, indices, increasing, converges⟩
+abbrev ClosedBoundedRealSet := @p255_l18 -- 255:18-20
+
+/-- Refine the subsequence for the first coordinate to get
+convergence of the second. Example A.4.12 keeps each limit
+in its closed interval. -/
+theorem p255_l29 {a b c d : ℝ} {u : ℕ → RealCoordinates 2}
+    (member : ∀ n, u n 0 ∈ Set.Icc a b ∧ u n 1 ∈ Set.Icc c d) :
+    ∃ x ∈ Set.Icc a b, ∃ y ∈ Set.Icc c d, ∃ φ ψ : ℕ → ℕ, StrictMono φ ∧ StrictMono ψ ∧
+      SequenceLimit (fun j => u (φ j) 0) x ∧ SequenceLimit (fun j => u (φ (ψ j)) 1) y ∧
+      SequenceLimit (u ∘ (φ ∘ ψ)) (WithLp.toLp 2 ![x,y]) := by
+  obtain ⟨x, first, φ, increasing, converges⟩ :=
+    CompactnessBySubsequences.mp (SegmentSequentialAndCoverCompactness a b).2
+      (fun n => u n 0) (fun n => (member n).1)
+  obtain ⟨y, second, ψ, refining, limit⟩ :=
+    CompactnessBySubsequences.mp (SegmentSequentialAndCoverCompactness c d).2
+      (fun j => u (φ j) 1) (fun j => (member (φ j)).2)
+  refine ⟨x, first, y, second, φ, ψ, increasing, refining, converges, limit,
+    LimitTupleCoordinates.mpr ?_⟩
+  intro i
+  fin_cases i
+  · exact (SubsequencesAndFiniteShifts _ _).1 converges _ ⟨ψ, refining, rfl⟩
+  · exact limit
+abbrev RefineOncePerCoordinate := @p255_l29 -- 255:24-48
+
+/-- The distance bound controls each coordinate separately. -/
+private theorem encloseInBox {n : ℕ} {K : Set (RealCoordinates n)}
+    (bounded : BoundedAboutSomePoint K) :
+    ∃ a b : Fin n → ℝ, K ⊆ {x | ∀ i, x i ∈ Set.Icc (a i) (b i)} := by
+  obtain ⟨center, radius, bound⟩ := bounded
+  refine ⟨fun i => center i - radius, fun i => center i + radius, ?_⟩
+  intro x inside i
+  have close := abs_le.mp ((CoordinateDistanceBound center x i).trans (bound x inside))
+  exact ⟨by linarith [close.2], by linarith [close.1]⟩
+
+/-- The planar rectangle from p. 255 is compact by the two
+successive extractions above. -/
+theorem p255_l21 {K : Set (RealCoordinates 2)} (bounded : BoundedAboutSomePoint K) :
+    (∃ a b : Fin 2 → ℝ, K ⊆ {x | ∀ i, x i ∈ Set.Icc (a i) (b i)}) ∧
+    ∀ a b : Fin 2 → ℝ, IsCompact {x : RealCoordinates 2 | ∀ i, x i ∈ Set.Icc (a i) (b i)} := by
+  refine ⟨encloseInBox bounded, ?_⟩
+  intro a b
+  apply CompactnessBySubsequences.mpr
+  intro u member
+  obtain ⟨x, first, y, second, φ, ψ, increasing, refining, _, _, converges⟩ :=
+    RefineOncePerCoordinate (u := u) (fun n => ⟨member n 0, member n 1⟩)
+  refine ⟨WithLp.toLp 2 ![x,y], ?_, φ ∘ ψ, increasing.comp refining, converges⟩
+  intro i
+  fin_cases i
+  · exact first
+  · exact second
+abbrev CompactEuclideanRectangles := @p255_l21 -- 255:21-49
+
+/-- Repeat the planar step over a finite set of coordinates.
+Every refinement preserves the limits already obtained.
+For the empty set of coordinates the identity map suffices. -/
+private theorem compactCoordinateBox {n : ℕ} (a b : Fin n → ℝ) :
+    IsCompact {x : RealCoordinates n | ∀ i, x i ∈ Set.Icc (a i) (b i)} := by
+  apply CompactnessBySubsequences.mpr
+  intro u member
+  have refineCoordinates (s : Finset (Fin n)) :
+      ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∀ i ∈ s,
+        ∃ x ∈ Set.Icc (a i) (b i), SequenceLimit (fun j => u (φ j) i) x := by
+    induction s using Finset.induction_on with
+    | empty => exact ⟨id, strictMono_id, by simp⟩
+    | @insert k s _ previous =>
+      obtain ⟨φ, increasing, limits⟩ := previous
+      obtain ⟨y, inside, ψ, refining, limit⟩ :=
+        CompactnessBySubsequences.mp (SegmentSequentialAndCoverCompactness (a k) (b k)).2
+          (fun j => u (φ j) k) (fun j => member (φ j) k)
+      refine ⟨φ ∘ ψ, increasing.comp refining, ?_⟩
+      intro i chosen
+      rcases Finset.mem_insert.mp chosen with rfl | old
+      · exact ⟨y, inside, limit⟩
+      obtain ⟨x, inInterval, converges⟩ := limits i old
+      exact ⟨x, inInterval, (SubsequencesAndFiniteShifts _ _).1 converges _ ⟨ψ, refining, rfl⟩⟩
+  obtain ⟨indices, increasing, limits⟩ := refineCoordinates Finset.univ
+  choose x inside converges using fun i => limits i (Finset.mem_univ i)
+  exact ⟨WithLp.toLp 2 x, inside, indices, increasing, LimitTupleCoordinates.mpr converges⟩
+
+/-- Theorem A.4.14, including the equivalence stated just
+after the theorem. Enclose K in a compact box and use
+Proposition A.4.13. The general case repeats the plane proof. -/
+theorem theorem_A_4_14 {n : ℕ} (K : Set (RealCoordinates n)) :
+    IsCompact K ↔ IsClosed K ∧ BoundedAboutSomePoint K := by
+  refine ⟨CompactBoundInNonemptySpace, ?_⟩
+  rintro ⟨closed, bounded⟩
+  by_cases plane : n = 2
+  · subst n
+    obtain ⟨⟨a, b, contains⟩, rectangles⟩ := CompactEuclideanRectangles bounded
+    exact ClosedSubsetOfCompact (rectangles a b) closed contains
+  obtain ⟨a, b, contains⟩ := encloseInBox bounded
+  exact ClosedSubsetOfCompact (compactCoordinateBox a b) closed contains
+abbrev CompactEuclideanSets := @theorem_A_4_14 -- 255:13-49
+
+/-- Exercise A.4.5 is the reverse implication, using the
+finite coordinate induction in the proof of Theorem A.4.14. -/
+abbrev exercise_A_4_5 {n : ℕ} {K : Set (RealCoordinates n)}
+    (closed : IsClosed K) (bounded : BoundedAboutSomePoint K) : IsCompact K :=
+  (CompactEuclideanSets K).mpr ⟨closed, bounded⟩
+abbrev HeineBorelAllDimensions := @exercise_A_4_5 -- 255:50-52
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
