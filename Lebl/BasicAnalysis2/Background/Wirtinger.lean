@@ -2,7 +2,9 @@ import Lebl.BasicAnalysis2.Background.Polar
 import Mathlib.Analysis.Calculus.LineDeriv.Basic
 import Mathlib.Analysis.Complex.Conformal
 
-/-! Supporting results proved inside this book, so that it does not rely on another book. -/
+/-! Supporting results for this book, which imports nothing from the source. The proofs were
+carried over from Lebl.GuideToCultivatingComplexAnalysis, modules Chapter02.Differentiation,
+Chapter02.Wirtinger. -/
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Background.PlaneCalculus

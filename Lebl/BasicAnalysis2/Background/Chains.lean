@@ -14,7 +14,9 @@ import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 import Mathlib.Topology.TietzeExtension
 
-/-! Supporting results proved inside this book, so that it does not rely on another book. -/
+/-! Supporting results for this book, which imports nothing from the source. The proofs were
+carried over from Lebl.GuideToCultivatingComplexAnalysis, modules Chapter03.Paths,
+Chapter03.Changes, Chapter03.Chains, Chapter03.Triangles, Chapter03.Cauchy. -/
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Background.PlanePaths

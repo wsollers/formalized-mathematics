@@ -2,7 +2,9 @@ import Lebl.BasicAnalysis2.Background.Following
 import Mathlib.Analysis.SpecialFunctions.Pow.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
-/-! Supporting results proved inside this book, so that it does not rely on another book. -/
+/-! Supporting results for this book, which imports nothing from the source. The proofs were
+carried over from Lebl.GuideToCultivatingComplexAnalysis, modules Chapter04.Green,
+Chapter04.Boundary, Chapter04.Crossings. -/
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Background.PlaneCycles

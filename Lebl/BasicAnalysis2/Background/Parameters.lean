@@ -4,7 +4,9 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 import Mathlib.Topology.DerivedSet
 
-/-! Supporting results proved inside this book, so that it does not rely on another book. -/
+/-! Supporting results for this book, which imports nothing from the source. The proofs were
+carried over from Lebl.GuideToCultivatingComplexAnalysis, modules Chapter03.Parameters,
+Chapter03.Reparametrization, Chapter03.Reversal, Chapter03.Smoothing. -/
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Background.PlanePaths

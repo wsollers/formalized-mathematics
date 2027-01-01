@@ -1,7 +1,8 @@
 import Lebl.BasicAnalysis2.Background.Green
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
-/-! Supporting results proved inside this book, so that it does not rely on another book. -/
+/-! Supporting results for this book, which imports nothing from the source. The proofs were
+carried over from Lebl.GuideToCultivatingComplexAnalysis, module Chapter04.DiscSeparation. -/
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Background.PlaneCycles

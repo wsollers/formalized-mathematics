@@ -4,7 +4,9 @@ import Mathlib.Analysis.Complex.TaylorSeries
 import Mathlib.Tactic
 import Mathlib.Topology.MetricSpace.Sequences
 
-/-! Supporting results proved inside this book, so that it does not rely on another book. -/
+/-! Supporting results for this book, which imports nothing from the source. The proofs were
+carried over from Lebl.GuideToCultivatingComplexAnalysis, modules Chapter01.Polar,
+Chapter01.Matrices. -/
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Background.PlaneMaps

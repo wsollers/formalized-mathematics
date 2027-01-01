@@ -6,7 +6,9 @@ import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.Separation.Lemmas
 
-/-! Supporting results proved inside this book, so that it does not rely on another book. -/
+/-! Supporting results for this book, which imports nothing from the source. The proofs were
+carried over from Lebl.GuideToCultivatingComplexAnalysis, modules Chapter04.Logarithms,
+Chapter04.Following, Chapter04.Index, Chapter04.Dixon. -/
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Background.PlaneCycles
