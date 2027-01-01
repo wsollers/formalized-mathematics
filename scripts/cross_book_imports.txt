@@ -1,4 +1,3 @@
-Abbott.UnderstandingAnalysis.Chapter07.Composition Bruckner.ElementaryRealAnalysis.Chapter08.Volterra
 Abbott.UnderstandingAnalysis.Chapter07.Darboux Bruckner.ElementaryRealAnalysis.Chapter08.ContinuousIntegral
 Abbott.UnderstandingAnalysis.Chapter07.Darboux Bruckner.ElementaryRealAnalysis.Chapter08.IntegralChallengesDarboux
 Abbott.UnderstandingAnalysis.Chapter07.Darboux Bruckner.ElementaryRealAnalysis.Chapter08.RiemannClasses

@@ -206,6 +206,7 @@ import Abbott.UnderstandingAnalysis.Chapter07.Composition
 import Abbott.UnderstandingAnalysis.Chapter07.Jumps
 import Abbott.UnderstandingAnalysis.Chapter07.Enumeration
 import Abbott.UnderstandingAnalysis.Chapter07.Oscillation
+import Abbott.UnderstandingAnalysis.Chapter07.GapWaves
 import Abbott.UnderstandingAnalysis.Chapter07.Volterra
 import Abbott.UnderstandingAnalysis.Chapter07.Variation
 import Abbott.UnderstandingAnalysis.Chapter07.HalfWave

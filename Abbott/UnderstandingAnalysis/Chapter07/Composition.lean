@@ -1,10 +1,10 @@
 import Abbott.UnderstandingAnalysis.Chapter07.NullSets
 import Abbott.UnderstandingAnalysis.Chapter07.Properties
-import Bruckner.ElementaryRealAnalysis.Chapter08.Volterra
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
+open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
 open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
 open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
