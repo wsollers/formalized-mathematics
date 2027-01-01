@@ -1013,6 +1013,9 @@ to pass the product identity to all continuous periodic inputs.
 For the first identity in Exercise 5.5.5 the proof subtracts
 Plancherel's formulas as suggested. It establishes summability
 before placing the real part outside the series as printed.
+The second identity follows by applying the real series identity
+to i times the first function. The printed integral formula uses
+the same continuous periodic inner product.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

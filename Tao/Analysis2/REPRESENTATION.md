@@ -2612,8 +2612,14 @@ is at most the sum of their squared moduli. Plancherel thus gives a
 convergent complex series, so its real part equals the sum of the real
 parts. This places the real part outside the series as printed.
 
-A second application to i times the first input yields the complex
-identity. Arbitrary periods use the substitution x ↦ Lx.
+For the second identity, replace f by i f in the real series formula.
+Lemma 5.2.5(c) multiplies both the inner product and every Fourier
+coefficient of f by i. Since Re(i z) = −Im(z), negating this series
+identity gives the sum of the imaginary parts. Combine it with the
+real series identity to get convergence to the inner product in ℂ.
+Writing this inner product as an integral gives the display on PDF 124.
+
+Arbitrary periods use the substitution x ↦ Lx.
 
 The square wave extension on PDF 115 is supplied here. Define
 `waveInner` by integrating the square wave times the conjugate

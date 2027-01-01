@@ -1,9 +1,8 @@
 import Tao.Analysis2.Chapter05.RealParsevalIdentity
-import Tao.Analysis2.Chapter05.PlancherelTheorem
+import Tao.Analysis2.Chapter05.DifferentiableFourierSeries
 
-/-! Exercise 5.5.5, PDF 124. Subtract the Plancherel formulas for
-the sum and difference. Apply the resulting real identity again
-with the first input multiplied by i to recover the imaginary part. -/
+/-! Exercise 5.5.5, PDF 124. Apply the real identity again with
+the first input multiplied by i to recover the imaginary part. -/
 
 namespace Tao.Analysis2.Chapter05
 
@@ -12,32 +11,26 @@ noncomputable section
 open Complex
 open scoped ComplexConjugate
 
-variable {f g : ℝ → ℂ}
-
-private theorem extendedRealPairings (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
-    HasSum (fun n => (FourierTransform f n * conj (FourierTransform g n)).re)
-      (PeriodicInner f g).re := by
-  have series := realPairingsSum ⟨f, hf⟩ ⟨g, hg⟩
-  simp only [← fourierTransformExtension, ← periodicInnerExtension] at series
-  exact series
-
-theorem exercise_5_5_5 (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
-    HasSum (fun n => FourierTransform f n * conj (FourierTransform g n)) (PeriodicInner f g) := by
+/-- The second application gives the negatives of the imaginary
+parts, since the pairing is linear in the first argument. -/
+theorem exercise_5_5_5 (f g : ContinuousPeriodicFunction) :
+    HasSum (fun n => ContinuousFourierTransform f n * conj (ContinuousFourierTransform g n))
+      (ContinuousPeriodicInner f g) := by
   rw [Complex.hasSum_iff]
-  refine ⟨extendedRealPairings hf hg,?_⟩
-  have hi := (extendedRealPairings (scalePeriodic I hf) hg).neg
-  have he (n : ℤ) : FourierTransform (fun x => I * f x) n = I * FourierTransform f n :=
-    innerScaleLeft hf (p113_l29 n) I
-  simpa only [innerScaleLeft hf hg I,he,mul_assoc,I_mul_re,neg_neg] using hi
+  refine ⟨realPairingsSum f g, ?_⟩
+  have rotated := (realPairingsSum (scaledInput I f) g).neg
+  have linear : ContinuousPeriodicInner (scaledInput I f) g = I * ContinuousPeriodicInner f g :=
+    (lemma_5_2_5_c f.property g.property g.property I).2
+  simpa only [linear, scaledCoefficient, mul_assoc, I_mul_re, neg_neg] using rotated
 
-abbrev ParsevalIdentity := @exercise_5_5_5
+abbrev ParsevalIdentity := exercise_5_5_5
 
-theorem p124_l17 (hf : ContinuousPeriodic f) (hg : ContinuousPeriodic g) :
-    (∫ x in (0:ℝ)..1, f x * conj (g x)) =
-      ∑' n, FourierTransform f n * conj (FourierTransform g n) := by
-  rw [← periodicInnerBridge hf.2 hg.2,(exercise_5_5_5 hf hg).tsum_eq]
+theorem p124_l17 (f g : ContinuousPeriodicFunction) :
+    (∫ x in (0:ℝ)..1, f.val x * conj (g.val x)) =
+      ∑' n, ContinuousFourierTransform f n * conj (ContinuousFourierTransform g n) := by
+  rw [← continuousPeriodicInnerValue f g, (exercise_5_5_5 f g).tsum_eq]
 
-abbrev ParsevalIntegralFormula := @p124_l17
+abbrev ParsevalIntegralFormula := p124_l17
 
 end
 
