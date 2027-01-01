@@ -43,6 +43,36 @@ theorem p359_l53_counterexample :
     problem_5_4_13⟩
 abbrev CountableDiscreteSumRefutesCompactSummandsTest := p359_l53_counterexample
 
+theorem p359_l53 {I : Type*} {Y : I → Type*} [∀ i, TopologicalSpace (Y i)]
+    [∀ i, CompactSpace (Y i)] (base : ∀ i, Y i) :
+    CountablyCompactSpace {f : ∀ i, Y i // {i | f i ≠ base i}.Countable} := by
+  classical
+  refine ⟨isCountablyCompact_iff_seq_clusterPt.mpr ?_⟩
+  intro p _
+  let A : Set I := ⋃ n, {i | (p n).val i ≠ base i}
+  have small : A.Countable := countable_iUnion fun n => (p n).property
+  let part : Set (∀ i, Y i) := Set.pi univ fun i => if i ∈ A then univ else {base i}
+  have compact : IsCompact part := isCompact_univ_pi fun i => by
+    split_ifs
+    · exact isCompact_univ
+    · exact isCompact_singleton
+  have inside : part ⊆ range (Subtype.val : {f : ∀ i, Y i // {i | f i ≠ base i}.Countable} → _) := by
+    intro f hf
+    refine ⟨⟨f,small.mono fun i hi => ?_⟩,rfl⟩
+    by_contra out
+    exact hi (by simpa [out] using hf i (mem_univ i))
+  have traced := IsEmbedding.subtypeVal.isCompact_preimage_iff inside |>.mpr compact
+  obtain ⟨f,_,cluster⟩ := traced.exists_mapClusterPt (f := atTop) (u := p) (by
+    refine tendsto_principal.mpr (Eventually.of_forall fun n i _ => ?_)
+    by_cases h : i ∈ A
+    · simp [h]
+    · have same : (p n).val i = base i := by
+        by_contra ne
+        exact h (mem_iUnion.mpr ⟨n,ne⟩)
+      simp [h,same])
+  exact ⟨f,mem_univ f,cluster⟩
+abbrev CountablySupportedCompactProductsCountablyCompact := @p359_l53
+
 theorem p359_l78 : LindelofSpace ℚ ∧ ¬ CountablyCompactSpace ℚ := by
   refine ⟨inferInstance,fun small => ?_⟩
   haveI : CompactSpace ℚ := theorem_5_4_1

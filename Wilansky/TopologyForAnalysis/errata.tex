@@ -217,10 +217,10 @@ two points, this is not a co-$\alpha$ topology, because the singletons are not
 closed.
 \field{Fix:} Allow the indiscrete topology as well.
 \field{Affects:} The direction from permutations to the topology.
-\field{Lean:} \lean{problem_4_2_206_e_counterexample}
+\field{Lean:} \lean{problem_4_2_206_e_corrected} and
+\lean{problem_4_2_206_e_counterexample}
 (\texttt{Chapter04/CardinalComplements.lean}).
-\field{Status:} The corrected statement is not proved yet, so the record stays
-open.
+\field{Status:} Proved.
 
 \erratum{Wilansky-020}{Sec.~4.3, every semimetric space is normal, p.~62 (PDF
 82)}
@@ -340,10 +340,10 @@ are homeomorphic.
 to the Cantor set.
 \field{Fix:} Assume that both sets are nonempty.
 \field{Affects:} This problem, when one set is empty.
-\field{Lean:} \lean{problem_6_4_202_counterexample}
+\field{Lean:} \lean{problem_6_4_202_corrected} and
+\lean{problem_6_4_202_counterexample}
 (\texttt{Chapter06/Powers.lean}).
-\field{Status:} The corrected statement is not proved yet, so the record stays
-open.
+\field{Status:} Proved.
 
 \erratum{Wilansky-030}{Sec.~6.5, Problem 212(b), p.~109 (PDF 129)}
 \field{Printed:} Every closed map is pseudo-open.
@@ -487,12 +487,13 @@ homeomorphism, as claimed.
 \field{Problem:} The image passes through the origin at $x=0$ and also
 approaches it as $x\to\infty$ and as $x\to-\infty$. Removing the origin leaves
 two separate parts, while a simple closed curve without one point is connected.
-\field{Fix:} Say that the image is a figure 8.
+\field{Fix:} Say that the image is a figure 8 (two tangent circles, up to
+homeomorphism).
 \field{Affects:} The words ``simple closed curve''.
-\field{Lean:} \lean{problem_8_2_101_curve}
+\field{Lean:} \lean{problem_8_2_101_simple_corrected}
+(\texttt{Chapter08/FigureEight.lean}) and \lean{problem_8_2_101_curve}
 (\texttt{Chapter08/LineModels.lean}).
-\field{Status:} The corrected statement is not proved yet, so the record stays
-open.
+\field{Status:} Proved.
 
 \erratum{Wilansky-043}{Sec.~8.5, Problem 103, p.~158 (PDF 178); Sec.~10.2,
 remark on finite families, p.~192 (PDF 212); Sec.~14.7, Example 3, p.~324 (PDF
@@ -553,10 +554,10 @@ space that is not $T_1$ has no copy inside one, so it passes the test without a
 condition. The Lean example has four points and lacks the extension property.
 \field{Fix:} Assume that $A$ is $T_4$.
 \field{Affects:} The direction from absolute retracts to extension.
-\field{Lean:} \lean{problem_8_5_201_counterexample}
+\field{Lean:} \lean{problem_8_5_201_corrected}
+(\texttt{Chapter08/GluedExtension.lean}) and \lean{problem_8_5_201_counterexample}
 (\texttt{Chapter08/SeparationTests.lean}).
-\field{Status:} The corrected statement is not proved yet, so the record stays
-open. The missing step is that the space built in the hint is normal.
+\field{Status:} Proved.
 
 \erratum{Wilansky-047}{Sec.~8.6, consequence of the preceding theorem, p.~161
 (PDF 181); Sec.~8.6, Problem 121, p.~165 (PDF 185)}
@@ -1203,6 +1204,20 @@ the second.
 (\texttt{Appendix/CountableTests.lean}).
 \field{Status:} Proved.
 
+\erratum{Wilansky-098}{Appendix, Table 16, p.~345 (PDF 365); Appendix, Note 11,
+p.~366 (PDF 386)}
+\field{Printed:} A Hausdorff $k'$ space need not be a $k$ space, where a $k'$
+space is one on which a function $f$ is continuous whenever its restrictions to
+all closed compact subsets are continuous.
+\field{Problem:} If $f$ may take values in any space, every $k'$ space is a $k$
+space.
+\field{Fix:} In Note 11, say that $f$ is real-valued. Then the space of all real
+functions of a real variable is a Hausdorff $k'$ space that is not a $k$ space.
+\field{Affects:} This table entry and Note 11.
+\field{Lean:} \lean{p365_l17_corrected} (\texttt{Appendix/RealTests.lean}) and
+\lean{p365_l17_counterexample} (\texttt{Appendix/CompactTests.lean}).
+\field{Status:} Proved.
+
 \erratum{Wilansky-099}{Appendix, Table 16, p.~345 (PDF 365)}
 \field{Printed:} A nondiscrete pseudofinite space is not a $k$ space.
 \field{Problem:} A finite space that is not discrete, such as an indiscrete
@@ -1259,10 +1274,10 @@ normal.
 $T_1$. Its associated $k$ topology is the same, and it is not normal.
 \field{Fix:} Assume that the space is Hausdorff.
 \field{Affects:} This table entry only.
-\field{Lean:} \lean{p370_l89_counterexample}
+\field{Lean:} \lean{p370_l89_corrected} and
+\lean{p370_l89_counterexample}
 (\texttt{Appendix/NormalityTests.lean}).
-\field{Status:} The corrected statement is not proved yet, so the record stays
-open.
+\field{Status:} Proved.
 
 \erratum{Wilansky-104}{Appendix, Table 23, p.~351 (PDF 371)}
 \field{Printed:} If a perfect map goes onto a paracompact space, its domain is
@@ -1325,6 +1340,47 @@ open sets.
 \field{Affects:} This table entry only.
 \field{Lean:} \lean{p379_l102_counterexample}, \lean{p379_l102_corrected}
 (\texttt{Appendix/Separability.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-110}{Appendix, Table 42, locally peripherally compact spaces,
+p.~365 (PDF 385)}
+\field{Printed:} A totally disconnected, locally peripherally compact space is
+zero-dimensional.
+\field{Problem:} Take a convergent sequence with its limit point doubled, as in
+Note 28. Its components are single points and it has a base of open sets with
+compact boundary, but it has no base of open and closed sets.
+\field{Fix:} Assume that any two points can be separated by an open and closed
+set. This is the condition in the cited theorem of Flachsmeyer, and it implies
+Hausdorff. Whether Hausdorff alone is enough is not settled here.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p385_l49_counterexample}, \lean{p385_l49_corrected}
+(\texttt{Appendix/SeparationTests.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-111}{Appendix, Table 42, functions with finite range,
+p.~365 (PDF 385)}
+\field{Printed:} A compact Hausdorff space $X$ is zero-dimensional if $C(X)$ has
+a dense set of functions with FD (finite dimensional) range.
+\field{Problem:} Every real-valued function has finite dimensional range, and
+$[0,1]$ is not zero-dimensional.
+\field{Fix:} Replace ``FD range'' by ``finite range''. The cited theorem of
+Flachsmeyer speaks of functions that take only finitely many values.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p385_l61_counterexample}, \lean{p385_l61_corrected}
+(\texttt{Appendix/ClopenExtensions.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-112}{Appendix, Note 4, p.~366 (PDF 386)}
+\field{Printed:} If $X$ is realcompact, $C(X)$ is bornological and need not be
+barreled, hence need not be complete.
+\field{Problem:} For realcompact $X$, $C(X)$ with the compact open topology is
+always barreled.
+\field{Fix:} Say that $C(X)$ is bornological and barreled. It is still true that
+$C(X)$ need not be complete, but this needs its own example.
+\field{Affects:} This note only. The entry in Table 4 that refers to it is
+correct (\lean{p356_l75}).
+\field{Lean:} \lean{p386_l15_a_counterexample}, \lean{p386_l15_a_corrected}
+(\texttt{Appendix/BornologicalTests.lean}).
 \field{Status:} Proved.
 
 \erratum{Wilansky-113}{Appendix, Note 14, p.~366 (PDF 386)}

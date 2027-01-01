@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Group.Subgroup.Lattice
 import Wilansky.TopologyForAnalysis.Chapter04.FunctionalSeparation
+import Wilansky.TopologyForAnalysis.Chapter08.GluedExtension
 import Wilansky.TopologyForAnalysis.Chapter12.GroupUniformities
 import Wilansky.TopologyForAnalysis.Appendix.CompactTests
 import Wilansky.TopologyForAnalysis.Appendix.NeighborhoodCriteria
@@ -133,5 +134,85 @@ theorem p370_l89_counterexample :
   let e : ℕ ≃ₜ CompactCoherentification ℕ := CompactCoherentification.homeo
   exact p370_l59.2 (p370_l94 e.isEmbedding.isInducing e.surjective)
 abbrev CofiniteCompactRefinementNotNormal := p370_l89_counterexample
+
+open Set in
+theorem p370_l89_corrected {X : Type*} [TopologicalSpace X] (hemi : Hemicompact X)
+    -- T2Space X: added because of Errata Wilansky-103.
+    [T2Space X] : NormalSpace (CompactCoherentification X) := by
+  classical
+  obtain ⟨family,countable,valid,dominates⟩ := hemi
+  obtain ⟨member,start,_⟩ := dominates ∅ ⟨isClosed_empty,isCompact_empty⟩
+  obtain ⟨enumerate,rfl⟩ := countable.exists_eq_range ⟨member,start⟩
+  let K : ℕ → Set X := accumulate enumerate
+  have grow : Monotone K := monotone_accumulate
+  have compact (n : ℕ) : IsCompact (K n) :=
+    isCompact_accumulate (fun k => (valid ⟨k,rfl⟩).2) n
+  have catches {S : Set X} (hS : IsCompact S) : ∃ n, S ⊆ K n := by
+    obtain ⟨_,⟨n,rfl⟩,inside⟩ := dominates S ⟨hS.isClosed,hS⟩
+    exact ⟨n,inside.trans subset_accumulate⟩
+  constructor
+  intro A B left right apart
+  have trace {S : Set (CompactCoherentification X)} (hS : IsClosed S) (n : ℕ) :
+      IsClosed ((Subtype.val : K n → X) ⁻¹' (CompactCoherentification.mk X ⁻¹' S)) :=
+    CompactCoherentification.isClosed_iff.mp hS (K n) (compact n)
+  let A' : Set X := CompactCoherentification.mk X ⁻¹' A
+  let B' : Set X := CompactCoherentification.mk X ⁻¹' B
+  let Good (n : ℕ) (g : X → ℝ) :=
+    ContinuousOn g (K n) ∧ (∀ x ∈ K n ∩ A', g x = 0) ∧ ∀ x ∈ K n ∩ B', g x = 1
+  have extend (n : ℕ) (D : Set X) (hD : IsClosed D) (sub : D ⊆ K n) (g : X → ℝ)
+      (regular : ContinuousOn g D) (zero : ∀ x ∈ D ∩ A', g x = 0) (one : ∀ x ∈ D ∩ B', g x = 1) :
+      ∃ h, Good n h ∧ ∀ x ∈ D, h x = g x := by
+    haveI : CompactSpace (K n) := isCompact_iff_compactSpace.mp (compact n)
+    obtain ⟨F,agree,low,high⟩ := extendBetween (D := (Subtype.val : K n → X) ⁻¹' D)
+      (hD.preimage continuous_subtype_val) (trace left n) (trace right n)
+      ((apart.preimage (CompactCoherentification.mk X)).preimage _) (fun x => g x)
+      (regular.comp continuous_subtype_val.continuousOn fun _ h => h)
+      (fun x hx => zero x ⟨hx.2,hx.1⟩) (fun x hx => one x ⟨hx.2,hx.1⟩)
+    let h : X → ℝ := fun x => if hx : x ∈ K n then F ⟨x,hx⟩ else 0
+    have value (x : X) (hx : x ∈ K n) : h x = F ⟨x,hx⟩ := dif_pos hx
+    refine ⟨h,⟨?_,fun x hx => (value x hx.1).trans (low _ hx.2),
+      fun x hx => (value x hx.1).trans (high _ hx.2)⟩,
+      fun x hx => (value x (sub hx)).trans (agree _ hx)⟩
+    rw [continuousOn_iff_continuous_restrict,
+      show (K n).restrict h = F from funext fun x => value x x.property]
+    exact F.continuous
+  obtain ⟨g0,good0,_⟩ := extend 0 ∅ isClosed_empty (empty_subset _) 0 (continuousOn_empty _)
+    (fun _ h => h.1.elim) (fun _ h => h.1.elim)
+  have next (n : ℕ) (g : {g // Good n g}) : ∃ h : {g // Good (n+1) g}, ∀ x ∈ K n, h.1 x = g.1 x := by
+    obtain ⟨h,good,agree⟩ := extend (n+1) (K n) (compact n).isClosed (grow n.le_succ) g.1
+      g.2.1 g.2.2.1 g.2.2.2
+    exact ⟨⟨h,good⟩,agree⟩
+  choose advance keeps using next
+  let g (n : ℕ) : {g // Good n g} := Nat.rec ⟨g0,good0⟩ advance n
+  have stable {m n : ℕ} (le : m ≤ n) : ∀ x ∈ K m, (g n).1 x = (g m).1 x := by
+    induction n, le using Nat.le_induction with
+    | base => exact fun _ _ => rfl
+    | succ n le ih => exact fun x hx => (keeps n (g n) x (grow le hx)).trans (ih x hx)
+  have located (x : X) : ∃ n, x ∈ K n :=
+    (catches (isCompact_singleton (x := x))).imp fun n h => h rfl
+  choose index located using located
+  let limit : X → ℝ := fun x => (g (index x)).1 x
+  have value (n : ℕ) (x : X) (hx : x ∈ K n) : limit x = (g n).1 x := by
+    rcases le_total (index x) n with le | le
+    · exact (stable le x (located x)).symm
+    · exact stable le x hx
+  let H : CompactCoherentification X → ℝ := limit ∘ (CompactCoherentification.mk X).symm
+  have continuous : Continuous H := by
+    rw [CompactCoherentification.continuous_dom_iff]
+    intro S hS
+    obtain ⟨n,inside⟩ := catches hS
+    exact ((g n).2.1.congr (value n)).mono inside
+  refine ⟨H ⁻¹' Iio (1/2),H ⁻¹' Ioi (1/2),isOpen_Iio.preimage continuous,
+    isOpen_Ioi.preimage continuous,?_,?_,?_⟩
+  · intro x hx
+    have : H x = 0 := (g (index ((CompactCoherentification.mk X).symm x))).2.2.1 _ ⟨located _,hx⟩
+    change H x < 1/2
+    rw [this]; norm_num
+  · intro x hx
+    have : H x = 1 := (g (index ((CompactCoherentification.mk X).symm x))).2.2.2 _ ⟨located _,hx⟩
+    change 1/2 < H x
+    rw [this]; norm_num
+  · exact disjoint_left.mpr fun x (h : H x < 1/2) (k : 1/2 < H x) => lt_asymm h k
+abbrev HausdorffHemicompactAssociatedKTopologyNormal := @p370_l89_corrected
 
 end Wilansky.TopologyForAnalysis.Appendix

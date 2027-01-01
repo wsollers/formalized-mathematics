@@ -201,6 +201,7 @@ theorem p385_l61_counterexample :
     exact (p088_l62 (X := unitInterval)).mpr inferInstance p360_l25
 abbrev FiniteDimensionalRealRangeDoesNotForceClopenBasis := p385_l61_counterexample
 
+-- Finite range instead of finite dimensional range, because of Errata Wilansky-111.
 theorem p385_l61_corrected [CompactSpace X] [T2Space X]
     (dense : Dense {g : C(X,ℝ) | (range g).Finite}) : ZeroDimensional X := by
   apply clopenLocalTest.mpr

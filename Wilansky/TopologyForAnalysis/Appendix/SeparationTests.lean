@@ -261,4 +261,28 @@ theorem p385_l49_counterexample : ∃ (Y : Type) (_ : TopologicalSpace Y),
       (fun _ h => closure_mono interior_subset h.1)⟩
 abbrev DoubledLimitHasCompactFrontiersButNoClopenBasis := p385_l49_counterexample
 
+-- `[TotallySeparatedSpace X]` added because of Errata Wilansky-110.
+theorem p385_l49_corrected [TotallySeparatedSpace X] (basis : CompactFrontierBasis X) :
+    ZeroDimensional X := by
+  refine clopenLocalTest.mpr fun x U member source => ?_
+  have near := source.mem_nhds member
+  obtain ⟨V,opened,hit,inside,compact⟩ := basis x U near
+  have outside (y : X) (hy : y ∈ frontier V) : ∃ C : Set X, IsClopen C ∧ x ∈ C ∧ y ∉ C := by
+    have different : x ≠ y := by
+      rintro rfl
+      exact hy.2 (opened.interior_eq.symm ▸ hit)
+    exact exists_isClopen_of_totally_separated different
+  choose! C clopen has misses using outside
+  obtain ⟨T,sub,cover⟩ := compact.elim_nhds_subcover (fun y => (C y)ᶜ)
+    (fun y hy => (clopen y hy).compl.isOpen.mem_nhds (misses y hy))
+  have both : IsClopen (⋂ y ∈ T, C y) := isClopen_biInter_finset fun y hy => clopen y (sub y hy)
+  have equal : V ∩ ⋂ y ∈ T, C y = closure V ∩ ⋂ y ∈ T, C y := by
+    refine Subset.antisymm (inter_subset_inter_left _ subset_closure) fun y hy => ⟨?_,hy.2⟩
+    by_contra missing
+    obtain ⟨t,ht,away⟩ := mem_iUnion₂.mp (cover ⟨hy.1,fun h => missing (interior_subset h)⟩)
+    exact away (mem_iInter₂.mp hy.2 t ht)
+  exact ⟨V ∩ ⋂ y ∈ T, C y,⟨equal ▸ isClosed_closure.inter both.isClosed,opened.inter both.isOpen⟩,
+    ⟨hit,mem_iInter₂.mpr fun y hy => has y (sub y hy)⟩,inter_subset_left.trans inside⟩
+abbrev ClopenSeparatedPointsAndCompactFrontiersGiveClopenBasis := @p385_l49_corrected
+
 end Wilansky.TopologyForAnalysis.Appendix

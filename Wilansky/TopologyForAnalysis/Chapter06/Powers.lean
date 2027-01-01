@@ -43,6 +43,194 @@ theorem problem_6_4_202_counterexample :
   rintro ⟨e⟩
   exact (e.symm (problem_6_4_103 fun _ => false)).property.elim
 abbrev PerfectEmptySetNotCantorSet := problem_6_4_202_counterexample
+
+private structure GapCell (S : Set ℝ) where
+  left : ℝ
+  right : ℝ
+  outsideLeft : left ∉ S
+  outsideRight : right ∉ S
+  occupied : (S ∩ Ioo left right).Nonempty
+
+private theorem splitCell {S : Set ℝ} (thin : IsNowhereDense S) (perfect : Perfect S)
+    (bounded : Bornology.IsBounded S) (cell : GapCell S) :
+    ∃ c, c ∈ Ioo cell.left cell.right ∧ c ∉ S ∧ (S ∩ Ioo cell.left c).Nonempty ∧
+      (S ∩ Ioo c cell.right).Nonempty ∧ ∀ D : ℝ,
+      (∀ x ∈ S ∩ Ioo cell.left cell.right, ∀ y ∈ S ∩ Ioo cell.left cell.right, y - x ≤ D) →
+      (∀ x ∈ S ∩ Ioo cell.left c, ∀ y ∈ S ∩ Ioo cell.left c, y - x ≤ 2/3 * D) ∧
+      (∀ x ∈ S ∩ Ioo c cell.right, ∀ y ∈ S ∩ Ioo c cell.right, y - x ≤ 2/3 * D) := by
+  have whole : S ∩ Ioo cell.left cell.right = S ∩ Icc cell.left cell.right := by
+    ext x
+    constructor
+    · exact fun h => ⟨h.1,Ioo_subset_Icc_self h.2⟩
+    · rintro ⟨inside,low,high⟩
+      exact ⟨inside,low.lt_of_ne fun h => cell.outsideLeft (h ▸ inside),
+        high.lt_of_ne fun h => cell.outsideRight (h ▸ inside)⟩
+  have compact : IsCompact (S ∩ Ioo cell.left cell.right) := by
+    rw [whole]
+    exact (Metric.isCompact_of_isClosed_isBounded perfect.closed bounded).inter_right isClosed_Icc
+  obtain ⟨a,ha,low⟩ := compact.exists_isLeast cell.occupied
+  obtain ⟨b,hb,high⟩ := compact.exists_isGreatest cell.occupied
+  have apart : a < b := by
+    obtain ⟨y,⟨hy,inside⟩,different⟩ := preperfect_iff_nhds.mp perfect.acc a ha.1
+      (Ioo cell.left cell.right) (Ioo_mem_nhds ha.2.1 ha.2.2)
+    exact ((low ⟨inside,hy⟩).lt_of_ne different.symm).trans_le (high ⟨inside,hy⟩)
+  obtain ⟨c,hc,outside⟩ : ∃ c ∈ Ioo (a + (b-a)/3) (a + 2*(b-a)/3), c ∉ S := by
+    by_contra! all
+    have inner : Ioo (a + (b-a)/3) (a + 2*(b-a)/3) ⊆ interior (closure S) :=
+      interior_maximal (fun x hx => subset_closure (all x hx)) isOpen_Ioo
+    rw [thin] at inner
+    exact inner (show (a+b)/2 ∈ _ by constructor <;> linarith)
+  have ac : a < c := by linarith [hc.1]
+  have cb : c < b := by linarith [hc.2]
+  refine ⟨c,⟨ha.2.1.trans ac,cb.trans hb.2.2⟩,outside,⟨a,ha.1,ha.2.1,ac⟩,⟨b,hb.1,cb,hb.2.2⟩,?_⟩
+  intro D wide
+  have size := wide a ha b hb
+  constructor
+  · intro x hx y hy
+    have := low ⟨hx.1,hx.2.1,hx.2.2.trans (cb.trans hb.2.2)⟩
+    linarith [hy.2.2,hc.2]
+  · intro x hx y hy
+    have := high ⟨hy.1,(ha.2.1.trans ac).trans hy.2.1,hy.2.2⟩
+    linarith [hx.2.1,hc.1]
+
+-- hypothesis S.Nonempty: added because of Errata Wilansky-029.
+private theorem cantorModel {S : Set ℝ} (thin : IsNowhereDense S) (perfect : Perfect S)
+    (bounded : Bornology.IsBounded S) (nonempty : S.Nonempty) : Nonempty ((ℕ → Bool) ≃ₜ S) := by
+  have compact := Metric.isCompact_of_isClosed_isBounded perfect.closed bounded
+  haveI : CompactSpace S := isCompact_iff_compactSpace.mp compact
+  choose cut inside outside first second shrink using splitCell thin perfect bounded
+  let child (b : Bool) (p : GapCell S) : GapCell S :=
+    if b then ⟨cut p,p.right,outside p,p.outsideRight,second p⟩
+    else ⟨p.left,cut p,p.outsideLeft,outside p,first p⟩
+  obtain ⟨low,hlow⟩ := bounded.bddBelow
+  obtain ⟨high,hhigh⟩ := bounded.bddAbove
+  let root : GapCell S := ⟨low-1,high+1,fun h => by linarith [hlow h],
+    fun h => by linarith [hhigh h],by
+      obtain ⟨x,hx⟩ := nonempty
+      exact ⟨x,hx,by linarith [hlow hx],by linarith [hhigh hx]⟩⟩
+  have all (x : ℝ) (hx : x ∈ S) : x ∈ Ioo root.left root.right :=
+    ⟨show low-1 < x by linarith [hlow hx],show x < high+1 by linarith [hhigh hx]⟩
+  let cell (p : GapCell S) : Set ℝ := S ∩ Ioo p.left p.right
+  let node (s : ℕ → Bool) (n : ℕ) : GapCell S := Nat.rec root (fun k p => child (s k) p) n
+  have step (s : ℕ → Bool) (n : ℕ) : node s (n+1) = child (s n) (node s n) := rfl
+  have childSubset (b : Bool) (p : GapCell S) : cell (child b p) ⊆ cell p := by
+    cases b
+    · exact fun x h => ⟨h.1,h.2.1,h.2.2.trans (inside p).2⟩
+    · exact fun x h => ⟨h.1,(inside p).1.trans h.2.1,h.2.2⟩
+  have cellClosed (p : GapCell S) : IsClosed (cell p) := by
+    have : cell p = S ∩ Icc p.left p.right := by
+      ext x
+      constructor
+      · exact fun h => ⟨h.1,Ioo_subset_Icc_self h.2⟩
+      · rintro ⟨hit,lower,upper⟩
+        exact ⟨hit,lower.lt_of_ne fun h => p.outsideLeft (h ▸ hit),
+          upper.lt_of_ne fun h => p.outsideRight (h ▸ hit)⟩
+    rw [this]
+    exact perfect.closed.inter isClosed_Icc
+  have size (s : ℕ → Bool) (n : ℕ) : ∀ x ∈ cell (node s n), ∀ y ∈ cell (node s n),
+      y - x ≤ (2/3 : ℝ)^n * (high-low) := by
+    induction n with
+    | zero =>
+      intro x hx y hy
+      have := hlow hx.1
+      have := hhigh hy.1
+      simp only [pow_zero,one_mul]
+      linarith
+    | succ n ih =>
+      rw [step,pow_succ,show (2/3 : ℝ)^n * (2/3) * (high-low) = 2/3 * ((2/3)^n * (high-low)) by ring]
+      have := shrink (node s n) _ ih
+      cases s n
+      · exact this.1
+      · exact this.2
+  have point (s : ℕ → Bool) : ∃ x, ∀ n, x ∈ cell (node s n) := by
+    have := IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed
+      (fun n => cell (node s n)) (fun n => childSubset _ _) (fun n => (node s n).occupied)
+      (compact.of_isClosed_subset (cellClosed _) inter_subset_left) (fun n => cellClosed _)
+    obtain ⟨x,hx⟩ := this
+    exact ⟨x,mem_iInter.mp hx⟩
+  choose decode member using point
+  have localNode (s t : ℕ → Bool) (n : ℕ) (same : ∀ k < n, s k = t k) : node s n = node t n := by
+    induction n with
+    | zero => rfl
+    | succ n ih =>
+      rw [step,step,ih fun k hk => same k (hk.trans (Nat.lt_succ_self n)),same n (Nat.lt_succ_self n)]
+  have limit : Filter.Tendsto (fun n : ℕ => (2/3 : ℝ)^n * (high-low)) Filter.atTop (𝓝 0) := by
+    have := (tendsto_pow_atTop_nhds_zero_of_lt_one (r := (2/3 : ℝ)) (by norm_num)
+      (by norm_num)).mul_const (high-low)
+    rwa [zero_mul] at this
+  have close (s : ℕ → Bool) (x : ℝ) (hx : ∀ n, x ∈ cell (node s n)) : x = decode s := by
+    have one := ge_of_tendsto' limit fun n => size s n _ (hx n) _ (member s n)
+    have two := ge_of_tendsto' limit fun n => size s n _ (member s n) _ (hx n)
+    linarith
+  let f : (ℕ → Bool) → S := fun s => ⟨decode s,(member s 0).1⟩
+  have continuous : Continuous f := by
+    apply Continuous.subtype_mk
+    rw [continuous_iff_continuousAt]
+    intro s
+    rw [Metric.continuousAt_iff']
+    intro ε positive
+    obtain ⟨n,small⟩ := (limit.eventually_lt_const positive).exists
+    have agree : ∀ᶠ t in 𝓝 s, ∀ k ∈ Finset.range n, t k = s k := by
+      rw [Filter.eventually_all_finset]
+      intro k _
+      exact (continuous_apply k).continuousAt.eventually_mem ((isOpen_discrete {s k}).mem_nhds rfl)
+    filter_upwards [agree] with t ht
+    have same := localNode t s n fun k hk => ht k (Finset.mem_range.mpr hk)
+    have hit := member t n
+    rw [same] at hit
+    rw [Real.dist_eq,abs_lt]
+    constructor <;> linarith [size s n _ hit _ (member s n),size s n _ (member s n) _ hit]
+  have injective : Function.Injective f := by
+    intro s t same
+    have equal : decode s = decode t := congrArg Subtype.val same
+    have agree (n : ℕ) : ∀ k < n, s k = t k := by
+      induction n with
+      | zero => exact fun _ h => (Nat.not_lt_zero _ h).elim
+      | succ n ih =>
+        intro k hk
+        rcases Nat.lt_succ_iff_lt_or_eq.mp hk with h | rfl
+        · exact ih k h
+        have left := member s (k+1)
+        have right := member t (k+1)
+        rw [step] at left right
+        rw [equal,localNode s t k ih] at left
+        revert left right
+        cases s k <;> cases t k <;> intro left right
+        · rfl
+        · exact (lt_asymm left.2.2 right.2.1).elim
+        · exact (lt_asymm left.2.1 right.2.2).elim
+        · rfl
+    exact funext fun n => agree (n+1) n (Nat.lt_succ_self n)
+  have surjective : Function.Surjective f := by
+    rintro ⟨x,hx⟩
+    classical
+    let trace (n : ℕ) : GapCell S := Nat.rec root (fun _ p => child (decide (cut p < x)) p) n
+    let s : ℕ → Bool := fun n => decide (cut (trace n) < x)
+    have follows (n : ℕ) : node s n = trace n := by
+      induction n with
+      | zero => rfl
+      | succ n ih => rw [step,ih]
+    refine ⟨s,Subtype.ext (close s x fun n => ?_).symm⟩
+    induction n with
+    | zero => exact ⟨hx,all x hx⟩
+    | succ n ih =>
+      rw [step,follows] at *
+      by_cases above : cut (trace n) < x
+      · simp only [s,above,decide_true]
+        exact ⟨hx,above,ih.2.2⟩
+      · simp only [s,above,decide_false]
+        exact ⟨hx,ih.2.1,(not_lt.mp above).lt_of_ne fun h => outside _ (h ▸ hx)⟩
+  exact ⟨(show Continuous (Equiv.ofBijective f ⟨injective,surjective⟩) from continuous).homeoOfEquivCompactToT2⟩
+
+theorem problem_6_4_202_corrected {A B : Set ℝ} (thinA : IsNowhereDense A) (perfectA : Perfect A)
+    (boundedA : Bornology.IsBounded A) (thinB : IsNowhereDense B) (perfectB : Perfect B)
+    (boundedB : Bornology.IsBounded B)
+    -- A.Nonempty and B.Nonempty: added because of Errata Wilansky-029.
+    (nonemptyA : A.Nonempty) (nonemptyB : B.Nonempty) : Nonempty (A ≃ₜ B) := by
+  obtain ⟨e⟩ := cantorModel thinA perfectA boundedA nonemptyA
+  obtain ⟨f⟩ := cantorModel thinB perfectB boundedB nonemptyB
+  exact ⟨e.symm.trans f⟩
+abbrev NonemptyPerfectNowhereDenseBoundedRealSetsHomeomorphic := @problem_6_4_202_corrected
 def problem_6_4_206_def (X : Type*) [TopologicalSpace X] :=
   ∃ (Y Z : Type) (_t : TopologicalSpace Y) (_u : TopologicalSpace Z),
     Nontrivial Y ∧ Nontrivial Z ∧ Nonempty (X ≃ₜ Y × Z)

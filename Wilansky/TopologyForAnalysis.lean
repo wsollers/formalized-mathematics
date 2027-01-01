@@ -214,6 +214,8 @@ import Wilansky.TopologyForAnalysis.Chapter08.Rows
 import Wilansky.TopologyForAnalysis.Chapter08.SeparationTests
 import Wilansky.TopologyForAnalysis.Chapter08.SequenceFan
 import Wilansky.TopologyForAnalysis.Chapter08.TwoEnds
+import Wilansky.TopologyForAnalysis.Chapter08.FigureEight
+import Wilansky.TopologyForAnalysis.Chapter08.GluedExtension
 import Wilansky.TopologyForAnalysis.Chapter09.Absolute
 import Wilansky.TopologyForAnalysis.Chapter09.AlmostOpen
 import Wilansky.TopologyForAnalysis.Chapter09.Applications
@@ -468,6 +470,7 @@ import Wilansky.TopologyForAnalysis.Appendix.PseudocompactGroups
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
 import Wilansky.TopologyForAnalysis.Appendix.RationalProjectiveSpace
 import Wilansky.TopologyForAnalysis.Appendix.RealFunctionTests
+import Wilansky.TopologyForAnalysis.Appendix.RealTests
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactOrdinals
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactSets

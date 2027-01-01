@@ -9,7 +9,7 @@ referenced means a reused notion. `corrected` counts printed statements
 that are wrong, have an entry in [errata.tex](errata.tex) and have a proved
 corrected version. They are neither implemented nor open. Counts refer to
 source items. [OBJECTION.md](OBJECTION.md) has the reasoning for each
-doubtful passage, including five that we had misread and six that wait
+doubtful passage, including six that we had misread and one that waits
 for more evidence.
 
 | Scope | Implemented | Referenced | Corrected | Open | Total |
@@ -32,9 +32,9 @@ for more evidence.
 | 3.5 | 33 | 0 | 4 | 0 | 37 |
 | Chapter03, PDF 46–65, printed 26–45 | 321 | 30 | 7 | 0 | 358 |
 | 4.1 | 125 | 6 | 3 | 0 | 134 |
-| 4.2 | 151 | 9 | 2 | 1 | 163 |
+| 4.2 | 152 | 9 | 3 | 0 | 164 |
 | 4.3 | 57 | 0 | 3 | 0 | 60 |
-| Chapter04, PDF 66–84, printed 46–64 | 333 | 15 | 8 | 1 | 357 |
+| Chapter04, PDF 66–84, printed 46–64 | 334 | 15 | 9 | 0 | 358 |
 | 5.1 | 51 | 0 | 1 | 1 | 53 |
 | 5.2 | 130 | 1 | 0 | 0 | 131 |
 | 5.3 | 66 | 3 | 1 | 0 | 70 |
@@ -43,23 +43,23 @@ for more evidence.
 | 6.1 (introduction) | 0 | 0 | 0 | 0 | 0 |
 | 6.2 | 65 | 0 | 0 | 0 | 65 |
 | 6.3 | 26 | 5 | 0 | 0 | 31 |
-| 6.4 | 55 | 15 | 2 | 1 | 73 |
+| 6.4 | 56 | 15 | 3 | 0 | 74 |
 | 6.5 | 72 | 14 | 1 | 0 | 87 |
 | 6.6 | 31 | 6 | 0 | 0 | 37 |
 | 6.7 | 107 | 8 | 0 | 0 | 115 |
-| Chapter06, PDF 109–140, printed 89–120 | 356 | 48 | 3 | 1 | 408 |
+| Chapter06, PDF 109–140, printed 89–120 | 357 | 48 | 4 | 0 | 409 |
 | 7.1 | 82 | 7 | 1 | 0 | 90 |
 | 7.2 | 36 | 6 | 2 | 0 | 44 |
 | 7.3 | 52 | 5 | 2 | 0 | 59 |
 | 7.4 | 33 | 0 | 0 | 1 | 34 |
 | Chapter07, PDF 141–156, printed 121–136 | 203 | 18 | 5 | 1 | 227 |
 | 8.1 | 106 | 9 | 4 | 0 | 119 |
-| 8.2 | 31 | 0 | 1 | 1 | 33 |
+| 8.2 | 32 | 0 | 2 | 0 | 34 |
 | 8.3 | 88 | 1 | 0 | 0 | 89 |
 | 8.4 | 44 | 0 | 1 | 1 | 46 |
-| 8.5 | 63 | 4 | 3 | 2 | 72 |
+| 8.5 | 64 | 4 | 4 | 1 | 73 |
 | 8.6 | 100 | 1 | 3 | 1 | 105 |
-| Chapter08, PDF 157–186, printed 137–166 | 432 | 15 | 12 | 5 | 464 |
+| Chapter08, PDF 157–186, printed 137–166 | 434 | 15 | 14 | 3 | 466 |
 | 9.1 | 91 | 10 | 6 | 0 | 107 |
 | 9.2 | 52 | 2 | 1 | 0 | 55 |
 | 9.3 | 99 | 11 | 7 | 2 | 119 |
@@ -92,13 +92,13 @@ for more evidence.
 | 14.6 | 21 | 0 | 0 | 0 | 21 |
 | 14.7 | 13 | 21 | 1 | 1 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 307 | 64 | 7 | 6 | 384 |
-| Tables 1–11, PDF 353–361 | 172 | 5 | 11 | 7 | 195 |
-| Tables 12–21, PDF 362–369 | 150 | 9 | 5 | 6 | 170 |
-| Tables 22–30, PDF 370–378 | 143 | 12 | 6 | 5 | 166 |
-| Tables 31–42, PDF 379–385 | 139 | 12 | 1 | 7 | 159 |
-| Notes 1–43, PDF 386–388 | 51 | 1 | 2 | 4 | 58 |
-| Appendix, PDF 349–388, printed 329–368 | 655 | 39 | 25 | 29 | 748 |
-| Cumulative | 4933 | 426 | 115 | 47 | 5521 |
+| Tables 1–11, PDF 353–361 | 173 | 5 | 11 | 6 | 195 |
+| Tables 12–21, PDF 362–369 | 151 | 9 | 6 | 5 | 171 |
+| Tables 22–30, PDF 370–378 | 144 | 12 | 7 | 4 | 167 |
+| Tables 31–42, PDF 379–385 | 140 | 12 | 3 | 5 | 160 |
+| Notes 1–43, PDF 386–388 | 52 | 1 | 3 | 3 | 59 |
+| Appendix, PDF 349–388, printed 329–368 | 660 | 39 | 30 | 23 | 752 |
+| Cumulative | 4942 | 426 | 124 | 37 | 5529 |
 
 ## Chapter 1
 
@@ -203,7 +203,7 @@ Inspected the 19 rendered pages. All locators use extraction-order lines,
 following the problem text rather than detached numbers. The chapter
 has 26 modules. The inventory covers 119
 numbered problems: 53 ordinary, 50 in the 100 series and 16 in the 200
-series. There are 169 implemented, five corrected and one open records
+series. There are 169 implemented and six corrected records
 of kind `problem`; mathematical hints, corrections and counterexamples have
 separate entries.
 
@@ -220,7 +220,7 @@ five and six points (`p070_l49_five`, `p070_l49_six`) are the counts of
 partial orders from Chapter 2. So is 6129859 on seven points
 (`p070_l49_seven`), from 63 isomorphism types on five points.
 
-Eight printed statements are counted as corrected.
+Nine printed statements are counted as corrected.
 [errata.tex](errata.tex) gives the error and the fix for each entry:
 
 - §4.1, Wilansky-014, test for the T0 axiom: `problem_4_1_1`.
@@ -232,16 +232,14 @@ Eight printed statements are counted as corrected.
   `problem_4_2_202`.
 - §4.2, Wilansky-018, extending from a dense subspace:
   `problem_4_2_203`.
+- §4.2, Wilansky-019, spaces with all permutations continuous:
+  `problem_4_2_206_e`.
 - §4.3, Wilansky-020, separating an empty set by distances: `p082_l20`.
 - §4.3, Wilansky-021, values interchanged in a hint:
   `problem_4_3_6_hint`.
 - §4.3, Wilansky-022, target of a map in a hint: `problem_4_3_104_hint`.
 
-One record remains open:
-
-- §4.2 `problem_4_2_206_e` (printed p. 60): the indiscrete two-point
-  space refutes it (Wilansky-019); the corrected classification is not
-  proved.
+No records remain open.
 
 ## Chapter 5
 
@@ -294,7 +292,7 @@ for the mathematical bodies, including continuations across pages.
 The chapter has 33 modules. The inventory
 covers 157 numbered problems: 44 ordinary, 68 in the 100 series and 45
 in the 200 series. Of 226 records of kind `problem`, 207 are implemented,
-17 referenced, one corrected and one open. Definitions, hints, counterexamples and
+17 referenced and two corrected. Definitions, hints, counterexamples and
 corrections are separate. Section 6.1 has no problem list.
 
 | Section | Ordinary | Supplementary |
@@ -311,20 +309,17 @@ The [Hilbert cube proof](Chapter06/HilbertCube.lean) settles
 on neighboring coordinates in turn and pushes a boundary point to the
 interior.
 
-Three printed statements are counted as corrected.
+Four printed statements are counted as corrected.
 [errata.tex](errata.tex) gives the error and the fix for each entry:
 
 - §6.4, Wilansky-027, coordinates that determine an open set:
   `p119_l37`.
 - §6.4, Wilansky-028, convergence of decimal digits: `p121_l30`.
+- §6.4, Wilansky-029, perfect nowhere dense sets: `problem_6_4_202`.
 - §6.5, Wilansky-030, closed maps that are not onto:
   `problem_6_5_212_b`.
 
-One record remains open:
-
-- §6.4 `problem_6_4_202` (printed p. 102): the empty set refutes it
-  (Wilansky-029); the classification of nonempty perfect nowhere dense
-  sets is not proved.
+No records remain open.
 
 The back-and-forth proof for §6.6 Problem 206 covers nonempty countable
 metric spaces.
@@ -376,11 +371,11 @@ One record remains open:
 ## Chapter 8
 
 The 30 pages use extraction-order locators, including continuations where
-the scan groups labels separately from their questions. The 49 modules
+the scan groups labels separately from their questions. The 51 modules
 include the [Bohr model](Chapter08/Bohr.lean). All 178 numbered problems
 are inventoried: 45 ordinary, 109 in the 100 series and 24 in the 200
 series. Of 259 records of kind `problem`, 239 are implemented, eight
-referenced, nine corrected and three open. Notes, definitions, refutations and repairs
+referenced, eleven corrected and one open. Notes, definitions, refutations and repairs
 are recorded separately.
 
 | Section | Ordinary | Supplementary |
@@ -397,7 +392,7 @@ for §8.3 (`p169_l04`, printed p. 149) uses the same tail cluster in
 βℕ for all real parameters. A short arc has a nonmeasurable preimage
 by the Steinhaus difference theorem.
 
-Twelve printed statements are counted as corrected.
+14 printed statements are counted as corrected.
 [errata.tex](errata.tex) gives the error and the fix for each entry:
 
 - §8.1, Wilansky-037, two compactifications with one added point:
@@ -410,10 +405,14 @@ Twelve printed statements are counted as corrected.
   `problem_8_1_130`.
 - §8.2, Wilansky-041, evaluation map into a square:
   `problem_8_2_101_square`.
+- §8.2, Wilansky-042, image of the evaluation map:
+  `problem_8_2_101_simple`.
 - §8.5, Wilansky-043, normal spaces in which points need not be closed:
   `problem_8_5_103`.
 - §8.5, Wilansky-045, absolute retract with one point:
   `problem_8_5_116`.
+- §8.5, Wilansky-046, absolute retracts that are not T1:
+  `problem_8_5_201`.
 - §8.5, Wilansky-024, cardinal arithmetic in the separability test:
   `problem_8_5_203`.
 - §8.6, Wilansky-047, empty zero-sets outside the space:
@@ -421,18 +420,13 @@ Twelve printed statements are counted as corrected.
 - §8.6, Wilansky-048, empty intersection of realcompact subspaces:
   `problem_8_6_109`.
 
-Five records remain open:
+Three records remain open:
 
-- §8.2 `problem_8_2_101_simple` (printed p. 145): the two branches are
-  separated at the origin (Wilansky-042); no corrected description is
-  proved.
 - §8.4 `p172_l18` (printed p. 152): the sequence argument is proved for
   the real line (`p172_l18_real`), not for general groups.
 - §8.5 `p178_l66` (printed p. 158): a singleton factor refutes it
   (Wilansky-044); the Glicksberg criterion for infinite factors is not
   proved.
-- §8.5 `problem_8_5_201` (printed p. 160): a normal space that is not T1
-  refutes it (Wilansky-046); the T4 version is not proved.
 - §8.6 `problem_8_6_201_onto` (printed p. 166): the extension is unique
   with dense range, and onto if either factor is realcompact. The
   general case is unresolved.
@@ -721,8 +715,8 @@ has only constant real functions, even though its topology is not
 pseudometrizable.
 
 Table 22 (printed p. 350): the new cofinite counterexample to `p370_l89`
-uses the whole space as a compact test. The printed implication remains
-open (Wilansky-103). The [proof](Appendix/NormalityTests.lean) of `p370_l29`
+uses the whole space as a compact test. The printed implication is
+counted as corrected (Wilansky-103): it holds for Hausdorff spaces. The [proof](Appendix/NormalityTests.lean) of `p370_l29`
 applies Theorem 5.3.5 to the function space itself. Both the weak and
 norm topologies give regular spaces, so each is normal if Lindelöf.
 The proof of `p370_l74` in the same module uses real characters
@@ -753,7 +747,7 @@ not add to the totals. Three of those links point to claims that remain
 open and seven to corrected claims. Distinct consequences that still
 require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
-plus 30 separate counterexamples and 24 corrections, give 748 records.
+plus 30 separate counterexamples and 28 corrections, give 752 records.
 Introductory illustrations reuse the corresponding entries.
 
 [Separability](Appendix/Separability.lean) supplies two qualifications.
@@ -886,7 +880,7 @@ at finite points to test necessity; the compact support of a bounded
 seminorm gives sufficiency. A further argument for Note 4
 (printed p. 366, `p386_l15_a_counterexample`) shows that every lower
 semicontinuous seminorm is continuous. This contradicts the printed
-negative clause, so `p386_l15_a` remains open with a linked refutation
+negative clause, so `p386_l15_a` is counted as corrected
 (Wilansky-112).
 It does not contradict the separate incompleteness example.
 
@@ -935,14 +929,17 @@ gives the strictly decreasing Hausdorff sequence (`p381_l78`). The
 Table 36 proofs shrink a neighborhood using a locally finite refinement
 (`p382_l34`) or a compact frontier (`p382_l38`). The doubled limit from
 Note 28 refutes the unrestricted compact-frontier reading of Table 42
-(`p385_l49`), which remains open (Wilansky-110).
+(`p385_l49`). It holds when any two points can be separated by a clopen
+set, as in the cited theorem, and is counted as corrected
+(Wilansky-110).
 
 [Compact tests](Appendix/CompactTests.lean) supplies two Table 16 proofs.
 For Čech completeness (`p365_l08`), shrinking the Gδ presentation
 traps the cluster points of a sequence in a compact subset of the
 original space. For the product with a locally compact Hausdorff factor
 (`p365_l35`), projection along a compact neighborhood gives the open
-rectangle. Note 14's restriction argument (`p386_l40`) works for any
+rectangle. [Real tests](Appendix/RealTests.lean) shows that ℝ^ℝ passes the
+real-valued test of Note 11 but is not a k-space (`p365_l17`, Wilansky-098). Note 14's restriction argument (`p386_l40`) works for any
 given locally compact Hausdorff presentation. The disjoint union of
 compact subspaces gives one for Hausdorff k-spaces, but the
 [excluded-point extension](Appendix/SimpleExtensions.lean) of the
@@ -954,8 +951,8 @@ metrizable spaces with a clopen base (`p384_l44`). The latter uses
 the general retraction construction from Problem 4.2.207. The one-point
 test in Table 42 (`p385_l59`) extends each chosen clopen neighborhood
 separately, completing Note 27's argument. The finite-valued approximation
-proof and the interval counterexample are separate from the ambiguous
-FD assertion (`p385_l61`, Wilansky-111).
+proof and the interval counterexample correct the FD assertion
+(`p385_l61`, Wilansky-111).
 
 [Countable bases](Appendix/CountableBases.lean) supplies the Table 21
 proofs for a countable cover by second countable subspaces (`p369_l35`)
@@ -1208,7 +1205,7 @@ in Tables 3, 7 and 9 (`p355_l07`, `p359_l55`, `p360_l50`) have separate
 refutations without separation and proofs under Hausdorff hypotheses.
 All three are counted as corrected (Wilansky-076).
 
-Twenty-five printed statements are counted as corrected. [errata.tex](errata.tex)
+Twenty-six printed statements are counted as corrected. [errata.tex](errata.tex)
 gives the error and the fix for each entry:
 
 - Wilansky-084, hemicompact spaces without separation: `p353_l18`,
@@ -1230,19 +1227,23 @@ gives the error and the fix for each entry:
 - Wilansky-102, countable union of compact metrizable sets: `p369_l54`.
 - Wilansky-024, cardinal arithmetic in the separability test:
   `p370_l82`.
+- Wilansky-103, topology associated with a hemicompact space:
+  `p370_l89`.
 - Wilansky-104, preimage of a paracompact space: `p371_l58`.
 - Wilansky-105, neighborhoods of the diagonal: `p371_l62`.
 - Wilansky-106, simple extension by a dense set: `p375_l67`.
 - Wilansky-107, compact spaces with a G_delta diagonal: `p377_l21`.
 - Wilansky-108, products with many factors: `p379_l102`.
+- Wilansky-098, real-valued functions in the test of Note 11: `p365_l17`.
+- Wilansky-110, separation for compact frontiers: `p385_l49`.
+- Wilansky-111, finite range: `p385_l61`.
+- Wilansky-112, barreled function spaces: `p386_l15_a`.
 - Wilansky-113, presentation of k spaces: `p386_l38`.
 
-Twenty-nine records remain open; the [issues ledger](coverage/issues.json) gives
-the reason for each. Six wait for an answer about what the book means:
-`p359_l53` (Wilansky-097), `p365_l17` (Wilansky-098), `p380_l21`
-(Wilansky-109), `p385_l49` (Wilansky-110), `p385_l61` (Wilansky-111),
-`p386_l15_a` (Wilansky-112). Two are refuted but have no proved
-corrected version: `p370_l89` (Wilansky-103), `p373_l20` (Wilansky-044).
+Twenty-three records remain open; the [issues ledger](coverage/issues.json) gives
+the reason for each. One waits for an answer about what the book means:
+`p380_l21` (Wilansky-109). One is refuted but has no proved
+corrected version: `p373_l20` (Wilansky-044).
 The other 21 are `p354_l25`, `p355_l92`, `p355_l93`, `p356_l70`,
 `p357_l59`, `p359_l38`, `p364_l32`, `p366_l60`, `p366_l62`, `p369_l52`,
 `p369_l67`, `p371_l41`, `p372_l11`, `p374_l83`, `p383_l40`, `p383_l42`,
@@ -1258,11 +1259,11 @@ properties, and Stone–Čech remainders.
 Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
-The [inventory](coverage/manifest.json) contains 5,521 distinct records,
+The [inventory](coverage/manifest.json) contains 5,529 distinct records,
 including 2,320 problem and subpart records (2,178 implemented, 66
-referenced, 65 corrected, 11 open). The [issues
-ledger](coverage/issues.json) mirrors all 47 open records, 18 from the
-chapters and 29 from the Appendix, and all 115 corrected records, 90
-from the chapters and 25 from the Appendix. Its 924 exclusions are not
+referenced, 69 corrected, 7 open). The [issues
+ledger](coverage/issues.json) mirrors all 37 open records, 14 from the
+chapters and 23 from the Appendix, and all 124 corrected records, 94
+from the chapters and 30 from the Appendix. Its 924 exclusions are not
 part of the inventory total. The [default build](../../BUILD.md) checks
 Lean separately from these counts.

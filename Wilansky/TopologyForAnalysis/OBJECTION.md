@@ -220,7 +220,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: Every permutation of an indiscrete space is continuous. With two points, this is not a co-alpha topology, because the singletons are not closed.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: error. Allow the indiscrete topology as well. Scope: The direction from permutations to the topology. The corrected statement is not proved yet, so the record stays open.
+- Verdict: error. Allow the indiscrete topology as well. Scope: The direction from permutations to the topology. The corrected statement is proved (`problem_4_2_206_e_corrected`).
 
 ## Wilansky-020: Separating an empty set by distances
 - Status: closed
@@ -330,7 +330,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The empty set is one of these sets, and it is not homeomorphic to the Cantor set.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: edge case. Assume that both sets are nonempty. Scope: This problem, when one set is empty. The corrected statement is not proved yet, so the record stays open.
+- Verdict: edge case. Assume that both sets are nonempty. Scope: This problem, when one set is empty. The corrected statement is proved (`problem_6_4_202_corrected`).
 
 ## Wilansky-030: Closed maps that are not onto
 - Status: closed
@@ -473,7 +473,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The image passes through the origin at x=0 and also approaches it as x -> infinity and as x -> -infinity. Removing the origin leaves two separate parts, while a simple closed curve without one point is connected.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: error. Say that the image is a figure 8. Scope: The words "simple closed curve". The corrected statement is not proved yet, so the record stays open.
+- Verdict: error. Say that the image is a figure 8 (two tangent circles, up to homeomorphism). Scope: The words "simple closed curve". The corrected statement is proved (`problem_8_2_101_simple_corrected`).
 
 ## Wilansky-043: Normal spaces in which points need not be closed
 - Status: closed
@@ -517,7 +517,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The definition tests A only inside T_4 spaces. A normal space that is not T_1 has no copy inside one, so it passes the test without a condition. The Lean example has four points and lacks the extension property.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: unstated assumption. Assume that A is T_4. Scope: The direction from absolute retracts to extension. The corrected statement is not proved yet, so the record stays open. The missing step is that the space built in the hint is normal.
+- Verdict: unstated assumption. Assume that A is T_4. Scope: The direction from absolute retracts to extension. The corrected statement is proved (`problem_8_5_201_corrected`).
 
 ## Wilansky-047: Empty zero-sets outside the space
 - Status: closed
@@ -1070,7 +1070,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: unstated assumption. Assume that the space is Tychonoff in the first entry and T_1 in the second. Scope: Both table entries.
 
 ## Wilansky-097: Countable sum of compact spaces
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Appendix, Table 7, printed p. 339, PDF p. 359
 - Also affects: none
@@ -1078,9 +1078,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The ordinary disjoint sum of countably many single points is an infinite discrete space. It is not countably compact.
 - Please search for: What "sum" means in the tables, with or without the sign used in Table 7. Whether the paper in Proc. Amer. Math. Soc. 13 (1962), p. 37 is discussed elsewhere in the book, and what its theorem says. Whether a finite sum or a sum inside a given space is meant.
 - What would change our mind: A definition of "sum" in the tables that excludes the infinite disjoint sum.
+- Verdict: our misreading. The entry cites a paper by Kister on topological groups. The Home PC reply points to the matching construction (de Vries, pp. 4-5): inside a product of compact spaces, take the points that differ from a base point in at most countably many coordinates. That subspace is countably compact, and the proof works for any compact factors (`p359_l53`). A disjoint sum would make the entry plainly false, so we take the countably supported product to be meant. The book does not define "sum" in its tables, and we could not open p. 37 of the paper, so this rests on the citation and not on a printed definition.
 
 ## Wilansky-098: Functions in the definition of a k' space
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Appendix, Table 16, printed p. 345, PDF p. 365
 - Also affects: none
@@ -1088,6 +1089,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: If f may take values in any space, a k' space is a k space, and the table entry is false. It makes sense if f is real-valued.
 - Please search for: Whether "function" without a target means a real-valued function in this book. Other uses of k' space or of the title [Comfort(b)] in the references. Other uses of "a function f defined on X".
 - What would change our mind: A convention that functions are real-valued, or a use of k' space that makes this clear.
+- Verdict: unstated assumption. The functions in Note 11 must be real-valued. The book itself also uses "function" for maps into arbitrary spaces (Sec. 6.3, printed p. 94, PDF p. 114), and then every k' space is a k space (`p365_l17_counterexample`). The reply shows that Comfort works with the real-valued test. With real-valued functions the entry holds (`p365_l17_corrected`): the space of all real functions of a real variable passes the test and is not a k space. Comfort(b) itself was not seen.
 
 ## Wilansky-099: Nondiscrete pseudofinite spaces
 - Status: closed
@@ -1142,7 +1144,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The set N with the cofinite topology is compact and T_1. Its associated k topology is the same, and it is not normal.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: unstated assumption. Assume that the space is Hausdorff. Scope: This table entry only. The corrected statement is not proved yet, so the record stays open.
+- Verdict: unstated assumption. Assume that the space is Hausdorff. Scope: This table entry only. The corrected statement is proved (`p370_l89_corrected`).
 
 ## Wilansky-104: Preimage of a paracompact space
 - Status: closed
@@ -1201,16 +1203,17 @@ marked `closed` have a verdict and need no reply.
 
 ## Wilansky-109: Meaning of "weak" in a table entry
 - Status: waiting
-- Round: 1
+- Round: 2
 - Where: Appendix, Table 32, printed p. 360, PDF p. 380
 - Also affects: none
 - Book says: Table 32 says that a countably compact Tychonoff space with a property printed as "weak" and the capital letter Sigma is sequentially compact. It cites Mathematical Reviews 20 #2681. The key gives Sigma as separable.
 - Why we doubt it: With plain separability the entry is false: the Stone-Cech compactification of the integers is compact and separable but not sequentially compact. We do not know what "weak" adds.
 - Please search for: Any explanation of the word "weak" in the key or the notes to the tables. Other uses of Mathematical Reviews 20 #2681. Definitions of a weakly separable space, or of countably many real functions that separate points.
 - What would change our mind: A definition of the property. If it means that countably many continuous real functions separate points, the entry is already proved.
+- Round 2 question: Which paper is reviewed as Mathematical Reviews 20 #2681 (1959), and what does it assume in its theorem on sequential compactness? A zbMATH entry, a citation in a later paper or book, or a list of papers on countably compact and sequentially compact spaces from 1957 to 1959 would help. We need the hypothesis that the table shortens to "weak Sigma". Table 31 (printed p. 359, PDF p. 379) uses the same words for a locally convex space that is separable in its weak topology; does the paper concern such spaces, for example weakly countably compact sets?
 
 ## Wilansky-110: Locally peripherally compact spaces
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Appendix, Table 42, printed p. 365, PDF p. 385
 - Also affects: none
@@ -1218,9 +1221,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The space in Note 28 has one limit point doubled. It is totally disconnected and has a base of open sets with compact boundary, but no base of sets that are open and closed. It is not Hausdorff.
 - Please search for: The definition of locally peripherally compact (LpK in the tables), and whether it includes Hausdorff. Other uses of [Flachsmeyer]. Any sentence that gives a general separation assumption for Table 42.
 - What would change our mind: A definition of LpK, or an assumption for the table, that includes Hausdorff.
+- Verdict: unstated assumption. The cited theorem (Flachsmeyer, p. 152, Satz 1), which we checked, is for Hausdorff spaces and asks that any two points can be separated by a set that is open and closed. The book defines totally disconnected by one-point components (printed p. 73, PDF p. 93), which is weaker, and does not ask for Hausdorff here. Under the condition of the cited theorem the entry is proved (`p385_l49_corrected`); that condition already implies Hausdorff. We have not decided whether adding Hausdorff alone to the book's own definition would be enough.
 
 ## Wilansky-111: Functions with finite dimensional range
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Appendix, Table 42, printed p. 365, PDF p. 385
 - Also affects: none
@@ -1228,9 +1232,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: Every real function has values in a space of dimension one, so the condition says nothing. The interval [0,1] is compact and Hausdorff but not zero-dimensional. The entry is correct if the functions take only finitely many values.
 - Please search for: Other uses of FD in the tables. Whether C(X) has real values in the tables. Other uses of [Flachsmeyer].
 - What would change our mind: A use of FD that means finitely many values. The entry with that meaning is already proved.
+- Verdict: error. The cited theorem (Flachsmeyer, p. 153, Satz 3), which we checked, asks for a dense set of functions with only finitely many values. The key uses f for finite and FD for finite dimensional, so the entry should read "f range". With finite range it is proved (`p385_l61_corrected`).
 
 ## Wilansky-112: Barreled spaces of continuous functions
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Appendix, Note 4, printed p. 366, PDF p. 386
 - Also affects: none
@@ -1238,6 +1243,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: With the compact open topology, C(X) is barreled for every realcompact Tychonoff space X. We have a proof of this.
 - Please search for: What the tables say about C(X) barreled, and which condition on X they give. Which topology C(X) has in the notes and tables. The table entry that refers to Note 4. Whether "bornological" and "barreled" are defined in the book.
 - What would change our mind: A different topology on C(X) in this note, or a table entry that shows that two words were interchanged.
+- Verdict: error. For realcompact X, C(X) with the compact open topology is both bornological and barreled (`p386_l15_a_corrected`). The reply found no other topology in the note or in Table 4. The last part of the note, that C(X) need not be complete, is true, but it does not follow from the sentence before it; Table 4 has the example (`p356_l75`).
 
 ## Wilansky-113: Presentation of k spaces
 - Status: closed

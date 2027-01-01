@@ -289,4 +289,10 @@ theorem p386_l15_a_counterexample (real : Realcompact X) : BarrelledSpace ℝ C(
   ⟨fun p lower => continuousOfIntervals real p (lowerBounded p lower)⟩
 abbrev RealcompactGivesBarrelledCompactOpen := @p386_l15_a_counterexample
 
+-- Barrelled instead of possibly not barrelled, because of Errata Wilansky-112.
+theorem p386_l15_a_corrected (real : Realcompact X) :
+    BornologicalVectorSpace C(X,ℝ) ∧ BarrelledSpace ℝ C(X,ℝ) :=
+  ⟨p386_l15 real,p386_l15_a_counterexample real⟩
+abbrev RealcompactGivesBornologicalBarrelledCompactOpen := @p386_l15_a_corrected
+
 end Wilansky.TopologyForAnalysis.Appendix
