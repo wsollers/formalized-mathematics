@@ -20,28 +20,92 @@ theorem transferRI (h : RiemannIntegrable f a b) (k : EqOn g f (Icc a b)) :
   intro z hz
   exact ⟨hz.1,fun v => hz.2 (v.congr (fun _ hy => k hy) (k hz.1))⟩
 
+/-- The rational numbers as a sequence of reals. -/
+private noncomputable def listed (n : ℕ) : ℝ := ((Denumerable.eqv ℚ).symm n : ℚ)
+private noncomputable def jump (n : ℕ) : ℝ := (1 / 2) ^ (n + 1)
+
+/-- The increasing function that jumps by `jump n` just after the `n`th rational. -/
+private noncomputable def leaps (x : ℝ) : ℝ := ∑' n, if listed n < x then jump n else 0
+
+private lemma jumpSum : HasSum jump 1 := by
+  have e : jump = fun n => (1:ℝ) / 2 / 2 ^ n := by
+    funext n; rw [jump, pow_succ, one_div_pow]; ring
+  rw [e]; exact hasSum_geometric_two' 1
+
+private lemma jumpPos (n : ℕ) : 0 < jump n := by unfold jump; positivity
+
+private lemma leapSummable (x : ℝ) : Summable fun n => if listed n < x then jump n else 0 :=
+  jumpSum.summable.of_nonneg_of_le (fun n => by split_ifs <;> simp [(jumpPos n).le])
+    (fun n => by split_ifs <;> simp [(jumpPos n).le])
+
+private lemma leapGap {n : ℕ} (h : x ≤ listed n) (k : listed n < y) :
+    leaps x + jump n ≤ leaps y := by
+  have single := hasSum_ite_eq n (jump n)
+  rw [leaps, leaps, ← single.tsum_eq, ← (leapSummable x).tsum_add single.summable]
+  refine ((leapSummable x).add single.summable).tsum_le_tsum (fun i => ?_) (leapSummable y)
+  by_cases e : i = n
+  · subst e; simp [h.not_gt, k]
+  by_cases p : listed i < x
+  · simp [e, p, p.trans (h.trans_lt k)]
+  · simp only [e, p, if_false, add_zero]
+    split_ifs <;> simp [(jumpPos i).le]
+
+private lemma leapsIncrease : StrictMono leaps := by
+  intro x y h
+  obtain ⟨r, lo, hi⟩ := exists_rat_btwn h
+  have e : listed (Denumerable.eqv ℚ r) = r := by simp [listed]
+  have gap := leapGap (n := Denumerable.eqv ℚ r) (e ▸ lo.le) (e ▸ hi)
+  linarith [jumpPos (Denumerable.eqv ℚ r)]
+
+private lemma leapsUnit (x : ℝ) : leaps x ∈ Icc (0:ℝ) 1 := by
+  refine ⟨tsum_nonneg fun n => by split_ifs <;> simp [(jumpPos n).le], ?_⟩
+  rw [← jumpSum.tsum_eq]
+  exact (leapSummable x).tsum_le_tsum (fun n => by split_ifs <;> simp [(jumpPos n).le])
+    jumpSum.summable
+
+private def skipped (n : ℕ) : Set ℝ := Ioo (leaps (listed n)) (leaps (listed n) + jump n)
+
+private lemma skippedUnit (n : ℕ) : skipped n ⊆ Icc 0 1 := by
+  rintro z ⟨lo, hi⟩
+  have gap := leapGap (le_refl (listed n)) (lt_add_one (listed n))
+  exact ⟨(leapsUnit _).1.trans lo.le, hi.le.trans (gap.trans (leapsUnit _).2)⟩
+
+private lemma leapsNotSkipped (x : ℝ) (n : ℕ) : leaps x ∉ skipped n := by
+  rintro ⟨lo, hi⟩
+  exact (leapGap le_rfl (leapsIncrease.lt_iff_lt.mp lo)).not_gt hi
+
+private lemma skippedDisjoint : Pairwise (Function.onFun Disjoint skipped) := by
+  have key {m n : ℕ} (h : listed m < listed n) : Disjoint (skipped m) (skipped n) :=
+    Set.disjoint_left.mpr fun z p q => ((leapGap le_rfl h).trans_lt q.1).not_gt p.2
+  intro m n h
+  rcases lt_trichotomy (listed m) (listed n) with l | e | l
+  · exact key l
+  · exact (h ((Denumerable.eqv ℚ).symm.injective (Rat.cast_injective e))).elim
+  · exact (key l).symm
+
+/-- The jumps use up all the length of the unit interval. -/
+private lemma unskippedNull : volume (Icc (0:ℝ) 1 \ ⋃ n, skipped n) = 0 := by
+  have total : volume (⋃ n, skipped n) = 1 := by
+    rw [measure_iUnion skippedDisjoint fun _ => measurableSet_Ioo]
+    simp only [skipped, Real.volume_Ioo, add_sub_cancel_left]
+    rw [← ENNReal.ofReal_tsum_of_nonneg (fun n => (jumpPos n).le) jumpSum.summable,
+      jumpSum.tsum_eq, ENNReal.ofReal_one]
+  rw [measure_sdiff (iUnion_subset skippedUnit)
+    (MeasurableSet.iUnion fun _ => measurableSet_Ioo).nullMeasurableSet (by simp [total]), total]
+  simp
+
 theorem exercise_7_3_4_b : ∃ f g : ℝ → ℝ, StrictMonoOn f (Icc 0 1) ∧ MapsTo f (Icc 0 1) (Icc 0 1) ∧
     RiemannIntegrable g 0 1 ∧ ¬ RiemannIntegrable (g ∘ f) 0 1 := by
-  have w : ∀ z : ℝ, ∃ u ∈ cantorSet, z ∈ Icc (0:ℝ) 1 → CantorFunction u = z := by
-    intro z
-    by_cases e : z ∈ Icc (0:ℝ) 1
-    · obtain ⟨u,hu,t⟩ := (show z ∈ CantorFunction '' cantorSet by rw [exercise_6_5_11_d.1]; exact e)
-      exact ⟨u,hu,fun _ => t⟩
-    obtain ⟨u,hu,_⟩ := (show (0:ℝ) ∈ CantorFunction '' cantorSet by rw [exercise_6_5_11_d.1]; simp)
-    exact ⟨u,hu,fun p => (e p).elim⟩
-  choose v hv t using w
-  let S := cantorSet ∩ CantorFunction ⁻¹' RationalPoints
-  have q (z) := cantorSet_subset_unitInterval (hv z)
-  have s : volume (closure S) = 0 :=
-    measure_mono_null (closure_minimal inter_subset_left isClosed_cantorSet) exercise_7_6_4
-  refine ⟨v,RealCharacteristic S,?_,fun z _ => q z,⟨_,charRI s zero_lt_one⟩,fun h => example_7_3_3 (transferRI h ?_)⟩
-  · intro x hx y hy l
-    by_contra! e
-    have k := exercise_6_5_11_b (q y) (q x) e
-    rw [t y hy,t x hx] at k
-    exact l.not_ge k
-  intro x hx
-  have r : v x ∈ S ↔ x ∈ RationalPoints := by simp [S,hv,t x hx]
+  let S := leaps '' RationalPoints
+  have s : volume (closure S) = 0 := by
+    refine measure_mono_null (closure_minimal ?_
+      (isClosed_Icc.sdiff (isOpen_iUnion fun _ => isOpen_Ioo))) unskippedNull
+    rintro _ ⟨x, _, rfl⟩
+    exact ⟨leapsUnit x, fun h => (mem_iUnion.mp h).elim (leapsNotSkipped x)⟩
+  refine ⟨leaps,RealCharacteristic S,leapsIncrease.strictMonoOn _,fun z _ => leapsUnit z,
+    ⟨_,charRI s zero_lt_one⟩,fun h => example_7_3_3 (transferRI h ?_)⟩
+  intro x _
+  have r : leaps x ∈ S ↔ x ∈ RationalPoints := leapsIncrease.injective.mem_set_image
   by_cases e : x ∈ RationalPoints
   · exact (indicator_of_mem e (fun _ => (1:ℝ))).trans (indicator_of_mem (r.mpr e) (fun _ => (1:ℝ))).symm
   exact (indicator_of_notMem e (fun _ => (1:ℝ))).trans (indicator_of_notMem (mt r.mp e) (fun _ => (1:ℝ))).symm
