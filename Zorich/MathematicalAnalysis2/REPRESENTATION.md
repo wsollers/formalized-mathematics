@@ -4810,3 +4810,12 @@ index and an interval index in its cover. The
 nonnegative series can be summed by rows, and
 its total is bounded by the geometric series,
 even if some numbers were skipped.
+
+PDF 127:9, 14–16. Use n ≥ 1 as in the coordinate
+list 1, …, n. Give the first axis length ε/2 and all
+others length one. The resulting interval has volume
+ε/2 and contains the point at its lower corner. As
+in the cited proof, part (b) applies to the union
+of these singleton sets. The same argument handles
+any countable set of points. A zero-dimensional
+extension would fail since an empty product is one.
