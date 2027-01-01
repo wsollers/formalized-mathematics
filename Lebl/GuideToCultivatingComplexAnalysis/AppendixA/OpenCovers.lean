@@ -1367,4 +1367,97 @@ theorem exercise_A_4_9 :
   exact Metric.mem_closedBall.mpr (unit n).le
 abbrev ContinuousUnitBallNotCompact := @exercise_A_4_9 -- 256:27-31
 
+/-- Polynomials of degree at most two on the closed unit
+interval. The quadratic coefficient may vanish. -/
+def intervalQuadratic (a b c : ℝ) : IntervalFunctions 0 1 :=
+  ⟨fun t => a + b * t.val + c * t.val ^ 2,
+    (continuous_const.add (continuous_const.mul continuous_subtype_val)).add
+      (continuous_const.mul (continuous_subtype_val.pow 2))⟩
+
+/-- Three evaluations bound all three coefficients. The
+values at 0, 1/2, 1 give a, a + b/2 + c/4, a + b + c. -/
+private theorem boundQuadraticCoefficients {a b c : ℝ}
+    (bound : ∀ t, |intervalQuadratic a b c t| ≤ 1) :
+    |a| ≤ 8 ∧ |b| ≤ 8 ∧ |c| ≤ 8 := by
+  have left := bound ⟨0, by constructor <;> norm_num⟩
+  have middle := bound ⟨1 / 2, by constructor <;> norm_num⟩
+  have right := bound ⟨1, by constructor <;> norm_num⟩
+  change |a + b * 0 + c * 0 ^ 2| ≤ 1 at left
+  change |a + b * (1 / 2) + c * (1 / 2) ^ 2| ≤ 1 at middle
+  change |a + b * 1 + c * 1 ^ 2| ≤ 1 at right
+  obtain ⟨lower₀, upper₀⟩ := abs_le.mp left
+  obtain ⟨lower₁, upper₁⟩ := abs_le.mp middle
+  obtain ⟨lower₂, upper₂⟩ := abs_le.mp right
+  refine ⟨abs_le.mpr ?_, abs_le.mpr ?_, abs_le.mpr ?_⟩ <;> constructor <;> linarith
+
+/-- On [0,1] both t and its square are at most one. Thus
+each coefficient contributes at most the Euclidean error
+of the coefficient triple to the uniform error. -/
+private theorem quadraticDistanceBound (p q : RealCoordinates 3) :
+    dist (intervalQuadratic (p 0) (p 1) (p 2))
+      (intervalQuadratic (q 0) (q 1) (q 2)) ≤ 3 * dist p q := by
+  apply (ContinuousMap.dist_le (by positivity)).mpr
+  intro t
+  rw [Real.dist_eq]
+  change |(p 0 + p 1 * t.val + p 2 * t.val ^ 2) -
+    (q 0 + q 1 * t.val + q 2 * t.val ^ 2)| ≤ _
+  have linear : |(p 1 - q 1) * t.val| ≤ dist p q := by
+    rw [abs_mul, abs_of_nonneg t.property.1]
+    exact (mul_le_of_le_one_right (abs_nonneg _) t.property.2).trans
+      (CoordinateDistanceBound p q 1)
+  have square : |(p 2 - q 2) * t.val ^ 2| ≤ dist p q := by
+    rw [abs_mul, abs_of_nonneg (sq_nonneg t.val)]
+    exact (mul_le_of_le_one_right (abs_nonneg _)
+      (pow_le_one₀ t.property.1 t.property.2)).trans (CoordinateDistanceBound p q 2)
+  rw [abs_le] at linear square ⊢
+  obtain ⟨lo, hi⟩ := abs_le.mp (CoordinateDistanceBound p q 0)
+  constructor <;> linarith
+
+/-- Exercise A.4.10, supplied proof. Extract a subsequence
+of coefficient triples in a compact box. Its uniform limit
+belongs to the closed unit ball and is still a quadratic. -/
+theorem exercise_A_4_10 :
+    IsCompact {f : IntervalFunctions 0 1 |
+      (∃ a b c, f = intervalQuadratic a b c) ∧ ∀ t, |f t| ≤ 1} := by
+  apply CompactnessBySubsequences.mpr
+  intro u member
+  choose a b c formula using fun n => (member n).1
+  let triples (n : ℕ) : RealCoordinates 3 := WithLp.toLp 2 ![a n, b n, c n]
+  have inside (n : ℕ) (i : Fin 3) : triples n i ∈ Set.Icc (-8 : ℝ) 8 := by
+    have bound := (member n).2
+    rw [formula n] at bound
+    obtain ⟨first, second, third⟩ := boundQuadraticCoefficients bound
+    fin_cases i
+    · exact abs_le.mp first
+    · exact abs_le.mp second
+    · exact abs_le.mp third
+  have box := compactCoordinateBox (n := 3) (fun _ => -8) (fun _ => 8)
+  obtain ⟨p, _, indices, increasing, converges⟩ :=
+    CompactnessBySubsequences.mp box triples inside
+  let f := intervalQuadratic (p 0) (p 1) (p 2)
+  have uniform : SequenceLimit (u ∘ indices) f := by
+    apply LimitByTails.mpr
+    intro ε positive
+    obtain ⟨M, close⟩ := LimitByTails.mp converges (ε / 3) (by positivity)
+    refine ⟨M, ?_⟩
+    intro n later
+    rw [Function.comp_apply, formula]
+    apply (quadraticDistanceBound (triples (indices n)) p).trans_lt
+    have near : dist (triples (indices n)) p < ε / 3 := close n later
+    linarith
+  have inBall (n : ℕ) : (u ∘ indices) n ∈ Metric.closedBall (0 : IntervalFunctions 0 1) 1 := by
+    apply Metric.mem_closedBall.mpr
+    apply (ContinuousMap.dist_le zero_le_one).mpr
+    intro t
+    rw [Real.dist_eq, ContinuousMap.zero_apply, sub_zero]
+    exact (member (indices n)).2 t
+  have closed := (BallMarginAndClosedBall (0 : IntervalFunctions 0 1) zero_lt_one).2.1
+  have limitInBall := NoLimitOutsideClosedSet closed inBall uniform
+  refine ⟨f, ⟨⟨p 0, p 1, p 2, rfl⟩, ?_⟩, indices, increasing, uniform⟩
+  intro t
+  have estimate := (ContinuousMap.dist_le zero_le_one).mp
+    (Metric.mem_closedBall.mp limitInBall) t
+  rwa [Real.dist_eq, ContinuousMap.zero_apply, sub_zero] at estimate
+abbrev CompactQuadraticFamily := @exercise_A_4_10 -- 256:32-41
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
