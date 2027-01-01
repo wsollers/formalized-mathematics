@@ -1,11 +1,11 @@
 import Lebl.BasicAnalysis2.Chapter10.Green
-import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Charts
+import Lebl.BasicAnalysis2.Background.Charts
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Chapter10
 open Set Complex Filter Metric Bornology
-open Lebl.GuideToCultivatingComplexAnalysis.Chapter03
-open Lebl.GuideToCultivatingComplexAnalysis.Chapter04
+open Lebl.BasicAnalysis2.Background.PlanePaths
+open Lebl.BasicAnalysis2.Background.PlaneCycles
 open scoped Real Topology Classical
 
 variable {γ : ℝ → ℂ} {a b t ε : ℝ} {v : ℂ}
@@ -56,7 +56,7 @@ private lemma shortNormal (loop : SimpleLoop γ a b) (inside : t ∈ Ioo a b)
     mem_nhdsWithin.mp (realPart.eventually_ne (c := 0) one_ne_zero)
   by_cases remains : (Icc a b \ W).Nonempty
   · have cont : ContinuousOn u (Icc a b) :=
-      ((p052_l28 loop.1.1).sub continuousOn_const).div_const v
+      ((continuousAcrossCorners loop.1.1).sub continuousOn_const).div_const v
     obtain ⟨r, hr, nearest⟩ := (isCompact_Icc.diff openW).exists_isMinOn remains
       (cont.norm.mono sdiff_subset)
     have away : 0 < ‖u r‖ := norm_pos_iff.mpr (div_ne_zero
@@ -116,11 +116,11 @@ private lemma normalJump (loop : SimpleLoop γ a b) (inside : t ∈ Ioo a b)
       ((rightDisplacement s).symm.trans (sub_eq_zero.mpr hit))
   refine ⟨avoidLeft, avoidRight, ?_⟩
   have span := (Pieces.lt loop.1.1).le
-  have cont := p052_l28 loop.1.1
+  have cont := continuousAcrossCorners loop.1.1
   have base := left_mem_Icc.mpr span
-  obtain ⟨F, first, _⟩ := p093_l32 span cont avoidLeft
+  obtain ⟨F, first, _⟩ := followFromChosenSheet span cont avoidLeft
     (exp_log (sub_ne_zero.mpr fun hit => avoidLeft ⟨a, base, hit⟩))
-  obtain ⟨G, second, _⟩ := p093_l32 span cont avoidRight
+  obtain ⟨G, second, _⟩ := followFromChosenSheet span cont avoidRight
     (exp_log (sub_ne_zero.mpr fun hit => avoidRight ⟨a, base, hit⟩))
   have liftRatio : follows ratio 0 a b (F - G) := by
     refine ⟨first.1.sub second.1, ?_⟩
@@ -171,9 +171,9 @@ private lemma normalJump (loop : SimpleLoop γ a b) (inside : t ∈ Ioo a b)
     (fun s hs different => by rw [sub_zero]; exact slit s hs different) before after
   simp only [Pi.sub_apply] at jump
   change Winding (loopChain loop) left - Winding (loopChain loop) right = 1
-  simp only [Winding, definition_4_1_1, Along, p058_l90, loopChain, List.map_cons, List.map_nil,
+  simp only [Winding, Along, loopChain, List.map_cons, List.map_nil,
     List.sum_cons, List.sum_nil, Int.cast_one, one_mul, add_zero, Track.run]
-  rw [Lebl.GuideToCultivatingComplexAnalysis.Chapter04.p095_l03 loop.1.1 avoidLeft first, Lebl.GuideToCultivatingComplexAnalysis.Chapter04.p095_l03 loop.1.1 avoidRight second, ← mul_sub,
+  rw [Lebl.BasicAnalysis2.Background.PlaneCycles.branchTelescoping loop.1.1 avoidLeft first, Lebl.BasicAnalysis2.Background.PlaneCycles.branchTelescoping loop.1.1 avoidRight second, ← mul_sub,
     inv_mul_eq_one₀ tau_ne]
   unfold τ
   linear_combination -jump
@@ -252,7 +252,7 @@ private lemma windingLevels (loop : SimpleLoop γ a b) :
     ∃ high : ℂ, (high = 1 ∨ high = 0) ∧
       ∀ z ∉ γ '' Icc a b, Winding (loopChain loop) z = high ∨
         Winding (loopChain loop) z = high - 1 := by
-  obtain ⟨inner, outer, _, _, _, split, unit, zero⟩ := theorem_4_7_3 loop
+  obtain ⟨inner, outer, _, _, _, split, unit, zero⟩ := piecewiseJordanCurveTheorem loop
   have location (z) (hz : z ∉ γ '' Icc a b) : z ∈ inner ∨ z ∈ outer := by
     have here : z ∈ connectedComponentIn (γ '' Icc a b)ᶜ z := mem_connectedComponentIn hz
     exact (split z hz).imp (fun e => e.subset here) (fun e => e.subset here)
@@ -333,7 +333,7 @@ private lemma loopImage (loop : Loop) :
   rfl
 
 private lemma loopCompact (loop : Loop) : IsCompact loop.trace := by
-  have compact := isCompact_Icc.image_of_continuousOn (p052_l28 loop.complexSimple.1.1)
+  have compact := isCompact_Icc.image_of_continuousOn (continuousAcrossCorners loop.complexSimple.1.1)
   rw [loopImage] at compact
   simpa [image_image] using compact.image planeChart.symm.continuous
 
@@ -515,7 +515,7 @@ private lemma indexInside (loop : Loop) (x : Plane) (off : x ∉ loop.trace) :
     (Encloses loop x ↔ TurnIndex loop x ≠ 0) ∧
       (TurnIndex loop x = 0 ∨ TurnIndex loop x = 1 ∨ TurnIndex loop x = -1) := by
   obtain ⟨inner, outer, ⟨_, bounded⟩, ⟨_, unbounded⟩, _, split, unit, zero⟩ :=
-    theorem_4_7_3 loop.complexSimple
+    piecewiseJordanCurveTheorem loop.complexSimple
   have misses : planeChart x ∉ loop.complexPath '' Icc loop.a loop.b := by
     rwa [loopImage, planeChart.injective.mem_set_image]
   have here := mem_connectedComponentIn (show planeChart x ∈

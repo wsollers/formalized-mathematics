@@ -100,9 +100,9 @@ counterexamples are separate records, not extra exercise parts.
 | 10.7 Substitution | 134–138 | 6 | 6 | 34 | 2 | 1 |
 
 The new proof of consistent sides in §10.6 (page 128, `p128_l19`)
-supplies the omitted argument using Lebl's local separation and
-piecewise regular Jordan curve theorem from §4.7 of his complex
-analysis guide. In coordinates along the tangent, the ratio of the
+supplies the omitted argument using local separation and the
+piecewise regular Jordan curve theorem. Both are proved in this
+book's `Background` modules. In coordinates along the tangent, the ratio of the
 two displacements crosses the logarithm cut once. Its jump makes
 the left index one greater than the right. The exterior side is
 locally connected and the domain is connected, so the interior
@@ -117,8 +117,10 @@ only loop and its bounded side contains the domain.
 Theorem 10.6.4 on page 129 (`theorem_10_6_4`) now has a supplied
 proof for the full domain class. Lebl gives the graph computation
 and suggests cutting the general domain into pieces. The new proof
-uses the cycle identity in §4.6 of his *Guide to Cultivating Complex
-Analysis* to avoid assuming that geometric step. The orientation
+uses Green's identity for cycles to avoid assuming that geometric
+step. That identity is proved in `Background/AreaIdentity.lean`; the
+argument follows §4.6 of Lebl's complex analysis guide, but nothing is
+imported from that book. The orientation
 argument matches each given loop with its signed boundary component.
 The coordinate change preserves area and turns the sum of Chapter 9
 work integrals into the real form of the cycle integral.

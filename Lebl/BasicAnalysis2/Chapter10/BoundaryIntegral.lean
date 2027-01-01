@@ -1,13 +1,13 @@
 import Lebl.BasicAnalysis2.Chapter10.Side
 import Lebl.BasicAnalysis2.Chapter10.GraphBoundary
-import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.GreenConsequences
-import Lebl.GuideToCultivatingComplexAnalysis.Chapter04.Orientation
+import Lebl.BasicAnalysis2.Background.AreaIdentity
+import Lebl.BasicAnalysis2.Background.Orientation
 
 noncomputable section
 namespace Lebl.BasicAnalysis2.Chapter10
 open Set Complex Filter Metric Bornology MeasureTheory
-open Lebl.GuideToCultivatingComplexAnalysis.Chapter03
-open Lebl.GuideToCultivatingComplexAnalysis.Chapter04
+open Lebl.BasicAnalysis2.Background.PlanePaths
+open Lebl.BasicAnalysis2.Background.PlaneCycles
 open scoped Real Topology Classical
 open Chapter08 hiding I
 variable {s : Set Plane} {n : ℕ} {γ : ℝ → ℂ} {a b : ℝ}
@@ -24,7 +24,7 @@ lemma image (loop : Loop) : loop.complexPath '' Icc loop.a loop.b = drawn loop :
 
 lemma characterized (loop : SimpleLoop γ a b) {z : ℂ} (off : z ∉ γ '' Icc a b) :
     Winding (loopChain loop) z ≠ 0 ↔ IsBounded (connectedComponentIn (γ '' Icc a b)ᶜ z) := by
-  obtain ⟨inner,outer,⟨_,bounded⟩,⟨_,unbounded⟩,_,split,unit,zero⟩ := theorem_4_7_3 loop
+  obtain ⟨inner,outer,⟨_,bounded⟩,⟨_,unbounded⟩,_,split,unit,zero⟩ := piecewiseJordanCurveTheorem loop
   have here := mem_connectedComponentIn (show z ∈ (γ '' Icc a b)ᶜ from off)
   rcases split _ off with inside | outside
   · have index := unit.imp (fun h => h _ (inside.subset here)) (fun h => h _ (inside.subset here))
@@ -41,7 +41,7 @@ lemma signedIndex {w : ℤ × Track univ} {S D U : Set ℂ} (choice : OrientedLo
   have h := characterized choice.simple (z := z) (by rwa [same])
   rw [same] at h
   have e : Winding [w] z = (w.1 : ℂ) * Winding (loopChain choice.simple) z := by
-    simp [Winding,definition_4_1_1,loopChain,Along,p058_l90,Track.run]; ring
+    simp [Winding,loopChain,Along,Track.run]; ring
   rw [e,← h]
   rcases choice.once with first|second <;> simp [*]
 
@@ -84,15 +84,15 @@ def contours (paths : Fin n → Loop) : List (ℤ × Track univ) :=
 
 lemma contourSum (paths : Fin n → Loop) (f : ℂ → ℂ) :
     Along (contours paths) f = ∑ i, (curve (paths i)).run f := by
-  simp only [contours,Along,p058_l90,List.map_map,Function.comp_def,Int.cast_one,one_mul]
+  simp only [contours,Along,List.map_map,Function.comp_def,Int.cast_one,one_mul]
   rw [← List.sum_toFinset _ (Finset.univ : Finset (Fin n)).nodup_toList,Finset.toList_toFinset]
 
 lemma contourIndex (paths : Fin n → Loop) (z : ℂ) :
     Winding (contours paths) z = ∑ i, Winding (loopChain (paths i).complexSimple) z := by
-  simp only [Winding,definition_4_1_1,contourSum,Finset.mul_sum]
+  simp only [Winding,contourSum,Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro i _
-  simp [curve,loopChain,Along,p058_l90,Track.run]
+  simp [curve,loopChain,Along,Track.run]
 
 lemma oriented (domain : PiecewiseDomain s) (paths : Fin n → Loop)
     (apart : Pairwise (Function.onFun Disjoint fun j => (paths j).trace))
@@ -138,7 +138,7 @@ lemma oriented (domain : PiecewiseDomain s) (paths : Fin n → Loop)
       ← planeChart.image_closure]
     exact image_mono domain.2.2.2.1
   obtain ⟨chosen,other,outer,member,assigned,holes,inside⟩ :=
-    p120_l17 piecewise connected jordan coverage
+    outerBoundaryIndex piecewise connected jordan coverage
   have same (z : ℂ) (hz : z ∉ frontier D) :
       Winding (contours paths) z = Winding (boundaryChain B chosen) z := by
     rw [contourIndex,boundarySum,show B = Finset.univ.image S from rfl,
@@ -163,7 +163,7 @@ lemma oriented (domain : PiecewiseDomain s) (paths : Fin n → Loop)
     exact (same z (fun h => h.2 (opened.interior_eq.symm ▸ hz))).trans (inside z hz)
   intro z hz
   exact (same z (fun h => hz h.1)).trans
-    (p121_l03 piecewise connected coverage assigned member holes hz).2
+    (uniqueHoleCancellation piecewise connected coverage assigned member holes hz).2
 
 end Contours
 
@@ -292,7 +292,7 @@ open RealCoordinates Contours
 
 /-- 129:23–36. The two graph computations in GraphBoundary are Lebl's direct proof in the
 type III case. To cover arbitrary piecewise smooth domains without presupposing
-a finite subdivision, use the integral identity for cycles in the Guide, §4.6. -/
+a finite subdivision, use the integral identity for cycles proved in `Background.AreaIdentity`. -/
 theorem theorem_10_6_4 (domain : PiecewiseDomain s) (paths : Fin n → Loop)
     (apart : Pairwise (Function.onFun Disjoint fun j => (paths j).trace))
     (boundary : frontier s = ⋃ j, (paths j).trace) (positive : ∀ i, PositiveLoop s (paths i))
@@ -308,7 +308,7 @@ theorem theorem_10_6_4 (domain : PiecewiseDomain s) (paths : Fin n → Loop)
     apply (union_subset subset_closure frontier_subset_closure).trans
     rw [← planeChart.image_closure]
     exact image_mono inside
-  have identity := (theorem_4_6_1 cycle (planeChart.isOpenMap _ opened) sub (smooth p) (smooth q)).1
+  have identity := (greenForUnitCycles cycle (planeChart.isOpenMap _ opened) sub (smooth p) (smooth q)).1
   have first := (smooth p).continuousOn.mono (subset_union_right.trans sub)
   have second := (smooth q).continuousOn.mono (subset_union_right.trans sub)
   have c : ContinuousOn (complexF (coefficient P) (coefficient Q)) (trace (contours paths)) :=
@@ -328,9 +328,9 @@ theorem theorem_10_6_4 (domain : PiecewiseDomain s) (paths : Fin n → Loop)
       apply Subset.trans _ (frontier_subset_closure.trans inside)
       rw [boundary]
       exact subset_iUnion (fun j => (paths j).trace) i
-    have convert := p114_l41 (paths i).complexPath (paths i).a (paths i).b
+    have convert := realComplexFormConversion (paths i).complexPath (paths i).a (paths i).b
       (coefficient P) (coefficient Q)
-    rw [(p114_l41 _ _ _ _ _).1,convert.2.1,convert.2.2.1]
+    rw [(realComplexFormConversion _ _ _ _ _).1,convert.2.1,convert.2.2.1]
     exact (work _ (p.continuousOn.mono onPath) (q.continuousOn.mono onPath)).symm
   apply setIntegral_congr_fun domain.2.2.1.measurableSet
   intro x hx
