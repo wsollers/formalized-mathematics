@@ -183,7 +183,6 @@
     {"id":"theorem_10_21","pdf":[223,225],"lines":[25,11],"issue":"The flag-count argument needs an actual polyhedral presentation, spherical links and comparison with the topological invariant."},
     {"id":"p223_l30","pdf":[223,223],"lines":[29,35],"issue":"No construction of a compatible spherical-link decomposition from the local charts."},
     {"id":"theorem_10_22","pdf":[225,225],"lines":[13,16],"issue":"The numerical converse for paired shells does not prove the geometric criterion or justify the required local regularity for arbitrary identifications."},
-    {"id":"p228_l19","pdf":[228,228],"lines":[19,21],"issue":"Neither a Peano existence argument nor the necessary compactness of approximate integral curves is supplied by the smooth local theorem."},
     {"id":"p230_l27","pdf":[230,230],"lines":[27,30],"issue":"The earlier ambient Schoenflies extension remains open."},
     {"id":"p230_l31","pdf":[230,230],"lines":[31,40],"issue":"An identification taking the standard positive loop to the integral fundamental class is missing."},
     {"id":"p230_l40","pdf":[230,230],"lines":[40,40],"issue":"The cellular computation does not yet give the singular homology coordinate. In dimension zero the analogous statement needs reduced homology."},

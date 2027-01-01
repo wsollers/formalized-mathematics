@@ -21,9 +21,9 @@ Statements whose corrected version is unproved stay open.
 | Chapter08, §§8.1–8.2 | 176–189 | 104 | 1 | 6 | 10 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 103 | 13 | 3 | 13 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 107 | 2 | 5 | 20 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 204 | 4 | 10 | 40 | 258 | 18/25 drafted, 1 repaired, 6 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 205 | 4 | 10 | 39 | 258 | 18/25 drafted, 1 repaired, 6 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1608 | 61 | 51 | 223 | 1943 | 178/218 as printed, 5 repaired, 19 partial, 16 outstanding |
+| Book | 7–261 | 1609 | 61 | 51 | 222 | 1943 | 178/218 as printed, 5 repaired, 19 partial, 16 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -335,7 +335,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 223 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 222 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not

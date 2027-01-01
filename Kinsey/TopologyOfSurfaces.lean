@@ -193,6 +193,7 @@ import Kinsey.TopologyOfSurfaces.Chapter10.Ceiling
 import Kinsey.TopologyOfSurfaces.Chapter10.Twists
 import Kinsey.TopologyOfSurfaces.Chapter10.Links
 import Kinsey.TopologyOfSurfaces.Chapter11.Fields
+import Kinsey.TopologyOfSurfaces.Chapter11.Existence
 import Kinsey.TopologyOfSurfaces.Chapter11.Trajectories
 import Kinsey.TopologyOfSurfaces.Chapter11.Potentials
 import Kinsey.TopologyOfSurfaces.Chapter11.Degree
