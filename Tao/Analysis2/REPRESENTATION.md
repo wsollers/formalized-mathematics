@@ -2590,8 +2590,19 @@ same continuous periodic space. The formula on PDF 117 gives the
 expansion of f ∗ P by multiplying each coefficient by the corresponding
 Fourier coefficient of f. Apply Corollary 5.3.6 to both expansions.
 At every frequency outside the band both coefficients are zero.
-Uniform polynomial approximation and an integral bound pass the
-finite formula to general inputs. Parseval follows by polarization
+
+For the second assertion, fix n and choose a positive bound M for
+the modulus of f. Use Theorem 5.4.1 to approximate g within
+δ = ε/(M + |f̂(n)|) by P. The convolution error at each x is
+the integral of a function bounded in modulus by Mδ. To justify
+the corresponding estimate on this integral z, treat zero separately.
+Multiply the integrand by the conjugate of z. Its real part has
+Darboux integral |z|² and is bounded by |z|Mδ, so |z| ≤ Mδ.
+By Cauchy–Schwarz and the comparison of norms, taking a Fourier
+coefficient increases neither uniform error bound. Apply the
+polynomial identity, then add the bounds Mδ and |f̂(n)|δ to get ε.
+
+Parseval follows by polarization
 of the sum and difference and a second application to i times the
 first input. Arbitrary periods use the substitution x ↦ Lx.
 
