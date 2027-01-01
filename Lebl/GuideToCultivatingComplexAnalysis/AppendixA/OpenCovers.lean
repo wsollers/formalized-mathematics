@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
+import Mathlib.SetTheory.Cardinal.SchroederBernstein
 import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Order.OrderIsoNat
 import Mathlib.Topology.Order.MonotoneConvergence
@@ -1207,5 +1208,58 @@ theorem exercise_A_4_7 {K : Set X} (compact : IsCompact K) : CompleteSpace K := 
     _ < ε / 2 + ε / 2 := add_lt_add (pairwiseClose n later (indices j) late) close
     _ = ε := add_halves ε
 abbrev CompactImpliesComplete := @exercise_A_4_7 -- 256:24-25
+
+/-- Exercise A.4.8, supplied proof. Compression embeds the
+line in the closed interval and inclusion embeds the interval
+in the line. Use a bijection to measure distances there. -/
+theorem exercise_A_4_8 :
+    ∃ d : ℝ → ℝ → ℝ, MetricConditions d ∧ CompactForDistance d Set.univ := by
+  let I := Set.Icc (-1 : ℝ) 1
+  let embed (x : ℝ) : I := ⟨compressReal x, abs_le.mp (compressedGap x).2.le⟩
+  have injective : Function.Injective embed := by
+    intro x y same
+    have equal : compressReal x = compressReal y := congrArg Subtype.val same
+    rw [← recoverCompressed x, ← recoverCompressed y, equal]
+  obtain ⟨f, bijective⟩ := Function.Embedding.schroeder_bernstein
+    (g := (Subtype.val : I → ℝ)) injective Subtype.val_injective
+  let e : ℝ ≃ I := Equiv.ofBijective f bijective
+  let d (x y : ℝ) := dist (e x) (e y)
+  have metric : MetricConditions d :=
+    ⟨fun _ _ => dist_nonneg, fun _ _ => dist_eq_zero.trans e.injective.eq_iff,
+      fun _ _ => dist_comm _ _, fun _ _ _ => dist_triangle _ _ _⟩
+  refine ⟨d, metric, ?_⟩
+  intro ι U openSets covers
+  -- Transfer each open set to I and choose an ambient open
+  -- representative using Proposition A.2.10.
+  have relative (i : ι) : IsOpen (e.symm ⁻¹' U i) := by
+    apply (OpenAndClosedCriteria _).1.mpr
+    intro x inside
+    obtain ⟨r, positive, fits⟩ := openSets i (e.symm x) inside
+    refine ⟨r, positive, ?_⟩
+    intro y near
+    apply fits (e.symm y)
+    unfold d
+    rw [e.apply_symm_apply, e.apply_symm_apply]
+    exact Metric.mem_ball.mp near
+  choose V ambient trace using fun i => (RelativeOpenness I _).mp (relative i)
+  have transfer (i : ι) (x : I) : x.val ∈ V i ↔ e.symm x ∈ U i := by
+    change x ∈ Subtype.val ⁻¹' V i ↔ _
+    rw [trace i]
+    exact Iff.rfl
+  have cover : AmbientOpenCover I V := by
+    refine ⟨ambient, ?_⟩
+    intro x member
+    let p : I := ⟨x, member⟩
+    obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (covers (Set.mem_univ (e.symm p)))
+    exact Set.mem_iUnion.mpr ⟨i, (transfer i p).mpr inside⟩
+  obtain ⟨t, finiteCover⟩ :=
+    selectFiniteSubcover (SegmentSequentialAndCoverCompactness (-1) 1).2 V cover
+  refine ⟨t, ?_⟩
+  intro x _
+  obtain ⟨i, chosen, inside⟩ := Set.mem_iUnion₂.mp (finiteCover (e x).property)
+  refine Set.mem_iUnion₂.mpr ⟨i, chosen, ?_⟩
+  have original := (transfer i (e x)).mp inside
+  rwa [e.symm_apply_apply] at original
+abbrev RemetrizeRealsCompactly := @exercise_A_4_8 -- 256:26-26
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
