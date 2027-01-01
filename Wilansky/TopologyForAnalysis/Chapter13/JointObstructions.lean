@@ -24,6 +24,7 @@ lemma membersOfJoint (joint : Joint read t univ) (f : F) : Continuous (read f) :
   letI := t
   exact (globalJoint.mp joint).comp (continuous_const.prodMk continuous_id)
 
+-- Continuity of each member added because of Errata Wilansky-083.
 theorem problem_13_1_110_corrected (members : ∀ f, Continuous (read f)) :
     Joint read (generateFrom {A | ∃ f G, IsOpen G ∧ A = Window read (read f ⁻¹' G) G}) univ := by
   letI := generateFrom {A | ∃ f G, IsOpen G ∧ A = Window read (read f ⁻¹' G) G}
@@ -40,6 +41,7 @@ theorem problem_13_1_110_corrected (members : ∀ f, Continuous (read f)) :
 abbrev InverseImageWindowsForContinuousMembers := @problem_13_1_110_corrected -- 302:52-56 | Matching source inverse images to open targets works for continuous members.
 
 def CoverTests (cover : Set (Set X)) := {S | IsClosed S ∧ ∃ A ∈ cover, S ⊆ A}
+-- Continuity of each member added because of Errata Wilansky-083.
 theorem problem_13_1_111_corrected [RegularSpace X] (members : ∀ f, Continuous (read f))
     (cover : Set (Set X)) (opened : ∀ A ∈ cover, IsOpen A) (covers : ⋃₀ cover = univ) :
     Joint read (SetOpen read (CoverTests cover)) univ := by

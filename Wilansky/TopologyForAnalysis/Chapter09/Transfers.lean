@@ -51,6 +51,7 @@ theorem problem_9_1_103_note_counterexample : CompleteSpace ℝ ∧ BoundedImpli
     fun bounded => Chapter07.problem_7_2_2 (problem_9_1_103_real _ bounded)⟩
 abbrev CompleteLineNeedNotBeBounded := problem_9_1_103_note_counterexample
 
+-- Compact subsets in place of complete ones because of Errata Wilansky-051.
 theorem problem_9_1_103_note_corrected {M : Type*} [MetricSpace M] [CompleteSpace M]
     (property : BoundedImpliesTotallyBounded M) (S : Set M) :
     IsCompact S ↔ IsClosed S ∧ Bornology.IsBounded S :=

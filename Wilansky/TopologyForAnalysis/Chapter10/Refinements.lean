@@ -67,6 +67,7 @@ theorem problem_10_2_121_local (layers : ℕ → Set (Set X))
     dist_triangle y center x,dist_comm center x]
 abbrev BallRefinementsGivePointwiseSubsets := @problem_10_2_121_local
 
+-- The members of each refinement are open because of Errata Wilansky-071.
 theorem problem_10_2_121_corrected (layers : ℕ → Set (Set X))
     (refines : ∀ n, RefinesCover (layers n) (range fun x : X => ball x (reciprocal n)))
     (opened : ∀ n, ∀ V ∈ layers n, IsOpen V) : IsTopologicalBasis (⋃ n, layers n) := by

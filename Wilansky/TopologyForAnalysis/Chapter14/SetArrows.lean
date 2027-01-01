@@ -21,6 +21,7 @@ theorem problem_14_3_1_c_counterexample :
   rintro ⟨⟨inverse⟩⟩
   exact (inverse.retraction ()).elim
 abbrev EmptySourceObstructsCoretraction := problem_14_3_1_c_counterexample -- 333:15 | No function from a singleton to the empty set exists.
+-- `[Nonempty X]` added because of Errata Wilansky-088.
 theorem problem_14_3_1_c_corrected [Nonempty X] (f : X ⟶ Y) : Mono f ↔ IsSplitMono f := by
   refine ⟨fun monic => ?_,fun split => inferInstance⟩
   obtain ⟨r,left⟩ := ((mono_iff_injective f).mp monic).hasLeftInverse
@@ -38,6 +39,7 @@ theorem problem_14_3_1_e_counterexample : ¬ CategoryTheory.Injective Empty := b
   obtain ⟨f,monic,fails⟩ := problem_14_3_1_c_counterexample
   exact fails (problem_14_3_105_a f)
 abbrev EmptyNotInjectiveObject := problem_14_3_1_e_counterexample -- 333:16 | Extension to a singleton would supply an element of the empty set.
+-- `[Nonempty X]` added because of Errata Wilansky-088.
 theorem problem_14_3_1_e_corrected (X : Type u) [Nonempty X] : CategoryTheory.Injective X := by
   constructor
   intro Y Z f i monic
@@ -135,6 +137,7 @@ instance : Category FoldObject where
   comp_id _ := Subtype.ext rfl
   assoc _ _ _ := Subtype.ext rfl
 
+-- Two constant maps from `Y` to `X` added because of Errata Wilansky-089.
 theorem problem_14_3_4_corrected :
     ∃ f : FoldObject.triple ⟶ FoldObject.pair, Mono f ∧ ¬ Function.Injective f.val := by
   refine ⟨⟨folding,.inl rfl⟩,⟨?_⟩,problem_14_3_4_cancel.2.2⟩

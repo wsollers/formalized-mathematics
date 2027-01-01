@@ -8,6 +8,7 @@ namespace Wilansky.TopologyForAnalysis.Chapter13
 open Set Topology TopologicalSpace Filter
 variable {X Y F : Type*} [TopologicalSpace Y] {read : F → X → Y}
 
+-- The family contains every constant function because of Errata Wilansky-082.
 theorem problem_13_1_102_corrected [Nonempty X] (contains : ∀ y, ∃ f, read f = fun _ => y) :
     @Dense F (SetOpen read {univ}) {f | ∀ x y, read f x = read f y} := by
   letI := SetOpen read {univ}

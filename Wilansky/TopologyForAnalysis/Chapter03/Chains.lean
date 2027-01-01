@@ -107,6 +107,7 @@ theorem problem_3_3_107_counterexample : ([1] : Word) < [1,0] ∧
       cases impossible
 abbrev ImmediateWordSuccessor := problem_3_3_107_counterexample
 
+-- `v` is not `u` followed by the first letter because of Errata Wilansky-010.
 theorem problem_3_3_107_corrected (u v : Word) (ordered : u < v) (notNext : v ≠ u ++ [0]) :
     ∃ w, u < w ∧ w < v := by
   refine ⟨u ++ [0],?_,?_⟩

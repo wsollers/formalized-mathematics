@@ -331,6 +331,7 @@ abbrev ClosedCompactSetsNeedNotSurviveSquaring := p365_l92
 
 universe u v
 
+-- `[T2Space Z]` added because of Errata Wilansky-113.
 theorem p386_l38_corrected {Z : Type u} [TopologicalSpace Z] [T2Space Z]
     [CompactlyCoherentSpace Z] :
     ∃ (A : Type u) (_ : TopologicalSpace A), LocallyCompactSpace A ∧ T2Space A ∧
@@ -382,6 +383,7 @@ theorem p365_l57_counterexample : @Pseudofinite Bool ⊤ ∧
   exact Bool.false_ne_true (show false ∈ ({true} : Set Bool) by rw [full]; trivial)
 abbrev TwoIndistinguishablePointsPassCompactTests := p365_l57_counterexample
 
+-- `[T1Space X]` added because of Errata Wilansky-099.
 theorem p365_l57_corrected [T1Space X] (small : Pseudofinite X)
     (nondiscrete : ¬ DiscreteTopology X) : ¬ CompactlyCoherentSpace X :=
   fun _ => nondiscrete (problem_8_1_115_a small)

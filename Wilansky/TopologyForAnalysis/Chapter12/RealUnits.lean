@@ -124,6 +124,7 @@ theorem problem_12_3_8_topology :
   simpa [Metric.mem_ball,Real.dist_eq,signLog,show 0 < x.val from pos] using small
 abbrev PrintedLogRadiusStillGivesOrdinaryUnitNeighborhoods := problem_12_3_8_topology -- 285:34-37
 
+-- The logarithm is capped at 1 because of Errata Wilansky-075.
 theorem problem_12_3_8_corrected :
     let p := fun x : ℝˣ => min (signLog x.val) 1
     AbsoluteValueFunction p ∧

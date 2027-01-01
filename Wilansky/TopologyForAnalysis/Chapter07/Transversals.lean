@@ -90,6 +90,7 @@ theorem problem_7_3_205_measure_counterexample :
     (show 1 < x from high pair.1).not_ge pair.2.2⟩
 abbrev TransversalAvoidingUnitInterval := problem_7_3_205_measure_counterexample
 
+-- The conclusion is about the whole set `A` because of Errata Wilansky-035.
 theorem problem_7_3_205_measure_corrected {A : Set ℝ} (represents : RepresentsRationalCosets A) :
     ¬ NullMeasurableSet A volume := by
   intro measurable

@@ -118,6 +118,7 @@ theorem problem_10_1_114 (S : Set (ℝ × ℝ)) (vertical : ∀ x : ℝ, ∃! y,
     bijective.1.isEmbedding_induced
 abbrev GraphAdmitsCoarserCompactMetricTopology := problem_10_1_114
 
+-- `[NoncompactSpace X]` added because of Errata Wilansky-065.
 theorem problem_10_1_203_corrected [NoncompactSpace X] [MetrizableSpace (OnePoint X)] :
     letI := metrizableSpaceMetric (OnePoint X)
     HCompletion ((↑) : X → OnePoint X) :=

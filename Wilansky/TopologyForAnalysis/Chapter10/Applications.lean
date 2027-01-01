@@ -32,6 +32,7 @@ theorem p212_l33_counterexample :
   exact Or.inr ⟨⟨U,member⟩,⟨0,opened U member 0 x (Nat.zero_le x) hit,mem_of_mem_nhds near⟩,rfl⟩
 abbrev NormalNonSeparatedFamilyTestsDiffer := p212_l33_counterexample
 
+-- `[CompletelyRegularSpace X]` added because of Errata Wilansky-069.
 theorem problem_10_2_108_corrected [CompletelyRegularSpace X] (bounded : Pseudocompact X)
     {S : Set X} (regularClosed : closure (interior S) = S) : Pseudocompact S := by
   by_contra failure

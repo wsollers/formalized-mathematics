@@ -54,6 +54,7 @@ theorem p376_l26_counterexample : @Hemicompact (ℝ × ℕ) columns ∧
   ⟨emptyCobase,fun _ => p366_l29_counterexample.2 inferInstance⟩
 abbrev EmptyClosedCompactTestsNeedNotGiveSigmaCompact := p376_l26_counterexample
 
+-- `[R0Space X]` added because of Errata Wilansky-084.
 theorem p366_l29_corrected {X : Type*} [TopologicalSpace X] [R0Space X]
     (hemi : Hemicompact X) : LindelofSpace X := by
   haveI := p376_l26_corrected hemi

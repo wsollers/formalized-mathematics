@@ -74,6 +74,7 @@ theorem problem_12_3_108_counterexample :
   exact Nat.lt_succ_self _
 abbrev IndiscreteRationalCircleHasUnboundedTorsion := problem_12_3_108_counterexample -- 286:45-51 AddCircle.addOrderOf_period_div
 
+-- `[T2Space G]` added because of Errata Wilansky-076.
 theorem problem_12_3_108_corrected {G : Type*} [CommGroup G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] [T2Space G] (torsion : ∀ x : G, IsOfFinOrder x) :
     ∃ x : G, ∀ y : G, orderOf y ≤ orderOf x := by

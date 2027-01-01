@@ -147,6 +147,7 @@ theorem p081_l31_t35 : T35Space Grid ∧ ¬ T4Space Grid := by
 abbrev TychonoffGridNotNormal := p081_l31_t35
 end
 
+-- The pieces are pairwise disjoint because of Errata Wilansky-016.
 theorem problem_4_1_123_corrected {X : Type*} [TopologicalSpace X] {ι : Type*}
     (pieces : ι → Set X) (opened : ∀ i, IsOpen (pieces i))
     (normal : ∀ i, NormalSpace (pieces i)) (apart : Pairwise (fun i j => Disjoint (pieces i) (pieces j)))

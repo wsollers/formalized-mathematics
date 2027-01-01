@@ -54,6 +54,7 @@ theorem problem_4_2_203_counterexample : Dense (univ : Set ℝ) ∧
     ¬ ∃ x ∉ (univ : Set ℝ), ¬ Continuous ((insert x univ).restrict (RealIndicator rationals)) :=
   ⟨dense_univ,fun continuous => problem_4_2_16.2 0 zeroRational continuous.continuousAt,by simp⟩
 abbrev DenseWholeDomainHasNoExtraPoint := problem_4_2_203_counterexample
+-- `D ≠ univ` added because of Errata Wilansky-018.
 theorem problem_4_2_203_corrected [RegularSpace Y] (failure : ¬ Continuous f)
     (dense : Dense D) (proper : D ≠ univ) : ∃ x ∉ D, ¬ Continuous ((insert x D).restrict f) := by
   by_contra! allContinuous

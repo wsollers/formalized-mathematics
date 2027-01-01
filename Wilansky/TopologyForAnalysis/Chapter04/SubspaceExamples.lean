@@ -58,6 +58,7 @@ abbrev ProposedReciprocalTargetOmitsZero := problem_4_3_104_hint_counterexample
 def convergentReciprocals := insert (0:ℝ) (range reciprocal)
 def positiveReciprocals : Set convergentReciprocals := Subtype.val ⁻¹' range reciprocal
 def collapsedReciprocals := convergentReciprocals \ {1}
+-- The target contains 0 because of Errata Wilansky-022.
 theorem problem_4_3_104_hint_corrected :
     Dense positiveReciprocals ∧ ∃ f : convergentReciprocals → collapsedReciprocals,
       Continuous f ∧ InjOn f positiveReciprocals ∧

@@ -105,6 +105,7 @@ theorem problem_5_4_7 [CompactSpace X] [PreconnectedSpace X] (g : C(X,ℝ)) :
   | inr points => exact ⟨_,_,eq_Icc_of_connected_compact
       ⟨range_nonempty _,isPreconnected_range g.continuous⟩ (isCompact_range g.continuous)⟩
 abbrev CompactConnectedRealImageInterval := @problem_5_4_7
+-- `K.Nonempty` added because of Errata Wilansky-025.
 theorem problem_5_4_107_corrected (compact : IsCompact K) (points : K.Nonempty)
     {g : X → ℝ} (lower : LowerSemicontinuousOn g K) : ∃ x ∈ K, IsMinOn g K x :=
   lower.exists_isMinOn points compact

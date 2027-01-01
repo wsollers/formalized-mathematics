@@ -120,6 +120,7 @@ theorem example_11_1_3_dense : SlitSquare ∈ 𝓤 I ∧ Dense SlitSquare :=
   ⟨slitMember,(densePositive.prod densePositive).mono positiveSquare⟩
 abbrev SlitEntourageDense := example_11_1_3_dense -- 224:62-63
 
+-- The height 5/8 is excluded as well because of Errata Wilansky-072.
 theorem example_11_1_3_corrected :
     SlitSquare ○ DistanceStrip (1/8) = {p : I × I | p.1 = 0 → p.2 < edge} := by
   ext ⟨x,y⟩

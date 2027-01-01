@@ -68,6 +68,11 @@ theorem p359_l40_counterexample :
   exact ⟨problem_8_5_103_counterexample.2.1,fun _ closed => problem_8_6_112_b closed,
     problem_8_5_103_counterexample.2.2⟩
 abbrev ClosedPseudoboundedTestsCanMissCountableCompactness := p359_l40_counterexample
+-- `[T35Space X]` added because of Errata Wilansky-096.
+theorem p359_l40_corrected {X : Type*} [TopologicalSpace X] [T35Space X] (bounded : Pseudocompact X)
+    (test : ∀ S : Set X, IsClosed S → Pseudobounded S → Pseudocompact S) :
+    CountablyCompactSpace X := (problem_8_6_113 bounded).mp test
+abbrev TychonoffClosedPseudoboundedTest := @p359_l40_corrected
 
 theorem p359_l59_counterexample :
     letI : TopologicalSpace (ℕ × ℝ) := induced Prod.fst inferInstance
@@ -93,6 +98,13 @@ theorem p359_l59_counterexample :
     simpa only [image_univ,onto.range_eq] using
       CountablyCompactSpace.isCountablyCompact_univ.image projection
 abbrev UncountableFibersDefeatCountableClosedTests := p359_l59_counterexample
+-- `[T1Space X]` added because of Errata Wilansky-096.
+theorem p359_l59_corrected {X : Type*} [TopologicalSpace X] [T1Space X]
+    (test : ∀ S : Set X, S.Countable → S.Infinite → IsClosed S → IsCountablyCompact S) :
+    CountablyCompactSpace X := problem_7_1_104_ii.mpr fun S small closed =>
+  S.finite_or_infinite.elim (fun few => few.isCompact.isCountablyCompact)
+    fun many => test S small many closed
+abbrev ClosedCountablyInfiniteTest := @p359_l59_corrected
 
 theorem p387_l64 {X : Type*} [TopologicalSpace X] [NormalSpace X] {S : Set X}
     (compact : IsCountablyCompact S) : Pseudocompact ↥(closure S) := by
@@ -105,6 +117,7 @@ theorem p387_l64 {X : Type*} [TopologicalSpace X] [NormalSpace X] {S : Set X}
   exact ⟨small.bddAbove.mono contained,small.bddBelow.mono contained⟩
 abbrev CountablyCompactClosurePseudocompactInNormalSpace := @p387_l64
 
+-- `[T4Space X]` in place of normality alone because of Errata Wilansky-043.
 theorem p359_l09_corrected {X : Type*} [TopologicalSpace X] [T4Space X] {S : Set X}
     (compact : IsCountablyCompact S) : IsCountablyCompact (closure S) := by
   haveI := (isClosed_closure (s := S)).isClosedEmbedding_subtypeVal.normalSpace

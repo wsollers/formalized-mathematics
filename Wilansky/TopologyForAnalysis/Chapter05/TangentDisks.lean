@@ -65,6 +65,7 @@ theorem example_5_3_3_bound {X : Type u} [TopologicalSpace X] [NormalSpace X] [S
     exact (mk_le_of_injective injective).trans problem_5_3_203)
 abbrev ClosedDiscreteSetsSmallerThanContinuum := @example_5_3_3_bound
 
+-- The continuum hypothesis added because of Errata Wilansky-024.
 theorem example_5_3_3_corrected {X : Type u} [TopologicalSpace X]
     [NormalSpace X] [SeparableSpace X] (ch : (𝔠 : Cardinal.{u}) = ℵ₁) :
     DiscreteSeparable X := by

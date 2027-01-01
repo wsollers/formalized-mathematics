@@ -74,6 +74,7 @@ theorem problem_8_6_121_a [T35Space X] : Realcompact X ↔
     exact apart hit (mem_range_self x)
 abbrev RealcompactIffZeroSetsCoverBetaRemainder := @problem_8_6_121_a
 
+-- Only nonempty zero-sets are excluded because of Errata Wilansky-047.
 theorem problem_8_6_121_b [T35Space X] : Pseudocompact X ↔
     ∀ A : Set (Beta X), A ⊆ (range eta)ᶜ → IsContinuousZeroSet A → A = ∅ := by
   constructor
@@ -122,6 +123,7 @@ theorem compactFromClosedPseudo [T1Space X]
   haveI : CompactSpace A := problem_8_6_1_pseudo theorem_8_6_3 (hereditary A closed)
   exact problem_5_4_13 (X := A) inferInstance
 
+-- `[T1Space X]` added because of Errata Wilansky-043.
 theorem problem_8_5_103_corrected [NormalSpace X] [T1Space X] :
     Pseudocompact X ↔ CountablyCompactSpace X :=
   ⟨fun bounded => compactFromClosedPseudo fun A closed =>

@@ -130,6 +130,7 @@ theorem problem_13_3_5_counterexample :
     exact example_13_3_3_point.isCompact_insert_range
 abbrev FiniteTestsDoNotEnsureEquicontinuity := problem_13_3_5_counterexample -- 311:35-36 | A pointwise compact family of continuous tents fails equicontinuity although finite tests cover the domain.
 
+-- Each point has a neighborhood among the test sets because of Errata Wilansky-086.
 theorem problem_13_3_5_corrected {X Y F : Type*} [TopologicalSpace X] [UniformSpace Y]
     {read : F → X → Y} {tests : Set (Set X)} (members : ∀ f, Continuous (read f))
     (localTests : ∀ x, ∃ S ∈ tests, S ∈ 𝓝 x)

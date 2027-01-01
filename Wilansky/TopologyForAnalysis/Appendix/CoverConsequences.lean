@@ -10,6 +10,7 @@ namespace Wilansky.TopologyForAnalysis.Appendix
 open Set Filter Topology TopologicalSpace Chapter03 Chapter04 Chapter05 Chapter08
 variable {X ι : Type*} [TopologicalSpace X]
 
+-- `[R0Space X]` added because of Errata Wilansky-084.
 theorem p376_l26_corrected [R0Space X] (hemi : Hemicompact X) : SigmaCompactSpace X := by
   obtain ⟨family,small,valid,dominates⟩ := hemi
   refine SigmaCompactSpace.of_countable family small (fun K member => (valid member).2)

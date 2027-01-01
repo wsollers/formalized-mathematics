@@ -73,6 +73,7 @@ lemma jointOfPair [LocallyCompactPair S Y] (members : ∀ f, Continuous (read f)
 theorem lemma_13_1_1 [LocallyCompactSpace S] (members : ∀ f, Continuous (read f)) :
     Joint read (CompactTests read) S := jointOfPair members
 abbrev CompactOpenJointOnLocallyCompact := @lemma_13_1_1 -- 300:6-18 | Compact-open evaluation is continuous on locally compact subspaces. | continuous_eval
+-- A neighborhood in place of an open set because of Errata Wilansky-080.
 theorem p300_l15_corrected {x : X} {f : F} {K : Set X} {G : Set Y}
     (compact : IsCompact K) (near : K ∈ 𝓝 x) (opened : IsOpen G) (maps : MapsTo (read f) K G) :
     letI := CompactTests read
@@ -101,6 +102,7 @@ theorem p300_l15_counterexample :
   simp [K,interior_Icc] at endpoint
 abbrev CompactWindowRectangleNeedNotBeOpen := p300_l15_counterexample -- 300:9-17 | A closed interval around zero gives a rectangle whose argument slice is not open.
 
+-- `[RegularSpace Y]` added because of Errata Wilansky-081.
 theorem problem_13_1_2_regular [WeaklyLocallyCompactSpace S] [RegularSpace Y]
     (members : ∀ f, Continuous (read f)) : Joint read (CompactTests read) S :=
   jointOfPair members

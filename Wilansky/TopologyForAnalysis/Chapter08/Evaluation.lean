@@ -174,6 +174,7 @@ theorem problem_8_2_101_inverse :
   exact tendsto_id'.mp limit
 abbrev RationalCoordinatePairFailsToEmbed := problem_8_2_101_inverse
 
+-- One half added to each coordinate because of Errata Wilansky-041.
 theorem problem_8_2_101_corrected :
     ∃ f g : C(ℝ,unitInterval), (∀ x, (f x : ℝ) = RationalCoordinate 1 x + 1/2) ∧
       (∀ x, (g x : ℝ) = RationalCoordinate 2 x + 1/2) ∧

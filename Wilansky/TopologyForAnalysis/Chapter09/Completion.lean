@@ -125,6 +125,7 @@ abbrev CompactCompletionCriterion := @problem_9_2_2
 
 -- In the closure of the common graph, a point of either original copy
 -- determines its opposite coordinate uniquely.
+-- Some compatible metric is complete because of Errata Wilansky-054.
 theorem problem_9_1_208_corrected :
     TopologicalSpace.IsCompletelyMetrizableSpace M ↔ Chapter08.CechComplete M := by
   constructor
@@ -227,6 +228,7 @@ theorem problem_9_2_102_open {f : X → Y} (completion : Completes f)
   simpa using belongs
 abbrev OpenInSemimetricCompletionImpliesLocallyComplete := @problem_9_2_102_open
 
+-- `f` is a completion by a metric space because of Errata Wilansky-056.
 theorem problem_9_2_102_metric {f : M → N} (completion : MetricCompletion f) :
     LocallyComplete M ↔ IsOpen (range f) :=
   ⟨fun locality => problem_9_1_116 completion.2.2

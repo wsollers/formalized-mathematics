@@ -126,6 +126,7 @@ theorem p121_l30_counterexample :
   norm_num [Real.digits,first] <;> decide
 abbrev DecimalBreakAtOneTenth := p121_l30_counterexample
 
+-- The limit is not a breakpoint of the digit because of Errata Wilansky-028.
 theorem p121_l30_corrected {u : ℕ → ℝ} {x : ℝ} (limit : Tendsto u atTop (𝓝 x))
     (k : ℕ) (interior : ∃ a : ℕ, x * 10^(k+1) ∈ Ioo (a : ℝ) (a+1 : ℝ)) :
     ∀ᶠ n in atTop, Real.digits (u n) 10 k = Real.digits x 10 k := by

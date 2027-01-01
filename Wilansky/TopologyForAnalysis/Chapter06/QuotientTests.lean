@@ -133,6 +133,7 @@ theorem problem_6_5_212_a (opened : IsOpenMap f) : PseudoOpen f := by
   rintro _ ⟨x,rfl⟩ U near
   exact opened.image_mem_nhds (mem_nhdsSet_iff_forall.mp near x rfl)
 abbrev OpenImpliesPseudoOpen := @problem_6_5_212_a
+-- `Surjective f` added because of Errata Wilansky-030.
 theorem problem_6_5_212_b_corrected (onto : Surjective f) (closed : IsClosedMap f) :
     PseudoOpen f := by
   intro y _ U near

@@ -95,6 +95,53 @@ theorem problem_9_1_103_busemann {M : Type*} [source : MetricSpace M] [LocallyCo
   exact ⟨fun subset => ⟨subset.isClosed, bounded⟩, fun pair => pair.1.isComplete⟩
 abbrev LocallyCompactMetricAdmitsClosedBoundedCompletenessTest := @problem_9_1_103_busemann
 
+-- A real coordinate that exceeds n outside the n-th set of a compact exhaustion.
+private theorem exists_coordinate (X : Type*) [MetricSpace X] [LocallyCompactSpace X]
+    [SeparableSpace X] :
+    ∃ f : X → ℝ, Continuous f ∧ ∀ n : ℕ, ∃ K : Set X, IsCompact K ∧ ∀ x ∉ K, (n : ℝ) ≤ f x := by
+  haveI := UniformSpace.secondCountable_of_separable X
+  let K : CompactExhaustion X := default
+  obtain ⟨g, above⟩ := exists_continuous_forall_mem_convex_of_local_const
+    (t := fun x : X => {r : ℝ | ∀ n : ℕ, x ∉ K n → (n : ℝ) ≤ r})
+    (by
+      intro x a ha b hb s t hs ht sum n outside
+      have first := mul_le_mul_of_nonneg_left (ha n outside) hs
+      have second := mul_le_mul_of_nonneg_left (hb n outside) ht
+      simp only [smul_eq_mul]
+      calc (n : ℝ) = s * n + t * n := by rw [← add_mul, sum, one_mul]
+        _ ≤ _ := add_le_add first second)
+    (by
+      intro x
+      obtain ⟨m, hm⟩ := K.exists_mem_nhds x
+      refine ⟨m, ?_⟩
+      filter_upwards [hm] with y inside n outside
+      exact Nat.cast_le.mpr (le_of_not_ge fun le => outside (K.subset le inside)))
+  exact ⟨g, g.continuous, fun n => ⟨K n, K.isCompact n, fun x outside => above x n outside⟩⟩
+
+-- The space starts with a metric because of Errata Wilansky-052.
+theorem problem_9_1_103_busemann_compact {M : Type*} [source : MetricSpace M]
+    [LocallyCompactSpace M] [SeparableSpace M] :
+    ∃ d : MetricSpace M, d.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace =
+      source.toPseudoMetricSpace.toUniformSpace.toTopologicalSpace ∧
+      (letI := d.toPseudoMetricSpace.toBornology
+        ∀ S : Set M, IsCompact S ↔ IsClosed S ∧ Bornology.IsBounded S) := by
+  obtain ⟨f, regular, proper⟩ := exists_coordinate M
+  refine ⟨withCoordinate f regular, rfl, ?_⟩
+  letI := withCoordinate f regular
+  intro S
+  refine ⟨fun compact => ⟨compact.isClosed, compact.isBounded⟩, fun ⟨closed, bounded⟩ => ?_⟩
+  obtain ⟨R, near⟩ := Metric.isBounded_iff.mp bounded
+  rcases S.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
+  · exact isCompact_empty
+  obtain ⟨n, large⟩ := exists_nat_gt (f x + R)
+  obtain ⟨K, compact, outside⟩ := proper n
+  refine compact.of_isClosed_subset closed fun y hy => ?_
+  by_contra away
+  have gap : dist (f y) (f x) ≤ R := (le_max_right _ _).trans (near hy hx)
+  have := (abs_le.mp ((Real.dist_eq _ _).symm.trans_le gap)).2
+  linarith [outside y away]
+abbrev SeparableLocallyCompactMetricHasProperMetric := @problem_9_1_103_busemann_compact
+
 private abbrev pointedRay := ({0} : Set ℝ) ∪ Ioi 1
 private def origin : pointedRay := ⟨0, .inl rfl⟩
 

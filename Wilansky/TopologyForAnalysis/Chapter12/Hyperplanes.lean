@@ -15,6 +15,7 @@ private theorem outsideVector {S : Submodule ℝ E} (proper : S ≠ ⊤) : ∃ x
   by_contra! full
   exact proper (top_unique fun x _ => full x)
 
+-- `S ≠ ⊤` added because of Errata Wilansky-078.
 theorem problem_12_4_111_every (S : Submodule ℝ E) :
     IsCoatom S ↔ S ≠ ⊤ ∧ ∀ x ∉ S, S ⊔ Submodule.span ℝ {x} = ⊤ := by
   constructor
@@ -78,6 +79,7 @@ theorem problem_12_4_111_nonzero (f : E →ₗ[ℝ] ℝ) (nonzero : f ≠ 0) :
     a • x,Submodule.mem_span_singleton.mpr ⟨a,rfl⟩,sub_add_cancel _ _⟩
 abbrev KernelOfNonzeroFormIsMaximal := @problem_12_4_111_nonzero -- 295:50-51
 
+-- `f ≠ 0` added because of Errata Wilansky-078.
 theorem problem_12_4_111_kernel (S : Submodule ℝ E) :
     IsCoatom S ↔ ∃ f : E →ₗ[ℝ] ℝ, f ≠ 0 ∧ f.ker = S := by
   constructor

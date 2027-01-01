@@ -74,6 +74,7 @@ theorem problem_9_3_204_g_counterexample : Countable ℚ ∧
     fun large => large.elim (fun empty => empty.false 0) (fun notSmall => notSmall rationalSmall)⟩
 abbrev CoarseIndiscreteTopologyDefeatsCountableClaim := problem_9_3_204_g_counterexample
 
+-- The smaller topology is T1 because of Errata Wilansky-064.
 theorem problem_9_3_204_g_corrected {X : Type*} [Countable X]
     {coarse fine : TopologicalSpace X} (refines : fine ≤ coarse)
     (separated : @T1Space X coarse) (large : @SecondInItself X coarse) :
@@ -160,6 +161,7 @@ theorem problem_9_3_119_boxes {a : ℝ} (below : a < 1) :
   exact below.not_ge bound
 abbrev UniformlyLowerBoxesAreNowhereDense := @problem_9_3_119_boxes
 
+-- The coordinates come arbitrarily close to 1 because of Errata Wilansky-061.
 theorem problem_9_3_119_corrected :
     ResidualSet {x : ℕ → unitInterval | ∀ a : ℝ, a < 1 → ∃ i, a < (x i).val} := by
   let box (n : ℕ) := {x : ℕ → unitInterval | ∀ i, (x i).val ≤ 1 - Chapter02.reciprocal n}

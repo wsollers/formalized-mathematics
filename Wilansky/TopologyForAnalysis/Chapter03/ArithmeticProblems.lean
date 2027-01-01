@@ -118,6 +118,7 @@ theorem problem_3_5_203_a (unit : UnitScalars L) {t : Net D ℂ} {x : Net D L}
   exact ⟨V,inner,1,zero_lt_one,inside⟩
 abbrev UnitScalarControlSuffices := @problem_3_5_203_a
 
+-- Continuity at zero of multiplication by each fixed scalar added because of Errata Wilansky-013.
 theorem problem_3_5_203_b_corrected (small : SmallScalars L)
     (dilations : ∀ a : ℂ, Tendsto (fun x : L => a • x) (𝓝 0) (𝓝 0)) : UnitScalars L := by
   intro U near

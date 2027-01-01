@@ -128,6 +128,7 @@ private theorem pathInRetract {Y : Type u} [MetricSpace Y]
   exact ⟨retract.comp lift,(congrArg retract (Subtype.ext start)).trans (fixes a),
     (congrArg retract (Subtype.ext finish)).trans (fixes b)⟩
 
+-- `[Nontrivial Y]` added because of Errata Wilansky-045.
 theorem problem_8_5_116_corrected {M : Type*} {Y : Type u} [PseudoMetricSpace M]
     [MetricSpace Y] [Nontrivial Y] (absolute : AbsoluteRetract.{u,u} Y) :
     (∀ f : C(M,Y), UniformContinuous f) ↔ USemimetric M := by
@@ -160,6 +161,7 @@ theorem problem_8_5_203_bound [NormalSpace X] [SeparableSpace X] {D : Set X}
   exact (mk_le_of_injective injective).trans problem_5_3_203
 abbrev TietzeBoundsClosedDiscreteCardinality := @problem_8_5_203_bound
 
+-- The continuum hypothesis added because of Errata Wilansky-024.
 theorem problem_8_5_203_corrected [NormalSpace X] [SeparableSpace X]
     (ch : (𝔠 : Cardinal.{u}) = ℵ₁) : DiscreteSeparable X := by
   intro D closed discrete

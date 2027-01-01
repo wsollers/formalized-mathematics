@@ -41,6 +41,7 @@ theorem problem_8_1_130_hint (hemi : Hemicompact X) {D : Set X}
   exact ⟨u,limit.congr' (.of_forall fun n => (agrees n).symm)⟩
 abbrev EscapeInAmbientOnePointSpace := @problem_8_1_130_hint
 
+-- `[R1Space X]` added because of Errata Wilansky-040.
 theorem problem_8_1_130_corrected [R1Space X] (hemi : Hemicompact X) {D : Set X}
     (escapes : ¬ IsCompact (closure D)) :
     ∃ u : ℕ → D, Tendsto (fun n => (↑(u n) : OnePoint D)) atTop (𝓝 ∞) := by

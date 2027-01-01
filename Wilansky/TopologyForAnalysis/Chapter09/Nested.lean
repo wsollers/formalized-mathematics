@@ -155,6 +155,7 @@ theorem problem_9_3_5_counterexample :
     exact left.not_ge right.le
 abbrev EventuallyDenseDoesNotRepairDisjointPrefix := problem_9_3_5_counterexample
 
+-- The sets before the dense ones have a common point because of Errata Wilansky-057.
 theorem problem_9_3_5_corrected {Y : Type*} [TopologicalSpace Y] [BaireSpace Y]
     {G : ℕ → Set Y} (opened : ∀ n, IsOpen (G n)) {N : ℕ}
     (tail : ∀ n ≥ N, Dense (G n)) (initial : (⋂ n ∈ Finset.range N, G n).Nonempty) :

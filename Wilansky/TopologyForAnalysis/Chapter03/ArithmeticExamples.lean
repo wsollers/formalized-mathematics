@@ -74,6 +74,7 @@ theorem separatedCriterion (u : Sequence ℝ) (x : ℝ) (inside : x ∈ Icc (0 :
   · exact test V old member
   · exact tail
 
+-- The interval from 0 to 1 is made open as well because of Errata Wilansky-012.
 theorem problem_3_5_103_corrected :
     Tendsto reciprocal atTop (@nhds ℝ separatedInterval 0) ∧
     Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (@nhds ℝ separatedInterval 1) ∧

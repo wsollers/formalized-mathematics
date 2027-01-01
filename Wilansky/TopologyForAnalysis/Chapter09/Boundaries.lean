@@ -45,6 +45,7 @@ def strip (n : ℕ) := {point : SymmetricInterval | cut n < point.val}
 private theorem cutBounds (n : ℕ) : 0 < cut n ∧ cut n < 1 :=
   ⟨by unfold cut; positivity, (div_lt_iff₀ (by positivity : 0 < (n : ℝ) + 2)).mpr (by linarith)⟩
 
+-- The list starts at 1 because of Errata Wilansky-050.
 theorem example_9_1_1_image (n : ℕ) :
     IntervalEscapeChart '' strip n = Ioi (n + 1 : ℝ) := by
   ext y
@@ -60,6 +61,7 @@ theorem example_9_1_1_image (n : ℕ) :
         (denominatorPositive point).le)))
 abbrev StripImageIsUpperRay := example_9_1_1_image
 
+-- The index is shifted by one because of Errata Wilansky-049.
 theorem example_9_1_1_diameter (n : ℕ) :
     Metric.ediam (strip n) = ENNReal.ofReal (1 / (n + 2 : ℝ)) := by
   have inclusion : Isometry ((↑) : SymmetricInterval → ℝ) := isometry_iff_dist_eq.mpr fun _ _ => rfl

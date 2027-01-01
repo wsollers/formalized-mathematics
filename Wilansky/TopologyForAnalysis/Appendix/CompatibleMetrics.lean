@@ -138,6 +138,7 @@ theorem p356_l09_quotient {X : Type*} [PseudoMetricSpace X]
     SeparationQuotient.isInducing_mk SeparationQuotient.surjective_mk
 abbrev CechCompleteSeparationQuotientGivesCompletePseudometric := @p356_l09_quotient
 
+-- Some compatible semimetric is complete because of Errata Wilansky-054.
 theorem p356_l09_compatible {X : Type*} [PseudoMetricSpace X]
     (complete : CechComplete X) : TopologicallyComplete X := by
   haveI : T0Space X := by

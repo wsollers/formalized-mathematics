@@ -27,6 +27,19 @@ theorem p368_l23_counterexample : IsOpen (univ : Set (OnePoint RationalCopy)) �
     ¬ LocallyConnectedSpace (OnePoint RationalCopy) :=
   ⟨isOpen_univ,preconnectedSpace_iff_univ.mp problem_8_1_127_rationals.1,p368_l42⟩
 abbrev OneOpenConnectedPieceDoesNotEnsureLocalConnectedness := p368_l23_counterexample
+-- The pieces are locally connected, not only connected: added because of Errata Wilansky-100.
+theorem p368_l23_corrected {X ι : Type*} [TopologicalSpace X] (U : ι → Set X)
+    (opened : ∀ i, IsOpen (U i)) (covers : ⋃ i, U i = univ)
+    (pieces : ∀ i, LocallyConnectedSpace (U i)) : LocallyConnectedSpace X := by
+  refine locallyConnectedSpace_iff_subsets_isOpen_isConnected.mpr fun x V near => ?_
+  obtain ⟨i,inside⟩ := mem_iUnion.mp (covers.symm ▸ mem_univ x : x ∈ ⋃ i, U i)
+  obtain ⟨W,smaller,wide,member,joined⟩ :=
+    locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp (pieces i) ⟨x,inside⟩
+      (Subtype.val ⁻¹' V) (continuous_subtype_val.continuousAt.preimage_mem_nhds near)
+  exact ⟨Subtype.val '' W,image_subset_iff.mpr smaller,
+    (opened i).isOpenMap_subtype_val _ wide,⟨⟨x,inside⟩,member,rfl⟩,
+    joined.image _ continuous_subtype_val.continuousOn⟩
+abbrev OpenLocallyConnectedPiecesEnsureLocalConnectedness := @p368_l23_corrected
 
 private theorem locallyConnectedProduct {ι : Type*} (factors : ι → Type*)
     [∀ i, TopologicalSpace (factors i)] [∀ i, LocallyConnectedSpace (factors i)]

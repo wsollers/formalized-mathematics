@@ -37,6 +37,7 @@ theorem p355_l66_counterexample : IsClosed ((⊥ : AddSubgroup ℝ) : Set ℝ) �
 abbrev ZeroSubgroupLeavesTheNoncompactRealLine := p355_l66_counterexample
 
 -- Any positive period suffices; no least period or closedness is needed.
+-- The subgroup is not zero because of Errata Wilansky-094.
 theorem p355_l66_corrected (H : AddSubgroup ℝ) : CompactSpace (ℝ ⧸ H) ↔ H ≠ ⊥ := by
   constructor
   · rintro compact rfl

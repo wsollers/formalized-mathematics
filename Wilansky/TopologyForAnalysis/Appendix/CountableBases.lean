@@ -210,6 +210,7 @@ theorem p369_l35 {ι : Type*} [Countable ι] [T2Space X] (pieces : ι → Set X)
   exact Chapter10.p206_l42
 abbrev LocalCountableCompactnessMetrizesCountableUnionsOfCountablyBasedPieces := @p369_l35
 
+-- The pieces are separable because of Errata Wilansky-101.
 theorem p369_l33 {ι : Type*} [Countable ι] [CompactSpace X] [T2Space X]
     (pieces : ι → Set X) (cover : ⋃ i, pieces i = univ)
     [∀ i, SeparableSpace (pieces i)] [∀ i, MetrizableSpace (pieces i)] : MetrizableSpace X := by
@@ -218,6 +219,7 @@ theorem p369_l33 {ι : Type*} [Countable ι] [CompactSpace X] [T2Space X]
   exact p369_l35 pieces cover fun _ => ⟨univ,univ_mem,isCompact_univ.isCountablyCompact⟩
 abbrev CompactHausdorffCountableUnionOfSeparableMetricSubspacesMetrizable := @p369_l33
 
+-- `[T2Space X]` added because of Errata Wilansky-102.
 theorem p369_l54_corrected {ι : Type*} [Countable ι] [LocallyCompactSpace X] [T2Space X]
     (pieces : ι → Set X) (cover : ⋃ i, pieces i = univ) (compact : ∀ i, IsCompact (pieces i))
     [∀ i, MetrizableSpace (pieces i)] : MetrizableSpace X := by

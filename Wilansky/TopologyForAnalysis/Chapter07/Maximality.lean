@@ -51,6 +51,7 @@ theorem problem_7_3_103_b (S : Set X) : FiniteCharacter (fun T => T ⊆ S) := by
     all _ (singleton_subset_iff.2 member) (finite_singleton x) rfl⟩
 abbrev InclusionHasFiniteCharacter := @problem_7_3_103_b
 
+-- The property has finite character exactly when `X` is finite because of Errata Wilansky-034.
 theorem problem_7_3_103_c_corrected : FiniteCharacter (@Set.Finite X) ↔ Finite X := by
   constructor
   · intro character

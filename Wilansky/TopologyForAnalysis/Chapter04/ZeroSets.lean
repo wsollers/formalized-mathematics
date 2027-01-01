@@ -86,6 +86,7 @@ abbrev CozeroBasis := @problem_4_3_6
 theorem problem_4_3_6_hint_counterexample : ∃ f : C(ℝ,ℝ), f 0 = 0 ∧
     EqOn f 1 (univ : Set ℝ)ᶜ ∧ (0 : ℝ) ∉ {y | 0 < f y} := ⟨0,by simp⟩
 abbrev ZeroAtCenterCannotBePositive := problem_4_3_6_hint_counterexample
+-- The values 0 and 1 are interchanged because of Errata Wilansky-021.
 theorem problem_4_3_6_hint_corrected {x : X} {N : Set X} {f : C(X,ℝ)}
     (center : f x = 1) (outside : EqOn f 0 Nᶜ) (nonnegative : ∀ y, 0 ≤ f y) :
     x ∈ {y | 0 < f y} ∧ {y | 0 < f y} ⊆ N ∧ CozeroSet {y | 0 < f y} := by

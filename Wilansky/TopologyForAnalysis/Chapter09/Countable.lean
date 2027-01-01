@@ -8,6 +8,7 @@ namespace Wilansky.TopologyForAnalysis.Chapter09
 open Set Topology TopologicalSpace OnePoint Chapter02 Chapter04 Chapter05 Chapter08
 variable {X : Type*} [TopologicalSpace X]
 
+-- `[T1Space X]` added because of Errata Wilansky-059.
 theorem problem_9_3_105_corrected [T1Space X] [Countable X] [Infinite X] [BaireSpace X] :
     {x : X | IsOpen {x}}.Infinite := by
   intro finite

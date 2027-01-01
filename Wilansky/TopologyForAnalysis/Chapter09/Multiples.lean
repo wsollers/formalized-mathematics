@@ -35,6 +35,7 @@ private theorem approach {G : Set ℝ} (large : ¬ BddAbove G) (n : ℕ) {x : �
     linarith [(div_lt_iff₀ positive).mp (max_lt_iff.mp past).2])
   linarith
 
+-- `G` is unbounded above and below because of Errata Wilansky-062.
 theorem problem_9_3_202_corrected {G : Set ℝ} (opened : IsOpen G)
     (above : ¬ BddAbove G) (below : ¬ BddBelow G) (n : ℕ) :
     IsNowhereDense {x : ℝ | ∀ k : ℕ, k > n → (k:ℝ)*x ∉ G} := by

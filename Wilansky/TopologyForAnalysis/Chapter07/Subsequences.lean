@@ -61,6 +61,7 @@ theorem problem_7_1_12_counterexample :
   exact ⟨fun _ => point, fun _ => member, point, tendsto_const_nhds⟩
 abbrev ConstantSequencesDoNotSuffice := problem_7_1_12_counterexample
 
+-- Distinct terms and a limit in `S` required because of Errata Wilansky-031.
 theorem problem_7_1_12_corrected {S : Set X} : IsSeqCompact S ↔
     ∀ A ⊆ S, A.Infinite → ∃ sequence : ℕ → X, Function.Injective sequence ∧
       (∀ n, sequence n ∈ A) ∧ ∃ x ∈ S, Tendsto sequence atTop (𝓝 x) := by

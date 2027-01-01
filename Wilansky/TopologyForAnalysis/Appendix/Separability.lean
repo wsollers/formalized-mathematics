@@ -155,6 +155,7 @@ abbrev HereditaryOpenClosuresNeedNotGiveNormality := p383_l64
 -- Table 22 cites Example 5.3.3. Its encoding needs a gap between the
 -- two power sets, not an identification of the continuum with ℵ₁.
 universe u
+-- `𝔠 < 2 ^ ℵ₁` added because of Errata Wilansky-024.
 theorem p370_l82_corrected {X : Type u} [TopologicalSpace X] [SeparableSpace X]
     (gap : (𝔠 : Cardinal.{u}) < 2 ^ ℵ₁) {F : Set X}
     (closed : IsClosed F) (discrete : IsDiscrete F) (large : ¬ F.Countable) :
@@ -316,6 +317,7 @@ theorem p379_l102_counterexample :
   rfl
 abbrev NonindiscreteFactorsCanHaveADenseConstantTuple := p379_l102_counterexample
 
+-- Many factors have two disjoint nonempty open sets because of Errata Wilansky-108.
 theorem p379_l102_corrected [Nonempty (∀ i, A i)] {J : Set I} (many : 𝔠 < #J)
     (separation : ∀ i : J, ∃ U V : Set (A i.val), IsOpen U ∧ IsOpen V ∧
       U.Nonempty ∧ V.Nonempty ∧ Disjoint U V) : ¬ SeparableSpace (∀ i, A i) := by

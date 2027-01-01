@@ -49,6 +49,7 @@ theorem problem_12_3_202 [IsTopologicalGroup K]
 abbrev CommonGroupQuotientSeparatedExactlyForClosedIdentificationGraph := @problem_12_3_202 -- 286:67-287:4
 end Multiplication
 
+-- `[CommGroup K]` in place of any group because of Errata Wilansky-077.
 theorem problem_12_3_201_commutative {G H K : Type*} [Group G] [Group H] [CommGroup K]
     [TopologicalSpace G] [TopologicalSpace H] [TopologicalSpace K]
     [IsTopologicalGroup G] [IsTopologicalGroup H] (first : G ≃* K) (second : H ≃* K)
@@ -61,6 +62,7 @@ theorem problem_12_3_201_commutative {G H K : Type*} [Group G] [Group H] [CommGr
   exact theorem_12_3_1_a (f := product) quotient
 abbrev CommutativeMultiplicationQuotientIsGroupTopology := @problem_12_3_201_commutative -- 286:60-66
 
+-- `[CommGroup K]` in place of any group because of Errata Wilansky-077.
 theorem problem_12_3_202_commutative {G H K : Type*} [Group G] [Group H] [CommGroup K]
     [TopologicalSpace G] [TopologicalSpace H] [TopologicalSpace K]
     [IsTopologicalGroup G] [IsTopologicalGroup H] (first : G ≃* K) (second : H ≃* K)

@@ -44,6 +44,7 @@ theorem problem_5_4_208_a [T1Space X] (x : X) : PointWeight x ≤ PointCharacter
   exact weightBound.trans small
 abbrev PointWeightAtMostCharacter := @problem_5_4_208_a
 
+-- `[Nontrivial X]` added because of Errata Wilansky-026.
 theorem problem_5_4_208_b_corrected [T1Space X] [RegularSpace X] [Nontrivial X] (x : X)
     {K : Set X} (near : K ∈ 𝓝 x) (compact : IsCompact K) : PointCharacter x = PointWeight x := by
   refine le_antisymm ?_ (problem_5_4_208_a x)

@@ -222,6 +222,7 @@ theorem theorem_10_2_5_b [CompletelyRegularSpace X] :
     (fun n => nonempty_iff_ne_empty.mpr (select n).property.2)
 abbrev PseudocompactnessByDisjointLocallyFiniteOpens := @theorem_10_2_5_b
 
+-- `[T1Space X]` added because of Errata Wilansky-043.
 theorem p212_l33_corrected [NormalSpace X] [T1Space X] :
     finiteFamilyTest (fun _ : Set X => True) ↔ finiteFamilyTest (@IsOpen X _) :=
   theorem_10_2_5_a.symm.trans (problem_8_5_103_corrected.symm.trans theorem_10_2_5_b)

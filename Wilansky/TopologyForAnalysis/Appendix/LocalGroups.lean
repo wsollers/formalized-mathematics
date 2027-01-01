@@ -135,6 +135,7 @@ private theorem discreteOfIntersections [T2Space G] {K : Set G} (near : K ∈ �
   obtain ⟨A,hA,hit⟩ := mem_sUnion.mp (cover (x n).property)
   exact mem_iUnion₂.mpr ⟨A,hA,hit⟩
 
+-- `[T2Space G]` added because of Errata Wilansky-076.
 theorem p359_l55_corrected [T2Space G] [NormalSpace G] (nondiscrete : ¬ DiscreteTopology G)
     {K : Set G} (near : K ∈ 𝓝 1) (bounded : @TotallyBounded G (LeftStructure G) K)
     {u : UniformSpace G} (side : u = LeftStructure G ∨ u = RightStructure G)
@@ -145,6 +146,7 @@ theorem p359_l55_corrected [T2Space G] [NormalSpace G] (nondiscrete : ¬ Discret
     (groupTestDichotomy side ⟨tests.1,fun f _ => tests.2 f⟩ failure))
 abbrev NormalHausdorffLocallyPrecompactGroupTest := @p359_l55_corrected
 
+-- `[T2Space G]` added because of Errata Wilansky-076.
 theorem p355_l07_corrected [T2Space G] [LocallyCompactSpace G]
     (nondiscrete : ¬ DiscreteTopology G) {u : UniformSpace G}
     (side : u = LeftStructure G ∨ u = RightStructure G) (tests : RealUniform G u) :
@@ -159,6 +161,7 @@ theorem p355_l07_corrected [T2Space G] [LocallyCompactSpace G]
   exact compact.totallyBounded
 abbrev LocallyCompactHausdorffGroupTest := @p355_l07_corrected
 
+-- `[T2Space G]` added because of Errata Wilansky-076.
 theorem p360_l50_corrected [T2Space G] [LocallyCompactSpace G] [ExtremallyDisconnected G] :
     DiscreteTopology G := by
   obtain ⟨K,compact,near⟩ := WeaklyLocallyCompactSpace.exists_compact_mem_nhds (1 : G)

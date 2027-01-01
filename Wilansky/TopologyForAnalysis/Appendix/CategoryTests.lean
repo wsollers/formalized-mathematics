@@ -155,6 +155,7 @@ theorem p353_l18_counterexample :
     p353_l91 maps.isOpenEmbedding.baireSpace⟩
 abbrev ClosedCompactCobaseOnKSpaceDoesNotEnsureBaire := p353_l18_counterexample
 
+-- The cobase is for all compact sets because of Errata Wilansky-084.
 theorem p353_l18_corrected [CompactlyCoherentSpace X] (hemi : Chapter13.CompactCobase X) :
     BaireSpace C(X,ℝ) := by
   haveI := Chapter13.p305_l41 hemi

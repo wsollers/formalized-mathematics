@@ -83,6 +83,7 @@ theorem problem_7_2_202_a (equi : Equicontinuous maps)
   linarith [localBound i, dist_triangle_left (maps i (inputs i)) (limit x) (maps i x)]
 abbrev EquicontinuousDiagonalLimit := @problem_7_2_202_a
 
+-- `Continuous limit` added because of Errata Wilansky-033.
 theorem problem_7_2_202_b_corrected (uniform : TendstoUniformly maps limit atTop)
     (regular : Continuous limit) : ContinuousConvergence maps limit :=
   fun _ _ converges => uniform.tendsto_comp regular.continuousAt converges

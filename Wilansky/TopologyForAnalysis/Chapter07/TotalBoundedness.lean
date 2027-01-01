@@ -95,6 +95,7 @@ theorem problem_7_2_6_counterexample : IsCompact (∅ : Set ℝ) ∧ (0 : ℝ) �
     ¬ ∃ y ∈ (∅ : Set ℝ), IsMinOn (dist (0 : ℝ)) ∅ y := by simp
 abbrev EmptyCompactSetHasNoNearestPoint := problem_7_2_6_counterexample
 
+-- `S.Nonempty` added because of Errata Wilansky-032.
 theorem problem_7_2_6_corrected (x : M) (compact : IsCompact S) (inhabited : S.Nonempty) :
     ∃ y ∈ S, IsMinOn (dist x) S y :=
   compact.exists_isMinOn inhabited (continuous_const.dist continuous_id).continuousOn

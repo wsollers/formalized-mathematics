@@ -15,6 +15,7 @@ theorem p358_l23_counterexample :
     (problem_8_1_127_clopen.mp connected univ isClopen_univ isCompact_univ)
 abbrev CompactSingletonDisconnectsAtInfinity := p358_l23_counterexample
 
+-- `[NoncompactSpace X]` added because of Errata Wilansky-095.
 theorem p358_l23_corrected {X : Type*} [TopologicalSpace X] [PreconnectedSpace X]
     [NoncompactSpace X] : PreconnectedSpace (OnePoint X) := by
   apply problem_8_1_127_clopen.mpr

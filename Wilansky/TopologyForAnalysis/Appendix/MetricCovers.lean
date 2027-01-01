@@ -355,6 +355,7 @@ theorem p371_l62_counterexample :
   exact ⟨univ,univ_mem,fun _ => ⟨A,member,by rw [full]; exact subset_univ _⟩⟩
 abbrev EvenCoversDoNotEnsureDiagonalCompatibility := p371_l62_counterexample
 
+-- The topology comes from the uniformity because of Errata Wilansky-105.
 theorem p371_l62_corrected {Z : Type*} [UniformSpace Z] (diagonal : 𝓤 Z = DiagonalFilter Z)
     (even : ∀ C : Set (Set Z), (∀ A ∈ C, IsOpen A) → ⋃₀ C = univ → EvenCover C) :
     RegularParacompact Z :=
@@ -458,6 +459,7 @@ private theorem refineAlong [ParacompactSpace Y] {f : X → Y} (cont : Continuou
     obtain ⟨y,chosen,hit⟩ := mem_iUnion₂.mp member
     exact mem_iUnion₂.mpr ⟨y,⟨f z,hit,near⟩,chosen⟩
 
+-- `[RegularSpace X]` added because of Errata Wilansky-104.
 theorem p371_l58_corrected [RegularSpace X] {f : X → Y} (proper : IsProperMap f)
     (para : RegularParacompact Y) : RegularParacompact X := by
   classical

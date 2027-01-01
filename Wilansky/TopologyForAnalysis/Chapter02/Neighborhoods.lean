@@ -87,6 +87,7 @@ theorem example_2_5_1_counterexample :
     Metric.infDist (0 : ℝ) ∅ = 0 ∧ (0 : ℝ) ∉ closure (∅ : Set ℝ) := by simp
 abbrev EmptyDistanceException := example_2_5_1_counterexample
 
+-- `S.Nonempty` added because of Errata Wilansky-006.
 theorem example_2_5_1_corrected [PseudoMetricSpace X] (x : X) {S : Set X} (inhabited : S.Nonempty) :
     x ∈ closure S ↔ Metric.infDist x S = 0 := Metric.mem_closure_iff_infDist_zero inhabited
 abbrev ZeroDistanceToNonemptySet := @example_2_5_1_corrected

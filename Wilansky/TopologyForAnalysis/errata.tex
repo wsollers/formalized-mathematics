@@ -1,0 +1,1345 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% \erratum{ID}{location}
+\newcommand{\erratum}[2]{\subsection*{#1\quad\normalfont #2}}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title{Errata for A.~Wilansky, \emph{Topology for Analysis}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent
+These entries are in page order. Missing numbers are misreadings of our own or
+questions that are still being researched; see \texttt{OBJECTION.md}, where the
+numbers were assigned. They cover the 1970 edition (Xerox College Publishing);
+later printings were not checked. Pages are printed pages, with the PDF page in
+parentheses. The PDF page is 20 more than the printed page. Lean files are
+relative to \texttt{Wilansky/TopologyForAnalysis}. ``Proved'' means that the
+corrected statement has a complete Lean proof. Where only a step or a hint is
+wrong, the named Lean result is the corrected step or a proof that avoids it.
+
+The book always thinks of a nonempty space (Section 2.1, Example 8). In this
+book regular and normal spaces need not be $T_1$, and compact spaces need not be
+Hausdorff. Several entries are due to this.
+
+\erratum{Wilansky-001}{Sec.~1.1, Problem 2(c), p.~4 (PDF 24)}
+\field{Printed:} If $f$ is one-to-one, the image of an intersection is the
+intersection of the images.
+\field{Problem:} For an empty family, with the intersection taken to be the
+whole set, the two sides are $f[X]$ and $Y$. These differ unless $f$ is onto.
+\field{Fix:} Assume that the family is not empty.
+\field{Affects:} This part of the problem only.
+\field{Lean:} \lean{problem_1_1_2_c_counterexample},
+\lean{problem_1_1_2_c_corrected} (\texttt{Chapter01/SetProblems.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-002}{Sec.~1.2, properties of $\mathbf R$, p.~5 (PDF 25)}
+\field{Printed:} Every bounded set of real numbers has a least upper bound.
+\field{Problem:} Every real number is an upper bound of the empty set, so there
+is no least one.
+\field{Fix:} Assume that the set is not empty. It is then enough that it is
+bounded above.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p025_l09_counterexample}, \lean{p025_l09_corrected}
+(\texttt{Chapter01/Euclidean.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-003}{Sec.~1.2, Problem 204, p.~7 (PDF 27)}
+\field{Printed:} The sets $S\times S$ and $S$ can be put into one-to-one
+correspondence if and only if $S$ is infinite or empty.
+\field{Problem:} They can also be put into one-to-one correspondence when $S$
+has exactly one element.
+\field{Fix:} Say that $S$ is infinite or has at most one element.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_1_2_204_counterexample},
+\lean{problem_1_2_204_corrected} (\texttt{Chapter01/Cardinalities.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-005}{Sec.~2.4, remark on $\mathbf Z$, p.~18 (PDF 38)}
+\field{Printed:} The natural metric of $\mathbf Z$ is the discrete metric.
+\field{Problem:} The natural metric gives $d(0,2)=2$, while the discrete metric
+gives $1$.
+\field{Fix:} Say that both metrics give the same topology, the discrete one.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p038_l14_counterexample}, \lean{p038_l14_corrected}
+(\texttt{Chapter02/NaturalSpaces.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-006}{Sec.~2.5, Example 1, p.~19 (PDF 39)}
+\field{Printed:} A point $x$ is in the closure of $S$ if and only if
+$d(x,S)=0$.
+\field{Problem:} The distance to the empty set is not defined as a real number.
+If it is given the value $0$, the statement fails.
+\field{Fix:} Assume that $S$ is not empty, or give the empty set infinite
+distance.
+\field{Affects:} This example, when $S$ is empty.
+\field{Lean:} \lean{example_2_5_1_counterexample},
+\lean{example_2_5_1_corrected} (\texttt{Chapter02/Neighborhoods.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-009}{Sec.~3.3, Problem 3(b), p.~37 (PDF 57)}
+\field{Printed:} The indiscrete order is not antisymmetric.
+\field{Problem:} On a set with one point it is antisymmetric.
+\field{Fix:} Assume that the set has at least two points.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{problem_3_3_3_b_counterexample},
+\lean{problem_3_3_3_b_corrected} (\texttt{Chapter03/Preorders.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-010}{Sec.~3.3, Problem 107, p.~38 (PDF 58)}
+\field{Printed:} Between any two words that do not both end in A there is
+another word.
+\field{Problem:} The words B and BA do not both end in A, but BA comes directly
+after B.
+\field{Fix:} Exclude the case in which the second word is the first one
+followed by A.
+\field{Affects:} The stated condition.
+\field{Lean:} \lean{problem_3_3_107_counterexample},
+\lean{problem_3_3_107_corrected} (\texttt{Chapter03/Chains.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-011}{Sec.~3.4, net of a filterbase, p.~41 (PDF 61)}
+\field{Printed:} For $\delta_1=(x_1,S_1)$ and $\delta_2=(x_2,S_2)$ the pair
+$(x,S_1\cap S_2)$ is a common upper bound.
+\field{Problem:} The index set uses only members of the filterbase, and
+$S_1\cap S_2$ need not be one.
+\field{Fix:} Choose a member $S$ of the filterbase inside $S_1\cap S_2$ and a
+point $x$ of $S$. Use the pair $(x,S)$.
+\field{Affects:} This step only. The index set is directed, as claimed.
+\field{Lean:} \lean{p061_l43_counterexample}
+(\texttt{Chapter03/NetProblems.lean}); \lean{example_3_4_6_a}
+(\texttt{Chapter03/Nets.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-012}{Sec.~3.5, Problem 103(d), p.~44 (PDF 64); Sec.~3.5,
+Problem 103(e), p.~44 (PDF 64); Sec.~3.5, Problem 103(f), p.~44 (PDF 64)}
+\field{Printed:} The real line gets the Euclidean topology together with all
+singletons outside $[0,1]$. Then, for the sequences $x_n=1/n$, $y_n=1$ and
+$z_n=1/2+1/n$, the sequences $x_n+y_n$, $-x_n$ and $2z_n$ do not converge to
+$1$, $0$ and $1$.
+\field{Problem:} The points $0$ and $1$ keep their Euclidean neighborhoods. All
+three sequences still converge to these values.
+\field{Fix:} Make the interval $[0,1]$ open as well.
+\field{Affects:} The last three claims of the problem. The first three hold in
+both topologies.
+\field{Lean:} \lean{problem_3_5_103_d_counterexample},
+\lean{problem_3_5_103_corrected}, \lean{problem_3_5_103_e_counterexample},
+\lean{problem_3_5_103_f_counterexample}
+(\texttt{Chapter03/ArithmeticExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-013}{Sec.~3.5, Problem 203(b), p.~45 (PDF 65)}
+\field{Printed:} The criteria for continuity of multiplication by scalars stay
+correct if the radius $\varepsilon$ is replaced by $1$ everywhere.
+\field{Problem:} Convergence of products at zero gives some radius, not the
+radius $1$. Take the topology on $\mathbf C$ whose least neighborhood of $0$ is
+the unit disc with one further point $z$ added. The products converge, but $tz$
+leaves this set for some $t$ with $|t|<1$.
+\field{Fix:} Assume also that multiplication by each fixed scalar is continuous
+at $0$.
+\field{Affects:} The direction from the product law to radius one.
+\field{Lean:} \lean{problem_3_5_203_b_counterexample}
+(\texttt{Chapter03/ArithmeticExamples.lean});
+\lean{problem_3_5_203_b_corrected}
+(\texttt{Chapter03/ArithmeticProblems.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-014}{Sec.~4.1, Problem 1, p.~49 (PDF 69)}
+\field{Printed:} $X$ is a $T_0$ space if and only if, for each pair $x$, $y$,
+whenever the complement of $\{x\}$ is not a neighborhood of $y$, the complement
+of $\{y\}$ is not a neighborhood of $x$.
+\field{Problem:} The condition says that the closure relation between points is
+symmetric. Two points with the indiscrete topology satisfy it.
+\field{Fix:} Take $x\ne y$ and delete the last ``not'': the complement of
+$\{y\}$ is a neighborhood of $x$.
+\field{Affects:} The stated condition.
+\field{Lean:} \lean{problem_4_1_1_counterexample},
+\lean{problem_4_1_1_corrected} (\texttt{Chapter04/Hereditary.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-015}{Sec.~4.1, Problem 8(c), p.~49 (PDF 69)}
+\field{Printed:} If the nonempty closed sets are those that contain a fixed
+point $x$, the space is not regular.
+\field{Problem:} If $x$ is the only point, the space is regular.
+\field{Fix:} Assume that there is a second point.
+\field{Affects:} The word ``not regular''.
+\field{Lean:} \lean{problem_4_1_8_c_counterexample},
+\lean{problem_4_1_8_c_corrected} (\texttt{Chapter04/Hereditary.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-016}{Sec.~4.1, Problem 123, p.~51 (PDF 71)}
+\field{Printed:} A space is normal if it is the union of subsets that are open,
+closed and normal.
+\field{Problem:} The separating sets chosen in two overlapping pieces need not
+fit together. The Lean proof builds a space that is not normal although each
+point has a neighborhood that is open, closed and normal.
+\field{Fix:} Assume that the pieces are disjoint.
+\field{Affects:} This problem. Its use in Table 22 is for disjoint pieces and
+is correct.
+\field{Lean:} \lean{problem_4_1_123_counterexample},
+\lean{problem_4_1_123_corrected} (\texttt{Chapter04/ClopenCover.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-017}{Sec.~4.2, Problem 202, p.~60 (PDF 80)}
+\field{Printed:} If $u(x)=\sup\{g(x):g\in\Phi\}$ for a family $\Phi$ of
+continuous real functions, then $u$ is lower semicontinuous.
+\field{Problem:} For the empty family $u=-\infty$, which is not an allowed
+value.
+\field{Fix:} Assume that $\Phi$ is not empty.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_4_2_202_counterexample},
+\lean{problem_4_2_202_corrected} (\texttt{Chapter04/PointwiseLimits.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-018}{Sec.~4.2, Problem 203, p.~60 (PDF 80)}
+\field{Printed:} If $Y$ is regular and $f$ is not continuous, then for each
+dense subspace $D$ there is a point $x\notin D$ such that $f$ restricted to
+$D\cup\{x\}$ is not continuous.
+\field{Problem:} If $D=X$, there is no point outside $D$.
+\field{Fix:} Assume that $D\ne X$.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_4_2_203_counterexample},
+\lean{problem_4_2_203_corrected} (\texttt{Chapter04/DenseRestrictions.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-019}{Sec.~4.2, Problem 206(e), p.~60 (PDF 80)}
+\field{Printed:} Every permutation of $X$ is continuous if and only if $X$ has
+a co-$\alpha$ topology.
+\field{Problem:} Every permutation of an indiscrete space is continuous. With
+two points, this is not a co-$\alpha$ topology, because the singletons are not
+closed.
+\field{Fix:} Allow the indiscrete topology as well.
+\field{Affects:} The direction from permutations to the topology.
+\field{Lean:} \lean{problem_4_2_206_e_counterexample}
+(\texttt{Chapter04/CardinalComplements.lean}).
+\field{Status:} The corrected statement is not proved yet, so the record stays
+open.
+
+\erratum{Wilansky-020}{Sec.~4.3, every semimetric space is normal, p.~62 (PDF
+82)}
+\field{Printed:} For disjoint closed sets $A$ and $B$ the function
+$d(x,A)/(d(x,A)+d(x,B))$ separates them, because the denominator is never zero.
+\field{Problem:} If $A$ or $B$ is empty, the distance to it is not defined.
+\field{Fix:} Assume that both sets are nonempty. If one is empty, a constant
+function separates them.
+\field{Affects:} This step only. The theorem is correct.
+\field{Lean:} \lean{p082_l20_counterexample}, \lean{p082_l20_corrected}
+(\texttt{Chapter04/FunctionalSeparation.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-021}{Sec.~4.3, Problem 6, p.~63 (PDF 83)}
+\field{Printed:} For $x$ in the open set $N$ take $f(x)=0$ and $f=1$ outside
+$N$. Then $x\in(f>0)\subseteq N$.
+\field{Problem:} Since $f(x)=0$, the point $x$ is not in $(f>0)$.
+\field{Fix:} Take $f(x)=1$ and $f=0$ outside $N$.
+\field{Affects:} The hint only. The problem is correct.
+\field{Lean:} \lean{problem_4_3_6_hint_counterexample},
+\lean{problem_4_3_6_hint_corrected} (\texttt{Chapter04/ZeroSets.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-022}{Sec.~4.3, Problem 104, p.~63 (PDF 83)}
+\field{Printed:} With $D=\{1/n\}$, $X=D\cup\{0\}$ and $Y=D\setminus\{1\}$,
+define $f:X\to Y$ by $f(0)=f(1)=0$ and $f(x)=x$ otherwise.
+\field{Problem:} The value $0$ is not in $Y$.
+\field{Fix:} Take $Y=X\setminus\{1\}$.
+\field{Affects:} The hint only. The conclusion of the problem is correct.
+\field{Lean:} \lean{problem_4_3_104_hint_counterexample},
+\lean{problem_4_3_104_hint_corrected}
+(\texttt{Chapter04/SubspaceExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-023}{Sec.~5.1, Problem 208, p.~68 (PDF 88)}
+\field{Printed:} A continuous map from an infinite cofinite space $X$ to a
+$T_1$ space $Y$ is constant, or $X$ and $Y$ are homeomorphic.
+\field{Problem:} The inclusion of $\mathbf N$ in $\mathbf R$, both with the
+cofinite topology, is continuous and not constant. The two spaces have
+different cardinality.
+\field{Fix:} Assume that $f$ is onto, as the hint does.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_5_1_208_counterexample},
+\lean{problem_5_1_208_corrected} (\texttt{Chapter05/Reversibility.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-024}{Sec.~5.3, Example 3, pp.~78--79 (PDF 98--99); Sec.~8.5,
+Problem 203, p.~160 (PDF 180); Appendix, Table 22, p.~350 (PDF 370)}
+\field{Printed:} In a separable normal space every closed discrete set is
+countable.
+\field{Problem:} The proof shows that a closed discrete set $F$ satisfies
+$2^{|F|}\le2^{\aleph_0}$. This does not make $F$ countable unless
+$2^{\aleph_0}<2^{\aleph_1}$, which the usual axioms of set theory do not
+decide.
+\field{Fix:} Assume $2^{\aleph_0}<2^{\aleph_1}$. The continuum hypothesis is
+enough.
+\field{Affects:} The three places where the result is stated. What the proof
+gives without the assumption is $2^{|F|}\le2^{\aleph_0}$.
+\field{Lean:} \lean{example_5_3_3_corrected}
+(\texttt{Chapter05/TangentDisks.lean}); \lean{problem_8_5_203_corrected}
+(\texttt{Chapter08/FiniteTests.lean}); \lean{p370_l82_corrected}
+(\texttt{Appendix/Separability.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-025}{Sec.~5.4, Problem 107, p.~87 (PDF 107)}
+\field{Printed:} A lower semicontinuous function assumes a minimum value on
+every compact set.
+\field{Problem:} The empty set is compact and has no values.
+\field{Fix:} Assume that the compact set is not empty.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_5_4_107_counterexample},
+\lean{problem_5_4_107_corrected} (\texttt{Chapter05/CompactMaps.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-026}{Sec.~5.4, Problem 208(b), p.~88 (PDF 108)}
+\field{Printed:} In a regular $T_1$ space, if $x$ has a compact neighborhood,
+then $\mathrm{ch}\,x=w(x)$.
+\field{Problem:} In a space with one point the empty collection of open sets
+has intersection $\{x\}$, so $w(x)=0$. A local base has at least one member, so
+$\mathrm{ch}\,x=1$.
+\field{Fix:} Assume that the space has at least two points.
+\field{Affects:} The equality only.
+\field{Lean:} \lean{problem_5_4_208_b_counterexample},
+\lean{problem_5_4_208_b_corrected} (\texttt{Chapter05/LocalCardinals.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-027}{Sec.~6.4, remark after Theorem 6.4.4, p.~99 (PDF 119)}
+\field{Printed:} Let $B$ be the finite set of factors onto which $G$ does not
+project fully. If $x\in G$, then $G$ contains every $y$ with $y_\beta=x_\beta$
+for $\beta\in B$.
+\field{Problem:} In a product of infinitely many two-point discrete spaces, let
+$G$ be the set of $x$ with $x_0=x_1$. It is open and closed and projects onto
+each factor, so $B$ is empty. But $G$ is not the whole product.
+\field{Fix:} Take $x$ in the interior of $G$, and let $B$ be the finite set of
+coordinates restricted by a basic neighborhood of $x$ inside $G$.
+\field{Affects:} This remark only. Theorem 6.4.4 is correct.
+\field{Lean:} \lean{p119_l37_counterexample}, \lean{p119_l36}
+(\texttt{Chapter06/Products.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-028}{Sec.~6.4, Problem 101, p.~101 (PDF 121)}
+\field{Printed:} If a sequence of numbers converges, the $n$th digit of its
+terms is eventually equal to the $n$th digit of the limit.
+\field{Problem:} The numbers $0.09$, $0.099$, $0.0999$ and so on converge to
+$0.1$. Their first digit is always $0$.
+\field{Fix:} Exclude limits whose decimal expansion ends at the digit in
+question or earlier.
+\field{Affects:} This comparison only. The problem is not affected.
+\field{Lean:} \lean{p121_l30_counterexample}, \lean{p121_l30_corrected}
+(\texttt{Chapter06/InfiniteProducts.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-029}{Sec.~6.4, Problem 202, p.~102 (PDF 122)}
+\field{Printed:} Every two nowhere dense perfect bounded sets in $\mathbf R$
+are homeomorphic.
+\field{Problem:} The empty set is one of these sets, and it is not homeomorphic
+to the Cantor set.
+\field{Fix:} Assume that both sets are nonempty.
+\field{Affects:} This problem, when one set is empty.
+\field{Lean:} \lean{problem_6_4_202_counterexample}
+(\texttt{Chapter06/Powers.lean}).
+\field{Status:} The corrected statement is not proved yet, so the record stays
+open.
+
+\erratum{Wilansky-030}{Sec.~6.5, Problem 212(b), p.~109 (PDF 129)}
+\field{Printed:} Every closed map is pseudo-open.
+\field{Problem:} The inclusion of a single point in the real line is closed.
+Its image contains no neighborhood of the point.
+\field{Fix:} Assume that the map is onto.
+\field{Affects:} The claim for closed maps. Open maps need no change.
+\field{Lean:} \lean{problem_6_5_212_b_counterexample},
+\lean{problem_6_5_212_b_corrected} (\texttt{Chapter06/QuotientTests.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-031}{Sec.~7.1, Problem 12, p.~125 (PDF 145)}
+\field{Printed:} A set $S$ is sequentially compact if and only if every
+infinite subset contains a convergent sequence.
+\field{Problem:} A constant sequence converges, so every set satisfies this
+condition.
+\field{Fix:} Ask for a sequence of distinct points that converges to a point of
+$S$.
+\field{Affects:} The stated condition.
+\field{Lean:} \lean{problem_7_1_12_counterexample},
+\lean{problem_7_1_12_corrected} (\texttt{Chapter07/Subsequences.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-032}{Sec.~7.2, Problem 6, p.~129 (PDF 149)}
+\field{Printed:} A compact set $S$ has a closest point to each $x\notin S$.
+\field{Problem:} The empty set is compact and has no points.
+\field{Fix:} Assume that $S$ is not empty.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_7_2_6_counterexample},
+\lean{problem_7_2_6_corrected} (\texttt{Chapter07/TotalBoundedness.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-033}{Sec.~7.2, Problem 202(b), p.~130 (PDF 150)}
+\field{Printed:} If $f_\delta\to f$ uniformly, then $f_\delta\to f$
+continuously.
+\field{Problem:} Let every $f_\delta$ be the same discontinuous function $f$.
+The convergence is uniform, but $f(x_\delta)$ need not converge to $f(x)$.
+\field{Fix:} Assume that $f$ is continuous.
+\field{Affects:} The case of uniform convergence. The case of an equicontinuous
+net is correct.
+\field{Lean:} \lean{problem_7_2_202_b_counterexample},
+\lean{problem_7_2_202_b_corrected} (\texttt{Chapter07/Equicontinuity.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-034}{Sec.~7.3, Problem 103(c), p.~132 (PDF 152)}
+\field{Printed:} The property ``finite'' is not of finite character.
+\field{Problem:} If $X$ itself is finite, all its subsets are finite and the
+property is of finite character.
+\field{Fix:} Assume that $X$ is infinite.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{problem_7_3_103_c_counterexample},
+\lean{problem_7_3_103_c_corrected} (\texttt{Chapter07/Maximality.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-035}{Sec.~7.3, Problem 205, p.~133 (PDF 153)}
+\field{Printed:} If $A$ has one member from each coset of $\mathbf Q$ in
+$\mathbf R$, then $A\cap[0,1]$ is not measurable.
+\field{Problem:} The members of $A$ can all be chosen in $[2,3]$. Then
+$A\cap[0,1]$ is empty.
+\field{Fix:} Choose $A$ inside $[0,1]$. For every choice, $A$ itself is not
+measurable.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{problem_7_3_205_measure_counterexample},
+\lean{problem_7_3_205_measure_corrected}
+(\texttt{Chapter07/Transversals.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-037}{Sec.~8.1, Problem 107, p.~141 (PDF 161)}
+\field{Printed:} To get two different $T_1$ compactifications of a $T_1$ space
+by adding one point, let $X$ be cofinite and compare $X^+$ with $X\cup\{a\}$ in
+the cofinite topology.
+\field{Problem:} A cofinite space is already compact. In $X^+$ the new point is
+isolated, so $X$ is not dense and $X^+$ is not a compactification.
+\field{Fix:} Use the real line with its usual topology as the set of old
+points. The interval $[0,1]$ is closed in one extension and not in the other.
+\field{Affects:} The hint only. The problem is correct.
+\field{Lean:} \lean{problem_8_1_107_hint}, \lean{problem_8_1_107_example}
+(\texttt{Chapter08/Adjunctions.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-038}{Sec.~8.1, Problem 121, p.~143 (PDF 163); Sec.~8.4,
+introduction, p.~152 (PDF 172)}
+\field{Printed:} If $X$ is a $T_1$ space, the no-point compactification of $X$
+at $x$ has a smaller topology. The space is not a topological subspace of it,
+but is continuously embedded in it.
+\field{Problem:} Add a point $x$ to $\mathbf R$ with its cofinite extension
+topology. A compact set such as $[0,1]$ is closed in the rest of the space but
+not in the whole space, so the new topology is not smaller. If $X$ is compact
+and Hausdorff, the two topologies are equal, so $X$ is a topological subspace.
+\field{Fix:} Assume that compact sets in $X$ are closed. Then the new topology
+is smaller, but it may be equal to the old one. In every case only the
+neighborhoods of $x$ can change.
+\field{Affects:} Both statements.
+\field{Lean:} \lean{problem_8_1_121_counterexample},
+\lean{problem_8_1_121_corrected}, \lean{p172_l16_counterexample},
+\lean{problem_8_1_121_puncture} (\texttt{Chapter08/BoundaryExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-039}{Sec.~8.1, Problem 127, p.~143 (PDF 163)}
+\field{Printed:} $X^+$ is connected if and only if $X$ has no compact open
+subsets.
+\field{Problem:} Apart from the empty set, let the open sets of $\mathbf N$ be
+those that contain $0$. Then $\{0\}$ is compact and open, but $\mathbf N^+$ is
+connected.
+\field{Fix:} Say that $X$ has no nonempty compact subset that is both open and
+closed. If compact sets are closed, the printed form is correct for nonempty
+subsets.
+\field{Affects:} This problem. Its use for the rational numbers is correct.
+\field{Lean:} \lean{problem_8_1_127_counterexample}
+(\texttt{Chapter08/BoundaryExamples.lean}); \lean{problem_8_1_127_corrected}
+(\texttt{Chapter08/LocalProperties.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-040}{Sec.~8.1, Problem 130, p.~143 (PDF 163)}
+\field{Printed:} If $X$ is a subspace of a hemicompact space $Y$ and is not
+relatively compact, then $\infty$ is a sequential limit point of $X$ in $X^+$.
+\field{Problem:} In the topology on $\mathbf N$ whose nonempty open sets are
+those that contain $0$, the closure of $\{0\}$ is the whole space, which is not
+compact. But $X=\{0\}$ has only one point, and $\infty$ is isolated in $X^+$.
+\field{Fix:} Assume that $Y$ is Hausdorff. It is enough that points with
+different closures have disjoint neighborhoods.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_8_1_130_counterexample}
+(\texttt{Chapter08/BoundaryExamples.lean}); \lean{problem_8_1_130_corrected}
+(\texttt{Chapter08/Escaping.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-041}{Sec.~8.2, Problem 101, p.~145 (PDF 165)}
+\field{Printed:} With $f_k(x)=x/(k+x^2)$ for $k=1,2$, the evaluation map goes
+from $\mathbf R$ to $I^2$.
+\field{Problem:} The value $f_1(-1)=-1/2$ is not in $I=[0,1]$.
+\field{Fix:} Add $1/2$ to both functions.
+\field{Affects:} The target square. The map is one-to-one and not a
+homeomorphism, as claimed.
+\field{Lean:} \lean{problem_8_2_101_counterexample},
+\lean{problem_8_2_101_corrected} (\texttt{Chapter08/Evaluation.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-042}{Sec.~8.2, Problem 101, p.~145 (PDF 165)}
+\field{Printed:} The same map carries $\mathbf R$ onto a simple closed curve.
+\field{Problem:} The image passes through the origin at $x=0$ and also
+approaches it as $x\to\infty$ and as $x\to-\infty$. Removing the origin leaves
+two separate parts, while a simple closed curve without one point is connected.
+\field{Fix:} Say that the image is a figure 8.
+\field{Affects:} The words ``simple closed curve''.
+\field{Lean:} \lean{problem_8_2_101_curve}
+(\texttt{Chapter08/LineModels.lean}).
+\field{Status:} The corrected statement is not proved yet, so the record stays
+open.
+
+\erratum{Wilansky-043}{Sec.~8.5, Problem 103, p.~158 (PDF 178); Sec.~10.2,
+remark on finite families, p.~192 (PDF 212); Sec.~14.7, Example 3, p.~324 (PDF
+344); Appendix, Table 7, p.~339 (PDF 359)}
+\field{Printed:} A normal space is countably compact if and only if it is
+pseudocompact. Later places use this, or the closed copy of an infinite
+discrete space on which it rests.
+\field{Problem:} In this book a normal space need not be $T_1$. On $\mathbf N$
+let the open sets be the initial segments. Any two nonempty closed sets meet,
+so the space is normal, and every real continuous function is constant. But the
+space is not countably compact.
+\field{Fix:} Assume that the space is also $T_1$.
+\field{Affects:} All four places.
+\field{Lean:} \lean{problem_8_5_103_counterexample}
+(\texttt{Chapter08/SeparationTests.lean}); \lean{problem_8_5_103_corrected}
+(\texttt{Chapter08/Boundedness.lean}); \lean{p212_l33_counterexample}
+(\texttt{Chapter10/Applications.lean}); \lean{p212_l33_corrected}
+(\texttt{Chapter10/Finiteness.lean});
+\lean{example_14_7_3_normal_counterexample}
+(\texttt{Chapter14/NormalityWithoutClosedPoints.lean});
+\lean{example_14_7_3_normal_corrected}
+(\texttt{Chapter14/ZeroSetSeparation.lean}); \lean{p359_l09_counterexample},
+\lean{p359_l09_corrected} (\texttt{Appendix/CountableTests.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-044}{Sec.~8.5, Problem 105, pp.~158--159 (PDF 178--179);
+Appendix, Table 24, p.~353 (PDF 373)}
+\field{Printed:} The compactifications $\beta X\times\beta Y$ and
+$\beta(X\times Y)$ are equivalent if and only if $X\times Y$ is pseudocompact
+(I.~Glicksberg).
+\field{Problem:} Let $X$ have one point and let $Y$ be an infinite discrete
+space. The two compactifications are equivalent, but $X\times Y$ is not
+pseudocompact.
+\field{Fix:} Assume that both factors are infinite.
+\field{Affects:} Both places, when one factor is finite.
+\field{Lean:} \lean{p178_l66_counterexample}
+(\texttt{Chapter08/RealComparisons.lean}).
+\field{Status:} Glicksberg's theorem for infinite factors is not proved here,
+so the records stay open.
+
+\erratum{Wilansky-045}{Sec.~8.5, Problem 116, pp.~159--160 (PDF 179--180)}
+\field{Printed:} Let $Y$ be a metric space that is an absolute retract. Every
+continuous map from a semimetric space $X$ to $Y$ is uniformly continuous if
+and only if $X$ is u-semimetric.
+\field{Problem:} A space with one point is an absolute retract, and every map
+into it is uniformly continuous.
+\field{Fix:} Assume that $Y$ has at least two points.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_8_5_116_counterexample},
+\lean{problem_8_5_116_corrected} (\texttt{Chapter08/FiniteTests.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-046}{Sec.~8.5, Problem 201, p.~160 (PDF 180)}
+\field{Printed:} A normal space $A$ is an absolute retract if and only if maps
+from closed subspaces of normal spaces into $A$ can be extended.
+\field{Problem:} The definition tests $A$ only inside $T_4$ spaces. A normal
+space that is not $T_1$ has no copy inside one, so it passes the test without a
+condition. The Lean example has four points and lacks the extension property.
+\field{Fix:} Assume that $A$ is $T_4$.
+\field{Affects:} The direction from absolute retracts to extension.
+\field{Lean:} \lean{problem_8_5_201_counterexample}
+(\texttt{Chapter08/SeparationTests.lean}).
+\field{Status:} The corrected statement is not proved yet, so the record stays
+open. The missing step is that the space built in the hint is normal.
+
+\erratum{Wilansky-047}{Sec.~8.6, consequence of the preceding theorem, p.~161
+(PDF 181); Sec.~8.6, Problem 121, p.~165 (PDF 185)}
+\field{Printed:} The set $vX\setminus X$ includes no zero-set of $vX$. Also,
+$X$ is pseudocompact if and only if $\beta X\setminus X$ has no subset that is
+a zero-set of $\beta X$.
+\field{Problem:} The constant function $1$ has an empty zero-set, and the empty
+set is a subset of every set.
+\field{Fix:} Say ``no nonempty zero-set'' in both places.
+\field{Affects:} These two sentences.
+\field{Lean:} \lean{p181_l28_empty}, \lean{p181_l28}
+(\texttt{Chapter08/ZeroFamilies.lean}); \lean{problem_8_6_121_empty},
+\lean{problem_8_6_121_b} (\texttt{Chapter08/Boundedness.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-048}{Sec.~8.6, Problem 109, p.~164 (PDF 184)}
+\field{Printed:} Every intersection of realcompact subspaces of a Tychonoff
+space $Y$ is realcompact.
+\field{Problem:} The intersection of no subspaces is $Y$ itself, which need not
+be realcompact.
+\field{Fix:} Assume that there is at least one subspace.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_8_6_109_counterexample}
+(\texttt{Chapter08/SeparationTests.lean}); \lean{problem_8_6_109_nonempty}
+(\texttt{Chapter08/RealTargets.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-049}{Sec.~9.1, Example 1, p.~168 (PDF 188)}
+\field{Printed:} The diameter of $(n/(n+1),1)$ is $1/n$.
+\field{Problem:} For $n=1$ the interval is $(1/2,1)$, with diameter $1/2$.
+\field{Fix:} The diameter is $1/(n+1)$.
+\field{Affects:} This value only. The filterbase is Cauchy.
+\field{Lean:} \lean{example_9_1_1_diameter_counterexample},
+\lean{example_9_1_1_diameter} (\texttt{Chapter09/Boundaries.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-050}{Sec.~9.1, Example 1, p.~168 (PDF 188)}
+\field{Printed:} The image of the filterbase is $\{(n,\infty):n=2,3,\dots\}$.
+\field{Problem:} For $n=1$ the set $(1/2,1)$ is mapped onto $(1,\infty)$, which
+is missing from the list.
+\field{Fix:} Start the list at $n=1$.
+\field{Affects:} This list only. The filter it generates is the same.
+\field{Lean:} \lean{example_9_1_1_image_counterexample},
+\lean{example_9_1_1_image} (\texttt{Chapter09/Boundaries.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-051}{Sec.~9.1, Problem 103, note, pp.~171--172 (PDF
+191--192)}
+\field{Printed:} In a complete BTB space a subset is complete if and only if it
+is closed and bounded.
+\field{Problem:} The real line is complete and BTB. It is a complete subset of
+itself but is not bounded.
+\field{Fix:} Replace ``complete'' by ``compact'': a subset is compact if and
+only if it is closed and bounded.
+\field{Affects:} This note only.
+\field{Lean:} \lean{problem_9_1_103_note_counterexample},
+\lean{problem_9_1_103_note_corrected} (\texttt{Chapter09/Transfers.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-052}{Sec.~9.1, Problem 103, note, p.~172 (PDF 192)}
+\field{Printed:} Every locally compact separable space has an equivalent metric
+in which the sets just described are exactly the closed bounded ones.
+\field{Problem:} Two points with the indiscrete topology form a locally compact
+separable space, and no metric gives this topology.
+\field{Fix:} Assume that the space is metrizable. With the change in the
+preceding entry, the metric makes the compact sets exactly the closed bounded
+ones.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{problem_9_1_103_busemann_counterexample}
+(\texttt{Chapter09/Transfers.lean}); \lean{problem_9_1_103_busemann_compact},
+\lean{problem_9_1_103_busemann} (\texttt{Chapter09/Remetrization.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-053}{Sec.~9.1, Problem 112, p.~172 (PDF 192)}
+\field{Printed:} If $X$ is a complete semimetric space and $d(fx,fy)\le
+t\,d(x,y)$ with $0<t<1$, then $f$ has a fixed point.
+\field{Problem:} Interchange two points at distance $0$. The condition holds,
+but no point is fixed.
+\field{Fix:} Assume that $X$ is a nonempty metric space. In a semimetric space
+there is a point with $d(fx,x)=0$.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_9_1_112_counterexample},
+\lean{problem_9_1_112_corrected} (\texttt{Chapter09/Limits.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-054}{Sec.~9.1, Problem 208, p.~174 (PDF 194); Appendix, Table
+4, p.~336 (PDF 356)}
+\field{Printed:} A metric space is complete if and only if it is \v
+Cech-complete. Table 4 repeats this for semimetric spaces.
+\field{Problem:} The interval $(-1,1)$ with the usual metric is \v
+Cech-complete because it is locally compact. It is not complete.
+\field{Fix:} Say that $X$ has an equivalent complete metric if and only if it
+is \v Cech-complete.
+\field{Affects:} The direction from \v Cech-complete to complete.
+\field{Lean:} \lean{problem_9_1_208_counterexample}
+(\texttt{Chapter09/Absolute.lean}); \lean{problem_9_1_208_corrected}
+(\texttt{Chapter09/Completion.lean}); \lean{p356_l09_compatible}
+(\texttt{Appendix/CompatibleMetrics.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-056}{Sec.~9.2, Problem 102, p.~177 (PDF 197)}
+\field{Printed:} A space is locally complete if and only if it is an open
+subset of its completion.
+\field{Problem:} In a semimetric completion there can be a point outside the
+space at distance $0$ from a point inside. Then the space is not open, although
+it may be complete.
+\field{Fix:} Assume that the completion is a metric space.
+\field{Affects:} The direction from locally complete to open. The other
+direction is correct for semimetric spaces.
+\field{Lean:} \lean{problem_9_2_102_counterexample},
+\lean{problem_9_2_102_metric} (\texttt{Chapter09/Completion.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-057}{Sec.~9.3, Problem 5, p.~181 (PDF 201)}
+\field{Printed:} If $G_n$ are nonempty open sets in a Baire space and $G_n$ is
+dense for all large $n$, then $\bigcap G_n$ is not empty.
+\field{Problem:} The sets $G_1=(0,1)$ and $G_2=(2,3)$ are disjoint, so the
+intersection is empty.
+\field{Fix:} Assume that the finitely many $G_n$ before the dense ones have a
+common point.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_9_3_5_counterexample},
+\lean{problem_9_3_5_corrected} (\texttt{Chapter09/Nested.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-058}{Sec.~9.3, Problem 104, p.~181 (PDF 201)}
+\field{Printed:} A countable connected $T_1$ space is of first category in
+itself.
+\field{Problem:} A space with one point is countable, connected and $T_1$, and
+it is of second category.
+\field{Fix:} Assume that the space has at least two points.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_9_3_104_counterexample},
+\lean{problem_9_3_104_corrected} (\texttt{Chapter09/Category.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-059}{Sec.~9.3, Problem 105, p.~181 (PDF 201); Sec.~14.1,
+Problem 108, p.~303 (PDF 323)}
+\field{Printed:} A countably infinite locally compact regular space has
+infinitely many isolated points. In a regular space, sequential convergence is
+trivial if and only if every compact subset is finite or uncountable.
+\field{Problem:} In this book a regular space need not be $T_1$. An indiscrete
+space is regular. If it is countably infinite it is locally compact and has no
+isolated point. If it has two points all subsets are finite, but every sequence
+converges.
+\field{Fix:} Assume that the space is also $T_1$.
+\field{Affects:} Both problems. In the second one the Hausdorff case is
+correct.
+\field{Lean:} \lean{problem_9_3_105_counterexample},
+\lean{problem_9_3_105_corrected} (\texttt{Chapter09/Countable.lean});
+\lean{problem_14_1_108_regular_counterexample},
+\lean{problem_14_1_108_regular_corrected} (\texttt{Chapter14/Sequences.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-060}{Sec.~9.3, Problem 111, p.~182 (PDF 202)}
+\field{Printed:} A perfect set in a complete metric space is not countable.
+\field{Problem:} The empty set is perfect and countable.
+\field{Fix:} Assume that the set is not empty.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_9_3_111_counterexample},
+\lean{problem_9_3_111_corrected} (\texttt{Chapter09/Residual.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-061}{Sec.~9.3, Problem 119, p.~183 (PDF 203)}
+\field{Printed:} In $[0,1]^\omega$ the set of $x$ with $x_n=1$ for at least one
+$n$ is residual.
+\field{Problem:} For each $n$ the set of $x$ with $x_n=1$ is closed and has
+empty interior. So the whole set is of first category.
+\field{Fix:} Take the set of $x$ with $\sup x_n=1$. The sets $[0,a]^\omega$ in
+the hint prove that it is residual.
+\field{Affects:} The set $S$ in this problem.
+\field{Lean:} \lean{problem_9_3_119_counterexample},
+\lean{problem_9_3_119_corrected} (\texttt{Chapter09/Refinements.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-062}{Sec.~9.3, Problem 202, p.~183 (PDF 203)}
+\field{Printed:} If $G$ is an unbounded open set in $\mathbf R$ and $A_n$ is
+the set of $x$ with $kx\notin G$ for all $k>n$, then each $A_n$ is nowhere
+dense.
+\field{Problem:} For $G=(0,\infty)$ every $A_n$ contains all negative numbers.
+\field{Fix:} Assume that $G$ is unbounded in both directions.
+\field{Affects:} The claim about $A_n$. There is still a number that is in no
+$A_n$.
+\field{Lean:} \lean{problem_9_3_202_counterexample}
+(\texttt{Chapter09/Refinements.lean}); \lean{problem_9_3_202_corrected}
+(\texttt{Chapter09/Multiples.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-063}{Sec.~9.3, Problem 203, p.~183 (PDF 203)}
+\field{Printed:} If $N_n$ are disjoint cells in a disc $D$ whose union $G$ is
+dense in $D$, then $D\setminus G$ is not homogeneous.
+\field{Problem:} The book allows an empty cell (p.~13, PDF 33). If $N_1$ is the
+interior of $D$ and the other cells are empty, $D\setminus G$ is a circle,
+which is homogeneous.
+\field{Fix:} Assume that all the cells are nonempty.
+\field{Affects:} This problem, when some cells are empty.
+\field{Lean:} \lean{problem_9_3_203_counterexample}
+(\texttt{Chapter09/DiscRemainder.lean}).
+\field{Status:} The corrected statement is not proved yet, so the record stays
+open. The missing step is a fact about connected sets in the plane.
+
+\erratum{Wilansky-064}{Sec.~9.3, Problem 204(g), p.~183 (PDF 203)}
+\field{Printed:} Let $T\subseteq T^{\prime}$. If $X$ is countable and of
+category II for $T$, and $T^{\prime}$ is a $T_1$ topology, then $X$ is of
+category II for $T^{\prime}$.
+\field{Problem:} On $\mathbf Q$ let $T$ be indiscrete and let $T^{\prime}$ be
+the usual topology. Then $\mathbf Q$ is of category II for $T$ and of category
+I for $T^{\prime}$.
+\field{Fix:} Assume that $T$ is a $T_1$ topology. Then $T^{\prime}$ is one too.
+\field{Affects:} Part (g) only.
+\field{Lean:} \lean{problem_9_3_204_g_counterexample},
+\lean{problem_9_3_204_g_corrected} (\texttt{Chapter09/Refinements.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-065}{Sec.~10.1, Problem 203, p.~189 (PDF 209)}
+\field{Printed:} If $X^+$ is metrizable, it is an h-completion of $X$.
+\field{Problem:} If $X$ is compact, the added point is isolated. Then $X$ is
+not dense in $X^+$.
+\field{Fix:} Assume that $X$ is not compact.
+\field{Affects:} The first sentence of the problem.
+\field{Lean:} \lean{problem_10_1_203_counterexample},
+\lean{problem_10_1_203_corrected} (\texttt{Chapter10/Infinity.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-066}{Sec.~10.2, remark on Examples 1 and 2, p.~190 (PDF 210)}
+\field{Printed:} Neither of the families in Examples 1 and 2 is locally finite.
+\field{Problem:} Example 2 is about an arbitrary family of single points. A
+family with one member is locally finite.
+\field{Fix:} The family in Example 2 is locally finite if and only if the set
+of its points has no $\omega$-accumulation point.
+\field{Affects:} The remark about Example 2. Example 1 is correct.
+\field{Lean:} \lean{p210_l27_counterexample}
+(\texttt{Chapter10/Intervals.lean}); \lean{example_10_2_2}
+(\texttt{Chapter10/Families.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-067}{Sec.~10.2, Example 5, p.~193 (PDF 213)}
+\field{Printed:} The intervals $(k-1/n,k+1/n)$ with $k,n=1,2,\dots$ are not a
+locally finite family, since every neighborhood of $0$ meets infinitely many of
+the intervals $(-1/n,1/n)$.
+\field{Problem:} These intervals have $k=0$ and are not in the family.
+\field{Fix:} Use the point $1$ and the intervals $(1-1/n,1+1/n)$.
+\field{Affects:} The reason only. The family is not locally finite.
+\field{Lean:} \lean{example_10_2_5_counterexample}, \lean{example_10_2_5_not}
+(\texttt{Chapter10/Intervals.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-068}{Sec.~10.2, Problem 9, p.~195 (PDF 215)}
+\field{Printed:} If, on each member of a locally finite family of closed sets
+of $(X,T)$, the relative topology of $T$ is larger than that of $T^{\prime}$,
+then $T\supseteq T^{\prime}$.
+\field{Problem:} The family may be empty or leave out some points. Then nothing
+is known there.
+\field{Fix:} Assume that the family covers $X$.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_10_2_9_counterexample},
+\lean{problem_10_2_9_corrected} (\texttt{Chapter10/Pasting.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-069}{Sec.~10.2, Problem 108, p.~195 (PDF 215)}
+\field{Printed:} If $X$ is pseudocompact and $Y$ is the closure of its
+interior, then $Y$ is pseudocompact.
+\field{Problem:} The proof uses Theorem 10.2.5, which needs complete
+regularity. The Lean example is a space in which one point forces every real
+continuous function to be constant. Without that point there is a regular
+closed set with an unbounded continuous function.
+\field{Fix:} Assume that $X$ is completely regular.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_10_2_108_counterexample},
+\lean{problem_10_2_108_corrected} (\texttt{Chapter10/Applications.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-070}{Sec.~10.2, Problem 119, p.~196 (PDF 216)}
+\field{Printed:} The neighborhood system of a point $x$ in a $T_1$ space is
+well ordered under inclusion if and only if $x$ is isolated.
+\field{Problem:} In a discrete space with three points $x$, $y$, $z$ the
+neighborhoods $\{x,y\}$ and $\{x,z\}$ of $x$ cannot be compared.
+\field{Fix:} Say that there is a least neighborhood of $x$ if and only if $x$
+is isolated.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_10_2_119_counterexample},
+\lean{problem_10_2_119_corrected} (\texttt{Chapter10/Orders.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-071}{Sec.~10.2, Problem 121, p.~196 (PDF 216)}
+\field{Printed:} For each $n$ let $B_n$ be a refinement of the cover by all
+balls of radius $1/n$. Then $\bigcup B_n$ is a base.
+\field{Problem:} A refinement as defined on p.~196 (PDF 216) need not consist
+of open sets. In $\mathbf R$ let each $B_n$ consist of all single points.
+\field{Fix:} Assume that each $B_n$ is an open refinement.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_10_2_121_counterexample},
+\lean{problem_10_2_121_corrected} (\texttt{Chapter10/Refinements.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-072}{Sec.~11.1, Example 3, p.~205 (PDF 225)}
+\field{Printed:} The expanded set $V\circ U$ is the square without the points
+$(0,y)$ with $5/8<y\le1$.
+\field{Problem:} The point $(0,5/8)$ is also missing. It has distance $1/8$
+from the nearest allowed point, and $V$ uses distances less than $1/8$.
+\field{Fix:} The missing points are those with $5/8\le y\le1$.
+\field{Affects:} This set only. The conclusion of the example is not affected.
+\field{Lean:} \lean{example_11_1_3_counterexample},
+\lean{example_11_1_3_corrected} (\texttt{Chapter11/Vertical.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-073}{Sec.~11.2, Problem 10, p.~212 (PDF 232)}
+\field{Printed:} The hint gives the retraction of the plane onto the line as a
+power of $x$ whose exponent depends on $y$.
+\field{Problem:} At the point $(-1,1/2)$ this asks for the power $3/2$ of $-1$,
+which is not a real number.
+\field{Fix:} Use a polynomial in $x$ and $y$ that is $x$ for $y=0$ and $x^2$
+for $y=1$.
+\field{Affects:} The hint only. The problem is correct.
+\field{Lean:} \lean{problem_11_2_10_hint_counterexample},
+\lean{problem_11_2_10} (\texttt{Chapter11/RealChanges.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-074}{Sec.~12.2, remark before Example 8, p.~244 (PDF 264)}
+\field{Printed:} If $d$ is a left-invariant semimetric on a group, then
+$p(x)=d(x,e)$ is an absolute-value function.
+\field{Problem:} Left invariance does not give the axiom on conjugates. For
+permutations of $\mathbf N$, let $d(f,g)$ be $0$ or $1$ according to whether
+$f(0)=g(0)$. A permutation that fixes $0$ has $p=0$, but some of its conjugates
+have $p=1$.
+\field{Fix:} Assume that $d$ makes the group a topological group.
+\field{Affects:} This step only. The formula for $d$ in terms of $D$ is
+correct.
+\field{Lean:} \lean{p264_l16_counterexample}
+(\texttt{Chapter12/GroupExamples.lean}); \lean{p259_l32}
+(\texttt{Chapter12/Lengths.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-075}{Sec.~12.3, Problem 8, p.~265 (PDF 285)}
+\field{Printed:} On $\mathbf R\setminus\{0\}$ the function with $p(x)=|\log x|$
+for $x>0$ and $p(x)=1$ for $x<0$ is an absolute-value function.
+\field{Problem:} For $x=-1$ and $y=-e^3$ the sum is $p(x)+p(y)=2$, but
+$p(xy)=3$.
+\field{Fix:} Take $p(x)=\min(1,|\log x|)$ for $x>0$.
+\field{Affects:} The triangle inequality. The topology is the Euclidean one in
+both cases.
+\field{Lean:} \lean{problem_12_3_8_counterexample}
+(\texttt{Chapter12/QuotientLengths.lean}); \lean{problem_12_3_8_corrected}
+(\texttt{Chapter12/RealUnits.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-076}{Sec.~12.3, Problem 108, p.~266 (PDF 286); Appendix,
+Table 3, p.~335 (PDF 355); Appendix, Table 7, p.~339 (PDF 359); Appendix, Table
+9, p.~340 (PDF 360)}
+\field{Printed:} A compact commutative group whose members all have finite
+order has a member of maximum order. The tables give three further results: a
+locally compact nondiscrete group is compact if all its real continuous
+functions are uniformly continuous; a normal nondiscrete locally bounded group
+with the same property is countably compact; and an extremally disconnected
+locally compact group is discrete.
+\field{Problem:} In this book compact groups need not be Hausdorff. The group
+$\mathbf Q/\mathbf Z$ with the indiscrete topology is compact, but its orders
+are unbounded. An indiscrete group is extremally disconnected. The product of
+discrete $\mathbf Z$ and indiscrete $\mathbf Z$ refutes the other two.
+\field{Fix:} Assume that the group is Hausdorff.
+\field{Affects:} All four places.
+\field{Lean:} \lean{problem_12_3_108_counterexample},
+\lean{problem_12_3_108_corrected} (\texttt{Chapter12/SubgroupExamples.lean});
+\lean{p355_l07_counterexample}, \lean{p355_l07_corrected},
+\lean{p359_l55_counterexample}, \lean{p359_l55_corrected},
+\lean{p360_l50_counterexample}, \lean{p360_l50_corrected}
+(\texttt{Appendix/LocalGroups.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-077}{Sec.~12.3, Problem 201, p.~266 (PDF 286); Sec.~12.3,
+Problem 202, pp.~266--267 (PDF 286--287)}
+\field{Printed:} For group topologies $T$ and $T^{\prime}$ the quotient
+topology under $(x,y)\mapsto xy$ is the largest group topology included in
+both. It is separated if and only if the diagonal is closed in the product of
+the two topologies.
+\field{Problem:} Both parts can fail if the group is not commutative. The Lean
+proofs give a group with a closed diagonal for which no Hausdorff group
+topology is included in both $T$ and $T^{\prime}$. In this case the quotient
+topology is not a group topology.
+\field{Fix:} Assume that the group is commutative.
+\field{Affects:} Both problems.
+\field{Lean:} \lean{problem_12_3_201_counterexample},
+\lean{problem_12_3_202_counterexample} (\texttt{Chapter12/CrossedPowers.lean});
+\lean{problem_12_3_201_commutative}, \lean{problem_12_3_202_commutative}
+(\texttt{Chapter12/CommonTopologies.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-078}{Sec.~12.4, Problem 111, p.~275 (PDF 295); the same
+problem, last condition, p.~275 (PDF 295)}
+\field{Printed:} For a subspace $S$ of $L$ these are equivalent: $S$ is
+maximal; $L$ is the span of $S$ and $x$ for every $x\notin S$; $S=f^{\perp}$
+for some linear functional $f$ on $L$.
+\field{Problem:} The whole space $S=L$ satisfies the last two conditions. For
+the last one take $f=0$. But a maximal subspace is a proper one.
+\field{Fix:} Add $S\ne L$ to the second condition and $f\ne0$ to the third.
+\field{Affects:} These two conditions.
+\field{Lean:} \lean{problem_12_4_111_counterexample},
+\lean{problem_12_4_111_every}, \lean{problem_12_4_111_kernel}
+(\texttt{Chapter12/Hyperplanes.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-079}{Sec.~12.4, Problem 120, p.~276 (PDF 296)}
+\field{Printed:} If $x_k\to l$ and $A$ satisfies the three conditions, with
+column limits $a_k$ and limit $t$ of the row sums, then $\lim_n\sum_k
+a_{nk}x_k=tl+\sum_k a_kx_k$.
+\field{Problem:} Let $a_{n1}=1$ for all $n$ and let the other entries be $0$.
+For the constant sequence $1$ the limit is $1$, but the formula gives $2$.
+\field{Fix:} The limit is $tl+\sum_k a_k(x_k-l)$.
+\field{Affects:} The formula only.
+\field{Lean:} \lean{problem_12_4_120_counterexample},
+\lean{problem_12_4_120_corrected} (\texttt{Chapter12/SeriesTests.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-080}{Sec.~13.1, proof of Lemma 13.1.1, p.~280 (PDF 300)}
+\field{Printed:} For a compact neighborhood $N$ of $s$ the set $U=[N,G]\times
+N$ is open.
+\field{Problem:} A compact neighborhood such as $[-1,1]$ in $\mathbf R$ need
+not be open.
+\field{Fix:} Say that $U$ is a neighborhood of $(g,s)$.
+\field{Affects:} This step only. The lemma is correct.
+\field{Lean:} \lean{p300_l15_counterexample}, \lean{p300_l15_corrected}
+(\texttt{Chapter13/Joint.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-081}{Sec.~13.1, Problem 2, p.~281 (PDF 301)}
+\field{Printed:} Lemma 13.1.1 holds for a set in which each point has a compact
+neighborhood.
+\field{Problem:} A point can have one compact neighborhood without having
+arbitrarily small ones. For the one-point compactification of $\mathbf Q$ and
+maps into the two-point space with one open point, evaluation is not jointly
+continuous.
+\field{Fix:} Assume that $Y$ is regular.
+\field{Affects:} This problem. Lemma 13.1.1 is correct.
+\field{Lean:} \lean{problem_13_1_2_counterexample}
+(\texttt{Chapter13/JointObstructions.lean}); \lean{problem_13_1_2_regular}
+(\texttt{Chapter13/Joint.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-082}{Sec.~13.1, Problem 102, p.~282 (PDF 302)}
+\field{Printed:} For $\Phi=\{X\}$ the constant functions are dense in the
+$\Phi$ open topology.
+\field{Problem:} The family $F$ may consist of one function that is not
+constant.
+\field{Fix:} Assume that $F$ contains all constant functions.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_13_1_102_counterexample},
+\lean{problem_13_1_102_corrected} (\texttt{Chapter13/WindowExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-083}{Sec.~13.1, Problem 110, p.~282 (PDF 302); Sec.~13.1,
+Problem 111, p.~282 (PDF 302)}
+\field{Printed:} Each of the two problems describes a topology on a family $F$
+of functions and says that it is jointly continuous on $X$.
+\field{Problem:} If evaluation is jointly continuous, each member of $F$ is
+continuous. So both claims fail if $F$ has a discontinuous member. The
+preceding Problem 109 states this condition.
+\field{Fix:} Assume that the members of $F$ are continuous.
+\field{Affects:} Both problems.
+\field{Lean:} \lean{problem_13_1_110_counterexample},
+\lean{problem_13_1_110_corrected}, \lean{problem_13_1_111_counterexample},
+\lean{problem_13_1_111_corrected} (\texttt{Chapter13/JointObstructions.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-084}{Lemma 13.2.1, p.~285 (PDF 305); Appendix, Table 1,
+p.~333 (PDF 353); Appendix, Table 18, p.~346 (PDF 366); Appendix, Table 28,
+p.~356 (PDF 376)}
+\field{Printed:} If $X$ is hemicompact, then $C(X)$ with the compact open
+topology is metrizable. By the tables, $C(X)$ is also a Baire space if $X$ is a
+hemicompact $k$ space, and every hemicompact space is Lindel\"of and
+$\sigma$-compact.
+\field{Problem:} The definition of hemicompact uses closed compact sets only.
+In a space that is not Hausdorff the empty set can be the only one. This
+happens for the product of $\mathbf Q$ and $\mathbf N$ with the initial
+segments as open sets. Then the condition says nothing about the other compact
+sets.
+\field{Fix:} For $C(X)$, use a countable collection that is cofinal among all
+compact sets. For Lindel\"of and $\sigma$-compact, assume that the closure of
+each point lies in every open set around the point. Both conditions follow if
+$X$ is Hausdorff.
+\field{Affects:} All four places.
+\field{Lean:} \lean{lemma_13_2_1_counterexample}, \lean{lemma_13_2_1_corrected}
+(\texttt{Chapter13/CompactMetrization.lean}); \lean{p353_l18_counterexample},
+\lean{p353_l18_corrected} (\texttt{Appendix/CategoryTests.lean});
+\lean{p366_l29_counterexample}, \lean{p366_l29_corrected},
+\lean{p376_l26_counterexample} (\texttt{Appendix/ClosedCompactCobases.lean});
+\lean{p376_l26_corrected} (\texttt{Appendix/CoverConsequences.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-085}{Sec.~13.2, Problem 2, p.~286 (PDF 306)}
+\field{Printed:} In Example 1 the $\Phi$ open topology is equal to $\Phi$
+convergence when $Y$ has the Euclidean metric.
+\field{Problem:} Here $\Phi=\{X\}$. If $f(x)=x$ and $[X,G]$ contains $f$, then
+$G$ contains every value of $f$. So it contains every value of the function $0$
+as well, and $0$ is in each neighborhood of $f$. Uniform convergence separates
+the two functions.
+\field{Fix:} Say that the two topologies differ for both metrics of Example 1.
+\field{Affects:} The first half of the problem. The second half is correct.
+\field{Lean:} \lean{problem_13_2_2_counterexample}
+(\texttt{Chapter13/UniformExamples.lean}).
+\field{Status:} The differences are proved. We know of no corrected form of the
+claimed equality, so the record stays open.
+
+\erratum{Wilansky-086}{Sec.~13.3, Problem 5, p.~291 (PDF 311)}
+\field{Printed:} If the sets of $\Phi$ cover $X$, a subset of $C$ that is
+compact in the topology of $\Phi$ convergence is equicontinuous.
+\field{Problem:} Let $\Phi$ be the finite subsets of $\mathbf R$. This gives
+pointwise convergence. A sequence of ever narrower tents of height $1$ that
+converges to $0$ at each point forms, with $0$, a compact set that is not
+equicontinuous.
+\field{Fix:} Assume that each point has a neighborhood in $\Phi$.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_13_3_5_counterexample},
+\lean{problem_13_3_5_corrected} (\texttt{Chapter13/MovingArguments.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-087}{Sec.~14.1, Problem 105, p.~303 (PDF 323)}
+\field{Printed:} A countable product of discrete spaces, each with more than
+one point, is not extremally disconnected.
+\field{Problem:} In this book countable includes finite. A finite product of
+discrete spaces is discrete, so it is extremally disconnected.
+\field{Fix:} Assume that there are infinitely many factors.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_14_1_105_counterexample},
+\lean{problem_14_1_105_corrected} (\texttt{Chapter14/Sequences.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-088}{Sec.~14.3, Problem 1(c), p.~313 (PDF 333); Sec.~14.3,
+Problem 1(e), p.~313 (PDF 333)}
+\field{Printed:} In the category of sets every monic map has a left inverse,
+and every object is injective.
+\field{Problem:} The map from the empty set to a set with one point is monic.
+It has no left inverse, because there is no map back.
+\field{Fix:} Assume that the domain of the map, or the injective object, is not
+empty.
+\field{Affects:} These two claims, for the empty set.
+\field{Lean:} \lean{problem_14_3_1_c_counterexample},
+\lean{problem_14_3_1_c_corrected}, \lean{problem_14_3_1_e_counterexample},
+\lean{problem_14_3_1_e_corrected} (\texttt{Chapter14/SetArrows.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-089}{Sec.~14.3, Problem 4, p.~313 (PDF 333)}
+\field{Printed:} With the listed maps between $X=\{a,b\}$ and $Y=\{u,v,w\}$,
+the system is a category in which $\alpha$ is monic but not one-to-one.
+\field{Problem:} The composition of $\alpha$ with a constant map of $Y$ is a
+constant map from $Y$ to $X$, which is not in the list. So the system is not a
+category.
+\field{Fix:} Add the two constant maps from $Y$ to $X$.
+\field{Affects:} The list of maps. The conclusion is correct after the change.
+\field{Lean:} \lean{problem_14_3_4_counterexample},
+\lean{problem_14_3_4_corrected} (\texttt{Chapter14/SetArrows.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-090}{Sec.~14.3, Problem 102, p.~314 (PDF 334)}
+\field{Printed:} For topological spaces, ``not a proper subobject of itself by
+means of an epimorphism'' agrees with reversible in the sense of Section 5.1,
+Problem 207.
+\field{Problem:} In the category of Hausdorff spaces an epimorphism need not be
+onto. The sum of $\mathbf R$ and a countable discrete space has a one-to-one
+continuous map onto a proper dense subset of itself. But every continuous
+permutation of it is a homeomorphism.
+\field{Fix:} Use the condition for maps that are one-to-one and onto.
+\field{Affects:} The comparison of the two definitions.
+\field{Lean:} \lean{problem_14_3_102_counterexample}
+(\texttt{Chapter14/ReversibleSum.lean}).
+\field{Status:} With this change the two definitions are the same by wording,
+so there is no separate statement to prove. The record stays open.
+
+\erratum{Wilansky-091}{Sec.~14.3, Problem 201(c), p.~315 (PDF 335); Sec.~14.3,
+Problem 202, p.~315 (PDF 335)}
+\field{Printed:} In the category of Banach spaces and maps of norm at most one,
+$\alpha^*$ is epic if and only if $\alpha$ is monic. The category is balanced.
+\field{Problem:} On $\mathbf R$ the map $x\mapsto x/2$ is monic and epic, but
+its inverse has norm $2$. So the category is not balanced. Multiplication by
+the coordinate on $C[0,1]$ is one-to-one, but the range of its adjoint is not
+dense, so the adjoint is not epic.
+\field{Fix:} Keep only these parts: $\alpha^*$ is monic if and only if $\alpha$
+is epic, and $\alpha$ is monic if $\alpha^*$ is epic.
+\field{Affects:} One direction of Problem 201 and all of Problem 202.
+\field{Lean:} \lean{problem_14_3_201_c_counterexample}
+(\texttt{Chapter14/DualRange.lean}); \lean{problem_14_3_202_counterexample}
+(\texttt{Chapter14/BanachArrows.lean}).
+\field{Status:} The parts that remain are proved. The refuted parts have no
+corrected form, so the records stay open.
+
+\erratum{Wilansky-092}{Sec.~14.5, Problem 103, p.~322 (PDF 342)}
+\field{Printed:} A point $a$ of $W^*$ is isolated if and only if $a=b+1$ for
+some $b$.
+\field{Problem:} The first ordinal $0$ is isolated and has no predecessor.
+\field{Fix:} Say that $a=0$ or $a=b+1$ for some $b$.
+\field{Affects:} This problem only.
+\field{Lean:} \lean{problem_14_5_103_counterexample},
+\lean{problem_14_5_103_corrected} (\texttt{Chapter14/OrdinalExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-093}{Appendix, Table 2, p.~334 (PDF 354); Appendix, Note 8,
+p.~366 (PDF 386)}
+\field{Printed:} Each compact set in an infinite-dimensional topological vector
+space is nowhere dense. So such a space is of category I if it is
+$\sigma$-compact.
+\field{Problem:} The indiscrete topology is allowed for vector spaces (Section
+12.4). Then the whole space is compact and of category II.
+\field{Fix:} Assume that the space is Hausdorff.
+\field{Affects:} Both places.
+\field{Lean:} \lean{p354_l46_counterexample}, \lean{p354_l46_corrected},
+\lean{p386_l22_counterexample}, \lean{p386_l22_corrected}
+(\texttt{Appendix/VectorCategory.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-094}{Appendix, Table 3, p.~335 (PDF 355)}
+\field{Printed:} The quotient of $(\mathbf R,+)$ by a closed subgroup is
+compact.
+\field{Problem:} For the subgroup $\{0\}$ the quotient is $\mathbf R$, which is
+not compact.
+\field{Fix:} Assume that the subgroup is not $\{0\}$.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p355_l66_counterexample}, \lean{p355_l66_corrected}
+(\texttt{Appendix/TableConsequences.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-095}{Appendix, Table 6, p.~338 (PDF 358)}
+\field{Printed:} The one-point compactification of a connected space is
+connected.
+\field{Problem:} If the space is compact, the added point is isolated.
+\field{Fix:} Assume that the space is not compact.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p358_l23_counterexample}, \lean{p358_l23_corrected}
+(\texttt{Appendix/SequencesAndClosure.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-096}{Appendix, Table 7, pseudobounded sets, p.~339 (PDF 359);
+Appendix, Table 7, countable closed sets, p.~339 (PDF 359)}
+\field{Printed:} A pseudocompact space is countably compact if each closed
+pseudobounded set is pseudocompact. A space is countably compact if each
+countably infinite closed set is.
+\field{Problem:} The cited problems assume more. Pseudobounded sets are defined
+for Tychonoff spaces (p.~165, PDF 185), and Section 7.1, Problem 104 assumes
+$T_1$. The Lean examples are spaces without these properties that pass the
+tests and are not countably compact.
+\field{Fix:} Assume that the space is Tychonoff in the first entry and $T_1$ in
+the second.
+\field{Affects:} Both table entries.
+\field{Lean:} \lean{p359_l40_counterexample}, \lean{p359_l40_corrected},
+\lean{p359_l59_counterexample}, \lean{p359_l59_corrected}
+(\texttt{Appendix/CountableTests.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-099}{Appendix, Table 16, p.~345 (PDF 365)}
+\field{Printed:} A nondiscrete pseudofinite space is not a $k$ space.
+\field{Problem:} A finite space that is not discrete, such as an indiscrete
+space with two points, is pseudofinite and a $k$ space.
+\field{Fix:} Assume that the space is $T_1$.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p365_l57_counterexample}, \lean{p365_l57_corrected}
+(\texttt{Appendix/CompactTests.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-100}{Appendix, Table 20, p.~348 (PDF 368)}
+\field{Printed:} A finite union of open connected subspaces is locally
+connected.
+\field{Problem:} Every connected space is the union of one open connected
+subspace. The one-point compactification of $\mathbf Q$ is connected but not
+locally connected.
+\field{Fix:} Read ``locally connected'' in the condition as well. An L is
+missing before the letter for connected. Any number of open pieces is allowed.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p368_l23_counterexample}, \lean{p368_l23_corrected}
+(\texttt{Appendix/ConnectedProducts.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-101}{Appendix, Table 21, p.~349 (PDF 369)}
+\field{Printed:} A compact Hausdorff space that is the union of two metrizable
+subspaces is metrizable.
+\field{Problem:} Let $X$ be the one-point compactification of an uncountable
+discrete space. It is the union of the discrete space and one point, but it is
+not metrizable.
+\field{Fix:} Assume that the two subspaces are also separable. Then countably
+many are allowed.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p369_l28_counterexample}
+(\texttt{Appendix/CountableExamples.lean}); \lean{p369_l33}
+(\texttt{Appendix/CountableBases.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-102}{Appendix, Table 21, p.~349 (PDF 369)}
+\field{Printed:} A locally compact space that is the union of countably many
+compact metrizable sets is metrizable.
+\field{Problem:} The set $\mathbf N$ with the cofinite topology is locally
+compact and the union of its single points. It is not Hausdorff.
+\field{Fix:} Assume that the space is Hausdorff.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p369_l54_counterexample}
+(\texttt{Appendix/CountableExamples.lean}); \lean{p369_l54_corrected}
+(\texttt{Appendix/CountableBases.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-103}{Appendix, Table 22, p.~350 (PDF 370)}
+\field{Printed:} The $k$ topology associated with a hemicompact space is
+normal.
+\field{Problem:} The set $\mathbf N$ with the cofinite topology is compact and
+$T_1$. Its associated $k$ topology is the same, and it is not normal.
+\field{Fix:} Assume that the space is Hausdorff.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p370_l89_counterexample}
+(\texttt{Appendix/NormalityTests.lean}).
+\field{Status:} The corrected statement is not proved yet, so the record stays
+open.
+
+\erratum{Wilansky-104}{Appendix, Table 23, p.~351 (PDF 371)}
+\field{Printed:} If a perfect map goes onto a paracompact space, its domain is
+paracompact.
+\field{Problem:} In this book a paracompact space is regular. Two points with
+one of them open map onto one point by a perfect map, but the domain is not
+regular.
+\field{Fix:} Assume that the domain is regular.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p371_l58_counterexample}, \lean{p371_l58_corrected}
+(\texttt{Appendix/MetricCovers.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-105}{Appendix, Table 23, p.~351 (PDF 371)}
+\field{Printed:} A space is paracompact if the neighborhoods of the diagonal
+form a uniformity and every open cover is even.
+\field{Problem:} Two points with one of them open satisfy both conditions but
+are not regular. The uniformity gives the indiscrete topology, not the original
+one.
+\field{Fix:} Assume that the uniformity gives the topology of the space.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p371_l62_counterexample}, \lean{p371_l62_corrected}
+(\texttt{Appendix/MetricCovers.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-106}{Appendix, Table 27, p.~355 (PDF 375)}
+\field{Printed:} The simple extension of a topology by a dense set is not
+regular.
+\field{Problem:} If the dense set is already open, the topology does not
+change.
+\field{Fix:} Assume that the dense set is not open.
+\field{Affects:} This table entry only. Section 6.2 states the condition.
+\field{Lean:} \lean{p375_l67_counterexample}
+(\texttt{Appendix/SimpleExtensions.lean}); \lean{p111_l26}
+(\texttt{Chapter06/SimpleExtensions.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-107}{Appendix, Table 29, p.~357 (PDF 377)}
+\field{Printed:} A compact space whose diagonal is a $G_\delta$ is second
+countable.
+\field{Problem:} The one-point compactification of $\mathbf Q$ is compact and
+countable, and its diagonal is a $G_\delta$. It is not first countable. It is
+not Hausdorff.
+\field{Fix:} Assume that the space is Hausdorff, as in the cited Section 6.7,
+Problem 209.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p377_l21_counterexample}
+(\texttt{Appendix/TwoLimits.lean}); \lean{problem_6_7_209}
+(\texttt{Chapter06/GraphContinuity.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-108}{Appendix, Table 31, p.~359 (PDF 379)}
+\field{Printed:} A product of more than $c$ spaces that are not indiscrete is
+not separable.
+\field{Problem:} On $\mathbf N$ let the open sets be the initial segments.
+Every nonempty open set contains $0$, so in any power of this space the point
+with all coordinates $0$ is dense.
+\field{Fix:} Assume that more than $c$ factors each have two disjoint nonempty
+open sets.
+\field{Affects:} This table entry only.
+\field{Lean:} \lean{p379_l102_counterexample}, \lean{p379_l102_corrected}
+(\texttt{Appendix/Separability.lean}).
+\field{Status:} Proved.
+
+\erratum{Wilansky-113}{Appendix, Note 14, p.~366 (PDF 386)}
+\field{Printed:} Every $k$ space is a quotient of a locally compact Hausdorff
+space.
+\field{Problem:} A quotient of a locally compact Hausdorff space has the
+property that its open subspaces are $k$ spaces. Add to the real line with the
+cocountable topology one point whose only neighborhood is the whole space. This
+space is compact, hence a $k$ space, but the real line in it is an open
+subspace that is not one.
+\field{Fix:} Assume that the $k$ space is Hausdorff.
+\field{Affects:} This step of the note.
+\field{Lean:} \lean{p386_l38_counterexample}
+(\texttt{Appendix/SimpleExtensions.lean}); \lean{p386_l38_corrected}
+(\texttt{Appendix/CompactTests.lean}).
+\field{Status:} Proved.
+
+\end{document}

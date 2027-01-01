@@ -123,6 +123,7 @@ theorem problem_14_5_103_counterexample :
   rintro ⟨b,same⟩
   exact (lt_succ b.val).not_ge (same.le.trans bot_le)
 abbrev ZeroIsIsolatedButNotSuccessor := problem_14_5_103_counterexample -- 342:10-11 | Zero is a counterexample to the unqualified converse.
+-- The first ordinal included because of Errata Wilansky-092.
 theorem problem_14_5_103_corrected (a : W₊) :
     IsOpen ({a} : Set W₊) ↔ a.val = 0 ∨ ∃ b : W₊, succ b.val = a.val := by
   have initial : IsOpen (Iic (ω₁ : Ordinal.{0})) := by

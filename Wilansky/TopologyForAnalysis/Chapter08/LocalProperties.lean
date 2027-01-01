@@ -126,6 +126,7 @@ theorem problem_8_1_127_clopen :
     · exact .inl (empty both hit)
 abbrev ConnectedOnePointExactlyNoNonemptyCompactClopens := @problem_8_1_127_clopen
 
+-- Compact subsets are closed because of Errata Wilansky-039.
 theorem problem_8_1_127_corrected (kc : CompactSetsClosed X) :
     PreconnectedSpace (OnePoint X) ↔ ∀ S : Set X, IsOpen S → IsCompact S → S = ∅ :=
   problem_8_1_127_clopen.trans ⟨fun criterion S opened compact =>

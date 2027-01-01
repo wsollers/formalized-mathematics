@@ -21,6 +21,7 @@ theorem p025_l09_counterexample :
   linarith
 abbrev EmptyRealSetHasNoSupremum := p025_l09_counterexample
 
+-- `members.Nonempty` added because of Errata Wilansky-002.
 theorem p025_l09_corrected {members : Set ℝ} (inhabited : members.Nonempty)
     (bounded : BddAbove members) : IsLUB members (sSup members) :=
   isLUB_csSup inhabited bounded

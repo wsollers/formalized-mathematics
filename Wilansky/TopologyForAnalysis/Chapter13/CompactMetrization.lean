@@ -30,6 +30,7 @@ theorem p305_l41 (hemi : CompactCobase X) : IsCountablyGenerated (𝓤 C(X,ℝ))
       exact ⟨L.val,V n,compact L.property,basis.mem n,small⟩
   exact generates.isCountablyGenerated
 abbrev CompactCobaseGivesCountableUniformity := @p305_l41 -- 305:37-45 | Pair cofinal compact supports with a countable real entourage base. | ContinuousMap.mem_compactConvergence_entourage_iff
+-- The cobase is for all compact sets because of Errata Wilansky-084.
 theorem lemma_13_2_1_corrected (hemi : CompactCobase X) : MetrizableSpace C(X,ℝ) := by
   letI := p305_l41 hemi
   infer_instance

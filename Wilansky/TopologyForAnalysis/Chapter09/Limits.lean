@@ -100,6 +100,7 @@ theorem problem_9_1_112_semimetric {X : Type*} [PseudoMetricSpace X] [CompleteSp
     (limit.comp (tendsto_add_atTop_nat 1))
 abbrev ContractiveFixedPointUpToZeroDistance := @problem_9_1_112_semimetric
 
+-- `[MetricSpace M]` in place of a semimetric space because of Errata Wilansky-053.
 theorem problem_9_1_112_corrected {M : Type*} [MetricSpace M] [CompleteSpace M] [Nonempty M]
     {f : M → M} (regular : Continuous f) {t : ℝ} (positive : 0 < t) (small : t < 1)
     (contracts : ∀ x y, dist (f x) (f y) ≤ t * dist x y) : ∃ x, f x = x := by

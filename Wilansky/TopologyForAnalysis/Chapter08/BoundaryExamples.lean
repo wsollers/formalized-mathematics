@@ -10,6 +10,7 @@ open Classical in
 def restore (x y : X) : NoPointExtension x :=
   if different : y ≠ x then ↑(⟨y,different⟩ : ↥({x}ᶜ : Set X)) else ∞
 
+-- Only what holds for every space is claimed because of Errata Wilansky-038.
 theorem problem_8_1_121_puncture (x : X) :
     IsEmbedding (fun y : ↥({x}ᶜ : Set X) => restore x y.val) ∧
       Function.Bijective (restore x) := by
@@ -33,6 +34,7 @@ theorem problem_8_1_121_puncture (x : X) :
     | coe y => exact ⟨y.val,trace y⟩
 abbrev NoPointExtensionPreservesPuncture := @problem_8_1_121_puncture
 
+-- Compact subsets are closed, not only points because of Errata Wilansky-038.
 theorem problem_8_1_121_corrected [T1Space X] (kc : CompactSetsClosed X) (x : X) :
     Continuous (restore x) := by
   let includeX := ((↑) : ↥({x}ᶜ : Set X) → NoPointExtension x)

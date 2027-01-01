@@ -75,6 +75,7 @@ abbrev example_14_7_2_f := @Chapter08.problem_8_3_5
 abbrev TychonoffCompactClosedSeparation := @example_14_7_2_f -- 344:22-24 | Compactness of one closed set suffices in the Tychonoff case.
 abbrev example_14_7_3 := @Chapter10.theorem_10_2_5_b
 abbrev LocallyFiniteOpenObstructionToPseudocompactness := @example_14_7_3 -- 344:25-32 | Locally finite disjoint open families must be finite under complete regularity and pseudocompactness.
+-- `[T4Space X]` in place of normality alone because of Errata Wilansky-043.
 theorem example_14_7_3_normal_corrected [T4Space X] :
     Pseudocompact X ↔ Chapter10.finiteFamilyTest (@IsOpen X _) := Chapter10.theorem_10_2_5_b
 abbrev NormalLocallyFiniteOpenObstruction := @example_14_7_3_normal_corrected -- 344:25-31 | In particular the obstruction holds in normal Hausdorff spaces.

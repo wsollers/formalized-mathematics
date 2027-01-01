@@ -123,6 +123,7 @@ theorem problem_1_2_204_counterexample :
   · exact empty.false ()
 abbrev SingletonSquareException := problem_1_2_204_counterexample
 
+-- One-point sets included because of Errata Wilansky-003.
 theorem problem_1_2_204_corrected (X : Type*) :
     Nonempty ((X × X) ≃ X) ↔ Infinite X ∨ Subsingleton X := by
   constructor

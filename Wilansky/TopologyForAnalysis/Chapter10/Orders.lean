@@ -200,6 +200,7 @@ theorem problem_10_2_119_counterexample :
   · have := right (show 2 ∈ ({0,2} : Set ℕ) by simp); simp at this
 abbrev IsolatedPointMayHaveIncomparableNeighborhoods := problem_10_2_119_counterexample
 
+-- A least neighborhood in place of a well ordering because of Errata Wilansky-070.
 theorem problem_10_2_119_corrected [TopologicalSpace A] [T1Space A] (x : A) :
     (∃ V, IsLeast (𝓝 x).sets V) ↔ IsOpen {x} := by
   constructor

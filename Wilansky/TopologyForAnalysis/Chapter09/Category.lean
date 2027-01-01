@@ -148,6 +148,7 @@ abbrev OpenSubspaceBaire := @problem_9_3_13_open
 theorem problem_9_3_14 [Finite X] : BaireSpace X := baire_of_finite
 abbrev FiniteSpacesBaire := @problem_9_3_14
 
+-- `[Nontrivial X]` added because of Errata Wilansky-058.
 theorem problem_9_3_104_corrected [Countable X] [PreconnectedSpace X] [T1Space X]
     [Nontrivial X] : IsMeagre (univ : Set X) :=
   countableSmall countable_univ fun x _ =>

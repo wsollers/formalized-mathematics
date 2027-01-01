@@ -154,6 +154,7 @@ theorem example_10_2_5_sigma : SigmaLocallyFinite (⋃ n, range (integerLayer n)
   ⟨_,rfl,fun n => (example_10_2_5_layer n).on_range⟩
 abbrev ReciprocalWidthIntegerLayersSigmaLocallyFinite := example_10_2_5_sigma
 
+-- The point 1 is used in place of 0 because of Errata Wilansky-067.
 theorem example_10_2_5_not : ¬ LocallyFinite
     (Subtype.val : (⋃ n, range (integerLayer n)) → Set ℝ) := by
   intro finite

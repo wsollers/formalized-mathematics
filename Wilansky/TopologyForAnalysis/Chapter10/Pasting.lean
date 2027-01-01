@@ -44,6 +44,7 @@ theorem problem_10_2_8 : ∃ family : Unit → Set ℝ, ∃ x : ℝ,
   exact (p210_l26 _).mp (locallyFinite_of_finite _) _
 abbrev EveryNeighborhoodHitsYetNoAccumulation := problem_10_2_8
 
+-- The family covers `X` because of Errata Wilansky-068.
 theorem problem_10_2_9_corrected (coarser : TopologicalSpace X) (family : ι → Set X)
     (finite : LocallyFinite family) (closed : ∀ i, IsClosed (family i))
     (cover : ⋃ i, family i = univ)

@@ -132,6 +132,7 @@ abbrev UniversalOrderDirected := problem_3_3_2
 
 theorem problem_3_3_3_a (X : Type*) : AntisymmetricLaw (@Eq X) := fun _ _ equal _ => equal
 abbrev DiscreteAntisymmetry := problem_3_3_3_a
+-- The order is antisymmetric exactly when there is at most one point because of Errata Wilansky-009.
 theorem problem_3_3_3_b_corrected (X : Type*) :
     AntisymmetricLaw (fun _ _ : X => True) ↔ Subsingleton X :=
   ⟨fun antisym => ⟨fun x y => antisym x y trivial trivial⟩,fun unique x y _ _ => unique.allEq x y⟩

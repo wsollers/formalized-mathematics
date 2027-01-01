@@ -113,6 +113,7 @@ theorem p082_l20_counterexample :
     rw [Metric.infDist_empty,Metric.infDist_zero_of_mem (mem_singleton _),zero_add]⟩
 abbrev EmptySideMakesDistanceDenominatorVanish := p082_l20_counterexample
 
+-- `A.Nonempty` and `B.Nonempty` added because of Errata Wilansky-020.
 theorem p082_l20_corrected {M : Type*} [PseudoMetricSpace M] {A B : Set M}
     (left : IsClosed A) (right : IsClosed B) (first : A.Nonempty) (second : B.Nonempty)
     (apart : Disjoint A B) :

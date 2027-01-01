@@ -36,6 +36,7 @@ abbrev IndiscreteInfiniteVectorSpaceIsCompactAndSecondCategory := p354_l46_count
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
   [IsTopologicalAddGroup E] [ContinuousSMul ℝ E]
 
+-- `[T2Space E]` added because of Errata Wilansky-093.
 theorem p386_l22_corrected [T2Space E] (infinite : ¬ FiniteDimensional ℝ E)
     {K : Set E} (compact : IsCompact K) : IsNowhereDense K := by
   rw [compact.isClosed.isNowhereDense_iff]
@@ -46,6 +47,7 @@ theorem p386_l22_corrected [T2Space E] (infinite : ¬ FiniteDimensional ℝ E)
   exact infinite (FiniteDimensional.of_locallyCompactSpace ℝ)
 abbrev CompactSetsNowhereDenseInInfiniteHausdorffVectorSpaces := @p386_l22_corrected
 
+-- `[T2Space E]` added because of Errata Wilansky-093.
 theorem p354_l46_corrected [T2Space E] (infinite : ¬ FiniteDimensional ℝ E)
     (cover : SigmaCompactSpace E) : ¬ SecondInItself E := by
   obtain ⟨K,compact,full⟩ := SigmaCompactSpace_iff_exists_compact_covering.mp cover

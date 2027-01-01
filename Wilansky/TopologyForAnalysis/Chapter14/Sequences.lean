@@ -158,6 +158,10 @@ theorem problem_14_1_108_regular_counterexample :
   exact ⟨inferInstance,fun K _ => .inl K.toFinite,
     fun stable => varies ⟨false,stable _ _ limit⟩,u,limit,varies⟩
 abbrev RegularWithoutSeparationCounterexample := problem_14_1_108_regular_counterexample -- 323:41-44 | In the finite regular indiscrete space even an alternating sequence converges.
+-- `[T1Space X]` added because of Errata Wilansky-059.
+theorem problem_14_1_108_regular_corrected [RegularSpace X] [T1Space X] : TrivialConvergence X ↔
+    ∀ K : Set X, IsCompact K → K.Finite ∨ ¬ K.Countable := problem_14_1_108_t2
+abbrev RegularT1StabilizationCriterion := @problem_14_1_108_regular_corrected -- 323:41-44 | Regular spaces with closed points are Hausdorff, so the Hausdorff criterion applies.
 
 theorem problem_14_1_107 [T2Space X] [ExtremallyDisconnected X] (K : Set X) (compact : IsCompact K) :
     K.Finite ∨ ¬ K.Countable := problem_14_1_108_t2.mp theorem_14_1_5_a K compact
@@ -178,6 +182,7 @@ theorem problem_14_1_105_counterexample :
       ExtremallyDisconnected (Bool → Bool) := ⟨inferInstance,inferInstance,inferInstance,p319_l09_a⟩
 abbrev FiniteDiscreteProductHasOpenClosures := problem_14_1_105_counterexample -- 323:31-33 | Two two-point factors give a finite discrete product.
 
+-- `[Infinite I]` added because of Errata Wilansky-087.
 theorem problem_14_1_105_corrected {I : Type*} [Infinite I] (D : I → Type*)
     [∀ i, TopologicalSpace (D i)] [∀ i, DiscreteTopology (D i)] [∀ i, Nontrivial (D i)] :
     ¬ ExtremallyDisconnected (∀ i, D i) := by

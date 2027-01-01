@@ -41,6 +41,7 @@ theorem problem_1_1_2_c_counterexample :
   cases impossible
 abbrev EmptyIntersectionImageFailure := problem_1_1_2_c_counterexample
 
+-- `[Nonempty Index]` added because of Errata Wilansky-001.
 theorem problem_1_1_2_c_corrected [Nonempty Index] {map : X → Y}
     (injective : Injective map) (family : Index → Set X) :
     (map '' ⋂ i, family i) = ⋂ i, map '' family i :=

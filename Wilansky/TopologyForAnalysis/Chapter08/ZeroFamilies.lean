@@ -43,6 +43,7 @@ theorem p181_l48 {z : Upsilon X} (F : ℕ → C(↥(Upsilon X),ℝ)) (zero : ∀
   exact strict.not_ge ((finite.le_tsum n fun k _ => positive k _).trans hit.le)
 abbrev CountableCommonZerosMeetOriginalSpace := @p181_l48
 
+-- The zero-set is shown to be empty because of Errata Wilansky-047.
 theorem p181_l28 {A : Set (↥(Upsilon X))} (zeroSet : IsContinuousZeroSet A)
     (outside : A ⊆ (range upsilonMap)ᶜ) : A = ∅ := by
   obtain ⟨F,rfl⟩ := zeroSet

@@ -110,6 +110,7 @@ theorem problem_8_6_110 [T35Space Y] (real : Realcompact Y) {D : Set Y}
     (fun x => Subtype.ext (congrFun agrees x))
 abbrev ClosedSubspacesOfRealcompactSpaces := @problem_8_6_110
 
+-- `[Nonempty ι]` added because of Errata Wilansky-048.
 theorem problem_8_6_109_nonempty [T35Space Y] {ι : Type*} [Nonempty ι]
     (D : ι → Set Y) (real : ∀ i, Realcompact (D i)) : Realcompact (↥(⋂ i, D i)) := by
   let A := ⋂ i, D i

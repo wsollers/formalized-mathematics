@@ -171,6 +171,7 @@ theorem p088_l53 {map : X → Y} (regular : Continuous[.cofinite,inferInstance] 
 abbrev NonconstantCofiniteMapFiniteFibers := @p088_l53
 
 open Cardinal in
+-- `Function.Surjective map` added because of Errata Wilansky-023.
 theorem problem_5_1_208_corrected {map : X → Y} (regular : Continuous[.cofinite,inferInstance] map)
     (onto : Function.Surjective map) :
     (∀ x y, map x = map y) ∨ @Homeomorphic X Y .cofinite inferInstance := by

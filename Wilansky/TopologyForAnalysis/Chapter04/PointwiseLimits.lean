@@ -40,6 +40,7 @@ theorem problem_4_2_201_b {S : Set X} (opened : IsOpen S) :
   exact lowerSemicontinuous_iff_isClosed_preimage.1
     (opened.lowerSemicontinuous_indicator (zero_le_one : (0 : ℝ) ≤ 1)) t
 abbrev OpenCharacteristicLowerSemicontinuous := @problem_4_2_201_b
+-- `[Nonempty ι]` added because of Errata Wilansky-017.
 theorem problem_4_2_202_corrected {ι : Type*} [Nonempty ι] (family : ι → C(X,ℝ)) :
     LowerSemicontinuousExtended (fun x => ⨆ i, (family i x : EReal)) := by
   constructor

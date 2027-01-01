@@ -84,6 +84,7 @@ theorem problem_9_3_111_general [T1Space X] [Nonempty X] [BaireSpace X]
     (countableSmall countable_univ fun x _ => crowded x)
 abbrev CrowdedInhabitedBaireTOneUncountable := @problem_9_3_111_general
 
+-- `P.Nonempty` added because of Errata Wilansky-060.
 theorem problem_9_3_111_corrected {M : Type*} [MetricSpace M] [CompleteSpace M]
     {P : Set M} (perfect : Perfect P) (inhabited : P.Nonempty) : ¬ P.Countable := by
   haveI : Nonempty P := inhabited.to_subtype

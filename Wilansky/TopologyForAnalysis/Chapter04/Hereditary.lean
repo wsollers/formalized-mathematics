@@ -13,6 +13,7 @@ theorem specializationTest {x y : X} : x ⤳ y ↔ ({x}ᶜ : Set X) ∉ 𝓝 y :
     Classical.byContradiction fun absent => missing (mem_of_superset near fun _ member equal =>
       absent ((mem_singleton_iff.1 equal) ▸ member))⟩
 
+-- Distinct points, and the last negation removed because of Errata Wilansky-014.
 theorem problem_4_1_1_corrected : T0Space X ↔ ∀ x y : X, x ≠ y →
     ({x}ᶜ : Set X) ∉ 𝓝 y → ({y}ᶜ : Set X) ∈ 𝓝 x := by
   simp only [t0Space_iff_or_notMem_closure,Pairwise,← specializes_iff_mem_closure,
@@ -157,6 +158,7 @@ abbrev RegularImpliesSymmetric := @problem_4_1_9
 theorem problem_4_1_10 [R0Space X] [T0Space X] : T1Space X := inferInstance
 abbrev SymmetricKolmogorovClosedPoints := @problem_4_1_10
 
+-- `[Nontrivial X]` added because of Errata Wilansky-015.
 theorem problem_4_1_8_c_corrected [Nontrivial X] (x : X) :
     ¬ @RegularSpace X (ExcludedPointTopology x) := by
   letI := ExcludedPointTopology x

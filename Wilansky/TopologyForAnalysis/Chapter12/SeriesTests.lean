@@ -29,6 +29,7 @@ theorem problem_12_4_120_counterexample :
   norm_num at impossible
 abbrev SingleColumnMatrixRefutesUncenteredLimit := problem_12_4_120_counterexample -- 296:39-50
 
+-- The limit is subtracted in the sum over the columns because of Errata Wilansky-079.
 theorem problem_12_4_120_corrected (A : ℕ → ℕ → ℝ) (a x : ℕ → ℝ) (t b : ℝ)
     (columns : ∀ k, Tendsto (fun n => A n k) atTop (𝓝 (a k)))
     (rows : ∀ n, Summable fun k => |A n k|)
