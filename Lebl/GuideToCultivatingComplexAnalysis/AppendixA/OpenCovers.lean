@@ -583,4 +583,85 @@ theorem lemma_A_4_10 {K : Set X} {ι : Type*} (compact : IsSeqCompact K)
   exact outside _ late (Metric.mem_ball.mpr (close j (le_max_right M N)))
 abbrev UniformCoverRadius := @lemma_A_4_10 -- 253:3-32
 
+/-- Lebl's intervals with integer endpoints. -/
+def integerIntervals (n : ℤ) : Set ℝ := Set.Ioo n ((n : ℝ) + 2)
+
+/-- Halve both endpoints of each interval. -/
+def halfIntegerIntervals (n : ℤ) : Set ℝ :=
+  Set.Ioo ((n : ℝ) / 2) (((n : ℝ) + 2) / 2)
+
+/-- Split the unit interval containing x at its midpoint.
+The left half uses the preceding index. -/
+private theorem fitHalfRadius (x : ℝ) :
+    ∃ n : ℤ, Metric.ball x (1 / 2) ⊆ integerIntervals n := by
+  let n := ⌊x⌋
+  have lower : (n : ℝ) ≤ x := Int.floor_le x
+  have upper : x < (n : ℝ) + 1 := Int.lt_floor_add_one x
+  rw [(SymmetricIntervals x _).1]
+  by_cases left : x < (n : ℝ) + 1 / 2
+  · refine ⟨n - 1, ?_⟩
+    intro y inside
+    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
+    rw [integerIntervals, Set.mem_Ioo, Int.cast_sub, Int.cast_one]
+    constructor <;> linarith
+  · refine ⟨n, ?_⟩
+    intro y inside
+    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
+    exact Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩
+
+/-- Supplied details for the second cover. Doubling the
+center and the test point reduces the inclusion to the
+first cover. At 1/4 any larger ball contains both 0 and
+1/2, which no one open interval of this cover can do. -/
+private theorem bestQuarterRadius :
+    IsGreatest {r | LebesgueCoverNumber (Set.Icc (-10) 10) halfIntegerIntervals r}
+      (1 / 4) := by
+  constructor
+  · refine ⟨by norm_num, ?_⟩
+    intro x _
+    obtain ⟨n, fits⟩ := fitHalfRadius (2 * x)
+    refine ⟨n, ?_⟩
+    rw [(SymmetricIntervals (2 * x) _).1] at fits
+    rw [(SymmetricIntervals x _).1]
+    intro y inside
+    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
+    have doubled : 2 * y ∈ integerIntervals n :=
+      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
+    obtain ⟨lower, upper⟩ := Set.mem_Ioo.mp doubled
+    exact Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩
+  · intro r works
+    by_contra! larger
+    obtain ⟨n, fits⟩ := works.2 (1 / 4) (by constructor <;> norm_num)
+    rw [(SymmetricIntervals (1 / 4) r).1] at fits
+    have zero : (0 : ℝ) ∈ halfIntegerIntervals n :=
+      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
+    have half : (1 / 2 : ℝ) ∈ halfIntegerIntervals n :=
+      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
+    have below : (n : ℝ) < 0 := by linarith [(Set.mem_Ioo.mp zero).1]
+    have above : (-1 : ℝ) < n := by linarith [(Set.mem_Ioo.mp half).2]
+    have negative : n < 0 := by exact_mod_cast below
+    have greater : -1 < n := by exact_mod_cast above
+    omega
+
+/-- The two covers of [-10,10] on p. 253. Each ball
+contains its center, so the inclusions also give coverage. -/
+theorem p253_l33 :
+    AmbientOpenCover (Set.Icc (-10) 10) integerIntervals ∧
+    LebesgueCoverNumber (Set.Icc (-10) 10) integerIntervals (1 / 2) ∧
+    AmbientOpenCover (Set.Icc (-10) 10) halfIntegerIntervals ∧
+    IsGreatest {r | LebesgueCoverNumber (Set.Icc (-10) 10) halfIntegerIntervals r}
+      (1 / 4) := by
+  have covers {U : ℤ → Set ℝ} {r : ℝ} (openSets : ∀ n, IsOpen (U n))
+      (works : LebesgueCoverNumber (Set.Icc (-10) 10) U r) :
+      AmbientOpenCover (Set.Icc (-10) 10) U := by
+    refine ⟨openSets, ?_⟩
+    intro x member
+    obtain ⟨n, fits⟩ := works.2 x member
+    exact Set.mem_iUnion.mpr ⟨n, fits (Metric.mem_ball_self works.1)⟩
+  have first : LebesgueCoverNumber (Set.Icc (-10) 10) integerIntervals (1 / 2) :=
+    ⟨by norm_num, fun x _ => fitHalfRadius x⟩
+  exact ⟨covers (fun _ => isOpen_Ioo) first, first,
+    covers (fun _ => isOpen_Ioo) bestQuarterRadius.1, bestQuarterRadius⟩
+abbrev TwoGridRadii := @p253_l33 -- 253:33-45
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

@@ -23,9 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev p253_l33 := @p282_l39
-abbrev TwoGridRadii := @p253_l33 -- 253:33-45
-
 abbrev theorem_A_4_11 := @theorem_7_4_11
 abbrev CompactnessBySubsequences := @theorem_A_4_11 -- 253:46-254:48
 
