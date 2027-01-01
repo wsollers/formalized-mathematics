@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the covering by group A in Theorem 1 (printed pp. 1–112, PDF 18:1–129:23).
-The next passage begins at PDF 129:24.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through necessity in Theorem 1 (printed pp. 1–112, PDF 18:1–129:38).
+The next passage begins at PDF 129:39.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through the covering by group A in Theorem 1 | 126–129 | 19 | 4 | 2 | 25 |
-| Cumulative | 18–129 | 1036 | 31 | 67 | 1134 |
+| §11.1.2 Through necessity in Theorem 1 | 126–129 | 21 | 4 | 2 | 27 |
+| Cumulative | 18–129 | 1038 | 31 | 67 | 1136 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1819,6 +1819,13 @@ measure zero. The partition argument starts on line 13.
 (`p129_l13`) now covers the oscillation level set by
 the selected partition cells, including at points
 on several faces.
+
+§11.1.2 Necessity in Lebesgue’s criterion
+(`p129_l24`, `p129_l36`). Choosing two sets of tags
+gives the contradiction to the Cauchy estimate.
+Almost-everywhere continuity is necessary even on
+flat intervals. Boundedness is necessary on intervals
+of positive volume.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

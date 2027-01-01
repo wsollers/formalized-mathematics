@@ -4975,3 +4975,21 @@ For a second point z nearby, comparison through f(x)
 gives twice the same bound for |f(y) − f(z)|. This
 applies in the interior and on shared faces alike,
 so a maximizing cell belongs to A and covers x.
+
+PDF 129:24–38, 48–52. The page image places the last
+five OCR lines inside the estimate on line 32.
+Write ε for the reciprocal chosen earlier. In each
+cell of A the oscillation is at least ε/2. Order
+a pair of tags so the first value exceeds the second
+by more than ε/3. On B use the same lower corner
+for both tags, so only terms from A contribute.
+
+The total volume of the cells in A must exceed
+some positive v independent of the partition.
+Otherwise these finite covers of the level set
+would prove it has measure zero. At least one cell
+therefore has positive volume, which gives the strict
+sum inequality even without a nondegeneracy assumption.
+Take c = (ε/3)v. On a sufficiently fine partition a
+common limit would place both sums within c/2 of
+itself, contradicting their separation.

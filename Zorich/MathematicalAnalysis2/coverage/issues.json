@@ -66,7 +66,7 @@
     {"id":"exercise_10_7_6_c","pdf":[123,123],"lines":[11,15],"issue":"The equation may be singular even when its zero set is a smooth line. With g(s,t) = s² and f(s,t) = s+t², the restriction has a minimum at zero and g′ is zero there while f′ is nonzero. In infinite dimensions even kernel inclusion need not give a continuous factor. The multiplier formula is proved for a complete constraint space when the constraint derivative has a continuous linear right inverse.","counterexample":"exercise_10_7_6_c_obstruction","correction":"exercise_10_7_6_c_corrected"},
     {"id":"proposition_11_1_1","pdf":[126,126],"lines":[20,34],"issue":"The single-tag difference in the proof can be made arbitrarily large only if the affected cell has positive volume. On [0,1] × {0} every cell has volume zero, so even the unbounded reciprocal of the first coordinate, extended by zero, has integral zero. The boundedness assertion is proved for the nondegenerate intervals specified in footnote 2 on printed page 110.","counterexample":"proposition_11_1_1_obstruction","correction":"proposition_11_1_1_corrected"},
     {"id":"p128_l18","pdf":[128,128],"lines":[18,20],"issue":"A degenerate interval can retain empty interior under every dilation about its center. A singleton covering itself in the real line is a counterexample. The proof keeps the common dilation for nondegenerate intervals and thickens flat intervals at arbitrarily small total additional cost.","counterexample":"p128_l18_obstruction","correction":"p128_l13"},
-    {"id":"theorem_11_1","pdf":[128,128],"lines":[46,47],"issue":"The necessity proof appeals to boundedness of every integrable function. On [0,1] × {0} the reciprocal of the first coordinate, extended by zero at the origin, is unbounded but has integral zero. The printed equivalence is refuted. The positive-volume version requires the rest of the necessity argument and the sufficiency proof.","counterexample":"theorem_11_1_obstruction"}
+    {"id":"theorem_11_1","pdf":[128,128],"lines":[46,47],"issue":"The necessity proof appeals to boundedness of every integrable function. On [0,1] × {0} the reciprocal of the first coordinate, extended by zero at the origin, is unbounded but has integral zero. The printed equivalence is refuted. Necessity of almost-everywhere continuity is now proved for every interval. For positive volume the boundedness argument also works. Sufficiency remains to be established.","counterexample":"theorem_11_1_obstruction"}
   ],
   "exclusions": [
     {"id":"front_matter","pdf":[1,17],"reason":"Cover, publication details, prefaces, contents and blank page."},
@@ -264,6 +264,7 @@
     {"id":"p126_l35","pdf":[126,126],"printed":["109","109"],"lines":[35,39],"reason":"Section heading and announcement that the proof of the Lebesgue criterion will follow."},
     {"id":"p127_l01","pdf":[127,127],"printed":["110","110"],"lines":[1,3],"reason":"Printed page number, running head and paragraph heading."},
     {"id":"p128_l01","pdf":[128,128],"printed":["111","111"],"lines":[1,2],"reason":"Running head and printed page number."},
-    {"id":"p129_l01","pdf":[129,129],"printed":["112","112"],"lines":[1,2],"reason":"Running head and printed page number."}
+    {"id":"p129_l01","pdf":[129,129],"printed":["112","112"],"lines":[1,2],"reason":"Running head and printed page number."},
+    {"id":"p129_l48","pdf":[129,129],"printed":["112","112"],"lines":[48,52],"reason":"OCR fragments of the displayed inequality on line 32. The two summation indices and the strict lower bounds are included in p129_l24."}
   ]
 }
