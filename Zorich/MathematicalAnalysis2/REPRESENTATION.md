@@ -4959,3 +4959,19 @@ Some reciprocal 1/(m + 1), with m a natural number,
 is smaller still. This proves that the discontinuities
 are the union of the indicated sets. Lemma 2(b) gives
 the required index by contradiction.
+
+PDF 129:13–23. Use any positive threshold ε, in
+particular the reciprocal from the preceding step.
+Group A consists of the indices of cells meeting the
+level set and having oscillation at least ε/2.
+Group B is its complement among partition indices.
+
+At a point x in the level set, a relative neighborhood
+misses every cell that omits x because these cells
+are closed and finite in number. For each y nearby,
+one cell therefore contains both x and y. The largest
+oscillation of a cell containing x bounds |f(y) − f(x)|.
+For a second point z nearby, comparison through f(x)
+gives twice the same bound for |f(y) − f(z)|. This
+applies in the interior and on shared faces alike,
+so a maximizing cell belongs to A and covers x.

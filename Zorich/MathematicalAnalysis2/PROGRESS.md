@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the discontinuity set in Theorem 1 (printed pp. 1–112, PDF 18:1–129:13).
-The next passage begins at PDF 129:13.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the covering by group A in Theorem 1 (printed pp. 1–112, PDF 18:1–129:23).
+The next passage begins at PDF 129:24.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through the discontinuity set in Theorem 1 | 126–129 | 18 | 4 | 2 | 24 |
-| Cumulative | 18–129 | 1035 | 31 | 67 | 1133 |
+| §11.1.2 Through the covering by group A in Theorem 1 | 126–129 | 19 | 4 | 2 | 25 |
+| Cumulative | 18–129 | 1036 | 31 | 67 | 1134 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1814,6 +1814,11 @@ refutes the boundedness implication. The first reduction
 (`p129_l05`) shows that if continuity almost everywhere
 fails, some positive oscillation level set fails to have
 measure zero. The partition argument starts on line 13.
+
+§11.1.2 The necessity proof of Lebesgue’s criterion
+(`p129_l13`) now covers the oscillation level set by
+the selected partition cells, including at points
+on several faces.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
