@@ -526,3 +526,4 @@ import Zorich.MathematicalAnalysis2.Chapter11.NestedIntervalCovers
 import Zorich.MathematicalAnalysis2.Chapter11.TripledCoverVolume
 import Zorich.MathematicalAnalysis2.Chapter11.SmallDiameterSets
 import Zorich.MathematicalAnalysis2.Chapter11.OscillationOnRemainder
+import Zorich.MathematicalAnalysis2.Chapter11.IntersectionSubdivision

@@ -5068,3 +5068,23 @@ in such a ball is less than 2ε. Euclidean distance
 dominates the coordinate maximum distance. Taking
 half the common radius for δ allows the printed weak
 inequality on the distance, including equality.
+
+PDF 130:18–26. The mesh restrictions on the two
+partitions are used in the estimates that follow.
+The subdivision identity holds for any two partitions.
+Take coordinatewise maxima of lower endpoints and
+minima of upper endpoints for each nonempty intersection.
+For a fixed first cell these intersections cover the
+cell and inherit disjoint interiors from the second
+partition. Apply Lemma 1(b) to this finite family,
+then interchange the roles of the partitions.
+
+The family retains nonempty intersections even when
+they are shared faces of volume zero. Use the lower
+corner of each intersection as its distinguished
+point, which gives the same tag in either order.
+To sum over all pairs, give empty intersections weight
+zero. The maximum of the two lower corners still lies
+in the original interval and its function value does
+not affect the sum. No empty set is treated as a
+coordinate interval.
