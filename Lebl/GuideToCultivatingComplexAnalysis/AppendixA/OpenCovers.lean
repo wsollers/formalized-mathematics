@@ -940,4 +940,42 @@ abbrev exercise_A_4_5 {n : ℕ} {K : Set (RealCoordinates n)}
   (CompactEuclideanSets K).mpr ⟨closed, bounded⟩
 abbrev HeineBorelAllDimensions := @exercise_A_4_5 -- 255:50-52
 
+/-- The contrapositive on p. 256. No nonemptiness assumption
+is needed here. Complements of the compact sets cover the
+first set, and one index bounds all those in a finite subcover. -/
+theorem p256_l03 (s : ℕ → Set X) (compact : ∀ n, IsCompact (s n))
+    (nested : ∀ n, s (n + 1) ⊆ s n) (empty : (⋂ n, s n) = ∅) : ∃ n, s n = ∅ := by
+  let U (n : ℕ) := (s n)ᶜ
+  have cover : AmbientOpenCover (s 0) U := by
+    refine ⟨fun n => (closedByMissingPointCover (compact n)).isOpen_compl, ?_⟩
+    intro x _
+    by_contra missed
+    have common : x ∈ ⋂ n, s n := by
+      apply Set.mem_iInter.mpr
+      intro n
+      by_contra outside
+      exact missed (Set.mem_iUnion.mpr ⟨n, outside⟩)
+    exact Set.eq_empty_iff_forall_notMem.mp empty x common
+  obtain ⟨indices, covers⟩ := selectFiniteSubcover (compact 0) U cover
+  have decreasing : Antitone s := antitone_nat_of_succ_le nested
+  let k := indices.sup id
+  refine ⟨k, Set.eq_empty_iff_forall_notMem.mpr ?_⟩
+  intro x member
+  have first : x ∈ s 0 := decreasing (Nat.zero_le k) member
+  obtain ⟨n, chosen, outside⟩ := Set.mem_iUnion₂.mp (covers first)
+  have earlier : n ≤ k := Finset.le_sup (f := id) chosen
+  exact outside (decreasing earlier member)
+abbrev EmptyStageOfNestedFamily := @p256_l03 -- 256:3-8
+
+/-- Proposition A.4.15. If all the compact sets are nonempty
+the empty stage found above is impossible. -/
+theorem proposition_A_4_15 (s : ℕ → Set X) (compact : ∀ n, IsCompact (s n))
+    (inhabited : ∀ n, (s n).Nonempty) (nested : ∀ n, s (n + 1) ⊆ s n) :
+    (⋂ n, s n).Nonempty := by
+  apply Set.nonempty_iff_ne_empty.mpr
+  intro empty
+  obtain ⟨k, missing⟩ := EmptyStageOfNestedFamily s compact nested empty
+  exact (inhabited k).ne_empty missing
+abbrev NestedNonemptyCompacts := @proposition_A_4_15 -- 255:53-256:8
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

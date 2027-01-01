@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 191 | 96 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 192 | 95 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 59 | 131 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1932 | 345 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1933 | 344 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1491,6 +1491,14 @@ of coordinates. Each refinement preserves the earlier limits
 by Proposition A.3.6. Proposition A.4.13 gives compactness of
 the closed subset of the box. Exercise A.4.5 references this
 direction of the equivalence.
+
+Proposition A.4.15 (proposition_A_4_15, pp. 255–256) uses
+Lebl's contrapositive. If the intersection is empty, select
+a finite subcover of the first set by the open complements.
+An upper bound for its indices gives an empty term. Taking
+the supremum in the natural numbers also covers the case
+of an empty subcover. Only the last step needs nonemptiness
+of all the sets.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.

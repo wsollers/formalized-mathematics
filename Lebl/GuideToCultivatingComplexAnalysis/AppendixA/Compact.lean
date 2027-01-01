@@ -23,16 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev proposition_A_4_15 := @exercise_7_4_10
-abbrev NestedNonemptyCompacts := @proposition_A_4_15 -- 255:53-256:8
-
-theorem p256_l03 (s : ℕ → Set X) (c : ∀ n, IsCompact (s n))
-    (d : ∀ n, s (n+1) ⊆ s n) (e : (⋂ n, s n) = ∅) : ∃ n, s n = ∅ := by
-  by_contra! h
-  have k := exercise_7_4_10 s c h d
-  exact k.ne_empty e
-abbrev EmptyStageOfNestedFamily := @p256_l03 -- 256:3-8
-
 theorem example_A_4_16 [Infinite X] (d : DiscreteDistances X) (K : Set X) :
     CompleteSpace X ∧ (IsClosed K ∧ definition_7_1_12 K) ∧ (IsCompact K ↔ K.Finite) ∧
     ∀ {ι : Type*} (U : ι → Set X), Covered K U →
