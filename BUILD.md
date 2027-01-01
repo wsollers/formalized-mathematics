@@ -9,6 +9,37 @@ as an author module. PowerShell, Bash and GitHub Actions include the same
 authors, including drafts. GitHub Actions splits the authors across up to six
 jobs by module count on pushes and pull requests unless CI is skipped.
 
+## Bounded incremental checks in WSL
+
+Use Linux x86-64, the repository's pinned Elan toolchain, authenticated `gh`
+with Actions read access, Python 3.10+, and a distribution with user systemd
+and memory control enabled. Fetch Mathlib binaries once as above. Then, for
+example, restore the relevant authors once and check a single edited module:
+
+```bash
+bash scripts/lean-local.sh restore Kinsey Laures
+bash scripts/lean-local.sh check Kinsey.TopologyOfSurfaces.Chapter05.Trees
+```
+
+Main pushes still build every author. Each matrix job publishes a three-day
+GitHub artifact containing Lake's input/output mappings and compiled book
+artifacts, not the checkout or Mathlib. A failed shard stays red; only modules
+that produced outputs can be reused. Later main jobs try one recent matching
+shard before building. Local restore fetches the latest compatible shard for
+each requested author, deduplicates shared shards, checks the GitHub digest,
+and uses `lake cache unstage`. The platform, toolchain, manifest and Lake
+configuration must match. Lake checks module inputs and imports against its
+own traces. Never treat a cache hit as a successful CI run.
+
+Local commands share `~/.cache/formalized-mathematics/lean` across checkouts
+and use one nonblocking per-user lock. They run on logical CPUs 0 and 2 with
+low CPU and idle I/O priority, a 4 GiB memory soft limit, a 6 GiB hard limit
+and no swap. Restore has ten minutes. A check has two minutes total, including
+`lake build --no-build +Module:deps`. If imports need rebuilding (exit 3),
+restore them or defer to CI; a busy lock (exit 75) also defers. No local
+command falls back to building an author or the repository. Re-run restore
+after a dependency change or when CI has produced newer imports.
+
 ## Adding an author
 
 1. Choose a single identifier such as `NewAuthor`. Put the book modules under

@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   check:
@@ -38,9 +39,44 @@ jobs:
           auto-config: "false"
           build: "false"
           use-mathlib-cache: "true"
-      - name: Build author libraries
+      - name: Seed Lake from the previous main build
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        # A missing or expired download must not prevent the real build.
+        continue-on-error: true
         env:
+          GH_TOKEN: ${{ github.token }}
           TARGETS: ${{ matrix.targets }}
         run: |
           read -ra authors <<< "$TARGETS"
-          lake build "${authors[@]}"
+          python3 scripts/lean_cache.py restore --ci "${authors[@]}"
+      - name: Build author libraries
+        id: books
+        env:
+          TARGETS: ${{ matrix.targets }}
+          LAKE_ARTIFACT_CACHE: "true"
+        run: |
+          read -ra authors <<< "$TARGETS"
+          lake build "${authors[@]}" -o "$RUNNER_TEMP/outputs.jsonl"
+      # Lake records completed modules even if another proof failed. Keep the
+      # failing build step red; an artifact is not a certificate for the shard.
+      - name: Stage compiled book modules
+        id: stage
+        if: >-
+          !cancelled() && github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+          (steps.books.outcome == 'success' || steps.books.outcome == 'failure')
+        env:
+          TARGETS: ${{ matrix.targets }}
+        run: |
+          test -s "$RUNNER_TEMP/outputs.jsonl"
+          lake cache stage "$RUNNER_TEMP/outputs.jsonl" "$RUNNER_TEMP/books"
+          echo "name=$(python3 scripts/lean_cache.py prefix)$TARGETS" >> "$GITHUB_OUTPUT"
+      - name: Publish reusable Lake outputs
+        if: ${{ !cancelled() && steps.stage.outcome == 'success' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.stage.outputs.name }}
+          path: ${{ runner.temp }}/books/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 3
+          overwrite: true
