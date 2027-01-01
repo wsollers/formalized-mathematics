@@ -146,6 +146,7 @@ theorem p169_l03 [PreconnectedSpace Y] (h : IsCoveringMap p) (x y : Y) :
   exact Cardinal.mk_congr e
 abbrev SheetCountIndependentOfBasepoint := @p169_l03
 
+-- Nonempty X: added because of Errata Kinsey-039.
 theorem p168_l24_nonempty {n : ℕ} [Nonempty X] (h : definition_7_15 n p) :
     Surjective p ∧ IsQuotientMap p := by
   letI : PreconnectedSpace Y := h.2.2.1

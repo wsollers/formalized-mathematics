@@ -99,6 +99,7 @@ theorem p172_l13_counterexample :
     IsCycle (0 : ℤ →ₗ[ℤ] Null) 2 ∧ (2 : ℤ) ≠ 1 := ⟨rfl,by decide⟩
 abbrev TwiceTheVertexIsAlsoACycle := p172_l13_counterexample
 
+-- A generator, not the only cycle: changed because of Errata Kinsey-040.
 theorem p172_l13_corrected (x y : ℤ) :
     IsCycle (0 : ℤ →ₗ[ℤ] Null) x ∧ x = x • (1 : ℤ) ∧
       (Homologous (0 : ℤ →ₗ[ℤ] ℤ) x y ↔ x = y) := by

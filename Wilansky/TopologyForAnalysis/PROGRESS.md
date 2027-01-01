@@ -755,8 +755,8 @@ Table 22 (`p370_l82`, printed p. 350) follows from the
 power-set gap at ℵ₀ and ℵ₁. For Table 32 (`p380_l21`, printed p. 360),
 Problem 8.3.3 rules out ordinary separability as sufficient, whereas
 countably many continuous real functions separating points suffice.
-The first is counted as corrected (Wilansky-024). The second stays open
-until the meaning of "weak" there is known (Wilansky-109).
+The first is counted as corrected (Wilansky-024). The second stays open:
+two searches did not find what "weak" means there (Wilansky-109).
 
 For Table 4 (`p356_l64`), the [normed-space example](Appendix/WeakEvaluations.lean)
 uses Problem 12.4.203 to find a nonmeagre hyperplane of the bounded
@@ -1241,8 +1241,8 @@ gives the error and the fix for each entry:
 - Wilansky-113, presentation of k spaces: `p386_l38`.
 
 Twenty-three records remain open; the [issues ledger](coverage/issues.json) gives
-the reason for each. One waits for an answer about what the book means:
-`p380_l21` (Wilansky-109). One is refuted but has no proved
+the reason for each. One depends on a term the book does not define, and its
+meaning could not be found: `p380_l21` (Wilansky-109). One is refuted but has no proved
 corrected version: `p373_l20` (Wilansky-044).
 The other 21 are `p354_l25`, `p355_l92`, `p355_l93`, `p356_l70`,
 `p357_l59`, `p359_l38`, `p364_l32`, `p366_l60`, `p366_l62`, `p369_l52`,

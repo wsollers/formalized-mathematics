@@ -170,6 +170,7 @@ theorem p211_l13_counterexample :
     Set.range_eq_univ.mpr (show Function.Surjective p from loop_surj),univ_union]
 abbrev WholeCircuitWithCancellingReturn := p211_l13_counterexample
 
+-- Opposite ends of the half loop: changed because of Errata Kinsey-045.
 theorem p211_l18 (z : Pair) (h : oppositeEnds z = (-1,1) ∨ oppositeEnds z = (1,-1)) :
     oppositeEnds z ≠ 0 ∧ Odd (total z) ∧ total z ≠ 0 := by
   simp [oppositeEnds,Prod.ext_iff] at h

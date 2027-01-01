@@ -1202,7 +1202,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: error. Assume that more than c factors each have two disjoint nonempty open sets. Scope: This table entry only.
 
 ## Wilansky-109: Meaning of "weak" in a table entry
-- Status: waiting
+- Status: closed
 - Round: 2
 - Where: Appendix, Table 32, printed p. 360, PDF p. 380
 - Also affects: none
@@ -1211,6 +1211,7 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Any explanation of the word "weak" in the key or the notes to the tables. Other uses of Mathematical Reviews 20 #2681. Definitions of a weakly separable space, or of countably many real functions that separate points.
 - What would change our mind: A definition of the property. If it means that countably many continuous real functions separate points, the entry is already proved.
 - Round 2 question: Which paper is reviewed as Mathematical Reviews 20 #2681 (1959), and what does it assume in its theorem on sequential compactness? A zbMATH entry, a citation in a later paper or book, or a list of papers on countably compact and sequentially compact spaces from 1957 to 1959 would help. We need the hypothesis that the table shortens to "weak Sigma". Table 31 (printed p. 359, PDF p. 379) uses the same words for a locally convex space that is separable in its weak topology; does the paper concern such spaces, for example weakly countably compact sets?
+- Verdict: unstated assumption. The book never defines "weak" separability for a topological space, and with plain separability the entry is false. Two rounds of searching did not identify the reviewed paper, so we do not know which condition the book means. Three readings were considered. If it means first countable, as the round 2 reply reports for two papers of that period, the entry is true by Theorem 7.1.3 but repeats the row above it. If it means countably many separating continuous real functions, the entry is proved. If it means a weak topology, as in Table 31, the row lacks the vector space it needs. We do not choose between them, so the record stays open.
 
 ## Wilansky-110: Locally peripherally compact spaces
 - Status: closed

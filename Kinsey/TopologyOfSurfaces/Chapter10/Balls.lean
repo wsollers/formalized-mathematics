@@ -128,6 +128,21 @@ theorem p206_l02_zero :
   ⟨Chapter06.p141_l04,Chapter06.p140_l24⟩
 abbrev OrdinaryDegreeZeroGroups := p206_l02_zero
 
+-- 0 < n: added because of Errata Kinsey-043.
+theorem p206_l02_corrected (n : ℕ) (hn : 0 < n) :
+    Chapter06.Computes
+      (0 : Chapter06.sphereCells n n →ₗ[ℤ] Chapter06.sphereCells n (n-1))
+      (0 : Chapter06.sphereCells n (n+1) →ₗ[ℤ] Chapter06.sphereCells n n) ℤ ∧
+    Chapter06.Computes (Chapter06.ballOut n n) (Chapter06.fill n n) Chapter06.Null := by
+  obtain ⟨e⟩ : Nonempty (Chapter06.sphereCells n n ≃ₗ[ℤ] ℤ) := by
+    unfold Chapter06.sphereCells Chapter06.vacant
+    rw [if_pos (Or.inr rfl)]
+    exact ⟨(Finsupp.linearEquivFunOnFinite ℤ ℤ _).trans (LinearEquiv.funUnique (Fin 1) ℤ ℤ)⟩
+  obtain ⟨h,⟨f⟩⟩ := Chapter06.freeResult (Chapter06.sphereCells n (n-1))
+    (Chapter06.sphereCells n n) (Chapter06.sphereCells n (n+1))
+  exact ⟨⟨h,⟨f.trans e⟩⟩,(Chapter06.example_6_18 n hn).2 n hn (Nat.le_succ n)⟩
+abbrev PositiveDegreeGroups := p206_l02_corrected
+
 abbrev Punctured (n : ℕ) := {x : Solid n // x.val ≠ 0}
 def insertRim (x : Skin n) : Punctured n :=
   ⟨includeSkin x,fun h => one_ne_zero ((unit x).symm.trans (by change ‖x.val‖ = 0; simp [show x.val = 0 from h]))⟩

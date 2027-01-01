@@ -12,6 +12,7 @@ variable {n : ℕ}
 def travel (x y : Point n) : ℝ :=
   (Real.sqrt (⟪x,x-y⟫^2 + ‖x-y‖^2 * (1 - ‖x‖^2)) - ⟪x,x-y⟫) / ‖x-y‖^2
 
+-- The last point on the ray: changed because of Errata Kinsey-044.
 theorem figure_10_1 (x y : Solid n) (hne : x ≠ y) :
     0 ≤ travel x.val y.val ∧ ∀ t : ℝ, 0 ≤ t →
       (‖x.val + t • (x.val-y.val)‖ = 1 ↔ t = travel x.val y.val) := by

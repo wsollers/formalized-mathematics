@@ -86,6 +86,7 @@ theorem exercise_3_19 : IsOpen axesᶜ ∧ IsClosed axes := by
   exact hj.ne (by rw [hij])
 abbrev ClosedCoordinateVectors := exercise_3_19
 
+-- The subset of coordinate vectors, not the whole space: added because of Errata Kinsey-032.
 theorem p051_l27_corrected : ∀ x, ¬ MapClusterPt x atTop p050_l34 := by
   intro x h
   have hf := frequently_atTop'.mp (mapClusterPt_iff_frequently.mp h

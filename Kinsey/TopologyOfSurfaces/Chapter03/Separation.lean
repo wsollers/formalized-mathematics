@@ -70,6 +70,7 @@ theorem p052_l25_counterexample :
     ¬ ((∅ : Set NatCofinite) ∩ univ).Infinite := ⟨isOpen_empty,isOpen_univ,by simp⟩
 abbrev CofiniteEmptyOpenException := p052_l25_counterexample
 
+-- Nonempty open sets: added because of Errata Kinsey-033.
 theorem p052_l25 {U V : Set NatCofinite} (hu : IsOpen U) (hv : IsOpen V)
     (hx : U.Nonempty) (hy : V.Nonempty) : (U ∩ V).Infinite := by
   apply infinite_of_finite_compl

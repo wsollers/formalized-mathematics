@@ -11,25 +11,25 @@ Statements whose corrected version is unproved stay open.
 
 | Unit | PDF | Implemented | Referenced | Corrected | Open | Total | Exercises |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Chapter01, §1.1 | 7–12 | 45 | 2 | 0 | 2 | 49 | 1/1 drafted |
-| Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 1 | 1 | 200 | 34/34 drafted |
-| Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 3 | 2 | 171 | 34/36 as printed, 2 repaired |
+| Chapter01, §1.1 | 7–12 | 45 | 2 | 1 | 1 | 49 | 1/1 drafted |
+| Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
+| Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 152 | 0 | 2 | 63 | 217 | 9/21 fully drafted, 3 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 139 | 1 | 2 | 51 | 193 | 11/20 fully drafted, 3 partial |
-| Chapter06, §§6.1–6.4 | 122–149 | 147 | 4 | 5 | 18 | 174 | 16/18 fully drafted, 1 repaired, 1 partial |
-| Chapter07, §§7.1–7.4 | 150–175 | 152 | 4 | 2 | 16 | 174 | 12/15 fully drafted, 3 partial |
-| Chapter08, §§8.1–8.2 | 176–189 | 103 | 1 | 4 | 12 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 103 | 13 | 2 | 14 | 132 | 11/13 fully drafted, 2 partial |
-| Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 2 | 23 | 133 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 200 | 4 | 6 | 45 | 255 | 18/25 drafted, 1 repaired, 6 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 139 | 1 | 3 | 50 | 193 | 11/20 fully drafted, 3 partial |
+| Chapter06, §§6.1–6.4 | 122–149 | 149 | 4 | 7 | 15 | 175 | 16/18 fully drafted, 1 repaired, 1 partial |
+| Chapter07, §§7.1–7.4 | 150–175 | 153 | 4 | 6 | 11 | 174 | 12/15 fully drafted, 3 partial |
+| Chapter08, §§8.1–8.2 | 176–189 | 104 | 1 | 6 | 10 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
+| Chapter09, §§9.1–9.2 | 190–204 | 103 | 13 | 3 | 13 | 132 | 11/13 fully drafted, 2 partial |
+| Chapter10, §§10.1–10.3 | 205–226 | 107 | 2 | 5 | 20 | 134 | 9/9 fully drafted |
+| Chapter11, §§11.1–11.4 | 227–252 | 204 | 4 | 10 | 40 | 258 | 18/25 drafted, 1 repaired, 6 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1599 | 61 | 30 | 247 | 1937 | 178/218 as printed, 5 repaired, 19 partial, 16 outstanding |
+| Book | 7–261 | 1608 | 61 | 51 | 223 | 1943 | 178/218 as printed, 5 repaired, 19 partial, 16 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
 
-The literal exclusion of equal lengths for similar figures fails at scale
-one; both the counterexample and the precise scale qualification are drafted.
+The exclusion of equal lengths for similar figures fails at scale one and
+is corrected (Errata Kinsey-030).
 Seven-colorability for arbitrary maps on a torus remains open. The sandwich
 preview (`p012_l28`) uses the volume interpretation given just before and in
 Theorem 10.13. Its median argument needs only boundedness, so it also
@@ -40,7 +40,7 @@ Chapter 2 has 62 exercise records for Exercises 2.1–2.34, including the
 nine cases each of 2.1 and 2.3, the example requests, and all labeled parts.
 Exercise 2.27 uses sequence clusters, not Heine–Borel. Two unqualified
 claims have separate counterexamples and repairs. Normalization does not
-give a unit vector at zero; that claim is open. An arbitrary selection of
+give a unit vector at zero; that claim is corrected (Errata Kinsey-031). An arbitrary selection of
 parallel bisectors need not produce a continuous odd imbalance; that claim
 is corrected (Errata Kinsey-013). The
 radial homeomorphism and Theorem 2.36 each have independent draft proofs
@@ -54,7 +54,7 @@ repairs: use strict rectangle bounds and require the subset itself to be
 nonempty, respectively (Errata Kinsey-024 and Kinsey-002). The
 integer-indexed reciprocal cover is corrected too (Errata Kinsey-025).
 Boundedness of the ambient sequence space and infinite overlap without
-excluding empty opens remain open, with counterexamples and repairs. **Lean was not run.**
+excluding empty opens are corrected (Errata Kinsey-032 and Kinsey-033). **Lean was not run.**
 
 Chapter 4 inventories all 21 exercises in 59 records: 37 drafted, 22 open.
 The fully drafted headings are 4.1, 4.2, 4.4, 4.5, 4.8–4.10, 4.12 and
@@ -103,7 +103,8 @@ drawings with vertices marked, including completeness and uniqueness.
 The topological reading of Table 5.1 (`table_5_1`) is corrected to
 isomorphism of graphs (Errata Kinsey-017): two of the six drawings of order six are homeomorphic, and
 no other six drawings can avoid a repetition (`table_5_1_bound`).
-Figure 5.2(a) shows eight spokes, inconsistent with the prose.
+Figure 5.2(a) shows eight spokes; the count in the prose is corrected
+(Errata Kinsey-034).
 
 The supplied [common subdivision](Chapter05/TreeMarks.lean) for
 `p101_l28` (pp. 95–96) realizes the union of the vertex sets, rather
@@ -161,6 +162,11 @@ corrected to use Figure 6.9 (Errata Kinsey-023). Of the seven classifications in
 drafted and six remain open. Cumulatively 206 of 257 exercise records
 have drafts as stated.
 
+On p. 130 the [cycle decomposition](Chapter06/Comparisons.lean)
+(`p136_l08_corrected`) shows that the 1-cycles are exactly the sums of loops,
+where the text asks for one loop (Errata Kinsey-035). Torsion needs a
+2-chain, not one cell (Errata Kinsey-036).
+
 On p. 117 the [loop obstruction and correction](Chapter06/EdgeEnds.lean)
 for `p123_l25` distinguish the closed edge from its parameter interval.
 The signed boundary reverses even for a loop, where both boundaries
@@ -199,9 +205,10 @@ The drafts construct integral chain and quotient maps, including the
 degenerate simplex case, and compute the maps for the specified cell
 presentations. A sign on an image cell does not in general record its
 degree (`p163_l04`, Errata Kinsey-020), and vertex values fix only the
-image simplices of a simplicial map (`p157_l17`, Errata Kinsey-019). Other literal qualifications include the need for surjectivity
-in a connected-image argument and the difference between one vertex and
-one cycle.
+image simplices of a simplicial map (`p157_l17`, Errata Kinsey-019). Also
+corrected are the need for surjectivity in a connected-image argument, the
+caption of Figure 7.7, the empty covering space, and the difference between
+one vertex and one cycle (Errata Kinsey-037 to Kinsey-040).
 The covering arguments include fiber constancy, manifold charts, explicit
 projections and a lifted finite complex when its closed base cells fit in
 evenly covered patches. The supplied [refinement proof](Chapter07/SmallCells.lean)
@@ -280,7 +287,8 @@ The projection in Figure 10.6 (`p210_l02`, p. 204) now has all six cell
 images. Supplied proofs identify the complementary intervals on the
 transverse line (`p214_l23`, pp. 208–209) and contract loops in the round
 exterior (Figure 10.14, `figure_10_14`, pp. 211–212).
-Counterexamples and corrections are recorded separately. **Lean was not
+The degree-zero groups, the ray from a boundary point and the loop that turns
+back are corrected (Errata Kinsey-043 to Kinsey-045). **Lean was not
 run; no compilation or tests were performed. All scripts are unverified
 drafts.**
 
@@ -302,8 +310,10 @@ flows (`p228_l26`, Errata Kinsey-027), planar turns from degree in a homology co
 cubical Stokes from integration on arbitrary cells. Major gaps include
 the top singular class and reflection sign, sector geometry, intrinsic
 index and surgery arguments, and the general geometric integration
-theorems. Corrections include the portrait sign, circle parameter,
-regularity for successive differentials and the displayed Green formula.
+theorems. Corrections include the portrait sign, contours with several flow
+lines, the smoothness of an island height, the circle parameter, the order of
+integration (Errata Kinsey-028 and Kinsey-046 to Kinsey-049) and regularity
+for successive differentials. The displayed Green formula remains open.
 **All scripts are unverified drafts. No Lean execution, compilation or
 tests were performed.**
 
@@ -312,8 +322,8 @@ draft records. These separate the three sums in A.3, both conclusions
 each of A.6, A.8 and A.9, both reductions in A.11, five homomorphism
 families in A.12 and the matrix and two products in A.13. Both A.11
 groups have rank one; only the second has torsion. A.12(5) classifies
-all integer endomorphisms, reinforcing the counterexample to the
-finite-map assertion at `p167_l02`, not removing that issue.
+all integer endomorphisms, which shows that the remark at `p167_l02` is
+informal: the homomorphism group is finitely generated, not finite.
 
 The Appendix has no open items. In `p256_l31` the two formulations of
 independence in A.5(2) disagree (Errata Kinsey-026). The order-two counterexample and
@@ -325,7 +335,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,937 distinct item IDs, 247 matching open issues, 30 corrected items and
+1,943 distinct item IDs, 223 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -340,7 +350,7 @@ claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (114 open items): triangulation,
+The largest gaps are in Chapters 4–5 (113 open items): triangulation,
 surface classification, geometric Euler invariance and map coloring.
 Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, ambient

@@ -169,6 +169,7 @@ theorem p240_l08_counterexample : arc 1 = (-1,0) ∧ arc 1 ≠ (1,0) := by
   norm_num [arc]
 abbrev HalfTurnAtOne := p240_l08_counterexample
 
+-- Parameter 0, not 1: changed because of Errata Kinsey-048.
 theorem p240_l08_corrected :
     arc 0 = (1,0) ∧ ContDiff ℝ ∞ arc ∧
       ∀ t : ℝ, |t| < 1/2 →

@@ -84,5 +84,13 @@ theorem p167_l02_corrected {A B : Type} [AddCommGroup A] [AddCommGroup B]
     (fun f g h => p163_l12 f g v gen (congrFun h))
 abbrev FiniteTargetBoundsHomomorphisms := @p167_l02_corrected
 
+theorem p167_l02 {A B : Type} [AddCommGroup A] [AddCommGroup B]
+    [Module.Finite ℤ B] {n : ℕ} (v : Fin n → A)
+    (gen : ∀ x, ∃ a : Fin n → ℤ, x = ∑ i, a i • v i) : Module.Finite ℤ (A →ₗ[ℤ] B) :=
+  Module.Finite.of_injective
+    (LinearMap.pi fun i => LinearMap.applyₗ (v i) : (A →ₗ[ℤ] B) →ₗ[ℤ] (Fin n → B))
+    (fun f g h => p163_l12 f g v gen (congrFun h))
+abbrev HomomorphismsNeedFinitelyManyIntegers := @p167_l02
+
 end
 end Kinsey.TopologyOfSurfaces.Chapter07

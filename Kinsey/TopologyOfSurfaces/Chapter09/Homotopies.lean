@@ -10,6 +10,7 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
 abbrev definition_9_1 (f g : C(X, Y)) := f.Homotopic g
 abbrev MapsHomotopic := @definition_9_1
 
+-- Joint continuity: added because of Errata Kinsey-042.
 theorem p190_l22 (f g : C(X, Y)) :
     f.Homotopic g ↔ ∃ F : C(X × I, Y), (∀ x, F (x,0) = f x) ∧ ∀ x, F (x,1) = g x := by
   constructor

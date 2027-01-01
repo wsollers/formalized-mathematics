@@ -63,6 +63,7 @@ theorem exercise_5_2_drawings :
     p098_l22 _ _⟩⟩
 abbrev TreesThroughEightVertices := exercise_5_2_drawings
 
+-- v = 9 and e = 8: changed because of Errata Kinsey-034.
 theorem figure_5_2_a :
     ∃ G : Drawing, Tree G ∧ G.vertices = 9 ∧ G.strokes = 8 ∧
       ∃ v, G.degree v = 8 := by

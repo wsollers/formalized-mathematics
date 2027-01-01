@@ -15,6 +15,14 @@ theorem p180_l05_counterexample :
   ⟨Measure.dirac_apply_of_mem (by simp),fun _ h => ⟨continuous_const,fun _ _ => h⟩⟩
 abbrev ConcentrateOnConstantEndpoint := p180_l05_counterexample
 
+-- No single point is hit with positive probability: added because of Errata Kinsey-041.
+theorem p180_l05_corrected {Ω S T : Type*} [MeasurableSpace Ω] (μ : Measure Ω)
+    (f : Ω → S → T) (v : S) (V : Set T) (hV : V.Countable)
+    (h : ∀ y, μ {ω | f ω v = y} = 0) : μ {ω | f ω v ∈ V} = 0 := by
+  rw [show {ω | f ω v ∈ V} = ⋃ y ∈ V, {ω | f ω v = y} by ext; simp]
+  exact (measure_biUnion_null_iff hV).mpr fun y _ => h y
+abbrev AtomlessImageMissesVertices := @p180_l05_corrected
+
 theorem p181_l23 {E Y : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace Y]
     (s : Set E) (f : E → Y) (hf : ContinuousOn f (convexHull ℝ s)) :
     IsPreconnected (f '' convexHull ℝ s) ∧ f '' s ⊆ f '' convexHull ℝ s :=

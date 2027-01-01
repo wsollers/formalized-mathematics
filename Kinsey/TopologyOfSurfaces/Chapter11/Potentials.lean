@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.ContDiff.FiniteDimension
 import Mathlib.Analysis.Calculus.FDeriv.Symmetric
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.Calculus.Deriv.Abs
+import Mathlib.Analysis.ODE.ExistUnique
 
 namespace Kinsey.TopologyOfSurfaces.Chapter11
 open Chapter02 Set
@@ -56,6 +57,24 @@ theorem p229_l17_flow {F : XY → ℝ} {v : XY → XY} {γ : ℝ → XY} {J : Se
     (fun r hr => (H r hr).deriv) hs ht
 abbrev TrajectoriesStayOnLevels := @p229_l17_flow
 
+-- F of class C², and a union of flow lines: added because of Errata Kinsey-046.
+theorem p229_l17_corrected {F : XY → ℝ} (hF : ContDiff ℝ 2 F) {c : ℝ} {p : XY}
+    (hp : p ∈ Level F c) :
+    ∃ γ : ℝ → XY, γ 0 = p ∧ ∃ ε > 0, γ ∈ Portrait (LevelField F) (Ioo (-ε) ε) ∧
+      ∀ t ∈ Ioo (-ε) ε, γ t ∈ Level F c := by
+  have hd : ContDiff ℝ 1 (fderiv ℝ F) := hF.fderiv_right (by norm_num)
+  have hv : ContDiff ℝ 1 (LevelField F) :=
+    (hd.clm_apply contDiff_const).prodMk (hd.clm_apply contDiff_const).neg
+  obtain ⟨γ,h0,ε,he,h⟩ :=
+    hv.contDiffAt (x := p).exists_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt₀ 0
+  rw [zero_sub,zero_add] at h
+  refine ⟨γ,h0,ε,he,h,fun t ht => ?_⟩
+  change F (γ t) = c
+  rw [p229_l17_flow (v := LevelField F) ⟨hF.differentiable (by norm_num),rfl⟩ h isOpen_Ioo
+    isPreconnected_Ioo ht (⟨by linarith,he⟩ : (0:ℝ) ∈ Ioo (-ε) ε),h0]
+  exact hp
+abbrev ContoursAreUnionsOfFlowLines := @p229_l17_corrected
+
 lemma dx {f : XY → ℝ} (hf : Differentiable ℝ f) (x y : ℝ) :
     HasDerivAt (fun r => f (r,y)) (fderiv ℝ f (x,y) (1,0)) x :=
   (hf (x,y)).hasFDerivAt.comp_hasDerivAt x
@@ -101,6 +120,20 @@ theorem p230_l02_counterexample :
     (1,1) ∈ Level altitude 0 ∧ (1:ℝ) ≠ 0/(1-1^2) := by
   norm_num [Level,p229_l09,altitude]
 abbrev OmittedVerticalLevel := p230_l02_counterexample
+
+theorem p230_l02 {k : ℝ} (hk : k ≠ 0) :
+    Level altitude k = {p | p.1^2 ≠ 1 ∧ p.2 = k/(1-p.1^2)} := by
+  ext ⟨x,y⟩
+  constructor
+  · intro h
+    have hx : x^2 ≠ 1 := by
+      intro hx
+      apply hk
+      have h' : y - y*x^2 = k := h
+      rw [← h',hx]; ring
+    exact ⟨hx,((figure_11_5 x y k).2 hx).mp h⟩
+  · exact fun h => ((figure_11_5 x y k).2 h.1).mpr h.2
+abbrev NonzeroTerrainLevels := @p230_l02
 
 theorem p230_l04 {F : XY → ℝ} {v : XY → XY} (hv : ContDiff ℝ 1 v)
     (h : Induces F v) : ContDiff ℝ 2 F := by
@@ -173,6 +206,33 @@ theorem p237_l24_counterexample :
   have h : DifferentiableAt ℝ (fun p : XY => |p.1|) (l 0) := hf
   exact h.comp 0 (show DifferentiableAt ℝ l 0 by unfold l; fun_prop)
 abbrev ContinuousHeightWithCrease := p237_l24_counterexample
+
+-- C¹ height and no critical point on the coast: added because of Errata Kinsey-047.
+theorem p237_l24_corrected {h : XY → ℝ} (hh : ContDiff ℝ 1 h) :
+    Continuous (LevelField h) ∧ ∀ c p, p ∈ Level h c → fderiv ℝ h p ≠ 0 →
+      LevelField h p ≠ 0 ∧ ∀ (γ : ℝ → XY) (t : ℝ) (w : XY), γ t = p → HasDerivAt γ w t →
+        (∀ᶠ s in 𝓝 t, γ s ∈ Level h c) → ∃ k : ℝ, w = k • LevelField h p := by
+  have hd := hh.continuous_fderiv one_ne_zero
+  refine ⟨(hd.clm_apply continuous_const).prodMk (hd.clm_apply continuous_const).neg,?_⟩
+  intro c p _ hp
+  have hab : fderiv ℝ h p (1,0) ≠ 0 ∨ fderiv ℝ h p (0,1) ≠ 0 := by
+    by_contra! H
+    exact hp (ContinuousLinearMap.ext fun w => by rw [split_form]; simp [H.1,H.2])
+  refine ⟨fun H => ?_,?_⟩
+  · have h₁ := congrArg Prod.fst H
+    have h₂ := congrArg Prod.snd H
+    exact hab.elim (fun a => a (neg_eq_zero.mp h₂)) (fun b => b h₁)
+  · rintro γ t w rfl hγ hc
+    have e := p229_l14 (hh.differentiable one_ne_zero _) hγ hc
+    change ∃ k : ℝ, w = k • (fderiv ℝ h (γ t) (0,1),-fderiv ℝ h (γ t) (1,0))
+    obtain ha | hb := hab
+    · refine ⟨-w.2 / fderiv ℝ h (γ t) (1,0),Prod.ext ?_ ?_⟩
+      · simp only [Prod.smul_fst,smul_eq_mul]; field_simp; linarith
+      · simp only [Prod.smul_snd,smul_eq_mul]; field_simp
+    · refine ⟨w.1 / fderiv ℝ h (γ t) (0,1),Prod.ext ?_ ?_⟩
+      · simp only [Prod.smul_fst,smul_eq_mul]; field_simp
+      · simp only [Prod.smul_snd,smul_eq_mul]; field_simp; linarith
+abbrev SmoothCoastTangent := @p237_l24_corrected
 
 theorem exercise_11_3_3 : Induces (fun p => (p.2^2-p.1^2)/2) v3 := by
   apply build (by fun_prop)

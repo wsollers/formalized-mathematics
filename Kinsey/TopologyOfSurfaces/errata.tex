@@ -26,6 +26,27 @@ with the PDF page in parentheses. Lean files are relative to
 \texttt{Kinsey/TopologyOfSurfaces}. ``Proved'' means that the corrected
 statement has a complete Lean proof.
 
+\erratum{Kinsey-030}{Similarity, p.~4 (PDF 10)}
+\field{Printed:} Similar figures will not have equal lengths.
+\field{Problem:} A similarity can have scale factor 1, and congruent figures
+are similar.
+\field{Fix:} Replace ``will not'' by ``need not''. Corresponding positive lengths
+differ exactly when the scale factor is not 1.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p010_l04_counterexample} and \lean{p010_l04_corrected}
+(\texttt{Chapter01/Geometry.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-031}{Radial map of the open ball, p.~25 (PDF 31)}
+\field{Printed:} The direction of $x$ is $x/\|x\|$.
+\field{Problem:} The open ball contains $0$, where the formula divides by
+zero.
+\field{Fix:} Use the formula for $x\ne0$.
+\field{Affects:} This sentence only; the map is defined separately at $0$.
+\field{Lean:} \lean{p031_l18_unit_counterexample} and \lean{p031_l14}
+(\texttt{Chapter02/Radial.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-013}{Proofs of Theorem 2.36, p.~35 (PDF 41), and Theorem 10.13, p.~207 (PDF 213)}
 \field{Printed:} A halving position is chosen for each direction, and the
 resulting function is treated as continuous and compatible with reversing the
@@ -75,6 +96,25 @@ interval $(-1,1)$ covers $(0,1)$.
 (\texttt{Chapter03/Compactness.lean}).
 \field{Status:} Proved.
 
+\erratum{Kinsey-032}{Example of a closed bounded space, p.~45 (PDF 51)}
+\field{Printed:} The space of finite sequences is the closed and bounded
+example that is not compact.
+\field{Problem:} The whole space is not bounded.
+\field{Fix:} The example is the subset $A$ of coordinate vectors.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p051_l27_counterexample}, \lean{p051_l27_corrected} and
+\lean{exercise_3_19} (\texttt{Chapter03/Coordinates.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-033}{Finite-complement topology, p.~46 (PDF 52)}
+\field{Printed:} Any two open sets have infinitely many elements in common.
+\field{Problem:} The empty set is open.
+\field{Fix:} Say ``any two non-empty open sets''.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p052_l25_counterexample} and \lean{p052_l25}
+(\texttt{Chapter03/Separation.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-016}{Note on skeletons, p.~58 (PDF 64)}
 \field{Printed:} $K_k$ is the set of $k$-cells of $K$; it is a $k$-complex, and
 $K$ is the union of $K_1,\dots,K_n$.
@@ -102,6 +142,14 @@ for a compact surface.
 \field{Lean:} \lean{theorem_4_13_counterexample},
 \lean{theorem_4_13_corrected} (\texttt{Chapter04/Ordering.lean}).
 \field{Status:} Proved, for a given finite triangulation.
+
+\erratum{Kinsey-034}{Text on Figure 5.2(a), p.~92 (PDF 98)}
+\field{Printed:} The tree has $v=7$ and $e=6$.
+\field{Problem:} The drawing has eight spokes.
+\field{Fix:} $v=9$ and $e=8$. In both cases $v-e=1$.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{figure_5_2_a} (\texttt{Chapter05/Trees.lean}).
+\field{Status:} Proved.
 
 \erratum{Kinsey-017}{Table 5.1, p.~92 (PDF 98)}
 \field{Printed:} The table gives the numbers of topologically different trees
@@ -162,6 +210,46 @@ p.~123 (PDF 129). The book does not confirm this.
 (\texttt{Chapter06/Traversals.lean}).
 \field{Status:} Solved for Figure 6.9.
 
+\erratum{Kinsey-035}{Text on 1-cycles, p.~130 (PDF 136)}
+\field{Printed:} If $\partial(C)=0$, then $C$ must form a loop.
+\field{Problem:} The sum of two separate loops also has zero boundary.
+\field{Fix:} $C$ is a sum of loops. Conversely, every sum of loops is a cycle.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p136_l08_counterexample} and \lean{p136_l08_corrected}
+(\texttt{Chapter06/Comparisons.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-036}{Text on torsion, p.~140 (PDF 146)}
+\field{Printed:} If $3a$ is zero in homology, there must be a 2-cell $\sigma$
+with $\partial(\sigma)=3a$.
+\field{Problem:} The boundary $3a$ may come from a combination of 2-cells,
+with no single cell having that boundary.
+\field{Fix:} Replace ``2-cell'' by ``2-chain''.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p146_l25_counterexample} and \lean{p136_l09}
+(\texttt{Chapter06/Comparisons.lean}, \texttt{Chapter06/Homology.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-037}{Continuity and connectedness, p.~146 (PDF 152)}
+\field{Printed:} A continuous function cannot send a connected space to a
+disconnected one.
+\field{Problem:} A constant function into a disconnected space is continuous.
+\field{Fix:} Add that the function is onto.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p152_l03_counterexample} and \lean{p152_l03}
+(\texttt{Chapter07/Qualifications.lean}, \texttt{Chapter07/Cellular.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-038}{Caption of Figure 7.7, p.~147 (PDF 153)}
+\field{Printed:} The function shown is called cellular.
+\field{Problem:} It is not continuous, so Definition 7.1 excludes it, as
+p.~148 (PDF 154) says.
+\field{Fix:} The caption should say that the function is not cellular.
+\field{Affects:} The caption only.
+\field{Lean:} \lean{figure_7_7} and \lean{figure_7_7_obstruction}
+(\texttt{Chapter07/Geometry.lean}, \texttt{Chapter07/Cellular.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-019}{Simplicial functions, p.~151 (PDF 157)}
 \field{Printed:} To describe a simplicial function it suffices to say what it
 does to each vertex.
@@ -192,6 +280,38 @@ same passage.
 \field{Status:} Proved for the chain rule. The extension of Theorem 7.8 is not
 yet proved.
 
+\erratum{Kinsey-039}{Covering spaces, pp.~162--163 (PDF 168--169)}
+\field{Printed:} The base has the quotient topology from the covering map.
+\field{Problem:} The definition allows the empty covering space, whose map is
+not onto.
+\field{Fix:} Require the covering space to be non-empty. The map is then onto,
+because the base is connected.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p168_l24_counterexample} and \lean{p168_l24_nonempty}
+(\texttt{Chapter07/Covering.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-040}{Homology of the projective plane, p.~166 (PDF 172)}
+\field{Printed:} The only 0-cycle in $L$ is $R$.
+\field{Problem:} Every integer multiple of $R$ is a 0-cycle.
+\field{Fix:} $R$ generates the 0-cycles.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p172_l13_counterexample} and \lean{p172_l13_corrected}
+(\texttt{Chapter07/DoubleCovers.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-041}{Vertices landing on vertices, p.~174 (PDF 180)}
+\field{Printed:} The probability is zero that a vertex $v$ lands exactly on a
+vertex.
+\field{Problem:} No probability is given. If the image of $v$ is always the
+same vertex, the probability is one.
+\field{Fix:} Assume that no single point is the image of $v$ with positive
+probability, and that there are countably many vertices.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p180_l05_counterexample} and \lean{p180_l05_corrected}
+(\texttt{Chapter08/Geometry.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-021}{Exercise 8.7, p.~177 (PDF 183)}
 \field{Printed:} For an equilateral triangle,
 $\operatorname{mesh}(K^{(1)})=\tfrac23\operatorname{mesh}(K)$.
@@ -215,8 +335,9 @@ opposite signs, which are right.
 the display for $n=2$.
 \field{Affects:} Exercise 8.8(2).
 \field{Lean:} \lean{exercise_8_8_2_counterexample},
-\lean{exercise_8_8_2_corrected} (\texttt{Chapter08/Prisms.lean}).
-\field{Status:} Proved for $n=2$, the case in the exercise.
+\lean{exercise_8_8_2_corrected}, \lean{p185_l29_counterexample} and
+\lean{p185_l29_corrected} (\texttt{Chapter08/Prisms.lean}).
+\field{Status:} Proved, for every $n$.
 
 \erratum{Kinsey-009}{Lemma 8.17, p.~182 (PDF 188)}
 \field{Printed:} The formula for $k$-cells uses
@@ -238,6 +359,18 @@ counterexample.
 \field{Affects:} The last step of the proof. The theorem is correct.
 \field{Lean:} \lean{p188_l33_counterexample} (\texttt{Chapter08/Prisms.lean});
 \lean{theorem_8_18} (\texttt{Chapter08/Cylinder.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-042}{Definition 9.1(3), p.~184 (PDF 190)}
+\field{Printed:} The functions $f_t$ are continuous in $x$ and continuous in
+$t$.
+\field{Problem:} Continuity in each variable separately does not make
+$F(x,t)=f_t(x)$ continuous on $X\times I$.
+\field{Fix:} Require $F$ to be continuous on $X\times I$, as the next
+paragraph assumes.
+\field{Affects:} This definition only; later arguments use a continuous $F$.
+\field{Lean:} \lean{p190_l19_counterexample} and \lean{p190_l22}
+(\texttt{Chapter09/Homotopies.lean}).
 \field{Status:} Proved.
 
 \erratum{Kinsey-015}{Proof of Theorem 9.10, p.~193 (PDF 199)}
@@ -267,6 +400,38 @@ itself to them.
 (\texttt{Chapter09/Loops.lean}), \lean{theorem_9_17_counterexample}
 (\texttt{Chapter09/Comparison.lean}).
 \field{Status:} Theorem 9.15 is proved. Theorem 9.17 is not yet proved.
+
+\erratum{Kinsey-043}{Homology of spheres and balls, pp.~199--200 (PDF 205--206)}
+\field{Printed:} $H_n(S^n)\cong\mathbb Z$ and $H_n(B^{n+1})\cong 0$.
+\field{Problem:} For $n=0$ the groups have ranks two and one.
+\field{Fix:} Assume $n\ge1$.
+\field{Affects:} The argument at this point; for $n=0$ use connectedness.
+\field{Lean:} \lean{p206_l02_zero} and \lean{p206_l02_corrected}
+(\texttt{Chapter10/Balls.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-044}{Ray construction, p.~200 (PDF 206)}
+\field{Printed:} The ray from $f(x)$ through $x$ meets the sphere in a unique
+point.
+\field{Problem:} If $f(x)$ is on the sphere, the ray can meet the sphere
+twice.
+\field{Fix:} Take the last such point, which is at or beyond $x$.
+\field{Affects:} The construction only; the theorem is correct.
+\field{Lean:} \lean{p206_l21_counterexample} and \lean{figure_10_1}
+(\texttt{Chapter10/Fields.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-045}{Loops around the circle, p.~205 (PDF 211)}
+\field{Printed:} A loop that goes all the way around the circle is a nonzero
+multiple of the generator.
+\field{Problem:} A loop can go around once and then back. It is then zero in
+homology.
+\field{Fix:} Use the fact that the two ends of the half loop are opposite
+points, which makes the total turning an odd multiple of a half circle.
+\field{Affects:} The proof only; the theorem is correct.
+\field{Lean:} \lean{p211_l13_counterexample} and \lean{p211_l18}
+(\texttt{Chapter10/Descent.lean}).
+\field{Status:} Proved.
 
 \erratum{Kinsey-014}{Proof of Corollary 10.11, p.~206 (PDF 212)}
 \field{Printed:} Since $f_i$ is a distance function, $f_i(y)=f_i(-y)$ for any
@@ -314,6 +479,17 @@ Figure 11.2, which is $(1-x^2,2xy)$, and the arrows agree with that.
 (\texttt{Chapter11/Trajectories.lean}).
 \field{Status:} Proved.
 
+\erratum{Kinsey-046}{Contour lines and flow lines, p.~223 (PDF 229)}
+\field{Printed:} The contour lines are the flow lines.
+\field{Problem:} A contour can have several pieces, or branches that cross
+where the gradient is zero.
+\field{Fix:} Each flow line stays in one contour. If the height has continuous
+second derivatives, every contour is a union of flow lines.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p229_l17_converse_counterexample}, \lean{p229_l17_flow},
+and \lean{p229_l17_corrected} (\texttt{Chapter11/Potentials.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-012}{Definition 11.5, p.~227 (PDF 233)}
 \field{Printed:} A region in $\mathbb R^{n+1}$ equivalent to the
 $n$-dimensional ball, with boundary $\mathbb S^n$.
@@ -323,6 +499,40 @@ $n$-dimensional ball, with boundary $\mathbb S^n$.
 \field{Lean:} \lean{definition_11_5_corrected}
 (\texttt{Chapter11/Degree.lean}), \lean{theorem_11_6}.
 \field{Status:} Corrected definition in place; Theorem 11.6 is proved for it.
+
+\erratum{Kinsey-047}{Height function of an island, pp.~231--232 (PDF 237--238)}
+\field{Printed:} A continuous height $h$ gives the vector field $(\partial
+h/\partial y,-\partial h/\partial x)$, tangent to the coast.
+\field{Problem:} A continuous function need not have derivatives, and the
+vector can be zero on the coast.
+\field{Fix:} Assume that $h$ has continuous first derivatives that are not
+both zero at any point of the coast.
+\field{Affects:} The construction at this point.
+\field{Lean:} \lean{p237_l24_counterexample} and \lean{p237_l24_corrected}
+(\texttt{Chapter11/Potentials.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-048}{Example of a smooth map to the circle, p.~234 (PDF 240)}
+\field{Printed:} A small interval around $1\in\mathbb R$ is used for
+$f(t)=(\cos\pi t,\sin\pi t)$.
+\field{Problem:} $f(1)=(-1,0)$, which is not the point considered.
+\field{Fix:} Use a small interval around $0$.
+\field{Affects:} This example only.
+\field{Lean:} \lean{p240_l08_counterexample} and \lean{p240_l08_corrected}
+(\texttt{Chapter11/Smooth.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-049}{Order of integration, p.~242 (PDF 248)}
+\field{Printed:} Changing the order of a double integral gives the opposite
+orientation.
+\field{Problem:} For a continuous function the two iterated integrals are
+equal.
+\field{Fix:} The sign changes when $dx$ and $dy$ are exchanged in the form,
+not when the order of integration changes.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p248_l20_counterexample} and \lean{p248_l20_corrected}
+(\texttt{Chapter11/Integrals.lean}).
+\field{Status:} Proved.
 
 \erratum{Kinsey-007}{Theorem 11.23(1), p.~242 (PDF 248)}
 \field{Printed:} $d(d\omega)=0$ for every form $\omega$.

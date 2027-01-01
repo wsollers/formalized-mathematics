@@ -1342,6 +1342,22 @@ open sets.
 (\texttt{Appendix/Separability.lean}).
 \field{Status:} Proved.
 
+\erratum{Wilansky-109}{Appendix, Table 32, p.~360 (PDF 380)}
+\field{Printed:} A countably compact Tychonoff space that is ``weak $\Sigma$''
+is sequentially compact. The key gives $\Sigma$ as separable.
+\field{Problem:} The book does not say what ``weak'' means here. Plain
+separability is not enough: $\beta\mathbf N$ is compact and separable, but it
+is not sequentially compact.
+\field{Fix:} State the condition. It is enough that countably many continuous
+real functions separate points, or that the space is first countable
+(Theorem 7.1.3). We could not find out which condition was meant.
+\field{Affects:} This entry only.
+\field{Lean:} \lean{p380_l21_counterexample} and \lean{p380_l21_corrected}
+(\texttt{Appendix/Separability.lean}); \lean{theorem_7_1_3}
+(\texttt{Chapter07/Countable.lean}).
+\field{Status:} Both sufficient conditions are proved. The record stays open,
+because the intended condition is not known.
+
 \erratum{Wilansky-110}{Appendix, Table 42, locally peripherally compact spaces,
 p.~365 (PDF 385)}
 \field{Printed:} A totally disconnected, locally peripherally compact space is

@@ -164,6 +164,7 @@ theorem p010_l04_counterexample (a b c d : E) (hd : d ≠ 0) (hab : a ≠ b) :
 
 abbrev UnitRatioCounterexample := @p010_l04_counterexample
 
+-- Scale factor not 1: added because of Errata Kinsey-030.
 theorem p010_l04_corrected (r d : ℝ) (hd : 0 < d) : r * d = d ↔ r = 1 := by
   calc
     r * d = d ↔ r * d = 1 * d := by rw [one_mul]

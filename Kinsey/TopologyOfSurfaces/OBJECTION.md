@@ -328,3 +328,256 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Whether the sentence assumes a fine subdivision or small mesh; whether the passage is described as informal; whether any later proof uses it in this form.
 - What would change our mind: Context saying the simplices are small enough, or that this is only motivation. In the second case we would drop it from the errata.
 - Verdict: our misreading. The sentence is motivation. Definition 8.8 (p. 176, PDF 182) then replaces it with an exact condition on stars, and no proof uses the informal sentence. Our ledger now records what it does say: closeness at the vertices is enough when f varies little on each simplex.
+
+## Kinsey-030: Similar figures can have equal lengths
+- Status: closed
+- Round: 1
+- Where: Text on similarity, printed p. 4, PDF p. 10
+- Also affects: none
+- Book says: Similar figures will not have equal lengths.
+- Why we doubt it: A similarity may have scale factor 1. Congruent figures are similar and have equal lengths.
+- Please search for: Nothing needed.
+- What would change our mind: A convention that similar figures must have different sizes.
+- Verdict: error. "Will not" should be "need not". Lengths differ exactly when the scale factor is not 1.
+
+## Kinsey-031: The zero vector has no direction
+- Status: closed
+- Round: 1
+- Where: Radial map of the open ball, printed p. 25, PDF p. 31
+- Also affects: none
+- Book says: The direction of x is x divided by its length, for x in the open unit ball.
+- Why we doubt it: At x = 0 the formula divides by zero, and the ball contains 0.
+- Please search for: Nothing needed.
+- What would change our mind: A sentence excluding x = 0 from the formula.
+- Verdict: edge case. Use the formula for x not 0. The map itself is defined separately at 0, so the result is unaffected.
+
+## Kinsey-032: The closed bounded example is the subset, not the whole space
+- Status: closed
+- Round: 1
+- Where: Example after the Heine-Borel discussion, printed p. 45, PDF p. 51
+- Also affects: none
+- Book says: The space of finite sequences is given as the closed and bounded space that is not compact.
+- Why we doubt it: The whole space is not bounded. The set that is closed, bounded and not compact is the subset A of coordinate vectors.
+- Please search for: Nothing needed.
+- What would change our mind: A reading in which the sentence refers to A.
+- Verdict: error. The sentence should name the subset A.
+
+## Kinsey-033: Two open sets in the finite-complement topology
+- Status: closed
+- Round: 1
+- Where: Finite-complement topology, printed p. 46, PDF p. 52
+- Also affects: none
+- Book says: Any two open sets have infinitely many elements in common.
+- Why we doubt it: The empty set is open and has no elements in common with anything.
+- Please search for: Nothing needed.
+- What would change our mind: A convention that open sets in this passage are non-empty.
+- Verdict: edge case. Say "any two non-empty open sets". The argument on the page uses only non-empty ones.
+
+## Kinsey-034: Vertex and edge counts for Figure 5.2(a)
+- Status: closed
+- Round: 1
+- Where: Text describing Figure 5.2(a), printed p. 92, PDF p. 98
+- Also affects: none
+- Book says: Figure 5.2(a) has v = 7 and e = 6.
+- Why we doubt it: The drawing has eight spokes, so v = 9 and e = 8.
+- Please search for: Nothing needed.
+- What would change our mind: A different drawing in another printing.
+- Verdict: error. The counts do not match the drawing. The conclusion v - e = 1 holds for both. The counts given for Figure 5.2(d) are right.
+
+## Kinsey-035: A cycle need not be one loop
+- Status: closed
+- Round: 1
+- Where: Text on 1-cycles, printed p. 130, PDF p. 136 (discussion starts on printed p. 128, PDF p. 134)
+- Also affects: none
+- Book says: If the boundary of a 1-chain C is zero, then C must form a loop.
+- Why we doubt it: Two separate loops added together also have zero boundary, and they do not form one loop.
+- Please search for: Nothing needed.
+- What would change our mind: A statement that C is a single path of edges.
+- Verdict: error. C is a sum of loops, possibly in different places. We proved that the 1-cycles are exactly the sums of closed walks.
+
+## Kinsey-036: Order three needs a 2-chain, not one 2-cell
+- Status: closed
+- Round: 1
+- Where: Text on torsion, printed p. 140, PDF p. 146
+- Also affects: none
+- Book says: If 3a is zero in homology, there must be a 2-cell whose boundary is 3a.
+- Why we doubt it: By definition 3a must be the boundary of a 2-chain. That chain may be a combination of several cells, none of which has boundary 3a.
+- Please search for: Nothing needed.
+- What would change our mind: A convention that the complex has only one 2-cell.
+- Verdict: error. "2-cell" should be "2-chain".
+
+## Kinsey-037: A continuous function from a connected space must be onto for this argument
+- Status: closed
+- Round: 1
+- Where: Text before the definition of cellular functions, printed p. 146, PDF p. 152
+- Also affects: none
+- Book says: A continuous function cannot send a connected space to a disconnected one.
+- Why we doubt it: A constant function into a disconnected space is continuous. Only the image must be connected.
+- Please search for: Nothing needed.
+- What would change our mind: The word "onto" in the sentence or just before it.
+- Verdict: error. The function must be onto.
+
+## Kinsey-038: Caption of Figure 7.7 calls a discontinuous function cellular
+- Status: closed
+- Round: 1
+- Where: Caption of Figure 7.7, printed p. 147, PDF p. 153
+- Also affects: none
+- Book says: The caption calls the function shown a cellular function.
+- Why we doubt it: The function is not continuous, and Definition 7.1 requires continuity. Page 148 (PDF 154) says such functions are not permitted.
+- Please search for: Nothing needed.
+- What would change our mind: A wider meaning of "cellular" in the caption.
+- Verdict: error. The caption should say that the function is not cellular. The text on p. 148 is right.
+
+## Kinsey-039: The empty space covers everything
+- Status: closed
+- Round: 1
+- Where: Text after Definition 7.15, printed pp. 162-163, PDF pp. 168-169
+- Also affects: none
+- Book says: The base of a covering space has the quotient topology from the covering map.
+- Why we doubt it: The definition does not exclude an empty covering space. That map is not onto, so it is not a quotient map.
+- Please search for: Nothing needed.
+- What would change our mind: A convention that every point has at least one sheet over it.
+- Verdict: edge case. Require the covering space to be non-empty. The map is then onto, because the base is connected.
+
+## Kinsey-040: The only 0-cycle
+- Status: closed
+- Round: 1
+- Where: Homology of the projective plane, printed p. 166, PDF p. 172
+- Also affects: none
+- Book says: The only 0-cycle in L is R.
+- Why we doubt it: Every integer multiple of R is also a 0-cycle.
+- Please search for: Nothing needed.
+- What would change our mind: A convention that only generators are listed.
+- Verdict: error. R is the only vertex, and it generates the 0-cycles.
+
+## Kinsey-041: Probability that a vertex lands on a vertex
+- Status: closed
+- Round: 1
+- Where: Text before simplicial approximation, printed p. 174, PDF p. 180
+- Also affects: none
+- Book says: The probability is zero that a vertex v lands exactly on a vertex.
+- Why we doubt it: No probability is defined. If the image of v always lands on one endpoint, the probability is one.
+- Please search for: Nothing needed.
+- What would change our mind: A description of how the function is chosen.
+- Verdict: unstated assumption. The claim holds when no single point is hit with positive probability, because a complex has at most countably many vertices here. Nothing later depends on it.
+
+## Kinsey-042: Continuity in each variable separately
+- Status: closed
+- Round: 1
+- Where: Definition 9.1(3), printed p. 184, PDF p. 190
+- Also affects: none
+- Book says: The functions f_t are to be continuous in x and continuous in t.
+- Why we doubt it: Separate continuity in each variable does not give a continuous F on X x I, which the next paragraph uses.
+- Please search for: Nothing needed.
+- What would change our mind: A statement that the two conditions mean joint continuity.
+- Verdict: error. Ask that F(x,t) = f_t(x) be continuous on X x I.
+
+## Kinsey-043: Homology of spheres and balls in degree zero
+- Status: closed
+- Round: 1
+- Where: Text before the retraction argument, printed pp. 199-200, PDF pp. 205-206
+- Also affects: none
+- Book says: H_n(S^n) is infinite cyclic and H_n(B^(n+1)) is zero.
+- Why we doubt it: For n = 0 the sphere is two points and the ball is an interval. The groups then have ranks two and one.
+- Please search for: Nothing needed.
+- What would change our mind: A restriction to n at least 1, or the use of reduced homology.
+- Verdict: edge case. Take n at least 1. The case n = 0 follows from connectedness.
+
+## Kinsey-044: The ray may meet the sphere twice
+- Status: closed
+- Round: 1
+- Where: Construction in the proof of the Brouwer theorem, printed p. 200, PDF p. 206
+- Also affects: none
+- Book says: The ray from f(x) through x meets the sphere in a unique point.
+- Why we doubt it: If f(x) is on the sphere, the ray starts at a point of the sphere and usually meets it again.
+- Please search for: Nothing needed.
+- What would change our mind: A statement that the starting point is not counted.
+- Verdict: edge case. Take the last point of the ray on the sphere, which is at or beyond x. It is unique and the proof then works.
+
+## Kinsey-045: Going round the circle and back
+- Status: closed
+- Round: 1
+- Where: Proof of the antipodal theorem, printed p. 205, PDF p. 211
+- Also affects: none
+- Book says: A loop that goes all the way around the circle is a nonzero multiple of the generator.
+- Why we doubt it: A loop can go once around and then back. It covers the circle but is zero in homology.
+- Please search for: Nothing needed.
+- What would change our mind: Words saying that the loop never turns back.
+- Verdict: error in the proof only. What works is that the endpoints of the half loop are opposite, so its total turning is an odd multiple of a half circle. The theorem is correct.
+
+## Kinsey-046: A contour line can be more than one flow line
+- Status: closed
+- Round: 1
+- Where: Text on potential functions, printed p. 223, PDF p. 229
+- Also affects: none
+- Book says: The contour lines of the height function are the flow lines.
+- Why we doubt it: A contour can have several separate pieces, or branches that cross where the gradient is zero. Neither is one flow line.
+- Please search for: Nothing needed.
+- What would change our mind: A restriction to connected contours with nonzero gradient.
+- Verdict: error. Each flow line stays in one contour, and for a height with continuous second derivatives every contour is a union of flow lines.
+
+## Kinsey-047: The height function must be differentiable
+- Status: closed
+- Round: 1
+- Where: Islands, printed pp. 231-232, PDF pp. 237-238
+- Also affects: none
+- Book says: A continuous height function h gives the vector field (dh/dy, -dh/dx), which is tangent to the coast.
+- Why we doubt it: A continuous function need not have derivatives, and if they are both zero at a point of the coast the vector is zero there.
+- Please search for: Nothing needed.
+- What would change our mind: A standing assumption that h is smooth.
+- Verdict: unstated assumption. Ask for continuous first derivatives that are not both zero on the coast.
+
+## Kinsey-048: Base point of the circle parameter
+- Status: closed
+- Round: 1
+- Where: Example after the definition of a smooth map, printed p. 234, PDF p. 240
+- Also affects: none
+- Book says: A small interval around 1 is used for the map t -> (cos(pi t), sin(pi t)) at the point (1,0).
+- Why we doubt it: At t = 1 the map gives (-1,0). The point (1,0) comes from t = 0.
+- Please search for: Nothing needed.
+- What would change our mind: A different formula for the map.
+- Verdict: error. Use an interval around 0.
+
+## Kinsey-049: Changing the order of integration
+- Status: closed
+- Round: 1
+- Where: Text after Theorem 11.22, printed p. 242, PDF p. 248
+- Also affects: none
+- Book says: Changing the order of a double integral gives the opposite orientation.
+- Why we doubt it: For a continuous function the two iterated integrals are equal. No sign appears.
+- Please search for: Nothing needed.
+- What would change our mind: A statement that "order" means the order of dx and dy in the form.
+- Verdict: error. The sign changes when dx and dy are exchanged in the form, not when the order of integration changes.
+
+## Kinsey-050: The boundary does not record how cells are glued
+- Status: closed
+- Round: 1
+- Where: Text on the boundary of a 2-cell, printed p. 128, PDF p. 134
+- Also affects: none
+- Book says: The boundary tells how the cells are glued together.
+- Why we doubt it: Different gluing words can have the same boundary sum.
+- Please search for: Nothing needed.
+- What would change our mind: A reading of the sentence as motivation.
+- Verdict: our misreading. The sentence is motivation and no later argument recovers the gluing from the boundary. Our ledger now records what the boundary does tell: how many more times each edge is followed forwards than backwards.
+
+## Kinsey-051: Not very many homomorphisms
+- Status: closed
+- Round: 1
+- Where: Text on homomorphisms, printed p. 161, PDF p. 167
+- Also affects: none
+- Book says: There are not very many different homomorphisms of finitely generated abelian groups.
+- Why we doubt it: There are infinitely many homomorphisms from the integers to the integers.
+- Please search for: Nothing needed.
+- What would change our mind: A reading of the sentence as informal.
+- Verdict: our misreading. The sentence is informal and does not claim a finite number. Our ledger now records a precise version: the group of homomorphisms is itself finitely generated.
+
+## Kinsey-052: Solving for the contour lines
+- Status: closed
+- Round: 1
+- Where: Contours of Figure 11.5, printed p. 224, PDF p. 230
+- Also affects: none
+- Book says: The other contour lines are found by dividing by 1 - x^2.
+- Why we doubt it: Division loses the lines x = 1 and x = -1 of the zero contour.
+- Please search for: Nothing needed.
+- What would change our mind: The zero contour being treated separately.
+- Verdict: our misreading. The sentence before treats the zero contour, so this one is about k not 0, where nothing is lost. Our ledger now records that case.

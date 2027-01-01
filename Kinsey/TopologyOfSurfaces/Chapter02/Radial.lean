@@ -60,6 +60,7 @@ abbrev TangentHalfChart := p031_l11
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
+-- x ≠ 0: added because of Errata Kinsey-031.
 theorem p031_l14 (x : E) (hx : x ≠ 0) :
     ‖x‖ • (‖x‖⁻¹ • x) = x ∧ ‖‖x‖⁻¹ • x‖ = 1 := by
   simp [smul_smul, norm_smul,Real.norm_eq_abs,abs_of_nonneg (norm_nonneg x),hx]

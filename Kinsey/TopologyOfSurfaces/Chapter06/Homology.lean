@@ -54,6 +54,7 @@ theorem exercise_6_9 : Equivalence (Homologous b) ∧
     fun x y z w => (theorem_6_13 b x y z w).2.2.2⟩
 abbrev HomologyIsAdditiveEquivalence := @exercise_6_9
 
+-- A chain, not one cell: changed because of Errata Kinsey-036.
 theorem p136_l09 (x : C) : Homologous b x 0 ↔ ∃ y, b y = x := by
   unfold Homologous definition_6_12
   rw [sub_zero] <;> rfl

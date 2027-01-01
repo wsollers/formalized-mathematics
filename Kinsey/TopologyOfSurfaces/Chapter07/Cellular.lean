@@ -12,6 +12,7 @@ theorem p150_l18 (f : X → Y) (hf : Continuous f) (s : Set X) :
   ⟨fun h => h.image f hf.continuousOn,fun h => h.image hf⟩
 abbrev ContinuousImageProperties := @p150_l18
 
+-- Surjective f: added because of Errata Kinsey-037.
 theorem p152_l03 (f : X → Y) (hf : Continuous f) (hs : Function.Surjective f)
     [PreconnectedSpace X] : PreconnectedSpace Y :=
   ⟨by simpa [hs.range_eq] using (p150_l18 f hf univ).1 isPreconnected_univ⟩
@@ -53,6 +54,7 @@ theorem p152_l21 (K : Cells I X) (L : Cells J Y) (h : ∀ i, CellCondition K i)
   exact (core_nonempty K (h i)).image_const _
 abbrev ConstantToVertex := @p152_l21
 
+-- Not cellular: added because of Errata Kinsey-038.
 theorem figure_7_7_obstruction (K : Cells I X) (L : Cells J Y) (f : X → Y)
     (s : Set X) (hs : IsConnected s) (ht : ¬ IsConnected (f '' s)) :
     ¬ Continuous f ∧ ¬ definition_7_1_a K L f := by

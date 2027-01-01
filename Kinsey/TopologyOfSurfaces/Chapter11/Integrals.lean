@@ -38,6 +38,17 @@ theorem p248_l20_counterexample :
   norm_num
 abbrev IterationOrderIsNotOrientation := p248_l20_counterexample
 
+-- The sign comes from the form, not from the order of integration:
+-- added because of Errata Kinsey-049.
+theorem p248_l20_corrected {f : ℝ → ℝ → ℝ} (hf : Continuous (Function.uncurry f))
+    (a b c d : ℝ) (i j : Fin 3) (u v : R3) :
+    (∫ x in a..b, ∫ y in c..d, f x y) = (∫ y in c..d, ∫ x in a..b, f x y) ∧
+      minor i j u v = -minor j i u v :=
+  ⟨intervalIntegral_intervalIntegral_swap
+    ((hf.continuousOn.integrableOn_compact (isCompact_uIcc.prod isCompact_uIcc)).mono_set
+      (prod_mono uIoc_subset_uIcc uIoc_subset_uIcc)),theorem_11_22 i j u v⟩
+abbrev IterationOrderKeepsValue := @p248_l20_corrected
+
 theorem theorem_11_25 {F f : ℝ → ℝ} {a b : ℝ} (hf : ContinuousOn f (uIcc a b))
     (hF : ∀ x ∈ uIcc a b, HasDerivAt F (f x) x) :
     ∫ x in a..b, f x = F b - F a :=
