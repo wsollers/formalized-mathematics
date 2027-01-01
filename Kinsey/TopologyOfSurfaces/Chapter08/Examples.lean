@@ -1,4 +1,5 @@
 import Kinsey.TopologyOfSurfaces.Chapter08.SubdivisionMap
+import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Topology.UnitInterval
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.FunProp
@@ -59,7 +60,24 @@ theorem exercise_8_5_4 {X : Type} (K : Supports Label X) : (⋃ i, Star K i) = u
   starsCover _
 abbrev SevenStarsCover := @exercise_8_5_4
 
-theorem p181_l24_counterexample :
+/-- If `f` varies by at most `δ` on a simplex and differs from the affine
+map `g` by at most `ε` at its vertices, it stays within `δ + ε` of `g`. -/
+theorem p181_l24 {V X A : Type} [Fintype V] [NormedAddCommGroup A] [NormedSpace ℝ A]
+    (f g : X → A) (v : V → X) (t : X → V → ℝ) {δ ε : ℝ}
+    (nonneg : ∀ x i, 0 ≤ t x i) (total : ∀ x, ∑ i, t x i = 1)
+    (affine : ∀ x, g x = ∑ i, t x i • g (v i))
+    (small : ∀ x i, ‖f x - f (v i)‖ ≤ δ) (close : ∀ i, ‖f (v i) - g (v i)‖ ≤ ε) (x : X) :
+    ‖f x - g x‖ ≤ δ + ε := by
+  have h := (convex_closedBall (f x) (δ+ε)).sum_mem (t := Finset.univ)
+    (fun i _ => nonneg x i) (total x) (z := fun i => g (v i)) fun i _ => by
+      rw [mem_closedBall_iff_norm']
+      exact (norm_sub_le_norm_sub_add_norm_sub _ (f (v i)) _).trans
+        (add_le_add (small x i) (close i))
+  rw [← affine,mem_closedBall_iff_norm'] at h
+  exact h
+abbrev CloseAtVerticesOfSmallSimplex := @p181_l24
+
+theorem p181_l24_local :
     ∃ f g : ℝ → ℝ, Continuous f ∧ Continuous g ∧ f 0 = g 0 ∧ f 1 = g 1 ∧
       MapsTo f (Icc 0 1) (Icc 0 1) ∧ g '' (Icc 0 1) = {0} ∧ f (1/2) = 1 := by
   refine ⟨fun t => 4*t*(1-t),fun _ => 0,by fun_prop,continuous_const,by norm_num,
@@ -68,7 +86,7 @@ theorem p181_l24_counterexample :
     exact ⟨mul_nonneg (by positivity) (sub_nonneg.mpr b),by nlinarith [sq_nonneg (2*t-1)]⟩
   · ext y
     simp [eq_comm]
-abbrev AgreementOnEndsInsufficient := p181_l24_counterexample
+abbrev AgreementOnEndsInsufficient := p181_l24_local
 
 theorem figure_8_4 :
     ∃ f : ℝ → ℝ, Continuous f ∧ MapsTo f (Icc 0 1) (Icc 0 1) ∧

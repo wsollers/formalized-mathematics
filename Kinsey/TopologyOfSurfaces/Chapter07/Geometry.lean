@@ -92,6 +92,7 @@ theorem p163_l04_counterexample :
   · rintro a b (rfl|rfl) (rfl|rfl) <;> norm_num [winding]
 abbrev CellImagesNeedDegreesNotJustSigns := p163_l04_counterexample
 
+-- `hf` and `hg` (cells follow the subdivision) added because of Errata Kinsey-020
 theorem p163_l04_corrected {A B C D P Q R S : Type}
     [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] [AddCommGroup D]
     [AddCommGroup P] [AddCommGroup Q] [AddCommGroup R] [AddCommGroup S]

@@ -66,6 +66,7 @@ def b : Triple →ₗ[ℤ] Five :=
   integral (fun x => (x.1+x.2.2,x.2.1-x.2.2,-x.1-x.2.2,-x.2.1-x.2.2,x.1-x.2.1))
     (by intros; ext <;> simp <;> omega)
 
+-- the complex of Figure 6.9 used because of Errata Kinsey-023
 theorem exercise_6_6_0_repair (p q : ℤ) :
     IsCycle (0 : Pair →ₗ[ℤ] Null) (p,q) ∧ ((p,q) ∈ LinearMap.range d ↔ p + q = 0) := by
   refine ⟨rfl,?_,?_⟩
@@ -76,6 +77,7 @@ theorem exercise_6_6_0_repair (p q : ℤ) :
     exact ⟨(0,0,q,0,0),by simp [d]; omega⟩
 abbrev BottleZeroGroups := exercise_6_6_0_repair
 
+-- the complex of Figure 6.9 used because of Errata Kinsey-023
 theorem exercise_6_6_1_repair (a h c j e : ℤ) :
     (IsCycle d (a,h,c,j,e) ↔ c - j + e = 0) ∧
     ((a,h,c,j,e) ∈ LinearMap.range b ↔
@@ -90,6 +92,7 @@ theorem exercise_6_6_1_repair (a h c j e : ℤ) :
       exact ⟨(a-r,a-r-e,r),by simp [b]; omega⟩
 abbrev BottleOneGroups := exercise_6_6_1_repair
 
+-- the complex of Figure 6.9 used because of Errata Kinsey-023
 theorem exercise_6_6_2_repair :
     LinearMap.ker b = ⊥ ∧ LinearMap.range (0 : Null →ₗ[ℤ] Triple) = ⊥ := by
   refine ⟨eq_bot_iff.mpr ?_,computation_6_15_4a _⟩

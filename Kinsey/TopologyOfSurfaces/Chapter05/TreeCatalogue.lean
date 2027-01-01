@@ -368,6 +368,7 @@ open TreeCatalogue
 
 -- Exercise 5.2, p. 92: isomorphism remembers the vertices of the drawing,
 -- but neither their numbering nor the direction in which edges are drawn.
+-- Isomorphism of graphs replaces homeomorphism because of Errata Kinsey-017.
 theorem exercise_5_2 :
     catalogue.map List.length = [1,1,1,2,3,6,11,23] ∧
     (∀ n i, (entry n i).vertices = n.val+1 ∧ Tree (entry n i)) ∧

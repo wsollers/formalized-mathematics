@@ -105,6 +105,18 @@ theorem p116_l33 (F E : Type) [Fintype E] [Fintype F] [DecidableEq F]
   simpa [mul_comm] using h.symm
 abbrev TotalCountrySideOccurrences := p116_l33
 
+-- `junctions` (three edge ends at every vertex) added because of Errata Kinsey-005
+theorem lemma_5_21_corrected {V E F : Type} [DecidableEq V] [DecidableEq F]
+    [Fintype V] [Fintype E] [Fintype F] (M : RegionData V E F)
+    (junctions : ∀ v, 3 ≤ (univ.filter fun i : E × Bool => M.vertex i.1 i.2 = v).card) :
+    2*(Fintype.card E : ℝ)/Fintype.card F ≤ 6 * (1 - (M.chi : ℝ)/Fintype.card F) := by
+  letI : Nonempty F := M.dual.1
+  refine lemma_5_21_reduced _ _ _ Fintype.card_pos ?_
+  have h := sum_le_sum fun v (_ : v ∈ univ) => junctions v
+  rw [p116_l33 V E M.vertex,sum_const,card_univ,smul_eq_mul] at h
+  omega
+abbrev JunctionBoundForMaps := @lemma_5_21_corrected
+
 inductive Neighbor
   | kentucky | virginia | carolina | georgia | alabama | mississippi | arkansas | missouri
   deriving DecidableEq

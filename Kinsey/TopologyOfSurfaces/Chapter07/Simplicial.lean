@@ -82,6 +82,7 @@ theorem p157_l14_cells [T2Space Y] (a : Realized K) (b : Realized L)
     simpa only [stratum,he] using hf.2 x
 abbrev SimplexImagesFromCellularity := @p157_l14_cells
 
+-- vertex values fix image supports, not the map: Errata Kinsey-019
 theorem p157_l15 (p : X → Y) (f : V → W) (h : p157_l14 K L p f) :
     (∀ x, L.face (p x) = f '' K.face x) ∧ (∀ v, p (K.vertex v) = L.vertex (f v)) := by
   have he (x) : L.face (p x) = f '' K.face x := by

@@ -55,15 +55,15 @@ not give the usual topology.
 \field{Printed:} A space is connected if it cannot be written as a union of two
 non-empty disjoint open sets.
 \field{Problem:} The empty set is connected under this definition, and is an
-exception to three later results.
+exception to four later results.
 \field{Fix:} Keep the definition and add ``non-empty'' to those results.
 \field{Affects:} Exercise 3.11, p.~43 (PDF 49); Theorem 4.14, p.~79 (PDF 85);
-Theorem 6.20, p.~136 (PDF 142).
+Theorem 4.17, p.~87 (PDF 93); Theorem 6.20, p.~136 (PDF 142).
 \field{Lean:} \lean{exercise_3_11_counterexample},
 \lean{exercise_3_11_corrected} (\texttt{Chapter03/Connectedness.lean});
 \lean{theorem_4_14_counterexample} (\texttt{Chapter04/NormalForms.lean}).
-\field{Status:} Proved for Exercise 3.11. Not yet proved for Theorems 4.14 and
-6.20; the exception to 6.20 is not yet recorded in Lean.
+\field{Status:} Proved for Exercise 3.11. Not yet proved for Theorems 4.14, 4.17
+and 6.20; the exceptions to 4.17 and 6.20 are not yet recorded in Lean.
 
 \erratum{Kinsey-025}{Cover of $(0,1)$, p.~44 (PDF 50)}
 \field{Printed:} $\{(\tfrac1n,1):n\in\mathbb Z\}$ has no finite subcover.
@@ -75,6 +75,71 @@ interval $(-1,1)$ covers $(0,1)$.
 (\texttt{Chapter03/Compactness.lean}).
 \field{Status:} Proved.
 
+\erratum{Kinsey-016}{Note on skeletons, p.~58 (PDF 64)}
+\field{Printed:} $K_k$ is the set of $k$-cells of $K$; it is a $k$-complex, and
+$K$ is the union of $K_1,\dots,K_n$.
+\field{Problem:} A set of edges without their endpoints is not a complex, and
+the union leaves out the vertices.
+\field{Fix:} Let $K_k$ be the set of cells of dimension at most $k$, and start
+the union at $K_0$. If $K$ has no $k$-cell, $K_k$ has smaller dimension than
+$k$.
+\field{Affects:} The note only.
+\field{Lean:} \lean{p064_l20_counterexample}
+(\texttt{Chapter04/Segment.lean}), \lean{p064_l20_corrected}
+(\texttt{Chapter04/Cells.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-003}{Theorem 4.13, p.~78 (PDF 84)}
+\field{Printed:} A surface is connected if and only if a triangulation can be
+arranged in order $T_1,\dots,T_n$ with each triangle meeting an earlier one
+along an edge.
+\field{Problem:} A finite list of triangles covers only a compact surface. The
+plane is connected and has no such list.
+\field{Fix:} Assume that the surface is compact, and ask for an earlier
+triangle only after $T_1$.
+\field{Affects:} The theorem only. Its use in Theorem 4.14, p.~79 (PDF 85), is
+for a compact surface.
+\field{Lean:} \lean{theorem_4_13_counterexample},
+\lean{theorem_4_13_corrected} (\texttt{Chapter04/Ordering.lean}).
+\field{Status:} Proved, for a given finite triangulation.
+
+\erratum{Kinsey-017}{Table 5.1, p.~92 (PDF 98)}
+\field{Printed:} The table gives the numbers of topologically different trees
+with 1 to 8 vertices: 1, 1, 1, 2, 3, 6, 11, 23.
+\field{Problem:} These are the numbers of trees up to isomorphism of graphs. A
+vertex in the middle of an edge is invisible to topology, so two of the six
+trees with six vertices are homeomorphic.
+\field{Fix:} Replace ``topologically different'' by ``non-isomorphic''.
+\field{Affects:} The wording only. The numbers are correct.
+\field{Lean:} \lean{table_5_1_counterexample}, \lean{table_5_1_bound}
+(\texttt{Chapter05/TreeMarks.lean}); \lean{exercise_5_2}
+(\texttt{Chapter05/TreeCatalogue.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-005}{Lemma 5.21, p.~111 (PDF 117)}
+\field{Printed:} $2e/f\le 6(1-\chi(S)/f)$ for any complex on the surface $S$.
+\field{Problem:} The proof uses $3v\le 2e$, which needs at least three edge ends
+at every vertex. The sphere with $f=1$, $e=1$, $v=2$ in Table 5.2, p.~106
+(PDF 112), breaks the bound.
+\field{Fix:} Assume that at least three edge ends meet at each vertex, as in the
+maps described on p.~109 (PDF 115).
+\field{Affects:} The lemma. Any use in the coloring theorems, pp.~112--114
+(PDF 118--120), has to check this condition.
+\field{Lean:} \lean{lemma_5_21_counterexample}, \lean{lemma_5_21_corrected}
+(\texttt{Chapter05/Heawood.lean}).
+\field{Status:} Proved.
+
+\erratum{Kinsey-018}{Text before Definition 6.1, p.~117 (PDF 123)}
+\field{Printed:} An edge is by definition homeomorphic to $[0,1]$.
+\field{Problem:} The edges of the torus beside this text are loops, and a loop is
+not homeomorphic to an interval.
+\field{Fix:} An edge is an image of $[0,1]$ in which at most the two ends are
+identified. Its orientation comes from the interval.
+\field{Affects:} The wording only.
+\field{Lean:} \lean{p123_l25_counterexample}, \lean{p123_l25_corrected}
+(\texttt{Chapter06/EdgeEnds.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-011}{Definition 6.6, p.~121 (PDF 127)}
 \field{Printed:} The boundary of a $k$-cell is the $k$-chain consisting of its
 $(k-1)$-cells.
@@ -84,6 +149,48 @@ $(k-1)$-cells.
 \field{Lean:} \lean{definition_6_6_corrected}
 (\texttt{Chapter06/Boundary.lean}).
 \field{Status:} Corrected definition in place.
+
+\erratum{Kinsey-023}{Exercise 6.6, p.~125 (PDF 131)}
+\field{Printed:} Find the cycles and boundaries for the complex of Exercise 6.1.
+\field{Problem:} Exercise 6.1, p.~120 (PDF 126), has no complex. It asks for a
+proof of Theorem 6.4.
+\field{Fix:} Probably Exercise 6.2, with the Klein bottle complex of Figure 6.9,
+p.~123 (PDF 129). The book does not confirm this.
+\field{Affects:} The exercise only.
+\field{Lean:} \lean{CutBottle.exercise_6_6_0_repair},
+\lean{CutBottle.exercise_6_6_1_repair}, \lean{CutBottle.exercise_6_6_2_repair}
+(\texttt{Chapter06/Traversals.lean}).
+\field{Status:} Solved for Figure 6.9.
+
+\erratum{Kinsey-019}{Simplicial functions, p.~151 (PDF 157)}
+\field{Printed:} To describe a simplicial function it suffices to say what it
+does to each vertex.
+\field{Problem:} On $[0,1]$ the functions $x$ and $x^2$ agree at both vertices
+and send the edge onto the edge, but they are different.
+\field{Fix:} Ask for the function to be linear on each simplex, or say that the
+vertices determine only the image of each simplex.
+\field{Affects:} The wording only. Later proofs use only the image simplices.
+\field{Lean:} \lean{p157_l17_counterexample}
+(\texttt{Chapter07/Qualifications.lean}), \lean{p157_l15}
+(\texttt{Chapter07/Simplicial.lean}).
+\field{Status:} Proved, for the image simplices.
+
+\erratum{Kinsey-020}{Cellular functions as chain functions, pp.~156--157 (PDF 162--163)}
+\field{Printed:} Cellular functions between triangulable complexes are easily
+seen to be chain functions.
+\field{Problem:} A cell may cover its image more than once, and the definitions
+do not count this. Squaring complex numbers takes the projective plane, drawn
+as a disc with opposite rim points identified, onto an ordinary disc. The
+boundary of the first disc is twice its edge, and the boundary of the second is
+once its edge.
+\field{Fix:} Assume that the function is simplicial on a subdivision, and that
+the signed image of each cell is the sum of the images of its simplices.
+\field{Affects:} The extension of Theorem 7.8 to all cellular functions in the
+same passage.
+\field{Lean:} \lean{p163_l04_counterexample}, \lean{p163_l04_corrected}
+(\texttt{Chapter07/Geometry.lean}).
+\field{Status:} Proved for the chain rule. The extension of Theorem 7.8 is not
+yet proved.
 
 \erratum{Kinsey-021}{Exercise 8.7, p.~177 (PDF 183)}
 \field{Printed:} For an equilateral triangle,
@@ -172,6 +279,31 @@ both equalities hold, which is enough.
 (\texttt{Chapter10/Antipodes.lean}), \lean{corollary_10_11}.
 \field{Status:} Proved.
 
+\erratum{Kinsey-006}{Theorem 10.15, p.~210 (PDF 216)}
+\field{Printed:} If $S\subset\mathbb{R}^n$ is equivalent to the $(n-1)$-sphere,
+its complement has two components, one bounded and one unbounded.
+\field{Problem:} For $n=1$ the sphere is two points, and its complement has three
+components, two of them unbounded.
+\field{Fix:} Assume $n\ge 2$.
+\field{Affects:} The theorem only.
+\field{Lean:} \lean{theorem_10_15_counterexample}
+(\texttt{Chapter10/Separation.lean}).
+\field{Status:} Not yet proved for $n\ge 2$.
+
+\erratum{Kinsey-027}{Paths of a vector field, p.~222 (PDF 228)}
+\field{Printed:} There is exactly one path through each point where the vector
+field is not zero.
+\field{Problem:} Definition 11.1, p.~221 (PDF 227), asks only for a continuous
+field. Such a field can have no zeros and still have two paths through one
+point.
+\field{Fix:} Assume that the field is continuously differentiable near the
+point.
+\field{Affects:} The sentence only.
+\field{Lean:} \lean{p228_l26_counterexample}, \lean{p228_l26_local} (existence)
+in \texttt{Chapter11/Fields.lean}; \lean{p228_l26_corrected} (uniqueness) in
+\texttt{Chapter11/Trajectories.lean}.
+\field{Status:} Proved, for short times.
+
 \erratum{Kinsey-028}{Caption of Figure 11.4, p.~222 (PDF 228)}
 \field{Printed:} $v(x,y)=(x^2-1,2xy)$.
 \field{Problem:} The text on p.~223 (PDF 229) says the figure shows the field of
@@ -191,6 +323,20 @@ $n$-dimensional ball, with boundary $\mathbb S^n$.
 \field{Lean:} \lean{definition_11_5_corrected}
 (\texttt{Chapter11/Degree.lean}), \lean{theorem_11_6}.
 \field{Status:} Corrected definition in place; Theorem 11.6 is proved for it.
+
+\erratum{Kinsey-007}{Theorem 11.23(1), p.~242 (PDF 248)}
+\field{Printed:} $d(d\omega)=0$ for every form $\omega$.
+\field{Problem:} Definition 11.20, p.~241 (PDF 247), asks only for
+differentiable coefficients. Their first derivatives need not be
+differentiable, so $d(d\omega)$ may not exist.
+\field{Fix:} Assume that the coefficients are twice continuously
+differentiable.
+\field{Affects:} The same rule in Exercise 11.25(1) and (2), p.~243 (PDF 249).
+\field{Lean:} \lean{theorem_11_23_1_obstruction}
+(\texttt{Chapter11/Integrals.lean}); \lean{theorem_11_23_1_corrected},
+\lean{exercise_11_25_1_sq_corrected}, \lean{exercise_11_25_2_sq_corrected}
+(\texttt{Chapter11/Forms.lean}).
+\field{Status:} Proved.
 
 \erratum{Kinsey-008}{Theorem 11.27 (Green's Theorem), p.~244 (PDF 250)}
 \field{Printed:} The double integral contains $\partial P/\partial x$.

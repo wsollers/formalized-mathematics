@@ -103,6 +103,7 @@ lemma cut_edge [Finite I] [T2Space X] (hc : PreconnectedSpace X)
      fun h₁ => Classical.byContradiction fun h₂ => hn b h₁ a h₂ ((adjacent_comm _ _ _).mp h)⟩
   exact hj ((figure_4_43 T hs (· ∈ S) step (i := i) (j := j) ⟨x,hi',hj'⟩).mp hi)
 
+-- `[Finite I]` (a compact surface) added because of Errata Kinsey-003
 theorem theorem_4_13_corrected [Finite I] [T2Space X] (hs : TriangulatedSurface T) :
     PreconnectedSpace X ↔ OrderedByEdges T.labels := by
   classical

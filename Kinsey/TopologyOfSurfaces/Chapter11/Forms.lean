@@ -55,6 +55,7 @@ abbrev RepeatedDifferentialVanishes := p248_l24
 abbrev EuclideanForm (n k : ℕ) :=
   Chapter02.Point n → Chapter02.Point n [⋀^Fin k]→L[ℝ] ℝ
 
+-- C² added because of Errata Kinsey-007
 theorem theorem_11_23_1_corrected {n k : ℕ} {a : EuclideanForm n k}
     (ha : ContDiff ℝ 2 a) : extDeriv (extDeriv a) = 0 :=
   extDeriv_extDeriv ha (by simp)
@@ -122,6 +123,7 @@ lemma partial_diff {f : Coeff} (hf : ContDiff ℝ 2 f) (i : Fin 3) :
   ((hf.fderiv_right (m := 1) le_rfl).differentiable_one).clm_apply
     (differentiable_const (Pi.single i 1))
 
+-- C² added because of Errata Kinsey-007
 theorem exercise_11_25_1_sq_corrected {f : Coeff} (h : ContDiff ℝ 2 f) :
     dOne (gradientCoeffs f) = 0 := by
   funext i
@@ -140,6 +142,7 @@ theorem exercise_11_25_1_mul {f : Coeff} {a : Triple} (hf : Differentiable ℝ f
     <;> ring
 abbrev ProductWithScalarForm := @exercise_11_25_1_mul
 
+-- C² added because of Errata Kinsey-007
 theorem exercise_11_25_2_sq_corrected {a : Triple} (h : ∀ i, ContDiff ℝ 2 (a i)) :
     dTwo (dOne a) = 0 := by
   simp only [dTwo,dOne,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val_two,

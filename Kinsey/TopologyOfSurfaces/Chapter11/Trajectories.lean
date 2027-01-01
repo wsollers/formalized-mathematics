@@ -10,6 +10,7 @@ open Chapter02 Set Filter Real
 open scoped Topology
 noncomputable section
 
+-- C¹ at the initial point added because of Errata Kinsey-027
 theorem p228_l26_corrected {v : XY → XY} {γ δ : ℝ → XY}
     (hv : ContDiffAt ℝ 1 v (γ 0)) (h : γ 0 = δ 0)
     (hγ : ∀ᶠ t in 𝓝 0, HasDerivAt γ (v (γ t)) t)

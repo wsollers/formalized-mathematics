@@ -138,6 +138,7 @@ lemma layer_obstruction {K : Set I} (hK : CellComplex C K)
   have := hk.2
   omega
 
+-- cells of dimension at most `k`, and a union from 0, because of Errata Kinsey-016
 theorem p064_l20_corrected {K : Set I} (hK : CellComplex C K) {n : ℕ}
     (hn : HasDimension C K n) :
     (∀ k, CellComplex C (skeleton C.dim K k)) ∧

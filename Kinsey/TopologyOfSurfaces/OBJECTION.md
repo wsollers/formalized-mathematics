@@ -25,15 +25,15 @@ marked `closed` have a verdict and need no reply.
 - Status: closed
 - Round: 1
 - Where: Definition 3.14, printed p. 43, PDF p. 49
-- Also affects: Exercise 3.11 (p. 43, PDF 49); Theorem 4.14 (p. 79, PDF 85); Theorem 6.20 (p. 136, PDF 142)
+- Also affects: Exercise 3.11 (p. 43, PDF 49); Theorem 4.14 (p. 79, PDF 85); Theorem 4.17 (p. 87, PDF 93); Theorem 6.20 (p. 136, PDF 142)
 - Book says: A space is connected if it cannot be written as a union of two non-empty disjoint open sets.
-- Why we doubt it: The empty set passes this test. It is not a one-point set (3.11), it is not a sphere or a connected sum (4.14), and its second homology group is zero (6.20).
+- Why we doubt it: The empty set passes this test. It is not a one-point set (3.11), it is not a sphere or a connected sum (4.14), with or without discs removed (4.17), and its second homology group is zero (6.20).
 - Please search for: Nothing needed.
 - What would change our mind: A statement that spaces or surfaces are non-empty.
-- Verdict: edge case. Exercise 3.12 says any subset of an indiscrete space is connected, so the empty set is allowed by the book's own usage. The three results need "non-empty".
+- Verdict: edge case. Exercise 3.12 says any subset of an indiscrete space is connected, so the empty set is allowed by the book's own usage. The four results need "non-empty".
 
 ## Kinsey-003: Ordering the triangles of a surface needs compactness
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Theorem 4.13, printed p. 78, PDF p. 84
 - Also affects: none
@@ -41,9 +41,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The list is finite, so the surface must be compact. The plane is a connected surface with no finite triangulation. The same page discusses an infinite complex on a noncompact surface, so "surface" does not seem to mean "compact surface".
 - Please search for: Whether "surface" is ever said to mean "compact surface"; whether "triangulation" or "triangulated surface" is said to be finite; the wording around Theorem 4.12 and Definitions 4.2 and 4.9; later uses of 4.13 for noncompact surfaces.
 - What would change our mind: A convention in Chapter 4 that surfaces, or triangulations, are compact or finite.
+- Verdict: unstated assumption. Definition 4.2 (p. 57, PDF 63) makes complexes finite, but p. 78 (PDF 84) also describes an infinite complex on a noncompact surface, and the proof of 4.14 (p. 79, PDF 85) uses compactness to get a finite triangulation before it applies 4.13. So 4.13 is meant for compact surfaces and does not say so. The rule about meeting an earlier triangle also cannot apply to the first triangle.
 
 ## Kinsey-004: Surfaces with boundary are not required to be Hausdorff
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Theorem 4.17, printed p. 87, PDF p. 93; Definition 4.6, printed p. 66, PDF p. 72
 - Also affects: none
@@ -51,9 +52,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: Definition 4.5 (p. 64, PDF 70), for manifolds without boundary, asks for a Hausdorff condition. Definition 4.6 does not repeat it. Without it, a torus with a doubled point satisfies the hypotheses of 4.17 but is not on the list.
 - Please search for: Every use of "Hausdorff"; any sentence saying that manifolds with boundary satisfy the same conditions as in 4.5; any standing assumption that all spaces in Chapter 4 are Hausdorff or are subsets of Euclidean space.
 - What would change our mind: A Hausdorff or subset-of-Euclidean-space assumption that covers Definition 4.6.
+- Verdict: our misreading. Right after Definition 4.5, p. 65 (PDF 71) says that non-Hausdorff spaces will not be dealt with in this text. That covers Definition 4.6 and Theorem 4.17. Our example is kept only to show why the assumption matters. The empty surface is still an exception to 4.17 and is now listed under Kinsey-002.
 
 ## Kinsey-005: The average-side bound fails for some complexes
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Lemma 5.21, printed p. 111, PDF p. 117
 - Also affects: possibly Lemma 5.20 (p. 110, PDF 116) and the results depending on Definition 5.24 (p. 113, PDF 119)
@@ -61,9 +63,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: That is not true of every complex. The sphere made by gluing the two halves of a disc's rim together has two vertices, one edge and one face, and breaks the bound.
 - Please search for: The definition of a "map" on a surface in Chapter 5; any rule that vertices of a map have at least three edges or polygons, or that vertices of degree two are removed; whether 5.20 and 5.21 are meant only for complexes that come from maps; any condition on two-sided or one-sided regions.
 - What would change our mind: A definition of map or complex in Chapter 5 that requires at least three edges at every vertex.
+- Verdict: error. Table 5.2 (p. 106, PDF 112) itself lists a sphere with one face, one edge and two vertices, which breaks the bound. The condition that three or more countries meet at each vertex appears only for maps, on p. 109 (PDF 115), and the lemma says any complex. Lemma 5.20 has a separate gap and stays open.
 
 ## Kinsey-006: Separation by a sphere fails in dimension one
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Theorem 10.15, printed p. 210, PDF p. 216
 - Also affects: none
@@ -71,9 +74,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: For n = 1 the sphere is two points, and removing two points from the line leaves three pieces, two of them unbounded.
 - Please search for: Any statement in Section 10.1 or later that n is at least 2; how the (n-1)-sphere is defined and whether the 0-sphere is ever allowed; later uses of 10.15.
 - What would change our mind: A condition n >= 2 that applies to this theorem.
+- Verdict: edge case. Example 6.18 (pp. 133-134, PDF 139-140) uses the 0-sphere as two points, and the theorem gives no lower bound on n. The sentence before it says "higher dimensions", so n >= 2 was probably meant.
 
 ## Kinsey-007: The second exterior derivative needs twice-differentiable functions
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Theorem 11.23(1), printed p. 242, PDF p. 248
 - Also affects: the corresponding parts of Exercise 11.25(1) and (2), printed p. 243, PDF p. 249
@@ -81,6 +85,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The first derivative of a differentiable function need not be differentiable, so the second d may not exist. Equality of mixed partial derivatives also needs more than one derivative.
 - Please search for: Any statement in Chapter 11 that "differentiable" means smooth, infinitely differentiable, or as often as needed; any mention of equality of mixed partial derivatives; the wording around Definition 11.24 (p. 244, PDF 250), which says "smooth manifold".
 - What would change our mind: A convention that differentiable means at least twice continuously differentiable.
+- Verdict: unstated assumption. Definition 11.20 (p. 241, PDF 247) asks only for differentiable coefficients, and we found no convention that differentiable means more. Page 224 (PDF 230) shows that the author knows mixed partial derivatives need continuity. Twice continuously differentiable coefficients are enough.
 
 ## Kinsey-008: Wrong variable in Green's Theorem
 - Status: closed
@@ -171,7 +176,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: error. Misprint copied from the line for f.
 
 ## Kinsey-016: The k-skeleton leaves out lower-dimensional cells
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Note on the k-skeleton, near Definition 4.4, printed p. 58, PDF p. 64
 - Also affects: none known
@@ -179,9 +184,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: A complex must contain the faces of its cells, so a set of edges without their endpoints is not a complex. The union also starts at 1 and so leaves out the vertices.
 - Please search for: Every later use of "skeleton" or K_k, and whether it means cells of dimension exactly k or at most k; any correction to the union starting at 1.
 - What would change our mind: Nothing would make the printed note true as it stands, but later uses would tell us which repair the author intended.
+- Verdict: error. The next sentence of the book needs each skeleton to be a complex, which requires cells of dimension at most k, and the union has to start at 0.
 
 ## Kinsey-017: What the tree table counts
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Table 5.1, printed p. 92, PDF p. 98
 - Also affects: none known
@@ -189,9 +195,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: These are the numbers of different trees as graphs. Two different six-vertex trees can be the same topological space, because a vertex in the middle of an edge is invisible to topology. So there are fewer than six topological types with six vertices.
 - Please search for: What "topologically different", "topologically equivalent", "isomorphic" or "the same graph" means in Chapter 5; whether a vertex of degree two counts as part of the structure; the wording of Exercise 5.2.
 - What would change our mind: A definition under which topologically equivalent graphs must have matching vertices.
+- Verdict: error. The proof of Theorem 5.7 (p. 95, PDF 101) uses topological equivalence to mean homeomorphism. The numbers in the table count trees up to graph isomorphism. With six vertices there are fewer than six topological types.
 
 ## Kinsey-018: Loop edges are not intervals
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Text before Definition 6.1, printed p. 117, PDF p. 123
 - Also affects: none known
@@ -199,9 +206,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The torus example next to it has edges whose two ends are the same point. Such an edge is a circle, which is not homeomorphic to an interval.
 - Please search for: The definition of a cell and of a 1-cell in Chapter 4; any distinction between an edge before gluing and after gluing; whether "cell" means the open cell; any remark about loops.
 - What would change our mind: A definition that makes "edge" mean the edge before gluing.
+- Verdict: error. The torus edges are called 1-cells and form loops (p. 123, PDF 129). An edge is the image of an interval whose two ends may be glued together. The orientation argument still works.
 
 ## Kinsey-019: Vertex values alone do not determine a simplicial function
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Text on simplicial functions, printed p. 151, PDF p. 157
 - Also affects: none known
@@ -209,9 +217,10 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: This needs the function to be linear on each simplex. On [0,1], the maps x and x squared agree at both vertices and send the edge onto the edge, but they are different functions.
 - Please search for: Whether a simplicial function is required to be linear or affine on each simplex; "extend linearly" or "barycentric" in Chapters 7 and 8; whether the sentence is only about the effect on chains.
 - What would change our mind: A definition with linearity built in, or wording that limits the sentence to chains.
+- Verdict: unstated assumption. Neither Definition 7.1 (p. 146, PDF 152) nor p. 151 (PDF 157) asks for linearity on simplices. The vertex values fix the image simplex and the effect on chains, which is all that the later proofs use.
 
 ## Kinsey-020: Are all cellular functions chain functions?
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Text after Definition 7.11, printed pp. 156-157, PDF pp. 162-163
 - Also affects: the claim there that Theorem 7.8 holds for all cellular functions
@@ -219,6 +228,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: A cell may cover its image more than once. The projective plane, made from a disc by gluing opposite rim points, maps onto an ordinary disc by squaring complex numbers. Each cell goes onto one cell and the rim edge is not repeated, but the boundary of the first disc is twice its edge and the boundary of the second is once its edge. No choice of signs +1 or -1 makes the boundary formula work.
 - Please search for: The exact definition of a cellular function; whether it must be one-to-one on the inside of each cell or may send a cell to a lower-dimensional one; how f(C) is defined for a chain C; any mention of degree or multiplicity; later uses of this claim.
 - What would change our mind: A definition requiring cellular functions to be one-to-one on the inside of each cell, or to be simplicial after subdivision.
+- Verdict: error. Definitions 7.1 and 7.2 (pp. 146 and 148, PDF 152 and 154) do not ask for injectivity and do not record multiplicity. The claim holds when the function is simplicial on a subdivision and the image assigned to each cell agrees with the image of its simplices.
 
 ## Kinsey-021: Mesh of a subdivided equilateral triangle
 - Status: closed
@@ -243,7 +253,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: error. All signs in the two displays must be reversed. The display for the prism on an edge, on the same page, already has the right signs and disagrees with the general formula for n = 1.
 
 ## Kinsey-023: Exercise 6.6 points to an exercise with no complex
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Exercise 6.6, printed p. 125, PDF p. 131
 - Also affects: none
@@ -251,6 +261,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: Exercise 6.1 (p. 120, PDF 126) only says to prove Theorem 6.4. It contains no complex. Exercise 6.2 does, so it is probably the one meant.
 - Please search for: Other references to Exercises 6.1, 6.2 or 6.6, especially in Section 6.2 or any hints or solutions; any other wrong exercise references that suggest the exercises were renumbered.
 - What would change our mind: A later passage showing which complex is meant.
+- Verdict: error. Exercise 6.1 (p. 120, PDF 126) asks for a proof of Theorem 6.4 and has no complex. The Klein bottle complex of Exercise 6.2, Figure 6.9 (p. 123, PDF 129), is the likely target, but nothing in the book confirms it.
 
 ## Kinsey-024: Open rectangles written with closed bounds
 - Status: closed
@@ -286,7 +297,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: error. The second form is the one the book needs: p. 251 says the basis of Z/2 has no elements, but under the first form {a} would be a basis too, with a different number of elements.
 
 ## Kinsey-027: Exactly one flow line through each point
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Text after Figures 11.3 and 11.4, printed p. 222, PDF p. 228
 - Also affects: none known
@@ -294,6 +305,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: Definition 11.1 (p. 221, PDF 227) asks only that a vector field be continuous. That gives existence but not uniqueness: a continuous field that is never zero can have two different flow lines through one point.
 - Please search for: Any statement in Chapter 11 that vector fields are differentiable or smooth, or that only such fields are considered; the exact conditions attached to the existence and uniqueness theorems.
 - What would change our mind: A standing assumption that vector fields are differentiable with continuous derivatives.
+- Verdict: unstated assumption. Definition 11.1 (p. 221, PDF 227) asks only for continuity, and we found no smoothness convention in the chapter. Continuous derivatives are enough.
 
 ## Kinsey-028: Sign in the caption of Figure 11.4
 - Status: closed
@@ -307,7 +319,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: error. Misprint: the arrows on the central axis point right between x = -1 and x = 1, which matches 1 - x^2.
 
 ## Kinsey-029: Closeness at vertices does not give closeness everywhere
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Text leading to simplicial approximation, printed p. 175, PDF p. 181
 - Also affects: none known
@@ -315,3 +327,4 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: A continuous f can agree with g at every vertex and still be far from it in the middle of an edge.
 - Please search for: Whether the sentence assumes a fine subdivision or small mesh; whether the passage is described as informal; whether any later proof uses it in this form.
 - What would change our mind: Context saying the simplices are small enough, or that this is only motivation. In the second case we would drop it from the errata.
+- Verdict: our misreading. The sentence is motivation. Definition 8.8 (p. 176, PDF 182) then replaces it with an exact condition on stars, and no proof uses the informal sentence. Our ledger now records what it does say: closeness at the vertices is enough when f varies little on each simplex.

@@ -15,6 +15,7 @@ theorem p123_l25_counterexample :
     (loop_ker 0 1).mpr (Or.inr (Or.inl ⟨rfl,rfl⟩)),loop_ker,figure_4_2_left⟩
 abbrev LoopEdgeIsNotAnInterval := p123_l25_counterexample
 
+-- `f 0 ≠ f 1` added because of Errata Kinsey-018
 theorem p123_l25_corrected {X : Type} [TopologicalSpace X] [T2Space X]
     (f : unitInterval → X) (continuous : Continuous f) (onto : Surjective f)
     (onlyEnds : ∀ s t, f s = f t → Chapter03.ends s t) :

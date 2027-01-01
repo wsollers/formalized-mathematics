@@ -30,13 +30,15 @@ def Perforated (X : Type) [TopologicalSpace X] : Prop :=
       Nonempty (X ≃ₜ ↥((⋃ i, (p i).core)ᶜ))
 
 /-- Literal targets. Neither existence of a triangulation nor
-correctness of a word reduction is an input to these propositions. -/
+correctness of a word reduction is an input to these propositions.
+Page 65 excludes non-Hausdorff spaces from the rest of the book, so
+Theorem 4.17 is read with that standing assumption. -/
 def closedClassificationGoal :=
   ∀ (X : Type) [TopologicalSpace X], Surface X → CompactSpace X →
     PreconnectedSpace X → Standard X
 
 def boundaryClassificationGoal :=
-  ∀ (X : Type) [TopologicalSpace X], LocalManifoldWithBoundary 1 X →
+  ∀ (X : Type) [TopologicalSpace X], T2Space X → LocalManifoldWithBoundary 1 X →
     CompactSpace X → PreconnectedSpace X → Perforated X
 
 lemma sum_nonempty {A X : Type} [TopologicalSpace A] [TopologicalSpace X]
@@ -62,16 +64,19 @@ theorem theorem_4_14_counterexample : ¬ closedClassificationGoal := by
   exact hn.elim fun x => nomatch x
 abbrev EmptySpaceObstructsLiteralClosedClassification := theorem_4_14_counterexample
 
-/-- Without Hausdorff separation, even a nonempty compact example with
-full charts at every point need not embed into any standard model. -/
-theorem theorem_4_17_counterexample : ¬ boundaryClassificationGoal := by
+/-- The standing Hausdorff assumption cannot be dropped: a nonempty
+compact example with full charts at every point need not embed into any
+standard model. This is not an exception to Theorem 4.17. -/
+theorem theorem_4_17_local :
+    ¬ ∀ (X : Type) [TopologicalSpace X], LocalManifoldWithBoundary 1 X →
+      CompactSpace X → PreconnectedSpace X → Perforated X := by
   intro h
   obtain ⟨Y,t,n,p,hs,_,_,_,_,⟨e⟩⟩ :=
     h Doubled (fun x => Or.inl (p070_l21.1 x)) Doubled.compact Doubled.connected
   letI := t
   letI : T2Space Y := hs.1
   exact p070_l21.2 e.symm.t2Space
-abbrev SeparationNeededForBoundaryClassification := theorem_4_17_counterexample
+abbrev SeparationNeededForBoundaryClassification := theorem_4_17_local
 
 theorem p085_l22 {X I V : Type*} [TopologicalSpace X] [DecidableEq V]
     (hx : Surface X) (hc : CompactSpace X) (h : PreconnectedSpace X)
