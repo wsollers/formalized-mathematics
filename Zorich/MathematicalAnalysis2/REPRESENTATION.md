@@ -5058,3 +5058,13 @@ The Euclidean distance from a to b is at most that
 from a to y and hence at most that from x to y.
 This contradicts the diameter hypothesis. Neither
 segment needs to be contained in the subset.
+
+PDF 130:15–17. The doubled cover contains the level
+set in its interior. Every center in the compact
+remainder K therefore has point oscillation below ε.
+Use Lemma 4 with centers in K and balls relative
+to the entire domain I. The difference of two values
+in such a ball is less than 2ε. Euclidean distance
+dominates the coordinate maximum distance. Taking
+half the common radius for δ allows the printed weak
+inequality on the distance, including equality.
