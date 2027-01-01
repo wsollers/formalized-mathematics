@@ -42,14 +42,14 @@ including two that we had misread.
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 4 | 2 | 206 |
 | 7.1 | 63 | 13 | 0 | 0 | 76 |
 | 7.2 | 60 | 6 | 0 | 1 | 67 |
-| 7.3 | 68 | 2 | 1 | 22 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 191 | 21 | 1 | 23 | 236 |
+| 7.3 | 77 | 2 | 1 | 13 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 200 | 21 | 1 | 14 | 236 |
 | 8.1 | 69 | 5 | 4 | 0 | 78 |
 | 8.2 | 13 | 1 | 0 | 0 | 14 |
 | 8.3 | 22 | 5 | 0 | 0 | 27 |
 | 8.4 | 26 | 1 | 0 | 0 | 27 |
-| 8.5 | 79 | 1 | 2 | 1 | 83 |
-| Chapter08, PDF 162–189, printed 155–182 | 209 | 13 | 6 | 1 | 229 |
+| 8.5 | 80 | 1 | 2 | 0 | 83 |
+| Chapter08, PDF 162–189, printed 155–182 | 210 | 13 | 6 | 0 | 229 |
 | 9.1 | 48 | 2 | 1 | 0 | 51 |
 | 9.2 | 29 | 1 | 0 | 0 | 30 |
 | 9.3 | 17 | 7 | 1 | 0 | 25 |
@@ -64,7 +64,7 @@ including two that we had misread.
 | 11.2 | 67 | 16 | 4 | 2 | 89 |
 | 11.3 (Outlook) | 45 | 15 | 3 | 2 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 133 | 50 | 7 | 5 | 195 |
-| Book total | 1736 | 189 | 53 | 53 | 2031 |
+| Book total | 1746 | 189 | 53 | 43 | 2031 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -165,11 +165,10 @@ separately.
 Chapter07 covers path groupoids, basepoint transport, higher loops, the
 three van Kampen statements, free products, cell attachments, and selected
 space and presentation computations. Exercises 111–126 have 31
-exercise records, 28 of them proved. The three open exercise records occur in 7.3:
+exercise records, 29 of them proved. The two open exercise records occur in 7.3:
 
 - 124: the diagonal cut and regluing to the two-crosscap surface.
   The change of generators does not give this homeomorphism.
-- 125: applying annular gluing to the connected sum of tori.
 - 126: identifying the open collars and the induced maps for the two solid
   tori. The group pushout calculation is separate from its geometric input.
 
@@ -198,18 +197,27 @@ p. 147) shows that the fundamental group of any graph realization is free at
 every point. It computes the whole path groupoid, which the edges generate
 freely.
 
-The other 20 open records include functorial realization of arbitrary groups,
-the punctured-plane comparison, geometric surface presentations
-and classification, the based torus kernel and mapping classes,
-and lens spaces and general three-manifold splittings. The claim that
+The supplied [surface groups](Chapter07/SurfaceGroups.lean) in §7.3
+(pp. 149–151) compute the fundamental group of every iterated connected sum of
+tori (`p157_l10`) or projective planes (`p157_l34`), for any choice of embedded
+disks. The rim of any disk in a torus reads the commutator (`p156_l35`). So
+genus and crosscap number are homotopy invariants and the two families are
+disjoint. Exercise 125 is proved by [amalgamation](Chapter07/NeckGroups.lean)
+of two punctured tori along the neck (`exercise_7_3_125_double`, p. 153).
+
+The other 12 open records are functorial realization of arbitrary groups,
+the punctured-plane comparison, the torus as a cell attachment to its axes, the
+spines and polygons drawn for the pretzel and two-crosscap surfaces, independence
+of the chosen disks, surface classification, the based torus kernel and mapping
+classes, and lens spaces and general three-manifold splittings. The claim that
 translation is a homomorphism is corrected (Laures-019): it is a homeomorphism.
 
 Chapter08 covers local charts and operations, lifting, monodromy, realization
 of transport systems, regular and universal covers, and the pointed and
-Galois correspondences. Exercises 127–148 have 32 exercise records, 31 of them
-proved. Exercise 147 remains open: the two-handle presentation
-gives fifteen inequivalent double orbits, but the geometric surface group
-identification remains open in Chapter07.
+Galois correspondences. Exercises 127–148 have 32 exercise records, all
+proved. The [pretzel count](Chapter08/PretzelCovers.lean) for Exercise 147
+(`exercise_8_5_147`, p. 182) gives fifteen isomorphism classes of path connected
+double coverings: they match the subgroups of index two in the surface group.
 
 The supplied [self-cover constructions](Chapter08/KleinTriples.lean)
 for Figure 8.7 (`figure_8_7`, p. 167) stretch one plane coordinate at a
@@ -258,7 +266,7 @@ The [tree of Figure 8.8](Chapter08/WedgeTree.lean) (`figure_8_8`, p. 178) is
 built from the words in two letters and proved to be the universal cover of the
 wedge of two circles. The analogy with field theory (`p188_l18`, p. 181) is made
 precise as an [equivalence](Chapter08/EtaleAlgebras.lean) between finite étale
-algebras and finite continuous Galois sets. Only Exercise 147 is open.
+algebras and finite continuous Galois sets. No record is open.
 
 Chapter09 covers local products, structure groups and gluing, principal
 and associated bundles, discrete actions and monodromy, linear charts,
@@ -411,13 +419,13 @@ suitable covers.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 53 open and 53 corrected records in
+Outlook. There is no next chapter. The 43 open and 53 corrected records in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions.
 
-All 175 numbered exercises occur. Their 299 records comprise 284 proved, two
-direct references, eight corrected and five open. By label, 161 exercises are
+All 175 numbered exercises occur. Their 299 records comprise 286 proved, two
+direct references, eight corrected and three open. By label, 163 exercises are
 proved in full, two are references (163 and 164), seven are corrected (4, 12,
-52, 53, 70, 75 and 102) and five have an open part (29, 124, 125, 126 and 147).
+52, 53, 70, 75 and 102) and three have an open part (29, 124 and 126).
 Counterexamples and repairs are not additional
 exercise labels. The [default build](../../BUILD.md) includes Laures.

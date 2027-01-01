@@ -135,7 +135,7 @@ def chart := (equalFiberHomeomorph quotientB quotientP fibers).choose
 lemma chart_apply (z : S × ℝ) : chart (B z) = P z :=
   (equalFiberHomeomorph quotientB quotientP fibers).choose_spec z
 
-private lemma move (x y : Lines) : ∃ e : Lines ≃ₜ Lines, e x = y := by
+lemma move (x y : Lines) : ∃ e : Lines ≃ₜ Lines, e x = y := by
   obtain ⟨u,rfl⟩ := (example_2_4_12 2).2.surjective x
   obtain ⟨v,rfl⟩ := (example_2_4_12 2).2.surjective y
   let r := Submodule.reflection (ℝ ∙ (u.val - v.val))ᗮ

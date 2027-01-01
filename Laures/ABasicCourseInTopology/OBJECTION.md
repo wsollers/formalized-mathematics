@@ -165,7 +165,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: This product has n+1 factors, so its degree is n+1. A point of the nth symmetric product has only n entries.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: error. Let i run from 1 to n, in the formula and in the list of entries. Scope: The displayed formulas. The homeomorphism with CP^n is a separate claim, which we have not proved.
+- Verdict: error. Let i run from 1 to n, in the formula and in the list of entries. Scope: The displayed formulas. The homeomorphism with CP^n is a separate claim, which is correct and is proved (p103_l17).
 
 ## Laures-015: Symmetric products of the real projective line
 - Status: closed

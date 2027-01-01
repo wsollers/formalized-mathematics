@@ -303,6 +303,14 @@ Neither status indicates successful elaboration.
   fundamental group of the model are distinct assertions. In particular,
   comparisons of abstract presentations and algebraic pushouts do not
   close the corresponding geometric records.
+- `Shape X w` (pp. 149–150) records what the surface calculation carries
+  through a connected sum: plane charts, a free group for the complement of
+  any point, and the word `w` or a turned copy of it for the rim of any
+  embedded disk. Disks are arbitrary topological embeddings of the closed
+  unit disk. `HandleModels` and `CrosscapModels` allow a new choice of disks
+  at every step, so the results do not use independence of the choice.
+  Words are read in some free basis, which is not claimed to be the one drawn
+  in Figures 7.13 and 7.15.
 - `GraphRealization` allows any sets of vertices and edges, loops and
   repeated edges included, and need not be connected. In `p154_l34` the
   path groupoid is restricted to the vertices of one component; it is free

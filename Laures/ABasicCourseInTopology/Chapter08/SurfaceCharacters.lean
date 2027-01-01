@@ -50,8 +50,7 @@ def parityKernels : NontrivialCharacters G ≃ DoubleSubgroups G := by
     omega
   exact ⟨⟨character,nontrivial⟩,Subtype.ext kernelEquation⟩
 
--- The count is for the presentation. Identifying it with the geometric
--- surface group is a separate Chapter 7 obligation.
+-- The count is for the presentation. PretzelCovers applies it to the surface.
 theorem p189_l12 (genus : ℕ) :
     Nat.card (DoubleSubgroups (HandleGroup genus)) = 2 ^ (2 * genus) - 1 ∧
     ∀ H K : DoubleSubgroups (HandleGroup genus),
