@@ -129,6 +129,17 @@ $k$.
 (\texttt{Chapter04/Cells.lean}).
 \field{Status:} Proved.
 
+\erratum{Kinsey-053}{Text after Figure 4.28, p.~70 (PDF 76)}
+\field{Printed:} ``Indeed, any even-sided polygon with the edges identified in''
+\field{Problem:} The sentence stops here. The next page begins a new
+paragraph.
+\field{Fix:} We do not know the missing words. A true completion is: identified
+in pairs represents a compact connected surface.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{polygon_surface} (\texttt{Chapter04/SumModels.lean}).
+\field{Status:} Our completion is proved. The printed sentence stays open in the
+ledger, since its claim is not known.
+
 \erratum{Kinsey-003}{Theorem 4.13, p.~78 (PDF 84)}
 \field{Printed:} A surface is connected if and only if a triangulation can be
 arranged in order $T_1,\dots,T_n$ with each triangle meeting an earlier one
@@ -142,6 +153,16 @@ for a compact surface.
 \field{Lean:} \lean{theorem_4_13_counterexample},
 \lean{theorem_4_13_corrected} (\texttt{Chapter04/Ordering.lean}).
 \field{Status:} Proved, for a given finite triangulation.
+
+\erratum{Kinsey-054}{References to Figures 4.48 and 4.49, p.~81 (PDF 87)}
+\field{Printed:} A twisted pair is shown in Fig.~4.48 and an opposing pair in
+Fig.~4.49.
+\field{Problem:} The captions say the reverse: Fig.~4.48 is the opposing pair.
+\field{Fix:} Swap the two references in the text.
+\field{Affects:} No statement. The definitions by direction are correct.
+\field{Lean:} \lean{p087_l09}, \lean{p087_l10}
+(\texttt{Chapter04/Polygons.lean}).
+\field{Status:} Nothing to prove.
 
 \erratum{Kinsey-034}{Text on Figure 5.2(a), p.~92 (PDF 98)}
 \field{Printed:} The tree has $v=7$ and $e=6$.

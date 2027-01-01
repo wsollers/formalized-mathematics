@@ -583,7 +583,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: our misreading. The sentence before treats the zero contour, so this one is about k not 0, where nothing is lost. Our ledger now records that case.
 
 ## Kinsey-053: A sentence about even-sided polygons breaks off
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: text after Figure 4.28, printed p. 70, PDF p. 76, last line; continues at the top of printed p. 71, PDF p. 77
 - Also affects: none
@@ -591,3 +591,15 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The end of the sentence is missing from our scan. It probably says that identifying the edges in pairs gives a surface. We can prove that, but we do not want to guess the wording.
 - Please search for: the full sentence; any condition on the pairs (direction, adjacency); any later place that refers back to this remark.
 - What would change our mind: a source with the complete sentence. If it says more than "a surface" or "a compact connected surface", we need to prove that too.
+- Verdict: error. The sentence is incomplete in the first printing, and the reply found no other source with the missing words. The lower margin of p. 70 is blank, so nothing is cut off by the scan. We prove the likely content, that such a polygon gives a compact connected surface (polygon_surface), but the record of the sentence stays open because we cannot say what it claims.
+
+## Kinsey-054: References to the pictures of opposing and twisted pairs are swapped
+- Status: closed
+- Round: 1
+- Where: text before Step 3 and captions of Figures 4.48 and 4.49, printed p. 81, PDF p. 87
+- Also affects: none
+- Book says: A twisted pair is shown in Fig. 4.48 and an opposing pair in Fig. 4.49. The captions say "Opposing pair" for 4.48 and "Twisted pair" for 4.49.
+- Why we doubt it: The text and the captions contradict each other. The Home PC noticed this in its reply to Kinsey-053.
+- Please search for: Nothing needed.
+- What would change our mind: Nothing; both are on the same page.
+- Verdict: error. The two references in the text are swapped. The definitions by direction are clear, so no statement changes.

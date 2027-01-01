@@ -15,15 +15,15 @@ Statements whose corrected version is unproved stay open.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 174 | 0 | 2 | 41 | 217 | 13/21 fully drafted, 1 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 149 | 1 | 3 | 40 | 193 | 15/20 fully drafted, 1 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 150 | 1 | 3 | 39 | 193 | 15/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 153 | 4 | 6 | 11 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 104 | 1 | 6 | 10 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 103 | 13 | 3 | 13 | 132 | 11/13 fully drafted, 2 partial |
+| Chapter09, §§9.1–9.2 | 190–204 | 104 | 13 | 3 | 12 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 107 | 2 | 5 | 20 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 205 | 4 | 10 | 39 | 258 | 18/25 drafted, 1 repaired, 6 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1647 | 61 | 51 | 184 | 1943 | 187/218 as printed, 5 repaired, 14 partial, 12 outstanding |
+| Book | 7–261 | 1649 | 61 | 51 | 182 | 1943 | 187/218 as printed, 5 repaired, 14 partial, 12 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -146,9 +146,18 @@ minima $(6,15,10)$ (`exercise_5_15_3_projective`). For the torus the two
 circle coordinates have no square roots, even in combination, which bounds the Euler
 number by zero (`exercise_5_15_2_torus`). The cyclic mesh attains
 $(7,21,14)$ (`exercise_5_15_3_torus`). The sixteen faces of Exercise 5.16
-are identified with the Klein bottle in the same way. This does **not** establish sphere peeling, general surface Euler
-invariance, classification, geometric uniqueness of the regular solids or
-the homeomorphism types of all the meshes.
+are identified with the Klein bottle in the same way. This does **not** establish
+sphere peeling, geometric uniqueness of the regular solids or the
+homeomorphism types of all the meshes.
+
+The standard closed surfaces are [pairwise different](Chapter05/Distinct.lean)
+(`p096_l07`, p. 90): functions without square roots count the handles or
+crosscaps, and a further obstruction separates the two families. For finite
+triangulations of closed connected surfaces the Euler number is a topological
+invariant, and together with orientability it classifies them
+([`theorem_5_13_triangulated`, `theorem_5_14_triangulated`](Chapter05/EulerInvariant.lean)).
+Theorems 5.13 and 5.14 themselves stay open: arbitrary cell complexes, surfaces
+with boundary and the existence of a triangulation are not covered.
 
 Exercise 5.10 (p. 107) is [settled](Chapter05/Reclassified.lean) for the three
 triangle lists and the three remaining polygons. Each proof computes the
@@ -208,7 +217,10 @@ boundary theorem still needs a bridge beyond the polygonal, ordered
 and subdivision cases. Theorem 6.20 is drafted only for connected signed
 incidence data, not from the geometric surface hypotheses. Topological
 invariance, geometric component and cavity claims, and the remaining
-classification steps are not inferred from the calculations.
+classification steps are not inferred from the calculations. Triangulated
+closed connected surfaces with isomorphic groups are
+[homeomorphic](Chapter06/SurfaceGroups.lean) (`homology_names_surface`); the
+remark on p. 140 about any complex (`p146_l20`) stays open.
 **No Lean execution or compilation; all scripts are unverified drafts.**
 
 Chapter 7 inventories 39 exercise records across 15 headings. There are 35
@@ -278,8 +290,9 @@ time slices, the supplied [end restriction](Chapter09/Ends.lean) and
 `p192_l24`, p. 186) use the actual product approximation at any depth.
 Connectedness alone is insufficient for 9.15 and 9.17 (Errata Kinsey-001).
 The path-connected version of 9.15 is proved, but the degree-one Hurewicz
-comparison, the classification consequences and sphere recognition results
-remain open. **No compilation or Lean execution; all scripts are unverified
+comparison and the sphere recognition results remain open. The fundamental
+group and the homology groups are [equally good](Chapter09/SurfaceLoops.lean)
+at telling the standard surfaces apart (`p203_l22`, p. 197). **No compilation or Lean execution; all scripts are unverified
 drafts.**
 
 Chapter 10 inventories 16 exercise records under nine headings. All 16
@@ -353,7 +366,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 184 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 182 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -368,8 +381,8 @@ claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (81 open items): triangulation,
-surface classification, geometric Euler invariance and map coloring.
+The largest gaps are in Chapters 4–5 (80 open items): triangulation,
+surfaces with boundary, arbitrary cell complexes and map coloring.
 Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, ambient
 separation and extension, intrinsic index theory and geometric Stokes.

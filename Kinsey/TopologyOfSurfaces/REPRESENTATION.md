@@ -376,6 +376,17 @@ of intermediate facts and imported Mathlib files are not separate book items.
   part of this structure. The Heawood number uses the natural floor of the
   larger real root on the surface range of Euler characteristics.
 
+* For `p096_l07` (p. 90, PDF 96) a standard surface is the pasted polygon
+  `Pasted [a.word]` of a `Normal` form `a` without holes: two sides folded
+  together for the sphere, the handle word or the crosscap word. The theorem
+  says that two of these are homeomorphic only for equal forms. Orientability
+  of a triangulation is `Directed`, a consistent direction of its triangles.
+* `Differences.Classes X K` consists of functions `s x y` that agree near the
+  diagonal with a difference `g y - g x`, modulo the global differences. It is
+  a helper invariant, not one of the book's homology groups. Its dimension is
+  counted on a triangulation and on the standard polygons, which gives the
+  Euler number without the cellular theory of Chapter 8.
+
 ## Chapter 6
 
 * At p. 117 (PDF 123:25–29), distinguish the attaching parameter
@@ -437,6 +448,9 @@ of intermediate facts and imported Mathlib files are not separate book items.
   for a polygon with one face it is `polygonBoundary`, the vector of
   signed side counts. The closed `Normal` forms with these two values are
   then unique, and the space itself is named by Chapter 4.
+* `homology_names_surface` uses the groups computed from the triangles, edges
+  and vertices of a triangulation. Only their ranks enter: the second group
+  decides orientability and the alternating sum gives the Euler number.
 
 ## Chapter 7
 
@@ -614,6 +628,13 @@ of intermediate facts and imported Mathlib files are not separate book items.
   triviality of its own group, not recognition of arbitrary manifolds.
   Higher-dimensional recognition refers to topological homotopy spheres;
   historical research-status remarks are not present-day assertions.
+
+* In `p203_l22` (p. 197, PDF 203:22–26) the standard surfaces are the
+  polygons of `p096_l07`. Their homology is that of the complex with one face
+  and one vertex, and the sphere is given no edge. `groups_name_polygon` takes the
+  first and second groups; the group in degree zero is always infinite cyclic.
+  `loops_identify_surface` extends the statement for the fundamental group to
+  all triangulated closed connected surfaces.
 
 ## Chapter 10
 

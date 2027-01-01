@@ -124,6 +124,16 @@ import Kinsey.TopologyOfSurfaces.Chapter05.KleinCountries
 import Kinsey.TopologyOfSurfaces.Chapter05.Reclassified
 import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveShell
 import Kinsey.TopologyOfSurfaces.Chapter05.Seven
+import Kinsey.TopologyOfSurfaces.Chapter05.Seams
+import Kinsey.TopologyOfSurfaces.Chapter05.Distinct
+import Kinsey.TopologyOfSurfaces.Chapter05.Refinements
+import Kinsey.TopologyOfSurfaces.Chapter05.Differences
+import Kinsey.TopologyOfSurfaces.Chapter05.Jumps
+import Kinsey.TopologyOfSurfaces.Chapter05.PolygonClasses
+import Kinsey.TopologyOfSurfaces.Chapter05.EdgeValues
+import Kinsey.TopologyOfSurfaces.Chapter05.EdgeTurns
+import Kinsey.TopologyOfSurfaces.Chapter05.MeshClasses
+import Kinsey.TopologyOfSurfaces.Chapter05.EulerInvariant
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter06.EdgeEnds
@@ -144,6 +154,7 @@ import Kinsey.TopologyOfSurfaces.Chapter06.ThreePages
 import Kinsey.TopologyOfSurfaces.Chapter06.Betti
 import Kinsey.TopologyOfSurfaces.Chapter06.EulerComparison
 import Kinsey.TopologyOfSurfaces.Chapter06.Comparisons
+import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceGroups
 import Kinsey.TopologyOfSurfaces.Chapter07.Cellular
 import Kinsey.TopologyOfSurfaces.Chapter07.CellImages
 import Kinsey.TopologyOfSurfaces.Chapter07.Descent
@@ -201,6 +212,8 @@ import Kinsey.TopologyOfSurfaces.Chapter09.Loops
 import Kinsey.TopologyOfSurfaces.Chapter09.Configurations
 import Kinsey.TopologyOfSurfaces.Chapter09.Spiral
 import Kinsey.TopologyOfSurfaces.Chapter09.Comparison
+import Kinsey.TopologyOfSurfaces.Chapter09.LoopClasses
+import Kinsey.TopologyOfSurfaces.Chapter09.SurfaceLoops
 import Kinsey.TopologyOfSurfaces.Chapter09.ThreeSphere
 import Kinsey.TopologyOfSurfaces.Chapter10.Sperner
 import Kinsey.TopologyOfSurfaces.Chapter10.Balls
