@@ -153,15 +153,17 @@ source records. A conjunction can express several outputs of one part.
   positivity on the open ray, normalized Wronskian, ratio derivative
   and limiting ratio. The forcing terms and coefficient limits use
   independent endpoint estimates, not absolute convergence assumptions.
-- **Oscillation and null sets.** `array_bridge` connects the subdivision
-  model to the tagged-array definition in `Bruckner.ElementaryRealAnalysis`
-  Chapter 8. Chapter 6 supplies relative oscillation, expressed using
-  extended nonnegative diameters. Closed windows shrink within the domain,
-  so endpoint continuity is one-sided. `NullByPrefixes` uses open covers
-  with each finite prefix below budget; `prefix_iff` relates this to
-  summable lengths by first halving the budget. The discontinuity set is
-  the union of superlevels at thresholds `1/(n+1)`. The resulting
-  Riemann criterion applies to bounded data on nontrivial intervals.
+- **Oscillation and null sets.** Relative oscillation is an infimum of
+  extended nonnegative diameters over windows that shrink within the
+  domain, so endpoint continuity is one-sided; `oscillation_eq` identifies
+  it with Mathlib's `oscillationWithin`. `NullByPrefixes` uses open covers
+  with each finite prefix below budget; `prefix_iff` shows that this is
+  Lebesgue measure zero. The discontinuity set is the union of superlevels
+  at thresholds `1/(n+1)`. In one direction of the Riemann criterion,
+  `exceptional_cost` charges each superlevel to the cells it meets. In the
+  other, `smallGap` chains cells that lie in a small open cover of the
+  discontinuities or have small oscillation. The criterion applies to
+  bounded data on nontrivial intervals.
 
 The `answer` and `hint` fields link exercises to the corresponding source
 locations. Separate answer records cover independent claims and disputed
