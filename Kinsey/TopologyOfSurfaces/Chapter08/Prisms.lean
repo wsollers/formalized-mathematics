@@ -54,6 +54,7 @@ theorem p185_l29_orientation (t : List V) :
     abel
 abbrev TopFirstHasReversedEnds := @p185_l29_orientation
 
+-- Sign changed because of Errata Kinsey-022.
 def corrected (V : Type) := -staircase V
 
 theorem p185_l29_corrected (t : List V) :
@@ -138,6 +139,7 @@ def slide : ∀ k, intervalGroup k →ₗ[ℤ] intervalGroup (k+1)
   | 0 => LinearMap.snd ℤ ℤ ℤ
   | _+1 => 0
 
+-- Errata Kinsey-010: `theorem_8_18` states the conclusion for cycles only.
 theorem p188_l33_counterexample :
     ChainFunctionHomotopy (fun _ : unitInterval => (0 : unitInterval)) id
       contractLeft keepInterval ∧

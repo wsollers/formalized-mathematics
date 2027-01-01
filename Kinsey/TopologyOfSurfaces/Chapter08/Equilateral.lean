@@ -65,6 +65,7 @@ lemma flagWidth (x y z : E) {r : ℝ} (a : dist x y = r) (b : dist x z = r)
 
 theorem exercise_8_7_corrected (x y z : E) {r : ℝ} (a : dist x y = r) (b : dist x z = r)
     (c : dist y z = r) :
+    -- factor changed because of Errata Kinsey-021
     width x y z = r ∧ sixWidths x y z = √3 / 3 * width x y z := by
   have e : width x y z = r := by simp [diameter3,a,b,c]
   have a' := (dist_comm y x).trans a

@@ -79,7 +79,9 @@ theorem p202_l10 (c : Path x y) (p : BasedLoop y) :
   rfl
 abbrev ReturnAlongReversedConnector := @p202_l10
 
-def theorem_9_15_corrected [PathConnectedSpace X] (x y : X) :
+def theorem_9_15_corrected
+    [PathConnectedSpace X] -- added because of Errata Kinsey-001
+    (x y : X) :
     definition_9_13 x ≃* definition_9_13 y :=
   theorem_9_15_joined (PathConnectedSpace.somePath x y)
 abbrev PathConnectedBasepointIndependence := @theorem_9_15_corrected

@@ -95,11 +95,13 @@ continues in the existing `Schroder.OrderedSets` project. Its
 The [Lean workflow](.github/workflows/lean.yml) first runs
 `python scripts/check_build.py` (Python 3.11 or newer). It reports missing
 author modules and checks that each author's imports reach every Lean module
-in that directory. For Lebl, Trench, Hunter and Zorich it also checks
+in that directory. For the authors in its `LEDGER_AUTHORS` list it also checks
 for proof placeholders, matches manifest declarations and aliases to their
 files, reconciles open IDs with the issue lists and checks the links to
 corrections and counterexamples. An open source record can indicate a
-missing proof, an ambiguous statement or a false claim in the text.
+missing proof, an ambiguous statement or a false claim in the text. A
+`corrected` record is a false claim with a closed entry in `OBJECTION.md`, a
+write-up in `errata.tex` and a proved corrected version.
 The subsequent `lake build` checks the Lean proofs.
 
 ## Cascading scripts

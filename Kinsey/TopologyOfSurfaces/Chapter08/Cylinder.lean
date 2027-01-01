@@ -85,6 +85,7 @@ def Equations (a b : Action S T) (G : ∀ k, S.C k →ₗ[ℤ] T.C (k+1)) :=
   (∀ x, T.d 0 (G 0 x) = b.m 0 x - a.m 0 x) ∧
     ∀ k x, T.d (k+1) (G (k+1) x) + G k (S.d k x) = b.m (k+1) x - a.m (k+1) x
 
+-- Indices in `Equations` changed because of Errata Kinsey-009.
 theorem lemma_8_17_corrected (a b : Action S T) (h : ChainHomotopic a b) :
     ∃ G, Equations a b G := by
   obtain ⟨F,hF⟩ := h

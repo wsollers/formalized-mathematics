@@ -91,6 +91,58 @@ class BuildTests(unittest.TestCase):
         self.assertTrue(any("unresolved correction" in error for error in errors))
         self.assertTrue(any("unresolved counterexample" in error for error in errors))
 
+    def write_corrected(self, verdict="error. Misprint.", **issue):
+        self.write("Hunter/Book/coverage/manifest.json", json.dumps([
+            dict(id="one", file="Results.lean", dependencies=[], status="implemented",
+                 declaration="result", alias="Alias"),
+            dict(id="two", file="Results.lean", dependencies=[], status="corrected",
+                 errata="Hunter-001"),
+        ]))
+        row = dict(id="two", errata="Hunter-001", correction="one") | issue
+        self.write("Hunter/Book/coverage/issues.json",
+                   json.dumps({"open": [], "corrected": [row]}))
+        self.write("Hunter/Book/errata.tex", "\\erratum{Hunter-001}{p. 1}\n")
+        self.write("Hunter/Book/OBJECTION.md",
+                   f"## Hunter-001: Title\n- Status: closed\n- Verdict: {verdict}\n")
+
+    def test_corrected_record_with_confirmed_errata(self):
+        self.write_corrected()
+        self.assertEqual(list(check_build(self.root)), [])
+
+    def test_corrected_record_needs_confirmation_and_a_proof(self):
+        self.write_corrected(verdict="our misreading. See p. 2.")
+        self.assertTrue(any("unconfirmed errata" in e for e in check_build(self.root)))
+        self.write_corrected(errata="Hunter-002")
+        errors = list(check_build(self.root))
+        self.assertTrue(any("unconfirmed errata Hunter-002" in e for e in errors))
+        self.assertTrue(any("errata disagree" in e for e in errors))
+        self.write_corrected(correction="two")
+        self.assertTrue(any("unresolved correction" in e for e in check_build(self.root)))
+        self.write_corrected()
+        (self.book / "errata.tex").write_text("% \\erratum{Hunter-001}{p. 1}\n")
+        self.assertTrue(any("unconfirmed errata" in e for e in check_build(self.root)))
+
+    def test_open_record_without_module_and_open_repair(self):
+        records = json.loads((self.coverage / "manifest.json").read_text())
+        records[1]["file"] = None
+        self.write("Hunter/Book/coverage/manifest.json", json.dumps(records))
+        self.assertEqual(list(check_build(self.root)), [])
+        self.write("Hunter/Book/coverage/issues.json",
+                   '{"open": [{"id": "two", "proposed": "one"}]}')
+        self.assertTrue(any("proposed one is not open" in e for e in check_build(self.root)))
+
+    def test_declaration_forms_used_in_ledgers(self):
+        self.write("Hunter/Book/Results.lean",
+                   "namespace N\n@[simp] theorem result : True := trivial\n"
+                   "instance order : Inhabited Nat := ⟨0⟩\nabbrev Alias.{u} := @id.{u}\nend N")
+        for declaration, missing in (("N.result", False), ("order", False), ("N.other", True)):
+            self.write("Hunter/Book/coverage/manifest.json", json.dumps([
+                dict(id="one", file="Results.lean", dependencies=[], status="implemented",
+                     declaration=declaration, alias="Alias"),
+                dict(id="two", file="Results.lean", dependencies=[], status="open"),
+            ]))
+            self.assertEqual(any("missing" in e for e in check_build(self.root)), missing)
+
     def test_missing_coverage_file(self):
         (self.coverage / "manifest.json").unlink()
         self.assertTrue(any("missing coverage/manifest.json" in error

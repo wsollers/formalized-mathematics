@@ -42,6 +42,7 @@ abbrev EmptyDiscreteSetException := exercise_3_11_counterexample
 
 theorem exercise_3_11_corrected [Nonempty X] [DiscreteTopology X] (S : Set X) :
     (IsPreconnected S ↔ S.Subsingleton) ∧
+    -- nonemptiness added because of Errata Kinsey-002
     (S.Nonempty → (IsPreconnected S ↔ ∃ x, S = {x})) := by
   refine ⟨⟨fun h => h.subsingleton, fun h => h.isPreconnected⟩, ?_⟩
   rintro ⟨x,hx⟩

@@ -44,6 +44,7 @@ abbrev NoRedundancyDoesNotImplyIndependence := p256_l31_counterexample
 
 theorem p256_l31_corrected (s : Set G) :
     IntegralIndependence s ↔
+    -- all coefficients `k` excluded because of Errata Kinsey-026
     ∀ x ∈ s, ∀ k : ℤ, k • x ∈ span ℤ (s \ {x}) → k = 0 := by
   constructor
   · intro h x hx k hk

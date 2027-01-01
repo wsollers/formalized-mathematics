@@ -4,23 +4,26 @@ The source pass produced **unverified drafts**. Kinsey is now part of
 the [default build](../../BUILD.md). `implemented`
 counts original declarations with complete scripts; `referenced` counts
 direct Mathlib notions. Counts include separately identified corrections
-and counterexamples, not aliases or internal lemmas.
+and counterexamples, not aliases or internal lemmas. `corrected` counts
+printed statements that are wrong, have an entry in [errata.tex](errata.tex)
+and have a proved corrected version. They are neither implemented nor open.
+Statements whose corrected version is unproved stay open.
 
-| Unit | PDF | Implemented | Referenced | Open | Total | Exercises |
-|---|---:|---:|---:|---:|---:|---|
-| Chapter01, §1.1 | 7–12 | 45 | 2 | 2 | 49 | 1/1 drafted |
-| Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 200 | 34/34 drafted |
-| Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 152 | 0 | 65 | 217 | 9/21 fully drafted, 3 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 138 | 1 | 53 | 192 | 11/20 fully drafted, 3 partial |
-| Chapter06, §§6.1–6.4 | 122–149 | 146 | 4 | 24 | 174 | 16/18 fully drafted, 1 repaired, 1 partial |
-| Chapter07, §§7.1–7.4 | 150–175 | 152 | 4 | 18 | 174 | 12/15 fully drafted, 3 partial |
-| Chapter08, §§8.1–8.2 | 176–189 | 102 | 1 | 17 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 103 | 13 | 16 | 132 | 11/13 fully drafted, 2 partial |
-| Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 25 | 133 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 200 | 4 | 51 | 255 | 18/25 drafted, 1 repaired, 6 partial |
-| Appendix, groups | 253–261 | 107 | 11 | 1 | 119 | 13/13 drafted |
-| Book | 7–261 | 1596 | 61 | 279 | 1936 | 178/218 as printed, 5 repaired, 19 partial, 16 outstanding |
+| Unit | PDF | Implemented | Referenced | Corrected | Open | Total | Exercises |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Chapter01, §1.1 | 7–12 | 45 | 2 | 0 | 2 | 49 | 1/1 drafted |
+| Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 1 | 1 | 200 | 34/34 drafted |
+| Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 3 | 2 | 171 | 34/36 as printed, 2 repaired |
+| Chapter04, §§4.1–4.5 | 61–95 | 152 | 0 | 0 | 65 | 217 | 9/21 fully drafted, 3 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 138 | 1 | 0 | 53 | 192 | 11/20 fully drafted, 3 partial |
+| Chapter06, §§6.1–6.4 | 122–149 | 147 | 4 | 1 | 22 | 174 | 16/18 fully drafted, 1 repaired, 1 partial |
+| Chapter07, §§7.1–7.4 | 150–175 | 152 | 4 | 0 | 18 | 174 | 12/15 fully drafted, 3 partial |
+| Chapter08, §§8.1–8.2 | 176–189 | 102 | 1 | 4 | 13 | 120 | 10/13 fully drafted, 1 repaired, 1 partial |
+| Chapter09, §§9.1–9.2 | 190–204 | 103 | 13 | 2 | 14 | 132 | 11/13 fully drafted, 2 partial |
+| Chapter10, §§10.1–10.3 | 205–226 | 106 | 2 | 2 | 23 | 133 | 9/9 fully drafted |
+| Chapter11, §§11.1–11.4 | 227–252 | 200 | 4 | 2 | 49 | 255 | 18/25 drafted, 1 repaired, 6 partial |
+| Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
+| Book | 7–261 | 1597 | 61 | 16 | 262 | 1936 | 178/218 as printed, 5 repaired, 19 partial, 16 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -36,9 +39,10 @@ The full item and issue lists are in `coverage/`.
 Chapter 2 has 62 exercise records for Exercises 2.1–2.34, including the
 nine cases each of 2.1 and 2.3, the example requests, and all labeled parts.
 Exercise 2.27 uses sequence clusters, not Heine–Borel. Two unqualified
-claims remain open as printed, with separate counterexamples and repairs:
-normalization does not give a unit vector at zero, and an arbitrary selection
-of parallel bisectors need not produce a continuous odd imbalance. The
+claims have separate counterexamples and repairs. Normalization does not
+give a unit vector at zero; that claim is open. An arbitrary selection of
+parallel bisectors need not produce a continuous odd imbalance; that claim
+is corrected (Errata Kinsey-013). The
 radial homeomorphism and Theorem 2.36 each have independent draft proofs
 that avoid the respective obstruction. **Lean was not run.**
 
@@ -47,10 +51,10 @@ including both projections, all three product separation cases and each of
 the four spaces in both 3.33 and 3.34. Of these records 44 have draft
 proofs as stated. Exercises 3.6 and 3.11 have separate refutations and
 repairs: use strict rectangle bounds and require the subset itself to be
-nonempty, respectively. Three further statements remain open as printed:
-the integer-indexed reciprocal cover, boundedness of the ambient sequence
-space and infinite overlap without excluding empty opens. Each has a
-counterexample and a corrected statement. **Lean was not run.**
+nonempty, respectively (Errata Kinsey-024 and Kinsey-002). The
+integer-indexed reciprocal cover is corrected too (Errata Kinsey-025).
+Boundedness of the ambient sequence space and infinite overlap without
+excluding empty opens remain open, with counterexamples and repairs. **Lean was not run.**
 
 Chapter 4 inventories all 21 exercises in 59 records: 37 drafted, 22 open.
 The fully drafted headings are 4.1, 4.2, 4.4, 4.5, 4.8–4.10, 4.12 and
@@ -210,7 +214,7 @@ Chapter 8 inventories 26 exercise records under 13 headings; 23 have
 drafts as stated. Exercises 8.1, 8.2, 8.4–8.6 and 8.9–8.13 have drafts
 throughout. Exercise 8.3 still needs the geometric reduction to the
 standard diagram. The equilateral mesh in 8.7 and the directed prism in
-8.8(2) have separate counterexamples and repairs; 8.8(1) uses the
+8.8(2) are corrected (Errata Kinsey-021 and Kinsey-022); 8.8(1) uses the
 rectangle orientation. Cumulatively 264 of 322 exercise records have
 drafts as stated.
 
@@ -243,8 +247,8 @@ and the triviality of the three-sphere group. Alongside the overlapping
 time slices, the supplied [end restriction](Chapter09/Ends.lean) and
 [chain argument](Chapter09/EndChains.lean) for Theorem 9.2 (`p192_l11`,
 `p192_l24`, p. 186) use the actual product approximation at any depth.
-Connectedness alone is insufficient for 9.15 and 9.17. The
-path-connected version of 9.15 is drafted, but the degree-one Hurewicz
+Connectedness alone is insufficient for 9.15 and 9.17 (Errata Kinsey-001).
+The path-connected version of 9.15 is proved, but the degree-one Hurewicz
 comparison, the classification consequences and sphere recognition results
 remain open. **No compilation or Lean execution; all scripts are unverified
 drafts.**
@@ -307,8 +311,8 @@ groups have rank one; only the second has torsion. A.12(5) classifies
 all integer endomorphisms, reinforcing the counterexample to the
 finite-map assertion at `p167_l02`, not removing that issue.
 
-The sole Appendix issue is `p256_l31`: the two formulations of
-independence in A.5(2) disagree. The order-two counterexample and
+The Appendix has no open items. In `p256_l31` the two formulations of
+independence in A.5(2) disagree (Errata Kinsey-026). The order-two counterexample and
 the nonzero-coefficient correction have separate drafts. The basis
 arguments use the displayed coefficient criterion. Rank-nullity uses
 the domain of rank in A.6, with no commutativity assumed of the target.
@@ -317,12 +321,14 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,936 distinct item IDs, 279 matching open issues and 84 exclusions
-with reasons. Exclusions are outside the item totals. Open items include
-literal claims with counterexamples; a correction is not counted as a
-proof of the original.
+1,936 distinct item IDs, 262 matching open issues, 16 corrected items and
+84 exclusions with reasons. Exclusions are outside the item totals. Open
+items still include literal claims with counterexamples, because their
+verdict or their corrected proof is outstanding. A correction is not
+counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 396 have drafts and 72 are open.
+Of 468 records of kind `exercise`, 396 have drafts, 4 are corrected
+and 68 are open.
 At heading level, 178 are fully drafted as stated. Five more have
 separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 19 are partial and
 16 remain outstanding. The partial count includes the supporting

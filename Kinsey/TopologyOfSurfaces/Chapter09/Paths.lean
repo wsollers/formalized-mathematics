@@ -85,6 +85,7 @@ theorem theorem_9_10 {p p' : Path x y} {q q' : Path y z}
 abbrev ProductIndependentOfRepresentatives := @theorem_9_10
 
 theorem figure_9_12 {p p' : Path x y} {q q' : Path y z}
+    -- `q` and `q'` run from `y` to `z` because of Errata Kinsey-015
     (F : p.Homotopy p') (G : q.Homotopy q') (t : I) :
     (F.hcomp G).eval t = (F.eval t).trans (G.eval t) ∧
       F.hcomp G (t,⟨1/2,by constructor <;> norm_num⟩) = y :=

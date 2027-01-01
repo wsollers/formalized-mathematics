@@ -44,6 +44,7 @@ variable {A B C : Set Space} {R : ℝ}
 
 /-- The lower endpoint of a median interval moves by at most the largest
 displacement of a projected point. Reversal exchanges the two endpoints. -/
+-- A specific choice is made because of Errata Kinsey-013.
 theorem p213_l18_selector (h : A ⊆ closedBall 0 R) (hr : 0 < R) :
     ∃ s : Globe → ℝ, Continuous s ∧ (∀ x, s (opposite x) = 1-s x) ∧
       ∀ x, s x ∈ Icc (0:ℝ) 1 ∧ halves A (x,R - 2*R*s x) := by

@@ -94,6 +94,7 @@ theorem exercise_11_2_6 (a b : ℝ) : Through v6 a b
   exact hx.prodMk ((hasDerivAt_exp t).const_mul b)
 abbrev RiccatiAndExponential := exercise_11_2_6
 
+-- First component has the opposite sign because of Errata Kinsey-028.
 theorem figure_11_4_corrected (a b : ℝ) : Through terrain a b
     (fun t => (logistic a t,b*denominator a t ^ 2)) {t | 0 < denominator a t} := by
   refine ⟨by simp [logistic,numerator,denominator],

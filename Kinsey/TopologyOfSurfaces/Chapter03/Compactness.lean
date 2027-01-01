@@ -71,6 +71,7 @@ theorem p050_l18_counterexample :
 abbrev NegativeIndexCoversInterval := p050_l18_counterexample
 
 theorem p050_l18_corrected :
+    -- positive indices only because of Errata Kinsey-025
     definition_3_16_cover (Ioo 0 1) tailInterval ∧
     (∀ s : Finset ℕ, ¬ Ioo (0 : ℝ) 1 ⊆ ⋃ n ∈ s, tailInterval n) ∧
     ¬ IsCompact (Ioo (0 : ℝ) 1) := by

@@ -37,6 +37,7 @@ def ends (L : Links V E) (e : E) := atom (L e true) - atom (L e false)
 def incidence (L : Links V E) := definition_6_7 (ends L)
 def faces (w : F → List (E × Bool)) := definition_6_7 (fun t => rim (w t))
 
+-- Each boundary drops one degree because of Errata Kinsey-011.
 def definition_6_6_corrected (L : Links V E) (w : F → List (E × Bool)) :
     (V → Chain Empty) × (E → Chain V) × (F → Chain E) :=
   (fun _ => 0, ends L, fun t => rim (w t))

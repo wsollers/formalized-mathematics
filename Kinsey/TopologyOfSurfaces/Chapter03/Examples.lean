@@ -44,6 +44,7 @@ theorem figure_3_2 :
 abbrev RectanglesFromIntervals := figure_3_2
 
 theorem exercise_3_6_corrected :
+    -- strict bounds because of Errata Kinsey-024
     IsTopologicalBasis (boxes Ioo) ∧ definition_3_9 (definition_3_2 ℂ) (boxes Ioo) := by
   have h := (exercise_3_2 ℝ).1
   have b : IsTopologicalBasis (boxes Ioo) := by

@@ -42,6 +42,11 @@ theorem figure_6_26 (e : E) (h : s.clash e = true) :
     s.boundary (fun _ => 1) e = 2 := by norm_num [boundary,h]
 abbrev SharedEdgeDoubles := @figure_6_26
 
+theorem p142_l32 (e : E) (h : s.clash e = true) :
+    s.boundary (fun _ => 1) e = 2 ∧ s.boundary (fun _ => -1) e = -2 :=
+  ⟨s.figure_6_26 e h,by norm_num [boundary,h]⟩
+abbrev DoubledSharedEdgeOccurs := @p142_l32
+
 def coherent := ∃ t : I → ℤ, (∀ i, t i = 1 ∨ t i = -1) ∧
   ∀ e, t (s.left e) = if s.clash e then -t (s.right e) else t (s.right e)
 

@@ -109,6 +109,7 @@ theorem theorem_11_27_rectangle (P Q : XY → ℝ) (a b : XY) (hab : a ≤ b)
     (dq : ∀ x ∈ Ioo a.1 b.1 ×ˢ Ioo a.2 b.2, DifferentiableAt ℝ Q x)
     (hi : IntegrableOn (fun x => fderiv ℝ Q x (1,0) - fderiv ℝ P x (0,1)) (Icc a b)) :
     circuit P Q a b =
+      -- direction of the second derivative changed because of Errata Kinsey-008
       ∫ x in Icc a b, fderiv ℝ Q x (1,0) - fderiv ℝ P x (0,1) := by
   have e := integral_divergence_prod_Icc_of_hasFDerivAt_of_le Q (-P) (fderiv ℝ Q)
     (fun x => -fderiv ℝ P x) a b hab hq hp.neg (fun x h => (dq x h).hasFDerivAt)

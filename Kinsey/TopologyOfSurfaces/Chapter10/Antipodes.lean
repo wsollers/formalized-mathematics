@@ -97,6 +97,7 @@ theorem p212_l13 (A : Set Globe) (ha : IsClosed A) :
   ⟨continuous_infDist_pt _,fun _ => infDist_nonneg,fun h _ => ha.mem_iff_infDist_zero h⟩
 abbrev ClosedSetDistance := p212_l13
 
+-- Errata Kinsey-014: `exercise_10_5` gives the one pair that the proof needs.
 theorem p212_l16_counterexample (x : Globe) :
     IsClosed ({x} : Set Globe) ∧ infDist x {x} ≠ infDist (opposite x) {x} := by
   refine ⟨isClosed_singleton,?_⟩

@@ -23,6 +23,7 @@ theorem p041_l09 (B : Set ℂ) (p : CutLine) :
 abbrev ReversingAnOrientedCut := p041_l09
 
 theorem p041_l16 {B : Set ℂ} (hB : IsBounded B) (s : Circle → ℝ)
+    -- both hypotheses added because of Errata Kinsey-013
     (hc : Continuous s) (ho : ∀ u, s (-u) = -s u) :
     Continuous (fun u => excess B (u,s u)) ∧
     (∀ u, excess B (-u,s (-u)) = -excess B (u,s u)) ∧

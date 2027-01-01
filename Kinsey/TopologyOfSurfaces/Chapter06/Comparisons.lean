@@ -21,7 +21,7 @@ theorem p136_l08_counterexample :
   exact Bool.false_ne_true (Chapter05.respects L h id (fun _ _ => rfl))
 abbrev CycleOnDisconnectedLoops := p136_l08_counterexample
 
-theorem p142_l32_counterexample :
+theorem p142_l32_local :
     let z := rim [((0 : Fin 5),true),(1,true),(2,false)] -
       rim [(3,true),(4,false),(1,false)]
     z 1 = 2 ∧ z 0 = 1 ∧ z ≠ (2 : ℤ) • atom 1 ∧ z ≠ (-2 : ℤ) • atom 1 := by
@@ -29,7 +29,7 @@ theorem p142_l32_counterexample :
   have h : z 0 = 1 := by norm_num [z,rim,signed,atom,Finsupp.single_apply] <;> decide
   refine ⟨by norm_num [z,rim,signed,atom,Finsupp.single_apply] <;> decide,h,?_,?_⟩ <;>
     intro e <;> rw [e] at h <;> norm_num [atom,Finsupp.single_apply] at h
-abbrev DoublingIsLocal := p142_l32_counterexample
+abbrev DoublingIsLocal := p142_l32_local
 
 theorem table_6_1 :
     Answer segment (0 : ℤ →ₗ[ℤ] ℤ) ℤ Null ℤ ∧

@@ -11,9 +11,32 @@ from check_coverage import lean_code
 ROOT = Path(__file__).resolve().parents[1]
 IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([\w.]+)", re.MULTILINE)
 DECL = re.compile(
-    r"^\s*(?:(?:noncomputable|protected)\s+)?"
-    r"(?:abbrev|theorem|lemma|def|structure|inductive|class)\s+([^\s({:]+)", re.MULTILINE
+    r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|protected)\s+)?"
+    r"(?:abbrev|theorem|lemma|def|structure|inductive|class|instance)\s+([^\s({:]+)",
+    re.MULTILINE
 )
+
+LEDGER_AUTHORS = {
+    "Copson", "Hunter", "Kinsey", "Laures", "Lebl", "OSearcoid", "Trench", "Vasudeva",
+    "Wilansky", "Zorich",
+}
+
+
+def confirmed_errata(book):
+    """IDs written up in errata.tex whose objection is closed with a verdict."""
+    try:
+        written = (book / "errata.tex").read_text(encoding="utf-8")
+        objections = (book / "OBJECTION.md").read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return set()
+    confirmed = set()
+    for section in re.split(r"^## ", objections, flags=re.MULTILINE)[1:]:
+        name = section.split(":", 1)[0]
+        verdict = re.search(r"^- Verdict: (.+)", section, re.MULTILINE)
+        if (re.search(r"^- Status: closed$", section, re.MULTILINE) and verdict
+                and not verdict[1].startswith("our misreading")):
+            confirmed.add(name)
+    return confirmed & set(re.findall(r"^\\erratum\{([^}]+)\}", written, re.MULTILINE))
 
 
 def check_book(book, code):
@@ -22,35 +45,59 @@ def check_book(book, code):
             yield f"{book}: missing coverage/{filename}"
             return
     records = json.loads((book / "coverage/manifest.json").read_bytes())
-    issues = json.loads((book / "coverage/issues.json").read_bytes())["open"]
+    ledger = json.loads((book / "coverage/issues.json").read_bytes())
+    issues = ledger["open"]
+    corrected = ledger.get("corrected", [])
     ids = {item["id"] for item in records}
     if len(ids) != len(records):
         yield f"{book}: duplicate source IDs"
     open_ids = {item["id"] for item in records if item["status"] == "open"}
     if sorted(open_ids) != sorted(issue["id"] for issue in issues):
         yield f"{book}: open records and issue IDs disagree"
-    resolved = ids - open_ids
-    for issue in issues:
+    corrected_ids = {item["id"] for item in records if item["status"] == "corrected"}
+    if sorted(corrected_ids) != sorted(issue["id"] for issue in corrected):
+        yield f"{book}: corrected records and issue IDs disagree"
+    resolved = ids - open_ids - corrected_ids
+    for issue in issues + corrected:
         for key in ("counterexample", "correction", "partial", "refutation"):
             if key in issue and issue[key] not in resolved:
                 yield f"{book.name}/{issue['id']}: unresolved {key} {issue[key]}"
+        # A repair that is stated but not yet proved.
+        if "proposed" in issue and issue["proposed"] not in open_ids:
+            yield f"{book.name}/{issue['id']}: proposed {issue['proposed']} is not open"
+    confirmed = confirmed_errata(book) if corrected else set()
+    errata = {item["id"]: item.get("errata") for item in records}
+    for issue in corrected:
+        label = f"{book.name}/{issue['id']}"
+        if "correction" not in issue:
+            yield f"{label}: corrected without a proved correction"
+        if issue.get("errata") not in confirmed:
+            yield f"{label}: unconfirmed errata {issue.get('errata')}"
+        if issue.get("errata") != errata.get(issue["id"]):
+            yield f"{label}: manifest and issue errata disagree"
     names = {}
     for item in records:
-        path = book / item["file"]
         label = f"{book.name}/{item['id']}"
-        if path not in code:
+        path = book / item["file"] if item["file"] else None
+        # An open item need not have a module yet.
+        if path not in code and (path or item["status"] != "open"):
             yield f"{label}: missing module {path}"
             continue
         if missing := set(item["dependencies"]) - ids:
             yield f"{label}: unknown dependencies {sorted(missing)}"
-        if item["status"] == "open":
+        if item["status"] in {"open", "corrected"}:
             continue
         if item["status"] not in {"implemented", "referenced"}:
             yield f"{label}: unknown status {item['status']}"
         if path not in names:
-            names[path] = set(DECL.findall(code[path]))
+            # A name directly before .{u} keeps the dot.
+            names[path] = {name.rstrip(".") for name in DECL.findall(code[path])}
+            # Ledgers may qualify a name by the namespace surrounding it.
+            names[path] |= {"." + name.split(".")[-1] for name in names[path]}
         for key in ("declaration", "alias"):
-            if item[key] not in names[path]:
+            name = item[key]
+            if name not in names[path] and not (
+                    name and "." in name and "." + name.split(".")[-1] in names[path]):
                 yield f"{label}: missing {key} {item[key]} in {path.name}"
 
 
@@ -89,7 +136,7 @@ def check_build(root, counts=None):
                     pending.append(imported)
         for name in sorted(modules.keys() - seen):
             yield f"{name}: unreachable from {author}.lean"
-        if author in {"Lebl", "Trench", "Hunter", "Zorich"}:
+        if author in LEDGER_AUTHORS:
             for path, source in code.items():
                 if match := re.search(r"\b(sorry|admit|sorryAx|axiom)\b", source):
                     yield f"{path}: unexpected {match[0]}"

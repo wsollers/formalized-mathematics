@@ -110,7 +110,8 @@ def rimChart {D : Type} [TopologicalSpace D] (d : Solid (n+1) ≃ₜ D)
     ((continuous_subtype_val.comp u.continuous).subtype_mk _)⟩
 
 def definition_11_5_corrected {D : Set (Point (n+1))} (e : Coordinate n)
-    (d : Solid (n+1) ≃ₜ D) (u : Sphere n ≃ₜ Sphere n) (v : C(D,Point (n+1)))
+    (d : Solid (n+1) ≃ₜ D) -- dimension changed because of Errata Kinsey-012
+    (u : Sphere n ≃ₜ Sphere n) (v : C(D,Point (n+1)))
     (h : ∀ x, v (rimChart d u x) ≠ 0) := Winding e v (rimChart d u) h
 abbrev WindingOnBallBoundary := @definition_11_5_corrected
 
