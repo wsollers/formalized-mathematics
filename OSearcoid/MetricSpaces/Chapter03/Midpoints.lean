@@ -122,6 +122,7 @@ private theorem pairFromGrid (n k : ℕ) {x : ℝ} (member : x ∈ cantorSet)
     exact ⟨_, branchMember left digit, _, branchMember right digit,
       fun equal => different (by linarith), by linarith⟩
 
+-- Both sides are restricted to the Cantor set because of Errata OSearcoid-046.
 theorem exercise_3_9 :
     cantorSet ∩ {x | HasCantorMidpoint x} = cantorSet ∩ {x | ReducedThird x} := by
   ext x

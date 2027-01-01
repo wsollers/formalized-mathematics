@@ -31,10 +31,12 @@ theorem strictChord (exponent : 1 < p) (interior : w ∈ Ioo (0 : ℝ) 1)
   refine lt_of_le_of_lt (Real.rpow_le_rpow (abs_nonneg _) ?_ (by linarith : 0 ≤ p)) strict
   simpa [abs_mul, abs_of_pos first, abs_of_pos positive] using abs_add_le (w*a) ((1-w)*b)
 
+-- `I` is not empty because of Errata OSearcoid-057.
 theorem p238_l39 (different : x ≠ y) : (changedCoordinates x y).Nonempty :=
   not_forall.mp (mt funext different)
 abbrev DistinctTuplesHaveAChangedCoordinate := @p238_l39
 
+-- Weights that are not maximal are in `Ioo 0 1` because of Errata OSearcoid-038.
 theorem theorem_12_11_1 (different : x ≠ y) (exponent : 1 < p) :
     IsGreatest (chordSum p x y '' Icc (0 : ℝ) 1)
       (max (chordSum p x y 0) (chordSum p x y 1)) ∧
@@ -82,6 +84,7 @@ theorem p306_l52 (disjoint : Disjoint (changedCoordinates x y) (survivingCoordin
   exact .inr (Classical.byContradiction fun survives => Set.disjoint_left.mp disjoint same survives)
 abbrev DisjointChangedAndSurvivingCoordinatesGiveADichotomy := @p306_l52
 
+-- The sum is over `J`, not its complement, because of Errata OSearcoid-057.
 theorem p306_l53_corrected (positive : 0 < p)
     (disjoint : Disjoint (changedCoordinates x y) (survivingCoordinates x y w)) :
     chordSum p x y w = ∑ i ∈ Finset.univ.filter (fun i => w*x i+(1-w)*y i ≠ 0), |x i|^p ∧
@@ -108,6 +111,7 @@ theorem p306_l53_counterexample :
   norm_num [funext_iff, changedCoordinates, survivingCoordinates, chordSum, Set.ext_iff]
 abbrev OppositeSingletonsCanCancelEveryChangedCoordinate := p306_l53_counterexample
 
+-- The chosen coordinate is outside `J` because of Errata OSearcoid-057.
 theorem p306_l58_corrected (different : x ≠ y)
     (disjoint : Disjoint (changedCoordinates x y) (survivingCoordinates x y w)) :
     ∃ i, i ∉ survivingCoordinates x y w ∧ (x i ≠ 0 ∨ y i ≠ 0) := by

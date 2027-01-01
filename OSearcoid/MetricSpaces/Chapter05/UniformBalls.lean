@@ -22,6 +22,7 @@ theorem p089_l45 {f g : IntervalMap} {r : ℝ} (near : graphGap f g < r) :
   fun x => (pointBound f g x).trans_lt near
 abbrev UniformClosenessImpliesPointwiseCloseness := @p089_l45
 
+-- One bound below the radius serves all points because of Errata OSearcoid-010.
 theorem example_5_1_6_corrected (f g : IntervalMap) {r : ℝ} (_positive : 0 < r) :
     graphGap f g < r ↔ ∃ bound < r, ∀ x, |(f x).val - (g x).val| ≤ bound := by
   letI : Nonempty Chapter01.Segment := ⟨⟨0, le_rfl, zero_le_one⟩⟩
@@ -93,6 +94,7 @@ def interpolate (g h : IntervalMap) (t : ℝ) (weight : t ∈ Icc (0 : ℝ) 1) :
     convex_Icc (𝕜 := ℝ) (0 : ℝ) 1 (g x).property (h x).property weight.1
       (sub_nonneg.mpr weight.2) (by ring)⟩
 
+-- The hypotheses are strict uniform bounds because of Errata OSearcoid-010.
 theorem example_5_4_6 {f g h : IntervalMap} {r : ℝ} (_positive : 0 < r)
     (first : graphGap f g < r) (second : graphGap f h < r)
     {t : ℝ} (weight : t ∈ Icc (0 : ℝ) 1) : graphGap f (interpolate g h t weight) < r := by

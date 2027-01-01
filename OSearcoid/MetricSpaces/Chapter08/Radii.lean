@@ -36,6 +36,7 @@ theorem question_8_1_3_infinite (unbounded : ¬ BddAbove (GoodRadii f z ε)) :
   fun ⟨r, greatest⟩ => unbounded ⟨r, greatest.2⟩
 abbrev NoGreatestRadiusWhenUnbounded := @question_8_1_3_infinite
 
+-- The function is increasing because of Errata OSearcoid-017.
 theorem p144_l50 (f : X → Y) (z : X) : Monotone (GoodRadii f z) ∧
     Monotone (fun ε => (⨆ r ∈ GoodRadii f z ε, (r : EReal))) := by
   have nested : Monotone (GoodRadii f z) :=

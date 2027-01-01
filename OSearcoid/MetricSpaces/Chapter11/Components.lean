@@ -72,6 +72,7 @@ theorem p213_l15_counterexample : DiscreteTopology Empty ∧ (∅ : Set Empty).C
     ⟨isPreconnected_empty, fun _ _ _ x => nomatch x⟩, fun ⟨x, _⟩ => nomatch x⟩
 abbrev EmptyCarrierHasAnEmptyMaximalConnectedSubset := p213_l15_counterexample
 
+-- `[Nonempty X]` added because of Errata OSearcoid-032.
 theorem p213_l15_inhabited [DiscreteTopology X] [Nonempty X] :
     Component C ↔ ∃ x, C = {x} := by
   constructor
@@ -93,6 +94,7 @@ theorem p213_l16 [DiscreteTopology X] :
   exact ⟨x, rfl⟩
 abbrev DiscreteCarriersRealizeEveryCardinalityOfSingletonComponents := @p213_l16
 
+-- `[Nonempty X]` added because of Errata OSearcoid-032.
 theorem p213_l17_inhabited [Nonempty X] (component : Component C) (small : C.Countable) :
     ∃ x, C = {x} := by
   obtain ⟨x, member⟩ := componentNonempty component
@@ -193,6 +195,7 @@ theorem allSingletonsIff (X : Type*) [MetricSpace X] :
   obtain ⟨x, member⟩ := componentNonempty component
   exact ⟨x, (componentAt component member).trans (single x)⟩
 
+-- `[Nonempty X]` added because of Errata OSearcoid-032.
 theorem example_11_6_2_discrete_inhabited [Nonempty X] [DiscreteTopology X] :
     AllComponentsAreSingletons X := fun _ component => p213_l15_inhabited.mp component
 abbrev InhabitedDiscreteSpacesAreTotallyDisconnected := @example_11_6_2_discrete_inhabited

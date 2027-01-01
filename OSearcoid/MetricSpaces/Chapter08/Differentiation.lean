@@ -41,6 +41,7 @@ theorem p303_l31_counterexample (u v : ℝ) : ¬ |u - v| < ε * |(0 : ℝ)| / 4 
   simpa using abs_nonneg (u - v)
 abbrev StrictApproximationWithZeroIncrementIsImpossible := @p303_l31_counterexample
 
+-- `nonzero` added because of Errata OSearcoid-049.
 theorem p303_l33 (pointwise : ∀ x ∈ Icc a b, Tendsto (fun n => F n x) atTop (𝓝 (g x)))
     (uniform : TendstoUniformlyOn D p atTop (Icc a b)) (center : z ∈ Icc a b)
     (endpoint : z+h ∈ Icc a b) (nonzero : h ≠ 0) (positive : 0 < ε) :
@@ -88,6 +89,7 @@ theorem intervalIncrement {f d : ℝ → ℝ} {u v : ℝ}
       (Icc_mem_nhds interior.1 interior.2)).hasDerivWithinAt
   exact (regular.mono inside).intervalIntegrable
 
+-- The bound is on the absolute value because of Errata OSearcoid-050.
 theorem p303_l37 {f d : ℝ → ℝ}
     (derivative : ∀ x ∈ Icc a b, HasDerivWithinAt f (d x) (Icc a b) x)
     (regular : ContinuousOn d (Icc a b)) (continuous : ContinuousOn p (Icc a b))

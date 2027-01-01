@@ -37,6 +37,7 @@ theorem p165_l29 (compact : IsCompact S) (continuous : ContinuousOn f S) :
   compact.uniformContinuousOn_of_continuous continuous
 abbrev ContinuousOnCompactSetsIsUniform := @p165_l29
 
+-- `f` is continuous on the whole space because of Errata OSearcoid-027.
 theorem theorem_9_1_5 (nearest : definition_7_11_2 X) (continuous : Continuous f)
     (bounded : IsBounded S) : UniformContinuousOn f S := by
   letI := theorem_7_11_1_i.mp nearest
@@ -107,6 +108,7 @@ theorem theorem_9_2_1_ii (uniform : UniformContinuous f) (total : TotallyBounded
     TotallyBounded (f '' S) := total.image uniform
 abbrev UniformMapsPreserveTotalBoundedness := @theorem_9_2_1_ii
 
+-- The image is that of the compact subset because of Errata OSearcoid-022.
 theorem theorem_9_2_1_iii (uniform : UniformContinuous f) (compact : IsCompact S) :
     IsCompact (f '' S) := compact.image uniform.continuous
 abbrev UniformMapsPreserveCompactSets := @theorem_9_2_1_iii
@@ -119,6 +121,7 @@ theorem totalImage (uniform : UniformContinuousOn f S) (total : TotallyBounded S
   simpa only [image_univ, Set.range_restrict] using
     internal.image (uniformContinuousOn_iff_restrict.mp uniform)
 
+-- `≤` instead of `<` because of Errata OSearcoid-021.
 theorem p168_l18_bound {ε : ℝ} (positive : 0 < ε)
     (pairs : ∀ x ∈ S, ∀ y ∈ S, dist (f x) (f y) < ε) : diam (f '' S) ≤ ε :=
   diam_le_of_forall_dist_le positive.le (forall_mem_image.mpr fun x first =>

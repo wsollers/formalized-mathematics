@@ -147,6 +147,7 @@ theorem p094_l29_counterexample :
   rw [compl_univ, (example_2_2_2 _).2]
 abbrev WholePlaneHasInfiniteClearance := p094_l29_counterexample
 
+-- `proper` added because of Errata OSearcoid-007.
 theorem example_5_2_6_proper {U : Set (Euclidean 2)} (opened : IsOpen U) (proper : U ≠ univ) :
     U = ⋃ x ∈ U, squareAt x (infDist x Uᶜ / √2) := by
   have rootPositive : 0 < √(2:ℝ) := by positivity

@@ -154,6 +154,7 @@ theorem p199_l111_counterexample : CompleteSpace Empty ∧
   exact ⟨inferInstance,dense_univ,isOpen_univ,fun ⟨x,_⟩ => nomatch x⟩
 abbrev DensityInTheEmptySpaceDoesNotGiveInhabitants := p199_l111_counterexample
 
+-- `[Nonempty X]` added because of Errata OSearcoid-030.
 theorem p199_l111_nonempty [Nonempty X] [CompleteSpace X] {family : Set (Set X)}
     (small : family.Countable) (opened : ∀ U ∈ family, IsOpen U)
     (dense : ∀ U ∈ family, Dense U) : (⋂₀ family).Nonempty :=
@@ -217,6 +218,7 @@ theorem question_10_11_6_counterexample :
   ⟨inferInstance,inferInstance,by ext x; cases x⟩
 abbrev EmptySpaceIsCountableCompleteAndHasNoIsolatedPoint := question_10_11_6_counterexample
 
+-- `[Nonempty X]` added because of Errata OSearcoid-030.
 theorem question_10_11_6_nonempty [Countable X] [Nonempty X] [CompleteSpace X] :
     (IsolatedPoints (univ : Set X)).Nonempty :=
   nonempty_iff_ne_empty.mpr fun none => p202_l36 none (theorem_10_11_4 X)
@@ -270,6 +272,7 @@ theorem p304_l56_counterexample :
   exact fun dense => dense.nonempty.ne_empty rfl
 abbrev EmptyFamilyDistinguishesUnionAndIntersectionComplementTests := p304_l56_counterexample
 
+-- The sets compared are unions because of Errata OSearcoid-053.
 theorem exercise_10_8_ii (test : denseComplementTest X) : emptyInteriorTest X := by
   intro family countable thin
   apply interior_eq_empty_iff_dense_compl.mpr

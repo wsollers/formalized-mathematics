@@ -50,6 +50,7 @@ theorem finiteEvaluationCode {A : Type (max u v)} [MetricSpace A] {S : Set A}
   linarith [dist_triangle (evaluate x f) (test f) (evaluate x g),
     dist_triangle_right (test f) (evaluate x g) (test g), evaluationError f, evaluationError g]
 
+-- The proof uses finite covers, not one subsequence, because of Errata OSearcoid-036.
 theorem theorem_12_8_1 [Nonempty D] {S : Set (BMap D Y)}
     (evaluate : D → (S →ᵇ Y)) (values : ∀ x f, evaluate x f = p172_l15 S x f)
     (total : TotallyBounded (range evaluate)) :

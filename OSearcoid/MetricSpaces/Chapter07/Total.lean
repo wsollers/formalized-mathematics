@@ -116,6 +116,7 @@ theorem p131_l27_counterexample :
   simp [infinite_univ, totallyBounded_singleton]
 abbrev ConstantSequenceGivesZeroQuarterDiameter := p131_l27_counterexample
 
+-- `≤` half the diameter, so that zero diameter is covered, because of Errata OSearcoid-016.
 theorem p131_l42 {x : ℕ → X} (total : TotallyBounded (range x))
     {J : Set ℕ} (infinite : J.Infinite) :
     ∃ K ⊆ J, K.Infinite ∧ diam (x '' K) ≤ diam (x '' J) / 2 := by

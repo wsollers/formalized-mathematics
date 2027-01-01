@@ -15,6 +15,7 @@ abbrev TheWholeSpaceCoverHasInfiniteComplementClearance := p223_l40_counterexamp
 
 variable {X : Type*} [MetricSpace X] [CompactSpace X]
 
+-- `proper` added because of Errata OSearcoid-007.
 theorem p223_l43 {family : Set (Set X)} (cover : OpenCover univ family)
     (proper : ∀ U ∈ family, U ≠ univ) :
     LipschitzWith 1 (fun x : X => ⨆ U : family, infDist x (U.val)ᶜ) := by
@@ -49,6 +50,7 @@ theorem p223_l44 [Nonempty X] {family : Set (Set X)} (cover : OpenCover univ fam
   exact ⟨w, positive.trans_le (le_ciSup bound ⟨U, member⟩), fun x => minimum (mem_univ x)⟩
 abbrev TheProperCoverClearanceHasAPositiveMinimum := @p223_l44
 
+-- The radius is smaller than the minimum because of Errata OSearcoid-035.
 theorem p223_l48_smaller {family : Set (Set X)} (cover : OpenCover univ family) :
     ∃ r > 0, ∀ x : X, ∃ U ∈ family, ball x r ⊆ U := by
   obtain ⟨r, positive, inside⟩ :=

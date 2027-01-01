@@ -152,6 +152,7 @@ theorem p247_l27_counterexample [MetricSpace X] (S : Set X) :
     IsOpen (∅ : Set X) ∧ ¬ (S ∩ ∅).Nonempty := by simp
 abbrev EvenDenseSubsetsMissTheEmptyOpenSet := @p247_l27_counterexample
 
+-- `present` added because of Errata OSearcoid-039.
 theorem p247_l27_corrected [MetricSpace X] {S V : Set X} (dense : Dense S)
     (opened : IsOpen V) (present : V.Nonempty) : (S ∩ V).Nonempty := by
   rw [inter_comm]

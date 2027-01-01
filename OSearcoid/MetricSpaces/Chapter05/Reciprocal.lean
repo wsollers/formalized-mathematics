@@ -10,6 +10,7 @@ abbrev Ray := Ioi (0 : ℝ)
 def rayInterval (a b : ℝ) : Set Ray := {x | a < x.val ∧ x.val < b}
 def reciprocalBall (x : Ray) (r : ℝ) : Set Ray := {y | |y.val⁻¹ - x.val⁻¹| < r}
 
+-- The left endpoint can be zero because of Errata OSearcoid-011.
 theorem example_5_3_2_usual (x : Ray) {r : ℝ} (positive : 0 < r) :
     ball x r = rayInterval (max 0 (x.val-r)) (x.val+r) ∧
     max 0 (x.val-r) < x.val+r := by
@@ -21,6 +22,7 @@ theorem example_5_3_2_usual (x : Ray) {r : ℝ} (positive : 0 < r) :
   simp [rayInterval, max_lt_iff, show 0 < y.val from y.property]
 abbrev UsualRayBallHasPossiblyZeroLowerEndpoint := @example_5_3_2_usual
 
+-- `0 < a` is needed because of Errata OSearcoid-011.
 theorem example_5_3_2_interval {a b : ℝ} (positive : 0 < a) (order : a < b) :
     let center : Ray := ⟨2*a*b/(a+b), by
       have posB : 0 < b := positive.trans order

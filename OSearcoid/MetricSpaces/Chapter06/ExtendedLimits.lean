@@ -180,6 +180,7 @@ theorem p104_l39_counterexample (m : ℕ) :
   simp [descending] at later
 abbrev NegativeCountingTailIsNotItsFirstSingleton := p104_l39_counterexample
 
+-- The members are `-n`, not `-m`, because of Errata OSearcoid-014.
 theorem p104_l39_tail (m : ℕ) : SequenceTail descending m =
     {y | ∃ n ≥ m, y = -((n : ℝ) + 1)} := by
   ext y

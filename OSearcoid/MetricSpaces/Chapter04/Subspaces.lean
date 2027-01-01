@@ -7,6 +7,7 @@ open Set Metric Chapter02 Chapter03
 
 variable {X : Type*} [MetricSpace X] {Z S : Set X}
 
+-- The trace is on the subspace, `V ∩ Z`, because of Errata OSearcoid-047.
 theorem theorem_4_4_1 (Z : Set X) (V : Set Z) :
     IsOpen V ↔ ∃ U : Set X, IsOpen U ∧ Subtype.val ⁻¹' U = V :=
   Topology.IsInducing.subtypeVal.isOpen_iff

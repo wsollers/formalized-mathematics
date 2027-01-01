@@ -90,6 +90,7 @@ theorem p255_l33 {ι : Type*} [Fintype ι] (basis : Module.Basis ι K V) :
   exact Finset.sum_le_sum fun i _ => by simpa using norm_add_le (basis.repr x i) (basis.repr y i)
 abbrev TheSumOfAbsoluteBasisCoordinatesIsANorm := @p255_l33
 
+-- `[Nonempty ι]` added because of Errata OSearcoid-002.
 theorem p256_l03_nonempty {ι : Type*} [Fintype ι] [Nonempty ι] (basis : Module.Basis ι K V) :
     ∃ m, IsGreatest (range (fun i => first (basis i))) m := by
   obtain ⟨index, _, longest⟩ := Finset.exists_max_image Finset.univ

@@ -49,6 +49,7 @@ theorem p067_l34 (A : Set ℝ) : interior rationalLine ⊆ A ∧ A ⊆ closure r
   exact ⟨empty_subset _, subset_univ _⟩
 abbrev EveryRealSetBetweenRationalExtremes := p067_l34
 
+-- `first` and `second` ask for nondegenerate intervals because of Errata OSearcoid-005.
 theorem p067_l35 {A : Set ℝ} {a b c d : ℝ} (first : a < b) (second : c < d)
     (inSet : Ioo a b ⊆ A) (inComplement : Ioo c d ⊆ Aᶜ) :
     interior A ≠ ∅ ∧ closure A ≠ univ := by

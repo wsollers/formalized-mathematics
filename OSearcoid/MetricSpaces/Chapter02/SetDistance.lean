@@ -61,6 +61,7 @@ theorem example_2_7_4_singletons (a b : X) : SetDistance {a} {b} = edist a b := 
   simp [SetDistance, definition_2_7_1]
 abbrev SetDistanceOnSingletons := @example_2_7_4_singletons
 
+-- `[Nontrivial X]` added because of Errata OSearcoid-003.
 theorem example_2_7_4_failure (X : Type*) [MetricSpace X] [Nontrivial X] :
     ∃ A B C : Set X, A.Nonempty ∧ B.Nonempty ∧ C.Nonempty ∧ A ≠ B ∧
       SetDistance A B = 0 ∧ SetDistance A B + SetDistance B C < SetDistance A C := by

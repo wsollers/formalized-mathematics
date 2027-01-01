@@ -51,6 +51,7 @@ theorem p178_l16_counterexample :
   simpa using strict 0 0
 abbrev StrictFactorBoundsFailOnEqualArguments := p178_l16_counterexample
 
+-- The points are distinct because of Errata OSearcoid-026.
 theorem p178_l16_distinct : StrongContraction f ↔
     ∃ k ∈ Ico (0:ℝ) 1, ∀ a b, a ≠ b → dist (f a) (f b) < k * dist a b := by
   constructor
@@ -96,6 +97,7 @@ theorem halfSquareRatio (a b : UnitInterior) :
     (a.val+b.val)/2 * (a.val-b.val) by ring, abs_mul,
     abs_of_pos (half_pos (add_pos a.property.1 b.property.1))]
 
+-- The points are distinct because of Errata OSearcoid-026.
 theorem question_9_9_3_distinct :
     (∀ a b, a ≠ b → dist (halveSquare a) (halveSquare b) < dist a b) ∧
       ¬ StrongContraction halveSquare := by

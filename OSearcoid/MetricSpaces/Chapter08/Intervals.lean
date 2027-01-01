@@ -201,6 +201,7 @@ theorem p302_l36 {S : Set ℝ} (closed : IsClosed S) {f : ℝ → ℝ} (continuo
   exact near.not_ge ((small.trans vertical).le.trans (planeGaps p q).2)
 abbrev ContinuousFunctionsOnClosedRealDomainsHaveClosedPlaneGraphs := @p302_l36
 
+-- Closed graphs replace closed ranges because of Errata OSearcoid-020.
 theorem exercise_8_8_graph {S : Set ℝ} : IsClosed S ↔
     ∀ f : ℝ → ℝ, ContinuousOn f S → IsClosed (planeGraph S f) :=
   ⟨fun closed _ continuous => p302_l36 closed continuous,

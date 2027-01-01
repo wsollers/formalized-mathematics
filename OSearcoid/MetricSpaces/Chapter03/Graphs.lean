@@ -186,6 +186,7 @@ theorem example_3_3_5_axis : axisSegment ⊆ Boundary sineGraph \ sineGraph := b
     (show x < ε from small)
 abbrev VerticalLimitSegmentOutsideGraph := example_3_3_5_axis
 
+-- The graph is over the positive reals only because of Errata OSearcoid-006.
 theorem exercise_3_4 : Boundary sineGraph = sineGraph ∪ axisSegment := by
   refine Subset.antisymm ?_ (union_subset example_3_3_5_graph
     (fun _ member => (example_3_3_5_axis member).1))

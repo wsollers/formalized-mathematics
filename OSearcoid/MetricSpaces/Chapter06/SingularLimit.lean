@@ -58,6 +58,7 @@ theorem p113_l40_counterexample :
   norm_num [errorOn, cutoff, height, traceOf, singular]
 abbrev DegenerateEndpointIntegralDoesNotDetermineValue := p113_l40_counterexample
 
+-- `proper : a < 1` added because of Errata OSearcoid-015.
 theorem p113_l40_proper {g : Curves} {a : ℝ} (positive : 0 < a) (proper : a < 1)
     (zero : errorOn g a = 0) : EqOn (traceOf g) singular (Icc a 1) := by
   have regular : ContinuousOn singular (Icc a 1) :=

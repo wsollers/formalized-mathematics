@@ -1,0 +1,688 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% \erratum{ID}{location}
+\newcommand{\erratum}[2]{\subsection*{#1\quad\normalfont #2}}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title{Errata for M.~\'O Searc\'oid, \emph{Metric Spaces}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent
+These entries are in page order; the printed answers come at the end. Missing
+numbers are misreadings of our own; see \texttt{OBJECTION.md}, where the numbers
+were assigned. They cover the 2007 Springer edition; later printings were not
+checked. Pages are printed pages, with the PDF page in parentheses. The PDF page
+is 16 to 19 more than the printed page. Lean files are relative to
+\texttt{OSearcoid/MetricSpaces}. ``Proved'' means that the corrected statement
+has a complete Lean proof. Where only a step in a proof is wrong, the named Lean
+result is the corrected step or a proof that avoids it.
+
+The book allows the empty metric space (Example 1.1.4), counts $[a,a]$ as an
+interval (Definition B.8.2) and gives an empty intersection no meaning
+(Section B.11). Entries about empty sets and one-point intervals rest on these
+conventions.
+
+\erratum{OSearcoid-001}{Example 1.7.7, p.~17 (PDF 36)}
+\field{Printed:} The function $x\mapsto|x|_p$ is another norm on $\mathbf Q$,
+regarded as a vector space over itself.
+\field{Problem:} With the usual absolute value on the scalars, multiplying by
+$p$ would have to multiply the norm by $p$. It divides it by $p$.
+\field{Fix:} Use $|x|_p$ for the scalars as well.
+\field{Affects:} This example only.
+\field{Lean:} \lean{p036_l46_counterexample}, \lean{example_1_7_7}
+(\texttt{Chapter01/Norms.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-002}{Question 1.7.10, p.~18 (PDF 37); Proof of Theorem
+13.5.4, p.~240 (PDF 256)}
+\field{Printed:} A norm is defined as the largest modulus of a coefficient in a
+basis. Later, the set of norms of the basis vectors has a maximum element.
+\field{Problem:} The zero space has an empty basis, so there is nothing to take
+the maximum of.
+\field{Fix:} Take the maximum to be $0$ in the first case. In the second, treat
+the zero space separately.
+\field{Affects:} These two places. Theorem 13.5.4 is correct.
+\field{Lean:} \lean{p037_l29_counterexample}, \lean{question_1_7_10}
+(\texttt{Chapter01/BasisNorm.lean}); \lean{p256_l03_empty},
+\lean{p256_l03_nonempty} (\texttt{Chapter13/Norms.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-003}{Example 2.7.4, p.~30 (PDF 49)}
+\field{Printed:} dist is not a metric on the non-empty subsets of $X$, because
+the triangle inequality fails and distinct subsets can be zero distance apart.
+\field{Problem:} If $X$ has only one point it has only one non-empty subset,
+and dist is a metric.
+\field{Fix:} Assume that $X$ has at least two points.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p049_l15_counterexample}, \lean{example_2_7_4_failure}
+(\texttt{Chapter02/SetDistance.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-004}{Proof of Theorem 3.3.1, p.~39 (PDF 58)}
+\field{Printed:} If $F\neq X$ is finite and $x$ is not in $F$, some member of
+$F$ is at distance dist$(x,F)$ from $x$.
+\field{Problem:} If $F$ is empty there is no such member.
+\field{Fix:} Treat the empty set separately. Its boundary is empty.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p058_l08_counterexample}, \lean{p058_l09}
+(\texttt{Chapter03/Components.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-005}{Question 3.7.4, p.~48 (PDF 67)}
+\field{Printed:} If $A$ includes an interval and its complement includes
+another, then $A$ has neither empty interior nor closure equal to $\mathbf R$.
+\field{Problem:} The book counts $[a,a]$ as an interval. The set $\{0\}$ and
+its complement both include intervals of this kind, but $\{0\}$ has empty
+interior.
+\field{Fix:} Say non-degenerate intervals.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p067_l35_counterexample}, \lean{p067_l35}
+(\texttt{Chapter03/Inclusions.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-006}{Q 3.4, p.~50 (PDF 69)}
+\field{Printed:} The set of points $(x,\sin(1/x))$ with $x$ in $\mathbf R^+$ is
+the graph of the function defined on $\mathbf R\setminus\{0\}$.
+\field{Problem:} It is only the half of that graph with positive $x$.
+\field{Fix:} The function should be defined on $\mathbf R^+$.
+\field{Affects:} The wording of the exercise. Its conclusion is correct for the
+displayed set.
+\field{Lean:} \lean{p069_l30_counterexample}, \lean{exercise_3_4}
+(\texttt{Chapter03/Graphs.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-007}{Proof of Theorem 4.5.1, p.~63 (PDF 81); Example 5.2.6,
+p.~77 (PDF 94); Proof of Theorem 12.1.3, (x) implies (i), p.~207 (PDF 223);
+Answer to Q 5.9, p.~283 (PDF 299)}
+\field{Printed:} The distance from a point to the complement of an open set
+(or, in Q 5.9, to the other closed set) is used as a positive real number.
+\field{Problem:} If the open set is the whole space, or the other closed set is
+empty, the distance is infinite.
+\field{Fix:} In the first place use any positive real number below all the
+distances. In the others treat this case separately.
+\field{Affects:} These four places. All the results are correct.
+\field{Lean:} \lean{p081_l16_counterexample}, \lean{p081_l17}
+(\texttt{Chapter04/Products.lean}); \lean{p094_l29_counterexample},
+\lean{example_5_2_6_proper} (\texttt{Chapter05/Neighborhoods.lean});
+\lean{p223_l40_counterexample}, \lean{p223_l43}
+(\texttt{Chapter12/Clearance.lean}); \lean{p299_l35_counterexample},
+\lean{exercise_5_9_separate} (\texttt{Chapter05/Separation.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-008}{Q 4.24, p.~69 (PDF 87)}
+\field{Printed:} If $S$ is dense in a product, then each projection of $S$ is
+dense in its factor.
+\field{Problem:} If one factor is empty the product is empty. The empty set is
+then dense in the product, but its projection is not dense in a non-empty
+factor.
+\field{Fix:} Assume that the factors are not empty.
+\field{Affects:} The first part of the exercise only.
+\field{Lean:} \lean{p087_l21_counterexample}, \lean{exercise_4_24_projection}
+(\texttt{Chapter04/ProductDensity.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-009}{Example 5.1.5, p.~72 (PDF 89)}
+\field{Printed:} The ball of radius $2$ about $(0,0)$ is the set where
+$x_1^2+x_2^2<4$.
+\field{Problem:} In the metric of 1.1.15 each point other than the origin is
+one unit further from the origin than its Euclidean distance.
+\field{Fix:} The condition should be $x_1^2+x_2^2<1$.
+\field{Affects:} This display only.
+\field{Lean:} \lean{p089_l24_counterexample}, \lean{example_5_1_5_corrected}
+(\texttt{Chapter05/Exceptions.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-010}{Example 5.1.6, p.~72 (PDF 89); Example 5.4.6, p.~80
+(PDF 97)}
+\field{Printed:} In the supremum metric, the open ball of radius $r$ about $f$
+is the set of $g$ with $|f(x)-g(x)|<r$ for all $x$.
+\field{Problem:} The functions need not be continuous. The differences can all
+be less than $r$ and still have supremum $r$, and then $g$ is not in the ball.
+\field{Fix:} Replace the condition by $\sup|f(x)-g(x)|<r$.
+\field{Affects:} The description of the ball, and the same step in Example
+5.4.6. The ball is still convex.
+\field{Lean:} \lean{p089_l47_counterexample}, \lean{example_5_1_6_corrected},
+\lean{p097_l22}, \lean{example_5_4_6} (\texttt{Chapter05/UniformBalls.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-011}{Example 5.3.2, balls of the usual metric, p.~78 (PDF
+95); Example 5.3.2, comparison with the inverse metric, p.~78 (PDF 95)}
+\field{Printed:} The open balls of $\mathbf R^+$ with the usual metric are the
+intervals $(a,b)$ with $a,b$ in $\mathbf R^+$, and each is also a ball of the
+inverse metric.
+\field{Problem:} The ball of radius $1$ about $1$ is $(0,2)$. It is not in the
+list, and it is not a ball of the inverse metric, whose balls all have a
+positive left endpoint.
+\field{Fix:} Allow $a=0$ in the list. The second statement is correct for
+$a>0$.
+\field{Affects:} This example. The two metrics still have the same open sets.
+\field{Lean:} \lean{p095_l07_counterexample}, \lean{example_5_3_2_usual},
+\lean{example_5_3_2_interval} (\texttt{Chapter05/Reciprocal.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-012}{Question 5.4.7, p.~80 (PDF 97)}
+\field{Printed:} A subset of a real linear space that is convex and balanced
+and meets each ray in the stated way is the open unit ball of a norm.
+\field{Problem:} In the zero space there are no rays to test, so the empty set
+passes. It is not a unit ball.
+\field{Fix:} Assume that the set is not empty.
+\field{Affects:} The zero space only.
+\field{Lean:} \lean{p097_l45_counterexample}, \lean{question_5_4_7_corrected}
+(\texttt{Chapter05/Gauge.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-013}{Summary of Chapter 5, p.~81 (PDF 98)}
+\field{Printed:} Balls in normed linear spaces are all convex and balanced.
+\field{Problem:} Balanced is defined as symmetric about $0$ (p.~80). A ball
+about another point need not be.
+\field{Fix:} Say that each ball is symmetric about its own centre.
+\field{Affects:} This sentence only. The text on p.~80 speaks of unit balls
+about $0$.
+\field{Lean:} \lean{p098_l37_counterexample}, \lean{p098_l38}
+(\texttt{Chapter05/Normed.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-014}{Example 6.3.5, p.~87 (PDF 104)}
+\field{Printed:} The $m$th tail of the sequence $x_n=-n$ is $\{-m: m\le n\}$.
+\field{Problem:} The set should list the values $-n$, not the single value
+$-m$.
+\field{Fix:} The set should be $\{-n: m\le n\}$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p104_l39_counterexample}, \lean{p104_l39_tail}
+(\texttt{Chapter06/ExtendedLimits.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-015}{Example 6.8.6, p.~96 (PDF 113)}
+\field{Printed:} The integral over $[1/p^2,1]$ is zero, so $g(t)=1/\sqrt t$ on
+that interval, for each $p$ in $\mathbf N$.
+\field{Problem:} For $p=1$ the interval is the single point $1$. Every integral
+over it is zero, so nothing follows about $g(1)$.
+\field{Fix:} Use $p\ge2$. The value at $1$ is then covered as well.
+\field{Affects:} This step only. The example is correct.
+\field{Lean:} \lean{p113_l40_counterexample}, \lean{p113_l40_proper}
+(\texttt{Chapter06/SingularLimit.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-016}{Proof of Theorem 7.8.2, p.~114 (PDF 131)}
+\field{Printed:} A set of diameter $D$ is covered by finitely many balls of
+radius $D/4$.
+\field{Problem:} The sequence may take only one value on the chosen index set.
+Then $D=0$, and balls must have positive radius.
+\field{Fix:} If $D=0$, keep the whole index set.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p131_l27_counterexample}, \lean{p131_l42}
+(\texttt{Chapter07/Total.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-017}{Question 8.1.3, p.~127 (PDF 144)}
+\field{Printed:} The function $\varepsilon\mapsto\sup S_{z,\varepsilon}$ is
+decreasing, since $\sup S_{z,\mu}\le\sup S_{z,\varepsilon}$ when
+$\mu<\varepsilon$.
+\field{Problem:} The inequality says that the function is increasing.
+\field{Fix:} Replace decreasing by increasing.
+\field{Affects:} This word only.
+\field{Lean:} \lean{p144_l50_counterexample}, \lean{p144_l50}
+(\texttt{Chapter08/Radii.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-018}{Question 8.1.3, last example, p.~128 (PDF 145)}
+\field{Printed:} The stated ratio holds for each $\varepsilon$ in
+$[0,1/2^{n+1}]$.
+\field{Problem:} The set $S_{z,\varepsilon}$ and the ratio are defined only for
+$\varepsilon>0$.
+\field{Fix:} The interval should be open at $0$.
+\field{Affects:} This line only.
+\field{Lean:} \lean{p145_l61_counterexample}, \lean{p145_l67}
+(\texttt{Chapter08/Staircase.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-019}{Example 8.5.2, pp.~136--137 (PDF 153--154)}
+\field{Printed:} If $g\circ f$ is continuous, then the restriction of $g$ to
+the range of $f$ is continuous.
+\field{Problem:} Let $f$ be the identity from $\mathbf R$ with the discrete
+metric to $\mathbf R$ with the usual metric. Then $g\circ f$ is continuous for
+every $g$.
+\field{Fix:} Assume also that $f$ is a quotient map onto its range (a subset of
+the range is open whenever its inverse image is open).
+\field{Affects:} This sentence. The example after it is correct.
+\field{Lean:} \lean{p153_l34_counterexample}, \lean{p153_l34_quotient}
+(\texttt{Chapter08/Composition.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-020}{Q 8.8, p.~145 (PDF 162)}
+\field{Printed:} Every continuous real function with domain $S$ has closed
+range if and only if $S$ is closed in $\mathbf R$.
+\field{Problem:} The set $\mathbf R$ is closed, but the exponential function on
+it has range $(0,\infty)$, which is not closed.
+\field{Fix:} Replace closed range by closed graph. The printed answer (p.~286)
+proves that statement.
+\field{Affects:} The exercise. Its other direction is correct as printed.
+\field{Lean:} \lean{exercise_8_8_counterexample}, \lean{exercise_8_8_graph}
+(\texttt{Chapter08/Intervals.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-021}{Proof of Theorem 9.2.1(i), p.~151 (PDF 168)}
+\field{Printed:} If $e(f(a),f(b))<\varepsilon$ whenever $d(a,b)<\delta$, and
+$B$ has diameter less than $\delta$, then $f(B)$ has diameter less than
+$\varepsilon$.
+\field{Problem:} The diameter is a supremum. It can equal $\varepsilon$ when
+all the distances are less than $\varepsilon$.
+\field{Fix:} The diameter is at most $\varepsilon$. Start with $\varepsilon/2$
+if a strict bound is wanted.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p168_l18_counterexample}, \lean{p168_l18_bound}
+(\texttt{Chapter09/Uniform.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-022}{Proof of Theorem 9.2.1(iii), p.~151 (PDF 168)}
+\field{Printed:} The sequence is arbitrary in $f(X)$, so $f(X)$ is compact.
+\field{Problem:} The sequence was chosen in $f(S)$, where $S$ is the compact
+subset. The space $X$ need not be compact.
+\field{Fix:} Replace $f(X)$ by $f(S)$ three times.
+\field{Affects:} Misprint in the last lines of the proof. The theorem is
+correct.
+\field{Lean:} \lean{p168_l36_counterexample}, \lean{theorem_9_2_1_iii}
+(\texttt{Chapter09/Uniform.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-023}{Proof of Theorem 9.5.1, p.~157 (PDF 174)}
+\field{Printed:} If $f'$ is not bounded, then for each $r>0$ some slope
+$(f(b)-f(a))/(b-a)$ is greater than $r$.
+\field{Problem:} The derivative may be unbounded only below. Then all the
+slopes can be negative.
+\field{Fix:} Use the absolute value of the slope.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p174_l17_counterexample}, \lean{p174_l17_absolute}
+(\texttt{Chapter09/Slopes.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-025}{Theorem 9.7.1 and its proof, p.~158 (PDF 175)}
+\field{Printed:} dist$(A,B)>0$ for all $A,B$ in the finite collection. The set
+of these distances and of the numbers $\gamma_A$ has a minimum in $\mathbf
+R^+$.
+\field{Problem:} The distance from $A$ to itself is $0$, so the condition
+cannot hold for a non-empty collection. For the empty collection there is no
+minimum.
+\field{Fix:} Take only $A\neq B$. If the collection is empty there is nothing
+to prove.
+\field{Affects:} The condition in the theorem and one line of the proof.
+\field{Lean:} \lean{p175_l35_counterexample}, \lean{theorem_9_7_1}
+(\texttt{Chapter09/Unions.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-026}{Question 9.9.3, strict factor, p.~161 (PDF 178);
+Question 9.9.3, the example, p.~161 (PDF 178)}
+\field{Printed:} There is $k<1$ with $d(f(x),f(y))<k\,d(x,y)$, and $x\mapsto
+x^2/2$ satisfies $d(f(a),f(b))<d(a,b)$ for all $a,b$.
+\field{Problem:} If the two points are equal, both sides are $0$.
+\field{Fix:} Assume that the points are distinct.
+\field{Affects:} This question only. Its answer is correct.
+\field{Lean:} \lean{p178_l16_counterexample}, \lean{p178_l16_distinct},
+\lean{p178_l23_counterexample}, \lean{question_9_9_3_distinct}
+(\texttt{Chapter09/Contractions.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-027}{Summary of Chapter 9, p.~162 (PDF 179)}
+\field{Printed:} Every continuous function defined on a bounded subset of a
+space with the nearest-point property is uniformly continuous.
+\field{Problem:} The tangent function is continuous on the bounded interval
+$(-\pi/2,\pi/2)$ but not uniformly continuous.
+\field{Fix:} The function must be continuous on the whole space, as in Theorem
+9.1.5.
+\field{Affects:} This sentence only. Theorem 9.1.5 is correct.
+\field{Lean:} \lean{p179_l32_counterexample}
+(\texttt{Chapter09/RealExercises.lean}); \lean{theorem_9_1_5}
+(\texttt{Chapter09/Uniform.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-030}{Introduction to Section 10.11, pp.~183--184 (PDF
+199--200); Question 10.11.6, p.~186 (PDF 202)}
+\field{Printed:} In a complete metric space every countable intersection of
+dense open subsets is non-empty. No countable complete metric space lacks
+isolated points.
+\field{Problem:} The book allows the empty metric space. It is complete and
+countable, its only subset is empty, and it has no isolated points.
+\field{Fix:} Assume that the space is not empty.
+\field{Affects:} These two statements. Theorem 10.11.3 says dense, which is
+correct.
+\field{Lean:} \lean{p199_l111_counterexample}, \lean{p199_l111_nonempty},
+\lean{question_10_11_6_counterexample}, \lean{question_10_11_6_nonempty}
+(\texttt{Chapter10/Category.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-031}{Proof of Theorem 11.4.4, p.~196 (PDF 212)}
+\field{Printed:} The slice $X_{j,a}$ is an isometric copy of $X_j$.
+\field{Problem:} A product metric need only give the product topology. It may,
+for example, double all distances.
+\field{Fix:} The slice is homeomorphic to $X_j$, and that is enough.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p212_l36_counterexample}, \lean{p212_l36_homeomorphic}
+(\texttt{Chapter11/Unions.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-032}{Example 11.5.2, discrete spaces, p.~197 (PDF 213);
+Example 11.5.2, arbitrary spaces, p.~197 (PDF 213); Example 11.6.2, p.~198 (PDF
+214)}
+\field{Printed:} The connected components of a discrete space are its singleton
+subsets. In any space, a component with more or fewer than one point is
+uncountable. Discrete spaces are totally disconnected.
+\field{Problem:} By the definitions, the empty space has one component, the
+empty set. It is countable and not a singleton.
+\field{Fix:} Assume that the space is not empty.
+\field{Affects:} These three statements, for the empty space only.
+\field{Lean:} \lean{p213_l15_counterexample}, \lean{p213_l15_inhabited},
+\lean{p213_l17_inhabited}, \lean{example_11_6_2_discrete_inhabited}
+(\texttt{Chapter11/Components.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-033}{Example 11.8.7, the claim, p.~201 (PDF 217); Example
+11.8.7, the extension, p.~201 (PDF 217)}
+\field{Printed:} Every pathwise connected compact metric space is the image of
+some path. A continuous map from the Cantor set is extended over the gaps by
+joining paths, and the result is easily seen to be continuous.
+\field{Problem:} The comb, a segment with teeth of length $1$ at $0$ and at
+each $1/n$, is compact and pathwise connected but is not the image of a path.
+The chosen joining paths can stay large while the gaps shrink, and then the
+extension is not continuous.
+\field{Fix:} Assume also that the space is locally pathwise connected, and
+choose short joining paths for nearby points.
+\field{Affects:} The general claim and its proof. The square is still the image
+of a path.
+\field{Lean:} \lean{example_11_8_7_counterexample},
+\lean{p217_l39_counterexample} (\texttt{Chapter11/Filling.lean});
+\lean{example_11_8_7_corrected}, \lean{p217_l39_corrected},
+\lean{p217_l34_small} (\texttt{Chapter11/SmallPaths.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-034}{Introduction to Section 12.1, p.~205 (PDF 221)}
+\field{Printed:} A collection has the finite intersection property if and only
+if the complements of its members include no finite cover of the space.
+\field{Problem:} In the empty space the empty collection covers the space, so
+the condition fails for every collection. Under Definition 12.1.2 the empty
+collection has the property.
+\field{Fix:} Assume that the space is not empty.
+\field{Affects:} This sentence, for the empty space only.
+\field{Lean:} \lean{p221_l25_counterexample}, \lean{p221_l25_inhabited}
+(\texttt{Chapter12/Criteria.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-035}{Proof of Theorem 12.1.3, the radius, p.~207 (PDF 223)}
+\field{Printed:} The function $u$, a supremum of distances, has minimum $r>0$,
+so each ball of radius $r$ is included in a member of the cover.
+\field{Problem:} At a point where $u=r$ the supremum may not be attained. Then
+no single member of the cover need include the ball.
+\field{Fix:} Use a smaller radius, for example $r/2$.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p223_l48_counterexample}, \lean{p223_l48_smaller}
+(\texttt{Chapter12/Clearance.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-036}{Proof of Theorem 12.8.1, p.~216 (PDF 232)}
+\field{Printed:} After a subsequence has been found for one $\varepsilon$:
+since $\varepsilon$ is arbitrary, the subsequence is Cauchy.
+\field{Problem:} The subsequence was chosen after $\varepsilon$, and another
+$\varepsilon$ may need another one.
+\field{Fix:} Take further subsequences for $\varepsilon=1,1/2,1/3,\dots$ and
+use the diagonal. The Lean proof avoids subsequences.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p232_l45_counterexample}, \lean{theorem_12_8_1}
+(\texttt{Chapter12/Families.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-037}{Proof of Theorem 12.9.7, pp.~219--220 (PDF 235--236)}
+\field{Printed:} The reverse inequality is shown as follows. The argument ends
+with: the length of $g$ up to $t$ is at most $tL$.
+\field{Problem:} This is the inequality already proved, not its reverse.
+\field{Fix:} Start with a partition for $f$ and send its points forward by
+$\alpha$. This shows that the length of $g$ up to $t$ is at least $tL$.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p236_l15_reverse} (\texttt{Chapter12/Length.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-038}{Proof of Theorem 12.11.1, p.~223 (PDF 239)}
+\field{Printed:} $f$ does not attain its maximum at $w$. Since $w$ is arbitrary
+in $[0,1]$, the maximum is at $0$ or $1$.
+\field{Problem:} The argument takes $w$ strictly between $0$ and $1$. If it
+held at the endpoints there would be no maximum.
+\field{Fix:} It should be $(0,1)$.
+\field{Affects:} Misprint in the proof. The theorem is correct.
+\field{Lean:} \lean{p239_l38_counterexample}, \lean{theorem_12_11_1}
+(\texttt{Chapter12/EndpointMaximum.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-039}{Question 13.1.11, p.~231 (PDF 247)}
+\field{Printed:} $S$ meets $V$, where $V$ is an arbitrary open set.
+\field{Problem:} A dense set does not meet the empty open set.
+\field{Fix:} Assume that $V$ is not empty.
+\field{Affects:} This step only. The conclusion is correct.
+\field{Lean:} \lean{p247_l27_counterexample}, \lean{p247_l27_corrected}
+(\texttt{Chapter13/Comparison.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-040}{Example 13.1.13, p.~232 (PDF 248)}
+\field{Printed:} A complete metric on the irrationals is $|a-b|$ plus the sum
+over $n$ of $2^{-n}|(a-q_n)^{-1}-(b-q_n)^{-1}|$.
+\field{Problem:} For every enumeration of $\mathbf Q$ there are irrationals so
+close to infinitely many $q_n$ that the sum is infinite.
+\field{Fix:} Replace each difference $t$ in the sum by $t/(1+t)$, as in the
+answer to Q 13.2 (p.~291).
+\field{Affects:} The displayed metric only. The irrationals do have an
+equivalent complete metric.
+\field{Lean:} \lean{p248_l11_counterexample} (\texttt{Chapter13/Series.lean});
+\lean{example_13_1_13_irrational} (\texttt{Chapter13/Barriers.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-041}{Section B.15, p.~266 (PDF 282)}
+\field{Printed:} Every member of a chained collection is necessarily non-empty.
+\field{Problem:} The collection whose only member is the empty set satisfies
+the definition.
+\field{Fix:} Assume that the collection has at least two members.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p282_l25_counterexample}, \lean{p282_l25_corrected}
+(\texttt{AppendixB/Chains.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-042}{Section B.17, after Theorem B.17.4, p.~268 (PDF 284)}
+\field{Printed:} The collection of continuous functions on $[0,1]$ is of a
+greater cardinality than $\mathbf R$.
+\field{Problem:} A continuous real function is determined by its values at
+rational points, so there are only as many of them as real numbers.
+\field{Fix:} The two cardinalities are equal. The collection of all real
+functions on $[0,1]$ is of greater cardinality.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p284_l20_counterexample}, \lean{p284_l20_corrected}
+(\texttt{AppendixB/Cardinality.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-043}{Example B.20.11, p.~275 (PDF 291)}
+\field{Printed:} The polynomials of degree at most $n$ are not closed under
+multiplication.
+\field{Problem:} For $n=0$ they are the constants, which are closed under
+multiplication.
+\field{Fix:} Assume $n>0$.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{example_b_20_11_counterexample},
+\lean{example_b_20_11_corrected} (\texttt{AppendixB/Polynomials.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-044}{Example B.21.4, p.~276 (PDF 292)}
+\field{Printed:} The space of polynomials is isomorphic to the space of all
+real sequences.
+\field{Problem:} A polynomial has only finitely many non-zero coefficients. The
+space of all sequences has no countable basis, but the space of polynomials has
+one.
+\field{Fix:} Use the sequences with only finitely many non-zero terms.
+\field{Affects:} This example only.
+\field{Lean:} \lean{example_b_21_4_counterexample},
+\lean{example_b_21_4_corrected} (\texttt{AppendixB/Polynomials.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-045}{Answer to Q 2.10, p.~281 (PDF 297)}
+\field{Printed:} With $S=(\mathbf R^+\times\{1\})\cup(\{1\}\times\mathbf R^+)$
+and the point $(0,0)$, the converse fails.
+\field{Problem:} Q 2.10 (p.~34) requires the point to be in $S$, and $(0,0)$ is
+not.
+\field{Fix:} Add $(0,0)$ to $S$. Its coordinates are still accumulation points
+of the projections, and the rest of $S$ is at distance $1$ from it.
+\field{Affects:} The example in the answer. The exercise is correct.
+\field{Lean:} \lean{p297_l06}, \lean{exercise_2_10_b}
+(\texttt{Chapter02/ProductQuestions.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-046}{Answer to Q 3.9, p.~281 (PDF 297)}
+\field{Printed:} The midpoint $(a+b)/2$ is in the Cantor set if and only if it
+has the form $k/3^n$ with $k$ not divisible by $3$.
+\field{Problem:} The points $2/9$ and $2/3$ are in the Cantor set. Their
+midpoint $4/9$ has this form but is not in the Cantor set.
+\field{Fix:} The midpoints that are in the Cantor set are exactly the members
+of that set of this form.
+\field{Affects:} The last step of the answer. The exercise is correct.
+\field{Lean:} \lean{p297_l75_counterexample}, \lean{exercise_3_9}
+(\texttt{Chapter03/Midpoints.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-047}{Answer to Q 4.13, p.~282 (PDF 298)}
+\field{Printed:} $U$ is open in $Z$ if and only if $U=V\cap X$, where $V$ is
+open in $X$.
+\field{Problem:} Since $V\cap X=V$, this would make every open subset of $Z$
+open in $X$.
+\field{Fix:} It should be $U=V\cap Z$.
+\field{Affects:} Misprint in the answer. The exercise is correct.
+\field{Lean:} \lean{p298_l43_counterexample}, \lean{theorem_4_4_1}
+(\texttt{Chapter04/Subspaces.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-048}{Answer to Q 8.1, p.~286 (PDF 302)}
+\field{Printed:} For each $x$ in the domain other than $z$,
+$e(f(x),y)<\varepsilon$ and $e(f(x),w)<\varepsilon$.
+\field{Problem:} This holds only for $x$ within $\delta$ of $z$. The $\delta$
+just chosen is not used.
+\field{Fix:} Add the condition $d(x,z)<\delta$. Such points exist because $z$
+is an accumulation point.
+\field{Affects:} Omission in the answer. The exercise is correct.
+\field{Lean:} \lean{p302_l17_counterexample}, \lean{p302_l16}
+(\texttt{Chapter08/Limits.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-049}{Answer to Q 8.24, choice of the index, p.~287 (PDF
+303)}
+\field{Printed:} For $h$ in $(-\delta,\delta)$ there is $m$ with
+$|f_m(z)-g(z)|<\varepsilon|h|/4$.
+\field{Problem:} For $h=0$ this asks for a number less than $0$.
+\field{Fix:} Assume $h\neq0$. The final estimate is trivial for $h=0$.
+\field{Affects:} This step only. The exercise is correct.
+\field{Lean:} \lean{p303_l31_counterexample}, \lean{p303_l33}
+(\texttt{Chapter08/Differentiation.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-050}{Answer to Q 8.24, the derivatives, p.~287 (PDF 303)}
+\field{Printed:} $\sup\{f_m'(x)-p(x)\}<\varepsilon/4$.
+\field{Problem:} This bounds the difference only from above. The next step
+needs a bound on its absolute value.
+\field{Fix:} It should be $\sup\{|f_m'(x)-p(x)|\}<\varepsilon/4$.
+\field{Affects:} Misprint in the answer. The exercise is correct.
+\field{Lean:} \lean{p303_l34_counterexample}, \lean{p303_l37}
+(\texttt{Chapter08/Differentiation.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-051}{Answer to Q 9.10, p.~287 (PDF 303)}
+\field{Printed:} Let $h$ be a member of $S$.
+\field{Problem:} The family $S$ may be empty.
+\field{Fix:} An empty family is bounded, so assume that $S$ is not empty here.
+\field{Affects:} This step only. The exercise is correct.
+\field{Lean:} \lean{p303_l82_counterexample}, \lean{exercise_9_10_reverse}
+(\texttt{Chapter09/Evaluation.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-052}{Answer to Q 9.11, p.~288 (PDF 304)}
+\field{Printed:} $f(rx/f(x))=r$ for each $r>0$.
+\field{Problem:} The values of $f$ are vectors in a normed space, so $f(x)$ is
+not a number and $r$ is not a value of $f$.
+\field{Fix:} Use $f(rx/||f(x)||)$, which has norm $r$.
+\field{Affects:} This step only. The exercise is correct.
+\field{Lean:} \lean{p304_l06_counterexample}, \lean{p304_l05}
+(\texttt{Chapter09/Linear.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-053}{Answer to Q 10.8, (ii) implies (iii), p.~288 (PDF 304)}
+\field{Printed:} $\bigcap D$ has dense complement and $\bigcap
+C\subseteq\bigcap D$, so $\bigcap C$ has empty interior.
+\field{Problem:} Condition (iii) is about the union of $C$, and the line before
+is about the union of $D$. For the empty collection the intersection also has
+no meaning.
+\field{Fix:} Replace the intersections by unions.
+\field{Affects:} Misprint in the answer. The exercise is correct.
+\field{Lean:} \lean{p304_l56_counterexample}, \lean{exercise_10_8_ii}
+(\texttt{Chapter10/Category.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-054}{Answer to Q 10.16, p.~289 (PDF 305)}
+\field{Printed:} $||b-a||^2\le8s\delta+4\delta^2$, and thus the diameter is at
+most $8s\delta+4\delta^2$.
+\field{Problem:} The first bound is for the square of the distance.
+\field{Fix:} The diameter is at most the square root of $8s\delta+4\delta^2$.
+This also tends to $0$.
+\field{Affects:} This step only. The exercise is correct.
+\field{Lean:} \lean{p305_l52_counterexample}, \lean{p305_l52_sqrt}
+(\texttt{Chapter10/Projection.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-055}{Answer to Q 11.9, pathwise connected, p.~289 (PDF 305)}
+\field{Printed:} The path $\{x: x_2=x_1^2\}$ is included in $S$.
+\field{Problem:} A path is the image of $[0,1]$ and so is bounded. The whole
+parabola is not.
+\field{Fix:} Say that the parabola is a pathwise connected subset of $S$.
+\field{Affects:} This word only. The exercise is correct.
+\field{Lean:} \lean{p305_l85_counterexample}, \lean{p305_l85_trace}
+(\texttt{Chapter11/PlaneExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-056}{Answer to Q 11.9, not polygonally connected, p.~290
+(PDF 306)}
+\field{Printed:} No line segment in $S$ has an endpoint at $(0,0)$.
+\field{Problem:} The segment from $(0,0)$ to itself is in $S$.
+\field{Fix:} Say non-degenerate line segment.
+\field{Affects:} This sentence only. The exercise is correct.
+\field{Lean:} \lean{p306_l03_counterexample}, \lean{p306_l03_nondegenerate}
+(\texttt{Chapter11/PlaneExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-057}{Answer to Q 12.24, the sums, p.~290 (PDF 306); Answer
+to Q 12.24, the set I, p.~290 (PDF 306); Answer to Q 12.24, the set J, p.~290
+(PDF 306)}
+\field{Printed:} If $I\cap J$ is empty, then $f(w)$ is the sum of $|x_i|^p$
+over $i$ not in $J$. Also $J$ is not empty because $I$ is not the whole index
+set.
+\field{Problem:} On p.~222, $I$ is the set of $i$ with $x_i\neq y_i$ and $J$
+the set with $wx_i+(1-w)y_i\neq0$. The terms in $f(w)$ that are not zero are
+those with $i$ in $J$. The vectors can differ in every coordinate, and $J$ can
+be empty. The answer reads as if $I$ and $J$ were the complements of these
+sets.
+\field{Fix:} Sum over $J$. The set $I$ is not empty because $x\neq y$. For $i$
+in $I$, $i$ is not in $J$ and one of $x_i,y_i$ is not zero.
+\field{Affects:} The answer only. The exercise is correct.
+\field{Lean:} \lean{p306_l53_counterexample}, \lean{p306_l53_corrected},
+\lean{p238_l39}, \lean{p306_l58_corrected}
+(\texttt{Chapter12/EndpointMaximum.lean}).
+\field{Status:} Proved.
+
+\erratum{OSearcoid-058}{Answer to Q 13.2, p.~291 (PDF 307)}
+\field{Printed:} $e(a,b)\le d(a,b)+|f_m(a)-f_m(b)|$, so $e$ is equivalent to
+$d$.
+\field{Problem:} The metric $e$ contains a term for every $m$. If
+$f_m(a)=f_m(b)$ for one $m$, the other terms can still be positive.
+\field{Fix:} Use the whole sum. It converges uniformly, so it is continuous.
+\field{Affects:} This step only. The exercise is correct.
+\field{Lean:} \lean{p307_l17_counterexample} (\texttt{Chapter13/Series.lean});
+\lean{p307_l16} (\texttt{Chapter13/Barriers.lean}).
+\field{Status:} Proved.
+
+\end{document}

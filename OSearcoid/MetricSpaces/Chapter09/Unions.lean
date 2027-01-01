@@ -25,6 +25,7 @@ theorem p175_l35_counterexample : ¬ ∃ r : ℝ, IsLeast (∅ : Set ℝ) r := b
   exact member
 abbrev TheEmptyFamilySuppliesNoMinimumRadius := p175_l35_counterexample
 
+-- `separated` is for distinct members only because of Errata OSearcoid-025.
 theorem theorem_9_7_1 (finite : family.Finite) (inhabited : ∀ A ∈ family, A.Nonempty)
     (separated : family.Pairwise fun A B => 0 < SetDistance A B)
     (f : (⋃₀ family) → Y)

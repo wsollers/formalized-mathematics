@@ -141,6 +141,7 @@ theorem p097_l46_gauge (shape : UnitShape U) (inhabited : U.Nonempty) :
   nlinarith
 abbrev GaugeConstructsTheNormForANonemptyUnitShape := @p097_l46_gauge
 
+-- `U.Nonempty` added because of Errata OSearcoid-012.
 theorem question_5_4_7_corrected (U : Set V) :
     (∃! length : V → ℝ, IsNorm ℝ length ∧ unitRegion length = U) ↔ U.Nonempty ∧ UnitShape U := by
   constructor

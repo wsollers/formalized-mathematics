@@ -142,6 +142,7 @@ theorem p098_l37_counterexample :
   norm_num [mem_ball, Real.dist_eq]
 abbrev TranslatedBallNeedNotBeSymmetricAboutZero := p098_l37_counterexample
 
+-- The reflection is about the centre of the ball because of Errata OSearcoid-013.
 theorem p098_l38 (a x : V) (_positive : 0 < r) :
     (a + (a-x) ∈ ball a r ↔ x ∈ ball a r) ∧
     (a + (a-x) ∈ closedBall a r ↔ x ∈ closedBall a r) := by

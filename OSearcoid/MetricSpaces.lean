@@ -140,6 +140,7 @@ import OSearcoid.MetricSpaces.Chapter11.Gaps
 import OSearcoid.MetricSpaces.Chapter11.Paths
 import OSearcoid.MetricSpaces.Chapter11.Oscillation
 import OSearcoid.MetricSpaces.Chapter11.Filling
+import OSearcoid.MetricSpaces.Chapter11.SmallPaths
 import OSearcoid.MetricSpaces.Chapter11.Polygons
 import OSearcoid.MetricSpaces.Chapter11.PlaneExamples
 import OSearcoid.MetricSpaces.Chapter12.Criteria

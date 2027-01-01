@@ -99,6 +99,7 @@ theorem p284_l19 {S : Set ℝ} (interval : RealInterval S) (several : S.Nontrivi
     (large.trans (le_aleph0_iff_set_countable.mpr countable))
 abbrev NondegenerateIntervalsAreUncountable := @p284_l19
 
+-- The cardinalities are equal because of Errata OSearcoid-042.
 theorem p284_l20_corrected : Equinumerous ℝ C(unitInterval, ℝ) := by
   let constants (r : ℝ) := ContinuousMap.const unitInterval r
   have lower : #ℝ ≤ #C(unitInterval, ℝ) :=

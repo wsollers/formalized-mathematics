@@ -281,6 +281,7 @@ theorem p145_l60_sharp {η : ℝ} (positive : 0 < η) :
 abbrev BothBoundsOnTheOriginRatioAreSharpAtArbitrarilySmallTolerances :=
   @p145_l60_sharp
 
+-- `positive` added because of Errata OSearcoid-018.
 theorem p145_l67 (n : ℕ) (index : 0 < n) {ε : ℝ} (positive : 0 < ε)
     (small : ε ≤ dyadic (n+1)) :
     radiusRatio stairMap ⟨dyadic n, stairKnot n index⟩ ε = (2 : ℝ) ^ n + 1 / 2 := by

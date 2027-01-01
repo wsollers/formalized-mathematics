@@ -127,6 +127,7 @@ theorem p058_l08_counterexample :
   ⟨finite_empty, Ne.symm univ_nonempty.ne_empty, by simp⟩
 abbrev ProperFiniteSetMayLackMinimizer := p058_l08_counterexample
 
+-- `inhabited` added because of Errata OSearcoid-004.
 theorem p058_l09 {F : Set X} (finite : F.Finite) (inhabited : F.Nonempty) (x : X)
     (outside : x ∉ F) :
     ∃ w ∈ F, PointDistance x F = edist x w ∧ 0 < PointDistance x F := by

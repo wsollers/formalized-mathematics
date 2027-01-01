@@ -106,6 +106,7 @@ theorem p299_l39 (E F : Set X) :
   linarith [mem_ball.mp closeX, mem_ball.mp closeY, dist_triangle_left x y z, dist_comm y x]
 abbrev OppositeHalfClearanceUnionsAreDisjoint := @p299_l39
 
+-- Empty sets are treated separately because of Errata OSearcoid-007.
 theorem exercise_5_9_separate (closedE : IsClosed E) (closedF : IsClosed F)
     (apart : Disjoint E F) :
     ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ E ⊆ U ∧ F ⊆ V ∧ Disjoint U V := by

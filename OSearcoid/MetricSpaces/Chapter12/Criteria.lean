@@ -29,6 +29,7 @@ theorem p221_l25_counterexample :
   refine ⟨fun _ sub _ ⟨U, member⟩ => (sub member).elim, fun x => nomatch x⟩
 abbrev EmptyFamilyOnEmptyCarrierHasAnEmptyComplementCover := p221_l25_counterexample
 
+-- `[Nonempty X]` added because of Errata OSearcoid-034.
 theorem p221_l25_inhabited {X : Type*} [Nonempty X] (family : Set (Set X)) :
     FiniteIntersectionProperty family ↔
       ¬ ∃ selected ⊆ family, selected.Finite ∧ (univ : Set X) ⊆ ⋃ U ∈ selected, Uᶜ := by

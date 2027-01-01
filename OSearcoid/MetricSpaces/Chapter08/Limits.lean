@@ -22,6 +22,7 @@ abbrev FunctionLimitByPuncturedDistanceTest := @p146_l04
 theorem limitFilter (accumulates : z ∈ AccumulationPoints S) : (𝓝[S \ {z}] z).NeBot := by
   rwa [accumulation_eq_derivedSet, mem_derivedSet, accPt_principal_iff_nhdsWithin] at accumulates
 
+-- The input is within `δ` of the limit point because of Errata OSearcoid-048.
 theorem p302_l16 (first : PuncturedLimit f S z y) (second : PuncturedLimit f S z w)
     {ε : ℝ} (positive : 0 < ε) :
     ∃ x ∈ S \ {z}, dist (f x) y < ε ∧ dist (f x) w < ε ∧ dist w y < 2 * ε := by

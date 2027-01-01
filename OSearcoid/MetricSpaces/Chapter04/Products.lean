@@ -45,6 +45,7 @@ theorem p081_l16_counterexample :
 abbrev FullFactorHasInfiniteComplementDistance := p081_l16_counterexample
 
 include indices in
+-- The common lower bound is a finite positive number because of Errata OSearcoid-007.
 theorem p081_l17 {U : ∀ i, Set (X i)} (opened : ∀ i, IsOpen (U i))
     {x : ∀ i, X i} (inside : x ∈ univ.pi U) :
     ∃ t : ℝ, 0 < t ∧ ∀ i, ENNReal.ofReal t ≤ PointDistance (x i) (U i)ᶜ := by

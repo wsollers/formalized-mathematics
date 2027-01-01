@@ -31,6 +31,7 @@ theorem p153_l34_counterexample :
   rwa [range_id, continuousOn_univ] at relative
 abbrev ADiscreteSourceHidesDiscontinuityOnTheEntireImage := p153_l34_counterexample
 
+-- `quotient` added because of Errata OSearcoid-019.
 theorem p153_l34_quotient (quotient : Topology.IsQuotientMap (Set.rangeFactorization f))
     (composite : Continuous (g ∘ f)) : Continuous ((range f).restrict g) :=
   (quotient.continuous_iff (g := (range f).restrict g)).mpr composite

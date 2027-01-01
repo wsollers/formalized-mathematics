@@ -88,6 +88,7 @@ theorem exercise_4_23 (product : definition_4_5_2_metric (X := X) space)
 abbrev DenseCartesianSetExactlyWhenFactorsDense := @exercise_4_23
 
 include indices in
+-- Every factor is nonempty because of Errata OSearcoid-008.
 theorem exercise_4_24_projection (product : definition_4_5_2_metric (X := X) space)
     {S : Set (∀ i, X i)} (dense : denseFor space S) (i : ι) : Dense (projection S i) :=
   (evaluationOnto (X := X) i).denseRange.dense_image (continuous_apply i)

@@ -92,6 +92,7 @@ theorem p305_l52_counterexample :
   norm_num
 abbrev OrdinaryDiameterCanExceedTheProposedSquaredBound := p305_l52_counterexample
 
+-- Square root added because of Errata OSearcoid-054.
 theorem p305_l52_sqrt (convex : Convex ℝ C) (δ : ℝ) :
     diam (nearMinima C δ) ≤ Real.sqrt (8 * infDist 0 C * δ + 4 * δ^2) := by
   refine diam_le_of_forall_dist_le (Real.sqrt_nonneg _) fun x hx y hy => ?_

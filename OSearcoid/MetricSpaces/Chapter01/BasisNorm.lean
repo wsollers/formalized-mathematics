@@ -39,6 +39,7 @@ theorem attainedCoefficientMax [Nonempty ι] (x : V) :
   rintro _ ⟨i, rfl⟩
   exact upper i
 
+-- Zero is included in the maximum because of Errata OSearcoid-002.
 theorem question_1_7_10 : IsNorm 𝕜 (coefficientMax basis) := by
   have nonnegative (x : V) : 0 ≤ coefficientMax basis x :=
     (p037_l26 basis x).2.2 (Set.mem_insert _ _)

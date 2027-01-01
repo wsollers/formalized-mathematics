@@ -57,6 +57,7 @@ theorem p173_l31 (f : V →ₗ[K] W) :
   exact (asLipschitz estimate).continuous
 abbrev LinearContinuityIsEquivalentToBoundednessOnTheUnitBall := @p173_l31
 
+-- Divide by the norm of `f x` because of Errata OSearcoid-052.
 theorem p304_l05 {x : V} (nonzero : f x ≠ 0) {r : ℝ} (positive : 0 < r) :
     ‖f (((r / ‖f x‖ : ℝ) : K) • x)‖ = r := by
   have size := norm_pos_iff.mpr nonzero

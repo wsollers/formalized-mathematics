@@ -98,6 +98,7 @@ theorem p307_l15 (f : ℕ → X → ℝ) : IsMetric (p307_l07 f) := by
   linarith [dist_triangle x y z]
 abbrev SummableCompressedObservationsDefineAMetric := @p307_l15
 
+-- Continuity comes from the whole sum because of Errata OSearcoid-058.
 theorem p307_l16 {f : ℕ → X → ℝ} (regular : ∀ n, Continuous (f n)) :
     TopologicallyEquivalent (p307_l15 f).toSpace original := by
   refine definition_13_1_2_equivalent.mpr
@@ -217,6 +218,7 @@ theorem exercise_13_2 [CompleteSpace X] {family : Set (Set X)} (small : family.C
   exact ⟨_, p307_l16 (p307_l05 regular), p307_l25 regular⟩
 abbrev CountableIntersectionsOfOpenSetsAdmitCompatibleCompleteMetrics := @exercise_13_2
 
+-- Each term is replaced by `t / (1 + t)` because of Errata OSearcoid-040.
 theorem example_13_1_13_irrational :
     ∃ enhanced : MetricSpace (↥(Chapter03.rationalLineᶜ)),
       TopologicallyEquivalent enhanced Subtype.metricSpace ∧ completeFor enhanced := by

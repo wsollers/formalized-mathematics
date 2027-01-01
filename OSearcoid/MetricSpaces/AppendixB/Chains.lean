@@ -17,6 +17,7 @@ theorem p282_l25_counterexample :
   rw [equal]
 abbrev EmptyMemberCanFormAOneVertexChain := @p282_l25_counterexample
 
+-- `several` added because of Errata OSearcoid-041.
 theorem p282_l25_corrected {family : Set (Set X)} (chain : NonemptyOverlapChain family)
     (several : family.Nontrivial) : ∀ A ∈ family, A.Nonempty := by
   intro A member

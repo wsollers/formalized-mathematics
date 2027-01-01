@@ -149,6 +149,7 @@ theorem p212_l36_counterexample :
   linarith
 abbrev AProductMetricMayDistortAnAxis := p212_l36_counterexample
 
+-- Homeomorphic, not isometric, because of Errata OSearcoid-031.
 theorem p212_l36_homeomorphic [∀ i, Nonempty (E i)]
     (product : definition_4_5_2_metric space) (i : ι) (base : ∀ j, E j)
     (connected : PreconnectedSpace (E i)) :

@@ -22,6 +22,7 @@ theorem example_5_1_5_singleton {r : ℝ} (bounds : r ∈ Ioc (0 : ℝ) 1) :
   simp [chargedBall, zero, not_lt.mpr far]
 abbrev SurchargeIsolatesTheOrigin := @example_5_1_5_singleton
 
+-- The Euclidean radius is one less because of Errata OSearcoid-009.
 theorem example_5_1_5_corrected {r : ℝ} (large : 1 < r) :
     chargedBall 0 r = {x | x 0 ^ 2 + x 1 ^ 2 < (r-1)^2} := by
   ext x

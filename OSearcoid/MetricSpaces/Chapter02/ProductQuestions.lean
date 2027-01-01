@@ -195,6 +195,7 @@ theorem exercise_2_9_b (conserves : definition_1_6_2 (X := fun _ : Fin 2 => ℝ)
   exact one_ne_zero
 abbrev IsolatedOriginWithNonisolatedProjections := @exercise_2_9_b
 
+-- The origin is in the set because of Errata OSearcoid-045.
 theorem exercise_2_10_b (conserves : definition_1_6_2 (X := fun _ : Fin 2 => ℝ) e) :
     (0 : CoordinatePlane) ∈ markedCross ∧ 0 ∉ productLimits conserves markedCross ∧
     ∀ i, (0 : ℝ) ∈ AccumulationPoints (projection markedCross i) :=

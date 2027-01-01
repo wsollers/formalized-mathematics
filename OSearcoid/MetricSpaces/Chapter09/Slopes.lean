@@ -114,6 +114,7 @@ theorem p174_l17_counterexample :
   exact neg_nonpos.mpr (add_nonneg first second)
 abbrev UnboundedNegativeDerivativesNeedNotGivePositiveSecants := p174_l17_counterexample
 
+-- The slope is in absolute value because of Errata OSearcoid-023.
 theorem p174_l17_absolute (interval : OrdConnected I) (nondegenerate : I.Nontrivial)
     (regular : ∀ x ∈ I, HasDerivWithinAt f (derivative x) I x)
     (unbounded : ¬ IsBounded (derivative '' I)) {r : ℝ} (positive : 0 < r) :

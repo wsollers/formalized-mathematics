@@ -62,6 +62,7 @@ theorem example_b_20_11_counterexample :
   simpa using (degree_mul_le p q).trans (add_le_add left right)
 abbrev DegreeZeroPolynomialsAreClosedUnderMultiplication := example_b_20_11_counterexample
 
+-- `positive` added because of Errata OSearcoid-043.
 theorem example_b_20_11_corrected (n : ℕ) (positive : 0 < n) :
     ∃ p ∈ degreeLT ℝ (n + 1), p * p ∉ degreeLT ℝ (n + 1) := by
   refine ⟨X ^ n, (example_b_20_11 n _).mpr (degree_X_pow n).le, ?_⟩
@@ -84,6 +85,7 @@ theorem example_b_21_4_counterexample : ¬Nonempty ((ℕ → ℝ) ≃ₗ[ℝ] �
   exact aleph0_lt_continuum.not_ge bound
 abbrev AllRealSequencesCannotBeALinearCopyOfPolynomials := example_b_21_4_counterexample
 
+-- The sequences have finite support because of Errata OSearcoid-044.
 theorem example_b_21_4_corrected :
     ∃ e : (ℕ →₀ ℝ) ≃ₗ[ℝ] ℝ[X], ∀ a x, (e a).eval x = ∑ i ∈ a.support, a i * x ^ i := by
   refine ⟨(basisMonomials ℝ).repr.symm, fun a x => ?_⟩

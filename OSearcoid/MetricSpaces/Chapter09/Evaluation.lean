@@ -91,6 +91,7 @@ theorem p304_l04_diameter {evaluations : D → (S →ᵇ Y)} {u : S →ᵇ Y} {p
     p304_l04 values family h centered ⟨f, first⟩ ⟨g, second⟩
 abbrev EvaluationAndValueRadiiControlTheOriginalDiameter := @p304_l04_diameter
 
+-- The empty family is treated first because of Errata OSearcoid-051.
 theorem exercise_9_10_reverse (bounded : boundedEvaluations S) : IsBounded S := by
   rcases S.eq_empty_or_nonempty with rfl | ⟨h, member⟩
   · exact isBounded_empty

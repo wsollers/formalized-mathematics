@@ -115,6 +115,7 @@ theorem p305_l82 {p : Plane} (member : p ∈ cusp) :
     _ = _ := by rw [← add_mul, weights, one_mul]
 abbrev VerticalSegmentsInTheCuspReachTheParabola := @p305_l82
 
+-- The parabola is a pathwise connected set, not one path, because of Errata OSearcoid-055.
 theorem p305_l85_trace : range parabola ⊆ cusp ∧ IsPathConnected (range parabola) := by
   constructor
   · rintro _ ⟨x,rfl⟩
@@ -161,6 +162,7 @@ theorem p305_l94 {s : Plane} (member : s ∈ cusp) (nonzero : s ≠ 0) :
   exact high.not_ge inside.2
 abbrev APositiveFractionOfEveryNonzeroCuspPointLiesAboveTheParabola := @p305_l94
 
+-- Only the degenerate segment remains because of Errata OSearcoid-056.
 theorem p306_l03_nondegenerate {s : Plane} (edge : segment ℝ 0 s ⊆ cusp) : s = 0 := by
   by_contra different
   obtain ⟨_, inside, _, outside⟩ := p305_l94 (edge (right_mem_segment ℝ _ _)) different

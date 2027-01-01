@@ -235,6 +235,7 @@ theorem p236_l15_upper {f g : unitInterval → X} {clock : unitInterval → unit
   exact le_iSup_of_le n (le_iSup_of_le v (le_iSup_of_le valid le_rfl))
 abbrev LiftingPartitionsOnlyGivesTheReparametrizedUpperBound := @p236_l15_upper
 
+-- The partition is moved forward, which gives the other inequality, because of Errata OSearcoid-037.
 theorem p236_l15_reverse {f g : unitInterval → X} {clock : unitInterval → unitInterval}
     (monotone : Monotone clock) (factors : g ∘ clock = f) (s : unitInterval) :
     PrefixLength f s ≤ PrefixLength g (clock s) := by

@@ -132,6 +132,7 @@ theorem example_1_7_6 (n : ℕ) :
   funext x y; simp [definition_1_7_3, squareDistance, Real.dist_eq, sq_abs]
 abbrev ThreeNormMetrics := example_1_7_6
 
+-- Each norm uses its own absolute value on the scalars because of Errata OSearcoid-001.
 theorem example_1_7_7 (p : ℕ) [Fact p.Prime] :
     IsNorm ℚ (fun x : ℚ => ‖x‖) ∧ (∀ x : ℚ, ‖(x : ℝ)‖ = ‖x‖) ∧
     (∀ x, 0 ≤ primeLength p x) ∧ (∀ x, primeLength p x = 0 ↔ x = 0) ∧
