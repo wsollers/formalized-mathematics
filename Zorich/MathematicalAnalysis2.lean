@@ -512,3 +512,4 @@ import Zorich.MathematicalAnalysis2.Chapter11.RiemannSums
 import Zorich.MathematicalAnalysis2.Chapter11.IntegrableFunctionsBounded
 import Zorich.MathematicalAnalysis2.Chapter11.MeasureZeroCovers
 import Zorich.MathematicalAnalysis2.Chapter11.FiniteMeasureZeroSets
+import Zorich.MathematicalAnalysis2.Chapter11.NondegenerateIntervalMeasure

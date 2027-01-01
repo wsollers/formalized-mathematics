@@ -4823,3 +4823,20 @@ extension would fail since an empty product is one.
 PDF 127:12, 14–16. The same at most countable
 cover works for the subset, with exactly the
 same summable family of volumes.
+
+PDF 127:13–16 and footnote 2 at 44–45. The cited
+one-dimensional proof reduces an open cover to
+a finite one by compactness. Here Definition 9
+uses closed intervals. To obtain an open cover,
+extend each side beyond both endpoints by a
+small positive amount. Continuity of the product
+of the side lengths allows the increase in volume
+to be as small as desired.
+
+If I had measure zero, choose a cover of total
+volume at most |I|/3. Use a geometric series of
+sum |I|/3 to control the increases. The interiors
+now admit a finite subcover. The corresponding
+enlarged boxes cover I, yet their total volume is
+at most 2|I|/3. Lemma 1(c) gives the contradiction
+since every side of I has positive length.
