@@ -34,6 +34,7 @@ theorem p039_l25_b (A B : Set X) : closure (A ∩ B) ⊆ closure A ∩ closure B
   closure_inter_subset
 abbrev ClosureOfIntersectionBound := @p039_l25_b
 
+-- Shows that the bar lost from the last B in our scan is needed.
 theorem p042_l03_counterexample :
     ¬ closure (Ici (1 : ℝ) ∪ Ioi 0) ⊆ closure (Ici 1) ∪ Ioi 0 := by
   intro contains
@@ -47,9 +48,9 @@ theorem p042_l03_counterexample :
   · exact lt_irrefl _ (mem_Ioi.mp positive)
 abbrev MissingSecondClosureLosesEndpoint := p042_l03_counterexample
 
-theorem p042_l03_corrected (A B : Set X) : closure (A ∪ B) ⊆ closure A ∪ closure B :=
+theorem p042_l03 (A B : Set X) : closure (A ∪ B) ⊆ closure A ∪ closure B :=
   (p039_l25 A B).subset
-abbrev BothClosuresCoverUnionClosure := @p042_l03_corrected
+abbrev BothClosuresCoverUnionClosure := @p042_l03
 
 theorem p042_l04 [Finite ι] (family : ι → Set X) :
     closure (⋃ i, family i) = ⋃ i, closure (family i) :=

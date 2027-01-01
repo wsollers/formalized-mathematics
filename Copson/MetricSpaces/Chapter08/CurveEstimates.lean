@@ -88,6 +88,7 @@ theorem p129_l06_counterexample :
       ¬ ((∫ u in (0 : ℝ)..1, (g u)^2) < 1 * 1^2) := by norm_num
 abbrev ConstantGapSaturatesIntegralEstimate := p129_l06_counterexample
 
+-- Weak estimates because of Errata Copson-044.
 theorem p129_l05_corrected {g h : ℝ → ℝ} {K D : ℝ} (nonneg : 0 ≤ t)
     (regularG : ContinuousOn g (Icc 0 t)) (regularH : ContinuousOn h (Icc 0 t))
     (bound : ∀ u ∈ Icc 0 t, (g u)^2 ≤ K^2 * (h u)^2)

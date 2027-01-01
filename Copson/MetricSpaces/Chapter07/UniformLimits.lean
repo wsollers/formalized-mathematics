@@ -119,6 +119,7 @@ theorem p108_l05_counterexample (target : BoundedMaps X Y) :
   exact lt_irrefl _ positive
 abbrev ExactConvergenceAllowsZeroError := @p108_l05_counterexample
 
+-- `0 ≤` instead of `0 <` because of Errata Copson-031.
 theorem p108_l05_corrected (vanishes : Tendsto functions atTop (𝓝 target)) {ε : ℝ}
     (positive : 0 < ε) : ∀ᶠ n in atTop, 0 ≤ dist (functions n) target ∧
       dist (functions n) target < ε ∧ ∀ x, dist (functions n x) (target x) < ε := by
@@ -182,6 +183,7 @@ theorem p109_l18_counterexample :
       sInf (id '' (∅ : Set ℝ)) ∉ id '' (∅ : Set ℝ) := by simp
 abbrev EmptyCompactSetMissesExtrema := p109_l18_counterexample
 
+-- `inhabited` added because of Errata Copson-032.
 theorem p109_l18_corrected (compact : IsCompact A) (inhabited : A.Nonempty)
     (regular : ContinuousOn f A) : UniformContinuousOn f A ∧ Bornology.IsBounded (f '' A) ∧
       sSup (f '' A) ∈ f '' A ∧ sInf (f '' A) ∈ f '' A := by

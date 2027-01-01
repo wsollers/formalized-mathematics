@@ -99,6 +99,7 @@ theorem exercise_6_8_i (first : IsCompact A) (second : IsCompact B)
   exact disjoint_left.mp apart inClosure inB
 abbrev DisjointCompactsPositiveDistance := @exercise_6_8_i
 
+-- `⊆` instead of `⊂` because of Errata Copson-003.
 theorem exercise_6_8_ii_corrected (first : IsCompact A) (second : IsCompact B)
     (apart : Disjoint A B) :
     ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧ A ⊆ U ∧ B ⊆ V ∧ Disjoint U V :=

@@ -78,6 +78,7 @@ theorem exercise_3_21_v_counterexample :
   ⟨by simp, p046_l16.2.2⟩
 abbrev EmptyProductMasksNonclosedFactor := exercise_3_21_v_counterexample
 
+-- Empty alternatives added because of Errata Copson-013.
 theorem exercise_3_21_v_corrected (A : Set X) (B : Set Y) :
     IsClosed (A ×ˢ B) ↔ A = ∅ ∨ B = ∅ ∨ (IsClosed A ∧ IsClosed B) := by
   constructor

@@ -29,17 +29,20 @@ theorem p117_l23_counterexample : ∃ g : ℝ → ℝ,
   exact tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)
 abbrev DiscontinuousIterationMissesRoot := p117_l23_counterexample
 
+-- `regular` added because of Errata Copson-038.
 theorem p117_l23_corrected (limit : Tendsto (fun n => f^[n] start) atTop (𝓝 root))
     (regular : ContinuousAt f root) : f root = root := isFixedPt_of_tendsto_iterate limit regular
 abbrev ContinuousIterationFindsRoot := @p117_l23_corrected
 
 theorem p117_l31_counterexample :
-    ∀ ξ : ℝ, (1 : ℝ)/2 - 0 ≠ deriv (fun x : ℝ => x/2) ξ * (0-1) := by
+    ∀ ξ : ℝ, (1 : ℝ)/2 - 0 ≠ deriv (fun x : ℝ => x/2) ξ * (0-0) ∧
+      (1 : ℝ)/2 - 0 ≠ deriv (fun x : ℝ => x/2) ξ * (0-1) := by
   intro ξ
   rw [((hasDerivAt_id' ξ).div_const 2).deriv]
   norm_num
 abbrev HalfSlopeSignError := p117_l31_counterexample
 
+-- Differences in the same order because of Errata Copson-039.
 theorem p117_l31_corrected (regular : ContinuousOn f (Icc a b))
     (smooth : DifferentiableOn ℝ f (Ioo a b)) {x y : ℝ} (left : x ∈ Icc a b)
     (right : y ∈ Icc a b) (ordered : x < y) :
@@ -171,6 +174,7 @@ theorem p121_l11_counterexample :
     linarith [member.2.2]
 abbrev NewtonIntervalEscape := p121_l11_counterexample
 
+-- `inside` added because of Errata Copson-042.
 theorem p121_l11_corrected (data : NewtonData f a b k) (small : k < 1)
     (seed : start ∈ Ioo a b) (initial : |f start / deriv f start| < δ*(1-k))
     (inside : ball start δ ⊆ Icc a b) :

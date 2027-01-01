@@ -73,6 +73,7 @@ theorem p052_l28_counterexample :
     exact half_lt_self positive), mem_univ _⟩, (half_pos positive).ne'⟩
 abbrev ZeroInitialRadius := p052_l28_counterexample
 
+-- `distinct` added because of Errata Copson-014.
 theorem p052_l28_corrected {A : Set X} (accumulated : AccPt a (𝓟 A))
     {first : X} (member : first ∈ A) (distinct : first ≠ a) :
     ∃ points : ℕ → X, points 0 = first ∧ (∀ n, points n ∈ A ∧ points n ≠ a) ∧
@@ -210,6 +211,7 @@ def interiorReciprocal (n : ℕ) : Ioo (0 : ℝ) 1 :=
       push_cast
       linarith [Nat.cast_nonneg (α := ℝ) n]⟩
 
+-- The sequence starts at 1/2 because of Errata Copson-015.
 theorem p054_l23_corrected : CauchySeq interiorReciprocal ∧
     ¬ ∃ limit, Tendsto interiorReciprocal atTop (𝓝 limit) := by
   have ambient : Tendsto (Subtype.val ∘ interiorReciprocal) atTop (𝓝 (0 : ℝ)) :=

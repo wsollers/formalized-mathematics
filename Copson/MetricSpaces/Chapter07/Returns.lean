@@ -139,6 +139,7 @@ theorem exercise_7_18_v_counterexample :
     Nat.add_sub_of_le (grows.monotone after)]
 abbrev FixedReturnBaseCanFail := exercise_7_18_v_counterexample
 
+-- Consecutive differences are used because of Errata Copson-036.
 theorem exercise_7_18_v_corrected (expands : ∀ x y, dist x y ≤ dist (f x) (f y))
     {indices : ℕ → ℕ} (increasing : StrictMono indices) {limit : X}
     (selected : Tendsto (Orbit f a ∘ indices) atTop (𝓝 limit)) :

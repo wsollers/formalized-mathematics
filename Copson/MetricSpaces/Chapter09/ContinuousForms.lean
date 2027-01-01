@@ -43,6 +43,7 @@ theorem p145_l21_counterexample (a : ℝ) :
   exact (one_ne_zero : (1 : ℂ) ≠ 0) value
 abbrev CollapsedTracePairingIsDegenerate := p145_l21_counterexample
 
+-- `ordered` is strict because of Errata Copson-058.
 theorem p145_l21_corrected (ordered : a < b) :
     IsInnerForm (RingHom.id ℂ) (TracePairing ordered.le) where
   addFirst f h g := by

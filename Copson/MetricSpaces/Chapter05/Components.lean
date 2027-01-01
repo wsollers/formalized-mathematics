@@ -88,6 +88,7 @@ theorem p072_l21_counterexample :
   ⟨isPreconnected_empty, image_empty _⟩
 abbrev EmptySetHasNoComponent := p072_l21_counterexample
 
+-- `IsConnected` includes nonempty because of Errata Copson-021.
 theorem p072_l21_corrected (connected : IsConnected A) : Components A = {A} := by
   obtain ⟨x, member⟩ := connected.nonempty
   ext C

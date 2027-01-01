@@ -62,6 +62,7 @@ theorem p075_l11_counterexample :
   · exact lt_irrefl a (equality ▸ mem_univ a : a ∈ Ioi a)
 abbrev WholeLineOutsideThreeIntervalList := p075_l11_counterexample
 
+-- Whole line added because of Errata Copson-024.
 theorem p075_l11_corrected (opened : IsOpen U) (part : C ∈ Components U) :
     properOpenInterval C ∨ C = univ := by
   have interiorEq := (p075_l11 opened part).interior_eq.symm

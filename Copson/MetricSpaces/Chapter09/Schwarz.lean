@@ -81,6 +81,7 @@ variable {E : Type*} [AddCommGroup E] [Module ℂ E] {pairing : E → E → ℂ}
   (laws : IsInnerForm (RingHom.id ℂ) pairing)
 include laws
 
+-- Complex scalars assumed because of Errata Copson-057.
 theorem p145_l12_corrected (x y : E) :
     ‖pairing x y‖ ^ 2 ≤ (pairing x x).re * (pairing y y).re := by
   letI core := complexCore laws
@@ -89,6 +90,7 @@ theorem p145_l12_corrected (x y : E) :
   exact scalarSchwarz (K := ℂ) x y
 abbrev ComplexFormSchwarz := @p145_l12_corrected
 
+-- Complex scalars assumed because of Errata Copson-057.
 theorem p145_l13_corrected (x y : E) :
     ‖pairing x y‖ ^ 2 = (pairing x x).re * (pairing y y).re ↔
       ¬ LinearIndependent ℂ ![x, y] := by

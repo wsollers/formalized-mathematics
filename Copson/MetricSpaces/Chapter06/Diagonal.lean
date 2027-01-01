@@ -33,6 +33,7 @@ theorem p082_l15_counterexample :
     norm_num [Real.dist_eq] at impossible
 abbrev CannotRefineEveryChosenBall := p082_l15_counterexample
 
+-- Sequences are refined but spheres are not nested, because of Errata Copson-025.
 theorem p082_l15_corrected (total : TotallyBoundedSpace X) (terms : ℕ → X) :
     ∃ centers : ℕ → X, ∃ rows : ℕ → ℕ → ℕ,
       (∀ k, StrictMono (rows k)) ∧

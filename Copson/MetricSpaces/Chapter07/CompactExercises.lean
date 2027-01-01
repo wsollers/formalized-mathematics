@@ -133,6 +133,7 @@ theorem exercise_7_15_ii_counterexample :
     exact contradiction rfl
 abbrev PuncturedLinePassesAmbientSignTest := exercise_7_15_ii_counterexample
 
+-- Continuity on `A` only because of Errata Copson-034.
 theorem exercise_7_15_ii_corrected :
     IsPreconnected A ↔ signTest A (fun value => ContinuousOn value A) := by
   refine ⟨fun connected _ regular signs _ left _ right =>
@@ -177,6 +178,7 @@ theorem exercise_7_16_ii_counterexample :
   ⟨fun _ => ∅, fun _ => isClosed_empty, fun _ => Subset.rfl, Set.iInter_const (ι := ℕ) ∅⟩
 abbrev EmptyTermsCanEmptyIntersection := exercise_7_16_ii_counterexample
 
+-- `inhabited` added because of Errata Copson-035.
 theorem exercise_7_16_ii_corrected (closed : ∀ n, IsClosed (sets n))
     (nested : ∀ n, sets (n + 1) ⊆ sets n) (inhabited : ∀ n, (sets n).Nonempty) :
     (⋂ n, sets n).Nonempty :=

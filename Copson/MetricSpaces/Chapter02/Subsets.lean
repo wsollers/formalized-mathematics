@@ -22,6 +22,7 @@ theorem p027_l16_counterexample :
   linarith
 abbrev EmptyDistancesHaveNoRealSupremum := p027_l16_counterexample
 
+-- `nonempty` added because of Errata Copson-010.
 theorem p027_l16_corrected (nonempty : A.Nonempty) (bounded : BddAbove (image2 dist A A)) :
     IsLUB (image2 dist A A) (Diameter A).toReal := by
   obtain ⟨bound, upper⟩ := bounded
@@ -81,6 +82,7 @@ theorem p027_l29_counterexample :
   linarith
 abbrev EmptyCrossDistancesHaveNoInfimum := p027_l29_counterexample
 
+-- `first` and `second` (nonempty sets) added because of Errata Copson-010.
 theorem p027_l29_corrected (first : A.Nonempty) (second : B.Nonempty) :
     IsGLB (image2 dist A B) (SetDistance A B) :=
   isGLB_csInf (image2_nonempty_iff.mpr ⟨first, second⟩) ⟨0, p027_l26 A B⟩

@@ -231,6 +231,7 @@ theorem p061_l17_counterexample :
     exact zero_ne_one (Completion.coe_isometry.injective (tendsto_nhds_unique zero converges))
 abbrev FixedToleranceCanChangeTheLimit := p061_l17_counterexample
 
+-- The distance bound shrinks with the index because of Errata Copson-018.
 theorem p061_l12_corrected {points : ℕ → Completion X} (cauchy : CauchySeq points) :
     ∃ originals : ℕ → X, CauchySeq originals ∧
       (∀ n, dist (originals n : Completion X) (points n) < 1 / ((n : ℝ) + 1)) ∧

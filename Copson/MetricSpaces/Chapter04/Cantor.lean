@@ -137,6 +137,7 @@ def cantorCondition (X : Type*) [MetricSpace X] : Prop :=
     Tendsto (fun n => Diameter (closedBall (centers n) (radii n))) atTop (𝓝 0) →
       (⋂ n, closedBall (centers n) (radii n)).Nonempty
 
+-- Nested by `⊆` only because of Errata Copson-016.
 theorem p056_l15_corrected (intersection : cantorCondition X)
     (positive : ∀ n, 0 < radii n)
     (nested : Antitone fun n => closedBall (centers n) (radii n))

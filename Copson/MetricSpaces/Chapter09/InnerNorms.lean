@@ -71,6 +71,7 @@ theorem p145_l30_counterexample :
   linarith
 abbrev ModulusStepCanIncreaseTheEstimate := p145_l30_counterexample
 
+-- Complex scalars assumed because of Errata Copson-057.
 theorem p145_l30_corrected {E : Type*} [AddCommGroup E] [Module ℂ E] {pairing : E → E → ℂ}
     (laws : IsInnerForm (RingHom.id ℂ) pairing) (x y : E) :
     DiagonalNorm pairing x ^ 2 + 2 * ‖pairing x y‖ + DiagonalNorm pairing y ^ 2 ≤

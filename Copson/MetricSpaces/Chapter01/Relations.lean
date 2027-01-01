@@ -43,6 +43,7 @@ theorem p015_l18_counterexample :
   ⟨fun x => Empty.elim x, by simp⟩
 abbrev EmptyTotalRelation := p015_l18_counterexample
 
+-- `[Nonempty X]` added because of Errata Copson-006.
 theorem p015_l18_corrected [Nonempty X] {graph : Set (X × X)} (total : p015_l14 graph) :
     graph.Nonempty := by
   obtain ⟨x⟩ := ‹Nonempty X›

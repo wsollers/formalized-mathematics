@@ -54,6 +54,7 @@ theorem p135_l03_counterexample (scale : ℝ) :
   positivity
 abbrev ZeroKernelAlwaysContracts := @p135_l03_counterexample
 
+-- `small` is sufficient, not necessary, because of Errata Copson-048.
 theorem p135_l03_corrected (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
     (small : |scale| * M*(b-a) < 1) :
     ∃ k, ContractionOn k univ (VolterraStep order regular φ scale) := by
@@ -77,6 +78,7 @@ private lemma power_primitive (a s : ℝ) (n : ℕ) :
   rw [intervalIntegral.integral_comp_sub_right (fun t : ℝ => t^n), integral_pow]
   simp
 
+-- Factorial of the kernel index because of Errata Copson-050.
 theorem p135_l17 (positive : 0 < M) (bound : ∀ p ∈ triangle a b, |K p| ≤ M)
     (n : ℕ) (p : ℝ × ℝ) (inside : p ∈ triangle a b) :
     |IteratedKernel K n p| ≤ M^(n+1)*(p.1-p.2)^n/n.factorial := by
@@ -229,6 +231,7 @@ theorem p136_l06_counterexample : ¬ ∃ n : ℕ, (0 : ℝ)^n/(n.factorial : ℝ
   rintro ⟨_ | n, h⟩ <;> simp at h
 abbrev ZeroBaseNoStrictFactorialRatio := p136_l06_counterexample
 
+-- Zero parameter allowed for because of Errata Copson-051.
 theorem p136_l06_corrected (scale : ℝ) :
     ∃ n : ℕ, 0 < n ∧ ∃ k, ContractionOn k univ ((VolterraStep order regular φ scale)^[n]) := by
   obtain ⟨M, positive, bound⟩ := kernel_bound (triangleData regular)

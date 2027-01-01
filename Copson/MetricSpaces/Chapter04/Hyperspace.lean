@@ -66,6 +66,7 @@ private lemma hyperspaceComplete [CompleteSpace X] :
     exact (near.trans_le le_top).ne
   exact ⟨⟨limit, limit.isClosed, nonempty_of_hausdorffEDist_ne_top member.property.2 finite⟩, rfl⟩
 
+-- Closure of each tail union taken because of Errata Copson-019.
 theorem exercise_4_10 [CompleteSpace X] (terms : ℕ → ClosedMembers X)
     (cauchy : CauchyFor closedDistance terms) :
     ∃ limit : ClosedMembers X, Tendsto (fun n => closedDistance (terms n) limit) atTop (𝓝 0) ∧

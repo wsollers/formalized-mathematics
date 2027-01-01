@@ -90,6 +90,7 @@ theorem p111_l28_counterexample :
   exact (abs_nonneg _).not_gt (by simpa using impossible)
 abbrev ZeroBoundPrecludesStrictExterior := p111_l28_counterexample
 
+-- `positive` added because of Errata Copson-033.
 theorem p111_l28_corrected (closed : IsClosed F) (regular : ContinuousOn f F)
     (positive : 0 < M) (bound : ∀ x ∈ F, |f x| ≤ M) :
     ∃ g : X → ℝ, Continuous g ∧ (∀ x, |g x| ≤ M / 3) ∧

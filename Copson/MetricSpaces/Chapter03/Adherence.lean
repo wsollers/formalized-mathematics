@@ -100,6 +100,7 @@ theorem p038_l29_counterexample :
   ⟨infDist_empty, by simp⟩
 abbrev EmptySetDistanceObstruction := p038_l29_counterexample
 
+-- `nonempty` added because of Errata Copson-010.
 theorem p038_l29_corrected (nonempty : A.Nonempty) (x : X) :
     x ∈ closure A ↔ Chapter02.PointDistance x A = 0 :=
   mem_closure_iff_infDist_zero nonempty

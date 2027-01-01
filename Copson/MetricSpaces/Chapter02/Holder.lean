@@ -140,6 +140,7 @@ lemma positivePowerSum (nonnegative : ∀ i, 0 ≤ x i) (witness : ∃ i, 0 < x 
   exact sum_pos' (fun i _ => Real.rpow_nonneg (nonnegative i) _)
     ⟨index, mem_univ _, Real.rpow_pos_of_pos positive _⟩
 
+-- `active` (a nonzero second sequence) added because of Errata Copson-011.
 theorem p031_l14_corrected (conjugate : p.HolderConjugate q)
     (first : ∀ i, 0 ≤ x i) (second : ∀ i, 0 ≤ y i) (active : ∃ i, 0 < y i) :
     (∑ i, x i * y i) = (∑ i, x i ^ p) ^ (1 / p) * (∑ i, y i ^ q) ^ (1 / q) ↔

@@ -48,6 +48,7 @@ theorem p073_l20_counterexample (a : ℝ) : IsClopen (Ioc a a) ∧ IsClopen (Ico
   exact ⟨isClopen_empty, isClopen_empty⟩
 abbrev CoincidentHalfOpenEndpointsGiveClopenSets := p073_l20_counterexample
 
+-- `ordered` added because of Errata Copson-022.
 theorem p073_l20_left (ordered : a < b) :
     Bornology.IsBounded (Ioc a b) ∧ ¬ IsOpen (Ioc a b) ∧ ¬ IsClosed (Ioc a b) := by
   refine ⟨Metric.isBounded_Ioc _ _, fun opened => ?_, fun closed => ?_⟩
@@ -60,6 +61,7 @@ theorem p073_l20_left (ordered : a < b) :
     exact lt_irrefl _ inside.1
 abbrev LeftOpenIntervalNeitherOpenNorClosed := @p073_l20_left
 
+-- `ordered` added because of Errata Copson-022.
 theorem p073_l20_right (ordered : a < b) :
     Bornology.IsBounded (Ico a b) ∧ ¬ IsOpen (Ico a b) ∧ ¬ IsClosed (Ico a b) := by
   refine ⟨Metric.isBounded_Ico _ _, fun opened => ?_, fun closed => ?_⟩

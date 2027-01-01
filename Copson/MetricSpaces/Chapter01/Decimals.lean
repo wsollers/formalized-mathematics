@@ -127,6 +127,7 @@ abbrev DiagonalMayReachZero := p020_l14_counterexample
 private def positiveReplacement (digit : Fin 10) :=
   if digit.val = 9 then (1 : Fin 10) else DiagonalDigit digit
 
+-- Digits avoid zero because of Errata Copson-008.
 theorem p020_l14_corrected (rows : ℕ → Decimal) (normal : ∀ n, canonical (rows n)) :
     ∃ diagonal : Decimal, ofDigits diagonal ∈ Ioo 0 1 ∧
       ∀ n, ofDigits diagonal ≠ ofDigits (rows n) := by

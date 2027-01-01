@@ -228,6 +228,7 @@ theorem p016_l29 : Archimedean K ∧ Nonempty (K ≃+*o L) :=
   ⟨inferInstance, ⟨ConditionallyCompleteLinearOrderedField.inducedOrderRingIso K L⟩⟩
 abbrev CompleteFieldIsomorphism := @p016_l29
 
+-- Least upper bounds use `≤` because of Errata Copson-007.
 theorem p018_l26 : SupremumProperty ℝ :=
   fun members inhabited bounded => ⟨sSup members, isLUB_csSup inhabited bounded⟩
 abbrev RealSupremumProperty := p018_l26

@@ -170,6 +170,7 @@ theorem p088_l30_counterexample :
     norm_num [alternatingSlopes, slopeLineValue, endpoint, odd, show 2 * start % 2 = 0 by omega] at bound
 abbrev OneMidpointMeshDoesNotForceCauchy := p088_l30_counterexample
 
+-- `allScales` replaces one fixed scale because of Errata Copson-026.
 theorem p088_l30_corrected {terms : ℕ → C(Icc a b, ℝ)}
     (closed : IsClosed family) (inside : ∀ n, terms n ∈ family)
     (allScales : ∀ ε > 0, ∃ start, ∀ n ≥ start, ∀ m > n, dist (terms m) (terms n) < 3 * ε) :

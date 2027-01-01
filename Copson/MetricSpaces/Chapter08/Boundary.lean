@@ -156,6 +156,7 @@ theorem p131_l05_position (regular : Continuous F) (v : SlopeTrace) :
       ((p131_l21 along scale t).hasDerivWithinAt.congr_of_mem (fun _ hu => equal hu) ht)
 abbrev GreenEquationInPositionCoordinates := @p131_l05_position
 
+-- Proved on a closed ball because of Errata Copson-046.
 theorem p132_l19 (data : BoundaryData F δ μ ν) (radius : 0 < δ) (positive : 0 < M)
     (bound : ∀ p ∈ box δ, |F p| ≤ M) (small : |scale| * M < 2*δ)
     (short : |scale| * (μ+ν) < 2) : ∃! v, BoundarySolution F scale δ v := by
@@ -212,6 +213,7 @@ theorem p132_l24_counterexample :
   exact ⟨by simpa using! (hasDerivAt_id' (0 : ℝ)).fun_pow 2, by norm_num, by norm_num⟩
 abbrev InitialSlopeDoesNotFixRightEndpoint := p132_l24_counterexample
 
+-- The second condition is at 1 because of Errata Copson-047.
 theorem p132_l24_corrected (x : ℝ → ℝ) (a b : ℝ) :
     (x 0 = a ∧ x 1 = b) ↔ (x 0 - (a+(b-a)*0) = 0 ∧ x 1 - (a+(b-a)*1) = 0) := by
   simp [sub_eq_zero]

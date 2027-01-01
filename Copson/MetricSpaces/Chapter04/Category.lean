@@ -46,6 +46,7 @@ theorem p057_l10 {A : Set X} (thin : IsNowhereDense A) (center : X)
     disjoint_left.mpr fun _ member => interior_subset (small member).2⟩
 abbrev ClosedSubballAvoidsThinSet := @p057_l10
 
+-- Nested by `⊆` only because of Errata Copson-016.
 theorem p057_l16_corrected (family : ℕ → Set X) (thin : ∀ n, IsNowhereDense (family n))
     (center : X) {radius : ℝ} (positive : 0 < radius) :
     ∃ (centers : ℕ → X) (sizes : ℕ → ℝ),
@@ -115,6 +116,7 @@ theorem p057_l02_counterexample :
   exact IsMeagre.empty
 abbrev EmptySpaceIsMeagre := p057_l02_counterexample
 
+-- `[Nonempty X]` added because of Errata Copson-017.
 theorem p057_l02_corrected (X : Type*) [MetricSpace X] [CompleteSpace X] [Nonempty X] :
     SecondCategory (univ : Set X) := by
   intro meagre

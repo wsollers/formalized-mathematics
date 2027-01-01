@@ -106,6 +106,7 @@ theorem p118_l11_counterexample :
   exact ⟨⟨⟨by norm_num, fun x _ y _ => by rw [dist_self]; positivity⟩, by norm_num⟩, by simp⟩
 abbrev StationaryOrbitRefutesStrictTail := p118_l11_counterexample
 
+-- `≤` instead of `<` because of Errata Copson-040.
 theorem p118_l11_corrected (invariant : MapsTo f s s) (start : a ∈ s)
     (contracts : ContractionOn k s f) {n m : ℕ} (ordered : n ≤ m) :
     dist (f^[n] a) (f^[m] a) ≤ dist a (f a) * (k^n-k^m) / (1-k) := by
@@ -249,6 +250,7 @@ theorem p120_l19 {n : ℕ} (fixed : f^[n] x = x) : f^[n] (f x) = f x := by
   rw [← iterate_succ_apply, iterate_succ_apply', fixed]
 abbrev ImageFixedBySamePower := @p120_l19
 
+-- `stays` added because of Errata Copson-041.
 theorem p120_l15_corrected {n : ℕ} (power : ∃! z, z ∈ s ∧ f^[n] z = z)
     (stays : ∀ z ∈ s, f^[n] z = z → f z ∈ s) : ∃! z, z ∈ s ∧ f z = z := by
   obtain ⟨z, ⟨member, fixed⟩, unique⟩ := power

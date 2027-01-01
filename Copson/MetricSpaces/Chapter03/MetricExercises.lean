@@ -158,6 +158,7 @@ theorem exercise_3_10_ii_counterexample :
   simp [nearer, infDist_singleton, infDist_empty] at nearerZero
 abbrev EmptyCompetitorPreventsContainment := exercise_3_10_ii_counterexample
 
+-- `inhabitedA` and `inhabitedB` added because of Errata Copson-010.
 theorem exercise_3_10_ii_corrected (closedA : IsClosed A) (closedB : IsClosed B)
     (apart : Disjoint A B) (inhabitedA : A.Nonempty) (inhabitedB : B.Nonempty) :
     A ⊆ nearer A B ∧ B ⊆ nearer B A := by

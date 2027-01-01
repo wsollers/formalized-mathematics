@@ -68,6 +68,7 @@ theorem p144_l03_scaling :
     norm_num [Real.sq_sqrt, Real.norm_eq_abs] at squared
 abbrev UnpoweredSumRootFailsScaling := p144_l03_scaling
 
+-- Exponent `p` inside the sum because of Errata Copson-056.
 theorem p144_l03_corrected (K : Type*) [RCLike K] (p : ℝ) (exponent : 1 ≤ p) :
     letI : Fact (1 ≤ ENNReal.ofReal p) :=
       ⟨by simpa using ENNReal.ofReal_le_ofReal exponent⟩

@@ -55,6 +55,7 @@ theorem p097_l17_counterexample :
   exact lt_irrefl _ endpoint.2
 abbrev CompletenessNotTopological := p097_l17_counterexample
 
+-- `≃ᵤ` instead of a homeomorphism because of Errata Copson-028.
 theorem p097_l17_corrected [MetricSpace X] [MetricSpace Y] (equivalence : X ≃ᵤ Y) :
     CompleteSpace X ↔ CompleteSpace Y := equivalence.completeSpace_iff
 abbrev UniformEquivalencePreservesCompleteness := @p097_l17_corrected
@@ -163,6 +164,7 @@ theorem p098_l04_counterexample (laws : IsMetric first) (bounded : IsBoundedMetr
     div_le_self nonnegative (by linarith)⟩
 abbrev BoundedCompressionAdmitsLinearComparison := @p098_l04_counterexample
 
+-- `unbounded` added because of Errata Copson-029.
 theorem p098_l04_corrected (laws : IsMetric first) (unbounded : ¬ IsBoundedMetric first) :
     ¬ ∃ α > 0, ∀ x y, α * first x y ≤ Compressed first x y := by
   rintro ⟨α, positive, lower⟩

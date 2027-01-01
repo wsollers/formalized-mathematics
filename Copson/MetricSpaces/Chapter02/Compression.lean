@@ -47,6 +47,7 @@ theorem p027_l04_counterexample :
     length / (1 + length) ≠ 1 / (1 + 1 / length) := by simp
 abbrev ReciprocalCompressionAtZero := p027_l04_counterexample
 
+-- `positive` added because of Errata Copson-009.
 theorem p027_l04_corrected (length : ℝ) (positive : 0 < length) :
     length / (1 + length) = 1 / (1 + 1 / length) := by
   field_simp <;> ring

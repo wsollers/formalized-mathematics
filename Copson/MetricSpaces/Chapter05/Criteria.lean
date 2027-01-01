@@ -132,6 +132,7 @@ theorem p069_l36_counterexample :
     isPreconnected_univ
 abbrev PuncturedLineHasNoDisjointClosedCover := p069_l36_counterexample
 
+-- `closed` added because of Errata Copson-020.
 theorem p069_l36_corrected (closed : IsClosed A) :
     ¬ IsPreconnected A ↔ hasDisjointClosedCover A := by
   refine ⟨fun disconnected => ?_, p069_l36_one_way⟩

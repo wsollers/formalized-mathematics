@@ -91,6 +91,7 @@ theorem p104_l32 (regular : Continuous g) (agree : EqOn g f A) (a : X) :
     (eventually_mem_nhdsWithin.mono fun _ member => agree member.1)
 abbrev ExtensionGivesPuncturedLimits := @p104_l32
 
+-- The limit includes the point itself because of Errata Copson-030.
 theorem p104_l24_corrected (dense : Dense A) (value : A → Y) :
     (∃! g : X → Y, Continuous g ∧ ∀ x : A, g x = value x) ↔
       ∀ a : X, ∃ b, Tendsto value (comap (Subtype.val : A → X) (𝓝 a)) (𝓝 b) := by
@@ -139,6 +140,7 @@ theorem p105_l05_counterexample :
     exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds limit)
 abbrev ArbitraryPuncturedLimitsCanBeDiscontinuous := p105_l05_counterexample
 
+-- `limits` include the point itself because of Errata Copson-030.
 theorem p105_l05_corrected (dense : Dense A) {value : A → Y} (g : X → Y)
     (limits : ∀ a, Tendsto value (comap (Subtype.val : A → X) (𝓝 a)) (𝓝 (g a))) :
     Continuous g ∧ ∀ x : A, g x = value x := by
@@ -176,6 +178,7 @@ theorem p105_l15_counterexample :
   linarith [x.property.2]
 abbrev StrictHalfBallInclusionDependsOnSpace := p105_l15_counterexample
 
+-- `⊆` instead of `⊂` because of Errata Copson-003.
 theorem p105_l15_corrected {ε : ℝ} (positive : 0 < ε) (b : Y) :
     closure (ball b (ε/2)) ⊆ ball b ε :=
   closure_ball_subset_closedBall.trans (closedBall_subset_ball (half_lt_self positive))
@@ -188,6 +191,7 @@ theorem p105_l17_counterexample :
   exact ⟨A, value, dense, proper, limits, fun agrees => impossible ⟨_, continuous_const, agrees⟩⟩
 abbrev PuncturedLimitFunctionMayDisagree := p105_l17_counterexample
 
+-- `limit` includes the point itself because of Errata Copson-030.
 theorem p105_l17_corrected {value : A → Y} {b : Y} (member : a ∈ A)
     (limit : Tendsto value (comap (Subtype.val : A → X) (𝓝 a)) (𝓝 b)) :
     value ⟨a, member⟩ = b := by

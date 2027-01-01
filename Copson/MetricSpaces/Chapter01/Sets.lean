@@ -114,6 +114,7 @@ abbrev IncompatibleResidues := p009_l34
 
 variable {X : Type*} (A B C : Set X)
 
+-- The two inclusions go opposite ways because of Errata Copson-002.
 theorem p010_l03 : A = B ↔ A ⊆ B ∧ B ⊆ A :=
   ⟨fun equal => ⟨equal.le, equal.ge⟩, fun inclusions => Subset.antisymm inclusions.1 inclusions.2⟩
 abbrev MutualInclusion := @p010_l03
@@ -150,6 +151,7 @@ abbrev BasicComplementLaws := @p010_l30
 theorem p010_l33_counterexample : (∅ : Set ℕ) ⊆ ∅ ∧ ¬(∅ : Set ℕ)ᶜ ⊂ ∅ᶜ := by simp
 abbrev EqualSetsRefuteStrictReversal := p010_l33_counterexample
 
+-- `⊆` instead of `⊂` because of Errata Copson-003.
 theorem p010_l33_corrected : A ⊆ B ↔ Bᶜ ⊆ Aᶜ := by
   constructor
   · exact fun inclusion _ outside member => outside (inclusion member)
@@ -239,6 +241,7 @@ theorem p013_l29_counterexample :
     (empty ∩ empty) ∪ last ≠ empty ∩ (empty ∩ last) := by simp
 abbrev MixedAssociativityFailure := p013_l29_counterexample
 
+-- Both signs are `∩` because of Errata Copson-004.
 theorem p013_l29_corrected : (A ∪ B) ∪ C = A ∪ (B ∪ C) ∧
     (A ∩ B) ∩ C = A ∩ (B ∩ C) := ⟨p011_l24 A B C, p012_l05 A B C⟩
 abbrev AssociativePairs := @p013_l29_corrected
@@ -267,6 +270,7 @@ theorem p014_l22_counterexample :
   simp [Set.empty_ne_univ]
 abbrev ComplementedUnionMismatch := p014_l22_counterexample
 
+-- `∩` between the complements because of Errata Copson-005.
 theorem p014_l22_corrected :
     (A ∪ B)ᶜ ∪ Cᶜ = (A ∩ C)ᶜ ∩ (B ∩ C)ᶜ := by
   rw [(p012_l11 _ _).1, (p012_l11 A C).2, (p012_l11 B C).2]

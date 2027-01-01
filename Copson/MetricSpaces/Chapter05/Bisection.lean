@@ -30,6 +30,7 @@ lemma endsOrdered (A : Set ℝ) (ordered : a ≤ b) (n : ℕ) :
   | zero => exact ordered
   | succ n previous => exact (nestedStep A previous).2.1
 
+-- The book says "strictly" when it means it, so "increasing" here is weak.
 theorem p074_l04_counterexample :
     ¬ StrictMono (fun n => (Bisection (Iio 0) (-1) 1 n).1) := by
   intro strict
@@ -44,7 +45,7 @@ theorem p074_l05_counterexample :
   norm_num [Bisection, p073_l31, halve] at first
 abbrev UpperEndpointCanRepeat := p074_l05_counterexample
 
-theorem p074_l04_corrected (A : Set ℝ) (ordered : a ≤ b) :
+theorem p074_l04 (A : Set ℝ) (ordered : a ≤ b) :
     Monotone (fun n => (Bisection A a b n).1) ∧ ∀ n, (Bisection A a b n).1 ∈ Icc a b := by
   have increasing : Monotone (fun n => (Bisection A a b n).1) :=
     monotone_nat_of_le_succ fun n => (nestedStep A (endsOrdered A ordered n)).1
@@ -52,15 +53,15 @@ theorem p074_l04_corrected (A : Set ℝ) (ordered : a ≤ b) :
     antitone_nat_of_succ_le fun n => (nestedStep A (endsOrdered A ordered n)).2.2
   exact ⟨increasing, fun n => ⟨increasing (Nat.zero_le n),
     (endsOrdered A ordered n).trans (decreasing (Nat.zero_le n))⟩⟩
-abbrev LowerEndpointsBoundedNondecreasing := @p074_l04_corrected
+abbrev LowerEndpointsBoundedNondecreasing := @p074_l04
 
-theorem p074_l05_corrected (A : Set ℝ) (ordered : a ≤ b) :
+theorem p074_l05 (A : Set ℝ) (ordered : a ≤ b) :
     Antitone (fun n => (Bisection A a b n).2) ∧ ∀ n, (Bisection A a b n).2 ∈ Icc a b := by
   have decreasing : Antitone (fun n => (Bisection A a b n).2) :=
     antitone_nat_of_succ_le fun n => (nestedStep A (endsOrdered A ordered n)).2.2
-  exact ⟨decreasing, fun n => ⟨((p074_l04_corrected A ordered).2 n).1.trans (endsOrdered A ordered n),
+  exact ⟨decreasing, fun n => ⟨((p074_l04 A ordered).2 n).1.trans (endsOrdered A ordered n),
     decreasing (Nat.zero_le n)⟩⟩
-abbrev UpperEndpointsBoundedNonincreasing := @p074_l05_corrected
+abbrev UpperEndpointsBoundedNonincreasing := @p074_l05
 
 theorem p074_l06 (A : Set ℝ) (a b : ℝ) (n : ℕ) :
     (Bisection A a b n).2 - (Bisection A a b n).1 = (b - a) / 2 ^ n := by
@@ -90,7 +91,7 @@ abbrev EndpointMembershipPersists := @p074_l07
 theorem p074_l08 (A : Set ℝ) (ordered : a ≤ b) :
     ∃ c, Tendsto (fun n => (Bisection A a b n).1) atTop (𝓝 c) ∧
       Tendsto (fun n => (Bisection A a b n).2) atTop (𝓝 c) := by
-  obtain ⟨increasing, bounds⟩ := p074_l04_corrected A ordered
+  obtain ⟨increasing, bounds⟩ := p074_l04 A ordered
   have converges := tendsto_atTop_ciSup increasing
     (show BddAbove (range fun n => (Bisection A a b n).1) from
       ⟨b, by rintro _ ⟨n, rfl⟩; exact (bounds n).2⟩)

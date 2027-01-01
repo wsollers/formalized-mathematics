@@ -145,6 +145,7 @@ theorem exercise_4_12_iii_counterexample :
   ⟨Metric.complete_of_cauchySeq_tendsto fun terms _ => (terms 0).1.elim, p054_l16⟩
 abbrev EmptyProductHidesIncompleteFactor := exercise_4_12_iii_counterexample
 
+-- Empty alternatives added because of Errata Copson-013.
 theorem exercise_4_12_iii_corrected (X Y : Type*) [MetricSpace X] [MetricSpace Y] :
     CompleteSpace (X × Y) ↔ IsEmpty X ∨ IsEmpty Y ∨ (CompleteSpace X ∧ CompleteSpace Y) := by
   rcases isEmpty_or_nonempty X with emptyX | inhabitedX

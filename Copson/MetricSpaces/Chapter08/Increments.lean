@@ -133,6 +133,7 @@ theorem p141_l26_counterexample {jump : ℝ} (nonzero : jump ≠ 0) :
     exact nonzero (by linarith)
 abbrev ArbitraryRolleSelectionCanJump := @p141_l26_counterexample
 
+-- Limits only, no continuity, because of Errata Copson-055.
 theorem p141_l26_corrected (choose : ℝ → ℝ) (inside : ∀ h, choose h ∈ Ioo (0 : ℝ) 1) :
     Tendsto (fun h => h * choose h) (𝓝 0) (𝓝 0) := by
   rw [tendsto_iff_dist_tendsto_zero]

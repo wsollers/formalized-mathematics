@@ -1,3 +1,4 @@
+import Copson.MetricSpaces.Chapter04.SmoothFunctions
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Order.ProjIcc
@@ -46,6 +47,36 @@ abbrev DerivativeTraceDistance := p131_l10
 
 theorem p131_l11 : CompleteSpace SlopeTrace := inferInstance
 abbrev CompleteDerivativeTraces := p131_l11
+
+open Chapter02 Chapter04 in
+theorem p131_l11_subspace :
+    ∃ e : SlopeTrace ≃ {f : SmoothInterval (zero_le_one' ℝ) // initialValue f = 0},
+      (∀ v t, (e v).val.val t = Position v t) ∧
+        ∀ v w, smoothDistance (e v).val (e w).val = dist v w := by
+  have derives (v : SlopeTrace) : EqOn (extendInterval zero_le_one fun t => Position v t)
+      (Position v) unitSegment := fun t inside => by
+    simp [extendInterval, projIcc_of_mem _ inside]
+  have slopes (v : SlopeTrace) (t : ℝ) (inside : t ∈ unitSegment) :
+      HasDerivWithinAt (extendInterval zero_le_one fun t => Position v t) (trace v t)
+        unitSegment t :=
+    ((p131_l16 v).2 t).hasDerivWithinAt.congr_of_mem (derives v) inside
+  have recovered (v : SlopeTrace) : EqOn
+      (derivWithin (extendInterval zero_le_one fun t => Position v t) unitSegment)
+      (trace v) unitSegment := fun t inside =>
+    (slopes v t inside).derivWithin (uniqueDiffOn_Icc zero_lt_one t inside)
+  let curve (v : SlopeTrace) : SmoothInterval (zero_le_one' ℝ) :=
+    ⟨fun t => Position v t, fun t inside => (slopes v t inside).differentiableWithinAt,
+      (continuousTrace v).continuousOn.congr (recovered v)⟩
+  have start (v : SlopeTrace) : initialValue (curve v) = 0 := (p131_l16 v).1
+  have slope (v : SlopeTrace) : derivativeTrace zero_le_one (curve v) = v :=
+    ContinuousMap.ext fun t => (recovered v t.property).trans (trace_at v t)
+  refine ⟨⟨fun v => ⟨curve v, start v⟩, fun f => derivativeTrace zero_le_one f.val,
+    slope, fun f => Subtype.ext (((p063_l27 zero_le_one).1 _ _).mp ?_)⟩, fun _ _ => rfl, ?_⟩
+  · simp [smoothDistance, start, slope, f.property]
+  · intro v w
+    change smoothDistance (curve v) (curve w) = _
+    simp [smoothDistance, start, slope]
+abbrev AnchoredCurvesAreSmoothSubspace := p131_l11_subspace
 
 theorem p131_l11_counterexample :
     ∃ v : SlopeTrace, (∀ t ∈ unitSegment, |Position v t| ≤ 1/2) ∧

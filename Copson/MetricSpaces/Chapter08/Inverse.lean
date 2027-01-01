@@ -26,6 +26,7 @@ theorem p138_l04 (data : SecantBounds F a δ m M) : ContinuousOn F (ball a δ) :
     (sub_ne_zero.mpr same)] at bound
 abbrev SecantContinuity := @p138_l04
 
+-- Only on `ball a δ` because of Errata Copson-052.
 theorem p138_l05 (data : SecantBounds F a δ m M) (stepSize : ℝ) (s : Set ℝ) :
     ContinuousOn (uncurry (InverseIteration F stepSize)) (ball a δ ×ˢ s) :=
   continuousOn_fst.add (continuousOn_const.mul (continuousOn_snd.sub
@@ -82,6 +83,7 @@ theorem p138_l15_counterexample :
   simp [div_self (sub_ne_zero.mpr different)]
 abbrev EqualSecantBoundsGiveZero := p138_l15_counterexample
 
+-- `strict` added because of Errata Copson-051.
 theorem p138_l15_corrected (data : SecantBounds F a δ m M) (strict : m < M) (t : ℝ) :
     ContractionOn ((M-m)/(M+m)) (ball a δ) (fun x => InverseIteration F (2/(M+m)) x t) := by
   obtain ⟨step, _, small, low, high⟩ := p138_l14 data.1 strict.le

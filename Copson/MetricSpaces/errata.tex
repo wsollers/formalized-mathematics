@@ -1,0 +1,665 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% \erratum{ID}{location}
+\newcommand{\erratum}[2]{\subsection*{#1\quad\normalfont #2}}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title{Errata for E.~T.~Copson, \emph{Metric Spaces}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent
+These entries are in page order. Missing numbers are misreadings of our own or
+are still being researched; see \texttt{OBJECTION.md}, where the numbers were
+assigned. They cover the 1968 Cambridge University Press edition (Standard Book
+Number 521 04722 6, no later printing named); later printings were not checked.
+We work from a scan that loses some thin strokes. An entry that depends on one
+says so. Pages are printed pages, with the PDF page in parentheses. The PDF page
+is 4, 5 or 6 more than the printed page, because the scan repeats two pages and
+omits p.~63. Lean files are relative to \texttt{Copson/MetricSpaces}.
+``Proved'' means that the corrected statement has a complete Lean proof. Where
+only a step in a proof is wrong, the named Lean result is the corrected step or
+a proof that avoids it.
+
+\erratum{Copson-002}{Equality of sets, Section 3, p.~6 (PDF 10)}
+\field{Printed:} $A=B$ if and only if $A\subseteq B$ and $B\supseteq A$.
+\field{Problem:} The two inclusions say the same thing, so a proper subset
+satisfies both.
+\field{Fix:} The second inclusion should be $B\subseteq A$.
+\field{Affects:} Misprint in this sentence.
+\field{Lean:} \lean{p010_l08_counterexample}, \lean{p010_l03}
+(\texttt{Chapter01/Sets.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-003}{Rule (iv) for complements, Section 4, p.~6 (PDF 10);
+Exercise 8 of Chapter 6, second part, p.~84 (PDF 89); Extension by continuity,
+Section 65, p.~100 (PDF 105)}
+\field{Printed:} $B'\subset A'$ when $A\subseteq B$; $A\subset U$ and $B\subset
+V$ for disjoint open sets; the closure of the sphere of half the radius is a
+proper subset of the full sphere.
+\field{Problem:} The book defines $\subset$ as proper inclusion. In each place
+the two sets can be equal.
+\field{Fix:} Replace $\subset$ by $\subseteq$.
+\field{Affects:} These three places. Nothing else uses strictness.
+\field{Lean:} \lean{p010_l33_counterexample}, \lean{p010_l33_corrected}
+(\texttt{Chapter01/Sets.lean}); \lean{exercise_6_8_ii_counterexample},
+\lean{exercise_6_8_ii_corrected} (\texttt{Chapter06/Exercises.lean});
+\lean{p105_l15_counterexample}, \lean{p105_l15_corrected}
+(\texttt{Chapter07/Extensions.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-004}{Law (f), Section 7, p.~9 (PDF 13)}
+\field{Printed:} $(A\cap B)\cup C=A\cap(B\cap C)$.
+\field{Problem:} If $A$ and $B$ are empty and $C$ is not, the left side is $C$
+and the right side is empty.
+\field{Fix:} The left side should be $(A\cap B)\cap C$.
+\field{Affects:} Misprint in this law.
+\field{Lean:} \lean{p013_l29_counterexample}, \lean{p013_l29_corrected}
+(\texttt{Chapter01/Sets.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-005}{Derivation by complements, Section 7, p.~10 (PDF 14)}
+\field{Printed:} $(A\cup B)'\cup C'=(A\cap C)'\cup(B\cap C)'$.
+\field{Problem:} Take $A$ and $C$ to be the whole space and $B$ empty. The left
+side is empty and the right side is not.
+\field{Fix:} The middle sign on the right should be $\cap$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p014_l22_counterexample}, \lean{p014_l22_corrected}
+(\texttt{Chapter01/Sets.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-006}{Graph of a relation, Section 9, p.~11 (PDF 15)}
+\field{Printed:} The graph of a relation in which every element is related to
+something is not empty.
+\field{Problem:} On the empty set the graph is empty.
+\field{Fix:} Assume that the set is not empty.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p015_l18_counterexample}, \lean{p015_l18_corrected}
+(\texttt{Chapter01/Relations.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-007}{Upper bounds, Section 11, p.~14 (PDF 18)}
+\field{Printed:} $k$ is an upper bound of a set if $x<k$ for every member $x$,
+and the upper bounds have a least member, the supremum.
+\field{Problem:} The set $\{0\}$ has no least strict upper bound.
+\field{Fix:} Define upper bounds by $x\le k$.
+\field{Affects:} The definition only. The later text uses the weak form.
+\field{Lean:} \lean{p018_l06_counterexample}, \lean{p018_l26}
+(\texttt{Chapter01/Fields.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-008}{Uncountability of $(0,1)$, Section 12, p.~16 (PDF 20)}
+\field{Printed:} The diagonal number, built by changing each diagonal digit,
+lies in $(0,1)$ and is not in the list.
+\field{Problem:} With the printed digit rule every digit can be $0$. The number
+is then $0$, which is not in $(0,1)$.
+\field{Fix:} Use the digit $1$ in place of $0$.
+\field{Affects:} The digit rule only. The theorem is correct.
+\field{Lean:} \lean{p020_l14_counterexample}, \lean{p020_l14_corrected}
+(\texttt{Chapter01/Decimals.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-009}{A bounded metric, Section 15, p.~23 (PDF 27)}
+\field{Printed:} The proof of the triangle inequality divides by the distances.
+\field{Problem:} A distance may be zero.
+\field{Fix:} Treat zero distances separately.
+\field{Affects:} The proof only. The result is correct.
+\field{Lean:} \lean{p027_l04_counterexample}, \lean{p027_l04_corrected}
+(\texttt{Chapter02/Compression.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-010}{Diameter of a set, Section 16, p.~23 (PDF 27); Distance
+between sets, Section 17, pp.~23--24 (PDF 27--28); Closure by distance, Section
+24, p.~34 (PDF 38); Exercise 10 of Chapter 3, second part, p.~43 (PDF 49)}
+\field{Printed:} The diameter of a set is a supremum and the distance between
+two sets is an infimum. A point $a$ is in the closure of $A$ if and only if
+$d(a,A)=0$. In Exercise 10 each of two disjoint closed sets lies in the region
+nearer to it.
+\field{Problem:} For an empty set the supremum or infimum is taken over no
+numbers, and no real value fits. The later statements then have no meaning, or
+fail if the distance is set to $0$.
+\field{Fix:} Assume that the sets are not empty.
+\field{Affects:} These four places.
+\field{Lean:} \lean{p027_l16_counterexample}, \lean{p027_l16_corrected},
+\lean{p027_l29_counterexample}, \lean{p027_l29_corrected}
+(\texttt{Chapter02/Subsets.lean}); \lean{p038_l29_counterexample},
+\lean{p038_l29_corrected} (\texttt{Chapter03/Adherence.lean});
+\lean{exercise_3_10_ii_counterexample}, \lean{exercise_3_10_ii_corrected}
+(\texttt{Chapter03/MetricExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-011}{H\"older's inequality, Section 19, p.~27 (PDF 31);
+Minkowski's inequality, Section 20, p.~28 (PDF 32)}
+\field{Printed:} Equality holds if and only if the first sequence (of powers,
+in H\"older's case) is a constant multiple of the second.
+\field{Problem:} If the second sequence is zero and the first is not, equality
+holds but the first is not a multiple of the second.
+\field{Fix:} Assume that the second sequence is not zero, or say that one of
+the two is a multiple of the other.
+\field{Affects:} The equality cases only. Both inequalities are correct.
+\field{Lean:} \lean{p031_l14_counterexample}, \lean{p031_l14_corrected}
+(\texttt{Chapter02/Holder.lean}); \lean{p032_l04_counterexample},
+\lean{p032_l04_corrected} (\texttt{Chapter02/Minkowski.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-013}{Exercise 21 of Chapter 3, last part, p.~45 (PDF 51);
+Exercise 12 of Chapter 4, third part, p.~61 (PDF 67)}
+\field{Printed:} A product $A\times B$ is closed only if $A$ and $B$ are
+closed; a product space is complete only if both factors are complete.
+\field{Problem:} If one factor is empty the product is empty, so it is closed
+and complete whatever the other factor is.
+\field{Fix:} Assume that the factors are not empty. The Lean versions list the
+empty case as a separate alternative.
+\field{Affects:} The two exercises.
+\field{Lean:} \lean{exercise_3_21_v_counterexample},
+\lean{exercise_3_21_v_corrected}
+(\texttt{Chapter03/UltrametricsAndProducts.lean});
+\lean{exercise_4_12_iii_counterexample}, \lean{exercise_4_12_iii_corrected}
+(\texttt{Chapter04/SequenceExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-014}{Sequences and accumulation points, Section 30, pp.~46--47
+(PDF 52--53)}
+\field{Printed:} Any point $a_1$ of $A$ may start the sequence; each later
+point is chosen closer to the accumulation point $a$ than the one before.
+\field{Problem:} If $a_1=a$ the next distance would have to be less than zero.
+\field{Fix:} Choose $a_1\neq a$.
+\field{Affects:} The construction only. The result is correct.
+\field{Lean:} \lean{p052_l28_counterexample}, \lean{p052_l28_corrected}
+(\texttt{Chapter04/Sequences.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-015}{Cauchy sequence in $(0,1)$, Section 32, p.~48 (PDF 54)}
+\field{Printed:} $\{1/n\}$ is a Cauchy sequence in the space $(0,1)$.
+\field{Problem:} The first term, $1$, is not in the space.
+\field{Fix:} Start at $n=2$.
+\field{Affects:} This example only.
+\field{Lean:} \lean{p054_l23_counterexample}, \lean{p054_l23_corrected}
+(\texttt{Chapter04/Sequences.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-016}{Cantor's theorem, Section 34, p.~50 (PDF 56); Baire's
+theorem, Section 35, p.~51 (PDF 57)}
+\field{Printed:} A nest is a sequence of closed spheres, each a proper subset
+of the one before (defined on p.~49). Both proofs say that the spheres they
+construct form a nest.
+\field{Problem:} The proofs show only that each sphere is contained in the one
+before. Different radii can give the same set of points, and a one-point space
+has no proper nest.
+\field{Fix:} Drop ``proper'' from the definition of a nest.
+\field{Affects:} The definition and these two proofs. Both theorems are
+correct.
+\field{Lean:} \lean{p056_l15_counterexample}, \lean{p056_l15_corrected}
+(\texttt{Chapter04/Cantor.lean}); \lean{p057_l16_counterexample},
+\lean{p057_l16_corrected} (\texttt{Chapter04/Category.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-017}{Baire's theorem, Section 35, p.~51 (PDF 57)}
+\field{Printed:} Every complete metric space is of the second category.
+\field{Problem:} The definition of a metric space (p.~21) allows the empty
+space. It is complete and of the first category.
+\field{Fix:} Assume that the space is not empty.
+\field{Affects:} This theorem only.
+\field{Lean:} \lean{p057_l02_counterexample}, \lean{p057_l02_corrected}
+(\texttt{Chapter04/Category.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-018}{Completion, Section 36, p.~55 (PDF 61); Completion,
+conclusion, Section 36, p.~55 (PDF 61)}
+\field{Printed:} With $\varepsilon$ fixed, points $a_n$ are chosen within
+$\varepsilon$ of the terms of a Cauchy sequence. Then $\{a_n\}$ is called a
+Cauchy sequence, and its limit is called the limit of the given sequence.
+\field{Problem:} The estimates hold only for that one $\varepsilon$. They do
+not make $\{a_n\}$ a Cauchy sequence.
+\field{Fix:} Choose $a_n$ within $1/n$ of the $n$th term.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p061_l12_counterexample}, \lean{p061_l12_corrected},
+\lean{p061_l17_counterexample} (\texttt{Chapter04/Completion.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-019}{Exercise 10 of Chapter 4, hint, p.~60 (PDF 66)}
+\field{Printed:} Consider $\bigcap_{n=1}^\infty\bigcup_{r=n}^\infty F_r$.
+\field{Problem:} This set can be empty. For example, let $F_r=\{1/r\}$ in
+$[0,1]$. No closure bar is visible in our scan, which does lose some thin
+strokes.
+\field{Fix:} Take the closure of each union before intersecting.
+\field{Affects:} The hint only. The exercise is correct.
+\field{Lean:} \lean{exercise_4_10_hint_counterexample}, \lean{exercise_4_10}
+(\texttt{Chapter04/Hyperspace.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-020}{Criterion for connected sets, Section 41, p.~64 (PDF 69)}
+\field{Printed:} A subspace $A$ of $M$ is disconnected if and only if it can be
+covered by two disjoint closed sets of $M$, each of which meets $A$. The proof
+on p.~65 uses the same step.
+\field{Problem:} Let $A$ be the real line without $0$. It is disconnected. Two
+closed sets that cover $A$ also cover the whole line, which is connected, so
+they cannot be disjoint.
+\field{Fix:} Assume that $A$ is closed, or require only that the two sets do
+not meet inside $A$.
+\field{Affects:} The closed version. The version with open sets is correct, and
+so is the result on p.~65.
+\field{Lean:} \lean{p069_l36_counterexample}, \lean{p069_l36_corrected}
+(\texttt{Chapter05/Criteria.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-021}{Components, Section 43, p.~67 (PDF 72)}
+\field{Printed:} A connected set has just one component, the set itself.
+\field{Problem:} The empty set is connected by the book's definition, but it
+has no component.
+\field{Fix:} Assume that the set is not empty.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p072_l21_counterexample}, \lean{p072_l21_corrected}
+(\texttt{Chapter05/Components.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-022}{Intervals, Section 44, p.~68 (PDF 73)}
+\field{Printed:} $(a,b]$ and $[a,b)$ are neither open nor closed.
+\field{Problem:} For $a=b$ they are empty, so they are both open and closed.
+\field{Fix:} Assume $a<b$.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p073_l20_counterexample}, \lean{p073_l20_left},
+\lean{p073_l20_right} (\texttt{Chapter05/Intervals.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-024}{Open sets on the line, Section 46, p.~70 (PDF 75)}
+\field{Printed:} A component of an open set of real numbers has the form
+$(a,b)$, $(-\infty,b)$ or $(a,\infty)$.
+\field{Problem:} The component of the whole line is the whole line.
+\field{Fix:} Add $(-\infty,\infty)$ to the list.
+\field{Affects:} This list only.
+\field{Lean:} \lean{p075_l11_counterexample}, \lean{p075_l11_corrected}
+(\texttt{Chapter05/OpenComponents.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-025}{Sequences in totally bounded spaces, Section 50, p.~77
+(PDF 82)}
+\field{Printed:} Each new sphere $N_k$, of smaller radius, is taken inside the
+previous sphere $N_{k-1}$.
+\field{Problem:} The spheres come from a finite cover of the space. The one
+that contains infinitely many terms need not lie inside $N_{k-1}$.
+\field{Fix:} Do not nest the spheres. It is enough that each sequence is a
+subsequence of the one before.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p082_l15_counterexample}, \lean{p082_l15_corrected}
+(\texttt{Chapter06/Diagonal.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-026}{Arzel\`a's theorem, Section 55, p.~83 (PDF 88)}
+\field{Printed:} A subsequence chosen with one subdivision of the interval is a
+Cauchy sequence.
+\field{Problem:} The subdivision, and so the subsequence, was chosen for one
+$\varepsilon$. Another $\varepsilon$ may need a different subsequence.
+\field{Fix:} Repeat the choice for values of $\varepsilon$ that tend to $0$ and
+take the diagonal sequence.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p088_l30_counterexample}, \lean{p088_l30_corrected}
+(\texttt{Chapter06/Sampling.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-027}{Fourier coefficients, Section 58, p.~88 (PDF 93); The
+inverse mapping, Section 58, p.~89 (PDF 94); Equality of distances, Section 58,
+p.~89 (PDF 94)}
+\field{Printed:} The Fourier coefficients on $[-\pi,\pi]$ are written with the
+kernels $e^{n\pi it}$ and $e^{-n\pi it}$.
+\field{Problem:} These functions have period $2$, not $2\pi$. With them the
+mapping is neither onto nor distance preserving.
+\field{Fix:} Write $e^{nit}$ and $e^{-nit}$.
+\field{Affects:} The kernels. With the usual ones the statements are correct.
+\field{Lean:} \lean{p093_l28_counterexample}, \lean{p093_l28_corrected},
+\lean{p094_l08_counterexample}, \lean{p094_l08_corrected},
+\lean{p094_l12_counterexample}, \lean{p094_l12_corrected}
+(\texttt{Chapter07/Fourier.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-028}{Topological properties, Section 60, p.~92 (PDF 97)}
+\field{Printed:} Completeness is listed among the properties that depend only
+on the open sets.
+\field{Problem:} The real line is complete and homeomorphic to $(-1,1)$, which
+is not complete.
+\field{Fix:} Delete completeness from the list. It is preserved when the
+mapping and its inverse are uniformly continuous.
+\field{Affects:} This list only.
+\field{Lean:} \lean{p097_l17_counterexample}, \lean{p097_l17_corrected}
+(\texttt{Chapter07/EquivalentMetrics.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-029}{Equivalent metrics, Section 61, p.~93 (PDF 98)}
+\field{Printed:} A metric and its bounded version do not satisfy the two-sided
+comparison of the previous paragraph.
+\field{Problem:} If the first metric is already bounded they do satisfy it.
+\field{Fix:} Assume that the first metric is unbounded.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p098_l04_counterexample}, \lean{p098_l04_corrected}
+(\texttt{Chapter07/EquivalentMetrics.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-030}{Extension of a mapping, Section 65, p.~99 (PDF 104);
+Continuity of the extension, Section 65, p.~100 (PDF 105); Values on $A$,
+Section 65, p.~100 (PDF 105)}
+\field{Printed:} A mapping $f$ defined on a dense set $A$ extends continuously
+to $X$ if and only if $f(x)$ has a limit as $x$ tends to each point $a$ of $X$.
+\field{Problem:} The book's limit leaves out $x=a$ (p.~90, repeated on p.~99).
+Changing $f$ at one point of $A$ leaves its limit there alone, so the limit
+need not equal $f(a)$ and the extension need not be continuous.
+\field{Fix:} Let $x$ tend to $a$ through all of $A$, including $x=a$ when $a$
+is in $A$.
+\field{Affects:} The theorem and its proof.
+\field{Lean:} \lean{p104_l24_counterexample}, \lean{p104_l24_corrected},
+\lean{p105_l05_counterexample}, \lean{p105_l05_corrected},
+\lean{p105_l17_counterexample}, \lean{p105_l17_corrected}
+(\texttt{Chapter07/Extensions.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-031}{Uniform convergence, Section 67, p.~103 (PDF 108)}
+\field{Printed:} $0<M_n<\varepsilon$, where $M_n$ is the distance from $f_n$ to
+$f$.
+\field{Problem:} $M_n=0$ when $f_n=f$.
+\field{Fix:} Replace $0<M_n$ by $0\le M_n$.
+\field{Affects:} This display only.
+\field{Lean:} \lean{p108_l05_counterexample}, \lean{p108_l05_corrected}
+(\texttt{Chapter07/UniformLimits.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-032}{Continuous functions on compact sets, Section 67, p.~104
+(PDF 109)}
+\field{Printed:} A real function continuous on a compact set attains its
+supremum and infimum.
+\field{Problem:} The empty set is compact, and a function on it has no values.
+\field{Fix:} Assume that the set is not empty.
+\field{Affects:} This statement only.
+\field{Lean:} \lean{p109_l18_counterexample}, \lean{p109_l18_corrected}
+(\texttt{Chapter07/UniformLimits.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-033}{Extension of real functions, Section 68, p.~106 (PDF 111)}
+\field{Printed:} If $|f|\le M$ on the closed set there is a continuous $g$ with
+$|g|<M/3$ outside it.
+\field{Problem:} If $M=0$ nothing is less than $M/3$ in absolute value.
+\field{Fix:} Assume $M>0$. If $M=0$ take $g=0$.
+\field{Affects:} The lemma only. The theorem is correct.
+\field{Lean:} \lean{p111_l28_counterexample}, \lean{p111_l28_corrected}
+(\texttt{Chapter07/RealExtension.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-034}{Exercise 15 of Chapter 7, second part, p.~109 (PDF 114)}
+\field{Printed:} A subset $A$ is connected if every function that is continuous
+on the whole space and takes only the values $\pm1$ on $A$ is constant on $A$.
+\field{Problem:} The real line without $0$ is disconnected. A function
+continuous on the whole line with values $\pm1$ off $0$ is still constant.
+\field{Fix:} The function should be continuous on $A$ only.
+\field{Affects:} The second part of the exercise.
+\field{Lean:} \lean{exercise_7_15_ii_counterexample},
+\lean{exercise_7_15_ii_corrected} (\texttt{Chapter07/CompactExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-035}{Exercise 16 of Chapter 7, second part, p.~109 (PDF 114)}
+\field{Printed:} A decreasing sequence of closed subsets of a compact space has
+a nonempty intersection.
+\field{Problem:} This fails if the sets are empty.
+\field{Fix:} Assume that each set is not empty.
+\field{Affects:} This part of the exercise only.
+\field{Lean:} \lean{exercise_7_16_ii_counterexample},
+\lean{exercise_7_16_ii_corrected} (\texttt{Chapter07/CompactExercises.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-036}{Exercise 18 of Chapter 7, p.~110 (PDF 115)}
+\field{Printed:} With $l_n=k_n-k_{n_0}$, where $n_0$ depends on $\varepsilon$,
+the sequence $\{a_{l_n}\}$ converges to $a_0$.
+\field{Problem:} For a fixed $n_0$ the distances only become less than
+$\varepsilon$. They need not tend to zero, for example for the rotation of a
+circle by one radian.
+\field{Fix:} Use $l_n=k_{n+1}-k_n$.
+\field{Affects:} This step only. The conclusion of the exercise is correct.
+\field{Lean:} \lean{exercise_7_18_v_counterexample},
+\lean{exercise_7_18_v_corrected} (\texttt{Chapter07/Returns.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-037}{Bilinear mappings, Section 70, p.~111 (PDF 116)}
+\field{Printed:} The mapping $(az+b)/(cz+d)$ of the extended plane has two
+fixed points.
+\field{Problem:} The mapping $z+1$ fixes only the point at infinity, and the
+identity fixes every point. If $c\neq0$ the quadratic equation for the fixed
+points may have a double root.
+\field{Fix:} Assume $c\neq0$ and say ``two fixed points, which may coincide''.
+\field{Affects:} This example only.
+\field{Lean:} \lean{p116_l13_counterexample}, \lean{p116_l13_corrected}
+(\texttt{Chapter08/FixedPoints.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-038}{Solution by iteration, Section 71, p.~112 (PDF 117)}
+\field{Printed:} If the sequence $a_{n+1}=f(a_n)$ converges, its limit is a
+root of $x=f(x)$.
+\field{Problem:} This can fail if $f$ is not continuous at the limit.
+\field{Fix:} Assume that $f$ is continuous.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p117_l23_counterexample}, \lean{p117_l23_corrected}
+(\texttt{Chapter08/Numerical.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-039}{Solution by iteration, Section 71, p.~112 (PDF 117)}
+\field{Printed:} $f(x_1)-f(x_2)=f'(\xi)(x_2-x_2)$.
+\field{Problem:} The right side is zero as printed. Changing one subscript to
+get $x_2-x_1$ would give the wrong sign.
+\field{Fix:} The last factor should be $x_1-x_2$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p117_l31_counterexample}, \lean{p117_l31_corrected}
+(\texttt{Chapter08/Numerical.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-040}{Contraction mappings, Section 72, p.~113 (PDF 118)}
+\field{Printed:} The distance $\rho(a_m,a_n)$ is strictly less than the bound
+obtained from the geometric series.
+\field{Problem:} If $a_2=a_1$ both sides are zero.
+\field{Fix:} Replace $<$ by $\le$.
+\field{Affects:} This display only.
+\field{Lean:} \lean{p118_l11_counterexample}, \lean{p118_l11_corrected}
+(\texttt{Chapter08/Contractions.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-041}{A power of $f$ is a contraction, Section 73, p.~115 (PDF
+120)}
+\field{Printed:} If a power $g$ of $f$ is a contraction on the sphere $N_0$
+with fixed point $\alpha$, then $f(\alpha)$ is also a fixed point of $g$, and
+so $f(\alpha)=\alpha$.
+\field{Problem:} The fixed point of $g$ is unique only in $N_0$. If $f(\alpha)$
+lies outside $N_0$ the argument stops, and $f$ may have no fixed point in
+$N_0$.
+\field{Fix:} Assume that $f(\alpha)$ lies in $N_0$, for example that $f$ maps
+$N_0$ into itself.
+\field{Affects:} The local form. When $g$ is a contraction on the whole space
+nothing is missing.
+\field{Lean:} \lean{p120_l15_counterexample}, \lean{p120_l15_corrected}
+(\texttt{Chapter08/Contractions.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-042}{Newton's method, Section 74, p.~116 (PDF 121)}
+\field{Printed:} Under bounds that hold on $[a,b]$, the approximations converge
+to a root within $\delta$ of $x_0$.
+\field{Problem:} The interval of radius $\delta$ about $x_0$ may reach outside
+$[a,b]$, where nothing is assumed. For $x-2$ on $[0,1]$ there is no root in
+$[a,b]$ at all.
+\field{Fix:} Assume that the interval about $x_0$ lies in $[a,b]$.
+\field{Affects:} This result only.
+\field{Lean:} \lean{p121_l11_counterexample}, \lean{p121_l11_corrected}
+(\texttt{Chapter08/Numerical.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-044}{Condition on $f$, Section 77, p.~122 (PDF 127); Systems of
+equations, Section 78, p.~124 (PDF 129); Systems of equations, next line,
+Section 78, p.~124 (PDF 129)}
+\field{Printed:} The Lipschitz condition on $f$, and two integral estimates
+built from it, have strict signs.
+\field{Problem:} When the two points, or the two curves, are equal, both sides
+are zero.
+\field{Fix:} Replace $<$ by $\le$.
+\field{Affects:} These estimates. The theorems are correct.
+\field{Lean:} \lean{p127_l13_counterexample}, \lean{p127_l11}
+(\texttt{Chapter08/InitialValues.lean}); \lean{p129_l05_counterexample},
+\lean{p129_l05_corrected}, \lean{p129_l06_counterexample}
+(\texttt{Chapter08/CurveEstimates.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-046}{Boundary value problem, Section 79, p.~127 (PDF 132)}
+\field{Printed:} With $|\lambda|<2\delta/M$ and the contraction bound, the
+theorem on p.~114 applies.
+\field{Problem:} That theorem needs $\rho(0,f(0))<\delta(1-k)$. The bound gives
+only that $f$ maps the sphere of radius $\delta$ into itself.
+\field{Fix:} Since $|\lambda|M/2<\delta$, a smaller closed sphere is also
+mapped into itself. Apply the contraction theorem there.
+\field{Affects:} This step only. The conclusion is correct.
+\field{Lean:} \lean{p132_l19_test_counterexample}, \lean{p132_l19}
+(\texttt{Chapter08/Boundary.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-047}{Boundary value problem, Section 79, p.~127 (PDF 132)}
+\field{Printed:} The conditions $x(0)=c_0$, $x'(0)=c_1$ are reduced to zero
+boundary values.
+\field{Problem:} The problem has conditions at $0$ and at $1$. A condition on
+$x'(0)$ does not control $x(1)$.
+\field{Fix:} The second condition should be $x(1)=c_1$. Then replace $x$ by
+$x-c_0-(c_1-c_0)t$.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p132_l24_counterexample}, \lean{p132_l24_corrected}
+(\texttt{Chapter08/Boundary.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-048}{Volterra's equation, Section 81, p.~130 (PDF 135)}
+\field{Printed:} The mapping is a contraction only for sufficiently small
+$|\lambda|$.
+\field{Problem:} If the kernel is zero it is a contraction for every $\lambda$.
+\field{Fix:} Say that it is a contraction \emph{if} $|\lambda|$ is sufficiently
+small.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p135_l03_counterexample}, \lean{p135_l03_corrected}
+(\texttt{Chapter08/Volterra.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-049}{Volterra's equation, Section 81, p.~130 (PDF 135)}
+\field{Printed:} The sum in the formula for $y^{(n)}(s)$ has integrals
+$\int_a^b$.
+\field{Problem:} The iterated kernels are integrated only up to $s$. For the
+kernel $1$ on $[0,1]$ the printed formula gives a wrong value at $s=0$.
+\field{Fix:} The integrals should be $\int_a^s$, as on p.~131.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p135_l09_counterexample}
+(\texttt{Chapter08/Volterra.lean}); \lean{p135_l09_kernel}
+(\texttt{Chapter08/VolterraKernels.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-050}{Bound for the iterated kernels, Section 81, p.~130 (PDF
+135)}
+\field{Printed:} $|K_r(s,t)|\le M^r(s-t)^{r-1}/(n-1)!$.
+\field{Problem:} The bound must depend on $r$. With $n=3$ it fails already for
+$r=1$ and $K=M=1$.
+\field{Fix:} The denominator should be $(r-1)!$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p135_l18_counterexample}, \lean{p135_l17}
+(\texttt{Chapter08/Volterra.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-051}{Volterra's equation, Section 81, p.~131 (PDF 136); Inverse
+functions, Section 82, p.~133 (PDF 138)}
+\field{Printed:} The contraction constant $k$ lies strictly between $0$ and
+$1$.
+\field{Problem:} On p.~131 it is $0$ when $\lambda=0$. On p.~133 it is $0$ when
+the two bounds $m$ and $M$ are equal.
+\field{Fix:} Replace $0<k$ by $0\le k$, or exclude these cases.
+\field{Affects:} These two lines. The theorems are correct.
+\field{Lean:} \lean{p136_l06_counterexample}, \lean{p136_l06_corrected}
+(\texttt{Chapter08/Volterra.lean}); \lean{p138_l15_counterexample},
+\lean{p138_l15_corrected} (\texttt{Chapter08/Inverse.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-052}{Inverse functions, Section 82, p.~133 (PDF 138)}
+\field{Printed:} The mapping $f(x,t)$ built from $F$ is continuous on $X\times
+T$, where $X$ is the whole real line.
+\field{Problem:} The conditions on $F$ hold only for $|x-a|<\delta$. Outside
+that interval $F$ may be discontinuous.
+\field{Fix:} Restrict $x$ to $|x-a|<\delta$.
+\field{Affects:} This sentence only. The theorem is local.
+\field{Lean:} \lean{p138_l05_counterexample}, \lean{p138_l05}
+(\texttt{Chapter08/Inverse.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-053}{Implicit functions, Section 82, p.~135 (PDF 140)}
+\field{Printed:} The estimates for the components and for the whole vector are
+written with $<$.
+\field{Problem:} For $x=x'$ both sides are zero.
+\field{Fix:} Assume $x\neq x'$, or replace $<$ by $\le$.
+\field{Affects:} These two lines. The theorem is correct.
+\field{Lean:} \lean{p140_l16_counterexample}, \lean{p140_l21}
+(\texttt{Chapter08/ImplicitEstimates.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-054}{Implicit functions, Section 82, p.~135 (PDF 140)}
+\field{Printed:} The contraction estimate for $x$ and $x'$ is said to hold when
+$|x|<\delta$.
+\field{Problem:} Nothing is then known about $x'$, and the estimate can fail if
+$x'$ is far away.
+\field{Fix:} Also assume $|x'|<\delta$.
+\field{Affects:} Omission in this line. The theorem is correct.
+\field{Lean:} \lean{p140_l24_counterexample}, \lean{p140_l19}
+(\texttt{Chapter08/ImplicitEstimates.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-055}{Differentiability of the implicit function, Section 82,
+p.~136 (PDF 141)}
+\field{Printed:} The coefficients, which are derivatives taken at mean value
+points, are called continuous functions of the increments.
+\field{Problem:} The mean value theorem gives some point for each increment.
+The choice need not be continuous.
+\field{Fix:} Say only that the coefficients tend to their values at the base
+point, which is all that is used.
+\field{Affects:} This step only. The result is correct.
+\field{Lean:} \lean{p141_l26_counterexample}, \lean{p141_l26_corrected}
+(\texttt{Chapter08/Increments.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-056}{Sequence spaces, Section 83, p.~139 (PDF 144)}
+\field{Printed:} The norm is $\{\sum|x_n|\}^{1/p}$.
+\field{Problem:} The sum can diverge for a sequence in the space, and the
+expression does not scale like a norm.
+\field{Fix:} The norm should be $\{\sum|x_n|^p\}^{1/p}$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p144_l03_counterexample}, \lean{p144_l03_corrected}
+(\texttt{Chapter09/BanachExamples.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-057}{Schwarz's inequality, Section 84, p.~140 (PDF 145);
+Equality in Schwarz's inequality, Section 84, p.~140 (PDF 145); Triangle
+inequality, Section 84, p.~140 (PDF 145)}
+\field{Printed:} $X$ is any vector space with a complex valued product $\langle
+x,y\rangle$. Then $|\langle x,y\rangle|^2\le\langle x,x\rangle\langle
+y,y\rangle$, with equality only for dependent $x$ and $y$.
+\field{Problem:} Vector spaces may have real scalars (examples on p.~138). Over
+real scalars with complex values the axioms control only the real part of the
+product, and the inequality can fail.
+\field{Fix:} Take complex scalars, or real scalars with a real valued product.
+\field{Affects:} The inequality, its equality case and one step in the proof of
+the triangle inequality. The triangle inequality itself is correct.
+\field{Lean:} \lean{p145_l12_counterexample}, \lean{p145_l12_corrected},
+\lean{p145_l13_counterexample}, \lean{p145_l13_corrected}
+(\texttt{Chapter09/Schwarz.lean}); \lean{p145_l30_counterexample},
+\lean{p145_l30_corrected} (\texttt{Chapter09/InnerNorms.lean}).
+\field{Status:} Proved.
+
+\erratum{Copson-058}{Inner product by an integral, Section 84, p.~140 (PDF
+145)}
+\field{Printed:} The integral of $x(t)\overline{y(t)}$ over $[a,b]$ is an inner
+product on the continuous functions.
+\field{Problem:} If $a=b$ every integral is zero, but not every function is.
+\field{Fix:} Assume $a<b$.
+\field{Affects:} This example only.
+\field{Lean:} \lean{p145_l21_counterexample}, \lean{p145_l21_corrected}
+(\texttt{Chapter09/ContinuousForms.lean}).
+\field{Status:} Proved.
+
+\end{document}

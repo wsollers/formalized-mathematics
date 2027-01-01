@@ -212,6 +212,7 @@ abbrev OddCoefficientMissesFirstHarmonic := p093_l28_counterexample
 abbrev p094_l10 := Lp ℂ 2 (@AddCircle.haarAddCircle (2 * π) _)
 abbrev PeriodicSquareData := p094_l10
 
+-- The kernel has no extra `π` because of Errata Copson-027.
 def p093_l28_corrected (f : PeriodicSquareData) (n : ℕ) :=
   fourierCoeff f (p093_l27 n)
 abbrev NormalizedFourierSequence := p093_l28_corrected
@@ -233,6 +234,7 @@ theorem p093_l28_formula (f : PeriodicSquareData) (n : ℕ) :
   simp_rw [kernel, smul_eq_mul]
 abbrev PeriodNormalizedKernel := p093_l28_formula
 
+-- The usual kernel is used because of Errata Copson-027.
 theorem p094_l08_corrected (target : ℕ → ℂ) (square : Summable (fun n => ‖target n‖ ^ 2)) :
     ∃! f : PeriodicSquareData, p093_l28_corrected f = target := by
   have reordered : Memℓp (target ∘ p093_l27.symm) 2 := by
@@ -256,6 +258,7 @@ theorem p094_l08_corrected (target : ℕ → ℂ) (square : Summable (fun n => �
     rw [fourierBasis_repr, ← same, p093_l28_corrected, Equiv.apply_symm_apply]
 abbrev UniqueReconstructionModuloNullSets := p094_l08_corrected
 
+-- The usual kernel is used because of Errata Copson-027.
 theorem p094_l12_corrected (f g : PeriodicSquareData) :
     HasSum (fun n => ‖p093_l28_corrected f n - p093_l28_corrected g n‖ ^ 2)
       ((2 * π)⁻¹ * ∫ t in -π..π, ‖f t - g t‖ ^ 2) := by

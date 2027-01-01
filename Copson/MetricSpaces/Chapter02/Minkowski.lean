@@ -118,6 +118,7 @@ private lemma equalityForcesShares (exponent : 1 < p)
   exact (strict i different).ne ((sum_eq_sum_iff_of_le fun j _ => comparison j).mp
     (total.trans averageTotal.symm) i (mem_univ _))
 
+-- `active` (a nonzero second sequence) added because of Errata Copson-011.
 theorem p032_l04_corrected (exponent : 1 < p)
     (first : ∀ i, 0 ≤ x i) (second : ∀ i, 0 ≤ y i) (active : ∃ i, 0 < y i) :
     (∑ i, (x i + y i) ^ p) ^ (1 / p) =

@@ -138,6 +138,7 @@ theorem p140_l16_counterexample (ε : ℝ) (x : StateVector n) (i : Fin n)
     ¬ (|g x i-g x i| < ε * ‖x-x‖ * Real.sqrt n) ∧ ¬ (‖g x-g x‖ < n * ε * ‖x-x‖) := by simp
 abbrev StrictIncrementFailsAtEqualStates := @p140_l16_counterexample
 
+-- Both points are in the ball because of Errata Copson-054.
 theorem p140_l19 (smooth : ContDiffAt ℝ 1 F (0,0))
     (normalized : StateJacobian F (0,0) = ContinuousLinearMap.id ℝ _)
     {C : ℝ} (positive : 0 < C) :
@@ -163,6 +164,7 @@ theorem p140_l19 (smooth : ContDiffAt ℝ 1 F (0,0))
     derivative (fun z hz => (bound (pair z hz)).2.le) hy hx
 abbrev SmallUniformStateLipschitzConstant := @p140_l19
 
+-- `x ≠ y` added because of Errata Copson-053.
 theorem p140_l21 (smooth : ContDiffAt ℝ 1 F (0,0))
     (normalized : StateJacobian F (0,0) = ContinuousLinearMap.id ℝ _) {ε : ℝ}
     (positive : 0 < ε) [NeZero n] :

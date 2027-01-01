@@ -148,6 +148,7 @@ theorem p135_l21 (scale : ℝ) (n : ℕ) (x : IntervalFunctions a b) (s : Icc a 
     rw [projIcc_of_mem order member, previous ⟨u,member⟩, mul_left_comm]
 abbrev VolterraPowerKernelFormula := @p135_l21
 
+-- Integrals stop at `s` because of Errata Copson-049.
 theorem p135_l09_kernel (φ : IntervalFunctions a b) (scale : ℝ) (n : ℕ)
     (x : IntervalFunctions a b) (s : Icc a b) :
     (VolterraStep order regular φ scale)^[n+1] x s =

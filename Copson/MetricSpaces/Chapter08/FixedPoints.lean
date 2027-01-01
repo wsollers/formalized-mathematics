@@ -88,6 +88,7 @@ theorem p116_l13_counterexample :
     norm_num at this
 abbrev TranslationHasOnlyInfinity := p116_l13_counterexample
 
+-- `nonAffine` added and the points may coincide, because of Errata Copson-037.
 theorem p116_l13_corrected (regular : a*d-b*c ≠ 0) (nonAffine : c ≠ 0) :
     ∃ u v : ℂ, ∀ point, IsFixedPt (Homography a b c d) point ↔
       point = some u ∨ point = some v := by

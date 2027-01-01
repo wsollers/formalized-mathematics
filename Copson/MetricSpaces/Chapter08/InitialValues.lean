@@ -24,6 +24,7 @@ def p127_l08 (field : ℝ → E → E) (t₀ γ : ℝ) (a : E) (δ : ℝ) :=
   ContinuousOn (uncurry field) (window t₀ γ ×ˢ closedBall a δ)
 abbrev ContinuousField := @p127_l08
 
+-- The estimate for all pairs is weak because of Errata Copson-044.
 def p127_l11 (field : ℝ → E → E) (t₀ γ : ℝ) (a : E) (δ K : ℝ) :=
   ContinuousField field t₀ γ a δ ∧ 0 < K ∧
   ∀ t ∈ window t₀ γ, ∀ x ∈ closedBall a δ, ∀ y ∈ closedBall a δ,
