@@ -360,9 +360,10 @@ open Set Topology Function Chapter03 Chapter04 Chapter05 Chapter04.Words
 noncomputable section
 variable {m n : ℕ}
 
-/-- Every closed nonorientable surface has an orientable two-fold cover. The cover is connected, its
-lifted triangles can be directed consistently, and a surface with `g` crosscaps is covered by the
-surface with `g-1` handles. -/
+/-- A connected closed surface with a finite triangulation whose triangles cannot be directed
+consistently has a two-fold cover whose lifted triangles can. The cover is connected, and a surface
+with `g` crosscaps is covered by the surface with `g-1` handles. The printed claim is for every
+nonorientable surface, with boundary or without a given triangulation too. -/
 theorem p173_l09 {X : Type} [TopologicalSpace X] [ConnectedSpace X] [T2Space X]
     (T : Triangulation (Fin m) (Fin n) X) (hT : TriangulatedSurface T) {R : Fin m → Corners n}
     (up : ∀ i, Rising (R i)) (hR : T.labels = fun i => corners (R i)) (non : ¬Directed R) :

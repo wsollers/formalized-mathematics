@@ -542,16 +542,18 @@ of intermediate facts and imported Mathlib files are not separate book items.
   of any finite two-complex on the base lift to n copies each, and the count
   is compared with the given complex upstairs by the argument of Theorem
   5.13. Compactness of both surfaces is a hypothesis.
-* The classifications in Exercise 7.11(2) and (3) use the convention of
-  p. 162 (PDF 168) that covering and base are triangulable complexes, which
-  are finite here. In (2) the base has a finite triangulation; in (3) the
-  covering space is compact but may be disconnected, and each component is
-  identified. Noncompact covers, such as those of Exercise 7.12, are outside.
-* In `p173_l09` a surface is closed and triangulated, and nonorientable means
-  that no choice of directions for the triangles is consistent along the
-  edges. The equivalence with an embedded twisted band is not used or
-  claimed. For a surface with boundary only the band of Example 7.18 is
-  treated.
+* In Exercise 7.11(2) the base has a finite triangulation. The book says so
+  for all coverings: on p. 162 (PDF 168), below Figure 7.16, it considers "in
+  this text" only coverings where both spaces are triangulable complexes. A
+  base covered by the sphere is compact, so its triangulation is finite.
+* That convention does not make coverings finite, since Exercises 7.6 and
+  7.12 use infinite ones. Theorem `exercise_7_11_3` treats compact covering
+  spaces, connected or not; the record stays open for the noncompact ones.
+* Theorem `p173_l09` takes a closed surface with a finite triangulation, and
+  nonorientable means that no choice of directions for the triangles is
+  consistent along the edges. The printed sentence has none of these limits
+  and names a surface with boundary among its examples, so its record stays
+  open. The equivalence with an embedded twisted band is not claimed.
 
 ## Chapter 8
 
