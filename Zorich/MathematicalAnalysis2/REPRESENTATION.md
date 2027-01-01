@@ -5012,3 +5012,23 @@ interior is empty. Their total volume remains below ε.
 The retained boxes admit the center dilations used
 in the next passage. An empty family is allowed when
 the level set is empty.
+
+PDF 129:47 and 130:3–6. The trailing OCR fragments on
+page 129 belong to the estimate on line 32. Write C₁
+for the union of the covering intervals, and C₂ and C₃
+for the unions after dilating each interval about its
+own center by factors two and three.
+
+Use the nondegenerate intervals retained in the previous
+step. Each dilation to the next scale moves both
+endpoints strictly outwards on every axis. Thus C₁ lies
+in the interior of C₂, and C₂ in the interior of C₃.
+Compactness of C₂ gives a positive margin even in the
+coordinate maximum metric. Euclidean distances dominate
+that metric, so the same margin bounds from below all
+distances from a boundary point of C₂ to one of C₃.
+
+The distance in §9.1 takes a real infimum for nonempty
+sets. For empty boundaries use the uniform margin
+directly. In particular, an empty covering family
+needs no chosen boundary point.

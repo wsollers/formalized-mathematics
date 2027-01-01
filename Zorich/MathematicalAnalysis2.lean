@@ -522,3 +522,4 @@ import Zorich.MathematicalAnalysis2.Chapter11.DiscontinuityLevels
 import Zorich.MathematicalAnalysis2.Chapter11.OscillationCellCover
 import Zorich.MathematicalAnalysis2.Chapter11.SeparatedRiemannSums
 import Zorich.MathematicalAnalysis2.Chapter11.CompactOscillationLevels
+import Zorich.MathematicalAnalysis2.Chapter11.NestedIntervalCovers

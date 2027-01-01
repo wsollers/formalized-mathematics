@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the finite cover for sufficiency in Theorem 1 (printed pp. 1–112, PDF 18:1–129:47).
-The next passage begins at PDF 129:47.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the separated covers in Theorem 1 (printed pp. 1–113, PDF 18:1–130:6).
+The next passage begins at PDF 130:7.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through the finite cover for sufficiency in Theorem 1 | 126–129 | 22 | 4 | 2 | 28 |
-| Cumulative | 18–129 | 1039 | 31 | 67 | 1137 |
+| §11.1.2 Through the separated covers in Theorem 1 | 126–130 | 23 | 4 | 2 | 29 |
+| Cumulative | 18–130 | 1040 | 31 | 67 | 1138 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1831,6 +1831,11 @@ of positive volume.
 (`p129_l39`) proves the level set compact and obtains
 a finite interior cover with strict volume bound.
 The dilation construction starts on the same line.
+
+§11.1.2 Lebesgue’s criterion (`p129_l47`). The doubled
+union contains the covered set in its interior. The
+distance between the boundaries of the doubled and
+tripled unions is positive when both are nonempty.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

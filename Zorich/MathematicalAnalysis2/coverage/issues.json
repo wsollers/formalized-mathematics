@@ -265,6 +265,7 @@
     {"id":"p127_l01","pdf":[127,127],"printed":["110","110"],"lines":[1,3],"reason":"Printed page number, running head and paragraph heading."},
     {"id":"p128_l01","pdf":[128,128],"printed":["111","111"],"lines":[1,2],"reason":"Running head and printed page number."},
     {"id":"p129_l01","pdf":[129,129],"printed":["112","112"],"lines":[1,2],"reason":"Running head and printed page number."},
-    {"id":"p129_l48","pdf":[129,129],"printed":["112","112"],"lines":[48,52],"reason":"OCR fragments of the displayed inequality on line 32. The two summation indices and the strict lower bounds are included in p129_l24."}
+    {"id":"p129_l48","pdf":[129,129],"printed":["112","112"],"lines":[48,52],"reason":"OCR fragments of the displayed inequality on line 32. The two summation indices and the strict lower bounds are included in p129_l24."},
+    {"id":"p130_l01","pdf":[130,130],"printed":["113","113"],"lines":[1,2],"reason":"Running head and printed page number."}
   ]
 }
