@@ -173,6 +173,12 @@ import Laures.ABasicCourseInTopology.Chapter08.SymmetricOrbits
 import Laures.ABasicCourseInTopology.Chapter08.Tori
 import Laures.ABasicCourseInTopology.Chapter08.SurfaceCharacters
 import Laures.ABasicCourseInTopology.Chapter08.Balloons
+import Laures.ABasicCourseInTopology.Chapter08.Spin
+import Laures.ABasicCourseInTopology.Chapter08.SpinCover
+import Laures.ABasicCourseInTopology.Chapter08.Golden
+import Laures.ABasicCourseInTopology.Chapter08.Icosahedron
+import Laures.ABasicCourseInTopology.Chapter08.IcosahedralGroup
+import Laures.ABasicCourseInTopology.Chapter08.Poincare
 import Laures.ABasicCourseInTopology.Chapter09.Charts
 import Laures.ABasicCourseInTopology.Chapter09.Circle
 import Laures.ABasicCourseInTopology.Chapter09.Atlases

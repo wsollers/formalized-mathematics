@@ -43,8 +43,8 @@ close a false original statement.
 | 8.2 | 13 | 1 | 0 | 14 |
 | 8.3 | 22 | 5 | 0 | 27 |
 | 8.4 | 26 | 1 | 0 | 27 |
-| 8.5 | 70 | 1 | 12 | 83 |
-| Chapter08, PDF 162–189, printed 155–182 | 199 | 13 | 16 | 228 |
+| 8.5 | 76 | 1 | 6 | 83 |
+| Chapter08, PDF 162–189, printed 155–182 | 205 | 13 | 10 | 228 |
 | 9.1 | 48 | 2 | 1 | 51 |
 | 9.2 | 28 | 1 | 1 | 30 |
 | 9.3 | 17 | 7 | 1 | 25 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 64 | 16 | 8 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 128 | 50 | 16 | 194 |
-| Book total | 1706 | 189 | 132 | 2027 |
+| Book total | 1712 | 189 | 126 | 2027 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -220,11 +220,19 @@ orbits with trivial automorphisms. The finite arrow count `p182_l24`
 remains open as printed: the separate correction and counterexample
 distinguish positive target index from the real cover at index zero.
 
-The 15 open non-exercise records concern the signed sheet count, the
+Example 8.5.15 (printed p. 180) is proved. The [spin map](Chapter08/SpinCover.lean)
+(`example_8_5_15_spin`) is the universal covering of the rotation group.
+The [icosahedral rotations](Chapter08/IcosahedralGroup.lean) form the
+alternating group on five letters (`p187_l33`). Their lift of order 120
+acts freely on the three-sphere. The [quotient](Chapter08/Poincare.lean)
+has that lift as its fundamental group (`p187_l35`), and its coverings
+are classified by maps from the sphere (`p187_l37`).
+
+The nine open non-exercise records concern the signed sheet count, the
 scope of the composition chart, complex regularity and branching, the
 zero-index count, the local and connectedness
 qualifications for quotient and universal
-covers, the four-valent tree, the spin and Poincaré sphere examples, and
+covers, the four-valent tree, and
 the precise category for the algebraic analogy. The ledger separates
 corrections and finite action calculations from their original claims.
 
@@ -350,7 +358,7 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 132 open items in
+Outlook. There is no next chapter. The 126 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 

@@ -363,6 +363,14 @@ Neither status indicates successful elaboration.
   universal cover, and inclusion of intermediate fields reverses the
   direction of covering arrows. The fixing subgroup, index and
   normality criterion are expressed for that action.
+- In Example 8.5.15 (p. 180, PDF 187) `spin` is conjugation on the
+  imaginary quaternions, written out as a real matrix in the quaternion
+  coordinates of a special unitary matrix. The solids are the convex hulls of their
+  vertices, with coordinates in ℤ[φ] stored as pairs of integers so that
+  the finite checks run in the kernel. `symmetries` is the group of
+  rotations carrying a solid onto itself. The five letters are the five
+  triples of perpendicular axes through edge midpoints. `binary` acts on
+  `UnitSphere 3` by left multiplication of unit quaternions.
 - Connected two-sheeted orbits for a genus presentation are counted
   by nontrivial parity characters. The geometric application is kept
   separate. The circle–sphere wedge is the union of the two coordinate
