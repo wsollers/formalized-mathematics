@@ -1,4 +1,5 @@
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
+import Mathlib.Data.Fintype.Pigeonhole
 import Mathlib.Order.OrderIsoNat
 import Mathlib.Topology.Order.MonotoneConvergence
 import Mathlib.Topology.Sequences
@@ -387,5 +388,108 @@ theorem p252_l38 :
     have ambient : SequenceLimit (fun n => (u n).val) p.val := LimitByTails.mpr close
     exact p.property.1.ne (UniqueMetricLimit realLimit ambient)
 abbrev IncompleteUnitInterval := @p252_l38 -- 252:35-39
+
+private def peakOffset (a b : ℝ) (n : ℕ) := (b - a) * (1 / 2 : ℝ)^n
+
+/-- The hint of Exercise A.4.9 on [a,b]. The center starts
+at b and moves halfway toward a each time. The radius is half
+the distance of the center from a. -/
+def intervalPeak (a b : ℝ) (n : ℕ) : IntervalFunctions a b :=
+  ⟨fun x => max 0 (1 - |x.val - (a + peakOffset a b n)| / (peakOffset a b n / 2)),
+    continuous_const.max (continuous_const.sub
+      ((continuous_subtype_val.sub continuous_const).abs.div_const _))⟩
+
+theorem intervalPeakDistances {a b : ℝ} (ordered : a < b) :
+    (∀ n, dist (intervalPeak a b n) 0 = 1) ∧
+    ∀ n m, n ≠ m → dist (intervalPeak a b n) (intervalPeak a b m) = 1 := by
+  have positive (n : ℕ) : 0 < peakOffset a b n :=
+    mul_pos (sub_pos.mpr ordered) (pow_pos (by norm_num) n)
+  have bounded (n : ℕ) : peakOffset a b n ≤ b - a := by
+    unfold peakOffset
+    exact mul_le_of_le_one_right (sub_pos.mpr ordered).le
+      (pow_le_one₀ (by norm_num) (by norm_num))
+  let center (n : ℕ) : Set.Icc a b :=
+    ⟨a + peakOffset a b n, by constructor <;> linarith [positive n, bounded n]⟩
+  have peak (n : ℕ) : intervalPeak a b n (center n) = 1 := by
+    simp [intervalPeak, center]
+  have height (n : ℕ) (x : Set.Icc a b) : intervalPeak a b n x ∈ Set.Icc (0 : ℝ) 1 := by
+    refine ⟨le_max_left _ _, max_le zero_le_one ?_⟩
+    exact sub_le_self _ (div_nonneg (abs_nonneg _) (half_pos (positive n)).le)
+  have vanishes {n m : ℕ} (earlier : n < m) : intervalPeak a b n (center m) = 0 := by
+    have halfway : peakOffset a b m ≤ peakOffset a b n / 2 := by
+      unfold peakOffset
+      have powers := pow_le_pow_of_le_one (show (0 : ℝ) ≤ 1/2 by norm_num)
+        (by norm_num) (show n+1 ≤ m from earlier)
+      rw [pow_succ] at powers
+      calc
+        _ ≤ (b - a) * ((1 / 2 : ℝ)^n * (1 / 2)) :=
+          mul_le_mul_of_nonneg_left powers (sub_pos.mpr ordered).le
+        _ = _ := by ring
+    apply max_eq_left
+    apply sub_nonpos.mpr
+    rw [le_div_iff₀ (half_pos (positive n)), one_mul]
+    apply le_trans _ (neg_le_abs _)
+    change peakOffset a b n / 2 ≤ -(a + peakOffset a b m - (a + peakOffset a b n))
+    linarith
+  have apart {n m : ℕ} (earlier : n < m) :
+      dist (intervalPeak a b n) (intervalPeak a b m) = 1 := by
+    apply le_antisymm
+    · apply (ContinuousMap.dist_le zero_le_one).mpr
+      intro x
+      rw [Real.dist_eq, abs_le]
+      obtain ⟨lower, upper⟩ := height n x
+      obtain ⟨lower', upper'⟩ := height m x
+      constructor <;> linarith
+    · have estimate := (BoundedAbsoluteDifference (intervalPeak a b n)
+        (intervalPeak a b m)).2 (center m)
+      simpa only [vanishes earlier, peak, zero_sub, abs_neg, abs_one] using estimate
+  constructor
+  · intro n
+    apply le_antisymm
+    · apply (ContinuousMap.dist_le zero_le_one).mpr
+      intro x
+      rw [Real.dist_eq, ContinuousMap.zero_apply, sub_zero, abs_of_nonneg (height n x).1]
+      exact (height n x).2
+    · have estimate := (BoundedAbsoluteDifference (intervalPeak a b n) 0).2 (center n)
+      simpa only [peak, ContinuousMap.zero_apply, sub_zero, abs_one] using estimate
+  · intro n m different
+    rcases lt_or_gt_of_ne different with earlier | earlier
+    · exact apart earlier
+    · rw [dist_comm]
+      exact apart earlier
+
+/-- The second example on p. 252. A ball of radius 1/2
+cannot contain two different peaks. Thus the cover by all
+such balls has no finite subcover of the closed unit ball. -/
+theorem p252_l39 {a b : ℝ} (ordered : a < b) :
+    CompleteSpace (IntervalFunctions a b) ∧
+    IsClosed (Metric.closedBall (0 : IntervalFunctions a b) 1) ∧
+    BoundedAboutSomePoint (Metric.closedBall (0 : IntervalFunctions a b) 1) ∧
+    ¬ IsCompact (Metric.closedBall (0 : IntervalFunctions a b) 1) := by
+  refine ⟨UniformCompleteSegment a b, (BallMarginAndClosedBall _ zero_lt_one).2.1,
+    ⟨0, 1, ?_⟩, ?_⟩
+  · intro f member
+    rw [dist_comm]
+    exact Metric.mem_closedBall.mp member
+  intro compact
+  let balls (f : IntervalFunctions a b) := Metric.ball f (1/2)
+  have cover : AmbientOpenCover (Metric.closedBall 0 1) balls :=
+    ⟨fun f => (BallMarginAndClosedBall f (half_pos zero_lt_one)).1,
+      fun f _ => Set.mem_iUnion.mpr ⟨f, Metric.mem_ball_self (half_pos zero_lt_one)⟩⟩
+  obtain ⟨t, covers⟩ := selectFiniteSubcover compact balls cover
+  obtain ⟨unit, apart⟩ := intervalPeakDistances ordered
+  have covered (n : ℕ) : ∃ f : t, dist (intervalPeak a b n) f.val < 1/2 := by
+    obtain ⟨f, chosen, contains⟩ := Set.mem_iUnion₂.mp
+      (covers (Metric.mem_closedBall.mpr (unit n).le))
+    exact ⟨⟨f, chosen⟩, Metric.mem_ball.mp contains⟩
+  choose center near using covered
+  obtain ⟨n, m, different, same⟩ := Finite.exists_ne_map_eq_of_infinite center
+  have first := near n
+  rw [same] at first
+  have tooClose := (dist_triangle_right (intervalPeak a b n) (intervalPeak a b m)
+    (center m).val).trans_lt (add_lt_add first (near m))
+  rw [apart _ _ different, add_halves] at tooClose
+  exact (lt_irrefl _) tooClose
+abbrev NoncompactContinuousFunctionBall := @p252_l39 -- 252:39-44
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

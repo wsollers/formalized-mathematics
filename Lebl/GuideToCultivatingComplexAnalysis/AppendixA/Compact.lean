@@ -23,9 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev p252_l39 := @p282_l03
-abbrev NoncompactContinuousFunctionBall := @p252_l39 -- 252:39-44
-
 abbrev p252_l45 := @p282_l16
 abbrev InSetSubsequenceProperty := @p252_l45 -- 252:45-48
 
