@@ -2636,6 +2636,13 @@ For each ε > 0, Theorem 5.5.3 provides one threshold independent of t.
 Set t = x/L. Since L is positive, Lt = x for every x, so the same
 threshold gives the desired uniform bound on the real line.
 
+In part (c), Theorem 5.5.4 for t ↦ f(Lt) sums the squared
+moduli of the coefficients over all integers. By `p111_l33` the
+result is the integral of |f(Lt)|² from zero to one. Apply the
+real substitution from part (a) to the continuous function |f|².
+Its integral on [0,L] is L times this value, and L > 0 allows
+cancellation against the printed factor 1/L.
+
 The square wave extension on PDF 115 is supplied here. Define
 `waveInner` by integrating the square wave times the conjugate
 of its second argument. The real and imaginary Darboux areas
