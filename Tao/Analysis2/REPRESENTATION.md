@@ -2574,8 +2574,15 @@ opposite coefficients are both 2/(π²n²). Hence the sine coefficient
 vanishes and the cosine coefficient is 4/(π²n²). The reciprocal
 square series converges, so Exercise 5.5.1(b) applies.
 
-Uniform inversion at zero and then Plancherel give the two reciprocal
-power sums without using their library evaluations.
+In part (b), evaluate the series at zero to sum the reciprocal squares.
+In part (c), each cosine of frequency n ≥ 1 splits into the characters
+of frequencies n and −n with equal weights. Each exponential coefficient
+is therefore 2/(π²n²). The two together contribute 8/(π⁴n⁴) to the
+sum of squared moduli. The constant term contributes 1/9 just once.
+By `p111_l33` the squared norm of the periodic quadratic is the integral
+of (1−2x)⁴ on [0,1], which is 1/5. Theorem 5.5.4 identifies this value
+with the limit of the symmetric sums. Subtract 1/9 and multiply by π⁴/8
+to get π⁴/90.
 
 For convolution, coefficients outside the band are extended by zero.
 Uniform polynomial approximation and an integral bound pass the

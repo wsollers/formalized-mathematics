@@ -1002,6 +1002,9 @@ Exercise 5.5.2(a) now computes the quadratic coefficients with
 the Darboux integrals of §5.2. Integration by parts retains the
 endpoint term for the derivative. Exercise 5.5.1(b) then gives
 uniform convergence of the displayed cosine series.
+Part (c) now uses the continuous periodic space throughout. Splitting
+each cosine between the two exponential frequencies and applying
+Theorem 5.5.4 gives the sum of the reciprocal fourth powers.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)
