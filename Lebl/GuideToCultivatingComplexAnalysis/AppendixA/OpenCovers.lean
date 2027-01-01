@@ -337,4 +337,55 @@ abbrev OneBallCoversCompact := @p251_l35 -- 251:35-252:6
 abbrev p252_l07 := @omittedClosurePointCover
 abbrev MissingClosurePointCover := @p252_l07 -- 252:7-18
 
+/-- The first example after Proposition A.4.9. Inside (0,1)
+the whole space is closed and bounded. Restrict the cover of
+Example A.4.8 and omit the first term of the reciprocal sequence
+on p. 250 to check the two failures. -/
+theorem p252_l38 :
+    let A := Set.Ioo (0 : ℝ) 1
+    IsClosed (Set.univ : Set A) ∧ BoundedAboutSomePoint (Set.univ : Set A) ∧
+    ¬ IsCompact (Set.univ : Set A) ∧ ¬ CompleteSpace A := by
+  let A := Set.Ioo (0 : ℝ) 1
+  refine ⟨isClosed_univ, ?_, ?_, ?_⟩
+  · let center : A := ⟨1 / 2, by constructor <;> norm_num⟩
+    refine ⟨center, 1 / 2, ?_⟩
+    intro x _
+    rw [Subtype.dist_eq, Real.dist_eq, abs_le]
+    change -(1 / 2 : ℝ) ≤ 1 / 2 - x.val ∧ 1 / 2 - x.val ≤ 1 / 2
+    obtain ⟨positive, below⟩ := x.property
+    constructor <;> linarith
+  · intro compact
+    obtain ⟨cover, fails⟩ := CoverExamplesOnLine.2.1
+    let U (n : ℕ) : Set A := Subtype.val ⁻¹' innerIntervals n
+    have restricted : AmbientOpenCover Set.univ U := by
+      refine ⟨fun n => (RelativeOpenness A (U n)).mpr ⟨_, cover.1 n, rfl⟩, ?_⟩
+      intro x _
+      obtain ⟨n, inside⟩ := Set.mem_iUnion.mp (cover.2 x.property)
+      exact Set.mem_iUnion.mpr ⟨n, inside⟩
+    obtain ⟨t, finite⟩ := selectFiniteSubcover compact U restricted
+    apply fails t
+    intro x member
+    obtain ⟨i, chosen, inside⟩ :=
+      Set.mem_iUnion₂.mp (finite (Set.mem_univ (⟨x, member⟩ : A)))
+    exact Set.mem_iUnion₂.mpr ⟨i, chosen, inside⟩
+  · intro complete
+    have terms (n : ℕ) : reciprocalTerm (n+1) ∈ A := by
+      refine ⟨(ReciprocalsLoseLimit.1 (n+1)).1, ?_⟩
+      unfold reciprocalTerm
+      rw [div_lt_iff₀ (by positivity), one_mul]
+      exact lt_add_of_pos_left _ (by positivity)
+    let u (n : ℕ) : A := ⟨reciprocalTerm (n+1), terms n⟩
+    have realLimit : SequenceLimit (fun n => (u n).val) 0 := by
+      apply LimitByTails.mpr
+      intro ε positive
+      obtain ⟨M, close⟩ := LimitByTails.mp reciprocalTermsToZero ε positive
+      exact ⟨M, fun n later => close (n+1) (later.trans (Nat.le_succ n))⟩
+    have tails := CauchyTailTest.mp (ConvergenceGivesCauchy realLimit)
+    have restricted : CauchySeq u := CauchyTailTest.mpr tails
+    obtain ⟨p, converges⟩ := CompletenessBySequences.mp complete u restricted
+    have close := LimitByTails.mp converges
+    have ambient : SequenceLimit (fun n => (u n).val) p.val := LimitByTails.mpr close
+    exact p.property.1.ne (UniqueMetricLimit realLimit ambient)
+abbrev IncompleteUnitInterval := @p252_l38 -- 252:35-39
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
