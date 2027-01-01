@@ -351,7 +351,7 @@ of intermediate facts and imported Mathlib files are not separate book items.
   these counts. A proof about such changes does not supply the geometric
   moves. Square diagrams use equivalence classes of paired sides and paired
   endpoints. `Shell` retains face incidences and two-regular boundary and
-  link data for counting, not spatial embeddings or uniqueness of a solid.
+  link data for counting, not spatial embeddings.
   In `Pyramid.shell`, a rim edge belongs to the base and one triangular
   wall, a spoke to the two consecutive walls. The apex link and base
   have the rim's cardinality; all other links and faces are triangles.
@@ -360,6 +360,18 @@ of intermediate facts and imported Mathlib files are not separate book items.
   the regular shell and its realization in `MeshSpace`. Transporting
   the tetrahedral charts would give four projective triangles, so the
   nonsphericity proof needs no classification of surfaces.
+* In Theorem 5.12 a polyhedron is a list of polygons pasted along sides in
+  pairs (`RegularPile`), as in the proof on p. 102: a pile of polygons whose
+  unglued corners are collected into vertices. Every face has `n` sides, and
+  `m` counts the corners pasted together at a vertex; for faces that meet a
+  vertex once this is the number of faces there. Faces may also meet
+  themselves or each other repeatedly, so the theorem is not limited to
+  polyhedra with flat faces in space. The hypotheses `3 ≤ n` and `3 ≤ m` are
+  the book's ("of course", p. 102, with the reason asked for in Exercise 5.6).
+  "The only" is read as equality of the cell structures up to homeomorphism;
+  side lengths and angles are not considered, since the book asks only for
+  topological equivalence. In Figure 5.23 the solids are lists of face
+  corners. Each is also a `Shell` satisfying Definition 5.11.
 * Theorems 5.10 and 5.13 take any complex of Definition 4.2 with largest cell
   dimension two whose realization, as a subspace, is the surface. The cells
   need no attaching maps, and the ambient space is arbitrary. A surface

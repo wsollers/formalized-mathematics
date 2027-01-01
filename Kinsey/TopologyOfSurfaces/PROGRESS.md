@@ -15,7 +15,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 185 | 0 | 2 | 30 | 217 | 15/21 fully drafted, 1 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 158 | 1 | 3 | 31 | 193 | 16/20 fully drafted, 1 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 160 | 1 | 3 | 29 | 193 | 16/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
@@ -23,7 +23,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 111 | 2 | 5 | 16 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 211 | 4 | 10 | 33 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1688 | 61 | 51 | 143 | 1943 | 195/218 as printed, 5 repaired, 9 partial, 9 outstanding |
+| Book | 7–261 | 1690 | 61 | 51 | 141 | 1943 | 195/218 as printed, 5 repaired, 9 partial, 9 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -147,12 +147,18 @@ The supplied [common subdivision](Chapter05/TreeMarks.lean) for
 `p101_l28` (pp. 95–96) realizes the union of the vertex sets, rather
 than just using the union to compute Euler characteristic. The same
 edge split gives the two markings of the fork in `table_5_1_counterexample`.
-The new scripts await Lean CI.
 
 The [homology comparison](Chapter06/EulerComparison.lean) on p. 91
 (`p097_l16`) joins Chapter 6's Euler–Poincaré formula and the two square
 calculations. It does not assume that arbitrary homeomorphisms preserve
-the cellular groups. This is a draft pending Lean CI.
+the cellular groups.
+
+[Theorem 5.12](Chapter05/PlatonicSolids.lean) (p. 101) is proved with
+existence and uniqueness. The five solids are pasted from their faces and
+shown to be spheres (`figure_5_23_geometry`), and every regular polyhedron
+that is a sphere is mapped onto one of them, cell by cell. The map comes from
+matching [flags](Chapter05/FlagTables.lean): a face, one of its sides and an
+end of that side.
 
 The supplied [pyramid family](Chapter05/Pyramids.lean) on p. 103
 (`p109_l28`) gives irregular shells of unbounded size with all edge
@@ -180,8 +186,7 @@ $(7,21,14)$ (`exercise_5_15_3_torus`). The sixteen faces of Exercise 5.16
 are identified with the Klein bottle in the same way, and flipping one side gives a
 [second eight-vertex triangulation](Chapter05/KleinTriangulations.lean) that no
 renaming matches with the first (`p115_l11`). This does **not** establish
-geometric uniqueness of the regular solids or the
-homeomorphism types of all the meshes.
+the homeomorphism types of all the meshes.
 
 The standard closed surfaces are [pairwise different](Chapter05/Distinct.lean)
 (`p096_l07`, p. 90): functions without square roots count the handles or
@@ -423,7 +428,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 143 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 141 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -437,7 +442,7 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 9 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (61 open items): existence of triangulations,
+The largest gaps are in Chapters 4–5 (59 open items): existence of triangulations,
 discs without collars and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, Hurewicz and recognition results, separation in

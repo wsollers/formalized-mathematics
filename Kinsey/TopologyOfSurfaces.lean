@@ -162,6 +162,14 @@ import Kinsey.TopologyOfSurfaces.Chapter05.AngleCells
 import Kinsey.TopologyOfSurfaces.Chapter05.EulerInvariance
 import Kinsey.TopologyOfSurfaces.Chapter05.AngleTotals
 import Kinsey.TopologyOfSurfaces.Chapter05.SimplexCells
+import Kinsey.TopologyOfSurfaces.Chapter04.PastedPoints
+import Kinsey.TopologyOfSurfaces.Chapter05.PastedCells
+import Kinsey.TopologyOfSurfaces.Chapter05.FlagTables
+import Kinsey.TopologyOfSurfaces.Chapter05.PastedFlags
+import Kinsey.TopologyOfSurfaces.Chapter05.SolidTables
+import Kinsey.TopologyOfSurfaces.Chapter05.Solids
+import Kinsey.TopologyOfSurfaces.Chapter05.PastedMaps
+import Kinsey.TopologyOfSurfaces.Chapter05.PlatonicSolids
 import Kinsey.TopologyOfSurfaces.Chapter04.ThreeSheets
 import Kinsey.TopologyOfSurfaces.Chapter04.Rims
 import Kinsey.TopologyOfSurfaces.Chapter04.RimCones
