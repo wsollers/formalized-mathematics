@@ -23,12 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev exercise_A_4_9 := @exercise_7_4_8
-abbrev ContinuousUnitBallNotCompact := @exercise_A_4_9 -- 256:27-31
-
-abbrev p256_l30 := @p286_l12
-abbrev UnitSeparatedPeaks := @p256_l30 -- 256:30-31
-
 abbrev exercise_A_4_10 := @exercise_7_4_11
 abbrev CompactQuadraticFamily := @exercise_A_4_10 -- 256:32-41
 

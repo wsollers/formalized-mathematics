@@ -1262,4 +1262,109 @@ theorem exercise_A_4_8 :
   rwa [e.symm_apply_apply] at original
 abbrev RemetrizeRealsCompactly := @exercise_A_4_8 -- 256:26-26
 
+/-- The tents of Exercise A.4.9. Each center is a reciprocal.
+The radius is the gap to the next center, so the tent vanishes
+at that center and every later one. -/
+def reciprocalTent (n : ℕ) : IntervalFunctions 0 1 :=
+  ⟨fun t => max 0 (1 - |t.val - reciprocalTerm n| /
+    (reciprocalTerm n - reciprocalTerm (n + 1))),
+    continuous_const.max (continuous_const.sub
+      ((continuous_subtype_val.sub continuous_const).abs.div_const _))⟩
+
+/-- Verify both distances requested in the hint. -/
+theorem p256_l30 :
+    (∀ n, dist (reciprocalTent n) 0 = 1) ∧
+    ∀ n m, n ≠ m → dist (reciprocalTent n) (reciprocalTent m) = 1 := by
+  have decreasing : StrictAnti reciprocalTerm := by
+    intro n m earlier
+    unfold reciprocalTerm
+    exact one_div_lt_one_div_of_lt (by positivity)
+      (add_lt_add_left (Nat.cast_lt.mpr earlier) 1)
+  have gap (n : ℕ) := sub_pos.mpr (decreasing (Nat.lt_succ_self n))
+  let center (n : ℕ) : Set.Icc (0 : ℝ) 1 :=
+    ⟨reciprocalTerm n, (ReciprocalsLoseLimit.1 n).1.le, (ReciprocalsLoseLimit.1 n).2⟩
+  have peak (n : ℕ) : reciprocalTent n (center n) = 1 := by
+    simp [reciprocalTent, center]
+  have height (n : ℕ) (t : Set.Icc (0 : ℝ) 1) : reciprocalTent n t ∈ Set.Icc (0 : ℝ) 1 :=
+    ⟨le_max_left _ _, max_le zero_le_one (sub_le_self _ (div_nonneg (abs_nonneg _) (gap n).le))⟩
+  have vanishes {n m : ℕ} (earlier : n < m) : reciprocalTent n (center m) = 0 := by
+    apply max_eq_left
+    apply sub_nonpos.mpr
+    rw [le_div_iff₀ (gap n), one_mul]
+    change reciprocalTerm n - reciprocalTerm (n + 1) ≤ |reciprocalTerm m - reciprocalTerm n|
+    rw [abs_sub_comm]
+    exact (sub_le_sub le_rfl (decreasing.antitone earlier)).trans (le_abs_self _)
+  have apart {n m : ℕ} (earlier : n < m) : dist (reciprocalTent n) (reciprocalTent m) = 1 := by
+    apply le_antisymm
+    · apply (ContinuousMap.dist_le zero_le_one).mpr
+      intro t
+      rw [Real.dist_eq, abs_le]
+      obtain ⟨lower, upper⟩ := height n t
+      obtain ⟨lower', upper'⟩ := height m t
+      constructor <;> linarith
+    · have estimate := (BoundedAbsoluteDifference (reciprocalTent n) (reciprocalTent m)).2
+        (center m)
+      simpa only [vanishes earlier, peak, zero_sub, abs_neg, abs_one] using estimate
+  constructor
+  · intro n
+    apply le_antisymm
+    · apply (ContinuousMap.dist_le zero_le_one).mpr
+      intro t
+      rw [Real.dist_eq, ContinuousMap.zero_apply, sub_zero, abs_of_nonneg (height n t).1]
+      exact (height n t).2
+    · have estimate := (BoundedAbsoluteDifference (reciprocalTent n) 0).2 (center n)
+      simpa only [peak, ContinuousMap.zero_apply, sub_zero, abs_one] using estimate
+  · intro n m different
+    rcases lt_or_gt_of_ne different with earlier | earlier
+    · exact apart earlier
+    · exact (dist_comm _ _).trans (apart earlier)
+abbrev UnitSeparatedPeaks := @p256_l30 -- 256:30-31
+
+/-- Supplied proof of Exercise A.4.9. A convergent sequence
+in the range is eventually constant, but no subsequence of
+the original tents is Cauchy. Use Proposition A.4.13 to
+pass the obstruction from this closed range to the ball. -/
+theorem exercise_A_4_9 :
+    IsClosed (Set.range reciprocalTent) ∧ ¬ IsCompact (Set.range reciprocalTent) ∧
+    IsClosed (Metric.closedBall (0 : IntervalFunctions 0 1) 1) ∧
+    BoundedAboutSomePoint (Metric.closedBall (0 : IntervalFunctions 0 1) 1) ∧
+    ¬ IsCompact (Metric.closedBall (0 : IntervalFunctions 0 1) 1) := by
+  obtain ⟨unit, apart⟩ := UnitSeparatedPeaks
+  have closed : IsClosed (Set.range reciprocalTent) := by
+    apply isClosed_of_closure_subset
+    intro p adherent
+    obtain ⟨u, member, converges⟩ := SequentialClosure.mp adherent
+    choose index terms using member
+    obtain ⟨M, close⟩ := CauchyTailTest.mp (ConvergenceGivesCauchy converges) 1 zero_lt_one
+    have constant : SequenceLimit u (u M) := by
+      apply LimitByTails.mpr
+      intro ε positive
+      refine ⟨M, ?_⟩
+      intro n later
+      have same : index n = index M := by
+        by_contra different
+        have near := close n later M le_rfl
+        rw [← terms n, ← terms M, apart _ _ different] at near
+        exact lt_irrefl _ near
+      rw [← terms n, same, terms M, dist_self]
+      exact positive
+    rw [UniqueMetricLimit converges constant]
+    exact ⟨index M, terms M⟩
+  have noncompact : ¬ IsCompact (Set.range reciprocalTent) := by
+    intro compact
+    obtain ⟨p, _, indices, increasing, converges⟩ :=
+      CompactnessBySubsequences.mp compact reciprocalTent (fun n => Set.mem_range_self n)
+    exact NoCauchySubsequence zero_lt_one (fun i j distinct => (apart i j distinct).ge)
+      increasing (ConvergenceGivesCauchy converges)
+  refine ⟨closed, noncompact, (BallMarginAndClosedBall _ zero_lt_one).2.1, ⟨0, 1, ?_⟩, ?_⟩
+  · intro f member
+    rw [dist_comm]
+    exact Metric.mem_closedBall.mp member
+  intro compact
+  apply noncompact
+  apply ClosedSubsetOfCompact compact closed
+  rintro _ ⟨n, rfl⟩
+  exact Metric.mem_closedBall.mpr (unit n).le
+abbrev ContinuousUnitBallNotCompact := @exercise_A_4_9 -- 256:27-31
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
