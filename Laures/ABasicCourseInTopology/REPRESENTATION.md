@@ -422,6 +422,20 @@ Neither status indicates successful elaboration.
   choose the positive representative of a line and lift its tangent vector
   with the same sign; the model is the specified simultaneous-sign quotient,
   not an identification with a separately defined smooth tangent functor.
+- The frame bundle of Example 9.2.3 and the classification on printed p. 198
+  (PDF 205) use real scalars. A rotation moves a frame by its inverse, so
+  that the action is a left action. The displayed local chart corresponds
+  to the inverse of the group coordinate used in `frameChart`.
+- In the classification a bundle isomorphism is a family of linear
+  isomorphisms whose total map and inverse total map are continuous. The
+  source asks for a sufficiently large ambient dimension. For existence
+  the bound depends on the bundle. For uniqueness we add zero coordinates
+  (`stabilize`) until the two maps are homotopic; the bound depends on the
+  two dimensions. Hence `p205_l31` uses maps into Grassmannians of all
+  ambient dimensions, identified when they become homotopic in a common
+  larger one. Its isomorphism classes use fibers in the lowest universe.
+  This loses nothing, since `p205_l26` has no universe restriction and
+  gives an isomorphic bundle with such fibers.
 - The operations on printed p. 198 use the fixed ranks of Definition 9.4.1.
   The supplied construction gives the actual fiberwise vector spaces the
   final total-space topology for all induced local frame maps (Chapter02).

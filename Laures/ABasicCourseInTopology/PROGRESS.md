@@ -51,11 +51,11 @@ including two that we had misread.
 | 8.5 | 77 | 1 | 2 | 3 | 83 |
 | Chapter08, PDF 162–189, printed 155–182 | 207 | 13 | 6 | 3 | 229 |
 | 9.1 | 48 | 2 | 1 | 0 | 51 |
-| 9.2 | 28 | 1 | 0 | 1 | 30 |
+| 9.2 | 29 | 1 | 0 | 0 | 30 |
 | 9.3 | 17 | 7 | 1 | 0 | 25 |
-| 9.4 | 30 | 3 | 2 | 5 | 40 |
+| 9.4 | 35 | 3 | 2 | 0 | 40 |
 | 9.5 | 40 | 0 | 1 | 12 | 53 |
-| Chapter09, PDF 190–212, printed 183–205 | 163 | 13 | 5 | 18 | 199 |
+| Chapter09, PDF 190–212, printed 183–205 | 169 | 13 | 5 | 12 | 199 |
 | 10.1 | 26 | 8 | 2 | 0 | 36 |
 | 10.2 | 32 | 6 | 4 | 0 | 42 |
 | 10.3 | 24 | 5 | 2 | 0 | 31 |
@@ -64,7 +64,7 @@ including two that we had misread.
 | 11.2 | 67 | 16 | 4 | 2 | 89 |
 | 11.3 (Outlook) | 44 | 15 | 3 | 3 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 132 | 50 | 7 | 6 | 195 |
-| Book total | 1724 | 189 | 53 | 65 | 2031 |
+| Book total | 1730 | 189 | 53 | 59 | 2031 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -314,10 +314,16 @@ cofibration lifts against every Serre fibration (`p211_l25_acyclic`). The
 [suspension homomorphism](Chapter09/SuspensionGroups.lean) (`p212_l14`,
 p. 205) agrees with the suspension of sphere maps in `p211_l35`.
 
-The 18 open records are the frame projection, the tautological bundle as an
-associated bundle, four classification statements for vector bundles, degree
-in the sphere dimension, two stabilization statements and the nine stable
-stems.
+The [orthonormal frames](Chapter09/FrameBundle.lean) form a principal
+orthogonal bundle over the Grassmannian (`example_9_2_3_frames`, p. 190).
+The [tautological bundle](Chapter09/TautologicalBundle.lean) is associated
+to it (`p204_l32`, p. 197). The
+[classification](Chapter09/Classification.lean) on printed p. 198
+(`p205_l26`, `p205_l29`, `p205_l30`, `p205_l31`) is proved for compact
+Hausdorff bases, with uniqueness after enlarging the ambient space.
+
+The 12 open records are degree in the sphere dimension, two stabilization
+statements and the nine stable stems.
 
 Chapter10 covers descent on open sets, stalks and étalé realization, the
 sheaf equivalence, geometric sheafification and inverse image, and the
@@ -389,7 +395,7 @@ group, and the nerve theorem for suitable covers.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 65 open and 53 corrected records in
+Outlook. There is no next chapter. The 59 open and 53 corrected records in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions.
 

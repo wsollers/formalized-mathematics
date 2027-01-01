@@ -198,6 +198,11 @@ import Laures.ABasicCourseInTopology.Chapter09.BundleOperations
 import Laures.ABasicCourseInTopology.Chapter09.DoubledLine
 import Laures.ABasicCourseInTopology.Chapter09.SphereTangents
 import Laures.ABasicCourseInTopology.Chapter09.LinearExamples
+import Laures.ABasicCourseInTopology.Chapter09.FrameBundle
+import Laures.ABasicCourseInTopology.Chapter09.TautologicalBundle
+import Laures.ABasicCourseInTopology.Chapter09.BundleIsomorphisms
+import Laures.ABasicCourseInTopology.Chapter09.GaussMaps
+import Laures.ABasicCourseInTopology.Chapter09.Classification
 import Laures.ABasicCourseInTopology.Chapter09.ProjectiveTangents
 import Laures.ABasicCourseInTopology.Chapter09.Fibrations
 import Laures.ABasicCourseInTopology.Chapter09.BundleLifting
