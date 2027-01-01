@@ -4,7 +4,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Metric Matrix
 open Chapter05 (E)
-open Lebl.BasicAnalysis2.Chapter08 (axis)
+open Chapter05.Partials (axis)
 variable {n m : ℕ}
 
 theorem p401_l56 {F : E n → E m} {K : Set (E n)} (k : IsCompact K)

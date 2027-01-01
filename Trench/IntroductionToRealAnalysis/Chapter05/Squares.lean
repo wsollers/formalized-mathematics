@@ -4,7 +4,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Metric Real Asymptotics
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial Mixed IteratedPartial alongLine)
+open Partials (axis part HasPartial Mixed IteratedPartial lineSlope)
 variable {n : ℕ} {f : E n → ℝ} {x : E n} {i j : Fin n}
 
 theorem sideMean {g d : ℝ → ℝ}
@@ -38,7 +38,7 @@ theorem exercise_5_3_17 {f : E 2 → ℝ} {x : E 2}
     simp [axis,norm_smul,abs_of_nonneg ht.1]
     linarith [boundCoord v 0,boundCoord v 1,mul_le_of_le_one_left (abs_nonneg (v 0)) ht.2]
   obtain ⟨t,ht,q⟩ := sideMean (g := fun t => f (p t)) (d := fun t => v 0*part f (p t) 0)
-    (fun t ht => alongLine ((b (r t ht)).1.smul (v 0)))
+    (fun t ht => lineSlope ((b (r t ht)).1.smul (v 0)))
   have u : p 1 = x+v := by ext i; fin_cases i <;> simp [p,z,axis,EuclideanSpace.single_apply]
   rw [u,show p 0 = z by simp [p]] at q
   have s := (b (r t (Ioo_subset_Icc_self ht))).2
@@ -79,7 +79,7 @@ theorem exercise_5_3_21_a_corrected (b : nearby f x i) (d : DifferentiableAt ℝ
     have l (v : ℝ) (hv : v ∈ Icc (0:ℝ) 1) (u : ℝ) (hu : u ∈ Icc (0:ℝ) 1) :
         HasDerivAt (fun r : ℝ => f (x+v • (t • axis j)+r • (t • axis i)))
           (t*part f (x+v • (t • axis j)+u • (t • axis i)) i) u :=
-      alongLine ((p (by rw [mem_ball,dist_eq_norm]; linarith [closeCorner x i j t u hu v hv])).smul t)
+      lineSlope ((p (by rw [mem_ball,dist_eq_norm]; linarith [closeCorner x i j t u hu v hv])).smul t)
     obtain ⟨u,hu,e⟩ := sideMean (fun u hu => (l 1 (by simp) u hu).sub (l 0 (by simp) u hu))
     refine ⟨u,hu,?_⟩
     simp only [Pi.sub_apply,one_smul,zero_smul,add_zero] at e

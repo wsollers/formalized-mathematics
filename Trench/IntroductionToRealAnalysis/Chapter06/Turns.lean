@@ -1,14 +1,14 @@
 import Trench.IntroductionToRealAnalysis.Chapter06.InverseTables
-import Lebl.BasicAnalysis2.Chapter08.Polar
+import Trench.IntroductionToRealAnalysis.Chapter06.PlaneMaps
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Filter Function Real Matrix
 open scoped Topology
 open Chapter05 (E)
-open Lebl.BasicAnalysis2.Chapter08 (sameAngle polarRepresentation polarLength normSquarePlane)
+open Chapter05.Partials (normSquarePlane)
 
-abbrev p407_l74 := @Lebl.BasicAnalysis2.Chapter08.exercise_8_5_8_d
+abbrev p407_l74 := @polarFibres
 
 abbrev p408_l03 := @polarLength
 
@@ -30,7 +30,7 @@ lemma sameTurn {b x y : ℝ} (p : x ∈ Ico b (b+2*π)) (q : y ∈ Ico b (b+2*π
 
 theorem p408_l13 (b : ℝ) : BijOn polar (sector b) {0}ᶜ := by
   refine ⟨fun z hz => norm_ne_zero_iff.mp (by
-    change ‖Lebl.BasicAnalysis2.Chapter08.polar z‖ ≠ 0
+    change ‖polar z‖ ≠ 0
     rw [polarLength]; exact abs_ne_zero.mpr hz.1.ne'),?_,?_⟩
   · intro x hx y hy h
     obtain ⟨a,e⟩ := sameAngle hx.1 hy.1 h
@@ -103,7 +103,7 @@ theorem p409_l26 (b r : ℝ) (p : 0 < r) : ¬ContinuousAt (principal b) (polar !
   intro h
   have k : ContinuousAt (principal b) (polar (P (b+2*π))) := by rwa [e]
   have t : Tendsto (principal b ∘ polar ∘ P) (𝓝[<] (b+2*π)) (𝓝 (P b)) := by
-    have pc : Continuous polar := (Lebl.BasicAnalysis2.Chapter08.exercise_8_5_8_a 1).continuous
+    have pc : Continuous polar := (polarSmooth 1).continuous
     have d := k.comp (f := polar ∘ P) (x := b+2*π) (pc.comp c).continuousAt
     have v : principal b (polar (P b)) = P b :=
       principal_eval p ⟨le_rfl,by linarith [pi_pos]⟩
@@ -147,7 +147,7 @@ theorem p413_l38 (b : ℝ) :
       (polarLength !₂[exp (x 0),x 1]).trans (abs_of_pos (exp_pos _))
     exact samePair (by simp [g,v]) (by simp [g,e])
   have m : MapsTo spiral S {0}ᶜ := fun x _ => by
-    rw [← Lebl.BasicAnalysis2.Chapter08.exercise_8_5_3_a]
+    rw [← spiralRange]
     exact ⟨x,rfl⟩
   have u : SurjOn spiral S {0}ᶜ := by
     intro w hw

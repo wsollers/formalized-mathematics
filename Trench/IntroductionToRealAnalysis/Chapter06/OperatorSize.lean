@@ -7,7 +7,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Filter Metric Set Matrix Real
 open scoped Topology
 open Chapter05 (E)
-open Lebl.BasicAnalysis2.Chapter08 (axis)
+open Chapter05.Partials (axis)
 variable {m n p : ℕ}
 
 def definition_6_1_8 (A : Mat m n) := ‖act A‖

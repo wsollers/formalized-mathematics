@@ -1,5 +1,4 @@
-import Trench.IntroductionToRealAnalysis.Chapter06.Estimates
-import Lebl.BasicAnalysis2.Chapter08.Higher
+import Trench.IntroductionToRealAnalysis.Chapter06.LocalMaps
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter06
@@ -46,7 +45,7 @@ def p415_l05 (F : E n → E n) (S : Set (E n)) := ∃ U, S ⊆ U ∧ Regular F U
 
 lemma asEquiv (d : DifferentiableAt ℝ F a) (j : J F a ≠ 0) :
     ∃ L : E n ≃L[ℝ] E n, HasFDerivAt F L.toContinuousLinearMap a := by
-  obtain ⟨L,e⟩ := Lebl.BasicAnalysis2.Chapter08.opRegular (D F a) j
+  obtain ⟨L,e⟩ := actInvertible j
   refine ⟨L,?_⟩; rw [e]; exact error_iff.mp (p392_l73 d)
 
 theorem p417_l46 (f : DifferentiableAt ℝ F a) (g : DifferentiableAt ℝ G (F a))
@@ -69,9 +68,9 @@ lemma smoothInverse (r : Regular F S) (l : LeftInvOn G F S)
 theorem theorem_6_3_3 (r : Regular F S) (l : LeftInvOn G F S) :
     Regular G (F '' S) ∧ ∀ x ∈ S, D G (F x) = (D F x)⁻¹ := by
   obtain ⟨o,i,c,j⟩ := r
-  have u : IsOpen (F '' S) := Lebl.BasicAnalysis2.Chapter08.corollary_8_5_2 o c
+  have u : IsOpen (F '' S) := openImage o c
     (fun x hx => asEquiv ((c.contDiffAt (o.mem_nhds hx)).differentiableAt one_ne_zero)
-      (j x hx)) o Subset.rfl
+      (j x hx))
   have t : ContDiffOn ℝ 1 G (F '' S) := smoothInverse ⟨o,i,c,j⟩ l (q := 1) one_pos c
   have eq (x) (hx : x ∈ S) : D G (F x)*D F x = 1 :=
     p417_l46 ((c.contDiffAt (o.mem_nhds hx)).differentiableAt one_ne_zero)
@@ -86,12 +85,12 @@ theorem theorem_6_3_3 (r : Regular F S) (l : LeftInvOn G F S) :
 
 theorem exercise_6_3_11 (r : Regular F S) (l : LeftInvOn G F S)
     {q : ℕ} (p : 1 < q)
-    (h : ∀ i, Lebl.BasicAnalysis2.Chapter08.definition_8_6_1 S q (fun x => F x i)) :
-    ∀ i, Lebl.BasicAnalysis2.Chapter08.definition_8_6_1 (F '' S) q (fun y => G y i) := by
+    (h : ∀ i, Chapter05.Partials.CoordinateSmooth S q (fun x => F x i)) :
+    ∀ i, Chapter05.Partials.CoordinateSmooth (F '' S) q (fun y => G y i) := by
   have d : ContDiffOn ℝ q F S :=
-    (contDiffOn_piLp 2).mpr fun i => (Lebl.BasicAnalysis2.Chapter08.p060_l51 r.1 q).mp (h i)
+    (contDiffOn_piLp 2).mpr fun i => (Chapter05.Partials.smoothIff r.1 q).mp (h i)
   have c := smoothInverse r l (by omega : 0 < q) d
-  exact fun i => (Lebl.BasicAnalysis2.Chapter08.p060_l51 (theorem_6_3_3 r l).1.1 q).mpr
+  exact fun i => (Chapter05.Partials.smoothIff (theorem_6_3_3 r l).1.1 q).mpr
     ((contDiffOn_piLp 2).mp c i)
 
 def p419_l32 (F G : E n → E n) (T : Set (E n)) :=
@@ -122,9 +121,7 @@ def neighborhoodInverse (F : E n → E n) (a : E n) (S : Set (E n)) :=
 theorem corollary_6_3_5 (o : IsOpen S) (h : a ∈ S) (c : ContDiffOn ℝ 1 F S)
     (j : J F a ≠ 0) : neighborhoodInverse F a S := by
   obtain ⟨L,d⟩ := asEquiv ((c.contDiffAt (o.mem_nhds h)).differentiableAt one_ne_zero) j
-  obtain ⟨N,W,G,u,v,p,s,e,_,l,_,g,_⟩ :=
-    Lebl.BasicAnalysis2.Chapter08.theorem_8_5_1 o h c L d
-  subst W
+  obtain ⟨N,G,u,v,p,s,l,g⟩ := localInverse o h c L d
   have r : Regular F N := by
     refine ⟨u,l.injOn,c.mono s,fun x hx => ?_⟩
     have b := p417_l46 ((c.contDiffAt (o.mem_nhds (s hx))).differentiableAt one_ne_zero)

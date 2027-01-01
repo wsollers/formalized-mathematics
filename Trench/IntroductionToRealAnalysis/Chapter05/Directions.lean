@@ -5,7 +5,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology RealInnerProductSpace
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial)
+open Partials (axis part HasPartial)
 variable {n : ℕ}
 
 theorem ray (x v : E n) (i : Fin n) :

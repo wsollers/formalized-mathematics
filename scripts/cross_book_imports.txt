@@ -30,7 +30,3 @@ Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Total Lebl.BasicAnalysis2.Chapt
 Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Total Lebl.BasicAnalysis2.Chapter08.Convex
 Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Total Lebl.BasicAnalysis2.Chapter09.Paths
 Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Uniform Lebl.BasicAnalysis1.Chapter06.Interchange
-Trench.IntroductionToRealAnalysis.Chapter05.Differential Lebl.BasicAnalysis2.Chapter08.MixedExample
-Trench.IntroductionToRealAnalysis.Chapter06.Differential Lebl.BasicAnalysis2.Chapter08.Charts
-Trench.IntroductionToRealAnalysis.Chapter06.Inverse Lebl.BasicAnalysis2.Chapter08.Higher
-Trench.IntroductionToRealAnalysis.Chapter06.Turns Lebl.BasicAnalysis2.Chapter08.Polar

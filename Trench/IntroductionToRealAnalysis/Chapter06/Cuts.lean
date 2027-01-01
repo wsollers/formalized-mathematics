@@ -5,8 +5,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Function Filter Real Matrix
 open scoped Topology
 open Chapter05 (E)
-open Lebl.BasicAnalysis2.Chapter08 (coord axis sameAngle polarLength polarRepresentation
-  normSquarePlane complexSquare)
+open Chapter05.Partials (coord axis normSquarePlane)
 
 def wedge (a b : ℝ) := {z : E 2 | 0 < z 0 ∧ z 1 ∈ Ioo a b}
 def half (v : E 2) := {z : E 2 | 0 < v 0*z 0 + v 1*z 1}
@@ -23,7 +22,7 @@ lemma wedgeChart {a b : ℝ} (l : b ≤ a+2*π) :
   have o : IsOpen (wedge a b) := (isOpen_lt continuous_const (coord 0).continuous).inter
     (isOpen_Ioo.preimage (coord 1).continuous)
   refine ⟨⟨_,⟨o,(p408_l13 a).injOn.mono s,
-    (Lebl.BasicAnalysis2.Chapter08.exercise_8_5_8_a 1).contDiffOn,?_⟩,rfl,m⟩,?_⟩
+    (polarSmooth 1).contDiffOn,?_⟩,rfl,m⟩,?_⟩
   · intro z h; rw [(exercise_6_2_14_a z).2]; exact h.1.ne'
   · rintro _ ⟨z,h,rfl⟩; rw [m h]; exact h.1
 
@@ -110,13 +109,13 @@ theorem example_6_3_4 (S : Set (E 2)) :
     (InjOn complexSquare S ↔ ∀ z ∈ S, -z ∈ S → z = 0) ∧
     ∀ v : E 2, InjOn complexSquare (half v) := by
   have e (z : E 2) : complexSquare (-z) = complexSquare z := by
-    ext i; fin_cases i <;> simp [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane]
+    ext i; fin_cases i <;> simp [complexSquare]
   have a (x y : E 2) (h : complexSquare x = complexSquare y) : x = y ∨ x = -y := by
     by_cases p : complexSquare y = 0
     · have t (z : E 2) (hz : complexSquare z = 0) : z = 0 := by
-        by_contra ne; exact (Lebl.BasicAnalysis2.Chapter08.example_8_5_4.1 z ne).1 hz
+        by_contra ne; exact squareNonzero ne hz
       exact .inl ((t x (h.trans p)).trans (t y p).symm)
-    obtain ⟨z,_,q⟩ := Lebl.BasicAnalysis2.Chapter08.example_8_5_4.2 _ p
+    obtain ⟨z,q⟩ := squareRoots p
     rcases (q x).mp h with e₁|e₁ <;> rcases (q y).mp rfl with e₂|e₂ <;> simp [e₁,e₂]
   refine ⟨e,⟨fun i z m n => ?_,fun h x m y n k => ?_⟩,fun v x m y n k => ?_⟩
   · have w := i n m (e z)
@@ -129,7 +128,7 @@ theorem example_6_3_4 (S : Set (E 2)) :
 theorem p411_l30 (z : E 2) :
     complexSquare (polar z) = polar !₂[z 0^2,2*z 1] := by
   ext i; fin_cases i <;>
-    simp [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane,polar,cos_two_mul,sin_two_mul] <;>
+    simp [complexSquare,polar,cos_two_mul,sin_two_mul] <;>
     nlinarith [congrArg (z 0^2*·) (sin_sq_add_cos_sq (z 1))]
 
 theorem exercise_6_3_7 {r β : ℝ} (p : 0 < r) :

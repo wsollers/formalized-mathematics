@@ -4,7 +4,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial)
+open Partials (axis part HasPartial)
 variable {f : E 2 → ℝ} {x : E 2}
 
 def p341_l09 (S : Set (E 2)) (f : E 2 → ℝ) := {p : E 2 × ℝ | p.1 ∈ S ∧ p.2 = f p.1}

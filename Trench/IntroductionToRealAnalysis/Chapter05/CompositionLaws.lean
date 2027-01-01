@@ -5,7 +5,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial Mixed)
+open Partials (axis part HasPartial Mixed)
 variable {n : ℕ}
 
 theorem scalarSub {f : ℝ → ℝ} {x : E n} {g : E n → ℝ} {i : Fin n} {a : ℝ}
@@ -20,7 +20,7 @@ theorem exercise_5_4_5_a {f : ℝ → ℝ} (x : E 2) (d : DifferentiableAt ℝ f
     x 1*part h x 0-x 0*part h x 1 = 0 := by
   let g := fun z : E 2 => z 0^2+z 1^2
   have p (i : Fin 2) : HasPartial g (2*x i) x i := by
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     have b := ray x (axis i)
     convert! ((b 0).pow 2).add ((b 1).pow 2) using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,Fin.ext_iff,g,Pi.add_def,Pi.pow_def] <;> rfl
@@ -33,7 +33,7 @@ theorem exercise_5_4_5_b {f : ℝ → ℝ} (x : E 2)
     part h x 0*sin (x 1)+part h x 1*cos (x 0) = 0 := by
   let g := fun z : E 2 => sin (z 0)+cos (z 1)
   have p (i : Fin 2) : HasPartial g (![cos (x 0),-sin (x 1)] i) x i := by
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     have b := ray x (axis i)
     convert! (b 0).sin.add (b 1).cos using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply]
@@ -46,7 +46,7 @@ theorem exercise_5_4_5_c {f : ℝ → ℝ} (x : E 2) (e : x 1 ≠ 0)
     x 0*part h x 0+x 1*part h x 1 = 0 := by
   let g := fun z : E 2 => z 0/z 1
   have p (i : Fin 2) : HasPartial g (![1/x 1,-x 0/x 1^2] i) x i := by
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     have b := ray x (axis i)
     convert! (b 0).div (b 1) (by simpa using e) using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply] <;> field_simp
@@ -99,7 +99,7 @@ theorem charSecond {f : E 2 → ℝ} {x : E 2} (d : ∀ᶠ z in 𝓝 (characteri
     · exact (ray y (axis a) 0).add (ray y (axis a) 1)
     · exact (ray y (axis a) 0).sub (ray y (axis a) 1)
   have z (j) : Mixed (fun y => characteristic y j) k i x = 0 := by
-    unfold Mixed Lebl.BasicAnalysis2.Chapter08.p060_l06; simp_rw [e]
+    unfold Mixed; simp_rw [e]
     exact (show HasPartial (fun _ : E 2 => characteristic (axis i) j) 0 x k from
       hasDerivAt_const _ _).lineDeriv
   have a := p355_l03 (g := characteristic) (f := f) i k (Eventually.of_forall g)
@@ -144,7 +144,7 @@ theorem exercise_5_4_11 {f g : ℝ → ℝ} (c : ℝ) (x : E 2)
     (show HasPartial u _ z i from h z i f g df dg).lineDeriv
   have r (i : Fin 2) : Mixed u i i x = deriv (deriv f) (A x)*(axis i 0-c*axis i 1)^2+
       deriv (deriv g) (B x)*(axis i 0+c*axis i 1)^2 := by
-    unfold Mixed Lebl.BasicAnalysis2.Chapter08.p060_l06; simp_rw [l]
+    unfold Mixed; simp_rw [l]
     apply HasLineDerivAt.lineDeriv
     have a := (pf (A x)).hasDerivAt.comp_of_eq 0
       ((ray x (axis i) 0).sub ((ray x (axis i) 1).const_mul c)) (by simp [A])

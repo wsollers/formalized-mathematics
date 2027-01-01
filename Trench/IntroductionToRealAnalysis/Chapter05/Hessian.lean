@@ -6,7 +6,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Real Set Filter
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial Mixed)
+open Partials (axis part HasPartial Mixed)
 
 def quart (a : ℝ) (z : E 2) := (z 0-z 1)^2+a*(z 0^4+z 1^4)
 def quartRow (a : ℝ) (z : E 2) :=
@@ -15,7 +15,7 @@ def quartH (a : ℝ) (z : E 2) := ![![2+12*a*z 0^2,-2],![-2,2+12*a*z 1^2]]
 
 theorem quartRows (a : ℝ) (x : E 2) : rowAt (quart a) x (quartRow a x) := by
   intro i; have d := ray x (axis i)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   convert! (((d 0).sub (d 1)).pow 2).add
     ((((d 0).pow 4).add ((d 1).pow 4)).const_mul a) using 1
   fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,quartRow] <;> ring
@@ -24,10 +24,10 @@ theorem quartMatrix (a : ℝ) (x : E 2) : tableAt (quart a) x (quartH a x) := by
   apply fromRow (g := quartRow a) (Eventually.of_forall (quartRows a))
   intro i j; have d := ray x (axis j)
   fin_cases i
-  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  · unfold HasPartial HasLineDerivAt
     convert! (((d 0).sub (d 1)).const_mul 2).add (((d 0).pow 3).const_mul (4*a)) using 1
     fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,quartH] <;> ring
-  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  · unfold HasPartial HasLineDerivAt
     convert! (((d 0).sub (d 1)).const_mul (-2)).add (((d 1).pow 3).const_mul (4*a)) using 1
     fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,quartH] <;> ring
 
@@ -85,12 +85,12 @@ theorem p365_l33_counterexample :
   have d (x) : rowAt f x (g x) := by
     intro i
     have a := ray x (axis i)
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     convert! (((a 0).pow 2).add ((a 0).mul (a 1))).sub ((a 1).pow 2) using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,g] <;> ring
   have m (j : Fin 2) : Mixed f j 0 0 = ![2,1] j := by
     have b : HasPartial (fun z => g z 0) (![2,1] j) 0 j := by
-      unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+      unfold HasPartial HasLineDerivAt
       convert! ((ray 0 (axis j) 0).const_mul 2).add (ray 0 (axis j) 1) using 1
       fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply]
     have u : (fun z => part f z 0) = (fun z => g z 0) := funext fun z => (d z 0).lineDeriv

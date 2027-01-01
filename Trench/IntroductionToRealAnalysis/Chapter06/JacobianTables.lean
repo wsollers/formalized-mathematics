@@ -5,7 +5,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Filter Matrix Real
 open scoped Topology
 open Chapter05 (E ray rowAt)
-open Lebl.BasicAnalysis2.Chapter08 (axis HasPartial)
+open Chapter05.Partials (axis HasPartial)
 
 def quad (x : E 3) : E 3 :=
   !₂[x 0^2+2*x 0*x 1+x 2,x 0+2*x 0*x 2+x 1,x 0^2+x 1^2+x 2^2]
@@ -87,7 +87,7 @@ theorem exercise_6_2_2_b :
   apply error_iff.mpr; apply byRows
   · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp <;> fun_prop
   intro i j; have d := ray (!₂[1,-1] : E 2) (axis j)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   fin_cases i
   · convert! ((((d 0).pow 2).const_mul 2).add ((d 0).mul (d 1))).add_const 1 using 1 <;>
       fin_cases j <;> norm_num [cons_val_two,cons_val_three,Fin.ext_iff,Pi.mul_def,Pi.add_def,Pi.pow_def,Pi.div_def,axis,EuclideanSpace.single_apply]
@@ -103,7 +103,7 @@ theorem exercise_6_2_2_c :
   intro q; apply error_iff.mpr; apply byRows
   · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp <;> fun_prop
   intro i j; have d := ray (!₂[π/4,0,π/4] : E 3) (axis j)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   fin_cases i
   · convert! ((d 0).add (d 1)).sin using 1 <;>
       fin_cases j <;> simp [cons_val_two,cons_val_three,Pi.mul_def,Pi.add_def,Pi.pow_def,Pi.div_def,q,axis,EuclideanSpace.single_apply,show π/4+π/4=π/2 by ring]

@@ -5,7 +5,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial Mixed alongLine)
+open Partials (axis part HasPartial Mixed lineSlope)
 
 theorem scalarChain {n : ℕ} {g : ℝ → E n} {f : E n → ℝ} {x : ℝ} {v : Fin n → ℝ}
     (p : DifferentiableAt ℝ f (g x)) (d : ∀ i, HasDerivAt (fun t => g t i) (v i) x) :
@@ -38,7 +38,7 @@ theorem verticalConst {h : E 2 → ℝ} (d : ∀ z, HasPartial h 0 z 1) (x y : �
   have q (t : ℝ) : HasDerivAt (fun u => h !₂[x,u]) 0 t := by
     have a (u : ℝ) : (!₂[x,0] : E 2)+u • axis 1 = !₂[x,u] := by
       ext i; fin_cases i <;> simp [axis,EuclideanSpace.single_apply]
-    simpa only [a] using alongLine (d ((!₂[x,0] : E 2)+t • axis 1))
+    simpa only [a] using lineSlope (d ((!₂[x,0] : E 2)+t • axis 1))
   exact is_const_of_deriv_eq_zero (fun t => (q t).differentiableAt) (fun t => (q t).deriv) y 0
 
 theorem p368_l35 {h : E 2 → ℝ} (a : ∀ z, HasPartial h (part h z 0) z 0)
@@ -48,7 +48,7 @@ theorem p368_l35 {h : E 2 → ℝ} (a : ∀ z, HasPartial h (part h z 0) z 0)
   have l (v t : ℝ) : HasDerivAt (fun u => h !₂[u,v]) (part h !₂[t,v] 0) t := by
     have r (u : ℝ) : (!₂[0,v] : E 2)+u • axis 0 = !₂[u,v] := by
       ext i; fin_cases i <;> simp [axis,EuclideanSpace.single_apply]
-    simpa only [r] using alongLine (a ((!₂[0,v] : E 2)+t • axis 0))
+    simpa only [r] using lineSlope (a ((!₂[0,v] : E 2)+t • axis 0))
   have w (t : ℝ) : HasDerivAt (fun u => h !₂[u,y]-h !₂[u,0]) 0 t := by
     have e : part h !₂[t,y] 0 = part h !₂[t,0] 0 := verticalConst b t y
     simpa [e,Pi.sub_def] using! (l y t).sub (l 0 t)
@@ -72,7 +72,7 @@ theorem exercise_5_4_14 {f : E 2 → ℝ} (a : Differentiable ℝ f)
           fin_cases i
           · simpa [HasLineDerivAt,characteristic,axis,EuclideanSpace.single_apply,Pi.add_def,Pi.sub_def] using! (ray x (axis 0) 0).add (ray x (axis 0) 1)
           · simpa [HasLineDerivAt,characteristic,axis,EuclideanSpace.single_apply,Pi.add_def,Pi.sub_def] using! (ray x (axis 0) 0).sub (ray x (axis 0) 1)
-        unfold Mixed Lebl.BasicAnalysis2.Chapter08.p060_l06
+        unfold Mixed
         simp_rw [c]
         have t : HasPartial (fun _ : E 2 => (1:ℝ)) 0 z 1 := hasDerivAt_const _ _
         change HasPartial _ (lineDeriv ℝ (fun _ : E 2 => (1:ℝ)) z (axis 1)) z 1

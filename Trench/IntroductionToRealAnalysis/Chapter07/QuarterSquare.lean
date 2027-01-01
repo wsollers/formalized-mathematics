@@ -4,7 +4,7 @@ import Trench.IntroductionToRealAnalysis.Chapter06.RootBranches
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter07
 open Boxes Set Real WithLp Matrix Filter
-open Lebl.BasicAnalysis2.Chapter08 (complexSquare)
+open Chapter06 (complexSquare)
 open scoped Matrix Topology
 
 abbrev p521_l77 := plain complexSquare
@@ -25,7 +25,7 @@ theorem p521_l86 {a b : ℝ} (p : 0 < a) (h : a < b) :
   intro i
   have e := @i ![t,0] (k (by simpa [radiusSq] using w))
     ![-t,0] (k (by simpa [radiusSq] using w)) (by
-      ext j; fin_cases j <;> simp [p521_l77,plain,complexSquare,Lebl.BasicAnalysis2.Chapter08.plane])
+      ext j; fin_cases j <;> simp [p521_l77,plain,complexSquare])
   have : t = -t := congrFun e 0
   linarith
 

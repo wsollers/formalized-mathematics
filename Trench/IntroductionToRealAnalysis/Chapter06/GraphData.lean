@@ -8,7 +8,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Filter Matrix Real
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (coord axis)
+open Chapter05.Partials (coord axis)
 variable {n m : ℕ} {F : E n × E m → E m} {x : E n} {u : E m}
   {A C : Mat m n} {B : Mat m m}
 
@@ -140,8 +140,8 @@ theorem exercise_6_4_17_corrected {q : ℕ} (p : 0 < q)
     {g : E n → E m} (t : ContinuousAt g x) (v : g x = u)
     (h : ∀ᶠ y in 𝓝 x, F (y,g y) = 0) : ContDiffAt ℝ q g x := by
   have nz : (q : WithTop ℕ∞) ≠ 0 := by exact_mod_cast p.ne'
-  have d := (Lebl.BasicAnalysis2.Chapter08.p057_l08 (c.differentiableAt nz)).mpr
-    ((unit_det _).mp b)
+  have d : (fderiv ℝ F (x,u) ∘L .inr ℝ (E n) (E m)).IsInvertible := by
+    rw [lastBlock (c.differentiableAt nz)]; exact actInvertible ((unit_det _).mp b)
   have w : Tendsto (fun y => (y,g y)) (𝓝 x) (𝓝 (x,u)) := by
     rw [← v]; exact continuousAt_id.prodMk t
   apply (c.contDiffAt_implicitFunction nz d).congr_of_eventuallyEq
@@ -151,12 +151,12 @@ theorem exercise_6_4_17_corrected {q : ℕ} (p : 0 < q)
 private lemma criticalImage {f : E n → E n} {φ : E n → ℝ} {x : E n}
     (c : DifferentiableAt ℝ f x) (d : DifferentiableAt ℝ φ (f x))
     (e : φ ∘ f =ᶠ[𝓝 x] fun _ => 0)
-    (b : 0 < ∑ j, (Lebl.BasicAnalysis2.Chapter08.part φ (f x) j)^2) : J f x = 0 := by
+    (b : 0 < ∑ j, (Chapter05.Partials.part φ (f x) j)^2) : J f x = 0 := by
   by_contra j
   obtain ⟨L,l⟩ := asEquiv c j
   have h := d.hasFDerivAt
   have r := (h.comp x l).unique ((hasFDerivAt_const (𝕜 := ℝ) (0:ℝ) x).congr_of_eventuallyEq e)
-  have a (i) : Lebl.BasicAnalysis2.Chapter08.part φ (f x) i = 0 := by
+  have a (i) : Chapter05.Partials.part φ (f x) i = 0 := by
     have w := congrArg (fun g : E n →L[ℝ] ℝ => g (L.symm (axis i))) r
     exact (h.hasLineDerivAt (axis i)).lineDeriv.trans (by simpa using w)
   simpa [a] using b
@@ -165,7 +165,7 @@ theorem exercise_6_4_20 {f : E n → E n} {φ : E n → ℝ} {S T : Set (E n)}
     (s : Chapter05.definition_5_1_21 S) (c : p395_l32 f S)
     (d : ∀ y ∈ T, DifferentiableAt ℝ φ y)
     (m : MapsTo f S T) (z : ∀ x ∈ S, φ (f x) = 0)
-    (b : ∀ y ∈ T, 0 < ∑ j, (Lebl.BasicAnalysis2.Chapter08.part φ y j)^2)
+    (b : ∀ y ∈ T, 0 < ∑ j, (Chapter05.Partials.part φ y j)^2)
     (x : E n) (hx : x ∈ S) : J f x = 0 := by
   obtain ⟨U,o,i,h⟩ := c
   have t (y) (hy : y ∈ S) := h.contDiffAt (o.mem_nhds (i hy))

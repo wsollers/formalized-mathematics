@@ -5,7 +5,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Matrix Real Filter
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (axis HasPartial)
+open Chapter05.Partials (axis HasPartial)
 
 def fit {n m : ℕ} (F : E n → E m) (a : E n) (b : E m) (A : Mat m n) :=
   F a = b ∧ D F a = A ∧
@@ -99,7 +99,7 @@ theorem exercise_6_2_13_a (x : E 3) :
   apply byRows
   · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp <;> fun_prop
   intro i j; have d := ray x (axis j)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   fin_cases i
   · convert! (((d 0).add (d 1)).add (d 2)).mul (d 0).exp using 1 <;>
       fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def,Pi.add_def,Pi.sub_def,Pi.pow_def,axis,EuclideanSpace.single_apply] <;> ring
@@ -110,9 +110,9 @@ theorem exercise_6_2_13_b {n : ℕ} {g : Fin n → ℝ → ℝ} {x : ℝ}
     (d : ∀ i, DifferentiableAt ℝ (g i) x) :
     HasDerivAt (fun t => WithLp.toLp 2 (fun i => g i t) : ℝ → E n)
       (WithLp.toLp 2 fun i => deriv (g i) x) x := by
-  rw [hasDerivAt_iff_hasFDerivAt,Lebl.BasicAnalysis2.Chapter08.vectorDerivative]
+  rw [hasDerivAt_iff_hasFDerivAt,← hasFDerivWithinAt_univ,hasFDerivWithinAt_piLp 2]
   intro i
-  exact (d i).hasDerivAt.hasFDerivAt
+  exact (d i).hasDerivAt.hasFDerivAt.hasFDerivWithinAt
 
 theorem exercise_6_2_13_c (x : E 3) :
     let a := exp (x 0)*cos (x 1*x 2)
@@ -125,7 +125,7 @@ theorem exercise_6_2_13_c (x : E 3) :
   intro a b c; apply byRows
   · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp <;> fun_prop
   intro i j; have d := ray x (axis j)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   fin_cases i
   · convert! (d 0).exp.mul ((d 1).mul (d 2)).sin using 1 <;>
       fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def,Pi.add_def,Pi.sub_def,Pi.pow_def,a,b,c,axis,EuclideanSpace.single_apply] <;> ring

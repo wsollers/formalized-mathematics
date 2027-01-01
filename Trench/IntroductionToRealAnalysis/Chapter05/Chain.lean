@@ -7,7 +7,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Metric Real Asymptotics
 open scoped Topology RealInnerProductSpace
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial p040_l11 Mixed)
+open Partials (axis part HasPartial axisExpansion Mixed)
 variable {m n : ℕ} {f : E n → ℝ} {g : E m → E n} {u : E m}
 
 abbrev definition_5_4_1 := @differentiableAt_piLp
@@ -82,7 +82,7 @@ theorem p355_l03 (i k : Fin m)
     (d.and h).mono fun _ hz => (corollary_5_4_4 hz.1 hz.2 i).lineDeriv
   apply HasLineDerivAt.congr_of_eventuallyEq _ a
   have t (j) := HasDerivAt.mul (corollary_5_4_4 d.self_of_nhds (p j) k) (q j)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt at *
+  unfold HasPartial HasLineDerivAt at *
   simpa only [Function.comp_apply,zero_smul,add_zero,Pi.mul_apply] using!
     (HasDerivAt.fun_sum (u := Finset.univ) fun j _ => t j)
 

@@ -1,5 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Radial
-import Lebl.BasicAnalysis2.Chapter08.MixedExample
+import Trench.IntroductionToRealAnalysis.Chapter05.Partials
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
@@ -9,7 +9,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Metric Real Asymptotics
 open scoped Topology RealInnerProductSpace
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial staircase p040_l11)
+open Partials (axis part HasPartial coordinateSteps axisExpansion)
 variable {n : ℕ} {x : E n} {f g : E n → ℝ} {a b : ℝ} {i : Fin n}
 
 def definition_5_3_1 (f : E n → ℝ) (x v : E n) (a : ℝ) :=
@@ -20,7 +20,7 @@ theorem p327_l15 (v : E n) :
       Tendsto (fun t : ℝ => (f (x+t • v)-f x)/t) (𝓝[≠] 0) (𝓝 a) := by
   simp only [definition_5_3_1,hasLineDerivAt_iff_tendsto_slope_zero,smul_eq_mul,div_eq_inv_mul]
 
-abbrev p327_l58 := @Lebl.BasicAnalysis2.Chapter08.definition_8_3_8
+abbrev p327_l58 := @HasPartial
 
 theorem theorem_5_3_2 (h : HasPartial f a x i) (k : HasPartial g b x i) :
     HasPartial (f+g) (a+b) x i ∧ HasPartial (f*g) (a*g x+f x*b) x i ∧
@@ -28,11 +28,11 @@ theorem theorem_5_3_2 (h : HasPartial f a x i) (k : HasPartial g b x i) :
   change HasDerivAt (fun t : ℝ => f (x+t • axis i)) a 0 at h
   change HasDerivAt (fun t : ℝ => g (x+t • axis i)) b 0 at k
   refine ⟨h.add k,?_,fun e => ?_⟩
-  · simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt] using! h.mul k
-  · simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt,mul_comm a]
+  · simpa [HasPartial,HasLineDerivAt] using! h.mul k
+  · simpa [HasPartial,HasLineDerivAt,mul_comm a]
       using! h.div k (by simpa using e)
 
-abbrev p329_l09 := @Lebl.BasicAnalysis2.Chapter08.p060_l27
+abbrev p329_l09 := @Partials.IteratedPartial
 
 theorem p333_l04 : (∀ i, HasPartial crossRatio 0 0 i) ∧ ¬ContinuousAt crossRatio 0 ∧
     ¬DifferentiableAt ℝ crossRatio 0 := by
@@ -45,10 +45,10 @@ def definition_5_3_5 (D : Set (E n)) (f : E n → ℝ) (x : E n) :=
   x ∈ interior D ∧ DifferentiableAt ℝ f x
 
 def p335_l10 (m : Fin n → ℝ) : E n →L[ℝ] ℝ :=
-  ∑ i, m i • Lebl.BasicAnalysis2.Chapter08.coord i
+  ∑ i, m i • Partials.coord i
 
 @[simp] theorem form_eval (m : Fin n → ℝ) (v : E n) : p335_l10 m v = ∑ i, m i*v i := by
-  simp [p335_l10,ContinuousLinearMap.sum_apply,Lebl.BasicAnalysis2.Chapter08.coord]
+  simp [p335_l10,ContinuousLinearMap.sum_apply,Partials.coord]
 
 theorem form_axis (m : Fin n → ℝ) (i : Fin n) : p335_l10 m (axis i) = m i := by
   simp [axis,EuclideanSpace.single_apply]
@@ -65,7 +65,7 @@ theorem p333_l50 :
   constructor
   · intro h
     refine ⟨part f x,?_⟩
-    simpa [p040_l11 h.hasFDerivAt,smul_eq_mul,mul_comm] using
+    simpa [axisExpansion h.hasFDerivAt,smul_eq_mul,mul_comm] using
       (errorTest.mp h.hasFDerivAt).mono_left (nhdsWithin_le_nhds (s := {x}ᶜ))
   · rintro ⟨m,t⟩
     have h : HasFDerivAt f (p335_l10 m) x := by
@@ -89,7 +89,7 @@ abbrev theorem_5_3_7 := @DifferentiableAt.continuousAt
 theorem p335_l41 (d : DifferentiableAt ℝ f x) :
     ∃! L : E n →L[ℝ] ℝ, HasFDerivAt f L x ∧ ∀ v, L v = ∑ i, part f x i*v i := by
   refine ⟨_,⟨d.hasFDerivAt,fun v => ?_⟩,fun _ h => h.1.unique d.hasFDerivAt⟩
-  simpa [smul_eq_mul,mul_comm] using p040_l11 d.hasFDerivAt v
+  simpa [smul_eq_mul,mul_comm] using axisExpansion d.hasFDerivAt v
 
 abbrev p336_l16 := @PiLp.hasFDerivAt_apply
 
@@ -156,7 +156,7 @@ theorem theorem_5_3_10 (d : ∀ᶠ y in 𝓝 x, ∀ i, HasPartial f (part f y i)
   obtain ⟨δ,hδ,u⟩ := Metric.mem_nhds_iff.mp k
   filter_upwards [ball_mem_nhds (0:E n) (show 0 < δ/(n+1:ℝ) by positivity)] with z hz
   rw [mem_ball,dist_zero_right,lt_div_iff₀ (by positivity)] at hz
-  have v := staircase (f := r) x z b hb.le (fun y hy =>
+  have v := coordinateSteps (f := r) x z b hb.le (fun y hy =>
     u (by rw [mem_ball,dist_eq_norm]; nlinarith))
   rw [Real.norm_eq_abs,show f (x+z)-f x-p335_l10 (part f x) z = r (x+z)-r x by
     unfold r L; rw [map_add]; ring]
@@ -165,7 +165,7 @@ theorem theorem_5_3_10 (d : ∀ᶠ y in 𝓝 x, ∀ i, HasPartial f (part f y i)
   unfold b; rw [← mul_div_assoc,div_le_iff₀ (by positivity)]; linarith
 
 def p339_l37 (f : E n → ℝ) (S : Set (E n)) := ∃ U, IsOpen U ∧ S ⊆ U ∧
-  Lebl.BasicAnalysis2.Chapter08.GoodPartials f U
+  Partials.ContinuousPartials f U
 
 theorem p339_l39 {S : Set (E n)} (h : p339_l37 f S) (hx : x ∈ S) :
     DifferentiableAt ℝ f x := by
@@ -183,7 +183,7 @@ theorem exercise_5_3_15 {M : ℝ} (p : 0 ≤ M)
   intro ε e
   refine ⟨min (δ/(n+1:ℝ)) (ε/(n*M+1)),by positivity,fun {y} hy => ?_⟩
   rw [dist_eq_norm,lt_min_iff,lt_div_iff₀ (by positivity),lt_div_iff₀ (by positivity)] at hy
-  have v := staircase (f := f) x (y-x) M p (by
+  have v := coordinateSteps (f := f) x (y-x) M p (by
     intro z hz; apply u; rw [mem_ball,dist_eq_norm]
     exact lt_of_le_of_lt hz (by rw [mul_comm]; exact hy.1))
   rw [Real.dist_eq]
@@ -193,7 +193,7 @@ theorem exercise_5_3_15 {M : ℝ} (p : 0 ≤ M)
 theorem exercise_5_3_19_a (h : DifferentiableAt ℝ f x) (v : E n) :
     HasLineDerivAt ℝ f (∑ i, part f x i*v i) x v := by
   have d := h.hasFDerivAt.hasLineDerivAt v
-  simpa [p040_l11 h.hasFDerivAt,smul_eq_mul,mul_comm] using d
+  simpa [axisExpansion h.hasFDerivAt,smul_eq_mul,mul_comm] using d
 
 abbrev TwoSidedUnitDirection := @definition_5_3_1 -- 327:7-17
 abbrev UnitSlopeAsADeletedLimit := @p327_l15 -- 327:11-17

@@ -4,7 +4,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial)
+open Partials (axis part HasPartial)
 variable {n : ℕ}
 
 def rowAt (f : E n → ℝ) (x : E n) (u : Fin n → ℝ) :=
@@ -73,7 +73,7 @@ theorem massD (x : E 3) (i : Fin 3) : HasDerivAt (fun t : ℝ => mass (x+t • a
 theorem exercise_5_3_5_a (x : E 3) (p : 0 < mass x) :
     rowAt (log ∘ mass) x (fun i => weights i/mass x) := by
   intro i
-  simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt] using
+  simpa [HasPartial,HasLineDerivAt] using
     (massD x i).log (by simpa using p.ne')
 
 theorem exercise_5_3_5_b (x : E 3) : rowAt poly x (polyG x) := by

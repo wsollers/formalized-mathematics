@@ -9,7 +9,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Real Filter WithLp
 open scoped Topology RealInnerProductSpace
 open Chapter05 (E ray rowAt)
-open Lebl.BasicAnalysis2.Chapter08 (axis part p040_l11)
+open Chapter05.Partials (axis part axisExpansion)
 variable {n : ℕ}
 
 def p377_l108 (f : E n → ℝ) (x : E n) : Mat 1 n := Matrix.of fun _ => part f x
@@ -18,7 +18,7 @@ theorem p377_l92 {f : E n → ℝ} {x : E n} (h : DifferentiableAt ℝ f x) :
     (∀ v, fderiv ℝ f x v = act (p377_l108 f x) v 0) ∧
     Tendsto (fun y => (f y-f x-act (p377_l108 f x) (y-x) 0)/‖y-x‖) (𝓝[≠] x) (𝓝 0) := by
   have e (v) : fderiv ℝ f x v = act (p377_l108 f x) v 0 := by
-    simpa [theorem_6_1_7_a,p377_l108,smul_eq_mul,mul_comm] using p040_l11 h.hasFDerivAt v
+    simpa [theorem_6_1_7_a,p377_l108,smul_eq_mul,mul_comm] using axisExpansion h.hasFDerivAt v
   refine ⟨e,?_⟩
   simp_rw [← e]
   exact (Chapter05.errorTest.mp h.hasFDerivAt).mono_left nhdsWithin_le_nhds

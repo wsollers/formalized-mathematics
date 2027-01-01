@@ -1,16 +1,17 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Tables
 import Trench.IntroductionToRealAnalysis.Chapter05.RoughCurve
+import Trench.IntroductionToRealAnalysis.Chapter05.SmoothPartials
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real Metric
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial rectangle Mixed CoordinateSmooth
-  IteratedPartial p061_l46)
+open Partials (axis part HasPartial rectangle Mixed CoordinateSmooth IteratedPartial
+  rectangleLimit)
 variable {n : ℕ} {f : E n → ℝ} {U : Set (E n)} {p : E n}
 
-abbrev p331_l03 := @Lebl.BasicAnalysis2.Chapter08.p061_l07
+abbrev p331_l03 := @Partials.rectangleMean
 
 private theorem iteratedLimit {r : ℝ → ℝ → ℝ} {g : ℝ → ℝ} {v : ℝ}
     (lim : Tendsto (fun z : ℝ × ℝ => r z.1 z.2) (𝓝[≠] 0 ×ˢ 𝓝[≠] 0) (𝓝 v))
@@ -37,7 +38,7 @@ theorem p331_l52 (i j : Fin n) (o : IsOpen U) (w : p ∈ U)
     tendsto_fst.mono_right nhdsWithin_le_nhds
   have t : Tendsto (fun z : ℝ × ℝ => z.2) (F ×ˢ F) (𝓝 0) :=
     tendsto_snd.mono_right nhdsWithin_le_nhds
-  have lim := p061_l46 p i j o w a d c s t
+  have lim := rectangleLimit p i j o w a d c s t
     (by filter_upwards [tendsto_fst.eventually (eventually_mem_set.mpr self_mem_nhdsWithin),
       tendsto_snd.eventually (eventually_mem_set.mpr self_mem_nhdsWithin)] with y hy hz using ⟨hy,hz⟩)
   have close : ∀ᶠ k : ℝ in F, p+k • axis j ∈ U := by
@@ -45,8 +46,7 @@ theorem p331_l52 (i j : Fin n) (o : IsOpen U) (w : p ∈ U)
       simpa using ((show Continuous (fun k : ℝ => p+k • axis j) by fun_prop).tendsto 0).mono_left
         (nhdsWithin_le_nhds (s := {(0:ℝ)}ᶜ))
     exact h.eventually (o.mem_nhds w)
-  rw [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,
-    hasLineDerivAt_iff_tendsto_slope_zero]
+  apply hasLineDerivAt_iff_tendsto_slope_zero.mpr
   apply iteratedLimit (r := rectangle f p i j) lim
   filter_upwards [close] with k h
   have l := ((hasLineDerivAt_iff_tendsto_slope_zero.mp (b _ h)).sub
@@ -87,24 +87,17 @@ theorem exercise_5_3_10 (i j : Fin n) (o : IsOpen U) (w : p ∈ U)
     simp [part,lineDeriv,Function.comp_def,r]
   have m : Mixed (f ∘ G) 1 0 = Mixed f i j ∘ G := by
     funext x
-    simp only [Mixed,Lebl.BasicAnalysis2.Chapter08.p060_l06,u,Function.comp_apply]
+    simp only [Mixed,u,Function.comp_apply]
     simp [part,lineDeriv,r]
   have h := theorem_5_3_3 (f := f ∘ G) (p := 0) (o.preimage g)
     (by simpa [e] using w)
-    (fun x hx => by rw [u]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt; simp only [Function.comp_apply,l]; exact a _ hx)
-    (fun x hx => by rw [v]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt; simp only [Function.comp_apply,r]; exact b _ hx)
-    (fun x hx => by simp only [u,m,Function.comp_apply]; unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt; simp only [r]; exact d _ hx)
+    (fun x hx => by rw [u]; unfold HasPartial HasLineDerivAt; simp only [Function.comp_apply,l]; exact a _ hx)
+    (fun x hx => by rw [v]; unfold HasPartial HasLineDerivAt; simp only [Function.comp_apply,r]; exact b _ hx)
+    (fun x hx => by simp only [u,m,Function.comp_apply]; unfold HasPartial HasLineDerivAt; simp only [r]; exact d _ hx)
     (by rw [m]; exact (show ContinuousAt (Mixed f i j) (G 0) by rwa [e]).comp g.continuousAt)
   simp only [v,m,Function.comp_apply,e] at h
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt at h
+  unfold HasPartial HasLineDerivAt at h
   simpa only [l,e] using! h
-
-abbrev theorem_5_3_4 := @Lebl.BasicAnalysis2.Chapter08.exercise_8_6_3
-
-theorem p332_l36 (o : IsOpen U) (h : CoordinateSmooth U 4 f) (i j : Fin n)
-    {l : List (Fin n)} (e : l.Perm [i,i,j,j]) :
-    EqOn (IteratedPartial f l) (IteratedPartial f [i,i,j,j]) U :=
-  theorem_5_3_4 o e (by simpa [e.length_eq] using h)
 
 -- Induct on derivative order. At fixed order, split a permutation into
 -- head interchanges and permutations of a strictly shorter tail.
@@ -147,11 +140,18 @@ theorem exercise_5_3_11 (o : IsOpen U) {l r : List (Fin n)} (e : l.Perm r)
   · intro i j l f h
     apply congr l
     have u : CoordinateSmooth U 2 f :=
-      (Lebl.BasicAnalysis2.Chapter08.p060_l51 o 2).mpr
-        (((Lebl.BasicAnalysis2.Chapter08.p060_l51 o _).mp h).of_le (by simp; norm_cast; omega))
+      (Partials.smoothIff o 2).mpr
+        (((Partials.smoothIff o _).mp h).of_le (by simp; norm_cast; omega))
     intro x hx
     exact (exercise_5_3_10 i j o hx (u j).1 (u i).1 ((u j).2 i).1
       (((u j).2 i).2.continuousAt (o.mem_nhds hx))).lineDeriv.symm
+
+abbrev theorem_5_3_4 := @exercise_5_3_11
+
+theorem p332_l36 (o : IsOpen U) (h : CoordinateSmooth U 4 f) (i j : Fin n)
+    {l : List (Fin n)} (e : l.Perm [i,i,j,j]) :
+    EqOn (IteratedPartial f l) (IteratedPartial f [i,i,j,j]) U :=
+  theorem_5_3_4 o e (by simpa [e.length_eq] using h)
 
 abbrev exercise_5_3_12_a := @Finset.sum_pow_eq_sum_piAntidiag
 
@@ -173,7 +173,7 @@ theorem exercise_5_3_8 : ∃ f : E 2 → ℝ, (∀ x, HasPartial f 0 x 0 ∧
   · simp_rw [show ∀ y, part f y 0 = 0 from fun y => (h y).lineDeriv]
     exact hasDerivAt_const _ _
   · have e : HasDerivAt (fun t => g (x 1+t)) a 0 := by
-      simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt,
+      simpa [HasPartial,HasLineDerivAt,
         f,axis,EuclideanSpace.single_apply] using d
     have k := e.scomp_of_eq (x 1) ((hasDerivAt_id' (x 1)).sub_const (x 1)) (by simp)
     exact r (x 1) (by simpa [Function.comp_def] using k.differentiableAt)
@@ -186,11 +186,10 @@ theorem harmonicOnInterior {u v : E 2 → ℝ} {S : Set (E 2)}
   have h := mem_interior_iff_mem_nhds.mp hx
   have e (f : E 2 → ℝ) (k : CoordinateSmooth S 2 f) :
       Mixed f 0 1 x = Mixed f 1 0 x :=
-    Lebl.BasicAnalysis2.Chapter08.p062_l24 x 0 1 isOpen_interior hx
-      (fun y hy => (k 1).1 y (interior_subset hy)) (fun y hy => (k 0).1 y (interior_subset hy))
+    (p331_l52 0 1 isOpen_interior hx (fun y hy => (k 1).1 y (interior_subset hy))
+      (fun y hy => (k 0).1 y (interior_subset hy))
       (fun y hy => ((k 1).2 0).1 y (interior_subset hy))
-      (fun y hy => ((k 0).2 1).1 y (interior_subset hy))
-      (((k 1).2 0).2.continuousAt h) (((k 0).2 1).2.continuousAt h)
+      (((k 1).2 0).2.continuousAt h)).lineDeriv.symm
   have r (i : Fin 2) : Mixed u i 0 x = Mixed v i 1 x :=
     (show (fun y => part u y 0) =ᶠ[𝓝 x] (fun y => part v y 1) from (eventually_mem_set.mpr h).mono (fun y hy => a y hy)).lineDeriv_eq
   have s (i : Fin 2) : Mixed u i 1 x = -Mixed v i 0 x := by

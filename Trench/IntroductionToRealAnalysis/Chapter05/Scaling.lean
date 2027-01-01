@@ -6,7 +6,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Filter Set Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial IteratedPartial Mixed)
+open Partials (axis part HasPartial IteratedPartial Mixed)
 variable {n k : ℕ} {f : E n → ℝ} {S : Set (E n)} {r : ℝ}
 
 theorem scaledEntry (h : p367_l61 S f r) (d : ∀ x ∈ S, ∀ i, HasPartial f (part f x i) x i)

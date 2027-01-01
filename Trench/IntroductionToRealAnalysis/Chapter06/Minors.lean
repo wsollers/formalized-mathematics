@@ -5,7 +5,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Filter Matrix
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (axis)
+open Chapter05.Partials (axis)
 
 def minorPair (p : E 3) : E 2 :=
   !₂[3*p 0^2+2*p 0*p 1+p 2^2,4*p 0^2+2*p 0*p 1^2+p 2^3]
@@ -89,8 +89,8 @@ theorem p440_l107_corrected {g : E 2 → E 2} {x : E 2} (c : ContDiffAt ℝ 1 g 
   have a := left_ne_zero_of_mul h; have b := right_ne_zero_of_mul h
   have s : ∀ᶠ y in 𝓝 x, D g y = twinD (g y) := by
     have d : ContinuousAt (fun y => g y 0*g y 1) x :=
-      ((Lebl.BasicAnalysis2.Chapter08.coord 0).continuous.continuousAt.comp c.continuousAt).mul
-        ((Lebl.BasicAnalysis2.Chapter08.coord 1).continuous.continuousAt.comp c.continuousAt)
+      ((Chapter05.Partials.coord 0).continuous.continuousAt.comp c.continuousAt).mul
+        ((Chapter05.Partials.coord 1).continuous.continuousAt.comp c.continuousAt)
     filter_upwards [c.eventually (by simp),d.eventually_ne h,e.eventually_nhds] with y m r u
     exact valueOfDerivative (((example_6_4_9 y _ u.self_of_nhds r).2).unique m.continuousAt rfl u)
   have w := s.self_of_nhds

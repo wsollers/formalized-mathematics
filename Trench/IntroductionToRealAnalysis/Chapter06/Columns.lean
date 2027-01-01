@@ -6,7 +6,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Matrix WithLp
 open Chapter05 (E)
-open Lebl.BasicAnalysis2.Chapter08 (axis)
+open Chapter05.Partials (axis)
 
 abbrev p371_l16 {n m : ℕ} (f : Fin m → E n → ℝ) (x : E n) : E m :=
   toLp 2 (fun i => f i x)

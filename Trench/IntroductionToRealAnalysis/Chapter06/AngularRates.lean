@@ -6,7 +6,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Real Matrix Function Filter
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (coord axis normSquarePlane)
+open Chapter05.Partials (coord axis normSquarePlane)
 
 def planeRadius (x : E 2) := √(x 0^2+x 1^2)
 

@@ -66,7 +66,7 @@ theorem p397_l34 (c : ContDiffAt ℝ 1 F a) (e : 0 < ε) :
   obtain ⟨U,s,o,m⟩ := _root_.mem_nhds_iff.mp (c.eventually (by simp))
   have t : ContDiffOn ℝ 1 F U := fun z h => (show ContDiffAt ℝ 1 F z from s h).contDiffWithinAt
   have d (i j) : ContinuousAt (fun z => D F z i j) a :=
-    (((Lebl.BasicAnalysis2.Chapter08.proposition_8_4_6 o).mp t i j).2).continuousAt
+    (((Chapter05.Partials.vectorPartials o).mp t i j).2).continuousAt
       (o.mem_nhds m)
   have h : ∀ᶠ z in 𝓝 a, ∀ i j, dist (D F z i j) (D F a i j) < ε/2 := by
     simp only [eventually_all]

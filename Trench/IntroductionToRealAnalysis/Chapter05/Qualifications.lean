@@ -7,7 +7,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Filter Set Metric Real
 open scoped Topology RealInnerProductSpace
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial)
+open Partials (axis part HasPartial)
 variable {n : ℕ} {F : Filter (E n)} {f g : E n → ℝ}
 
 theorem p298_l23_counterexample :
@@ -142,7 +142,7 @@ theorem p345_l10_counterexample :
   intro f
   refine ⟨(coord _).abs,Eventually.of_forall (fun x => by simp [f]),fun h => ?_⟩
   have d : HasDerivAt (abs : ℝ → ℝ) 0 0 := by
-    simpa [f,HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,HasLineDerivAt,axis,
+    simpa [f,HasPartial,HasLineDerivAt,axis,
       EuclideanSpace.single_apply] using h 0
   exact not_differentiableAt_abs_zero d.differentiableAt
 
@@ -153,7 +153,7 @@ theorem exercise_5_3_21_a_counterexample (h k : ℝ) (e : h ≠ 0) (a : h ≠ k)
   intro f
   have r (x : E 2) (i : Fin 2) : part f x i = ![x 1,x 0] i := by
     have d : HasPartial f (![x 1,x 0] i) x i := by
-      unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+      unfold HasPartial HasLineDerivAt
       convert! (ray x (axis i) 0).mul (ray x (axis i) 1) using 1
       fin_cases i <;> simp [axis,EuclideanSpace.single_apply]
     exact d.lineDeriv

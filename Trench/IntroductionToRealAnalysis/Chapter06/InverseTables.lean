@@ -6,7 +6,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Matrix Set Filter Real
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (axis cubes)
+open Chapter05.Partials (axis)
 variable {n : ℕ}
 
 def inverseFit (F : E n → E n) (x y : E n) (B : Mat n n) :=
@@ -56,7 +56,7 @@ theorem example_6_3_10 (x : E 3) :
 theorem exercise_6_3_19 [NeZero n] :
     Function.Bijective (cubes (n := n)) ∧ J (cubes (n := n)) 0 = 0 ∧
     ¬Regular (cubes (n := n)) univ := by
-  obtain ⟨b,_,d⟩ := Lebl.BasicAnalysis2.Chapter08.exercise_8_5_4 n
+  obtain ⟨b,d⟩ := cubesFacts n
   have h : J (cubes (n := n)) 0 = 0 := by
     have z : act (0 : Mat n n) = 0 := by ext x i; simp [theorem_6_1_7_a]
     rw [← z] at d
@@ -80,7 +80,7 @@ theorem exercise_6_3_18_counterexample [NeZero n] :
   have h : J cubes (0 : E n) * J e.symm (cubes 0) ≠ 1 := by simp [z]
   refine ⟨e.symm,e.symm_apply_apply,e.apply_symm_apply,fun d => h ?_,h⟩
   exact exercise_6_3_18_corrected
-    (Lebl.BasicAnalysis2.Chapter08.exercise_8_5_4 n).2.2.differentiableAt d
+    (cubesFacts n).2.differentiableAt d
     (Filter.Eventually.of_forall e.symm_apply_apply)
 
 def polynomialA (x : E 2) : E 2 := !₂[x 0^4*x 1^5-4*x 0,x 0^3*x 1^2-3*x 1]

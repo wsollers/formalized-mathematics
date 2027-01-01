@@ -6,7 +6,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (IteratedPartial)
+open Partials (IteratedPartial)
 variable {n k : ℕ}
 
 def tally (w : Fin k → Fin n) (i : Fin n) := (Finset.univ.filter fun j => w j = i).card
@@ -64,7 +64,7 @@ theorem p358_l56 (f : E n → ℝ) (x v : E n) (k : ℕ) :
     definition_5_4_7 k f x v =
       ∑ w : Fin k → Fin n, IteratedPartial f (List.ofFn w) x * ∏ j, v (w j) := by
   induction k generalizing f with
-  | zero => simp [definition_5_4_7,IteratedPartial,Lebl.BasicAnalysis2.Chapter08.p060_l27]
+  | zero => simp [definition_5_4_7,IteratedPartial]
   | succ k ih =>
     rw [definition_5_4_7,← (Fin.consEquiv (fun _ : Fin (k+1) => Fin n)).sum_comp,
       Fintype.sum_prod_type]
@@ -72,7 +72,7 @@ theorem p358_l56 (f : E n → ℝ) (x v : E n) (k : ℕ) :
     rw [ih,Finset.sum_mul]
     refine Finset.sum_congr rfl fun w _ => ?_
     change _ = IteratedPartial f (List.ofFn (Fin.cons i w)) x * ∏ j, v ((Fin.cons i w : Fin (k+1) → Fin n) j)
-    simp [List.ofFn_succ,Fin.prod_univ_succ,IteratedPartial,Lebl.BasicAnalysis2.Chapter08.p060_l27,
+    simp [List.ofFn_succ,Fin.prod_univ_succ,IteratedPartial,
       slice,mul_assoc,mul_comm,mul_left_comm]
     unfold slice; ac_rfl
 

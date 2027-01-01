@@ -6,7 +6,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Metric Filter Real Matrix
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (normSquarePlane axis)
+open Chapter05.Partials (normSquarePlane axis)
 
 def upper (z : E 2) := √(1-‖z‖^2)
 

@@ -4,7 +4,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Matrix Set Real WithLp
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (axis coord)
+open Chapter05.Partials (axis coord)
 variable {n : ℕ}
 
 def squares (x : E n) : E n := toLp 2 fun i => x i ^ 2

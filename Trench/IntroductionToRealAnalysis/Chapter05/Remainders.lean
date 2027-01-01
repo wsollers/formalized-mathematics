@@ -5,7 +5,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Metric Real Asymptotics
 open scoped Topology RealInnerProductSpace
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial)
+open Partials (axis part HasPartial)
 variable {n : ℕ}
 
 theorem quadError {x : E n} {f : E n → ℝ} (m : Fin n → ℝ) (C : ℝ) (p : 0 < C)
@@ -188,7 +188,7 @@ theorem p345_l06 : let f := fun x : E 2 => x 0^3+x 1^3
   constructor
   · intro i
     have d := ray 0 (axis i)
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     simpa [f,Pi.add_def,Pi.pow_def] using! ((d 0).pow 3).add ((d 1).pow 3)
   · rintro (h|h) <;> obtain ⟨r,p,u⟩ := Metric.mem_nhds_iff.mp h
     · have k := u (show (-r/2) • axis (0:Fin 2) ∈ ball 0 r by

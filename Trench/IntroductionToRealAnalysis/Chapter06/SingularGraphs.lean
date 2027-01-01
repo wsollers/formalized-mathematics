@@ -5,7 +5,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Filter Function WithLp Matrix
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (coord axis cubes exercise_8_5_4)
+open Chapter05.Partials (coord axis)
 
 variable {n m : ℕ} [NeZero m] (L : E n →L[ℝ] E m) (x : E n) (u : E m)
 
@@ -55,7 +55,7 @@ theorem exercise_6_4_3_a :
 private def cubeOrder : ℝ ≃o ℝ := by
   have b : Bijective (fun x : ℝ => x^3) := by
     refine ⟨(show Odd 3 by decide).pow_injective,fun y => ?_⟩
-    obtain ⟨v,h⟩ := (exercise_8_5_4 1).1.2 !₂[y]
+    obtain ⟨v,h⟩ := (cubesFacts 1).1.2 !₂[y]
     exact ⟨v 0,congrArg (fun z : E 1 => z 0) h⟩
   exact ⟨Equiv.ofBijective _ b,fun {_ _} => (show Odd 3 by decide).strictMono_pow.le_iff_le⟩
 
@@ -67,7 +67,7 @@ theorem exercise_6_4_3_b (l : L ≠ 0) :
   have e (y : E n) : cubes (g y-u) = L (y-x) := by
     unfold g; rw [add_sub_cancel_right]; ext i
     exact cubeOrder.apply_symm_apply _
-  have v : g x-u = 0 := (exercise_8_5_4 m).1.1 (by rw [e]; ext i; simp [cubes])
+  have v : g x-u = 0 := (cubesFacts m).1.1 (by rw [e]; ext i; simp [cubes])
   refine ⟨answer_6_4_3 L x u (by decide) (by decide),g,?_,sub_eq_zero.mp v,?_,?_⟩
   · apply Continuous.add _ continuous_const
     apply (PiLp.continuous_toLp 2 (fun _ : Fin m => ℝ)).comp
@@ -76,7 +76,7 @@ theorem exercise_6_4_3_b (l : L ≠ 0) :
     exact cubeOrder.symm.continuous.comp ((coord i).continuous.comp
       (L.continuous.comp (continuous_id.sub continuous_const)))
   · intro d
-    have h : HasFDerivAt (𝕜 := ℝ) cubes 0 (g x-u) := by rw [v]; exact (exercise_8_5_4 m).2.2
+    have h : HasFDerivAt (𝕜 := ℝ) cubes 0 (g x-u) := by rw [v]; exact (cubesFacts m).2
     have t := h.comp x (d.hasFDerivAt.sub_const u)
     change HasFDerivAt (fun y => cubes (g y-u)) _ x at t
     simp_rw [e] at t

@@ -6,7 +6,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial saddle)
+open Partials (axis part HasPartial)
 variable {n : ℕ}
 
 def jumpTable : Fin 2 → Fin 2 → ℝ := ![![0,-1],![1,0]]
@@ -42,28 +42,35 @@ theorem example_5_3_4 : tableAt twist 0 jumpTable := by
       change HasDerivAt (fun u : ℝ => twist (_+u • axis i)) _ 0
       fin_cases i <;> simpa [twist,axis,EuclideanSpace.single_apply] using
         (hasDerivAt_const (0:ℝ) (0:ℝ))
-  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  · unfold HasPartial HasLineDerivAt
     convert! g (t • axis 0) i (by simp [axis,EuclideanSpace.single_apply,h]) using 1
     all_goals fin_cases i <;> simp [axis,PiLp.single_apply,twist,Pi.pow_def,Pi.div_def,Pi.add_def,Pi.sub_def,Pi.mul_def] <;> (try field_simp) <;> ring
-  · unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  · unfold HasPartial HasLineDerivAt
     convert! g (t • axis 1) i (by simp [axis,EuclideanSpace.single_apply,h]) using 1
     all_goals fin_cases i <;> simp [axis,PiLp.single_apply,twist,Pi.pow_def,Pi.div_def,Pi.add_def,Pi.sub_def,Pi.mul_def] <;> (try field_simp) <;> ring
 
+def saddle (z : E 2) := z 0*z 1*(z 0^2-z 1^2)/(z 0^2+z 1^2)
+
 theorem exercise_5_3_7_a : tableAt saddle 0 jumpTable := by
-  have q := Lebl.BasicAnalysis2.Chapter08.exercise_8_6_2_b
-  have z (i : Fin 2) (t : ℝ) : part saddle (t • axis i) i = 0 := by
-    apply HasLineDerivAt.lineDeriv
-    unfold HasLineDerivAt
-    fin_cases i <;> simpa [saddle,axis,EuclideanSpace.single_apply] using
-      (hasDerivAt_const (0:ℝ) (0:ℝ))
-  intro i j
-  by_cases e : i = j
-  · subst j
-    change HasDerivAt (fun u : ℝ => part saddle (0+u • axis i) i) _ 0
-    simp only [zero_add,z]; fin_cases i <;> exact hasDerivAt_const _ _
-  · fin_cases i <;> fin_cases j <;> try contradiction
-    · simpa [jumpTable,q.2.2.1] using (q.1 0).2
-    · simpa [jumpTable,q.2.1] using (q.1 0).1
+  have g (a : ℝ) : HasDerivAt (fun t : ℝ => a*t*(a^2-t^2)/(a^2+t^2)) a 0 := by
+    by_cases h : a = 0
+    · simpa [h] using hasDerivAt_const (0:ℝ) (0:ℝ)
+    have i := hasDerivAt_id' (0:ℝ)
+    have d := ((i.const_mul a).mul ((i.pow 2).const_sub (a^2))).div
+      ((i.pow 2).const_add (a^2)) (by simpa using h)
+    convert! d using 1; simp; field_simp
+  have k (a : ℝ) : HasDerivAt (fun t : ℝ => t*a*(t^2-a^2)/(t^2+a^2)) (-a) 0 :=
+    (g a).neg.congr_of_eventuallyEq (Eventually.of_forall fun t => by
+      simp only [Pi.neg_apply]; rw [add_comm (a^2)]; ring)
+  apply axesTable (s := id) (hasDerivAt_id _)
+  all_goals
+    intro t i
+    unfold HasPartial HasLineDerivAt
+    fin_cases i <;> simp [saddle,axis,EuclideanSpace.single_apply]
+  · exact hasDerivAt_const _ _
+  · exact g t
+  · exact k t
+  · exact hasDerivAt_const _ _
 
 def angleJump (x : E 2) := x 0^2*arctan (x 1/x 0)-x 1^2*arctan (x 0/x 1)
 
@@ -90,7 +97,7 @@ theorem exercise_5_3_7_b : tableAt angleJump 0 jumpTable := by
   apply axesTable (s := id) (hasDerivAt_id _)
   all_goals
     intro t i
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     fin_cases i <;> simp [angleJump,axis,EuclideanSpace.single_apply]
   · exact hasDerivAt_const _ _
   · simpa [Pi.sub_def] using! (g t).sub (tinyAngle t)
@@ -171,7 +178,7 @@ theorem example_5_3_9 :
     intro i
     have d := ray x (axis i)
     have w := (exercise_5_4_18.1 _).hasDerivAt.comp 0 ((d 0).sub (d 1))
-    fin_cases i <;> simpa [HasPartial,Lebl.BasicAnalysis2.Chapter08.definition_8_3_8,
+    fin_cases i <;> simpa [HasPartial,
       HasLineDerivAt,f,Function.comp_def,axis,EuclideanSpace.single_apply] using w
   refine ⟨exercise_5_4_18.1.comp (show Differentiable ℝ (fun z : E 2 => z 0-z 1) by fun_prop),r,?_⟩
   intro x e i c

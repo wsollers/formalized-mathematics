@@ -7,13 +7,13 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Function Filter Real Matrix Metric
 open scoped Topology
 open Chapter05 (E)
-open Lebl.BasicAnalysis2.Chapter08 (coord axis sameAngle polarLength normSquarePlane)
+open Chapter05.Partials (coord axis normSquarePlane)
 variable {G : E 2 → E 2} {T : Set (E 2)} {x : E 2}
 
 theorem p419_l43 (o : IsOpen T) (p : ∀ z ∈ T, 0 < z 0)
     (u : ∀ z ∈ T, ∀ w ∈ T, z 0 = w 0 → ∀ k : ℤ, k ≠ 0 → z 1-w 1 ≠ 2*π*k) :
     Regular polar T := by
-  refine ⟨o,?_,(Lebl.BasicAnalysis2.Chapter08.exercise_8_5_8_a 1).contDiffOn,fun z h => ?_⟩
+  refine ⟨o,?_,(polarSmooth 1).contDiffOn,fun z h => ?_⟩
   · intro z a w b e
     obtain ⟨v,r⟩ := sameAngle (p z a) (p w b) e
     obtain ⟨k,h⟩ := Angle.angle_eq_iff_two_pi_dvd_sub.mp r

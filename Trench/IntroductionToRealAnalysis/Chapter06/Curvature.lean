@@ -5,7 +5,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Filter Matrix
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (axis coord part)
+open Chapter05.Partials (axis coord part)
 
 variable {g : E 2 → E 2} {x : E 2}
 

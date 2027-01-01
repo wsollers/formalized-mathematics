@@ -18,14 +18,14 @@ totals include separate records for corrections and counterexamples.
 | Chapter | Scope | Exercise headings | Implemented | Referenced | Open |
 |---|---|---:|---:|---:|---:|
 | 1 | The Real Numbers, §§1.1–1.3, PDF 10–38, printed 1–29 | 59 | 256 | 7 | 8 |
-| 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 524 | 58 | 34 |
+| 2 | Differential Calculus of Functions of One Variable, §§2.1–2.5, PDF 39–121, printed 30–112 | 173 | 538 | 44 | 34 |
 | 3 | Integral Calculus of Functions of One Variable, §§3.1–3.5, PDF 122–187, printed 113–178 | 88 | 300 | 30 | 17 |
 | 4 | Infinite Sequences and Series, §§4.1–4.5, PDF 188–290, printed 178–280 | 156 | 597 | 32 | 30 |
-| 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 436 | 46 | 38 |
-| 6 | Vector-Valued Functions of Several Variables, §§6.1–6.4, PDF 371–444, printed 361–434 | 88 | 333 | 34 | 29 |
+| 5 | Real-Valued Functions of Several Variables, §§5.1–5.4, PDF 291–370, printed 281–360 | 98 | 440 | 42 | 38 |
+| 6 | Vector-Valued Functions of Several Variables, §§6.1–6.4, PDF 371–444, printed 361–434 | 88 | 336 | 31 | 29 |
 | 7 | Integrals of Functions of Several Variables, §§7.1–7.3, PDF 445–527, printed 435–517 | 80 | 297 | 19 | 22 |
 | 8 | Metric Spaces, §§8.1–8.3, PDF 528–559, printed 518–549 | 50 | 198 | 52 | 24 |
-| **Total** | **3,421 records** | **792** | **2,941** | **278** | **202** |
+| **Total** | **3,421 records** | **792** | **2,962** | **257** | **202** |
 
 ## Chapter 1
 

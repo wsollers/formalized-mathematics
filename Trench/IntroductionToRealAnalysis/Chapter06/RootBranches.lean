@@ -6,8 +6,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Function Filter Real Matrix
 open scoped Topology
 open Chapter05 (E ray)
-open Lebl.BasicAnalysis2.Chapter08 (coord axis polarLength polarRepresentation
-  normSquarePlane complexSquare)
+open Chapter05.Partials (coord axis normSquarePlane)
 variable {F G : E 2 → E 2} {T : Set (E 2)} {x : E 2}
 
 lemma rightBranch (o : IsOpen T) (c : ContDiff ℝ 1 F) (d : ContDiffOn ℝ 1 G T)
@@ -46,14 +45,14 @@ theorem p420_l83_corrected (h : ArgChart G T) (m : x ∈ T) :
     ext i; fin_cases i <;> simp [H,polar,sin_add_int_mul_two_pi,cos_add_int_mul_two_pi]
   have c : ContDiffOn ℝ 1 (H j) T := r.2.2.1.add contDiffOn_const
   have u : ArgChart (H j) T :=
-    ⟨(rightBranch r.1 (Lebl.BasicAnalysis2.Chapter08.exercise_8_5_8_a 1) c l).1,
+    ⟨(rightBranch r.1 (polarSmooth 1) c l).1,
       fun z hz => by simpa [H] using h.2 z hz⟩
   exact ⟨u,fun _ hz => (valueOfDerivative (p420_l39 u hz)).trans
     (valueOfDerivative (p420_l39 h hz)).symm⟩
 
 lemma squareSmooth : ContDiff ℝ 1 complexSquare := by
   rw [contDiff_piLp]; intro i; fin_cases i <;>
-    simp [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane] <;> fun_prop
+    simp [complexSquare] <;> fun_prop
 
 lemma squareD (x : E 2) : D complexSquare x = !![2*x 0,-2*x 1;2*x 1,2*x 0] := by
   apply valueOfDerivative; apply byRows (squareSmooth.differentiable one_ne_zero x)
@@ -61,9 +60,9 @@ lemma squareD (x : E 2) : D complexSquare x = !![2*x 0,-2*x 1;2*x 1,2*x 0] := by
   change HasDerivAt (fun t : ℝ => complexSquare (x+t • axis j) i) _ 0
   fin_cases i
   · convert! ((r 0).pow 2).sub ((r 1).pow 2) using 1 <;>
-      fin_cases j <;> norm_num [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane,axis,EuclideanSpace.single_apply,Pi.sub_def,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring!
+      fin_cases j <;> norm_num [complexSquare,axis,EuclideanSpace.single_apply,Pi.sub_def,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring!
   · convert! (((r 0).const_mul 2).mul (r 1)) using 1 <;>
-      fin_cases j <;> norm_num [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane,axis,EuclideanSpace.single_apply,Pi.sub_def,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring!
+      fin_cases j <;> norm_num [complexSquare,axis,EuclideanSpace.single_apply,Pi.sub_def,Pi.add_def,Pi.mul_def,Pi.pow_def] <;> ring!
 
 theorem example_6_3_6_counterexample : J complexSquare !₂[1,0] ≠ 2 := by
   norm_num [J,p394_l40,squareD,det_fin_two]
@@ -138,7 +137,7 @@ theorem example_6_3_8 (h : ArgChart G T) :
   have r := (argProperties h).1
   have c : ContDiffOn ℝ 1 (takeRoot G) T := by
     intro y m
-    exact ((Lebl.BasicAnalysis2.Chapter08.exercise_8_5_8_a 1).contDiffAt.comp y
+    exact ((polarSmooth 1).contDiffAt.comp y
       ((halveSmooth (h.2 _ m)).comp y (r.2.2.1.contDiffAt (r.1.mem_nhds m)))).contDiffWithinAt
   obtain ⟨b,q⟩ := rightBranch r.1 squareSmooth c (fun _ m => rightRoot h m)
   refine ⟨b,fun z m => ⟨q z m,?_⟩⟩
@@ -147,7 +146,7 @@ theorem example_6_3_8 (h : ArgChart G T) :
     intro e; have t := rightRoot h m
     rw [e] at t
     apply norm_pos_iff.mp (((argProperties h).2 z m).2.2)
-    rw [← t]; ext i; fin_cases i <;> simp [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane]
+    rw [← t]; ext i; fin_cases i <;> simp [complexSquare]
   have p := norm_pos_iff.mpr n
   apply Matrix.inv_eq_right_inv
   ext i j; fin_cases i <;> fin_cases j <;>
@@ -156,7 +155,7 @@ theorem example_6_3_8 (h : ArgChart G T) :
 
 theorem p421_l46 {u v z : E 2} (p : z ≠ 0) (a : complexSquare u = z)
     (b : complexSquare v = z) : u = v ∨ u = -v := by
-  obtain ⟨w,_,q⟩ := Lebl.BasicAnalysis2.Chapter08.example_8_5_4.2 _ p
+  obtain ⟨w,q⟩ := squareRoots p
   rcases (q u).mp a with e|e <;> rcases (q v).mp b with f|f <;> simp [e,f]
 
 theorem p421_l47_counterexample :
@@ -192,7 +191,7 @@ theorem p421_l47_counterexample :
     have u : G z = 0 := by
       ext i; have b := congrArg (fun v : E 2 => v i) e; simp at b ⊢; linarith
     have t := congrArg (fun v : E 2 => v 1) (l z m)
-    exact m (by simpa [u,complexSquare,Lebl.BasicAnalysis2.Chapter08.plane] using t.symm)
+    exact m (by simpa [u,complexSquare] using t.symm)
   refine ⟨T,G,H,(rightBranch o squareSmooth
     (fun z m => (c z m).contDiffWithinAt) l).1,(rightBranch o squareSmooth d k).1,?_,?_⟩
   · intro e
@@ -215,7 +214,7 @@ theorem p421_l47_corrected {H : E 2 → E 2} (c : IsPreconnected T)
     have a : v ≠ 0 := by
       intro t; subst v
       exact r.2.2.2 0 m (by norm_num [J,p394_l40,squareD,det_fin_two])
-    exact (Lebl.BasicAnalysis2.Chapter08.example_8_5_4.1 v a).1 e
+    exact squareNonzero a e
   obtain ⟨cg,pg⟩ := prop g
   obtain ⟨ch,ph⟩ := prop h
   have t (y) (m : y ∈ T) := p421_l46 (pg y m).2 (pg y m).1 (ph y m).1
@@ -237,7 +236,7 @@ theorem p421_l47_corrected {H : E 2 → E 2} (c : IsPreconnected T)
       have w := (ph z mz).1
       rw [p] at w
       exact (ph z mz).2 (by rw [← w]; ext i; fin_cases i <;>
-        simp [complexSquare,Lebl.BasicAnalysis2.Chapter08.plane])
+        simp [complexSquare])
     have q : H z + H z ≠ 0 := by rw [← two_smul ℝ]; exact smul_ne_zero two_ne_zero n
     rcases t z mz with y|y
     · simp [f,y,q] at e

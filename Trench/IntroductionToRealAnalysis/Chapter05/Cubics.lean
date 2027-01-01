@@ -1,9 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Ridges
+import Trench.IntroductionToRealAnalysis.Chapter05.SmoothPartials
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Real Set
-open Lebl.BasicAnalysis2.Chapter08 (CoordinateSmooth p060_l51)
+open Partials (CoordinateSmooth smoothIff)
 variable {n : ℕ}
 
 theorem smoothThrough {f : E n → ℝ} (k : ℕ) (h : ContDiff ℝ (↑(k+1 : ℕ)) f)
@@ -11,9 +12,9 @@ theorem smoothThrough {f : E n → ℝ} (k : ℕ) (h : ContDiff ℝ (↑(k+1 : �
   induction k generalizing f with
   | zero => exact h.differentiable (by simp) _
   | succ k ih =>
-    have c := (p060_l51 isOpen_univ (k+1+1)).mpr h.contDiffOn
+    have c := (smoothIff isOpen_univ (k+1+1)).mpr h.contDiffOn
     exact ⟨h.differentiable (by simp) _,fun i => ih (contDiffOn_univ.mp
-      ((p060_l51 isOpen_univ _).mp (c i).2))⟩
+      ((smoothIff isOpen_univ _).mp (c i).2))⟩
 
 structure Three (f g h j : ℝ → ℝ) : Prop where
   one : ∀ t, HasDerivAt f (g t) t

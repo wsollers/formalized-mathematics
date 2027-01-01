@@ -6,7 +6,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Metric
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial IteratedPartial Mixed p012_l38)
+open Partials (axis part HasPartial IteratedPartial Mixed sumAxes)
 variable {n : ℕ} {S : Set (E n)} {f : E n → ℝ}
 
 private def mask (s : Finset (Fin n)) (v : E n) := ∑ j ∈ s, v j • axis j
@@ -131,7 +131,7 @@ theorem eulerByAxes {r : ℝ} {x : E n} (h : p367_l61 S f r) (d : allPartials S 
       simpa using! (continuousAt_id.sub continuousAt_const :
         ContinuousAt (fun z : E n => z-x) (x+v)).tendsto
     filter_upwards [t.eventually hv] with z hz
-    simpa only [mask,p012_l38 (z-x),show x+(z-x) = z by abel] using hz
+    simpa only [mask,sumAxes (z-x),show x+(z-x) = z by abel] using hz
   have c (i : Fin n) : ContinuousAt (slice f i) (x+v) := by
     apply exercise_5_3_15 m
     filter_upwards [b] with z hz

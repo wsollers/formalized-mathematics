@@ -6,7 +6,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Filter Matrix
 open scoped Topology
 open Chapter05 (E)
-open Lebl.BasicAnalysis2.Chapter08 (axis)
+open Chapter05.Partials (axis)
 
 abbrev p427_l94 (n m : ℕ) := E n × E m
 
@@ -94,9 +94,9 @@ theorem theorem_6_4_1 (o : IsOpen S) (h : (x,u) ∈ S) (c : ContDiffOn ℝ 1 F S
       ∀ y ∈ N, D g y = -((DU F (y,g y))⁻¹ * DX F (y,g y)) := by
   let L := fun p => fderiv ℝ F p ∘L ContinuousLinearMap.inr ℝ (E n) (E m)
   have eq (p : E n × E m) (hp : p ∈ S) : (L p).det ≠ 0 ↔ IsUnit (DU F p) := by
-    rw [← Lebl.BasicAnalysis2.Chapter08.p051_l11,unit_det]
-    exact Lebl.BasicAnalysis2.Chapter08.p057_l08
-      ((c.contDiffAt (o.mem_nhds hp)).differentiableAt one_ne_zero)
+    rw [unit_det,← actDet]
+    exact iff_of_eq (congrArg (fun A : E m →L[ℝ] E m => A.det ≠ 0)
+      (lastBlock ((c.contDiffAt (o.mem_nhds hp)).differentiableAt one_ne_zero)))
   have ct : ContinuousAt L (x,u) :=
     ((c.contDiffAt (o.mem_nhds h)).continuousAt_fderiv one_ne_zero).clm_comp continuousAt_const
   have ct' : ContinuousAt (fun p => (L p).det) (x,u) :=
@@ -105,9 +105,9 @@ theorem theorem_6_4_1 (o : IsOpen S) (h : (x,u) ∈ S) (c : ContDiffOn ℝ 1 F S
     (ct'.eventually_ne ((eq _ h).mpr b)))
   have ms : M ⊆ S := fun _ ha => (k ha).1
   have nz (p) (hp : p ∈ M) := (eq _ (ms hp)).mp (k hp).2
-  obtain ⟨N,T,G,op,ot,xn,ut,s,m,g0,cg,q,_⟩ :=
-    Lebl.BasicAnalysis2.Chapter08.theorem_8_5_6 w t (c.mono ms) z
-      ((Lebl.BasicAnalysis2.Chapter08.p051_l11 (L (x,u))).mpr ((eq _ h).mpr b))
+  obtain ⟨N,T,G,op,ot,xn,ut,s,m,g0,cg,q⟩ :=
+    implicitNear w t (c.mono ms) z
+      ((invertibleIff (L (x,u))).mpr ((eq _ h).mpr b))
   refine ⟨N,T,G,op,ot,xn,ut,s.trans ms,fun p hp => nz _ (s hp),m,g0,cg,q,fun y hy => ?_⟩
   have p := s (show (y,G y) ∈ N ×ˢ T from ⟨hy,m hy⟩)
   apply solveBlock (nz _ p)

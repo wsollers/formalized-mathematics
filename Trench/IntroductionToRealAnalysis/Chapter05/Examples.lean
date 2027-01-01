@@ -1,10 +1,11 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Hessian
+import Trench.IntroductionToRealAnalysis.Chapter05.SmoothPartials
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Real Set Filter
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial Mixed)
+open Partials (axis part HasPartial Mixed)
 
 theorem example_5_3_8 :
     let S := {x : E 2 | x 0 ≠ x 1}
@@ -15,14 +16,14 @@ theorem example_5_3_8 :
   intro S f
   have o : IsOpen S := isOpen_ne_fun (coord 0) (coord 1)
   constructor
-  · refine ⟨S,o,Subset.rfl,(Lebl.BasicAnalysis2.Chapter08.scalarCriterion o).mp ?_⟩
+  · refine ⟨S,o,Subset.rfl,(Partials.continuousPartials o).mp ?_⟩
     have d (x) (hx : x ∈ S) : x 0-x 1 ≠ 0 := sub_ne_zero.mpr hx
     unfold f; fun_prop (disch := exact d _ ‹_›)
   · intro x hx i
     have ne : x 0-x 1 ≠ 0 := sub_ne_zero.mpr hx
     have d := ray x (axis i)
     have t := (((d 0).pow 2).add ((d 1).pow 2)).div ((d 0).sub (d 1)) (by simpa using ne)
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     convert! t using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply] <;> field_simp <;> ring
 
@@ -38,14 +39,14 @@ theorem p366_l20 (a b : ℝ) (x : E 2) :
   have r (y : E 2) : rowAt (diagonalExp a b) y (gaussianRow a b y) := by
     intro i
     have s := ray y (axis i)
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     convert! ((((s 0).pow 2).const_mul a).add (((s 1).pow 2).const_mul b)).exp using 1
     fin_cases i <;> norm_num [axis,EuclideanSpace.single_apply,gaussianRow,diagonalExp] <;> ring <;> rfl
   refine ⟨r x,fromRow (g := gaussianRow a b) (Eventually.of_forall r) ?_⟩
   intro i j
   have q : HasDerivAt (fun t : ℝ => diagonalExp a b (x+t • axis j)) (gaussianRow a b x j) 0 :=
     r x j
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   convert! ((ray x (axis j) i).const_mul (2*(![a,b] i))).mul q using 1
   fin_cases i <;> fin_cases j <;> norm_num [gaussianRow,gaussianMatrix,axis,
     EuclideanSpace.single_apply] <;> ring

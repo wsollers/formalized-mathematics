@@ -2,7 +2,7 @@ import Trench.IntroductionToRealAnalysis.Chapter06.OperatorSize
 import Trench.IntroductionToRealAnalysis.Chapter06.Rows
 import Trench.IntroductionToRealAnalysis.Chapter05.Chain
 import Trench.IntroductionToRealAnalysis.Chapter05.RelativeLimits
-import Lebl.BasicAnalysis2.Chapter08.Charts
+import Trench.IntroductionToRealAnalysis.Chapter05.SmoothPartials
 import Mathlib.Topology.Instances.RealVectorSpace
 
 noncomputable section
@@ -10,14 +10,14 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Set Filter Metric Matrix
 open scoped Topology
 open Chapter05 (E rowAt)
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial)
+open Chapter05.Partials (axis part HasPartial coord axisExpansion)
 variable {n m k : ℕ} {F : E n → E m} {G : E k → E n} {a : E n} {u : E k}
     {S : Set (E n)} {A : Mat m n}
 
 lemma coordinateLimit {α : Type*} {l : Filter α} {f : α → E m} {y : E m} :
     Tendsto f l (𝓝 y) ↔ ∀ i, Tendsto (fun z => f z i) l (𝓝 (y i)) := by
   constructor
-  · exact fun h i => (Lebl.BasicAnalysis2.Chapter08.coord i).continuous.continuousAt.tendsto.comp h
+  · exact fun h i => (Chapter05.Partials.coord i).continuous.continuousAt.tendsto.comp h
   · intro h
     have t : Tendsto (fun z => WithLp.ofLp (f z)) l (𝓝 (WithLp.ofLp y)) :=
       tendsto_pi_nhds.mpr h
@@ -63,8 +63,11 @@ abbrev D {n m : ℕ} := @p391_l77 n m
 
 abbrev p391_l65 := @Chapter05.component
 
-theorem p392_l03 (h : DifferentiableAt ℝ F a) : act (D F a) = fderiv ℝ F a :=
-  Lebl.BasicAnalysis2.Chapter08.p042_l74 h
+theorem p392_l03 (h : DifferentiableAt ℝ F a) : act (D F a) = fderiv ℝ F a := by
+  ext v i
+  change ∑ j, part (fun x => F x i) a j*v j = (coord i ∘L fderiv ℝ F a) v
+  rw [axisExpansion ((coord i).hasFDerivAt.comp a h.hasFDerivAt)]
+  exact Finset.sum_congr rfl fun j _ => mul_comm _ _
 
 lemma act_inj : Function.Injective (act : Mat m n → E n →L[ℝ] E m) := by
   intro A B e; ext i j; exact (act_axis A j i).symm.trans ((congrArg (fun L : E n →L[ℝ] E m => L (axis j) i) e).trans (act_axis B j i))
@@ -125,7 +128,7 @@ theorem theorem_6_2_4 (h : ∀ᶠ x in 𝓝 a, ∀ i j,
 def p395_l32 (F : E n → E m) (S : Set (E n)) :=
   ∃ U : Set (E n), IsOpen U ∧ S ⊆ U ∧ ContDiffOn ℝ 1 F U
 
-abbrev p395_l33 := @Lebl.BasicAnalysis2.Chapter08.proposition_8_4_6
+abbrev p395_l33 := @Chapter05.Partials.vectorPartials
 
 theorem theorem_6_2_8 (f : DifferentiableAt ℝ F (G u)) (g : DifferentiableAt ℝ G u) :
     DifferentiableAt ℝ (F ∘ G) u ∧ D (F ∘ G) u = D F (G u)*D G u ∧

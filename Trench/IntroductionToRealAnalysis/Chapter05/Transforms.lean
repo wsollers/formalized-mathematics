@@ -1,11 +1,12 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.CompositionLaws
 import Trench.IntroductionToRealAnalysis.Chapter05.Squares
+import Trench.IntroductionToRealAnalysis.Chapter05.SmoothPartials
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial Mixed CoordinateSmooth)
+open Partials (axis part HasPartial Mixed CoordinateSmooth)
 variable {n m : ℕ} {g : E m → E n} {f : E n → ℝ} {x : E m}
 
 def bilinear (f : E n → ℝ) (p : E n) (a b : Fin n → ℝ) :=
@@ -37,7 +38,7 @@ def polarTwo (x : E 2) (i j k : Fin 2) :=
 theorem polarEntries (x : E 2) (i k : Fin 2) :
     HasPartial (fun y => polar y k) (polarMap x i k) x i := by
   have d := ray x (axis i)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   fin_cases k
   · convert! (d 0).mul (d 1).cos using 1
     fin_cases i <;> simp [polarMap,angularUnit,radialUnit,axis,EuclideanSpace.single_apply] <;> ring
@@ -56,7 +57,7 @@ theorem example_5_4_5 {f : E 2 → ℝ} (x : E 2)
   have q (z) := (polarEntries z i k).lineDeriv
   simp_rw [q]
   have r := ray x (axis j)
-  unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold HasPartial HasLineDerivAt
   fin_cases i <;> fin_cases k
   · convert! (r 1).cos using 1
     fin_cases j <;> simp [polarTwo,angularUnit,axis,EuclideanSpace.single_apply]
@@ -97,9 +98,9 @@ theorem exercise_5_4_10 {f : E 2 → ℝ} {S : Set (E 2)} {a b : E 2 → ℝ} {x
     filter_upwards [o.mem_nhds hx] with z hz
     rw [differentiableAt_piLp]
     intro i; fin_cases i
-    · exact (((Lebl.BasicAnalysis2.Chapter08.p060_l51 o 2).mp c).differentiableOn
+    · exact (((Partials.smoothIff o 2).mp c).differentiableOn
         (by simp)).differentiableAt (o.mem_nhds hz)
-    · exact (((Lebl.BasicAnalysis2.Chapter08.p060_l51 o 2).mp e).differentiableOn
+    · exact (((Partials.smoothIff o 2).mp e).differentiableOn
         (by simp)).differentiableAt (o.mem_nhds hz)
   have t (i : Fin 2) : Mixed (f ∘ g) i i x =
       bilinear f (g x) ![part a x i,part b x i] ![part a x i,part b x i] +
@@ -130,7 +131,7 @@ theorem exercise_5_4_13 {f : E 3 → ℝ} (x : E 3)
     simp_rw [show ∀ z, part (fun y => globe y k) z 0 = globeRates z (axis 0) k from
       fun z => (globePartial z _ k).lineDeriv]
     have q := ray x (axis j)
-    unfold HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+    unfold HasPartial HasLineDerivAt
     fin_cases k <;> simp [globeRates,axis,EuclideanSpace.single_apply,Matrix.cons_val_two]
     · convert! (q 2).sin.mul (q 1).cos using 1 <;>
       fin_cases j <;> norm_num [axis,EuclideanSpace.single_apply,C,Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def] <;> ring

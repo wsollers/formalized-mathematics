@@ -5,7 +5,7 @@ namespace Trench.IntroductionToRealAnalysis.Chapter06
 open Real Matrix Filter
 open scoped Topology
 open Chapter05 (E ray rowAt)
-open Lebl.BasicAnalysis2.Chapter08 (axis)
+open Chapter05.Partials (axis)
 
 def checked {k n m : ℕ} (F : E n → E m) (G : E k → E n) (x : E k) (A : Mat m k) :=
   D F (G x)*D G x = A ∧ HasFDerivAt (F ∘ G) (act A) x
@@ -128,7 +128,7 @@ theorem exercise_6_2_20_d : checked sumDiff mixed3 !₂[1,1,-2] !![4,-3,1;0,1,1]
   intro i j; have d := ray (!₂[1,1,-2] : E 3) (axis j)
   have u := (((d 0).const_mul 2).sub (d 1)).add (d 2)
   have v := (((d 0).pow 2).sub ((d 1).pow 2)).exp
-  unfold Lebl.BasicAnalysis2.Chapter08.HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold Chapter05.Partials.HasPartial HasLineDerivAt
   fin_cases i
   · convert! u.add v using 1 <;>
       fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def,Pi.pow_def,Pi.add_def,Pi.sub_def,axis,EuclideanSpace.single_apply]
@@ -153,7 +153,7 @@ theorem exercise_6_2_20_f : checked lift3 bend !₂[1,-2] !![5,10;9,18;-4,-8] :=
   · rw [differentiableAt_piLp]; intro i; fin_cases i <;> simp [bend] <;> fun_prop
   intro i j; have d := ray (!₂[1,-2] : E 2) (axis j)
   have u := (d 0).add ((d 1).const_mul 2); have v := ((d 0).const_mul 2).sub ((d 1).pow 2)
-  unfold Lebl.BasicAnalysis2.Chapter08.HasPartial Lebl.BasicAnalysis2.Chapter08.definition_8_3_8 HasLineDerivAt
+  unfold Chapter05.Partials.HasPartial HasLineDerivAt
   fin_cases i
   · convert! u.add (v.const_mul 2) using 1 <;>
       fin_cases j <;> norm_num [Matrix.cons_val_two,Fin.ext_iff,Pi.mul_def,Pi.pow_def,Pi.add_def,Pi.sub_def,axis,EuclideanSpace.single_apply]

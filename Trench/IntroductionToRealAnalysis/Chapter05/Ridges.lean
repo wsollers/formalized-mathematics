@@ -5,7 +5,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial IteratedPartial)
+open Partials (axis part HasPartial IteratedPartial)
 variable {n : ℕ} {U : Set (E n)} {f : E n → ℝ}
 
 theorem ridge {A : E n →L[ℝ] ℝ} {F : ℕ → ℝ → ℝ} (o : IsOpen U)
@@ -154,7 +154,7 @@ theorem exercise_5_4_25 (x : E 2) (k : ℕ) :
   have r (l) : IteratedPartial f l = f := by
     induction l with
     | nil => rfl
-    | cons i l ih => simpa only [IteratedPartial,Lebl.BasicAnalysis2.Chapter08.p060_l27,a] using ih
+    | cons i l ih => simpa only [IteratedPartial,a] using ih
   have b : definition_5_4_7 k f 0 x = (x 0+x 1)^k := by
     induction k with
     | zero => simp [definition_5_4_7,f]

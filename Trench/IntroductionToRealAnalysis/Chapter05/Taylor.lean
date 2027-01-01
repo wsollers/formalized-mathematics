@@ -5,7 +5,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Metric Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial)
+open Partials (axis part HasPartial)
 variable {n k r : ℕ} {f : E n → ℝ} {x y : E n}
 
 def slice (f : E n → ℝ) (i : Fin n) (z : E n) := part f z i

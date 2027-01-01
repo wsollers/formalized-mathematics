@@ -4,7 +4,7 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
 open Set Filter Real
 open scoped Topology
-open Lebl.BasicAnalysis2.Chapter08 (axis part HasPartial Mixed)
+open Partials (axis part HasPartial Mixed)
 variable {m n : ℕ}
 
 def bothWays (f : E n → ℝ) (g : E m → E n) (x : E m) (L : E m → ℝ) :=
