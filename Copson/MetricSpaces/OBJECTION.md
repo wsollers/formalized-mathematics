@@ -15,7 +15,7 @@ marked `closed` have a verdict and need no reply.
   corrected statement and the Lean names.
 
 ## Copson-001: Break in the text between pages 3 and 4
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Uniform limits and integration, Chapter 1, printed pp. 3-4, PDF pp. 7-8
 - Also affects: none
@@ -23,6 +23,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The two pages do not join. Either some lines are missing from our scan or we have misread the order.
 - Please search for: The words that follow the last display on p. 3; the first full sentence on p. 4; where Fourier series are first mentioned; whether your copy has text between these two places.
 - What would change our mind: The missing sentence or sentences. We would then add any mathematical statement in them to our list.
+- Verdict: our misreading. The book has no gap: the lower part of p. 3 is missing from our scan. The Home PC found it in the publisher's excerpt (ISBN 978-0-521-35732-6, p. 3), and we checked the image of that page. It defines convergence in mean of order 2, says that uniform convergence implies it, and gives nt/(1+n²t²) on [0,1] as a sequence that converges in this sense but not uniformly. All of this is now on our list and proved. The rest of the page describes the history of the subject.
 
 ## Copson-002: Both inclusions are the same
 - Status: closed

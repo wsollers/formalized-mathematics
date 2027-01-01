@@ -1,7 +1,5 @@
 {
-  "open": [
-    {"id":"p007_l25","pdf":[7,8],"lines":[25,2],"issue":"The scan stops after the integrated-error display and resumes within a discussion of Fourier series. No intervening proposition or assumptions can be recovered from these pages."}
-  ],
+  "open": [],
   "corrected": [
     {"id":"p010_l08","pdf":[10,10],"lines":[8,8],"errata":"Copson-002","issue":"The two displayed inclusions say the same thing. The converse needs one inclusion in each direction.","counterexample":"p010_l08_counterexample","correction":"p010_l03"},
     {"id":"p010_l33","pdf":[10,10],"lines":[33,33],"errata":"Copson-003","issue":"The scan pairs ordinary inclusion with strict reverse inclusion of the complements. Equal sets disprove this.","counterexample":"p010_l33_counterexample","correction":"p010_l33_corrected"},
@@ -76,7 +74,7 @@
     {"id":"p145_l30","pdf":[145,145],"lines":[30,30],"errata":"Copson-057","issue":"The intermediate modulus estimate can exceed the squared sum of lengths over real scalars. The conclusion survives by p145_l31_real without the modulus step.","counterexample":"p145_l30_counterexample","correction":"p145_l30_corrected"}
   ],
   "exclusions": [
-    {"pdf":[8,8],"lines":[2,14],"reason":"A partial bibliographic transition and discussion of scope. The discontinuity itself is recorded as p007_l25."},
+    {"pdf":[8,8],"lines":[2,14],"reason":"Bibliography and discussion of scope. The lines missing before it are recorded from p007_l26 on."},
     {"pdf":[9,9],"lines":[12,14],"reason":"Letter choices and membership notation only. Empty-set uniqueness is p009_l14."},
     {"pdf":[9,9],"lines":[21,27],"reason":"Conventional carrier names, including coordinate tuples and continuous functions; see REPRESENTATION.md."},
     {"pdf":[10,10],"lines":[13,15],"reason":"Alternative authors' inclusion notation, not another inclusion law."},

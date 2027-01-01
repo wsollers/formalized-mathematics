@@ -12,13 +12,13 @@ repairs, not their aliases or helpers.
 
 | Source items by starting PDF page | Implemented | Referenced | Corrected | Open | Total |
 |---|---:|---:|---:|---:|---:|
-| 5–7 | 29 | 5 | 0 | 1 | 35 |
+| 5–7 | 33 | 5 | 0 | 0 | 38 |
 | 8–14 | 57 | 4 | 4 | 0 | 65 |
 | 15–16 | 18 | 4 | 1 | 0 | 23 |
 | 17–19 | 25 | 1 | 1 | 0 | 27 |
 | 20–21 | 17 | 0 | 1 | 0 | 18 |
 | 22–24 | 16 | 0 | 0 | 0 | 16 |
-| Chapter01, PDF 5–24 (printed 1–20) | 162 | 14 | 7 | 1 | 184 |
+| Chapter01, PDF 5–24 (printed 1–20) | 166 | 14 | 7 | 0 | 187 |
 | 25–27 | 34 | 2 | 3 | 0 | 39 |
 | 28–29 | 27 | 4 | 0 | 0 | 31 |
 | 30–32 | 32 | 1 | 2 | 0 | 35 |
@@ -75,14 +75,17 @@ repairs, not their aliases or helpers.
 | 144–146 (section 84) | 49 | 5 | 4 | 0 | 58 |
 | 147 (section 85) | 10 | 3 | 0 | 0 | 13 |
 | Chapter09, PDF 142–147 (printed 137–142) | 90 | 18 | 5 | 0 | 113 |
-| **Book, Chapters 1–9** | **1528** | **97** | **71** | **1** | **1697** |
+| **Book, Chapters 1–9** | **1532** | **97** | **71** | **0** | **1700** |
 
 Chapter 1, sections 1–12: the scan has no exercises, problems, hints or
 solutions in this unit. The lettered set identities and numbered field
 laws are assertions, not exercise lists.
 
-One record is open: the interrupted transition at PDF 7–8 (Copson-001). No
-missing text was supplied by inference. Seven statements are corrected, in
+No record is open. The end of printed page 3, missing from our scan, was
+read in the publisher's excerpt (Copson-001): convergence in mean of order 2,
+its comparison with uniform convergence and the example that separates them are
+in [MeanConvergence](Chapter01/MeanConvergence.lean). Seven statements are
+corrected, in
 Copson-002 to Copson-008. They concern the repeated inclusion, complement
 reversal, the mixed associative law and the intermediate complemented display
 on PDF 10–14; relations on an empty set; least strict upper bounds; and a
@@ -92,7 +95,6 @@ Chapter 2, sections 13–21: all eight exercises are proved. The twelve records 
 and the three parts of 6. No additional hints or solutions occur in the
 unit. PDF 24 ends Chapter 1; PDF 25 starts section 13. Folios 21–30
 are continuous. Exercise 8 ends on PDF 34 and PDF 35 begins section 22.
-The earlier break on PDF 7–8 is visible in the scan and remains separate.
 
 Five statements are corrected (Copson-009 to Copson-011): the reciprocal rewrite
 at zero, two extrema over empty sets and two equality criteria with a vanishing
@@ -229,15 +231,15 @@ of Exercise 4.10. Thus the 195 exercise-related records comprise 185
 implemented, two referenced and eight corrected: the seven questions
 listed and the hint.
 
-The 1,697 records have unique IDs. Of these, 71 are corrected and 1 is
-open, a source gap. Each corrected entry in `coverage/issues.json` names its
+The 1,700 records have unique IDs. Of these, 71 are corrected and none is
+open. Each corrected entry in `coverage/issues.json` names its
 errata entry, counterexample and proved correction. The
-32 exclusions are not counted as items. The book imports all 109
+32 exclusions are not counted as items. The book imports all 110
 chapter modules directly.
 
 PDF 5–147 has 143 page images and 141 distinct printed folios. PDF
 40–41 repeat printed 34–35 and were counted only at PDF 38–39. With
 the separate printed page 63, coverage spans 142 distinct folios.
-The break between PDF 7 and 8 (`p007_l25`) remains unresolved. No
-missing claims were inferred. PDF 1–4 and 148–149 are navigation,
+The lines missing from the scan after PDF 7 come from the publisher's
+excerpt. PDF 1–4 and 148–149 are navigation,
 not additional units. There is no next chapter in this source.

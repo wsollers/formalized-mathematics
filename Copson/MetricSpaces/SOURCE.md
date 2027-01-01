@@ -19,8 +19,10 @@ No source files, extracts or scans are distributed here.
 
 Use one-based PDF positions, not a global offset. PDF 40–41 repeat the
 folios 34–35 at PDF 38–39; compare both copies in Chapter 03 and inventory
-each mathematical item only once. PDF 7 breaks off after a display:
-PDF 8 starts mid-discussion. Front matter (1–4) and index (148–149) serve
+each mathematical item only once. The scan of PDF 7 loses
+the end of printed page 3, after the display. Records `p007_l26` to `p007_l30`
+follow that page in the publisher's
+[excerpt](https://assets.cambridge.org/97805213/57326/excerpt/9780521357326_excerpt.pdf). Front matter (1–4) and index (148–149) serve
 as navigation.
 
 Printed page 63 is a private supplement between PDF 68 (printed 62) and

@@ -1,4 +1,5 @@
 import Copson.MetricSpaces.Chapter01.Limits
+import Copson.MetricSpaces.Chapter01.MeanConvergence
 import Copson.MetricSpaces.Chapter01.Chords
 import Copson.MetricSpaces.Chapter01.Sets
 import Copson.MetricSpaces.Chapter01.Enumeration
