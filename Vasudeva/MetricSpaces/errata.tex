@@ -16,8 +16,9 @@
 \maketitle
 
 \noindent
-These entries are in page order. Missing numbers are still being researched in
-\texttt{OBJECTION.md}, where the numbers were assigned. The entries cover the 2006 Springer edition (number line ending in 0); later printings were
+These entries are in page order. The numbers were assigned in
+\texttt{OBJECTION.md}, in order of discovery. The entries
+cover the 2006 Springer edition (number line ending in 0); later printings were
 not checked. Pages are printed pages, with the PDF page in parentheses. Lean
 files are relative to \texttt{Vasudeva/MetricSpaces}. ``Proved'' means that the
 corrected statement has a complete Lean proof. Where only a step in a proof is
@@ -112,6 +113,23 @@ $\eta<x_n$.
 (\texttt{Chapter00/Completeness.lean}).
 \field{Status:} Proved.
 
+\erratum{Vasudeva-009}{Example 1.2.2(x), p.~33 (PDF 40); Example 2.1.18(vi), p.~70
+(PDF 77); Example 3.6.13(ii), p.~130 (PDF 137)}
+\field{Printed:} $\int_a^b|f-g|$ is a metric on the continuous functions on
+$[a,b]$; every point of an interval is a limit point of it; a sequence of
+functions does not converge uniformly in any interval of $\mathbf R$.
+\field{Problem:} All three fail for the one-point interval $[a,a]$. The book
+counts a one-point set as a closed interval with identical endpoints (p.~75,
+PDF 82).
+\field{Fix:} Assume that the interval has more than one point.
+\field{Affects:} These three statements.
+\field{Lean:} \lean{p040_l11_counterexample}, \lean{example_1_2_2_x}
+(\texttt{Chapter01/Area.lean}); \lean{example_2_1_18_vi_counterexample},
+\lean{example_2_1_18_vi_corrected} (\texttt{Chapter02/Derived.lean});
+\lean{p137_l14_counterexample}, \lean{example_3_6_13_ii}
+(\texttt{Chapter03/FunctionSeries.lean}).
+\field{Status:} Proved.
+
 \erratum{Vasudeva-010}{Proof of Proposition 1.2.3, p.~35 (PDF 42)}
 \field{Printed:} $t/(1+t)$ is rewritten as $1/(1+1/t)$ with $t$ a distance or a
 sum of distances.
@@ -121,6 +139,18 @@ increasing.
 \field{Affects:} The proof only. The proposition is correct.
 \field{Lean:} \lean{p042_l47_counterexample}, \lean{p042_l47_corrected}
 (\texttt{Chapter01/Estimates.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-011}{Remark after Examples 1.3.5, p.~44 (PDF 51)}
+\field{Printed:} Pointwise convergence on $[a,b]$ cannot be described by any
+metric on a nontrivial class of functions.
+\field{Problem:} On the constant functions, $|f(a)-g(a)|$ describes it. On the
+affine functions, $|f(a)-g(a)|+|f(b)-g(b)|$ does.
+\field{Fix:} No metric describes it on the class of all continuous functions on
+$[a,b]$, where $a<b$.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p051_l01_counterexample} (\texttt{Chapter01/Sequences.lean});
+\lean{p051_l01_corrected} (\texttt{Chapter01/PointwiseMetric.lean}).
 \field{Status:} Proved.
 
 \erratum{Vasudeva-012}{Exercise 1.6.2, hint, p.~58 (PDF 65)}
@@ -563,6 +593,18 @@ strict.
 \field{Affects:} The proof only. The proposition is correct.
 \field{Lean:} \lean{p217_l24_counterexample}, \lean{p217_l24_corrected}
 (\texttt{Chapter06/Cylinders.lean}).
+\field{Status:} Proved.
+
+\erratum{Vasudeva-051}{Exercise 6.5.6, remark, p.~216 (PDF 223)}
+\field{Printed:} A product of connected spaces $(X_i,d_i)$, $i=1,2,\dots$, is
+connected under $d(x,y)=\sum_{n=1}^\infty2^{-n}d_n(x_n,y_n)$.
+\field{Problem:} The sum can diverge, for example when every factor is
+$\mathbf R$.
+\field{Fix:} Assume $d_n(X_n)\le1$ for each $n$, as Section 6.3 does where it
+defines this distance.
+\field{Affects:} This remark only.
+\field{Lean:} \lean{p223_l29_counterexample}, \lean{p223_l29_corrected}
+(\texttt{Chapter06/FactorExercises.lean}).
 \field{Status:} Proved.
 
 \end{document}

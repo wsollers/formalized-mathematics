@@ -153,6 +153,7 @@ theorem example_2_1_18_vi_counterexample : derivedSet (Icc (0 : ℝ) 0) = ∅ :=
   exact Set.Infinite.of_accPt (mem_derivedSet.mp limit) (by simp)
 abbrev DegenerateIntervalException := example_2_1_18_vi_counterexample
 
+-- `distinct` added because of Errata Vasudeva-009.
 theorem example_2_1_18_vi_corrected {I : Set ℝ} (interval : I.OrdConnected)
     (distinct : I.Nontrivial) : derivedSet I = closure I := by
   rw [closure_eq_self_union_derivedSet]

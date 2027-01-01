@@ -32,6 +32,7 @@ def extension (order : a ≤ b) (f : C(Icc a b, E)) (t : ℝ) := f (projIcc a b 
 def areaDistance (order : a ≤ b) (f g : C(Icc a b, E)) :=
   area a b (extension order f) (extension order g)
 
+-- `a < b` added because of Errata Vasudeva-009.
 theorem example_1_2_2_x (E : Type*) [NormedAddCommGroup E] (order : a < b) :
     definition_1_2_1 (areaDistance (E := E) order.le) := by
   have regular (f : C(Icc a b, E)) : Continuous (extension order.le f) :=

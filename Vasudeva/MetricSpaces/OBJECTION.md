@@ -100,7 +100,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: error. Replace x_n<x by x_n <= x. The argument continues, because eta<x_n. Scope: The proof only. The theorem is correct.
 
 ## Vasudeva-009: Are one-point intervals allowed?
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Example 1.2.2(x), printed p. 33, PDF p. 40
 - Also affects: Example 2.1.18(vi), printed p. 70, PDF p. 77; Example 3.6.13(ii), printed p. 130, PDF p. 137
@@ -108,6 +108,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: All three fail for a one-point interval [a,a]. Theorem 4.1.4 (p. 158, PDF 165) says the connected subsets of R are exactly the intervals, and p. 157 (PDF 164) says one-point sets are connected, so that theorem counts a one-point set as an interval.
 - Please search for: Any definition of "interval"; "a < b" next to [a,b]; "degenerate", "non-degenerate" or "nondegenerate" interval; "of positive length"; whether Chapter 1 or Section 2.1 fixes a convention.
 - What would change our mind: A statement that intervals have more than one point, at least for Chapters 1 to 3.
+- Verdict: edge case. Section 2.1 (p. 75, PDF 82) says that a one-point set is "a closed interval with identical endpoints", so the three statements do cover [a,a] and fail there. Assume a < b. Scope: These three statements. Checked on our scan after the reply of round 1.
 
 ## Vasudeva-010: Division by a zero distance
 - Status: closed
@@ -121,7 +122,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: edge case. Treat zero distance separately, or use that t/(1+t) is increasing. Scope: The proof only. The proposition is correct.
 
 ## Vasudeva-011: Pointwise convergence and metrics
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Remark after Examples 1.3.5, printed p. 44, PDF p. 51
 - Also affects: none
@@ -129,6 +130,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: "Nontrivial" is not defined. On the constant functions, which form an infinite class, pointwise convergence is described by |f(a) - g(a)|. The claim is true for all continuous functions on [a,b] when a < b.
 - Please search for: What Dugundji, *Topology*, p. 273 states and for which class of functions; any other use of "nontrivial class"; whether the book later names the class it means (for example C[a,b]).
 - What would change our mind: A precise class of functions for which the claim is made.
+- Verdict: error. The claim is too broad: it fails for the constant functions, and also for the affine functions, where |f(a) - g(a)| + |f(b) - g(b)| describes pointwise convergence. The book does not name a class; the text around it is about C[a,b]. State the claim for all continuous functions on [a,b] with a < b. Dugundji p. 273 was not checked. Scope: This remark only.
 
 ## Vasudeva-012: Counterexample needs two coordinates
 - Status: closed
@@ -560,7 +562,7 @@ marked `closed` have a verdict and need no reply.
 - Verdict: error. Replace the second < by <= . The combined inequality is still strict. Scope: The proof only. The proposition is correct.
 
 ## Vasudeva-051: Connected infinite products without a bound on the metrics
-- Status: waiting
+- Status: closed
 - Round: 1
 - Where: Exercise 6.5.6, remark, printed p. 216, PDF p. 223
 - Also affects: none
@@ -568,3 +570,4 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: The sum can diverge, for example when every factor is R. Section 6.3 (p. 208, PDF 215) assumes that each d_n(X_n) <= 1, but the exercise does not repeat this.
 - Please search for: Whether the bound in Section 6.3 is stated as a standing assumption for the rest of Chapter 6; whether the other exercises on infinite products in Section 6.5 rely on it without saying so; any remark that a metric may be replaced by a bounded one here.
 - What would change our mind: Wording that carries the bound into the exercises. We would then treat the remark as correct.
+- Verdict: unstated assumption. The distance is the one defined by (6.1) in Section 6.3 (p. 208, PDF 215), which assumes d_n(X_n) <= 1, and the exercises follow that section. The remark introduces its own spaces and does not repeat the bound, so a reader who takes it as written gets a divergent sum for R x R x .... Add the bound. The reply of round 1 left this open; nothing in the book contradicts the reading. Scope: This remark only.

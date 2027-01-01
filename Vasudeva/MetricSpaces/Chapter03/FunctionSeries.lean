@@ -141,6 +141,7 @@ theorem p137_l14_counterexample (r : ℕ → ℝ) (x : ℝ) :
 abbrev SingletonForestUniform := p137_l14_counterexample
 
 -- 137:14-25 Every nonempty open interval has moving peaks of a fixed positive height.
+-- `a < b` added because of Errata Vasudeva-009.
 theorem example_3_6_13_ii {r : ℕ → ℝ} (dense : DenseRange r) {a b : ℝ} (order : a < b) :
     ¬TendstoUniformlyOn (forest r) (fun _ => 0) atTop (Ioo a b) := by
   intro uniform

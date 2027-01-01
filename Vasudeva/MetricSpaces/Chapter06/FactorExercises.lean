@@ -99,6 +99,7 @@ theorem p223_l29_counterexample :
   exact one_ne_zero (tendsto_nhds_unique tendsto_const_nhds summable.tendsto_atTop_zero)
 abbrev ConnectedFactorsWithDivergentDistances := p223_l29_counterexample
 
+-- `bounded` added because of Errata Vasudeva-051.
 theorem p223_l29_corrected {Z : ℕ → Type*} [∀ i, MetricSpace (Z i)] [∀ i, ConnectedSpace (Z i)]
     (bounded : UnitDiameters Z) :
     letI := productMetric bounded

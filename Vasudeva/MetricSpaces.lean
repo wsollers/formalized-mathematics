@@ -14,6 +14,7 @@ import Vasudeva.MetricSpaces.Chapter01.Inequalities
 import Vasudeva.MetricSpaces.Chapter01.Metrics
 import Vasudeva.MetricSpaces.Chapter01.Transformations
 import Vasudeva.MetricSpaces.Chapter01.Sequences
+import Vasudeva.MetricSpaces.Chapter01.PointwiseMetric
 import Vasudeva.MetricSpaces.Chapter01.Weighted
 import Vasudeva.MetricSpaces.Chapter01.Cauchy
 import Vasudeva.MetricSpaces.Chapter01.Sphere
