@@ -5,11 +5,11 @@ import Bruckner.ElementaryRealAnalysis.Chapter08.Volterra
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
+open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
 open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
-open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
 open Bruckner.ElementaryRealAnalysis.Chapter06
 open scoped Classical
 theorem transferRI (h : RiemannIntegrable f a b) (k : EqOn g f (Icc a b)) :

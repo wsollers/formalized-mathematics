@@ -81,7 +81,11 @@ theorem exercise_7_2_6 (h : HasRiemannIntegral f a b x) :
 abbrev TaggedCriterion := @exercise_7_2_6
 
 theorem exercise_7_2_7 (hab : a < b) (h : MonotoneOn f (Icc a b)) :
-    RiemannIntegrable f a b := corollary_8_20 hab (Or.inl h)
+    RiemannIntegrable f a b := by
+  refine corollary_8_19 hab ⟨max |f a| |f b|, fun x hx => abs_le_max_abs_abs ?_ ?_⟩
+    h.countable_not_continuousWithinAt
+  · exact h (left_mem_Icc.mpr hab.le) hx hx.1
+  · exact h hx (right_mem_Icc.mpr hab.le) hx.2
 abbrev IncreasingIntegrable := @exercise_7_2_7
 
 end Abbott.UnderstandingAnalysis.Chapter07

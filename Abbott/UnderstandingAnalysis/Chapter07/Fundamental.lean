@@ -1,7 +1,7 @@
 import Abbott.UnderstandingAnalysis.Chapter07.Darboux
-import Bruckner.ElementaryRealAnalysis.Chapter08.FTCExercisesExceptional
 import Bruckner.ElementaryRealAnalysis.Chapter08.FTCExercises
 import Abbott.UnderstandingAnalysis.Chapter06.Logarithm
+import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
@@ -30,7 +30,12 @@ abbrev ContinuousPrimitive := @exercise_7_5_2_b
 theorem exercise_7_5_3 (h : RiemannIntegrable f a b) (k : ContinuousOn F (Icc a b))
     {S : Set ℝ} (s : S.Countable)
     (d : ∀ z ∈ Icc a b, z ∉ S → HasDerivWithinAt F (f z) (Icc a b) z) :
-    (∫ z in a..b, f z) = F b-F a := (theorem_8_17_value (exercise_8_7_6 h k s d)).2.symm
+    (∫ z in a..b, f z) = F b-F a := by
+  obtain ⟨r,_,i⟩ := riemannFacts h
+  refine MeasureTheory.integral_eq_of_hasDerivAt_off_countable F f s
+    (by rwa [uIcc_of_le r.le]) (fun z hz => ?_) i
+  rw [min_eq_left r.le,max_eq_right r.le] at hz
+  exact (d z (Ioo_subset_Icc_self hz.1) hz.2).hasDerivAt (Icc_mem_nhds hz.1.1 hz.1.2)
 abbrev ExceptionalPrimitive := @exercise_7_5_3
 
 theorem exercise_7_5_4_a (r : a < b) (h : ContinuousOn f (Icc a b))
