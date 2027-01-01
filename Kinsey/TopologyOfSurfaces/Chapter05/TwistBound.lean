@@ -16,6 +16,11 @@ def Twisted (L : I → Finset V) :=
     (∀ i j, ∃ d, ∀ v ∈ L i, v ∈ L j → s i v = s j v + d) ∧
     ¬ ∃ x : V → Bit, ∀ i, ∃ d, ∀ v ∈ L i, s i v = x v + d
 
+-- Several twists, no nontrivial combination of which can be made global.
+def TwistedBy {K : Type*} [Fintype K] (L : I → Finset V) (s : K → I → V → Bit) :=
+  (∀ k i j, ∃ d, ∀ v ∈ L i, v ∈ L j → s k i v = s k j v + d) ∧
+  ∀ c : K → Bit, (∃ x : V → Bit, ∀ i, ∃ d, ∀ v ∈ L i, ∑ k, c k * s k i v = x v + d) → c = 0
+
 lemma twice : ∀ a : Bit, a + a = 0 := by decide
 
 private def edges (x : V → Bit) (e : Finset V) := ∑ v ∈ e, x v
@@ -71,12 +76,11 @@ private lemma local_constant {i : I} {x y : V → Bit}
   rw [edge_pair x ne,edge_pair y ne] at eq
   exact (by decide : ∀ p q r s : Bit, p+q = r+s → p+r = q+s) _ _ _ _ eq
 
-private lemma edgeTwist (three : ∀ i, (L i).card = 3)
-    (ht : Twisted L) :
-    ∃ r : Finset V → Bit, (∀ i, defect L r i = 0) ∧
-      ¬ ∃ x : V → Bit, ∀ e ∈ sides L, r e = edges x e := by
+-- Adjacent triangles give a common side the same sign.
+private lemma edgeSign {s : I → V → Bit}
+    (compat : ∀ i j, ∃ d, ∀ v ∈ L i, v ∈ L j → s i v = s j v + d) :
+    ∃ r : Finset V → Bit, ∀ i, ∀ e ∈ (L i).powersetCard 2, r e = edges (s i) e := by
   classical
-  obtain ⟨s,compat,obstruction⟩ := ht
   have pick (e : Finset V) : ∃ b : Bit, ∀ i, e ∈ (L i).powersetCard 2 → b = edges (s i) e := by
     by_cases h : ∃ j, e ∈ (L j).powersetCard 2
     · obtain ⟨j,hj⟩ := h
@@ -89,18 +93,16 @@ private lemma edgeTwist (three : ∀ i, (L i).card = 3)
       exact (by decide : ∀ u v t : Bit, u+t+(v+t) = u+v) _ _ _
     · exact ⟨0,fun i hi => (h ⟨i,hi⟩).elim⟩
   choose r hr using pick
-  refine ⟨r,fun i => ?_,?_⟩
-  · refine Eq.trans ?_ (defect_edges three (s i) i)
-    exact sum_congr rfl (fun e he => hr e i he)
-  · rintro ⟨x,hx⟩
-    apply obstruction
-    refine ⟨x,fun i => ?_⟩
-    obtain ⟨a,ha⟩ := card_pos.mp (show 0 < (L i).card by rw [three]; decide)
-    have agree (e) (he : e ∈ (L i).powersetCard 2) : edges (s i) e = edges x e :=
-      (hr e i he).symm.trans (hx e (mem_biUnion.mpr ⟨i,mem_univ _,he⟩))
-    refine ⟨s i a + x a,fun v hv => ?_⟩
-    rw [← local_constant (L := L) (i := i) agree ha v hv]
-    exact (by decide : ∀ p q : Bit, p = q+(p+q)) _ _
+  exact ⟨r,fun i e he => hr e i he⟩
+
+-- Signs with the same side sums as a global choice are global themselves.
+private lemma flatten (three : ∀ i, (L i).card = 3) {s : I → V → Bit} {x : V → Bit}
+    (agree : ∀ i, ∀ e ∈ (L i).powersetCard 2, edges (s i) e = edges x e) (i : I) :
+    ∃ d, ∀ v ∈ L i, s i v = x v + d := by
+  obtain ⟨a,ha⟩ := card_pos.mp (show 0 < (L i).card by rw [three]; decide)
+  refine ⟨s i a + x a,fun v hv => ?_⟩
+  rw [← local_constant (L := L) (i := i) (agree i) ha v hv]
+  exact (by decide : ∀ p q : Bit, p = q+(p+q)) _ _
 
 variable (T : Triangulation I V X) [T2Space X]
 
@@ -177,26 +179,35 @@ private lemma determine (hc : PreconnectedSpace X) (hs : TriangulatedSurface T)
   obtain ⟨i,_,hi⟩ := mem_biUnion.mp hv
   exact all i v hi
 
--- Vertex signs (up to one constant), one independent twist, and all
+-- Vertex signs (up to one constant), the independent twists, and all
 -- but one triangle defect can be recovered from the edge signs.
-theorem count (hc : PreconnectedSpace X) (hs : TriangulatedSurface T)
-    (ht : Twisted T.labels) (root : I) :
-    (used T.labels).card + Fintype.card I ≤ (sides T.labels).card + 1 := by
+theorem count_many {K : Type*} [Fintype K] (hc : PreconnectedSpace X) (hs : TriangulatedSurface T)
+    {s : K → I → V → Bit} (ht : TwistedBy T.labels s) (root : I) :
+    (used T.labels).card + Fintype.card I + Fintype.card K ≤ (sides T.labels).card + 2 := by
   classical
   obtain ⟨a,ha⟩ := card_pos.mp (show 0 < (T.labels root).card by rw [T.three]; decide)
-  obtain ⟨r,hr,nonzero⟩ := edgeTwist T.three ht
+  choose q hq using fun k => edgeSign (ht.1 k)
   choose g hg using prescribe T hc hs root
   let extend (x : ↥(used T.labels) → Bit) (v : V) :=
     if h : v ∈ used T.labels then x ⟨v,h⟩ else 0
-  let code (x : ↥(used T.labels) → Bit) (b : Bool) (y : I → Bit) :=
-    edges (extend x) + (if b then r else 0) + g y
-  have read (x b y i) (hi : i ≠ root) : defect T.labels (code x b y) i = y i := by
+  let r (c : K → Bit) (e : Finset V) := ∑ k, c k * q k e
+  have rule (c i e) (he : e ∈ (T.labels i).powersetCard 2) :
+      r c e = edges (fun v => ∑ k, c k * s k i v) e := by
+    unfold r edges
+    rw [sum_comm]
+    exact sum_congr rfl fun k _ => by rw [hq k i e he,← mul_sum,edges]
+  have hr (c i) : defect T.labels (r c) i = 0 :=
+    (sum_congr rfl fun e he => rule c i e he).trans (defect_edges T.three _ i)
+  have radd (c d e) : r (c+d) e = r c e + r d e := by
+    simp [r,add_mul,sum_add_distrib]
+  let code (x : ↥(used T.labels) → Bit) (c : K → Bit) (y : I → Bit) :=
+    edges (extend x) + r c + g y
+  have read (x c y i) (hi : i ≠ root) : defect T.labels (code x c y) i = y i := by
     unfold code
-    rw [defect_add,defect_add,defect_edges T.three,hg y i hi]
-    cases b <;> simp [hr,show defect T.labels 0 i = 0 by simp [defect]]
-  let f : ((↥(used T.labels) → Bit) × Bool × (I → Bit)) →
+    rw [defect_add,defect_add,defect_edges T.three,hg y i hi,hr,zero_add,zero_add]
+  let f : ((↥(used T.labels) → Bit) × (K → Bit) × (I → Bit)) →
       ((↥(sides T.labels) → Bit) × Bit × Bit) :=
-    fun (x,b,y) => (fun e => code x b y e.val,extend x a,y root)
+    fun (x,c,y) => (fun e => code x c y e.val,extend x a,y root)
   have inj : Injective f := by
     rintro ⟨x,b,y⟩ ⟨z,c,w⟩ eq
     simp only [f,Prod.mk.injEq] at eq
@@ -211,19 +222,18 @@ theorem count (hc : PreconnectedSpace X) (hs : TriangulatedSurface T)
       exact sum_congr rfl (fun e h => same e (mem_biUnion.mpr ⟨i,mem_univ _,h⟩))
     subst w
     have equal (e) (h : e ∈ sides T.labels) :
-        edges (extend x) e + (if b then r e else 0) =
-          edges (extend z) e + (if c then r e else 0) := by
-      have u := same e h
-      cases b <;> cases c <;> simpa [code] using u
-    have bc : b = c := by
-      by_contra ne
-      apply nonzero
-      refine ⟨extend x + extend z,fun e h => ?_⟩
+        edges (extend x) e + r b e = edges (extend z) e + r c e := by
+      simpa [code] using same e h
+    have zero : b + c = 0 := by
+      apply ht.2
+      refine ⟨extend x + extend z,flatten T.three fun i e he => ?_⟩
       have add : edges (extend x + extend z) e = edges (extend x) e + edges (extend z) e := by
         simp [edges,sum_add_distrib]
-      rw [add]
-      exact (by decide : ∀ (b c : Bool) (u v t : Bit), b ≠ c →
-        u + (if b then t else 0) = v + (if c then t else 0) → t = u + v) b c _ _ _ ne (equal e h)
+      rw [← rule _ i e he,add,radd]
+      exact (by decide : ∀ p q u v : Bit, u + p = v + q → p + q = u + v) _ _ _ _
+        (equal e (mem_biUnion.mpr ⟨i,mem_univ _,he⟩))
+    have bc : b = c := funext fun k =>
+      (by decide : ∀ p q : Bit, p+q = 0 → p = q) _ _ (congrFun zero k)
     subst c
     have xz : x = z := by
       funext v
@@ -232,10 +242,24 @@ theorem count (hc : PreconnectedSpace X) (hs : TriangulatedSurface T)
       simpa [extend,v.property] using h
     rw [xz]
   have h := Fintype.card_le_of_injective f inj
-  have powers : 2 ^ ((used T.labels).card + 1 + Fintype.card I) ≤
+  have powers : 2 ^ ((used T.labels).card + Fintype.card K + Fintype.card I) ≤
       2 ^ ((sides T.labels).card + 1 + 1) := by
     simpa [Fintype.card_fun,Bit,ZMod.card,pow_add,mul_assoc] using h
   have := (Nat.pow_le_pow_iff_right (by decide : 1 < 2)).mp powers
+  omega
+
+theorem count (hc : PreconnectedSpace X) (hs : TriangulatedSurface T)
+    (ht : Twisted T.labels) (root : I) :
+    (used T.labels).card + Fintype.card I ≤ (sides T.labels).card + 1 := by
+  obtain ⟨s,compat,free⟩ := ht
+  have many : TwistedBy T.labels (fun _ : Fin 1 => s) := by
+    refine ⟨fun _ => compat,fun c hc => funext fun k => ?_⟩
+    rw [Subsingleton.elim k 0]
+    rcases (by decide : ∀ b : Bit, b = 0 ∨ b = 1) (c 0) with h|h
+    · exact h
+    · exact (free (by simpa [h] using hc)).elim
+  have := count_many T hc hs many root
+  simp only [Fintype.card_fin] at this
   omega
 
 end

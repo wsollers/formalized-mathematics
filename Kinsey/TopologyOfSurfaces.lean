@@ -118,6 +118,10 @@ import Kinsey.TopologyOfSurfaces.Chapter05.Heawood
 import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveCountries
 import Kinsey.TopologyOfSurfaces.Chapter05.TwistBound
 import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveMinimum
+import Kinsey.TopologyOfSurfaces.Chapter05.TorusMeshes
+import Kinsey.TopologyOfSurfaces.Chapter05.TorusMinimum
+import Kinsey.TopologyOfSurfaces.Chapter05.KleinCountries
+import Kinsey.TopologyOfSurfaces.Chapter05.Reclassified
 import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveShell
 import Kinsey.TopologyOfSurfaces.Chapter05.Seven
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
@@ -132,6 +136,7 @@ import Kinsey.TopologyOfSurfaces.Chapter06.Balls
 import Kinsey.TopologyOfSurfaces.Chapter06.Torsion
 import Kinsey.TopologyOfSurfaces.Chapter06.Examples
 import Kinsey.TopologyOfSurfaces.Chapter06.Orientation
+import Kinsey.TopologyOfSurfaces.Chapter06.Reclassified
 import Kinsey.TopologyOfSurfaces.Chapter06.Unions
 import Kinsey.TopologyOfSurfaces.Chapter06.ShellTrees
 import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceComparison

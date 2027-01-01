@@ -333,6 +333,21 @@ of intermediate facts and imported Mathlib files are not separate book items.
   of the first, so an edge through that vertex forces a third triangle.
   Double counting forces an even face count. The radial tetrahedron
   realizes equality without assuming invariance of the Euler number.
+* For the torus parts of Exercise 5.15 a twist is measured by square
+  roots. Each circle coordinate, as a function to ℂ without zeros, has a
+  square root on every triangle but none on the whole torus, and neither
+  has their product. Comparing the roots at the corners gives two
+  independent bits on the edges, hence $v+f+2\le e+2$, that is
+  $v+f\le e$. This is the same count as for the projective plane below.
+* Exercise 5.10 asks to classify again with the results of 5.4. Each
+  record states the counts of the realized presentation, excludes every
+  other closed `Normal` form with these values, and repeats the named
+  space from Exercise 4.16 or 4.17. It does not use the unproved general
+  Theorem 5.14. Corner classes are counted by `Vertices`.
+* Exercise 5.18 uses the dual of the eight-vertex triangulation. A country
+  is the set where one barycentric weight is strictly largest. Two
+  countries are joined in `contacts` exactly when an arc lies in both
+  closures, so the colors are forced by borders and not by corners alone.
 * For the projective parts of Exercise 5.15 the supplied proof uses
   the later antipodal cover rather than assuming Euler invariance. Lift
   each triangle and compare its corners with fixed lifts of the vertices.
@@ -417,6 +432,11 @@ of intermediate facts and imported Mathlib files are not separate book items.
   Both copies meet every neighborhood there away from the joint. Removing
   the joint separates them, whereas a punctured plane is path connected.
   The common chain calculation remains `p146_l16`.
+* In Exercise 6.16 the invariants are the Euler number and the second
+  Betti number. For a triangle list the top boundary is `faceBoundary`;
+  for a polygon with one face it is `polygonBoundary`, the vector of
+  signed side counts. The closed `Normal` forms with these two values are
+  then unique, and the space itself is named by Chapter 4.
 
 ## Chapter 7
 
