@@ -1,0 +1,597 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[T1]{fontenc}
+
+\newcommand{\lean}[1]{\texttt{\detokenize{#1}}}
+% \erratum{ID}{location}
+\newcommand{\erratum}[2]{\subsection*{#1\quad\normalfont #2}}
+\newcommand{\field}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title{Errata for G.~Laures and M.~Szymik, \emph{A Basic Course in Topology}}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent
+These entries are in page order. Missing numbers are misreadings of our own; see
+\texttt{OBJECTION.md}, where the numbers were assigned. They cover the 2025
+English edition (Springer, Compact Textbooks in Mathematics); other editions and
+later printings were not checked. Pages are printed pages, with the PDF page in
+parentheses. The PDF page is 5 to 11 more than the printed page. Lean files are
+relative to \texttt{Laures/ABasicCourseInTopology}. ``Proved'' means that the
+corrected statement has a complete Lean proof. Where only a step in a proof is
+wrong, the named Lean result is the corrected step or a proof that avoids it.
+
+The book requires connected spaces to be non-empty (Definition 3.1.1) and uses
+the word compactum for a compact Hausdorff space.
+
+\erratum{Laures-001}{Exercise 4, p.~5 (PDF 16)}
+\field{Printed:} The French railway metric induces the discrete metric on the
+unit circle $S^1$.
+\field{Problem:} Two distinct points of the circle are at distance $2$: either
+they are opposite, or the distance is $|x|+|y|=2$. In the discrete metric of
+Example 1.1.2 it would be $1$.
+\field{Fix:} Say that the metric induces the discrete topology, or that it is
+twice the discrete metric.
+\field{Affects:} This sentence of the exercise only.
+\field{Lean:} \lean{exercise_1_1_4_circle_counterexample},
+\lean{exercise_1_1_4_circle_corrected} (\texttt{Chapter01/Railway.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-002}{Exercise 12, pp.~9--10 (PDF 20--21)}
+\field{Printed:} In a linearly ordered set, the unions of the intervals
+$a<x<b$, together with the sets $k<x$ and $x<g$ for a smallest element $k$ and
+a largest element $g$, form a topology.
+\field{Problem:} In a set with one element $k=g$, all these sets are empty. The
+whole space is then not a union of them.
+\field{Fix:} Use all sets $a<x$ and $x<b$ as a subbasis.
+\field{Affects:} The definition in this exercise. It only goes wrong for a set
+with one element.
+\field{Lean:} \lean{exercise_1_2_12_counterexample},
+\lean{exercise_1_2_12_corrected} (\texttt{Chapter01/OpenSets.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-003}{Theorem 3.1.2, p.~41 (PDF 50); Example 3.1.3, p.~42 (PDF
+51); Corollary 3.1.6, p.~43 (PDF 52); Exercise 52, p.~46 (PDF 55); Exercise 53,
+p.~46 (PDF 55); Theorem 6.2.2, p.~105 (PDF 113)}
+\field{Printed:} Connectedness is characterised by maps or subsets, every
+interval is connected, unions of connected subspaces that meet pairwise are
+connected, and every path-connected space is connected.
+\field{Problem:} Definition 3.1.1 (p.~41) requires a connected space to be
+non-empty. The empty set satisfies the other conditions, and it is an interval
+as defined in Example 3.1.3.
+\field{Fix:} Assume that the space, the interval or the family is not empty.
+\field{Affects:} These six statements, for the empty set only.
+\field{Lean:} \lean{theorem_3_1_2_counterexample},
+\lean{theorem_3_1_2_corrected}, \lean{example_3_1_3_counterexample},
+\lean{example_3_1_3_corrected}, \lean{corollary_3_1_6_counterexample},
+\lean{corollary_3_1_6_corrected} (\texttt{Chapter03/Connectivity.lean});
+\lean{exercise_3_1_52_counterexample}, \lean{exercise_3_1_52_corrected}
+(\texttt{Chapter03/ConnectivityExercises.lean});
+\lean{exercise_3_1_53_counterexample}, \lean{exercise_3_1_53_corrected}
+(\texttt{Chapter03/Graph.lean}); \lean{theorem_6_2_2_counterexample},
+\lean{theorem_6_2_2_corrected} (\texttt{Chapter06/Components.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-004}{Text after Definition 3.2.3, p.~48 (PDF 57); The same
+paragraph, finitely many sets, p.~48 (PDF 57)}
+\field{Printed:} For a real function $g$ on $X=U\cup V$, the formula
+$g=fg+(1-f)g$ decomposes $g$ into continuous functions. The same works for
+finitely many open sets.
+\field{Problem:} If $g$ is not continuous, the two parts cannot both be
+continuous. For finitely many sets the functions needed exist if the space is
+normal, but not in every space.
+\field{Fix:} Assume that $g$ is continuous, and for finitely many sets that $X$
+is normal.
+\field{Affects:} These two remarks only.
+\field{Lean:} \lean{p057_l12_counterexample}
+(\texttt{Chapter03/Complements.lean}); \lean{p057_l12_corrected},
+\lean{p057_l17_counterexample}, \lean{p057_l17_corrected}
+(\texttt{Chapter03/Urysohn.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-005}{Example 3.2.4, p.~48 (PDF 57)}
+\field{Printed:} For any two disjoint closed subsets $A$ and $B$ of a metric
+space, $f=d_A/(d_A+d_B)$ is a Urysohn function.
+\field{Problem:} If $A$ or $B$ is empty, the infimum that defines its distance
+function is taken over the empty set.
+\field{Fix:} Assume that $A$ and $B$ are not empty. Otherwise use a constant
+function.
+\field{Affects:} The formula only. The Urysohn function exists in every case.
+\field{Lean:} \lean{example_3_2_4_ratio_counterexample},
+\lean{example_3_2_4_ratio_corrected} (\texttt{Chapter03/Urysohn.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-006}{Supplement on Regularity, completely regular spaces,
+pp.~52--53 (PDF 61--62); The same paragraph, subspaces of a cube, p.~53 (PDF
+62)}
+\field{Printed:} In a completely regular space, for every point $x$ and every
+closed subset $A$ there is a continuous $f$ with $f(x)=0$ that is constant $1$
+on $A$.
+\field{Problem:} This is impossible if $x$ is in $A$. Read literally, no
+non-empty space would qualify.
+\field{Fix:} Require that $x$ is not in $A$.
+\field{Affects:} The definition, and the two statements that use it: that such
+spaces need not be normal, and that they are the subspaces of cubes.
+\field{Lean:} \lean{p062_l04_nonnormal_counterexample},
+\lean{p062_l04_cube_counterexample}, \lean{p062_l04_cube_corrected}
+(\texttt{Chapter03/Regularity.lean}); \lean{p062_l04_nonnormal_corrected}
+(\texttt{Chapter03/NonNormal.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-007}{Proof of the theorem on compact metric spaces, p.~59 (PDF
+67)}
+\field{Printed:} If $f(x)\ge\delta$ for all $x$, then $\delta$ is a Lebesgue
+number, because some $U$ has distance at least $\delta$ from $x$ to its
+complement.
+\field{Problem:} The value $f(x)$ is a supremum and need not be attained. Every
+$U$ may give a distance below $\delta$.
+\field{Fix:} Use $\delta/2$.
+\field{Affects:} This step only. The theorem is correct.
+\field{Lean:} \lean{p067_l13_counterexample}, \lean{p067_l13_corrected}
+(\texttt{Chapter04/MetricWitnesses.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-008}{Exercise 70, p.~63 (PDF 71); Exercise 75, each factor,
+p.~63 (PDF 71); Exercise 75, almost all factors, p.~63 (PDF 71)}
+\field{Printed:} If a product is sequentially compact, so is each factor. If it
+is locally compact, then each factor is, and almost all factors are compact.
+\field{Problem:} If one factor is empty, the product is empty and has both
+properties. Nothing follows about the other factors.
+\field{Fix:} Assume that the factors are not empty.
+\field{Affects:} The direction from the product to the factors in both
+exercises.
+\field{Lean:} \lean{exercise_4_1_70_converse_counterexample},
+\lean{exercise_4_1_70_converse_corrected},
+\lean{exercise_4_1_75_counterexample},
+\lean{exercise_4_1_75_factors_corrected},
+\lean{exercise_4_1_75_cofinite_corrected} (\texttt{Chapter04/Products.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-010}{Section 4.5, proof for first countable spaces, p.~79 (PDF
+87)}
+\field{Printed:} The map $s$ from $\{0\}\cup\{1/n\}$ to $X$ with $s(n)=a_n$ and
+$s(0)=a$ is continuous.
+\field{Problem:} The points of the source are $1/n$, not $n$. Read literally,
+only $s(1)=a_1$ is given.
+\field{Fix:} It should be $s(1/n)=a_n$.
+\field{Affects:} Misprint in this line. The proof is correct.
+\field{Lean:} \lean{p087_l19_counterexample}, \lean{p087_l17}
+(\texttt{Chapter04/Generated.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-011}{Example 4.5.7, p.~81 (PDF 89)}
+\field{Printed:} Because $X$ is locally compact, the adjoint map can be
+combined with a continuous map from a compact space $K$ to $X$.
+\field{Problem:} The example only assumes that $X$ is a k-space, and such a
+space need not be locally compact.
+\field{Fix:} Delete the reason. The composition exists for every $X$. Local
+compactness of $Y$ is used for the adjoint.
+\field{Affects:} This reason only. The result is correct.
+\field{Lean:} \lean{p089_l14_counterexample}
+(\texttt{Chapter04/WeakExample.lean}); \lean{example_4_5_7}
+(\texttt{Chapter04/Generated.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-012}{Proof of the theorem on weak Hausdorff spaces, part (a),
+p.~83 (PDF 91)}
+\field{Printed:} If two different points of $X$ cannot be separated by
+neighbourhoods, there is an injective continuous map to $X$ from a non-discrete
+space with two points.
+\field{Problem:} In a $T_1$ space that is not Hausdorff, some points have no
+disjoint neighbourhoods, but every subspace with two points is discrete.
+\field{Fix:} Assume instead that one of the two points lies in every
+neighbourhood of the other. This is the failure of $T_1$, which is what part
+(a) needs.
+\field{Affects:} This step only. Part (a) is correct.
+\field{Lean:} \lean{p091_l20_counterexample}
+(\texttt{Chapter04/WeakExample.lean}); \lean{p091_l20_corrected}
+(\texttt{Chapter04/WeakHausdorff.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-013}{Homogeneous coordinates, p.~93 (PDF 101)}
+\field{Printed:} Two points $(z_1,\dots,z_n)$ and $(z_1',\dots,z_n')$ describe
+the same point in $\mathbf CP^n$ if they differ by a factor in $U(1)$.
+\field{Problem:} With $n$ coordinates the projective space is $\mathbf
+CP^{n-1}$, as the next sentence of the book says.
+\field{Fix:} Replace $\mathbf CP^n$ by $\mathbf CP^{n-1}$.
+\field{Affects:} Misprint in this sentence.
+\field{Lean:} \lean{p101_l16} (\texttt{Chapter05/Lines.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-014}{Symmetric products, formula for the coefficients, p.~95
+(PDF 103)}
+\field{Printed:} The coefficients $c_0,\dots,c_n$ of a form of degree $n$ are
+given by the product of $a_ix+b_iy$ for $i$ from $0$ to $n$.
+\field{Problem:} This product has $n+1$ factors, so its degree is $n+1$. A
+point of the $n$th symmetric product has only $n$ entries.
+\field{Fix:} Let $i$ run from $1$ to $n$, in the formula and in the list of
+entries.
+\field{Affects:} The displayed formulas. The homeomorphism with $\mathbf CP^n$
+is a separate claim, which we have not proved.
+\field{Lean:} \lean{p103_l18_counterexample}, \lean{p103_l18_corrected}
+(\texttt{Chapter05/Weyl.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-015}{Warning after the symmetric products, p.~95 (PDF 103)}
+\field{Printed:} The symmetric product $SP^n(\mathbf RP^1)$ is not homeomorphic
+to $\mathbf RP^n$.
+\field{Problem:} For $n=1$ both spaces are $\mathbf RP^1$.
+\field{Fix:} Assume $n\ge2$.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p103_l25_counterexample} (\texttt{Chapter05/Weyl.lean});
+\lean{p103_l25_higher} (\texttt{Chapter05/SymmetricCircle.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-016}{Convex subspaces, p.~115 (PDF 123)}
+\field{Printed:} All convex subspaces of $\mathbf R^n$ are contractible.
+\field{Problem:} The empty set is convex, but it has no point to contract to.
+\field{Fix:} Assume that the subspace is not empty.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p123_l12_counterexample}, \lean{p123_l12_corrected}
+(\texttt{Chapter06/Contractions.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-017}{Exercise 102, p.~116 (PDF 124)}
+\field{Printed:} Any two null-homotopic maps from $X$ to $Y$ are homotopic if
+and only if $Y$ is path-connected.
+\field{Problem:} If $X$ is empty there is only one map, for every $Y$.
+\field{Fix:} Assume that $X$ is not empty.
+\field{Affects:} The direction that concludes that $Y$ is path-connected.
+\field{Lean:} \lean{exercise_6_3_102_counterexample},
+\lean{exercise_6_3_102_corrected} (\texttt{Chapter06/Homotopy.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-018}{Proof about the angle map, last step, p.~123 (PDF 131)}
+\field{Printed:} With $p$ the exponential map, $p_*M(K,U)=M(K,p(U))$ because of
+the initial conditions.
+\field{Problem:} If $K$ does not contain the base point, a lifted map can send
+$K$ to another sheet over $p(U)$. For $K=\{-1\}$ the initial conditions do not
+prevent this.
+\field{Fix:} Prove that the inverse is continuous by lifting a continuous
+family of paths.
+\field{Affects:} This step only. The map is a homeomorphism, as stated.
+\field{Lean:} \lean{p131_l36_counterexample}, \lean{p131_l29}
+(\texttt{Chapter06/MappingSpace.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-019}{Supplement, The Automorphism Group of the Torus, p.~151
+(PDF 158)}
+\field{Printed:} The homomorphism $(x,y)\mapsto(gx,hy)$ maps $(1,1)$ to
+$(g,h)$.
+\field{Problem:} A homomorphism sends $(1,1)$ to $(1,1)$. This map is a
+homomorphism only if $g=h=1$.
+\field{Fix:} Call it a homeomorphism.
+\field{Affects:} This word only. The argument needs only a homeomorphism.
+\field{Lean:} \lean{p158_l34_counterexample}, \lean{p158_l34_corrected}
+(\texttt{Chapter07/Torus.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-020}{Examples 8.1.3, p.~156 (PDF 163)}
+\field{Printed:} For $n\ne0$, each fibre of $z\mapsto z^n$ on the circle has
+$n$ elements, and arcs shorter than $2\pi/n$ are trivialising.
+\field{Problem:} For negative $n$ both numbers are negative.
+\field{Fix:} Replace $n$ by $|n|$ in both places.
+\field{Affects:} This sentence, for negative $n$.
+\field{Lean:} \lean{p163_l32_signed_counterexample}, \lean{p163_l32}
+(\texttt{Chapter08/Powers.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-021}{Proof of Theorem 8.1.5, last sentence, p.~157 (PDF 164)}
+\field{Printed:} The map $f$ is trivial over $V'$ and $p$ is trivial over
+$f^{-1}(V')$. Thus $fp$ is trivial over $V$.
+\field{Problem:} The argument gives this only over the smaller set $V'$.
+\field{Fix:} Replace the last $V$ by $V'$.
+\field{Affects:} Misprint in this sentence. The theorem is correct.
+\field{Lean:} \lean{p164_l39_counterexample} (\texttt{Chapter08/Powers.lean});
+\lean{theorem_8_1_5} (\texttt{Chapter08/Operations.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-022}{Riemann surfaces, condition on the derivatives, p.~161
+(PDF 168)}
+\field{Printed:} To be a smooth surface, the zero set of $r$ may have no point
+where both partial derivatives of $r$ vanish.
+\field{Problem:} This condition is not necessary. The equation $y^2=0$
+describes a line, but both derivatives vanish on it.
+\field{Fix:} Say that it is enough if the derivatives do not both vanish.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p168_l14_counterexample}, \lean{p168_l14_corrected}
+(\texttt{Chapter08/CurveCharts.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-023}{Riemann surfaces, the projection as a covering, p.~161
+(PDF 168)}
+\field{Printed:} On the points of the curve with $\partial r/\partial y\ne0$,
+the first projection is a covering of its image.
+\field{Problem:} For $y(xy-1)=0$ this derivative is never zero on the curve.
+There are two points over each $x\ne0$ and one over $x=0$, where the second
+branch goes to infinity. The fibre size of a covering is locally constant.
+\field{Fix:} For a polynomial, remove whole fibres: those over the $x$ where
+the degree in $y$ drops, and those over the $x$ with a multiple root. The
+projection is a covering over the remaining $x$.
+\field{Affects:} This sentence only. The general remark on branched coverings
+is not affected.
+\field{Lean:} \lean{p168_l16_counterexample}, \lean{p168_l16_graph}
+(\texttt{Chapter08/Complex.lean}); \lean{p168_l16_corrected}
+(\texttt{Chapter08/CurveCharts.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-024}{Example 8.5.4, p.~175 (PDF 182)}
+\field{Printed:} A morphism $e_m\to e_n$ exists if and only if $m$ is a
+multiple of $n$, and there are exactly $n$ when $n\ge0$.
+\field{Problem:} For $n=0$ and $m=0$ the morphisms are the translations of
+$\mathbf R$ by integers. There are infinitely many of them, not $0$.
+\field{Fix:} The condition should be $n\ge1$.
+\field{Affects:} The count for $n=0$ only.
+\field{Lean:} \lean{p182_l24_counterexample}, \lean{p182_l24_corrected}
+(\texttt{Chapter08/CircleCovers.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-025}{Proof of Theorem 8.5.6, p.~176 (PDF 183)}
+\field{Printed:} If $X$ is locally path-connected, then so is $B$.
+\field{Problem:} The book allows fibres to be empty (Examples 8.1.3). A
+covering that is not surjective says nothing about the part of $B$ outside its
+image.
+\field{Fix:} Treat points with an empty fibre separately. At the other points
+choose a small neighbourhood through a lift.
+\field{Affects:} This step only. The theorem is correct.
+\field{Lean:} \lean{p183_l14_counterexample}
+(\texttt{Chapter08/Fullness.lean}); \lean{theorem_8_5_6_factor}
+(\texttt{Chapter08/Intermediate.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-027}{Text on maps into Aut(F), p.~185 (PDF 192)}
+\field{Printed:} If $F$ is locally compact, any continuous map $B\to$ Aut$(F)$
+can be used to modify trivialisations.
+\field{Problem:} The modified trivialisation must be a homeomorphism. Its
+inverse uses the inverse maps, and these must also depend continuously on the
+point of $B$. The book does not say this about Aut$(F)$.
+\field{Fix:} Assume that the inverse maps also form a continuous family, for
+example by choosing the topology on Aut$(F)$ so that inversion is continuous.
+\field{Affects:} This converse only. We have no example where the added
+condition fails.
+\field{Lean:} \lean{p192_l07_corrected} (\texttt{Chapter09/Charts.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-028}{Example 9.3.4, p.~195 (PDF 202)}
+\field{Printed:} For an integer $m$, the numbers $\exp(2\pi ip_j/m)$ define a
+free action of $\mathbf Z/m$ on $S^3$.
+\field{Problem:} The formula divides by $m$, so it makes no sense for $m=0$.
+\field{Fix:} Assume $m\ne0$.
+\field{Affects:} The case $m=0$ only.
+\field{Lean:} \lean{example_9_3_4_modulus_counterexample},
+\lean{example_9_3_4_modulus_corrected} (\texttt{Chapter09/Lens.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-029}{Example 9.4.2, p.~197 (PDF 204)}
+\field{Printed:} The tautological bundle consists of the pairs $(V,v)$ in
+$G_k(\mathbf R^n)\times\mathbf R^k$ with $v$ in $V$.
+\field{Problem:} Here $V$ is a subspace of $\mathbf R^n$, so $v$ must be a
+vector in $\mathbf R^n$.
+\field{Fix:} Replace $\mathbf R^k$ by $\mathbf R^n$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{example_9_4_2_tautological_corrected}
+(\texttt{Chapter09/SphereTangents.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-030}{Example 9.4.2, last sentences, p.~197 (PDF 204)}
+\field{Printed:} For $k=1$ and $n=1$, the vectors of length at most $1$ in the
+tautological bundle form the M\"obius strip.
+\field{Problem:} There is only one line in $\mathbf R^1$. The bundle is then a
+single interval.
+\field{Fix:} It should be $k=1$ and $n=2$.
+\field{Affects:} Misprint in this sentence.
+\field{Lean:} \lean{p204_l33_counterexample}
+(\texttt{Chapter09/LinearExamples.lean}); \lean{p204_l33_corrected}
+(\texttt{Chapter07/Mobius.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-031}{Remark 9.5.2, p.~199 (PDF 206)}
+\field{Printed:} A map is a fibration if and only if it has the lifting
+property for the inclusions of $\{0\}\times I^{n-1}\cup I\times\partial
+I^{n-1}$ in $\{0\}\times I^{n-1}$.
+\field{Problem:} The first set is not contained in the second. It includes the
+sides, where the first coordinate is not $0$.
+\field{Fix:} The larger set should be $I\times I^{n-1}$.
+\field{Affects:} Misprint in this remark.
+\field{Lean:} \lean{remark_9_5_2_counterexample}
+(\texttt{Chapter09/Retraction.lean}); \lean{remark_9_5_2_corrected}
+(\texttt{Chapter09/RelativeLifting.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-032}{Products of presheaves, p.~209 (PDF 215)}
+\field{Printed:} $(\prod M_\lambda)(U)=\prod(M(U_\lambda))$.
+\field{Problem:} The family consists of presheaves $M_\lambda$, and there is
+only one open set $U$.
+\field{Fix:} The right-hand side should be $\prod(M_\lambda(U))$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p215_l23_corrected} (\texttt{Chapter10/Limits.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-033}{Exercise 164, p.~210 (PDF 216)}
+\field{Printed:} The presheaf sends $U$ to the morphisms in $Sh(X)$ from $M|U$
+to $N|U$.
+\field{Problem:} The restrictions $M|U$ and $N|U$ are sheaves on $U$, not on
+$X$.
+\field{Fix:} Replace $Sh(X)$ by $Sh(U)$.
+\field{Affects:} Misprint in this display.
+\field{Lean:} \lean{p216_l06_corrected} (\texttt{Chapter10/Restriction.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-034}{Example 10.2.3, stalks equal to M, p.~211 (PDF 217);
+Example 10.2.3, all other stalks, p.~211 (PDF 217)}
+\field{Printed:} The stalk is $M$ at $y$ and at the points in every open
+neighbourhood of $y$. All other stalks are singletons.
+\field{Problem:} The direction is reversed. In the space with points $y$ and
+$z$ whose open sets are the empty set, $\{z\}$ and the whole space, $z$ is in
+every neighbourhood of $y$. But its neighbourhood $\{z\}$ misses $y$, so its
+stalk is a singleton.
+\field{Fix:} The stalk is $M$ at the points whose every neighbourhood contains
+$y$, which are the points in the closure of $\{y\}$. All other stalks are
+singletons.
+\field{Affects:} These two sentences. For Hausdorff spaces nothing changes.
+\field{Lean:} \lean{p217_l15_counterexample}, \lean{p217_l15_corrected},
+\lean{p217_l17_corrected} (\texttt{Chapter10/Stalks.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-035}{Proof that a sheaf is the sheaf of sections of its etale
+space, pp.~212--213 (PDF 218--219)}
+\field{Printed:} For each $x$ choose $(s_x,U_x)$ with $s(x)=[s_x,U_x]$. If $z$
+is in $U_x\cap U_y$, then $[s_y,U_y]=s(z)=[s_x,U_x]$.
+\field{Problem:} The choice only controls $s$ at $x$. At another point $z$ of
+$U_x$ the section $s$ can differ from $s_x$.
+\field{Fix:} Since $s$ is continuous, it agrees with $s_x$ near $x$. Make $U_x$
+small enough first.
+\field{Affects:} This step only. The map is an isomorphism, as stated.
+\field{Lean:} \lean{p218_l24_counterexample}, \lean{p218_l24_corrected}
+(\texttt{Chapter10/Etale.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-036}{Exercise 167, p.~214 (PDF 220)}
+\field{Printed:} There is a natural transformation $\varepsilon\colon RL\to$
+id$_D$.
+\field{Problem:} The unit on the same line goes from id$_C$ to $RL$, so $RL$ is
+a functor from $C$ to $C$. It cannot be compared with the identity of $D$.
+\field{Fix:} Replace $RL$ by $LR$ in the co-unit.
+\field{Affects:} Misprint in this formula.
+\field{Lean:} \lean{exercise_10_2_167_forward}
+(\texttt{Chapter10/Equivalence.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-037}{Theorem 10.3.2 and the start of its proof, p.~214 (PDF
+220)}
+\field{Printed:} The morphisms in $Sh(X)$ from the sheafification of $M$ to $N$
+correspond to the morphisms in $Sh(X)$ from $M$ to $N$.
+\field{Problem:} $M$ is only a presheaf, so it is not an object of $Sh(X)$. The
+proof also calls $M\to N$ a morphism of sheaves.
+\field{Fix:} The second set of morphisms should be in $Pr(X)$, and the proof
+should say morphism of presheaves.
+\field{Affects:} Misprint in the display and in the first line of the proof.
+\field{Lean:} \lean{p220_l27_corrected}
+(\texttt{Chapter10/Sheafification.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-038}{Proof that pullback is left adjoint to direct image,
+p.~216 (PDF 222)}
+\field{Printed:} A section of $f^*f_*M$ over $U$ is a continuous map to
+$X\times_Y|f_*M|$. Its second component is a section of $M$ over $U$.
+\field{Problem:} The second component has values in the stalks of $f_*M$ at
+points of $Y$, not in the stalks of $M$ at points of $X$.
+\field{Fix:} Compose it with the natural map from the stalk of $f_*M$ at $f(x)$
+to the stalk of $M$ at $x$.
+\field{Affects:} This step only. The co-unit exists as stated.
+\field{Lean:} \lean{p222_l12_corrected} (\texttt{Chapter10/Pullback.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-039}{Products of simplices, extending chains, p.~228 (PDF 233)}
+\field{Printed:} For $k<n+m$, every $k$-simplex is the boundary of a
+non-degenerate $(m+n)$-simplex.
+\field{Problem:} The boundary of an $(m+n)$-simplex is not a single simplex. If
+$k<m+n-1$, the dimensions do not fit either. A degenerate simplex is not a face
+of a non-degenerate one.
+\field{Fix:} Say that every non-degenerate $k$-simplex is a face of a
+non-degenerate $(m+n)$-simplex.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p233_l28_counterexample}, \lean{p233_l27}
+(\texttt{Chapter11/Grid.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-040}{Products of simplices, two extensions, p.~228 (PDF 233)}
+\field{Printed:} There are exactly two such extensions of a chain to two
+$(m+n)$-simplices that intersect in the present side.
+\field{Problem:} This depends on the missing point. If the path goes straight
+on there, or the point is the first or the last one, there is only one
+extension.
+\field{Fix:} If one point is missing, there are exactly two extensions when
+both coordinates increase across the gap. On the outer boundary there is only
+one.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p233_l30_counterexample}, \lean{p233_l30_corrected}
+(\texttt{Chapter11/Grid.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-041}{Kan Fibrations, definition of the horn, p.~231 (PDF 236)}
+\field{Printed:} The $m$-simplices of the $r$th horn are the order-preserving
+maps $[m]\to[n]$ for which $r$ is not in the image.
+\field{Problem:} These maps form the side opposite to the vertex $r$. That is
+the side which the next sentence removes.
+\field{Fix:} Require that some vertex other than $r$ is not in the image.
+\field{Affects:} The definition. Its later uses follow the geometric
+description.
+\field{Lean:} \lean{p236_l19_counterexample}, \lean{p236_l19_corrected}
+(\texttt{Chapter11/Horns.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-042}{Kan Fibrations, comparison with cubes, pp.~231--232 (PDF
+236--237)}
+\field{Printed:} The inclusion of the realised horn in $\Delta^n$ is
+homeomorphic to $\{0\}\times I^n\subseteq I^n$.
+\field{Problem:} The set $\{0\}\times I^n$ has one dimension too many. For
+$n=1$ the horn is a point, not an interval.
+\field{Fix:} It should be $\{0\}\times I^{n-1}\subseteq I^n$.
+\field{Affects:} Misprint in this sentence. Its only use is the next claim,
+that $f$ is a Serre fibration if and only if Sing$(f)$ is a Kan fibration. We
+proved that claim another way (\lean{p236_l35}).
+\field{Lean:} \lean{p236_l37_counterexample}
+(\texttt{Chapter11/Comparison.lean}).
+\field{Status:} Not yet proved. The fix is what the dimensions require, but we
+have not proved the homeomorphism of pairs.
+
+\erratum{Laures-043}{Simplicial mapping spaces, p.~232 (PDF 237)}
+\field{Printed:} The simplicial set of maps can be realised. For locally
+compact sources this yields the old mapping space.
+\field{Problem:} The realisation is a CW complex. For the source a point and
+the target a sine space it is not even homotopy equivalent to the mapping
+space.
+\field{Fix:} The simplicial set is the singular complex of the mapping space.
+Compare the two before realisation.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p237_l31_counterexample}, \lean{p237_l31_corrected}
+(\texttt{Chapter11/MappingSpaces.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-044}{Chain complex of a simplicial abelian group, p.~234 (PDF
+239)}
+\field{Printed:} A simplicial abelian group $A$ gives the complex with groups
+$\mathbf Z[A_n]$ and boundary the alternating sum of the maps $\mathbf Z[d^i]$.
+\field{Problem:} The groups $A_n$ are already abelian. For $A=0$ this complex
+has the group $\mathbf Z$ in each degree, so it is not zero, although an
+equivalence must preserve zero.
+\field{Fix:} Use $A_n$ and the maps $d^i$ themselves. For the equivalence with
+chain complexes, pass to the normalised complex.
+\field{Affects:} This construction. The equivalence of categories is correct.
+\field{Lean:} \lean{p239_l26_counterexample}, \lean{p239_l21}
+(\texttt{Chapter11/Linearization.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-045}{Classifying spaces of covers, p.~237 (PDF 242)}
+\field{Printed:} The realisation of $B\mathcal R_k$, with $U^{n+1}$ in degree
+$n$, is contractible.
+\field{Problem:} If $U$ is empty, so is the realisation.
+\field{Fix:} Assume that $U$ is not empty.
+\field{Affects:} This sentence only.
+\field{Lean:} \lean{p242_l10_counterexample}, \lean{p242_l10_corrected}
+(\texttt{Chapter11/UniversalSpace.lean}).
+\field{Status:} Proved.
+
+\erratum{Laures-046}{Classifying space of the category of a cover, p.~237 (PDF
+242)}
+\field{Printed:} Let $\mathcal U$ be the category of the non-empty $U_I$ with
+finite $I$ and their inclusions. Then $B\mathcal U_n$ is the set of tuples
+$(i_0,\dots,i_n)$ whose sets have a common point.
+\field{Problem:} A simplex of this category is a chain of inclusions, not a
+tuple of indices. If one set is listed twice, there are two tuples of length
+one but only one object.
+\field{Fix:} Define the simplicial set directly by the tuples. If the category
+is used instead, leave out the empty $I$; otherwise the whole space is a
+largest object.
+\field{Affects:} The displayed isomorphism. The comparison with $X$ that
+follows is quoted by the book from elsewhere, and we have not proved it.
+\field{Lean:} \lean{p242_l28_counterexample}, \lean{p242_l28_corrected}
+(\texttt{Chapter11/Covers.lean}).
+\field{Status:} Proved.
+
+\end{document}

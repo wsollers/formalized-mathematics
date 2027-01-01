@@ -244,6 +244,7 @@ import Laures.ABasicCourseInTopology.Chapter11.Separation
 import Laures.ABasicCourseInTopology.Chapter11.Products
 import Laures.ABasicCourseInTopology.Chapter11.Horns
 import Laures.ABasicCourseInTopology.Chapter11.Comparison
+import Laures.ABasicCourseInTopology.Chapter11.SingularFibrations
 import Laures.ABasicCourseInTopology.Chapter11.MovingBasepoint
 import Laures.ABasicCourseInTopology.Chapter11.SineEquivalence
 import Laures.ABasicCourseInTopology.Chapter11.MappingSpaces

@@ -56,6 +56,7 @@ theorem examples_4_5_2_local [LocallyCompactSpace X] : LocalGeneration X := by
   exact inferInstanceAs (IsGeneratedBy LocalProbe.carrier.{u} P.carrier)
 abbrev LocalSpacesGenerated := @examples_4_5_2_local
 
+-- The value at `1/n` is `a n` because of Errata Laures-010.
 theorem p087_l17 (a : ℕ → X) (x : X) (h : Tendsto a atTop (𝓝 x)) :
     ∃ f : C(↥reciprocalSet,X),
       f (exercise_4_1_71_nat OnePoint.infty) = x ∧ ∀ n : ℕ, f (exercise_4_1_71_nat n) = a n := by
@@ -153,6 +154,7 @@ theorem pairContinuous [LocalGeneration Z] {f : Z → X} {g : Z → Y}
     (hf : Continuous f) (hg : Continuous g) : Continuous (fun z => pairK (f z) (g z)) :=
   liftK (hf.prodMk hg)
 
+-- `X` is only compactly generated, and `Y` is locally compact, because of Errata Laures-011.
 theorem example_4_5_7 [LocalGeneration X] [LocallyCompactSpace Y] : LocalGeneration (X × Y) := by
   letI : LocalGeneration Y := examples_4_5_2_local
   let g : X → C(Y,KProd X Y) := fun x => ⟨pairK x, pairContinuous continuous_const continuous_id⟩

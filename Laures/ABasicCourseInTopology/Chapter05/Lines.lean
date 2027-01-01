@@ -43,6 +43,7 @@ theorem unitProjection : IsQuotientMap (p101_l15 (K := K) (n := n)) := by
     (mk_eq_mk_iff' K _ _ _ _).mpr ⟨c x,rfl⟩]
   exact hq
 
+-- `n` coordinates give projective dimension `n - 1` because of Errata Laures-013.
 theorem p101_l16 (x y : UnitVectors K n) :
     p101_l15 x = p101_l15 y ↔ ∃ a : Metric.sphere (0 : K) 1, a • y = x := by
   rw [p101_l15,p101_l15,mk_eq_mk_iff']

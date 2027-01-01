@@ -112,6 +112,7 @@ theorem example_9_3_4_modulus_counterexample :
   exact ⟨fun _ => 1,fun _ => isCoprime_one_left,x,1,one_ne_zero,fun i => by simp⟩
 abbrev ZeroModulusFixesSpherePoint := example_9_3_4_modulus_counterexample
 
+-- `hd : d ≠ 0` added because of Errata Laures-028.
 theorem example_9_3_4_modulus_corrected (d : ℤ) (hd : d ≠ 0) (p : Fin 2 → ℤ)
     (coprime : ∀ i, IsCoprime (p i) d) :
     letI : NeZero d.natAbs := ⟨Int.natAbs_ne_zero.mpr hd⟩

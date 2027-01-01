@@ -93,6 +93,7 @@ def p192_l04 (left right : X ≃ₜ B × F)
     ⟨fun base => ⟨base,inside base⟩, continuous_id.subtype_mk inside⟩
 abbrev ContinuousFamilyOfSymmetries := @p192_l04
 
+-- `continuousInverse` added because of Errata Laures-027.
 theorem p192_l07_corrected [LocallyCompactSpace F] (change : C(B,F ≃ₜ F))
     (continuousInverse : Continuous (fun base => (change base).symm)) :
     ∃ twist : B × F ≃ₜ B × F, ∀ base value, twist (base,value) = (base,change base value) := by

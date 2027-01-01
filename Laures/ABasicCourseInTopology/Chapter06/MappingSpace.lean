@@ -95,6 +95,7 @@ private theorem unwind_start (f : BasedKernel) : unwind f 1 = 0 := by
   rw [← p041_l30.1]
   exact (kernel_descent.exists.choose_spec f 0).trans (travel_start _)
 
+-- The inverse is continuous by path lifting because of Errata Laures-018.
 def p131_l29 : ↥BasedAngles ≃ₜ ↥BasedKernel where
   toFun u := ⟨Wrap.comp u.val,(p130_l24 _).mpr ((p126_l08 _).mp ⟨u.val,rfl⟩),
     (congrArg Wrap (show u.val 1 = 0 from u.property)).trans wrap_zero⟩

@@ -63,6 +63,7 @@ private lemma orbitSheets {b : B} {U : Set B} (baseInDomain : b ∈ U) (connecte
     (propagateEquality (representative otherOrbit) i u basePoint
       (otherBranch.trans (congrArg orbitProjection branchValue.symm))))
 
+-- Local path-connectedness is assumed for `X` only because of Errata Laures-025.
 theorem theorem_8_5_6_factor [ConnectedSpace X] [LocallyPathConnectedSpace X]
     (coveringMap : Covering p) (H : Subgroup (Deck p)) :
     Covering (intermediateProjection coveringMap H) ∧ intermediateProjection coveringMap H ∘ project H = p := by

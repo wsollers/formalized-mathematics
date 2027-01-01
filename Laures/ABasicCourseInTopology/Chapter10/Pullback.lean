@@ -123,6 +123,7 @@ def theorem_10_3_6 : GeometricPullback along ⊣ directImage along :=
   (TopCat.Sheaf.pullbackPushforwardAdjunction (Type u) along).ofNatIsoLeft (comparePullbacks along)
 abbrev InverseImageDirectImageAdjunction := @theorem_10_3_6
 
+-- The stalk map is included because of Errata Laures-038.
 def p222_l12_corrected (family : SetSheaf X) :
     (GeometricPullback along).obj ((directImage along).obj family) ⟶ family :=
   (InverseImageDirectImageAdjunction along).counit.app family

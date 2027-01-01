@@ -173,6 +173,7 @@ theorem p204_l24 (base : UnitSphere n) : ∃ index, base.val index ≠ 0 := by
   exact one_ne_zero ((show ‖base.val‖ = 1 from base.property).symm.trans (by rw [vanishes,norm_zero]))
 abbrev CoordinatePatchesCoverSphere := @p204_l24
 
+-- The vectors lie in dimension `n`, not `k`, because of Errata Laures-029.
 abbrev example_9_4_2_tautological_corrected (n k : ℕ) :=
   {pair : Planes ℝ n k × Rn n // pair.2 ∈ pair.1.val}
 abbrev TautologicalTotal := example_9_4_2_tautological_corrected

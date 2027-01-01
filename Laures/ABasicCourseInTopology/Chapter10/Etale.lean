@@ -153,6 +153,7 @@ def p218_l04 (X : TopCat.{u}) : SetPresheaf X ⥤ EtaleOver X :=
   (localProjections X).lift (germSpaces X) (GermProjectionLocalHomeomorphism)
 abbrev EtaleFunctor := p218_l04
 
+-- The two sections agree only near the chosen point because of Errata Laures-035.
 theorem p218_l24_corrected (sectionMap : region → EtaleSpace family)
     (continuous : Continuous sectionMap) (point : region) {patch : Opens X}
     (inside : (sectionMap point).base ∈ patch) (representative : Sections family patch)

@@ -23,6 +23,7 @@ theorem p236_l19_counterexample :
   simp at impossible
 abbrev HornContainsItsDistinguishedVertex := p236_l19_counterexample
 
+-- The omitted vertex is different from the index because of Errata Laures-041.
 theorem p236_l19_corrected {n degree : ℕ} (index : Fin (n + 1))
     (simplex : (Δ[n] _⦋degree⦌ : Type u)) :
     simplex ∈ Λ[n, index].obj _ ↔ ∃ other ≠ index, other ∉ Set.range simplex := by

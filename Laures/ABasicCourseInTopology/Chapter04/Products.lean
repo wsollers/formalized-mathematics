@@ -53,6 +53,7 @@ theorem exercise_4_1_70_forward [Countable ι] [∀ i, SeqCompactSpace (F i)] :
     exact ⟨x, mem_univ _, d, dm, tendsto_pi_nhds.mpr hx⟩
 abbrev CountableDiagonalSubsequence := @exercise_4_1_70_forward
 
+-- `[∀ i, Nonempty (F i)]` added because of Errata Laures-008.
 theorem exercise_4_1_70_converse_corrected [∀ i, Nonempty (F i)]
     [SeqCompactSpace (∀ i, F i)] (i : ι) : SeqCompactSpace (F i) := by
   have h := IsSeqCompact.range (continuous_apply (A := F) i).seqContinuous
@@ -60,6 +61,7 @@ theorem exercise_4_1_70_converse_corrected [∀ i, Nonempty (F i)]
   exact ⟨h⟩
 abbrev SequentiallyCompactFactors := @exercise_4_1_70_converse_corrected
 
+-- `[∀ i, Nonempty (F i)]` added because of Errata Laures-008.
 theorem exercise_4_1_75_factors_corrected [∀ i, Nonempty (F i)]
     [LocallyCompactSpace (∀ i, F i)] (i : ι) : LocallyCompactSpace (F i) := by
   have h : IsOpenQuotientMap (Function.eval i : (∀ j, F j) → F i) :=
@@ -67,6 +69,7 @@ theorem exercise_4_1_75_factors_corrected [∀ i, Nonempty (F i)]
   exact h.locallyCompactSpace
 abbrev LocallyCompactFactors := @exercise_4_1_75_factors_corrected
 
+-- `[Nonempty (∀ i, F i)]` added because of Errata Laures-008.
 theorem exercise_4_1_75_cofinite_corrected [Nonempty (∀ i, F i)]
     [LocallyCompactSpace (∀ i, F i)] : {i | ¬ CompactSpace (F i)}.Finite := by
   classical

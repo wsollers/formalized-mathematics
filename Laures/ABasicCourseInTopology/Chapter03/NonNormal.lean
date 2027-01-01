@@ -66,6 +66,7 @@ private theorem baseDiscrete : DiscreteTopology base := by
   rw [e]
   exact isOpen_lt ((continuous_apply x).comp continuous_subtype_val.subtype_val.snd) continuous_const
 
+-- The separation axiom only concerns points outside the closed set because of Errata Laures-006.
 theorem p062_l04_nonnormal_corrected :
     ∃ (Z : Type) (t : TopologicalSpace Z), @T35Space Z t ∧ ¬ @T4Space Z t := by
   haveI := sheetSeparable

@@ -75,6 +75,7 @@ theorem theorem_3_1_2_counterexample :
     by intro D _ _ f hf x; exact Empty.elim x, fun _ _ x => Empty.elim x⟩
 abbrev EmptyPassesAllTests := theorem_3_1_2_counterexample
 
+-- `[Nonempty X]` added because of Errata Laures-003.
 theorem theorem_3_1_2_corrected [Nonempty X] :
     (ConnectedBySums X ↔ ∀ s : Set X, IsClopen s → s = ∅ ∨ s = univ) ∧
     (ConnectedBySums X ↔ DiscreteTest X) ∧
@@ -102,6 +103,7 @@ theorem example_3_1_3_counterexample :
   ⟨isPreconnected_empty.ordConnected, fun h => not_nonempty_empty h.1⟩
 abbrev EmptyInterval := example_3_1_3_counterexample
 
+-- `I.Nonempty` added because of Errata Laures-003.
 theorem example_3_1_3_corrected (I : Set ℝ) :
     IsConnected I ↔ I.Nonempty ∧ RealInterval I :=
   and_congr_right fun _ => isPreconnected_iff_ordConnected
@@ -131,6 +133,7 @@ theorem corollary_3_1_6_counterexample :
     simpa using example_3_1_3_counterexample.2⟩
 abbrev EmptyUnion := corollary_3_1_6_counterexample
 
+-- `[Nonempty ι]` added because of Errata Laures-003.
 theorem corollary_3_1_6_corrected {ι : Type*} [Nonempty ι] (Z : ι → Set X)
     (hZ : ∀ i, IsConnected (Z i)) (hi : Pairwise fun i j => (Z i ∩ Z j).Nonempty) :
     IsConnected (⋃ i, Z i) := by

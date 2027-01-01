@@ -51,6 +51,7 @@ theorem exercise_3_1_53_counterexample :
   exact x.property
 abbrev EmptyGraph := exercise_3_1_53_counterexample
 
+-- `I.Nonempty` added because of Errata Laures-003.
 theorem exercise_3_1_53_corrected {I : Set ℝ} (f : I → ℝ) :
     (I.Nonempty ∧ RealInterval I ∧ Continuous f) ↔
       (IsConnected (RealGraph f) ∧ LocallyConnectedSpace (RealGraph f)) := by

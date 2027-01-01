@@ -64,6 +64,7 @@ theorem exercise_1_1_4_metric : definition_1_1_1 (fun x y : Disk => rail x.val y
     simp [rail, h]
 abbrev RailwayMetric := exercise_1_1_4_metric
 
+-- The distance is 2, not 1, because of Errata Laures-001.
 theorem exercise_1_1_4_circle_corrected (x y : E2) (hx : ‖x‖ = 1) (hy : ‖y‖ = 1)
     (hne : x ≠ y) : rail x y = 2 := by
   classical

@@ -161,6 +161,7 @@ theorem exercise_1_2_12_counterexample :
   · exact (mem_Iio.mp hx).ne (Subsingleton.elim _ _)
 abbrev MissingEndpointCounterexample := exercise_1_2_12_counterexample
 
+-- All open rays are used as a subbasis because of Errata Laures-002.
 theorem exercise_1_2_12_corrected [LinearOrder X] [TopologicalSpace X] [OrderTopology X] :
     (inferInstance : TopologicalSpace X) =
       generateFrom {U | (∃ a, U = Ioi a) ∨ (∃ b, U = Iio b)} := by

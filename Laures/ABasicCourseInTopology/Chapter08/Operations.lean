@@ -47,6 +47,7 @@ def p164_l19 (g : C(T,B)) (F : Type*) [TopologicalSpace F] :
   continuous_invFun := by fun_prop
 abbrev PullbackOfProduct := @p164_l19
 
+-- The trivialising neighbourhood is the smaller one because of Errata Laures-021.
 theorem theorem_8_1_5 {p : X → B} {f : B → D} (coveringMap : Covering p) (outerCovering : Covering f)
     (finiteFibers : ∀ d, Finite (Fiber f d)) : Covering (f ∘ p) := by
   intro d

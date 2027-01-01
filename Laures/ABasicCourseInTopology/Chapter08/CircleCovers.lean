@@ -147,6 +147,7 @@ def circleAutomorphisms (n : ℕ) : Multiplicative (ZMod n) ≃* Aut (circleMode
     rw [Int.natAbs_natCast] at deck
     exact deck
 
+-- `0 < n` is needed for the count because of Errata Laures-024.
 theorem p182_l24_corrected (m n : ℕ) :
     (Nonempty (circleModel m ⟶ circleModel n) ↔ n ∣ m) ∧
     (n ∣ m → 0 < n → Nat.card (circleModel m ⟶ circleModel n) = n) ∧

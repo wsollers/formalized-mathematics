@@ -117,8 +117,8 @@ theorem p168_l16_counterexample :
   exact zero_ne_one (congrArg (fun u : Fiber escapingProjection 1 => u.val.val.2) coordinateEquality : (0 : ℂ) = 1)
 abbrev EscapingBranch := p168_l16_counterexample
 
-theorem p168_l16_corrected (p : Polynomial ℂ) :
+theorem p168_l16_graph (p : Polynomial ℂ) :
     IsCoveringMapOn p.eval (p.eval '' {z | p.derivative.eval z = 0})ᶜ := p.isCoveringMapOn_eval
-abbrev RemoveCriticalValuesForPolynomial := p168_l16_corrected
+abbrev RemoveCriticalValuesForPolynomial := p168_l16_graph
 
 end Laures.ABasicCourseInTopology.Chapter08

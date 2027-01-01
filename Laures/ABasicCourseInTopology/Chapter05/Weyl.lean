@@ -137,6 +137,46 @@ theorem p103_l18_counterexample : ¬ ∃ a b : ℂ, ∀ x y : ℂ, x*x = a*x+b*y
   norm_num at h'
 abbrev ExtraFactorAtDegreeOne := p103_l18_counterexample
 
+-- There are `n` factors, not `n + 1`, because of Errata Laures-014.
+theorem p103_l18_corrected (n : ℕ) (a b : Fin n → ℂ) : ∃! c : Fin (n+1) → ℂ,
+    ∀ x y : ℂ, ∏ i, (a i*x+b i*y) = ∑ i, c i*x^(n-i.val)*y^i.val := by
+  have exist : ∀ (n : ℕ) (a b : Fin n → ℂ), ∃ c : Fin (n+1) → ℂ,
+      ∀ x y : ℂ, ∏ i, (a i*x+b i*y) = ∑ i, c i*x^(n-i.val)*y^i.val := by
+    intro n
+    induction n with
+    | zero => exact fun _ _ => ⟨fun _ => 1,by simp⟩
+    | succ n ih =>
+      intro a b
+      obtain ⟨c,expand⟩ := ih (fun i => a i.succ) (fun i => b i.succ)
+      refine ⟨fun i => Fin.snoc (α := fun _ => ℂ) (fun i => a 0*c i) 0 i+
+        Fin.cons (α := fun _ => ℂ) 0 (fun i => b 0*c i) i,fun x y => ?_⟩
+      rw [Fin.prod_univ_succ,expand]
+      simp_rw [add_mul,Finset.sum_add_distrib]
+      congr 1
+      · refine Eq.trans ?_ (Fin.sum_univ_castSucc _).symm
+        simp only [Fin.snoc_castSucc,Fin.snoc_last,zero_mul,add_zero,Fin.val_castSucc]
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Nat.succ_sub (Nat.le_of_lt_succ i.isLt),pow_succ]
+        ring
+      · refine Eq.trans ?_ (Fin.sum_univ_succ _).symm
+        simp only [Fin.cons_zero,Fin.cons_succ,zero_mul,zero_add,Fin.val_succ]
+        rw [Finset.mul_sum]
+        refine Finset.sum_congr rfl fun i _ => ?_
+        rw [Nat.add_sub_add_right,pow_succ]
+        ring
+  obtain ⟨c,expand⟩ := exist n a b
+  refine ⟨c,expand,fun d other => ?_⟩
+  have same : (∑ i : Fin (n+1), Polynomial.C (d i)*Polynomial.X^i.val) =
+      ∑ i : Fin (n+1), Polynomial.C (c i)*Polynomial.X^i.val := by
+    refine Polynomial.funext fun y => ?_
+    have value := (other 1 y).symm.trans (expand 1 y)
+    simpa [Polynomial.eval_finsetSum] using value
+  funext i
+  have coefficient := congrArg (fun p => Polynomial.coeff p i.val) same
+  simpa [Polynomial.finsetSum_coeff,Polynomial.coeff_X_pow,Fin.val_inj] using coefficient
+abbrev ProductOfLinearFormsHasCoefficients := p103_l18_corrected
+
 def p103_l25_counterexample (X : Type*) [TopologicalSpace X] : SymmetricPower 1 X ≃ₜ X where
   toFun := Quotient.lift (fun x : Fin 1 → X => x 0) (by
     rintro x y ⟨σ,rfl⟩

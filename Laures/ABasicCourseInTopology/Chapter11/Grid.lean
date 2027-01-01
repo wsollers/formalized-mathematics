@@ -51,6 +51,7 @@ private def fromRanks (horizontal : Fin (m + n + 1) → ℕ)
 
 -- A staircase interpolating the prescribed ranks. Each vertex contributes
 -- the lower bound on the horizontal coordinate imposed by reaching it.
+-- `chain` is non-degenerate and is a face, not the boundary, because of Errata Laures-039.
 theorem p233_l27 (chain : (Grid.{u} m n).nonDegenerate k) :
     ∃ (maximal : Maximal.{u} m n) (inclusion : Fin (k + 1) ↪o Fin (m + n + 1)),
       ∀ index, objEquiv maximal.val (inclusion index) = objEquiv chain.val index := by
@@ -269,6 +270,88 @@ theorem p233_l30_counterexample :
     rw [Nat.card_of_isEmpty]
     exact zero_le_one
 abbrev ExteriorSideHasAtMostOneCompletion := p233_l30_counterexample
+
+-- `turnsRight` and `turnsUp` say that the missing point is a corner because of Errata Laures-040.
+theorem p233_l30_corrected (chain : Maximal.{u} m n) (before corner after : Fin (m + n + 1))
+    (enter : before.val + 1 = corner.val) (leave : corner.val + 1 = after.val)
+    (turnsRight : chain.val.1 before < chain.val.1 after)
+    (turnsUp : chain.val.2 before < chain.val.2 after) :
+    Nat.card {other : Maximal.{u} m n //
+      ∀ index, index ≠ corner → objEquiv other.val index = objEquiv chain.val index} = 2 := by
+  have grows (path : Maximal.{u} m n) (a b : Fin (m + n + 1)) (ordered : a ≤ b) :
+      (path.val.1 a).val ≤ (path.val.1 b).val ∧ (path.val.2 a).val ≤ (path.val.2 b).val :=
+    ⟨SSet.stdSimplex.monotone_apply path.val.1 ordered,SSet.stdSimplex.monotone_apply path.val.2 ordered⟩
+  have rank (path : Maximal.{u} m n) := (RankAlongMaximalChain path.val).mp path.property
+  have rightValue : (chain.val.1 before).val < (chain.val.1 after).val := turnsRight
+  have upValue : (chain.val.2 before).val < (chain.val.2 after).val := turnsUp
+  have rankBefore := rank chain before
+  have rankAfter := rank chain after
+  let walk (height : ℕ) (t : Fin (m + n + 1)) := if t = corner then height else (chain.val.1 t).val
+  have make (height : ℕ) (low : (chain.val.1 before).val ≤ height)
+      (high : height ≤ (chain.val.1 before).val + 1) : ∃ path : Maximal.{u} m n,
+      (path.val.1 corner).val = height ∧
+      ∀ index, index ≠ corner → objEquiv path.val index = objEquiv chain.val index := by
+    have bounded (t) : walk height t ≤ m ∧ walk height t ≤ t.val ∧ t.val ≤ walk height t + n := by
+      have horizontal := (chain.val.1 t).isLt
+      have vertical := (chain.val.2 t).isLt
+      have horizontalAfter := (chain.val.1 after).isLt
+      have verticalAfter := (chain.val.2 after).isLt
+      have total := rank chain t
+      dsimp only [walk]
+      split
+      · subst t; omega
+      · omega
+    have steps (a b) (ordered : a ≤ b) : walk height a ≤ walk height b ∧
+        walk height b + a.val ≤ walk height a + b.val := by
+      have values : a.val ≤ b.val := ordered
+      have both := grows chain a b ordered
+      have rankA := rank chain a
+      have rankB := rank chain b
+      dsimp only [walk]
+      split <;> split
+      · omega
+      · subst a
+        have different : corner.val ≠ b.val := fun same => ‹¬b = corner› (Fin.ext same.symm)
+        have later := grows chain after b (show after.val ≤ b.val by omega)
+        omega
+      · subst b
+        have different : corner.val ≠ a.val := fun same => ‹¬a = corner› (Fin.ext same.symm)
+        have earlier := grows chain a before (show a.val ≤ before.val by omega)
+        omega
+      · omega
+    refine ⟨fromRanks (walk height) bounded steps,if_pos rfl,fun index away => ?_⟩
+    have same : walk height index = (chain.val.1 index).val := if_neg away
+    have total := rank chain index
+    exact Prod.ext (Fin.ext same) (Fin.ext (show
+      index.val - walk height index = (chain.val.2 index).val by omega))
+  obtain ⟨low,lowValue,lowAgrees⟩ := make _ le_rfl (Nat.le_succ _)
+  obtain ⟨high,highValue,highAgrees⟩ := make _ (Nat.le_succ _) le_rfl
+  have determined (first second : {other : Maximal.{u} m n //
+      ∀ index, index ≠ corner → objEquiv other.val index = objEquiv chain.val index})
+      (same : (first.val.val.1 corner).val = (second.val.val.1 corner).val) : first = second := by
+    apply Subtype.ext
+    refine nonDegenerate_ext₁ ?_ rfl
+    apply SSet.stdSimplex.ext
+    intro index
+    by_cases atCorner : index = corner
+    · rw [atCorner]; exact Fin.ext same
+    · exact congrArg Prod.fst ((first.property index atCorner).trans (second.property index atCorner).symm)
+  rw [Nat.card_eq_two_iff]
+  refine ⟨⟨low,lowAgrees⟩,⟨high,highAgrees⟩,fun same => ?_,Set.eq_univ_of_forall fun other => ?_⟩
+  · have value := congrArg (fun path => (path.val.val.1 corner).val) same
+    have := lowValue.symm.trans (value.trans highValue)
+    omega
+  · have start : (other.val.val.1 before).val = (chain.val.1 before).val :=
+      congrArg (fun pair => pair.1.val) (other.property before (fun same => by rw [same] at enter; omega))
+    have finish : (other.val.val.1 after).val = (chain.val.1 after).val :=
+      congrArg (fun pair => pair.1.val) (other.property after (fun same => by rw [same] at leave; omega))
+    have first := (grows other.val before corner (show before.val ≤ corner.val by omega)).1
+    have second := (grows other.val corner after (show corner.val ≤ after.val by omega)).1
+    rcases (show (other.val.val.1 corner).val = (chain.val.1 before).val ∨
+        (other.val.val.1 corner).val = (chain.val.1 before).val + 1 by omega) with equal | equal
+    · exact Or.inl (determined _ _ (equal.trans lowValue.symm))
+    · exact Or.inr (determined _ _ (equal.trans highValue.symm))
+abbrev InteriorCornerHasTwoCompletions := @p233_l30_corrected
 
 def p234_l06 (chain : Maximal.{u} m n) :
     C(GeometricSimplex (m + n), GeometricSimplex m × GeometricSimplex n) :=

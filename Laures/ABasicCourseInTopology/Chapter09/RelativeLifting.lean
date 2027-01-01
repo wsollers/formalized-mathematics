@@ -1,4 +1,4 @@
-import Laures.ABasicCourseInTopology.Chapter09.Retraction
+import Laures.ABasicCourseInTopology.Chapter09.CubeAutomorphism
 import Mathlib.Topology.Order.ProjIcc
 
 noncomputable section
@@ -110,5 +110,38 @@ lemma liftRelative {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p : 
     rw [stop,initial]
     change prescribed (radialExit (splitBox n ((splitBox n).symm z))) = prescribed z
     rw [Homeomorph.apply_symm_apply,fixed]
+
+-- The inclusion goes into the whole cube because of Errata Laures-031.
+theorem remark_9_5_2_corrected {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Y} :
+    SerreFibration p ↔ Continuous p ∧ ∀ (n : ℕ) (motion : C(I × Box n,Y))
+      (prescribed : C(↥(horn (Fin n)),X)), (∀ z, p (prescribed z) = motion z.val) →
+      ∃ lift : C(I × Box n,X), p ∘ lift = motion ∧ ∀ z : ↥(horn (Fin n)), lift z.val = prescribed z := by
+  constructor
+  · intro fibration
+    refine ⟨fibration.1,fun n motion prescribed agrees => ?_⟩
+    let spread : C(I × Box n,X) := prescribed.comp
+      ⟨fun z => ⟨radialExit z,(figure_9_5 (Fin n)).1 z⟩,radialExit.continuous.subtype_mk _⟩
+    have onHorn (z : ↥(horn (Fin n))) : spread z.val = prescribed z :=
+      congrArg prescribed (Subtype.ext ((figure_9_5 (Fin n)).2 z.property))
+    obtain ⟨lift,over,extendsHorn⟩ := liftRelative fibration motion spread spread.continuous.continuousOn
+      (fun z member => (congrArg p (onHorn ⟨z,member⟩)).trans (agrees ⟨z,member⟩))
+    exact ⟨lift,funext over,fun z => (extendsHorn z.property).trans (onHorn z)⟩
+  · rintro ⟨continuous,lifts⟩
+    refine ⟨continuous,fun n initial motion start => ?_⟩
+    obtain ⟨cube,ontoBottom⟩ := figure_9_4 (N := Fin n)
+    have bottom (z : ↥(horn (Fin n))) : (cube z.val).1 = 0 :=
+      ontoBottom.subset (mem_image_of_mem cube z.property)
+    obtain ⟨lift,over,extendsHorn⟩ := lifts n (motion.comp cube)
+      ⟨fun z => initial (cube z.val).2,
+        initial.continuous.comp (cube.continuous.comp continuous_subtype_val).snd⟩
+      (fun z => (start _).symm.trans (congrArg motion (Prod.ext (bottom z).symm rfl)))
+    refine ⟨lift.comp cube.symm,funext fun z => ?_,fun point => ?_⟩
+    · exact (congrFun over (cube.symm z)).trans (congrArg motion (cube.apply_symm_apply z))
+    · obtain ⟨z,member,lands⟩ := ontoBottom.superset (show ((0,point) : I × Box n) ∈ {w | w.1 = 0} from rfl)
+      change lift (cube.symm (0,point)) = initial point
+      rw [← lands,cube.symm_apply_apply]
+      refine (extendsHorn ⟨z,member⟩).trans ?_
+      exact congrArg (fun w => initial w.2) lands
+abbrev LiftingAgainstBottomAndSides := @remark_9_5_2_corrected
 
 end Laures.ABasicCourseInTopology.Chapter09

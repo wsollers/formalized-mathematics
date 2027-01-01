@@ -116,6 +116,86 @@ theorem p184_l40_connected (coveringMap : Covering p) (semilocal : Semilocal B) 
   exact (trivial.homeomorph _).symm.toHomotopyEquiv.simplyConnectedSpace
 abbrev SimplyConnectedByConnectedCovers := @p184_l40_connected
 
+-- Trivial means isomorphic to a product with a discrete fibre, as in the definition of a covering.
+def GloballyTrivial {Y : Type*} [TopologicalSpace Y] (q : Y → X) : Prop :=
+  ∃ (F : Type v) (_ : TopologicalSpace F) (_ : DiscreteTopology F) (e : X × F ≃ₜ Y),
+    ∀ z, q (e z) = z.1
+
+omit [LocallyPathConnectedSpace B] in
+lemma clopenInclusionCovers {s : Set X} (clopen : IsClopen s) : Covering (Subtype.val : s → X) := by
+  let sheets : Sheets (Subtype.val : s → X) s Unit := {
+    branch := fun _ u => u
+    continuousBranch := fun _ => continuous_id
+    openBranch := fun _ => IsOpenMap.id
+    over := fun _ _ => rfl
+    unique := fun _ _ overBase => ⟨(),Subtype.ext overBase.symm,fun _ _ => rfl⟩ }
+  intro x
+  by_cases inside : x ∈ s
+  · exact sheets.even clopen.isOpen continuous_subtype_val inside
+  · exact (IsEvenlyCovered.of_preimage_eq_empty (I := Empty) (clopen.compl.isOpen.mem_nhds inside)
+      (Set.eq_empty_of_forall_notMem fun z outside => outside z.property)).to_isEvenlyCovered_preimage
+
+omit [LocallyPathConnectedSpace B] in
+lemma trivialOverSimplyConnected [SimplyConnectedSpace X] [LocallyPathConnectedSpace X]
+    {Y : Type v} [TopologicalSpace Y] {q : Y → X} (cover : Covering q) : GloballyTrivial q := by
+  let base := Classical.arbitrary X
+  have lifts (x : X) (y : Y) (over : q y = x) :=
+    cover.existsUnique_continuousMap_lifts (ContinuousMap.id X) x y over
+  choose branch marked unique using fun y : Fiber q base => lifts base y.val y.property
+  letI : DiscreteTopology (Fiber q base) := (cover base).1
+  let total : X × Fiber q base → Y := fun z => branch z.2 z.1
+  have continuousTotal : Continuous total :=
+    continuous_prod_of_discrete_right.mpr fun y => (branch y).continuous
+  have over (z) : q (total z) = z.1 := congrFun (marked z.2).2 z.1
+  have localHomeo : IsLocalHomeomorph total := IsLocalHomeomorph.of_comp
+    ((show q ∘ total = Prod.fst from funext over) ▸
+      (example_8_1_3_product X (Fiber q base)).isLocalHomeomorph) cover.isLocalHomeomorph continuousTotal
+  have bijective : Function.Bijective total := by
+    constructor
+    · rintro ⟨x,y⟩ ⟨x',y'⟩ same
+      obtain rfl : x = x' := (over (x,y)).symm.trans ((congrArg q same).trans (over (x',y')))
+      have branches := (lifts x (branch y x) (over (x,y))).unique ⟨rfl,(marked y).2⟩ ⟨same.symm,(marked y').2⟩
+      have marks := (marked y).1.symm.trans ((congrArg (fun f => f base) branches).trans (marked y').1)
+      exact Prod.ext rfl (Subtype.ext marks)
+    · intro z
+      obtain ⟨through,⟨atPoint,section'⟩,_⟩ := lifts (q z) z rfl
+      let y : Fiber q base := ⟨through base,congrFun section' base⟩
+      have same := unique y through ⟨rfl,section'⟩
+      exact ⟨(q z,y),(congrArg (fun f => f (q z)) same).symm.trans atPoint⟩
+  exact ⟨Fiber q base,inferInstance,inferInstance,
+    (Equiv.ofBijective total bijective).toHomeomorphOfContinuousOpen continuousTotal localHomeo.isOpenMap,over⟩
+
+theorem p184_l40 [Nonempty X] (coveringMap : Covering p) (semilocal : Semilocal B) :
+    SimplyConnectedSpace X ↔
+      ∀ (Y : Type v) [TopologicalSpace Y] (q : Y → X), Covering q → GloballyTrivial q := by
+  letI := p177_l30 coveringMap
+  constructor
+  · exact fun simplyConnected _ _ _ cover => trivialOverSimplyConnected cover
+  intro allTrivial
+  apply (p184_l40_connected coveringMap semilocal).mpr
+  constructor
+  · refine { toPreconnectedSpace := preconnectedSpace_iff_clopen.mpr fun s clopen => ?_, toNonempty := inferInstance }
+    rcases s.eq_empty_or_nonempty with empty | ⟨x,inside⟩
+    · exact Or.inl empty
+    obtain ⟨F,_,_,e,over⟩ := allTrivial s Subtype.val (clopenInclusionCovers clopen)
+    refine Or.inr (Set.eq_univ_of_forall fun z => ?_)
+    have member := (e (z,(e.symm ⟨x,inside⟩).2)).property
+    rw [over] at member
+    exact member
+  · intro Y _ _ q cover
+    obtain ⟨F,_,_,e,over⟩ := allTrivial Y q cover
+    let y := Classical.arbitrary Y
+    let x := Classical.arbitrary X
+    letI : Subsingleton F := ⟨fun f g => by
+      have same := PreconnectedSpace.constant inferInstance
+        (continuous_snd.comp e.symm.continuous) (x := e (x,f)) (y := e (x,g))
+      simpa using same⟩
+    letI : Unique F := uniqueOfSubsingleton (e.symm y).2
+    have projection : q = (Homeomorph.prodUnique X F) ∘ e.symm := funext fun z => by
+      simpa using over (e.symm z)
+    exact projection ▸ (e.symm.trans (Homeomorph.prodUnique X F)).isHomeomorph
+abbrev SimplyConnectedWithoutNontrivialCovers := @p184_l40
+
 variable {P Q R : Cover.{u,u} B}
 
 def theorem_8_5_13 (P Q : Cover.{u,u} B) (simplyConnectedTotal : SimplyConnectedSpace P.total) {b : B}

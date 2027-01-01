@@ -30,6 +30,7 @@ theorem theorem_4_5_12_a (h : WeakDiagonal X) : T1Space X := by
   exact ⟨fun x => closedAgreement h continuous_id (continuous_const (y := x))⟩
 abbrev WeakSingletons := @theorem_4_5_12_a
 
+-- The hypothesis is failure of T1 because of Errata Laures-012.
 theorem p091_l20_corrected (h : ¬ T1Space X) :
     ∃ a b : X, a ≠ b ∧ ¬ DiscreteTopology (↥({a,b} : Set X)) := by
   rw [t1Space_iff_exists_open, Pairwise] at h

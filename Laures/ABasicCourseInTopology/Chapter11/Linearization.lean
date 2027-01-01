@@ -50,6 +50,7 @@ def p239_l19 (space : TopCat.{u}) :=
   SSet.toTop.obj (underlyingSet (LinearizedSingular.obj space))
 abbrev RealizedLinearization := p239_l19
 
+-- The complex is built from the groups themselves and normalised because of Errata Laures-044.
 abbrev p239_l21 : SimplicialObject AddCommGrpCat.{u} ≌ ChainComplex AddCommGrpCat ℕ :=
   Abelian.DoldKan.equivalence
 abbrev NormalizedChainEquivalence := p239_l21

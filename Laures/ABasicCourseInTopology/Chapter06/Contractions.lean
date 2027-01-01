@@ -48,6 +48,7 @@ theorem p123_l12_counterexample : Convex ℝ (∅ : Set ℝ) ∧ ¬ Contractible
   exact x.property
 abbrev EmptyConvexNotContractible := p123_l12_counterexample
 
+-- `hne : S.Nonempty` added because of Errata Laures-016.
 theorem p123_l12_corrected {S : Set E} (h : Convex ℝ S) (hne : S.Nonempty) :
     ContractibleSpace S := h.contractibleSpace hne
 abbrev NonemptyConvexContractible := @p123_l12_corrected

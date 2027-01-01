@@ -10,6 +10,7 @@ open CategoryTheory CategoryTheory.Limits TopologicalSpace Opposite
 universe u
 variable {X : TopCat.{u}}
 
+-- The index belongs to the presheaf, not to the open set, because of Errata Laures-032.
 def p215_l23_corrected {Index : Type u} (families : Index → SetPresheaf X) (region : Opens X) :
     Sections (∏ᶜ families) region ≅ ((index : Index) → Sections (families index) region) :=
   piObjIso families (op region) ≪≫ Types.productIso _

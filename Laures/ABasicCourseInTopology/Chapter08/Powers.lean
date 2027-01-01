@@ -34,6 +34,7 @@ def cyclicKernel : Multiplicative (ZMod n.natAbs) ≃* PowerKernel n := by
     map_mul' := fun a b => rootCharacter.map_add_eq_mul a.toAdd b.toAdd }
   exact rootsEquivalence.trans (kernelEquivRoots n).symm
 
+-- The count is the absolute value of `n` because of Errata Laures-020.
 theorem p163_l32 (z : Circle) : Nat.card (Fiber (PowerMap n) z) = n.natAbs := by
   let powerQuotient := Circle.isQuotientCoveringMap_zpow n
   obtain ⟨x,rootEquation⟩ := powerQuotient.surjective z

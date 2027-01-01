@@ -154,6 +154,7 @@ theorem p158_l34_counterexample :
   exact Circle.neg_ne_self 1 (congrArg Prod.fst e.symm)
 abbrev TranslationNotHomomorphism := p158_l34_counterexample
 
+-- The map is a homeomorphism, not a homomorphism, because of Errata Laures-019.
 theorem p158_l34_corrected (q : Torus) :
     ∃ e : Torus ≃ₜ Torus, e 1 = q ∧ ∀ p, e p = q * p :=
   ⟨Homeomorph.mulLeft q,mul_one q,fun _ => rfl⟩

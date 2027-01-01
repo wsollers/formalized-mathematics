@@ -113,6 +113,7 @@ section Triangles
 variable {Source Target : Type*} [Category* Source] [Category* Target]
   {left : Source ⥤ Target} {right : Target ⥤ Source}
 
+-- The co-unit starts at `L` after `R` because of Errata Laures-036.
 def exercise_10_2_167_forward (bijections : Adjunction.CoreHomEquiv left right) :
     Σ unitMap : 𝟭 Source ⟶ left ⋙ right,
       { counitMap : right ⋙ left ⟶ 𝟭 Target //

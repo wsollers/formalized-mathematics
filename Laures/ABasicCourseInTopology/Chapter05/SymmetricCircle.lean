@@ -53,6 +53,7 @@ end SymmetricCircle
 
 -- Supplied proof of the higher-degree assertion on p. 95. The retraction
 -- alone suffices; no description of its fibers is needed.
+-- `dimension : 2 ≤ n` added because of Errata Laures-015.
 theorem p103_l25_higher (n : ℕ) (dimension : 2 ≤ n) :
     ¬ Nonempty (SymmetricPower n (RealProjective 1) ≃ₜ RealProjective n) := by
   rintro ⟨e⟩

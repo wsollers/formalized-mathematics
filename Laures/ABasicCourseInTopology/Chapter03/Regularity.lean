@@ -56,6 +56,7 @@ theorem p062_l04_nonnormal_counterexample (h : UnrestrictedPointSeparation X) : 
   exact emptyNormal
 abbrev UnrestrictedForcesNormal := @p062_l04_nonnormal_counterexample
 
+-- The separation axiom only concerns points outside the closed set because of Errata Laures-006.
 theorem p062_l04_cube_corrected : T35Space X ↔
     ∃ (J : Type u) (f : X → J → I), IsEmbedding f := by
   constructor

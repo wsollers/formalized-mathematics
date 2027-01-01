@@ -66,6 +66,7 @@ theorem p067_l10 {U : J → Set X} (h : definition_4_1_1_cover U) (hp : Pseudoco
   exact (div_le_iff₀ (hpos x)).mp (hu.trans ((le_abs_self b).trans (by linarith)))
 abbrev PositiveUniformClearance := @p067_l10
 
+-- The radius is `δ/2` because of Errata Laures-007.
 theorem p067_l13_corrected {U : J → Set X} (h : definition_4_1_1_cover U) {δ : ℝ}
     (hd : 0 < δ) (hb : ∀ x, δ ≤ p066_l26 U x) : definition_4_1_8 U (δ/2) := by
   refine ⟨h, by positivity, fun x => ?_⟩

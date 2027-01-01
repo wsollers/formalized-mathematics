@@ -24,6 +24,7 @@ theorem theorem_6_2_2_counterexample : PairwiseJoined Empty ∧ ¬ ConnectedSpac
   ⟨(fun x => nomatch x), fun h => h.toNonempty.elim nofun⟩
 abbrev EmptyPairwiseJoined := theorem_6_2_2_counterexample
 
+-- `[Nonempty X]` added because of Errata Laures-003.
 theorem theorem_6_2_2_corrected [Nonempty X] (h : PairwiseJoined X) : ConnectedSpace X := by
   letI : PathConnectedSpace X := ⟨inferInstance,h⟩
   infer_instance

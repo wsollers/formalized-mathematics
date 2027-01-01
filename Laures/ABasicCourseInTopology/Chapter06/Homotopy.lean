@@ -166,6 +166,7 @@ theorem p124_l11 (s t : I) : Function.Bijective (p114_l21 (ContinuousMap.snd : C
   exact inj rfl
 abbrev CylinderProjectionAndSlices := @p124_l11
 
+-- `[Nonempty X]` added because of Errata Laures-017.
 theorem exercise_6_3_102_corrected [Nonempty X] :
     (∀ f g : C(X,Y), f.Nullhomotopic → g.Nullhomotopic → f.Homotopic g) ↔ PairwiseJoined Y := by
   refine ⟨fun h a b => (p121_l29 (X := X) a b).mp

@@ -51,6 +51,7 @@ theorem exercise_3_1_52_counterexample : RealLinks Empty ∧ ¬ ConnectedSpace E
   ⟨(fun x => nomatch x), fun h => h.toNonempty.elim nofun⟩
 abbrev EmptyHasVacuousLinks := exercise_3_1_52_counterexample
 
+-- `Nonempty X` added because of Errata Laures-003.
 theorem exercise_3_1_52_corrected (h : RealLinks X) : ConnectedSpace X ↔ Nonempty X := by
   refine ⟨fun hc => hc.toNonempty,fun hn =>
     { toPreconnectedSpace := preconnectedSpace_iff_univ.mpr ?_, toNonempty := hn }⟩

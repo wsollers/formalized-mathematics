@@ -18,6 +18,7 @@ def RealExtensions (X : Type*) [TopologicalSpace X] : Prop :=
   ∀ A : Set X, IsClosed A → ∀ f : A → ℝ, Continuous f →
     ∃ F : X → ℝ, Continuous F ∧ ∀ a : A, F a = f a
 
+-- `hg : Continuous g` added because of Errata Laures-004.
 theorem p057_l12_corrected {U V : Set X} (ho : IsOpen U) (hv : IsOpen V) (hc : U ∪ V = univ)
     {f g : X → ℝ} (hf : UrysohnFunction Uᶜ Vᶜ f) (hg : Continuous g) :
     let a := fun x => f x * g x
@@ -51,6 +52,7 @@ theorem p057_l17_counterexample :
     simpa [ax,bx,by'] using he x
 abbrev OpenCoverObstruction := p057_l17_counterexample
 
+-- `[NormalSpace X]` and `hg : Continuous g` added because of Errata Laures-004.
 theorem p057_l17_corrected [NormalSpace X] {ι : Type*} [Fintype ι] (U : ι → Set X)
     (ho : ∀ i, IsOpen (U i)) (hc : ⋃ i, U i = univ) (g : X → ℝ) (hg : Continuous g) :
     ∃ a : ι → X → ℝ, (∀ i, Continuous (a i) ∧ Function.support (a i) ⊆ U i) ∧
@@ -82,6 +84,7 @@ theorem example_3_2_4_ratio_counterexample :
   simpa using h.2.2.2 0 rfl
 abbrev EmptyDistanceObstruction := example_3_2_4_ratio_counterexample
 
+-- `sn : S.Nonempty` and `tn : T.Nonempty` added because of Errata Laures-005.
 theorem example_3_2_4_ratio_corrected (hs : IsClosed S) (ht : IsClosed T) (hd : Disjoint S T)
     (sn : S.Nonempty) (tn : T.Nonempty) :
     (∀ x, 0 < infDist x S + infDist x T) ∧

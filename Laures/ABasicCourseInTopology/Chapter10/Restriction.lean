@@ -102,6 +102,7 @@ def exercise_10_1_164 (source target : SetSheaf X) : SetSheaf X :=
   CategoryTheory.sheafHom source target
 abbrev SheafOfLocalMorphisms := @exercise_10_1_164
 
+-- The morphisms are between sheaves on the open set because of Errata Laures-033.
 def p216_l06_corrected (source target : SetSheaf X) (region : Opens X) :
     Sections (SheafOfLocalMorphisms source target).presheaf region ≃
       ((RestrictionToOpen region).obj source ⟶ (RestrictionToOpen region).obj target) :=

@@ -109,6 +109,7 @@ private lemma coneContinuous (base : U) : Continuous (fun pair : I × ThickPoint
       ((continuous_const.sub continuous_snd.subtype_val).smul
         (continuous_subtype_val.comp ((stdSimplex.continuous_map Fin.succ).comp continuous_fst.snd)))
 
+-- `base : U` added because of Errata Laures-045.
 theorem p242_l10_corrected (base : U) : ContractibleSpace (ThickPoint U) := by
   apply (contractible_iff_id_nullhomotopic _).mpr
   refine ⟨Quot.mk _ ⟨⦋0⦌, fun _ => base, stdSimplex.vertex 0⟩,

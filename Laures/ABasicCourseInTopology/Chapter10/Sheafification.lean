@@ -19,6 +19,7 @@ def theorem_10_3_2 (X : TopCat.{u}) :
       (TopCat.Sheaf.forget (Type u) X))
 abbrev SheafificationAdjunction := theorem_10_3_2
 
+-- The second morphisms are between presheaves because of Errata Laures-037.
 def p220_l27_corrected (family : SetPresheaf X) (target : SetSheaf X) :
     ((GeometricSheafification X).obj family ⟶ target) ≃ (family ⟶ target.presheaf) :=
   (SheafificationAdjunction X).homEquiv family target

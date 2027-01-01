@@ -87,6 +87,7 @@ abbrev p242_l27 := {region : Set X // region.Nonempty ∧
   ∃ indices : Set J, indices.Finite ∧ CoverIntersection cover indices = region}
 abbrev IntersectionPoset := @p242_l27
 
+-- The simplices are tuples of indices because of Errata Laures-046.
 def p242_l28_corrected : SSet.{u} where
   obj degree := {tuple : Fin (degree.unop.len + 1) → J //
     ∃ point, ∀ position, point ∈ cover (tuple position)}

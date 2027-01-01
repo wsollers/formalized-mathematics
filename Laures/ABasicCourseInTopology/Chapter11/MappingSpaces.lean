@@ -43,6 +43,7 @@ def p237_l25 : SSet.{u} where
     exact ConcreteCategory.hom_ext _ _ (restrictFamily_comp Y Z second.unop first.unop)
 abbrev ParameterizedMappingSet := p237_l25
 
+-- The comparison is between simplicial sets because of Errata Laures-043.
 def p237_l31_corrected [LocallyCompactSpace Y] :
     SingularFunctor.obj (TopCat.of C(Y,Z)) ≅ ParameterizedMappingSet Y Z :=
   NatIso.ofComponents (fun degree => (LocallyCompactParameters Y Z degree.unop.len).toIso)

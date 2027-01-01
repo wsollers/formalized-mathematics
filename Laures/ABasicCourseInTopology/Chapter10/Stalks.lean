@@ -122,12 +122,14 @@ def p217_l14 (support : X) (labels : Type u) :
     fun _ _ member => member)
 abbrev SkyscraperAtSupport := @p217_l14
 
+-- `specialization` goes from the support to the point because of Errata Laures-034.
 def p217_l15_corrected (support : X) (labels : Type u) {point : X}
     (specialization : support ⤳ point) :
     Stalk (Skyscraper support labels).presheaf point ≅ labels :=
   skyscraperPresheafStalkOfSpecializes support labels specialization
 abbrev SkyscraperOnClosure := @p217_l15_corrected
 
+-- `outside` excludes the closure of the support because of Errata Laures-034.
 def p217_l17_corrected (support : X) (labels : Type u) {point : X}
     (outside : ¬ support ⤳ point) :
     Unique (Stalk (Skyscraper support labels).presheaf point) :=
