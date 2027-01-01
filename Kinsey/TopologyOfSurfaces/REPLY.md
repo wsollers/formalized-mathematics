@@ -154,3 +154,15 @@
 - Searches with no result: In §8.2, “uniformly close”, “vertex values”, “sufficiently fine”, “informal”. The wording used on p. 177 is “small enough”.
 - Page image checked: yes
 - My reading: I read p. 175 as motivation because the next definition strengthens the test and the example immediately illustrates the danger. Vertex agreement alone gives no uniform bound, but the proof uses whole stars, so I would leave this out of the errata.
+
+## Kinsey-053, round 1
+- Answer: supports the objection
+- Source: L. Christine Kinsey, *Topology of Surfaces*, Springer-Verlag, 1993, first edition, first printing (PDF p. 2). I could not verify the passage in the [corrected second printing listed for 1997](https://www.kriso.lv/topology-surfaces-1st-ed-1993-corr-db-9780387941028.html).
+- Evidence:
+  - §4.2, Figs. 4.28–29, printed pp. 70–71 (PDF 76–77). The last line ends with “identified in” above a blank lower margin. The next page starts by directing the reader to Fig. 4.29, then discusses the projective plane. The break is visible on the page images themselves.
+  - §4.1, Figs. 4.10–14, printed pp. 60–62 (PDF 66–68), describes edge and vertex neighborhoods and the arrow convention for gluing. Def. 4.5, printed pp. 64–65 (PDF 70–71), requires Hausdorff separation and local open discs for a surface. Compactness and connectedness are not part of that definition.
+  - §4.3, Def. 4.11 and Figs. 4.40–43, printed pp. 76–77 (PDF 82–83), distinguishes the pairing condition on edges from the requirement that triangles around each vertex form one cycle. This matters if extra vertex identifications are allowed.
+  - §4.4, Thm. 4.14, Steps 1–3 and 5, printed pp. 79–81, 83 (PDF 85–87, 89). Starting from a compact connected surface, Kinsey pairs each outer edge with exactly one other edge. She treats both relative directions and explicitly handles adjacent opposing and adjacent twisted pairs. On p. 81 the prose and captions interchange the references to Figs. 4.48 and 4.49. Exercise 4.17, printed p. 86 (PDF 92), asks for identification of surfaces from boundary labels. None of these passages supplies the missing ending.
+- Searches with no result: In the book, “even number of edges”, “even number of sides”, “edge pairing”, “paired edges” and “pairwise identification”. After p. 71, “even-sided”, “Figure 4.28” and “edges identified in” gave no repetition. Web searches for “any even-sided polygon with the edges identified” and “Kinsey Topology of Surfaces errata page 70” yielded no verified completion or official correction.
+- Page image checked: yes
+- My reading: The break is genuine in this copy, but I cannot establish the missing words or rule out a stronger claim. For a single polygonal disc with only the identifications induced by matching distinct edges in pairs, either direction and adjacency are compatible with a compact connected surface without boundary, since each vertex class joins the corner sectors in one cycle and the quotient preserves compactness and connectedness.
