@@ -4,13 +4,12 @@ import Mathlib.Data.Nat.Pairing
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
 theorem boxRI {s : Set ℝ} (h : (frontier s).Countable) (w : ℝ) :
     RiemannIntegrable (s.indicator (fun _ => w)) 0 1 := by
-  apply corollary_8_19 zero_lt_one
+  apply countableJumpsIntegrable zero_lt_one
   · refine ⟨|w|,fun z _ => ?_⟩
     by_cases hz : z ∈ s <;> simp [hz]
   · apply h.mono
@@ -61,7 +60,7 @@ theorem exercise_7_4_7_a : ∃ u : ℕ → ℝ → ℝ, (∀ i, RiemannIntegrabl
     tendsto_atTop_mono (fun i => le_add_of_nonneg_right zero_le_one) tendsto_natCast_atTop_atTop
   apply u.congr
   intro i
-  rw [← (theorem_8_17_value ((pulses w).1 i)).2]
+  rw [← (taggedValue ((pulses w).1 i)).2]
   unfold w width; field_simp
 abbrev DivergingPulseAreas := @exercise_7_4_7_a
 

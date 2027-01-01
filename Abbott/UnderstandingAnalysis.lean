@@ -193,6 +193,11 @@ import Abbott.UnderstandingAnalysis.Chapter06.Density
 import Abbott.UnderstandingAnalysis.Chapter06.Hinges
 import Abbott.UnderstandingAnalysis.Chapter06.Boundary
 import Abbott.UnderstandingAnalysis.Chapter06.Grids
+import Abbott.UnderstandingAnalysis.Chapter07.Partitions
+import Abbott.UnderstandingAnalysis.Chapter07.AlmostContinuity
+import Abbott.UnderstandingAnalysis.Chapter07.IntegralAlgebra
+import Abbott.UnderstandingAnalysis.Chapter07.SmallCovers
+import Abbott.UnderstandingAnalysis.Chapter07.IndicatorSums
 import Abbott.UnderstandingAnalysis.Chapter07.Darboux
 import Abbott.UnderstandingAnalysis.Chapter07.Criterion
 import Abbott.UnderstandingAnalysis.Chapter07.Limits

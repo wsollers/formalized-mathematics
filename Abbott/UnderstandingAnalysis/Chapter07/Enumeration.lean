@@ -3,13 +3,11 @@ import Abbott.UnderstandingAnalysis.Chapter04.Jumps
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
+open Chapter03 (RationalPoints)
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
-open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
-open Bruckner.ElementaryRealAnalysis.Chapter06
 open scoped Classical
 variable {u : ℕ → ℝ}
 noncomputable def enumerated (u : ℕ → ℝ) (n : ℕ) := RealCharacteristic (u '' Iic n)
@@ -22,7 +20,7 @@ theorem theorem_P256L005 (h : range u = RationalPoints) :
     have k := (finite_Iic n).image u
     exact charRI (by rw [k.isClosed.closure_eq]; exact k.countable.measure_zero _) zero_lt_one
   intro z _
-  unfold enumerated RealCharacteristic Bruckner.ElementaryRealAnalysis.Chapter05.p318_l29
+  unfold enumerated RealCharacteristic
   apply tendsto_const_nhds.congr'
   by_cases k : z ∈ RationalPoints
   · rw [indicator_of_mem k]
@@ -55,7 +53,7 @@ theorem exercise_7_3_5_b {v : ℕ → ℝ → ℝ} (r : a < b) (h : ∀ n, Globa
     (t : TendstoUniformlyOn v f atTop (Icc a b)) : RiemannIntegrable f a b := by
   apply exercise_7_2_5 _ t
   intro i
-  apply corollary_8_19 r (h i)
+  apply countableJumpsIntegrable r (h i)
   exact (k i).countable.mono fun z hz w => hz.2 (ContinuousAt.continuousWithinAt w)
 abbrev UniformFiniteJumps := @exercise_7_3_5_b
 
@@ -79,7 +77,7 @@ theorem exercise_7_3_6_a (h : Function.Injective u) (k : range u = RationalPoint
   apply example_7_3_3
   apply transferRI r
   intro z hz
-  dsimp only [RealCharacteristic,Bruckner.ElementaryRealAnalysis.Chapter05.p318_l29]
+  dsimp only [RealCharacteristic]
   by_cases e : z ∈ RationalPoints
   · have v : z ∈ RationalPoints ∩ Icc 0 1 := ⟨e,hz⟩; rw [← k] at v
     obtain ⟨j,rfl⟩ := v
@@ -98,14 +96,14 @@ theorem exercise_7_3_6_b (h : Function.Injective u) :
   have v (i : ℕ) : w (u i) = 1/(i+1:ℝ) := by
     unfold w
     rw [tsum_eq_single i]
-    · simp [RealCharacteristic,Bruckner.ElementaryRealAnalysis.Chapter05.p318_l29]
+    · simp [RealCharacteristic]
     intro j hj
-    simp [RealCharacteristic,Bruckner.ElementaryRealAnalysis.Chapter05.p318_l29,h.eq_iff,Ne.symm hj]
+    simp [RealCharacteristic,h.eq_iff,Ne.symm hj]
   have z (x) (hx : x ∉ range u) : w x = 0 := by
     unfold w
-    simp [RealCharacteristic,Bruckner.ElementaryRealAnalysis.Chapter05.p318_l29,
+    simp [RealCharacteristic,
       show ∀ i, x ≠ u i from fun i e => hx ⟨i,e.symm⟩]
-  refine corollary_8_19 zero_lt_one ⟨1,?_⟩ ?_
+  refine countableJumpsIntegrable zero_lt_one ⟨1,?_⟩ ?_
   · intro x _
     change |w x| ≤ 1
     by_cases e : x ∈ range u

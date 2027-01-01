@@ -4,16 +4,14 @@ import Abbott.UnderstandingAnalysis.Chapter06.Inheritance
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
-open Bruckner.ElementaryRealAnalysis.Chapter06
 variable {u : ℕ → ℝ → ℝ}
 
 theorem theorem_7_6_5 (hab : a < b) (h : GloballyBoundedOn f (Icc a b)) :
     RiemannIntegrable f a b ↔ volume (Chapter06.badSet f (Icc a b)) = 0 := by
-  rw [theorem_8_17 hab, and_iff_right h,definition_6_30_iff]; rfl
+  rw [integrableIff hab,and_iff_right h,discontinuitiesNull]; rfl
 abbrev LebesgueCriterion := @theorem_7_6_5
 
 theorem badNull (h : RiemannIntegrable f a b) : volume (Chapter06.badSet f (Icc a b)) = 0 :=
@@ -64,7 +62,7 @@ theorem theorem_7_4_1 (hc : c ∈ Ioo a b) :
   have k (h : RiemannIntegrable f a b) := And.intro
     (restrictRI h hc.1 (Icc_subset_Icc_right hc.2.le))
     (restrictRI h hc.2 (Icc_subset_Icc_left hc.1.le))
-  exact ⟨⟨k,fun h => (theorem_8_22 h.1 h.2).1⟩,fun h => (theorem_8_22 (k h).1 (k h).2).2.symm⟩
+  exact ⟨⟨k,fun h => (joinedIntegral h.1 h.2).1⟩,fun h => (joinedIntegral (k h).1 (k h).2).2.symm⟩
 abbrev AdjacentIntervals := @theorem_7_4_1
 
 theorem theorem_7_3_2 (hab : a < b) (hb : GloballyBoundedOn f (Icc a b))

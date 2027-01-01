@@ -1,9 +1,9 @@
 import Abbott.UnderstandingAnalysis.Chapter07.Darboux
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
@@ -11,7 +11,7 @@ theorem sumBounds (h : RiemannIntegrable f a b) (hp : IntervalPartition a b n p)
     (∫ z in a..b, f z) ∈ Icc (LowerSum f n p) (UpperSum f n p) := by
   obtain ⟨ha,hb,_⟩ := riemannFacts h
   obtain ⟨l,_,u⟩ := exercise_7_2_1 ha hb hp
-  obtain ⟨e,v⟩ := exercise_8_10_1_d_corrected h
+  obtain ⟨e,v⟩ := darbouxValues h
   rw [e,v] at u; exact ⟨l.trans_eq v,u⟩
 
 theorem exercise_7_2_3_a (hab : a < b) (hb : GloballyBoundedOn f (Icc a b)) :
@@ -41,7 +41,9 @@ theorem exercise_7_2_3_a_limits (h : RiemannIntegrable f a b) {N : ℕ → ℕ} 
     rw [Real.dist_eq,abs_lt] <;> constructor <;> linarith [(v k).1,(v k).2]
 abbrev SumLimits := @exercise_7_2_3_a_limits
 
-theorem exercise_7_2_3_c : HasRiemannIntegral id 0 1 (1/2) := p555_l23_counterexample.1
+theorem exercise_7_2_3_c : HasRiemannIntegral id 0 1 (1/2) :=
+  (riemannIntegral_iff (continuousPiece zero_lt_one continuousOn_id)).mpr (by
+    simp only [id_eq]; rw [integral_id]; norm_num)
 abbrev IdentityIntegral := @exercise_7_2_3_c
 
 theorem exercise_7_2_4 (hb : GloballyBoundedOn f (Icc a b)) (hp : IntervalPartition a b n p)
@@ -67,10 +69,10 @@ theorem exercise_7_2_4 (hb : GloballyBoundedOn f (Icc a b)) (hp : IntervalPartit
         by_cases q : j = i
         · subst j; simpa
         simp [Function.update_of_ne q,(hp.2.2.2 j hj).le]
-      have w := exercise_8_2_17_d hb hp t
+      have w := taggedBetween hb hp t
       exact le_antisymm (w.2.trans_eq e.symm) w.1
     have w := (l z hz).trans (l _ (left_mem_Icc.mpr k.le)).symm
-    unfold TaggedSum p510_l19 at w
+    unfold TaggedSum at w
     rw [← Finset.add_sum_erase _ _ (Finset.mem_range.mpr hi),
         ← Finset.add_sum_erase (Finset.range n) (fun j => (p (j+1)-p j)*f (Function.update p i (p i) j)) (Finset.mem_range.mpr hi)] at w
     simp only [Function.update_self] at w

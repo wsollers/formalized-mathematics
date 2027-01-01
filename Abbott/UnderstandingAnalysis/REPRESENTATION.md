@@ -345,12 +345,13 @@ divergence theorem for the full sequence of even degrees.
 
 ## Chapter 7
 
-The chapter reuses the partition, tagged sum and Darboux sum definitions
-in Bruckner’s Elementary Real Analysis. A partition has a positive number
+The partition, tagged sum and Darboux sum definitions are in
+Chapter07/Partitions. A partition has a positive number
 of strictly increasing cells. The tagged definition of HasRiemannIntegral
 therefore uses a < b. The Darboux criterion and the arbitrarily small
 upper-minus-lower sum criterion give Abbott’s equivalent formulations.
-Theorem 8.17 of the Bruckner development identifies the resulting value
+Chapter07/AlmostContinuity shows that integrability is almost everywhere
+continuity of a bounded function, and identifies the resulting value
 with Mathlib’s interval integral. The latter also handles reversed and
 coincident endpoints. Lebesgue integrability alone does not imply
 Riemann integrability, as the example of Dirichlet’s function shows.
@@ -371,12 +372,12 @@ is bounded. The reciprocal counterexample shows why this condition
 matters when the range omits a limit point.
 
 The construction in Exercises 7.6.15–17 uses a smooth oscillating
-function on each gap from the Bruckner development. Stages activate
+function on each gap from Chapter07/GapWaves. Stages activate
 successive gaps in a listing. The square bound gives zero derivative at
 Cantor points. For Abbott’s modified deletion lengths, the remaining
 length tends to 2/3. The separate existence proof for a bounded
 nonintegrable derivative uses a positive-measure Cantor set from the
-same development.
+same module.
 
 In the epilogue, finite rational prefixes converge pointwise to
 Dirichlet’s function and the Lebesgue integral of the limit is zero.

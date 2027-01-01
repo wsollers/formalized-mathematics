@@ -1,40 +1,39 @@
+import Abbott.UnderstandingAnalysis.Chapter07.IndicatorSums
 import Abbott.UnderstandingAnalysis.Chapter07.Darboux
-import Bruckner.ElementaryRealAnalysis.Chapter08.RiemannReciprocals
-import Bruckner.ElementaryRealAnalysis.Chapter08.IntegralChallenges
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
 theorem theorem_7_4_2_i (h : RiemannIntegrable f a b) (k : RiemannIntegrable g a b) :
     RiemannIntegrable (fun z => f z+g z) a b ∧
     (∫ z in a..b, f z+g z) = (∫ z in a..b, f z)+(∫ z in a..b, g z) := by
-  simpa using theorem_8_23 h k 1 1
+  simpa using linearIntegral h k 1 1
 abbrev IntegralAddition := @theorem_7_4_2_i
 
 theorem theorem_7_4_2_ii (h : RiemannIntegrable f a b) (c : ℝ) :
     RiemannIntegrable (fun z => c*f z) a b ∧ (∫ z in a..b, c*f z) = c*(∫ z in a..b, f z) := by
-  simpa using theorem_8_23 h h c 0
+  simpa using linearIntegral h h c 0
 abbrev IntegralScaling := @theorem_7_4_2_ii
 
 theorem theorem_7_4_2_iii (h : RiemannIntegrable f a b) (k : ∀ z ∈ Icc a b, f z ∈ Icc c d) :
     (∫ z in a..b, f z) ∈ Icc (c*(b-a)) (d*(b-a)) := by
   have r := (riemannFacts h).1
   have s (y : ℝ) := theorem_7_2_9 (f := fun _ => y) r continuousOn_const
-  simpa [mul_comm] using And.intro (theorem_8_24 (s c) h fun z hz => (k z hz).1)
-    (theorem_8_24 h (s d) fun z hz => (k z hz).2)
+  simpa [mul_comm] using And.intro (orderedIntegral (s c) h fun z hz => (k z hz).1)
+    (orderedIntegral h (s d) fun z hz => (k z hz).2)
 abbrev IntegralBounds := @theorem_7_4_2_iii
 
 theorem theorem_7_4_2_iv (h : RiemannIntegrable f a b) (k : RiemannIntegrable g a b)
     (r : ∀ z ∈ Icc a b, f z ≤ g z) : (∫ z in a..b, f z) ≤ ∫ z in a..b, g z :=
-  theorem_8_24 h k r
+  orderedIntegral h k r
 abbrev IntegralOrder := @theorem_7_4_2_iv
 
 theorem theorem_7_4_2_v (h : RiemannIntegrable f a b) : RiemannIntegrable (fun z => |f z|) a b ∧
-    |∫ z in a..b, f z| ≤ ∫ z in a..b, |f z| := theorem_8_25 h
+    |∫ z in a..b, f z| ≤ ∫ z in a..b, |f z| := absoluteValueIntegral h
 abbrev AbsoluteIntegral := @theorem_7_4_2_v
 
 theorem definition_7_4_3 (f : ℝ → ℝ) (a b c : ℝ) : (∫ z in b..a, f z) = -(∫ z in a..b, f z) ∧
@@ -60,7 +59,7 @@ theorem exercise_7_4_2_b (h : IntervalIntegrable f volume a c) (k : IntervalInte
 abbrev ArbitraryOrder := @exercise_7_4_2_b
 
 theorem exercise_7_4_3_a : ∃ g : ℝ → ℝ, (∀ z, |g z| = 1) ∧ RiemannIntegrable (fun z => |g z|) 0 1 ∧
-    ¬ RiemannIntegrable g 0 1 := exercise_8_6_11
+    ¬ RiemannIntegrable g 0 1 := absoluteValueHides
 abbrev AbsoluteConverse := @exercise_7_4_3_a
 
 theorem exercise_7_4_3_c (hab : a < b) (h : ContinuousOn f (Icc a b)) (k : ∀ z ∈ Icc a b, 0 ≤ f z)
@@ -91,16 +90,16 @@ theorem exercise_7_4_6_a (h : |x| ≤ M) (k : |y| ≤ M) : |x^2-y^2| ≤ 2*M * |
 abbrev SquareDifference := @exercise_7_4_6_a
 
 theorem exercise_7_4_6_b (h : RiemannIntegrable f a b) : RiemannIntegrable (fun z => (f z)^2) a b := by
-  simpa [sq] using exercise_8_6_2 h h
+  simpa [sq] using productIntegrable h h
 abbrev IntegralSquare := @exercise_7_4_6_b
 
 theorem exercise_7_4_6_c (h : RiemannIntegrable f a b) (k : RiemannIntegrable g a b) :
-    RiemannIntegrable (fun z => f z*g z) a b := exercise_8_6_2 h k
+    RiemannIntegrable (fun z => f z*g z) a b := productIntegrable h k
 abbrev IntegralProduct := @exercise_7_4_6_c
 
 theorem exercise_7_4_11 : ∃ f g : ℝ → ℝ, GloballyBoundedOn f (Icc 0 1) ∧ GloballyBoundedOn g (Icc 0 1) ∧
     UpperIntegral (fun z => f z+g z) 0 1 < UpperIntegral f 0 1 + UpperIntegral g 0 1 :=
-  exercise_8_10_1_e_strict
+  upperIntegralStrict
 abbrev UpperIntegralFailure := @exercise_7_4_11
 
 end Abbott.UnderstandingAnalysis.Chapter07

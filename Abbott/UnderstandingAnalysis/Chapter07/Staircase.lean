@@ -6,7 +6,6 @@ import Abbott.UnderstandingAnalysis.Chapter04.Series
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
@@ -38,8 +37,8 @@ theorem exercise_7_4_8 : HasRiemannIntegral (fun z => ∑' i, stair i z) 0 1 (2/
         (show RiemannIntegrable (stair i) 0 1 from ⟨_,stairArea i⟩)
       rw [show partialSum stair (i+1) = fun z => partialSum stair i z + stair i z by
         ext z; simp [partialSum,Finset.sum_range_succ],Finset.sum_range_succ]
-      exact (riemannIntegral_iff w.1).mpr (by rw [w.2,← (theorem_8_17_value ih).2,
-        ← (theorem_8_17_value (stairArea i)).2])
+      exact (riemannIntegral_iff w.1).mpr (by rw [w.2,← (taggedValue ih).2,
+        ← (taggedValue (stairArea i)).2])
   have u : UniformSeries stair (fun z => ∑' i, stair i z) (Icc 0 1) := by
     apply corollary_6_4_5 Chapter04.weightSummable
     intro i z _
@@ -52,7 +51,7 @@ theorem exercise_7_4_8 : HasRiemannIntegral (fun z => ∑' i, stair i z) 0 1 (2/
     convert! p.sub q using 1
     norm_num
   apply (riemannIntegral_iff r).mpr
-  exact tendsto_nhds_unique (s.tendsto_sum_nat.congr fun i => (theorem_8_17_value (h i)).2) t
+  exact tendsto_nhds_unique (s.tendsto_sum_nat.congr fun i => (taggedValue (h i)).2) t
 abbrev StairSeries := @exercise_7_4_8
 
 end Abbott.UnderstandingAnalysis.Chapter07

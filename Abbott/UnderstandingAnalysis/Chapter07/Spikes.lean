@@ -1,11 +1,11 @@
 import Abbott.UnderstandingAnalysis.Chapter07.Limits
 import Abbott.UnderstandingAnalysis.Chapter07.Criterion
 import Abbott.UnderstandingAnalysis.Chapter04.Dirichlet
+import Mathlib.Topology.Compactness.CountablyCompact
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
@@ -38,7 +38,7 @@ theorem popcornZero (z : ℝ) (h : Irrational z) : thomae z = 0 := dif_neg h
 
 theorem theorem_P235L001 : HasRiemannIntegral thomae 0 1 0 := by
   have h : RiemannIntegrable thomae 0 1 := by
-    apply corollary_8_19 zero_lt_one ⟨1,fun z _ => by rw [abs_of_nonneg (popcornBounds z).1]; exact (popcornBounds z).2⟩
+    apply countableJumpsIntegrable zero_lt_one ⟨1,fun z _ => by rw [abs_of_nonneg (popcornBounds z).1]; exact (popcornBounds z).2⟩
     apply (countable_range ((↑) : ℚ → ℝ)).mono
     intro z hz
     by_contra e
@@ -68,7 +68,7 @@ theorem exercise_7_3_2_b (e : 0 < ε) : {z ∈ Icc (0:ℝ) 1 | ε/2 ≤ thomae z
 abbrev FinitePeaks := @exercise_7_3_2_b
 
 theorem exercise_7_3_2_c (e : 0 < ε) : ∃ n p, IntervalPartition 0 1 n p ∧ UpperSum thomae n p < ε :=
-  zeroSmall ⟨_,theorem_P235L001⟩ (theorem_8_17_value theorem_P235L001).2.symm e
+  zeroSmall ⟨_,theorem_P235L001⟩ (taggedValue theorem_P235L001).2.symm e
 abbrev PopcornUpper := @exercise_7_3_2_c
 
 theorem exercise_7_6_1_a (hp : IntervalPartition 0 1 n p) : LowerSum thomae n p = 0 := exercise_7_3_2_a hp
@@ -82,7 +82,7 @@ abbrev PopcornUpperAgain := @exercise_7_6_1_c
 
 theorem exercise_7_4_3_b : RiemannIntegrable thomae 0 1 ∧ (∀ x, 0 ≤ thomae x) ∧
     {x ∈ Icc (0:ℝ) 1 | 0 < thomae x}.Infinite ∧ (∫ x in (0:ℝ)..1, thomae x) = 0 := by
-  refine ⟨⟨_,theorem_P235L001⟩,fun z => (popcornBounds z).1,?_,(theorem_8_17_value theorem_P235L001).2.symm⟩
+  refine ⟨⟨_,theorem_P235L001⟩,fun z => (popcornBounds z).1,?_,(taggedValue theorem_P235L001).2.symm⟩
   apply ((Set.Icc_infinite (by norm_num : (0:ℚ)<1)).image Rat.cast_injective.injOn).mono
   rintro _ ⟨q,hq,rfl⟩
   exact ⟨⟨by exact_mod_cast hq.1, by exact_mod_cast hq.2⟩,(theorem_P125L054 q).1⟩

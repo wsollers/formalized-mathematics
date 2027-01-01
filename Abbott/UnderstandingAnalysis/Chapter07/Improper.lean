@@ -6,7 +6,6 @@ import Mathlib.Order.SuccPred.IntervalSucc
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
@@ -37,7 +36,7 @@ theorem rippleSegment (l : 0 < a) (r : a < b) :
   have k : ContinuousOn (deriv ripple) (Icc a b) := by
     intro z hz
     exact ((rippleSmooth (l.trans_le hz.1)).derivWithin (m := 0) (by simp)).continuousAt.continuousWithinAt
-  exact theorem_8_27 (theorem_7_2_9 r k) (fun z _ => (rippleDiff z).hasDerivAt.hasDerivWithinAt)
+  exact integralOfDerivative (theorem_7_2_9 r k) (fun z _ => (rippleDiff z).hasDerivAt.hasDerivWithinAt)
 noncomputable def node (i : ℕ) := √(width i)
 theorem nodePos (i : ℕ) : 0 < node i := Real.sqrt_pos.mpr (widthBounds i).1
 theorem nodeAnti : StrictAnti node := by
@@ -57,7 +56,7 @@ theorem theorem_P257L010 : Differentiable ℝ ripple ∧
   · apply (tendsto_const_nhds.sub ((rippleDiff.continuous.tendsto 0).mono_left
       nhdsWithin_le_nhds)).congr'
     filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with z hz
-    exact (theorem_8_17_value (rippleSegment hz.1 hz.2)).2
+    exact (taggedValue (rippleSegment hz.1 hz.2)).2
   intro h
   let S (i : ℕ) := Ioc (node (i+1)) (node i)
   have d : Pairwise (Disjoint on S) := nodeAnti.antitone.pairwise_disjoint_on_Ioc_succ
@@ -73,7 +72,7 @@ theorem theorem_P257L010 : Differentiable ℝ ripple ∧
   apply Summable.of_nonneg_of_le (fun i => by positivity) _ t
   intro i
   have k := nodeAnti (Nat.lt_succ_self i)
-  have e := (theorem_8_17_value (rippleSegment (nodePos _) k)).2
+  have e := (taggedValue (rippleSegment (nodePos _) k)).2
   rw [intervalIntegral.integral_of_le k.le] at e
   unfold S
   rw [← e,rippleNode,rippleNode,pow_succ (-1:ℝ) (i+1),

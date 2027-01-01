@@ -1,19 +1,18 @@
+import Abbott.UnderstandingAnalysis.Chapter07.SmallCovers
+import Abbott.UnderstandingAnalysis.Chapter07.IndicatorSums
 import Abbott.UnderstandingAnalysis.Chapter07.Spikes
-import Bruckner.ElementaryRealAnalysis.Chapter08.RiemannExamplesCriterion
 import Abbott.UnderstandingAnalysis.Chapter03.TopologyDetails
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
+open Chapter03 (RationalPoints)
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
-open Bruckner.ElementaryRealAnalysis.Chapter06
-open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
 variable {S : Set ℝ}
 theorem charBound (S : Set ℝ) (x : ℝ) : |RealCharacteristic S x| ≤ 1 := by
-  by_cases h : x ∈ S <;> simp [RealCharacteristic,Bruckner.ElementaryRealAnalysis.Chapter05.p318_l29,h]
+  by_cases h : x ∈ S <;> simp [RealCharacteristic,h]
 theorem charRI (h : volume (closure S) = 0) (r : a < b) :
     HasRiemannIntegral (RealCharacteristic S) a b 0 := by
   have k (z : ℝ) (hz : z ∉ closure S) : RealCharacteristic S z = 0 :=
@@ -22,7 +21,7 @@ theorem charRI (h : volume (closure S) = 0) (r : a < b) :
     (nullSupport h k a b).symm
 
 theorem example_7_3_3 : ¬ RiemannIntegrable (RealCharacteristic RationalPoints) 0 1 :=
-  exercise_8_6_1 zero_lt_one
+  indicatorNotIntegrable zero_lt_one
 abbrev DirichletObstruction := @example_7_3_3
 
 theorem exercise_7_3_3 : HasRiemannIntegral (RealCharacteristic (range (fun n : ℕ => 1/(n+1:ℝ)))) 0 1 0 := by
@@ -40,15 +39,15 @@ abbrev CountableChange := @exercise_7_3_7_b
 
 theorem exercise_7_3_9_a (r : a < b) (h : GloballyBoundedOn f (Icc a b))
     (k : HasSmallFiniteCovers (Chapter06.badSet f (Icc a b))) : RiemannIntegrable f a b :=
-  (theorem_7_6_5 r h).mpr ((definition_6_30_iff _).mp (smallFiniteCovers_null k))
+  (theorem_7_6_5 r h).mpr ((nullIff _).mp (finiteCoversNull k))
 abbrev ContentCriterion := @exercise_7_3_9_a
 
 theorem exercise_7_3_9_b (h : S.Finite) : HasSmallFiniteCovers S :=
-  smallFiniteCovers_of_compact h.isCompact ((definition_6_30_iff _).mpr (h.countable.measure_zero _))
+  compactFiniteCovers h.isCompact ((nullIff _).mpr (h.countable.measure_zero _))
 abbrev FiniteContent := @exercise_7_3_9_b
 
 theorem exercise_7_3_9_c : HasSmallFiniteCovers cantorSet :=
-  p408_l18.mp ((definition_6_30_iff _).mpr Chapter03.theorem_P098L102)
+  cantorSmallCovers.mp ((nullIff _).mpr Chapter03.theorem_P098L102)
 abbrev CantorContent := @exercise_7_3_9_c
 
 theorem exercise_7_3_9_d : HasRiemannIntegral (RealCharacteristic cantorSet) 0 1 0 :=
@@ -75,7 +74,7 @@ abbrev CantorJumps := @exercise_7_6_2_a
 theorem exercise_7_6_2_b : RiemannIntegrable (RealCharacteristic cantorSet) 0 1 := ⟨_,exercise_7_3_9_d⟩
 abbrev CantorIntegrable := @exercise_7_6_2_b
 
-theorem definition_7_6_1 (S : Set ℝ) : IsNullSet S ↔ volume S = 0 := definition_6_30_iff _
+theorem definition_7_6_1 (S : Set ℝ) : IsNullSet S ↔ volume S = 0 := nullIff _
 abbrev NullCover := @definition_7_6_1
 
 theorem example_7_6_2 (h : S.Finite) : volume S = 0 := h.countable.measure_zero _

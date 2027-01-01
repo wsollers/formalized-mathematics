@@ -1,15 +1,14 @@
 import Abbott.UnderstandingAnalysis.Chapter07.Limits
+import Abbott.UnderstandingAnalysis.Chapter07.SmallCovers
 import Abbott.UnderstandingAnalysis.Chapter03.Compact
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
 open Metric
-open Bruckner.ElementaryRealAnalysis.Chapter06
 variable {K : Set ℝ} {α β : ℝ}
 def quiet (f : ℝ → ℝ) (K : Set ℝ) (α x : ℝ) : Prop :=
   ∃ U : Set ℝ, IsOpen U ∧ x ∈ U ∧ ∀ y ∈ K ∩ U, ∀ z ∈ K ∩ U, |f y-f z| < α
@@ -67,8 +66,8 @@ abbrev CompactEquivalences := @theorem_7_6_4
 
 theorem exercise_7_6_9 (h : volume (Chapter06.badSet f (Icc a b)) = 0) (p : 0 < α) :
     HasSmallFiniteCovers (loud f (Icc a b) α) :=
-  smallFiniteCovers_of_compact (isCompact_Icc.of_isClosed_subset (exercise_7_6_8 isClosed_Icc)
-    (fun _ hz => hz.1)) ((definition_6_30_iff _).mpr (measure_mono_null (exercise_7_6_7_a p) h))
+  compactFiniteCovers (isCompact_Icc.of_isClosed_subset (exercise_7_6_8 isClosed_Icc)
+    (fun _ hz => hz.1)) ((nullIff _).mpr (measure_mono_null (exercise_7_6_7_a p) h))
 abbrev SmallLevelCover := @exercise_7_6_9
 
 theorem exercise_7_6_10 (k : IsCompact K) (s : K ⊆ Icc a b) (h : Disjoint K (loud f (Icc a b) α)) :
@@ -98,8 +97,8 @@ abbrev NullLevels := @exercise_7_6_12_a
 
 theorem exercise_7_6_12_b (h : RiemannIntegrable f a b) : volume (Chapter06.badSet f (Icc a b)) = 0 := by
   rw [exercise_7_6_7_b]
-  exact measure_iUnion_null fun i => (definition_6_30_iff _).mp
-    (smallFiniteCovers_null (exercise_7_6_12_a h (by positivity)))
+  exact measure_iUnion_null fun i => (nullIff _).mp
+    (finiteCoversNull (exercise_7_6_12_a h (by positivity)))
 abbrev NullDiscontinuities := @exercise_7_6_12_b
 
 end Abbott.UnderstandingAnalysis.Chapter07

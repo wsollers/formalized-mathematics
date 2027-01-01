@@ -1,11 +1,9 @@
 import Abbott.UnderstandingAnalysis.Chapter07.Fundamental
-import Bruckner.ElementaryRealAnalysis.Chapter08.RiemannExamples
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
@@ -16,7 +14,7 @@ theorem exercise_7_5_9_a (h : ContinuousOn f (Icc a b)) (k : ∀ z ∈ Icc a b, 
     (s : IntervalPartition a b n p) : variationSum F n p ≤ ∫ z in a..b, |f z| := by
   have u (i) (hi : i < n) := theorem_7_2_9 (s.2.2.2 i hi) (h.mono (cellSubset s hi))
   have t := intervalIntegral.sum_integral_adjacent_intervals (a := p) (n := n)
-    (fun i hi => (riemannFacts (theorem_8_25 (u i hi)).1).2.2)
+    (fun i hi => (riemannFacts (absoluteValueIntegral (u i hi)).1).2.2)
   rw [s.2.1,s.2.2.1] at t
   rw [← t]
   apply Finset.sum_le_sum
@@ -24,7 +22,7 @@ theorem exercise_7_5_9_a (h : ContinuousOn f (Icc a b)) (k : ∀ z ∈ Icc a b, 
   have r := Finset.mem_range.mp hi
   have v := cellSubset s r
   rw [← theorem_7_5_1_i (u i r) (F := F) (fun z hz => (k z (v hz)).mono v)]
-  exact (theorem_8_25 (u i r)).2
+  exact (absoluteValueIntegral (u i r)).2
 abbrev VariationUpper := @exercise_7_5_9_a
 
 theorem exercise_7_5_9_b (r : a < b) (h : ContinuousOn f (Icc a b))
@@ -34,8 +32,8 @@ theorem exercise_7_5_9_b (r : a < b) (h : ContinuousOn f (Icc a b))
   · rintro _ ⟨m,q,s,rfl⟩; exact exercise_7_5_9_a h k s
   intro y hy
   by_contra! w
-  obtain ⟨δ,d,u⟩ := (continuous_hasRiemannIntegral r h.abs).2 _ (sub_pos.mpr w)
-  obtain ⟨m,q,s,t⟩ := Bruckner.ElementaryRealAnalysis.Chapter05.p344_l24 r d
+  obtain ⟨δ,d,u⟩ := (continuousIntegral r h.abs).2 _ (sub_pos.mpr w)
+  obtain ⟨m,q,s,t⟩ := finePartition r d
   have l (i : ℕ) (hi : i < m) : ∃ z ∈ Icc (q i) (q (i+1)),
       (q (i+1)-q i) * |f z| = |F (q (i+1))-F (q i)| := by
     have v := cellSubset s hi
@@ -46,7 +44,7 @@ theorem exercise_7_5_9_b (r : a < b) (h : ContinuousOn f (Icc a b))
     refine ⟨z,Ioo_subset_Icc_self hz,?_⟩
     have b := (eq_div_iff (sub_ne_zero.mpr j.ne')).mp e
     rw [← b,abs_mul,abs_of_pos (sub_pos.mpr j),mul_comm]
-  obtain ⟨v,hv,e⟩ := p533_l34 (n := m) (x := q)
+  obtain ⟨v,hv,e⟩ := chooseTags (n := m) (p := q)
     (fun i z => (q (i+1)-q i) * |f z| = |F (q (i+1))-F (q i)|) l
   have z := (abs_lt.mp (u m q v s t hv)).1
   have j : TaggedSum (fun z => |f z|) m q v = variationSum F m q :=

@@ -37455,7 +37455,7 @@
     ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.exercise.7.6.15.b",
@@ -37479,7 +37479,7 @@
     ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.exercise.7.6.16.a",
@@ -37501,7 +37501,7 @@
     "dependencies": [],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.exercise.7.6.16.b",
@@ -37525,7 +37525,7 @@
     ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.exercise.7.6.16.c",
@@ -37549,7 +37549,7 @@
     ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.exercise.7.6.17",
@@ -37576,7 +37576,7 @@
     ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.exercise.7.6.18",
@@ -37598,7 +37598,7 @@
     "dependencies": [],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.theorem.P255L012",
@@ -37620,7 +37620,7 @@
     "dependencies": [],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.exercise.7.6.19",
@@ -37645,7 +37645,7 @@
     ],
     "lean_file": "Abbott/UnderstandingAnalysis/Chapter07/Volterra.lean",
     "mathlib_reference": null,
-    "representation_note": "The construction uses the gap functions and Cantor gap listing from the Bruckner development. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
+    "representation_note": "The construction uses the gap functions and Cantor gap listing in Chapter07/GapWaves. The length computation for Abbott’s modified deletion rule is separate from the positive-measure existence example."
   },
   {
     "id": "C07.theorem.P256L005",

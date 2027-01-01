@@ -1,16 +1,14 @@
 import Abbott.UnderstandingAnalysis.Chapter07.NullSets
 import Abbott.UnderstandingAnalysis.Chapter07.Properties
+import Mathlib.Data.Rat.Denumerable
 
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
+open Chapter03 (RationalPoints)
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
-open Bruckner.ElementaryRealAnalysis.Chapter05 (RealCharacteristic)
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
-open Bruckner.ElementaryRealAnalysis.Chapter06
 open scoped Classical
 theorem transferRI (h : RiemannIntegrable f a b) (k : EqOn g f (Icc a b)) :
     RiemannIntegrable g a b := by
@@ -117,7 +115,7 @@ theorem exercise_7_3_4_c : ∃ f g : ℝ → ℝ, RiemannIntegrable f 0 1 ∧ Ma
   refine ⟨Chapter04.thomae,w,⟨_,theorem_P235L001⟩,fun z _ => popcornBounds z,?_,
     fun h => example_7_3_3 (transferRI h ?_)⟩
   · intro x y h
-    simp only [w,RealCharacteristic,Bruckner.ElementaryRealAnalysis.Chapter05.p318_l29,indicator,mem_Ioi]
+    simp only [w,RealCharacteristic,indicator,mem_Ioi]
     split_ifs <;> linarith
   intro z _
   by_cases k : z ∈ RationalPoints
@@ -145,13 +143,13 @@ abbrev ContinuousComposition := @exercise_7_6_13_b
 
 theorem exercise_7_6_13_b_exception : ∃ g : ℝ → ℝ, RiemannIntegrable g 0 1 ∧ ContinuousOn (fun z => 1/z) (g '' Icc 0 1) ∧
     ¬ RiemannIntegrable (fun z => 1/g z) 0 1 := by
-  obtain ⟨u,h,k,p⟩ := exercise_8_6_3
+  obtain ⟨u,h,k,p⟩ := reciprocalFails
   refine ⟨u,h,continuousOn_const.div continuousOn_id ?_,p⟩
   rintro _ ⟨z,hz,rfl⟩; exact k z hz
 abbrev UnboundedComposition := @exercise_7_6_13_b_exception
 
 theorem exercise_7_6_13_a (h : RiemannIntegrable f a b) (k : RiemannIntegrable g a b) :
-    RiemannIntegrable (fun z => f z*g z) a b := exercise_8_6_2 h k
+    RiemannIntegrable (fun z => f z*g z) a b := productIntegrable h k
 abbrev ProductViaContinuity := @exercise_7_6_13_a
 
 end Abbott.UnderstandingAnalysis.Chapter07

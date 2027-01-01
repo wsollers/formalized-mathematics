@@ -1,5 +1,4 @@
 import Abbott.UnderstandingAnalysis.Chapter07.Darboux
-import Bruckner.ElementaryRealAnalysis.Chapter08.FTCExercises
 import Abbott.UnderstandingAnalysis.Chapter06.Logarithm
 import Mathlib.MeasureTheory.Integral.DivergenceTheorem
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
@@ -7,19 +6,18 @@ import Mathlib.NumberTheory.Harmonic.EulerMascheroni
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
 theorem theorem_7_5_1_i (h : RiemannIntegrable f a b) (d : ∀ z ∈ Icc a b, HasDerivWithinAt F (f z) (Icc a b) z) :
-    (∫ z in a..b, f z) = F b-F a := (theorem_8_17_value (theorem_8_27 h d)).2.symm
+    (∫ z in a..b, f z) = F b-F a := (taggedValue (integralOfDerivative h d)).2.symm
 abbrev IntegralOfDerivative := @theorem_7_5_1_i
 
 theorem theorem_7_5_1_ii (h : RiemannIntegrable f a b) :
     ContinuousOn (fun x => ∫ z in a..x, f z) (Icc a b) ∧ ∀ x ∈ Icc a b,
       ContinuousWithinAt f (Icc a b) x →
       HasDerivWithinAt (fun y => ∫ z in a..y, f z) (f x) (Icc a b) x :=
-  theorem_8_26 h
+  primitiveDerivative h
 abbrev DerivativeOfIntegral := @theorem_7_5_1_ii
 
 theorem exercise_7_5_2_b (r : a < b) (h : ContinuousOn f (Icc a b)) :
@@ -57,8 +55,8 @@ theorem exercise_7_5_6_b (h : ∀ z ∈ Icc a b, HasDerivWithinAt F (f z) (Icc a
     (k : ∀ z ∈ Icc a b, HasDerivWithinAt G (g z) (Icc a b) z)
     (u : RiemannIntegrable f a b) (v : RiemannIntegrable g a b) :
     (∫ z in a..b, F z*g z) = F b*G b-F a*G a-(∫ z in a..b, f z*G z) := by
-  obtain ⟨J,s,t⟩ := exercise_8_7_2 h k u v
-  rw [← (theorem_8_17_value t).2,(theorem_8_17_value s).2]
+  obtain ⟨J,s,t⟩ := integrateByParts h k u v
+  rw [← (taggedValue t).2,(taggedValue s).2]
 abbrev PartsIntegrable := @exercise_7_5_6_b
 
 theorem exercise_7_5_6_a (r : a < b) (h : ∀ z ∈ Icc a b, HasDerivWithinAt F (f z) (Icc a b) z)

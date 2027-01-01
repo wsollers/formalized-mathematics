@@ -3,7 +3,6 @@ import Abbott.UnderstandingAnalysis.Chapter07.Properties
 namespace Abbott.UnderstandingAnalysis.Chapter07
 open Set Filter MeasureTheory
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter04 Bruckner.ElementaryRealAnalysis.Chapter08
 
 variable {a b c d x y ε M : ℝ} {f g F G : ℝ → ℝ} {n m : ℕ} {p q t : ℕ → ℝ}
 
@@ -44,7 +43,7 @@ theorem exercise_7_4_5_a (h : GloballyBoundedOn f (Icc a b)) (k : GloballyBounde
     (hp : IntervalPartition a b n p) :
     UpperSum (fun z => f z + g z) n p ≤ UpperSum f n p + UpperSum g n p ∧
     LowerSum f n p + LowerSum g n p ≤ LowerSum (fun z => f z + g z) n p := by
-  simp only [UpperSum,LowerSum,p517_l23,p517_l29,← Finset.sum_add_distrib]
+  simp only [UpperSum,LowerSum,← Finset.sum_add_distrib]
   constructor
   · refine Finset.sum_le_sum fun i hi => ?_
     have r := Finset.mem_range.mp hi
@@ -66,7 +65,7 @@ abbrev SumSubadditivity := @exercise_7_4_5_a
 
 theorem exercise_7_4_5_a_strict : ∃ p : ℕ → ℝ, IntervalPartition 0 1 1 p ∧
     UpperSum (fun z => z + (1-z)) 1 p < UpperSum id 1 p + UpperSum (fun z => 1-z) 1 p := by
-  refine ⟨fun i => i,by norm_num [IntervalPartition,p268_l04],?_⟩
+  refine ⟨fun i => i,by norm_num [IntervalPartition],?_⟩
   have r : (fun z : ℝ => 1-z) '' Icc (0:ℝ) 1 = Icc (0:ℝ) 1 := by
     ext z
     constructor
@@ -74,7 +73,7 @@ theorem exercise_7_4_5_a_strict : ∃ p : ℕ → ℝ, IntervalPartition 0 1 1 p
     · rintro ⟨l,u⟩; exact ⟨1-z,⟨by linarith,by linarith⟩,by ring⟩
   have e : (fun z : ℝ => z + (1-z)) = fun _ => 1 := by ext; ring
   rw [e]
-  norm_num [UpperSum,p517_l23,r,csSup_Icc zero_le_one,(nonempty_Icc.mpr (zero_le_one : (0:ℝ) ≤ 1)).image_const]
+  norm_num [UpperSum,r,csSup_Icc zero_le_one,(nonempty_Icc.mpr (zero_le_one : (0:ℝ) ≤ 1)).image_const]
 abbrev CancellationStrict := @exercise_7_4_5_a_strict
 
 end Abbott.UnderstandingAnalysis.Chapter07
