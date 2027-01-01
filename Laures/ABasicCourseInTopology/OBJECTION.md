@@ -314,12 +314,12 @@ marked `closed` have a verdict and need no reply.
 - Status: closed
 - Round: 1
 - Where: Example 9.3.4, printed p. 195, PDF p. 202
-- Also affects: none
+- Also affects: Remark after Exercise 126, printed p. 154, PDF p. 161
 - Book says: For an integer m, the numbers exp(2 pi i p_j/m) define a free action of Z/m on S^3.
 - Why we doubt it: The formula divides by m, so it makes no sense for m=0.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: edge case. Assume m!= 0. Scope: The case m=0 only.
+- Verdict: edge case. Assume m!= 0. Scope: The case m=0 only. The remark after Exercise 126 calls every gluing of two solid tori a lens space. When the entry a is 0, the glued space has an infinite fundamental group, so it is not a lens space for any m!= 0. For a!= 0 the remark is proved, with weights b and 1.
 
 ## Laures-029: Ambient space of the tautological bundle
 - Status: closed

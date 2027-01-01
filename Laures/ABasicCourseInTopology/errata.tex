@@ -361,9 +361,15 @@ condition fails.
 free action of $\mathbf Z/m$ on $S^3$.
 \field{Problem:} The formula divides by $m$, so it makes no sense for $m=0$.
 \field{Fix:} Assume $m\ne0$.
-\field{Affects:} The case $m=0$ only.
+\field{Affects:} The case $m=0$ only. The remark after Exercise 126, p.~154
+(PDF 161), calls every gluing of two solid tori a lens space. When the entry
+$a$ is $0$, the glued space has an infinite fundamental group, so it is not a
+lens space for any $m\ne0$. For $a\ne0$ the remark is proved, with weights
+$b$ and $1$.
 \field{Lean:} \lean{example_9_3_4_modulus_counterexample},
-\lean{example_9_3_4_modulus_corrected} (\texttt{Chapter09/Lens.lean}).
+\lean{example_9_3_4_modulus_corrected} (\texttt{Chapter09/Lens.lean});
+\lean{p161_l08_lens_counterexample}, \lean{p161_l08_lens_corrected}
+(\texttt{Chapter09/LensGluing.lean}).
 \field{Status:} Proved.
 
 \erratum{Laures-029}{Example 9.4.2, p.~197 (PDF 204)}

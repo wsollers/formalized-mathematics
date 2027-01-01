@@ -41,9 +41,9 @@ including two that we had misread.
 | 6.4 | 58 | 1 | 1 | 0 | 60 |
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 4 | 2 | 206 |
 | 7.1 | 63 | 13 | 0 | 0 | 76 |
-| 7.2 | 60 | 6 | 0 | 1 | 67 |
-| 7.3 | 80 | 2 | 1 | 10 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 203 | 21 | 1 | 11 | 236 |
+| 7.2 | 61 | 6 | 0 | 0 | 67 |
+| 7.3 | 83 | 2 | 2 | 8 | 95 |
+| Chapter07, PDF 134–161, printed 127–154 | 207 | 21 | 2 | 8 | 238 |
 | 8.1 | 69 | 5 | 4 | 0 | 78 |
 | 8.2 | 13 | 1 | 0 | 0 | 14 |
 | 8.3 | 22 | 5 | 0 | 0 | 27 |
@@ -64,7 +64,7 @@ including two that we had misread.
 | 11.2 | 67 | 16 | 4 | 2 | 89 |
 | 11.3 (Outlook) | 45 | 15 | 3 | 2 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 133 | 50 | 7 | 5 | 195 |
-| Book total | 1750 | 189 | 53 | 39 | 2031 |
+| Book total | 1754 | 189 | 54 | 36 | 2033 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -202,6 +202,11 @@ The supplied [cell attachment](Chapter07/TorusAttachment.lean) in §7.3
 the two axes. The result is the torus, and in the free generators given by the
 two axis loops the attaching loop is the commutator.
 
+The supplied [realization functor](Chapter07/FunctorialRealization.lean) in §7.2
+(`p153_l29`, p. 146) sends each group to a based space with that fundamental
+group, naturally in the group. The space is the quotient of a contractible
+space of group-valued labelings by left translation.
+
 The supplied [graph proof](Chapter07/GraphLoops.lean) in §7.3 (`p154_l34`,
 p. 147) shows that the fundamental group of any graph realization is free at
 every point. It computes the whole path groupoid, which the edges generate
@@ -215,12 +220,19 @@ genus and crosscap number are homotopy invariants and the two families are
 disjoint. Exercise 125 is proved by [amalgamation](Chapter07/NeckGroups.lean)
 of two punctured tori along the neck (`exercise_7_3_125_double`, p. 153).
 
-The 11 open records are functorial realization of arbitrary groups,
-the punctured-plane comparison, the
-spines and polygons drawn for the pretzel and two-crosscap surfaces, independence
-of the chosen disks, surface classification, the based torus kernel and mapping
-classes, and lens spaces and general three-manifold splittings. The claim that
-translation is a homomorphism is corrected (Laures-019): it is a homeomorphism.
+The supplied [puncture proof](Chapter07/PlanePunctures.lean) in §7.3
+(`p154_l33_plane`, p. 147) compares a plane with n punctures to every chain of n
+linked circles, for any marks. It splits off one puncture at a time.
+
+The supplied [gluing proof](Chapter09/LensGluing.lean) (`p161_l08_lens`, p. 154)
+matches the spaces of Exercise 126 with lens spaces when the entry `a` is
+nonzero. The unrestricted claim is corrected (Laures-028): for `a = 0` the
+fundamental group is infinite.
+
+The eight open records are the spines and polygons drawn for the pretzel and
+two-crosscap surfaces, independence of the chosen disks, surface classification,
+the based torus kernel and mapping classes, and general three-manifold
+splittings. The claim that translation is a homomorphism is corrected (Laures-019): it is a homeomorphism.
 
 Chapter08 covers local charts and operations, lifting, monodromy, realization
 of transport systems, regular and universal covers, and the pointed and
@@ -429,7 +441,7 @@ suitable covers.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 39 open and 53 corrected records in
+Outlook. There is no next chapter. The 36 open and 54 corrected records in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions.
 

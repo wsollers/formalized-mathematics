@@ -320,6 +320,11 @@ Neither status indicates successful elaboration.
   repeated edges included, and need not be connected. In `p154_l34` the
   path groupoid is restricted to the vertices of one component; it is free
   on the edges there. A point inside an edge is joined to the source.
+- In `p153_l29` (p. 146, PDF 153:29–31) the based space of `G` consists of all
+  functions from the open unit interval to `G`, modulo left translation.
+  Functions may be nonmeasurable: their distance is the outer measure of the set
+  where they differ. This is only a pseudometric, so the space need not be
+  Hausdorff. The source asks for no separation here.
 
 ## Chapter08
 
@@ -440,6 +445,9 @@ Neither status indicates successful elaboration.
   At zero the group is the integers and division is undefined in the
   source. Lean's totalized division gives phases one, so the generator
   fixes `(1,0)` even for coprime weights. This is not a lens bundle.
+- The remark after Exercise 126 (`p161_l08_lens`, p. 154, PDF 161:8–9) gives no
+  parameters. `p161_l08_lens_corrected` uses weights `b` and 1 and order
+  `a.natAbs`. Determinant minus one is reduced to one by conjugating a disk.
 - For vector bundles the topology on the dependent sum is a parameter,
   not necessarily the coproduct topology. Linear charts use bases, with all
   choices off the open region immaterial. In `p204_l16` each input chart

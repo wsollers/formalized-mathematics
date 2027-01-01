@@ -162,6 +162,9 @@ import Laures.ABasicCourseInTopology.Chapter07.Collars
 import Laures.ABasicCourseInTopology.Chapter07.Heegaard
 import Laures.ABasicCourseInTopology.Chapter07.KleinCrosscaps
 import Laures.ABasicCourseInTopology.Chapter07.TorusAttachment
+import Laures.ABasicCourseInTopology.Chapter07.LinkMaps
+import Laures.ABasicCourseInTopology.Chapter07.PlanePunctures
+import Laures.ABasicCourseInTopology.Chapter07.FunctorialRealization
 import Laures.ABasicCourseInTopology.Chapter08.Sheets
 import Laures.ABasicCourseInTopology.Chapter08.Category
 import Laures.ABasicCourseInTopology.Chapter08.Operations
@@ -221,6 +224,7 @@ import Laures.ABasicCourseInTopology.Chapter09.Reflections
 import Laures.ABasicCourseInTopology.Chapter09.Strip
 import Laures.ABasicCourseInTopology.Chapter09.Monodromy
 import Laures.ABasicCourseInTopology.Chapter09.Lens
+import Laures.ABasicCourseInTopology.Chapter09.LensGluing
 import Laures.ABasicCourseInTopology.Chapter09.VectorBundles
 import Laures.ABasicCourseInTopology.Chapter09.BundleOperations
 import Laures.ABasicCourseInTopology.Chapter09.DoubledLine
