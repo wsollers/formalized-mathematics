@@ -23,9 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev exercise_A_4_16 := @exercise_7_4_18
-abbrev CompactnessIntrinsic := @exercise_A_4_16 -- 257:14-15
-
 abbrev p257_l16 := @p287_l03
 abbrev CompactClosureProperty := @p257_l16 -- 257:16-17
 

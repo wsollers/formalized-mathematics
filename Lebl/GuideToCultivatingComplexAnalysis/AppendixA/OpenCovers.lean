@@ -1717,4 +1717,26 @@ theorem exercise_A_4_15 (incomplete : ¬ CompleteSpace X) :
   exact noLimit ⟨p.val, LimitByTails.mpr subspaceLimit⟩
 abbrev IncompletenessObstructsHeineBorel := @exercise_A_4_15 -- 257:12-13
 
+/-- Exercise A.4.16, supplied proof. In either direction,
+keep both the indices and the limit supplied by Theorem
+A.4.11. The distances to that limit are unchanged by
+Definition A.1.9, so the very same tails work. -/
+theorem exercise_A_4_16 {K : Set X} :
+    IsCompact K ↔ IsCompact (Set.univ : Set K) := by
+  rw [CompactnessBySubsequences, CompactnessBySubsequences]
+  constructor
+  · intro ambient u _
+    let points (n : ℕ) : X := (u n).val
+    obtain ⟨p, inside, indices, increasing, converges⟩ :=
+      ambient points (fun n => (u n).property)
+    have tails := LimitByTails.mp converges
+    exact ⟨⟨p, inside⟩, Set.mem_univ _, indices, increasing, LimitByTails.mpr tails⟩
+  · intro subspace u member
+    let points (n : ℕ) : K := ⟨u n, member n⟩
+    obtain ⟨p, _, indices, increasing, converges⟩ :=
+      subspace points (fun n => Set.mem_univ _)
+    have tails := LimitByTails.mp converges
+    exact ⟨p.val, p.property, indices, increasing, LimitByTails.mpr tails⟩
+abbrev CompactnessIntrinsic := @exercise_A_4_16 -- 257:14-15
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
