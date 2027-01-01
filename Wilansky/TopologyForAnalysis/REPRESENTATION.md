@@ -77,11 +77,13 @@ aliases do not count as extra source items.
   transports a decidable condition on the whole family along this
   bijection. Chapters 4 and 5 test separation of distinct points and
   absence of nontrivial clopen sets **after** reuniting the halves.
-  For five and six points `count_eq_preorderCount` sends a family to the
+  For five to seven points `count_eq_preorderCount` sends a family to the
   relation "every member containing `x` contains `y`", whose inverse
   takes upper sets. `preorderCount true` adds antisymmetry, which is T0.
   Relations are Boolean matrices; rows are natural-number bit masks only
-  inside the kernel computation.
+  inside the kernel computation. For seven points a table lists
+  five-point relations up to relabeling; distinct keys and the proved
+  five-point count show that it omits none.
 - Wilansky's **semimetric** is a nonnegative symmetric real function
   satisfying the triangle inequality and vanishing on the diagonal.
   Distinct points may have distance zero. The unbundled predicate
@@ -1029,6 +1031,14 @@ aliases do not count as extra source items.
   arbitrary infinite index types and varying factors. A noncompact
   factor cannot be empty. A left inverse to the selected sequence of
   indices assigns a compact projection to avoid at every coordinate.
+- Table 23 (p. 351, PDF 371:72): `p371_l72` labels points by sets of
+  naturals. Other points are finite families of collections and are
+  isolated. Countably complete ultrafilters on the label set are principal
+  because this passes from a set to its power set. No assumption about
+  measurable cardinals is needed.
+- Table 24 (p. 352, PDF 372:27): `p372_l27` assumes no separation axiom
+  on the groups. Limit points are taken along one free ultrafilter in
+  every factor, and no group completion is used.
 - Table 29 (p. 357, PDF 377:21) omits the T₂ hypothesis printed in
   Problem 6.7.209 (pp. 119–120, PDF 139:63–140:4). The original
   problem supplies the correction. In `p377_l21_counterexample` even
@@ -1168,3 +1178,13 @@ aliases do not count as extra source items.
   functions; interval-valued coordinates separate the points of `Beta`.
   These are different from the compact-open spaces of all real
   continuous functions in the category and countability tables.
+- Table 2 (p. 334, PDF 354:35) and Note 1 use the Mackey topology of the
+  algebraic dual. `p354_l35_a` defines it by all seminorms and proves
+  that it is the finest locally convex topology and that every linear
+  functional is continuous.
+- Tables 3 and 37 (PDF 354:118, 382:71) and Note 36 (PDF 387:66) print no
+  construction. In the supplied plank chain an integer index records the
+  plank or the shared edge of a point. Both endpoints are needed for
+  minimality. In `p387_l66` the joined space is an inductive type, open
+  when every attached copy meets the set in an open set; the spaces are in
+  `Type 1` because the planks use ordinals.

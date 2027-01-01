@@ -13,6 +13,8 @@ import Wilansky.TopologyForAnalysis.Chapter02.FiniteCounts
 import Wilansky.TopologyForAnalysis.Chapter02.PointSplit
 import Wilansky.TopologyForAnalysis.Chapter02.FinitePreorders
 import Wilansky.TopologyForAnalysis.Chapter02.PreorderCounts
+import Wilansky.TopologyForAnalysis.Chapter02.PreorderTypes
+import Wilansky.TopologyForAnalysis.Chapter02.SevenPoints
 import Wilansky.TopologyForAnalysis.Chapter02.Semimetrics
 import Wilansky.TopologyForAnalysis.Chapter02.MetricProblems
 import Wilansky.TopologyForAnalysis.Chapter02.DistanceTopology
@@ -54,6 +56,7 @@ import Wilansky.TopologyForAnalysis.Chapter03.ArithmeticExamples
 import Wilansky.TopologyForAnalysis.Chapter04.Separation
 import Wilansky.TopologyForAnalysis.Chapter04.Hereditary
 import Wilansky.TopologyForAnalysis.Chapter04.FiniteSpaces
+import Wilansky.TopologyForAnalysis.Chapter04.SevenPointSpaces
 import Wilansky.TopologyForAnalysis.Chapter04.RegularOpens
 import Wilansky.TopologyForAnalysis.Chapter04.UniqueSequences
 import Wilansky.TopologyForAnalysis.Chapter04.Refinements
@@ -136,6 +139,7 @@ import Wilansky.TopologyForAnalysis.Chapter06.IrrationalPartitions
 import Wilansky.TopologyForAnalysis.Chapter06.NonnormalPowers
 import Wilansky.TopologyForAnalysis.Chapter06.DenseQuotients
 import Wilansky.TopologyForAnalysis.Chapter06.FactorProperties
+import Wilansky.TopologyForAnalysis.Chapter06.HilbertCube
 import Wilansky.TopologyForAnalysis.Chapter07.Clusters
 import Wilansky.TopologyForAnalysis.Chapter07.Countable
 import Wilansky.TopologyForAnalysis.Chapter07.Subsequences
@@ -431,11 +435,13 @@ import Wilansky.TopologyForAnalysis.Appendix.DeletedGrid
 import Wilansky.TopologyForAnalysis.Appendix.DoubledLimit
 import Wilansky.TopologyForAnalysis.Appendix.FanProduct
 import Wilansky.TopologyForAnalysis.Appendix.FiniteSequences
+import Wilansky.TopologyForAnalysis.Appendix.FiniteSupportExample
 import Wilansky.TopologyForAnalysis.Appendix.FirstCountability
 import Wilansky.TopologyForAnalysis.Appendix.HereditaryK
 import Wilansky.TopologyForAnalysis.Appendix.Images
 import Wilansky.TopologyForAnalysis.Appendix.Inversions
 import Wilansky.TopologyForAnalysis.Appendix.IrrationalCompact
+import Wilansky.TopologyForAnalysis.Appendix.LimitCompleteness
 import Wilansky.TopologyForAnalysis.Appendix.LocalExamples
 import Wilansky.TopologyForAnalysis.Appendix.LocalGroups
 import Wilansky.TopologyForAnalysis.Appendix.LocalMetrics
@@ -458,13 +464,16 @@ import Wilansky.TopologyForAnalysis.Appendix.PlankSequences
 import Wilansky.TopologyForAnalysis.Appendix.ProductFailures
 import Wilansky.TopologyForAnalysis.Appendix.ProductRefinements
 import Wilansky.TopologyForAnalysis.Appendix.Products
+import Wilansky.TopologyForAnalysis.Appendix.PseudocompactGroups
 import Wilansky.TopologyForAnalysis.Appendix.Pseudocompactness
+import Wilansky.TopologyForAnalysis.Appendix.RationalProjectiveSpace
 import Wilansky.TopologyForAnalysis.Appendix.RealFunctionTests
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactCovers
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactOrdinals
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactSets
 import Wilansky.TopologyForAnalysis.Appendix.RealcompactTraces
 import Wilansky.TopologyForAnalysis.Appendix.RemainderDeletions
+import Wilansky.TopologyForAnalysis.Appendix.RemainderOrbits
 import Wilansky.TopologyForAnalysis.Appendix.Separability
 import Wilansky.TopologyForAnalysis.Appendix.SeparableOrdinalExtension
 import Wilansky.TopologyForAnalysis.Appendix.Separation
@@ -484,3 +493,7 @@ import Wilansky.TopologyForAnalysis.Appendix.WeakSeparability
 import Wilansky.TopologyForAnalysis.Appendix.WeakStarCompletion
 import Wilansky.TopologyForAnalysis.Appendix.WestonCompact
 import Wilansky.TopologyForAnalysis.Appendix.Witnesses
+import Wilansky.TopologyForAnalysis.Appendix.FinestConvexTopology
+import Wilansky.TopologyForAnalysis.Appendix.PlankChain
+import Wilansky.TopologyForAnalysis.Appendix.PlankChainMinimal
+import Wilansky.TopologyForAnalysis.Appendix.ConstantFunctions

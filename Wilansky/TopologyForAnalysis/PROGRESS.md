@@ -19,23 +19,23 @@ confirmation by the full Lean build.
 | 1.2 | 59 | 4 | 3 | 66 |
 | 1.3 | 3 | 8 | 0 | 11 |
 | Chapter01, PDF 21–28, printed 1–8 | 123 | 28 | 4 | 155 |
-| 2.1 | 44 | 2 | 1 | 47 |
+| 2.1 | 45 | 2 | 0 | 47 |
 | 2.2 | 43 | 8 | 0 | 51 |
 | 2.3 | 37 | 0 | 0 | 37 |
 | 2.4 | 6 | 4 | 1 | 11 |
 | 2.5 | 91 | 4 | 2 | 97 |
 | 2.6 | 71 | 0 | 1 | 72 |
-| Chapter02, PDF 29–45, printed 9–25 | 292 | 18 | 5 | 315 |
+| Chapter02, PDF 29–45, printed 9–25 | 293 | 18 | 4 | 315 |
 | 3.1 | 88 | 9 | 0 | 97 |
 | 3.2 | 73 | 8 | 0 | 81 |
 | 3.3 | 71 | 11 | 3 | 85 |
 | 3.4 | 56 | 2 | 1 | 59 |
 | 3.5 | 33 | 0 | 4 | 37 |
 | Chapter03, PDF 46–65, printed 26–45 | 321 | 30 | 8 | 359 |
-| 4.1 | 124 | 6 | 5 | 135 |
+| 4.1 | 125 | 6 | 4 | 135 |
 | 4.2 | 151 | 9 | 5 | 165 |
 | 4.3 | 57 | 0 | 3 | 60 |
-| Chapter04, PDF 66–84, printed 46–64 | 332 | 15 | 13 | 360 |
+| Chapter04, PDF 66–84, printed 46–64 | 333 | 15 | 12 | 360 |
 | 5.1 | 51 | 0 | 2 | 53 |
 | 5.2 | 130 | 1 | 0 | 131 |
 | 5.3 | 66 | 3 | 1 | 70 |
@@ -44,11 +44,11 @@ confirmation by the full Lean build.
 | 6.1 (introduction) | 0 | 0 | 0 | 0 |
 | 6.2 | 65 | 0 | 0 | 65 |
 | 6.3 | 26 | 5 | 0 | 31 |
-| 6.4 | 54 | 15 | 4 | 73 |
+| 6.4 | 55 | 15 | 3 | 73 |
 | 6.5 | 72 | 14 | 2 | 88 |
 | 6.6 | 31 | 6 | 1 | 38 |
 | 6.7 | 107 | 8 | 0 | 115 |
-| Chapter06, PDF 109–140, printed 89–120 | 355 | 48 | 7 | 410 |
+| Chapter06, PDF 109–140, printed 89–120 | 356 | 48 | 6 | 410 |
 | 7.1 | 82 | 7 | 1 | 90 |
 | 7.2 | 36 | 6 | 2 | 44 |
 | 7.3 | 52 | 5 | 4 | 61 |
@@ -93,13 +93,13 @@ confirmation by the full Lean build.
 | 14.6 | 21 | 0 | 0 | 21 |
 | 14.7 | 13 | 21 | 2 | 36 |
 | Chapter14, PDF 319–348, printed 299–328 | 306 | 64 | 13 | 383 |
-| Tables 1–11, PDF 353–361 | 167 | 5 | 21 | 193 |
-| Tables 12–21, PDF 362–369 | 147 | 9 | 13 | 169 |
-| Tables 22–30, PDF 370–378 | 141 | 12 | 13 | 166 |
-| Tables 31–42, PDF 379–385 | 138 | 12 | 9 | 159 |
-| Notes 1–43, PDF 386–388 | 50 | 1 | 7 | 58 |
-| Appendix, PDF 349–388, printed 329–368 | 643 | 39 | 63 | 745 |
-| Cumulative | 4916 | 426 | 189 | 5531 |
+| Tables 1–11, PDF 353–361 | 170 | 5 | 18 | 193 |
+| Tables 12–21, PDF 362–369 | 149 | 9 | 11 | 169 |
+| Tables 22–30, PDF 370–378 | 143 | 12 | 11 | 166 |
+| Tables 31–42, PDF 379–385 | 139 | 12 | 8 | 159 |
+| Notes 1–43, PDF 386–388 | 51 | 1 | 6 | 58 |
+| Appendix, PDF 349–388, printed 329–368 | 652 | 39 | 54 | 745 |
+| Cumulative | 4928 | 426 | 177 | 5531 |
 
 ## Chapter 1
 
@@ -121,7 +121,7 @@ and corrected draft in [the inventory](coverage/manifest.json):
 
 Inspected the 17 rendered pages. Locators use text-layer lines, including
 the extracted body rather than detached problem labels on multi-column
-pages. The 22 modules include the counts on four to six points. The
+pages. The 24 modules include the counts on four to seven points. The
 inventory covers 98 numbered problems (46 ordinary, 39 in the 100 series
 and 13 in the 200 series), with 150 implemented and two open records of
 kind `problem`. Definitions, hints, refutations and repairs are separate.
@@ -146,11 +146,13 @@ The counts 6942 and 209527 on five and six points in the same note
 topologies and [preorders](Chapter02/PreorderCounts.lean). A preorder is
 [counted](Chapter02/FinitePreorders.lean) from its restriction to all
 but two points, where each new point is a pair of a lower and an upper
-set.
+set. The count 9535241 on seven points (`p032_l25_seven`) groups the
+five-point restrictions by [isomorphism type](Chapter02/PreorderTypes.lean).
+Its [table](Chapter02/SevenPoints.lean) has 139 types, and is complete
+because their distinct relabelings number 6942.
 
-Five items remain open:
+Four items remain open:
 
-- The count on seven points in the same note needs a proof.
 - §2.4 Example 1 distinguishes the two integer metrics from their common
   topology; the literal identification is false.
 - §2.5 Example 1 needs a nonempty set for real infimum distance. The
@@ -199,7 +201,7 @@ and a corrected statement or argument:
 ## Chapter 4
 
 Inspected the 19 rendered pages. All locators use extraction-order lines,
-following the problem text rather than detached numbers. The 25 modules
+following the problem text rather than detached numbers. The 26 modules
 are **uncompiled, unverified Lean drafts**. The inventory covers 119
 numbered problems: 53 ordinary, 50 in the 100 series and 16 in the 200
 series. There are 167 implemented and eight open records of kind
@@ -216,15 +218,15 @@ For §4.1 Problem 106 (printed p. 50, PDF 70:48), the supplied proof
 filters the compatible pairs by the T0 test, giving 219 labeled
 four-point topologies (`p070_l48_four`). The counts 4231 and 130023 on
 five and six points (`p070_l49_five`, `p070_l49_six`) are the counts of
-partial orders from Chapter 2.
+partial orders from Chapter 2. So is 6129859 on seven points
+(`p070_l49_seven`), from 63 isomorphism types on five points.
 
-Thirteen items remain open:
+Twelve items remain open:
 
 - §4.1: the complementary-neighborhood test in Problem 1 characterizes
   symmetry, not T0. Problems 8 and 102 need a second point and a first
   point respectively. Problem 123 cannot glue arbitrary overlapping
-  normal clopen pieces. The labeled T0 count for seven points in the
-  note to Problem 106 still needs a counting proof.
+  normal clopen pieces.
 - §4.2: comparison of the indiscrete function rings needs nonempty
   spaces. Problems 105, 202 and 203 need a nonempty domain, nonempty
   family and proper dense subspace respectively. In Problem 206 even
@@ -233,8 +235,8 @@ Thirteen items remain open:
   The hints to Problems 6 and 104 respectively reverse a bump's endpoint
   values and omit the required zero from the target.
 
-The twelve source qualifications have separate counterexample drafts;
-the seven-point count has no proof draft. [Issues and exclusions](coverage/issues.json)
+The twelve source qualifications have separate counterexample drafts.
+[Issues and exclusions](coverage/issues.json)
 give the individual obstructions.
 
 ## Chapter 5
@@ -280,10 +282,10 @@ Five items remain open:
 
 Inspected all 32 rendered pages, using extraction-order line numbers
 for the mathematical bodies, including continuations across pages.
-The 32 modules are **uncompiled, unverified Lean drafts**. The inventory
+The 33 modules are **uncompiled, unverified Lean drafts**. The inventory
 covers 157 numbered problems: 44 ordinary, 68 in the 100 series and 45
-in the 200 series. Of 226 records of kind `problem`, 204 are implemented,
-17 referenced and five open. Definitions, hints, counterexamples and
+in the 200 series. Of 226 records of kind `problem`, 205 are implemented,
+17 referenced and four open. Definitions, hints, counterexamples and
 corrections are separate. Section 6.1 has no problem list.
 
 | Section | Ordinary | Supplementary |
@@ -295,14 +297,18 @@ corrections are separate. Section 6.1 has no problem list.
 | 6.6 | 1–4 | 101, 201–208 |
 | 6.7 | 1–10 | 101–123, 201–211 |
 
-Seven items remain open:
+The supplied [Hilbert cube proof](Chapter06/HilbertCube.lean) settles
+§6.4 Problem 204 (`problem_6_4_204`). A homeomorphism of the square acts
+on neighboring coordinates in turn and pushes a boundary point to the
+interior.
+
+Six items remain open:
 
 - §6.4: a finite cylinder support must come from a neighborhood, not
   just nonfull projections. Ordinary convergence need not stabilize
   decimal digits at a terminating decimal. Both have counterexamples
   and corrected drafts. Problem 202 allows the empty perfect set; the
-  nonempty classification also remains to be proved. Problem 204 needs
-  a homogeneity proof for the Hilbert cube.
+  nonempty classification also remains to be proved.
 - §6.5: Problem 103 needs a nonempty target,
   and Problem 212's closed-map assertion needs surjectivity when
   neighborhoods are taken in the target. Both have counterexamples
@@ -638,16 +644,15 @@ base](Appendix/BidualBase.lean). In Table 25 (`p373_l36`, p. 353),
 [Weston maximality and absence of isolated points](Appendix/WestonCompact.lean)
 rule out infinite compact subsets by Problem 2.5.202.
 
-The Appendix has 94 modules. The introduction, rotated
+The Appendix has 104 modules. The introduction, rotated
 abbreviation key, 42 tables and 43 notes have been inventoried. There is
 no new numbered exercise or supplementary problem list. The numbers
 beside many entries point back to earlier problems, not new exercises.
 
 Of 1,361 table assertions, 720 are index entries linked to earlier or
 parallel results in [the exclusions](coverage/issues.json). These do
-not add to the totals. Nine of those table links point to canonical claims
-that remain open, including the Hilbert cube example. Distinct consequences
-that still require a missing construction have their own open entries.
+not add to the totals. Eight of those table links point to canonical claims
+that remain open. Distinct consequences that still require a missing construction have their own open entries.
 The remaining 641 table assertions and 53 independent note items,
 plus 30 separate counterexamples and 21 corrections, give 745 records.
 Introductory illustrations reuse the corresponding entries.
@@ -1036,7 +1041,18 @@ Table 22 [extends the marked coloring argument](Appendix/SeparationTests.lean)
 to all uncountable products of non-countably-compact T1 spaces (`p370_l70`).
 Table 15 uses the [punctured product argument](Chapter06/Powers.lean)
 to distinguish two points of a [countable connected space](Appendix/CountableExamples.lean)
-(`p364_l47_a`), not to settle the separate homogeneous example.
+(`p364_l47_a`). The separate homogeneous example (`p364_l47`) is the
+[space of lines](Appendix/RationalProjectiveSpace.lean) through zero in
+the finitely supported rational sequences. The remainder of the naturals
+is [not homogeneous](Appendix/RemainderOrbits.lean) (`p364_l37`):
+otherwise one point would describe every ultrafilter through a map of ℕ,
+and there are more ultrafilters than maps. The general claim for
+nonpseudocompact spaces (`p364_l32`) stays open.
+Table 23 separates realcompact normal spaces from paracompact ones by a
+[finite-support form](Appendix/FiniteSupportExample.lean) of Bing's
+Example G (`p371_l72`). In Table 24, products of any number of
+[pseudocompact groups](Appendix/PseudocompactGroups.lean) are
+pseudocompact (`p372_l27`).
 Table 36 uses [tails of half-lines](Appendix/NeighborhoodCriteria.lean)
 to separate semiregularity from regularity (`p382_l46`). In Table 40,
 [extreme functions](Appendix/ClopenExtensions.lean) take only the values
@@ -1044,9 +1060,11 @@ to separate semiregularity from regularity (`p382_l46`). In Table 40,
 a connected subset (`p384_l61`).
 
 [Finite sequences](Appendix/FiniteSequences.lean) give a strict
-LF space which is neither Baire nor metrizable (`p353_l92`, `p369_l92`)
-and show that neither bornologicity nor countably infinite dimension with
-local convexity implies pseudometrizability (`p378_l51`, `p378_l63`).
+LF space which is neither Baire nor metrizable (`p353_l92`, `p369_l92`).
+Every strict LF space is [complete](Appendix/LimitCompleteness.lean)
+(`p356_l26`). The finite sequences also show that neither
+bornologicity nor countably infinite dimension with local convexity
+implies pseudometrizability (`p378_l51`, `p378_l63`).
 [Ordered bases](Appendix/OrderedBases.lean) give different answers for
 vector spaces and groups (`p378_l34`, `p378_l77`). The group also has
 uniformly continuous but unbounded real tests (`p372_l81`).
@@ -1068,6 +1086,14 @@ while any positive period gives a compact interval of representatives.
 Table 24 (`p373_l20`) reuses the [singleton-factor counterexample](Chapter08/RealComparisons.lean)
 from Chapter 8. Neither false original is counted as proved.
 
+A [chain of Tychonoff planks](Appendix/PlankChain.lean) with an endpoint
+at each end is [minimal T3](Appendix/PlankChainMinimal.lean) but neither
+compact nor Tychonoff (`p354_l118`, `p382_l71`). Joining every pair of
+points by copies of it gives a noncompact T3 space with only
+[constant real functions](Appendix/ConstantFunctions.lean) (`p387_l66`).
+The [finest locally convex topology](Appendix/FinestConvexTopology.lean)
+of an infinite-dimensional Banach space is meagre (`p354_l35_a`).
+
 In Table 12, a [compact subgroup](Appendix/LocalGroups.lean)
 of countable character lets one lift a local base from that subgroup
 to the group (`p362_l27`). In Table 24, the [ideal of functions vanishing
@@ -1088,8 +1114,8 @@ the finite-dimensional reading of FD and the barrel clause of Note 4.
 They do not close the literal claims. Other gaps include category in
 products and function spaces, completeness for groups and vector
 topologies, examples distinguishing cover and separation properties,
-and Stone–Čech remainders. The seven independent note gaps are in Notes
-4, 8, 13, 14, 18, 32 and 36.
+and Stone–Čech remainders. The six independent note gaps are in Notes
+4, 8, 13, 14, 18 and 32.
 
 ## Book reconciliation
 
@@ -1097,9 +1123,9 @@ Chapters 1–14 and the Appendix cover PDF 21–388, printed 1–368.
 There is no next mathematical unit. The preliminary and reference
 pages are outside the scope defined in [SOURCE.md](SOURCE.md).
 The [inventory](coverage/manifest.json) contains 5,531 distinct records,
-including 2,320 problem and subpart records (2,164 implemented, 66
-referenced, 90 open). The [issues ledger](coverage/issues.json) mirrors
-all 189 open records, 126 from the chapters and 63 from the Appendix.
+including 2,320 problem and subpart records (2,165 implemented, 66
+referenced, 89 open). The [issues ledger](coverage/issues.json) mirrors
+all 177 open records, 123 from the chapters and 54 from the Appendix.
 Its 924 exclusions are not part of the inventory total.
 The original draft descriptions above record the source pass. The
 [default build](../../BUILD.md) checks Lean separately from these counts.
