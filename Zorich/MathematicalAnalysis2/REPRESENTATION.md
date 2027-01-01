@@ -5032,3 +5032,13 @@ The distance in §9.1 takes a real infimum for nonempty
 sets. For empty boundaries use the uniform margin
 directly. In particular, an empty covering family
 needs no chosen boundary point.
+
+PDF 130:7–10. Supply the application of Lemma 1
+using its common subdivision for both families of
+intervals. Every midpoint that belongs to one of
+these intervals lies in its interior. Thus a grid
+cell counted by the family with disjoint interiors
+is counted exactly once by that family, and at least
+once by the covering family. Summing and using the
+factor 3ⁿ for dilation proves the estimate without
+requiring disjointness of the covering boxes.
