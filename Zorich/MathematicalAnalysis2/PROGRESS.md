@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 3(a) (printed pp. 1–111, PDF 18:1–128:9).
-The next passage begins at PDF 128:10.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 3(b) (printed pp. 1–111, PDF 18:1–128:26).
+The next passage begins at PDF 128:27.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Lemma 3(a) | 126–128 | 11 | 2 | 1 | 14 |
-| Cumulative | 18–128 | 1028 | 29 | 66 | 1123 |
+| §11.1.2 Through Lemma 3(b) | 126–128 | 13 | 2 | 1 | 16 |
+| Cumulative | 18–128 | 1030 | 29 | 66 | 1125 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1797,6 +1797,11 @@ the proof on PDF 128:13–20 and footnote 3, is proved.
 The dilation claim `p128_l18` remains open as printed
 because of flat intervals. The proof `p128_l13`
 handles them separately.
+
+§11.1.2 Lemma 3(b) (`lemma_11_1_3_b`) gives the
+finite cover criterion for compact null sets.
+Its proof retains an interior cover with a strict
+volume bound.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

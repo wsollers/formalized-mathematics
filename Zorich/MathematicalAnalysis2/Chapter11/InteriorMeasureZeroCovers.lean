@@ -113,5 +113,42 @@ theorem lemma_11_1_3_a (E : Set (Fin n → ℝ)) :
 
 abbrev MeasureZeroIffInteriorCovers := @lemma_11_1_3_a
 
+-- PDF 128:21–26. Extract finitely many of the open interiors
+-- furnished by part (a). Their volume sum can only decrease.
+theorem p128_l21 {K : Set (Fin n → ℝ)} (compact : IsCompact K)
+    (null : MeasureZero K) {ε : ℝ} (positive : 0 < ε) :
+    ∃ (ι : Type) (_ : Fintype ι) (J : ι → CoordinateInterval n),
+      K ⊆ (⋃ i, interior (J i).points) ∧ ∑ i, (J i).volume < ε := by
+  obtain ⟨κ, _, boxes, cover, series, small⟩ :=
+    p128_l13 null (t := 2) one_lt_two positive
+  obtain ⟨s, finite⟩ := compact.elim_finite_subcover _ (fun _ => isOpen_interior) cover
+  refine ⟨s, inferInstance, fun i => boxes i.val, ?_, ?_⟩
+  · intro x member
+    obtain ⟨i, selected, inside⟩ := mem_iUnion₂.mp (finite member)
+    exact mem_iUnion.mpr ⟨⟨i, selected⟩, inside⟩
+  · have bound := (series.sum_le_tsum s (fun i _ => (boxes i).volume_nonneg)).trans_lt small
+    rw [← Finset.sum_attach s (fun i => (boxes i).volume)] at bound
+    exact bound
+
+abbrev CompactNullSetFiniteInteriorCover := @p128_l21
+
+-- PDF 128:10–12. Conversely a finite cover is already countable.
+theorem lemma_11_1_3_b {K : Set (Fin n → ℝ)} (compact : IsCompact K) :
+    MeasureZero K ↔ ∀ ε > (0 : ℝ),
+      ∃ (ι : Type) (_ : Fintype ι) (J : ι → CoordinateInterval n),
+        K ⊆ (⋃ i, (J i).points) ∧ ∑ i, (J i).volume < ε := by
+  constructor
+  · intro null ε positive
+    obtain ⟨ι, finite, J, interiors, small⟩ := p128_l21 compact null positive
+    exact ⟨ι, finite, J, interiors.trans (iUnion_mono fun _ => interior_subset), small⟩
+  · intro covers ε positive
+    obtain ⟨ι, finite, J, cover, small⟩ := covers ε positive
+    letI : Fintype ι := finite
+    refine ⟨ι, inferInstance, J, cover, (hasSum_fintype _).summable, ?_⟩
+    rw [tsum_fintype]
+    exact small.le
+
+abbrev CompactMeasureZeroIffFiniteCovers := @lemma_11_1_3_b
+
 end
 end Zorich.MathematicalAnalysis2.Chapter11

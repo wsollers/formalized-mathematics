@@ -4908,3 +4908,12 @@ allows at most ε/3 in extra volume. The resulting
 interiors cover the set, with total volume strictly
 less than ε. The equivalence itself keeps the
 non-strict inequality of Definition 9.
+
+PDF 128:10–12 and 21–26. Apply compactness to the
+interiors of the boxes obtained in part (a). The
+volumes are nonnegative, so passing to the selected
+finite index set preserves the strict upper bound
+on the sum. The chosen interiors still cover the
+set. Keeping the corresponding closed intervals
+gives the stated criterion. Conversely the sum
+of a finite family is also its countable sum.
