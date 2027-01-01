@@ -2602,9 +2602,18 @@ By Cauchy–Schwarz and the comparison of norms, taking a Fourier
 coefficient increases neither uniform error bound. Apply the
 polynomial identity, then add the bounds Mδ and |f̂(n)|δ to get ε.
 
-Parseval follows by polarization
-of the sum and difference and a second application to i times the
-first input. Arbitrary periods use the substitution x ↦ Lx.
+The first display of Exercise 5.5.5 on PDF 124 conjugates g and its
+coefficient. Evaluate the Plancherel identity at f+g and at f−g.
+Subtract and divide by four. In the function space, conjugate symmetry
+and linearity give the real part of the inner product. At each frequency
+the same calculation gives the real part of the product of the two
+coefficients, with the second conjugated. The modulus of that product
+is at most the sum of their squared moduli. Plancherel thus gives a
+convergent complex series, so its real part equals the sum of the real
+parts. This places the real part outside the series as printed.
+
+A second application to i times the first input yields the complex
+identity. Arbitrary periods use the substitution x ↦ Lx.
 
 The square wave extension on PDF 115 is supplied here. Define
 `waveInner` by integrating the square wave times the conjugate
