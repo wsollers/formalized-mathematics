@@ -309,8 +309,9 @@ inverse mapping, Section 58, p.~89 (PDF 94); Equality of distances, Section 58,
 p.~89 (PDF 94)}
 \field{Printed:} The Fourier coefficients on $[-\pi,\pi]$ are written with the
 kernels $e^{n\pi it}$ and $e^{-n\pi it}$.
-\field{Problem:} These functions have period $2$, not $2\pi$. With them the
-mapping is neither onto nor distance preserving.
+\field{Problem:} These functions have period $2$, not $2\pi$. With them two
+different functions can have the same coefficients, so the mapping is not
+one-to-one and does not preserve distance.
 \field{Fix:} Write $e^{nit}$ and $e^{-nit}$.
 \field{Affects:} The kernels. With the usual ones the statements are correct.
 \field{Lean:} \lean{p093_l28_counterexample}, \lean{p093_l28_corrected},

@@ -167,5 +167,66 @@ Cite the result number, the printed page and the PDF page.
 
 ## Outcomes
 
-None yet. Each result will be recorded here after the reply has been checked
-against the scan.
+The reply in `SPOTCHECK-REPLY.md` was checked against our scans. No verdict
+was overturned. One entry was narrowed, and one unclear entry was kept.
+
+| Group | Sample | Agree | Agree, entry narrowed | Unclear, entry kept | Overturned |
+|---|---:|---:|---:|---:|---:|
+| Error | 14 | 13 | 1 | 0 | 0 |
+| Edge case or unstated assumption | 6 | 5 | 0 | 1 | 0 |
+| Total | 20 | 18 | 1 | 1 | 0 |
+
+No book had an overturned entry.
+
+| ID | Group | Home PC | Outcome |
+|---|---|---|---|
+| Copson-027 | error | agree | Narrowed, see below |
+| Copson-041 | error | agree | No change |
+| Copson-058 | edge case | agree | No change |
+| Kinsey-008 | error | agree | No change |
+| Kinsey-014 | error | agree | No change |
+| Laures-034 | error | agree | No change |
+| Laures-038 | error | agree | No change |
+| OSearcoid-016 | edge case | agree | No change; led to OSearcoid-059 |
+| OSearcoid-027 | error | agree | No change |
+| OSearcoid-036 | error | agree | No change |
+| OSearcoid-040 | error | agree | No change |
+| Vasudeva-022 | edge case | agree | No change |
+| Vasudeva-027 | error | agree | No change |
+| Vasudeva-038 | edge case | agree | No change |
+| Wilansky-017 | edge case | unclear | Kept, see below |
+| Wilansky-028 | error | agree | No change |
+| Wilansky-046 | unstated assumption | agree | No change |
+| Wilansky-073 | error | agree | No change |
+| Wilansky-084 | error | agree | No change |
+| Wilansky-085 | error | agree | No change |
+
+For Kinsey-008 and Kinsey-014 the Home PC had already seen our verdict, so
+those two readings are not independent.
+
+### Copson-027
+
+The verdict stands: the kernels contain an extra pi. But we also said that the
+mapping is not onto, and that part was wrong to claim. It relied on equal
+limits in the odd integral. Our scan shows no minus sign at the lower limit,
+but it loses other small marks on the same page. We now read the limits as -pi
+and pi. With these limits the mapping is still not one-to-one and does not
+preserve distance. The entry, the errata, the ledger and the counterexamples in
+`Copson/MetricSpaces/Chapter07/Fourier.lean` were changed.
+
+### Wilansky-017
+
+The Home PC could not decide whether the remark on nonempty sets in Example 8
+(printed p. 11, PDF p. 31) covers the family Phi. We keep the entry as an edge
+case. The remark is about the set X that carries the topology. On the same page,
+Example 7 takes a collection of open sets and treats an empty union separately,
+so families are not assumed to be nonempty there. Problem 202 does not state the
+condition either. The argument itself is correct for every nonempty family.
+
+### Other findings
+
+- Copson, Section 58: valid, see Copson-027.
+- Laures, Exercise 167: already recorded as Laures-036.
+- O Searcoid, Theorem 7.8.2: valid and new. It is now OSearcoid-059, with a
+  proved counterexample and a proved corrected step.
+- Vasudeva, Exercise 2.5.19: already recorded as Vasudeva-023.

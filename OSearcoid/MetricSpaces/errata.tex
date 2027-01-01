@@ -222,6 +222,18 @@ Then $D=0$, and balls must have positive radius.
 (\texttt{Chapter07/Total.lean}).
 \field{Status:} Proved.
 
+\erratum{OSearcoid-059}{Proof of Theorem 7.8.2, p.~115 (PDF 132)}
+\field{Printed:} The relation pairs a finite $F\subset S$ with $F\cup\{z\}$, where
+$\mathrm{dist}(z,F)>r$. Its domain consists of all finite subsets of $S$, and so
+includes the range.
+\field{Problem:} Nothing says that $z\in S$. If $z\notin S$, then $F\cup\{z\}$ is
+not a subset of $S$, and the range is not inside the domain.
+\field{Fix:} Require $z\in S$.
+\field{Affects:} The proof only. The theorem is correct.
+\field{Lean:} \lean{p132_l11_counterexample}, \lean{p132_l11_corrected}
+(\texttt{Chapter07/Total.lean}).
+\field{Status:} Proved.
+
 \erratum{OSearcoid-017}{Question 8.1.3, p.~127 (PDF 144)}
 \field{Printed:} The function $\varepsilon\mapsto\sup S_{z,\varepsilon}$ is
 decreasing, since $\sup S_{z,\mu}\le\sup S_{z,\varepsilon}$ when

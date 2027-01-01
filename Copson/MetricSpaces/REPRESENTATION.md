@@ -243,14 +243,15 @@ additional coverage. See `SOURCE.md` for the visual row convention.
   `CompleteFor` from Chapter 4. The power exponent may equal one.
 - The coefficient sequence starts at **zero**, then uses positive and
   negative frequencies in pairs. `PrintedCoefficientSequence` retains
-  the equal endpoints visible in the odd integral and the extra factor
-  of pi in the phases. Zero padding to a period of eight and selecting
+  the extra factor of pi in the phases. It reads the lower endpoint of
+  the odd integral as minus pi, although the scan shows no minus sign;
+  the scan loses other small marks on that page. Zero padding to a period of eight and selecting
   every fourth frequency prove square summability without changing
   the formulas. `NormalizedFourierSequence` instead uses period `2π`
   with normalized Haar measure. `PeriodicSquareData` is the L² quotient;
   lifting to the interval and ignoring one endpoint gives the stated
   root mean square distance. This repair is separate from the three
-  open originals on PDF 93–94.
+  corrected originals on PDF 93–94.
 - `LimitAlongPuncturedSet` excludes the center even at an isolated
   adherent point. The repaired extension criterion uses the neighborhood
   filter pulled back to the dense subtype, including the center where

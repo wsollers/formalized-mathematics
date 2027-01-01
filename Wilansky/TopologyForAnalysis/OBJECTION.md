@@ -198,7 +198,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: For the empty family u=-infinity, which is not an allowed value.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: edge case. Assume that Phi is not empty. Scope: This problem only.
+- Verdict: edge case. Assume that Phi is not empty. Scope: This problem only. Rechecked after the spot check, which found the scope unclear: Example 8 (Sec. 2.1, printed p. 11, PDF p. 31) is about the set X that carries the topology. On the same page, Example 7 takes a collection of open sets and treats the case of an empty union separately, so a family is not assumed to be nonempty there. Problem 202 states no such condition either. The entry stays, as a boundary case and not as a mistake in the argument.
 
 ## Wilansky-018: Extending from a dense subspace
 - Status: closed

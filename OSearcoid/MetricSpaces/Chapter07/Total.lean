@@ -77,6 +77,29 @@ theorem p132_l09 (failure : ¬ TotallyBounded S) :
     (construction j).2 _ (mem_image_of_mem x (mem_Iio.mpr less))⟩
 abbrev FailureOfTotalBoundednessGivesASeparatedSequence := @p132_l09
 
+theorem p132_l11_counterexample : ∃ S : Set ℝ,
+    (∀ centers : Set ℝ, centers.Finite → ¬ S ⊆ ⋃ c ∈ centers, closedBall c 1) ∧
+      ∃ F ⊆ S, F.Finite ∧ ∃ z, (∀ y ∈ F, 1 < dist z y) ∧ ¬ insert z F ⊆ S := by
+  refine ⟨Ici 0, fun centers finite cover => ?_, {0}, by simp, finite_singleton 0, -2, ?_, ?_⟩
+  · have bounded : IsBounded (⋃ c ∈ centers, closedBall c (1 : ℝ)) :=
+      (isBounded_biUnion finite).mpr fun _ _ => isBounded_closedBall
+    exact not_bddAbove_Ici (0 : ℝ) (bounded.subset cover).bddAbove
+  · norm_num [Real.dist_eq]
+  · norm_num [insert_subset_iff]
+abbrev ExteriorPointLeavesTheRelationDomain := p132_l11_counterexample
+
+-- `z ∈ S`: added because of Errata OSearcoid-059.
+theorem p132_l11_corrected {r : ℝ}
+    (failure : ∀ centers : Set X, centers ⊆ S → centers.Finite →
+      ¬ S ⊆ ⋃ c ∈ centers, closedBall c r)
+    {F : Set X} (inside : F ⊆ S) (finite : F.Finite) :
+    ∃ z ∈ S, (∀ y ∈ F, r < dist z y) ∧ insert z F ⊆ S ∧ (insert z F).Finite := by
+  obtain ⟨z, member, outside⟩ := not_subset.mp (failure F inside finite)
+  exact ⟨z, member, fun y near => lt_of_not_ge fun close =>
+    outside (mem_iUnion₂.mpr ⟨y, near, mem_closedBall.mpr close⟩),
+    insert_subset member inside, finite.insert z⟩
+abbrev InteriorExtensionsStayInTheRelationDomain := @p132_l11_corrected
+
 theorem noCauchySelection {x : ℕ → X} {r : ℝ} (positive : 0 < r)
     (separated : ∀ i j, i < j → r ≤ dist (x j) (x i)) {selection : ℕ → ℕ}
     (increasing : StrictMono selection) : ¬ CauchySeq (x ∘ selection) := by

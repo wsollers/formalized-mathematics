@@ -650,3 +650,14 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
 - Verdict: error. Use the whole sum. It converges uniformly, so it is continuous. Scope: This step only. The exercise is correct.
+
+## OSearcoid-059: The added point may lie outside S
+- Status: closed
+- Round: 1
+- Where: Proof of Theorem 7.8.2, (iii) implies (i), printed p. 115, PDF p. 132
+- Also affects: none
+- Book says: The relation pairs a finite F in S with F and one more point z with dist(z,F)>r. Its domain is all finite subsets of S, so it includes the range.
+- Why we doubt it: Nothing says that z is in S. If z is outside S, the larger set is not a subset of S, so the range is not inside the domain.
+- Please search for: Nothing needed. The Home PC raised this in the spot check (`SPOTCHECK-REPLY.md`, Other findings).
+- What would change our mind: Different wording at this place in another printing.
+- Verdict: unstated assumption. Require z in S. Such a z exists, because no finite collection of balls of S of radius r covers S. Scope: The proof only. The theorem is correct.

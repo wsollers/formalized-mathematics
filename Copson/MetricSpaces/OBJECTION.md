@@ -306,10 +306,10 @@ marked `closed` have a verdict and need no reply.
 - Where: Fourier coefficients, Section 58, printed p. 88, PDF p. 93
 - Also affects: The inverse mapping, Section 58, printed p. 89, PDF p. 94; Equality of distances, Section 58, printed p. 89, PDF p. 94
 - Book says: The Fourier coefficients on [-pi, pi] are written with the kernels exp(n pi i t) and exp(-n pi i t).
-- Why we doubt it: These functions have period 2, not 2 pi. With them the mapping is neither onto nor distance preserving.
+- Why we doubt it: These functions have period 2, not 2 pi. With them two different functions can have the same coefficients, so the mapping is not one-to-one and does not preserve distance.
 - Please search for: Nothing needed.
 - What would change our mind: Different wording at this place in another printing.
-- Verdict: error. Write exp(n i t) and exp(-n i t). Scope: The kernels. With the usual ones the statements are correct.
+- Verdict: error. Write exp(n i t) and exp(-n i t). Scope: The kernels. With the usual ones the statements are correct. Changed after the spot check: this entry also said that the mapping is not onto. That relied on a lower limit pi in the odd integral, where our scan shows no minus sign. The scan loses other small marks on the same page, so we now read the limit as -pi and no longer make that claim.
 
 ## Copson-028: Completeness is not a topological property
 - Status: closed

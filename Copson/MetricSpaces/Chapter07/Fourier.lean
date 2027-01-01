@@ -1,6 +1,7 @@
 import Copson.MetricSpaces.Chapter07.SequenceSpaces
 import Mathlib.Analysis.Fourier.AddCircle
 import Mathlib.Analysis.Real.Pi.Bounds
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 import Mathlib.Topology.ContinuousMap.Compact
 
@@ -58,16 +59,15 @@ abbrev MeanCoefficient := p093_l23
 private def phase (k : ℤ) (x : ℝ) := Complex.exp (-k * (π : ℂ) * Complex.I * x)
 
 def p093_l24 (f : ℝ → ℂ) (n : ℕ) :=
-  (1 / (2 * π)) • ∫ x in π..π, phase (n+1) x * f x
-abbrev DegenerateOddCoefficient := p093_l24
+  (1 / (2 * π)) • ∫ x in -π..π, phase (n+1) x * f x
+abbrev OddCoefficient := p093_l24
 
 def p093_l25 (f : ℝ → ℂ) (n : ℕ) :=
   (1 / (2 * π)) • ∫ x in -π..π, phase (-((n : ℤ)+1)) x * f x
 abbrev EvenCoefficient := p093_l25
 
 def p093_l26 (f : ℝ → ℂ) (n : ℕ) :=
-  if 0 < p093_l27 n then 0 else
-    (1 / (2 * π)) • ∫ x in -π..π, phase (p093_l27 n) x * f x
+  (1 / (2 * π)) • ∫ x in -π..π, phase (p093_l27 n) x * f x
 abbrev PrintedCoefficientSequence := p093_l26
 
 theorem p093_l26_b (f : ℝ → ℂ) (n : ℕ) :
@@ -116,12 +116,8 @@ theorem p094_l06 {f : ℝ → ℂ} (square : p094_l02 f) :
   apply Summable.of_nonneg_of_le (fun n => sq_nonneg _) _
     ((series.comp_injective embedding).mul_left (‖4 / π‖ ^ 2))
   intro n
-  unfold p093_l26
-  split
-  · simp only [norm_zero, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow]
-    exact mul_nonneg (sq_nonneg _) (sq_nonneg _)
-  · rw [paddedCoefficient, norm_smul, mul_pow]
-    exact le_rfl
+  rw [p093_l26, paddedCoefficient, norm_smul, mul_pow]
+  exact le_rfl
 abbrev PrintedCoefficientsSquareSummable := @p094_l06
 
 theorem p093_l28 {f : ℝ → ℂ} (regular : ContinuousOn f (Icc (-π) π)) :
@@ -134,16 +130,6 @@ theorem p093_l28 {f : ℝ → ℂ} (regular : ContinuousOn f (Icc (-π) π)) :
   apply tendsto_zero_iff_norm_tendsto_zero.mpr
   simpa using limit.sqrt
 abbrev ContinuousDataHaveNullCoefficients := @p093_l28
-
-theorem p094_l08_counterexample :
-    ∃ target : ℕ → ℂ, Summable (fun n => ‖target n‖ ^ 2) ∧
-      ¬ ∃ f, p094_l02 f ∧ p093_l26 f = target := by
-  let target := fun n : ℕ => if n = 1 then (1 : ℂ) else 0
-  refine ⟨target, summable_of_ne_finset_zero (s := {1}) (by simp [target]), ?_⟩
-  rintro ⟨f, _, same⟩
-  have odd := (p093_l26_b f 0).2.1
-  simp [same, target, p093_l24] at odd
-abbrev MissingOddTarget := p094_l08_counterexample
 
 private def pulse (a b : ℝ) := (Ioc a b).indicator (fun _ => (1 : ℂ))
 
@@ -197,17 +183,53 @@ theorem p094_l12_counterexample :
     positivity
 abbrev PeriodTwoLosesDistinctPulses := p094_l12_counterexample
 
+theorem p094_l08_counterexample :
+    ∃ f g, p094_l02 f ∧ p094_l02 g ∧ p093_l26 f = p093_l26 g ∧
+      ¬ f =ᵐ[volume.restrict (Ioc (-π) π)] g := by
+  obtain ⟨f, g, first, second, same, apart⟩ := p094_l12_counterexample
+  refine ⟨f, g, first, second, same, fun equal => apart.ne' ?_⟩
+  have zero : ∫ x in -π..π, ‖f x - g x‖ ^ 2 = 0 := by
+    rw [intervalIntegral.integral_of_le (by linarith [pi_pos] : -π ≤ π)]
+    apply integral_eq_zero_of_ae
+    filter_upwards [equal] with x agree
+    simp [agree]
+  rw [p094_l05, zero, mul_zero, Real.sqrt_zero]
+abbrev PrintedCoefficientsAreNotInjective := p094_l08_counterexample
+
 local instance : Fact (0 < 2 * π) := ⟨by positivity⟩
 
 theorem p093_l28_counterexample :
     ∃ f : C(AddCircle (2 * π), ℂ), ContinuousOn (fun x : ℝ => f x) (Icc (-π) π) ∧
       p093_l26 (fun x => f x) 1 ≠ fourierCoeff f 1 := by
-  let mode : C(AddCircle (2 * π), ℂ) := fourier 1
-  refine ⟨mode, (mode.continuous.comp (AddCircle.continuous_mk' _)).continuousOn, ?_⟩
-  have odd := (p093_l26_b (fun x => mode x) 0).2.1
-  rw [show p093_l26 (fun x => mode x) 1 = 0 by simpa [p093_l24] using odd]
-  simp [mode, fourierCoeff_fourier]
-abbrev OddCoefficientMissesFirstHarmonic := p093_l28_counterexample
+  refine ⟨1, continuousOn_const, ?_⟩
+  have ordinary : fourierCoeff (1 : C(AddCircle (2 * π), ℂ)) 1 = 0 := by
+    have constant : (1 : C(AddCircle (2 * π), ℂ)) = fourier 0 := by ext x; simp
+    rw [constant, fourierCoeff_fourier]
+    simp
+  have rate : -((1 : ℤ) : ℂ) * π * Complex.I ≠ 0 := by
+    simp [pi_ne_zero, Complex.I_ne_zero]
+  have integral := integral_exp_mul_complex (a := -π) (b := π) rate
+  have index : p093_l27 1 = 1 := rfl
+  rw [ordinary, p093_l26, index]
+  simp only [ContinuousMap.one_apply, mul_one, phase]
+  rw [integral]
+  refine smul_ne_zero (by positivity) (div_ne_zero (sub_ne_zero.mpr ?_) rate)
+  intro same
+  obtain ⟨n, shift⟩ := Complex.exp_eq_exp_iff_exists_int.mp same
+  have scaled : ((2 * π : ℝ) : ℂ) * Complex.I * (π + n) = 0 := by
+    push_cast at shift ⊢
+    linear_combination -shift
+  have integer : (π : ℂ) + n = 0 := by
+    rcases mul_eq_zero.mp scaled with zero | zero
+    · simp [pi_ne_zero, Complex.I_ne_zero] at zero
+    · exact zero
+  have whole : π + n = 0 := by exact_mod_cast integer
+  have low : (-4 : ℝ) < n := by linarith [pi_lt_four]
+  have high : (n : ℝ) < -3 := by linarith [pi_gt_three]
+  have low' : -4 < n := by exact_mod_cast low
+  have high' : n < -3 := by exact_mod_cast high
+  omega
+abbrev ConstantHasNonzeroPrintedCoefficient := p093_l28_counterexample
 
 abbrev p094_l10 := Lp ℂ 2 (@AddCircle.haarAddCircle (2 * π) _)
 abbrev PeriodicSquareData := p094_l10

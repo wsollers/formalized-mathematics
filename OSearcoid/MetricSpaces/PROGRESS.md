@@ -42,11 +42,11 @@ including three that we had misread.
 | Chapter 6 ancillary exercise items | 4 | 0 | 0 | 0 | 4 |
 | Chapter 6 independent selected-solution claims | 14 | 0 | 0 | 0 | 14 |
 | Chapter06, PDF 100–119 (printed 83–102), 300 (284) | 169 | 2 | 2 | 0 | 173 |
-| 7.1–7.13 and related claims | 141 | 7 | 1 | 1 | 150 |
+| 7.1–7.13 and related claims | 143 | 7 | 2 | 1 | 153 |
 | Chapter 7 exercises | 29 | 0 | 0 | 0 | 29 |
 | Chapter 7 ancillary exercise items | 2 | 0 | 0 | 0 | 2 |
 | Chapter 7 independent selected-solution claims | 23 | 0 | 0 | 0 | 23 |
-| Chapter07, PDF 120–141 (printed 103–124), 300–302 (284–286) | 195 | 7 | 1 | 1 | 204 |
+| Chapter07, PDF 120–141 (printed 103–124), 300–302 (284–286) | 197 | 7 | 2 | 1 | 207 |
 | 8.1–8.10 and related claims | 143 | 4 | 3 | 0 | 150 |
 | Chapter 8 exercises and separate repairs | 33 | 0 | 1 | 0 | 34 |
 | Chapter 8 ancillary exercise definition | 1 | 0 | 0 | 0 | 1 |
@@ -82,7 +82,7 @@ including three that we had misread.
 | B.17–B.19: cardinality, sequences and choice | 39 | 1 | 1 | 5 | 46 |
 | B.20–B.22: algebra, isomorphisms and dimension | 50 | 0 | 2 | 1 | 53 |
 | AppendixB, PDF 267–294 (printed 251–278) | 218 | 24 | 4 | 6 | 252 |
-| **Book total** | **2416** | **70** | **68** | **11** | **2565** |
+| **Book total** | **2418** | **70** | **69** | **11** | **2568** |
 
 ## Chapter 1
 
@@ -208,8 +208,9 @@ the two-stage subsequence extraction used in the spanning-set induction.
 
 Open: `p138_l27` gives no precise meaning to prevalence among closed convex
 sets. The projection theorem and a family failing the universal property are
-proved. A covering radius that can be zero is corrected (OSearcoid-016). No
-question is open.
+proved. Two steps in the proof of Theorem 7.8.2 are corrected: a covering radius
+that can be zero (OSearcoid-016) and a relation that lets a point lie outside the
+set (OSearcoid-059). No question is open.
 
 ## Chapter 8
 
@@ -360,8 +361,8 @@ records. Chapter totals above already include the selected-solution items.
 | In-text question records | 89 | 1 | 2 | 0 | 92 |
 | Exercise records | 344 | 0 | 2 | 0 | 346 |
 | Independent selected-solution records | 210 | 1 | 17 | 0 | 228 |
-| Other records, including distinct repairs | 1773 | 68 | 47 | 11 | 1899 |
-| **Book total** | **2416** | **70** | **68** | **11** | **2565** |
+| Other records, including distinct repairs | 1775 | 68 | 48 | 11 | 1902 |
+| **Book total** | **2418** | **70** | **69** | **11** | **2568** |
 
 There are 42 numbered in-text questions and seven unnumbered tasks.
 Subparts and separate formulations account for the larger record count.
@@ -393,7 +394,7 @@ inside an answer are not additional answers.
 Two exercise records are corrected. Q 4.24 needs nonempty factors for the
 projection implication. Q 8.8 needs closed graphs, as in its printed answer, not
 closed ranges. The 17 corrected solution claims are separate from exercise
-status. The 11 open records and 68 corrected records are in
+status. The 11 open records and 69 corrected records are in
 [issues](coverage/issues.json) with their obstructions, counterexamples and
 corrections.
 
