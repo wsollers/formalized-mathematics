@@ -1182,4 +1182,30 @@ theorem remark_A_4_17 {d : X → X → ℝ} (metric : MetricConditions d)
   exact notCauchy (ConvergenceGivesCauchy (LimitByTails.mpr ((same u p).mp converges)))
 abbrev TopologyVersusCauchyStructure := @remark_A_4_17 -- 256:17-20
 
+/-- Exercise A.4.7, supplied proof. Find a limit in K by
+compactness, then bring every late term within ε of it using
+a single late term of the convergent subsequence. -/
+theorem exercise_A_4_7 {K : Set X} (compact : IsCompact K) : CompleteSpace K := by
+  apply CompletenessBySequences.mpr
+  intro u cauchy
+  let points (n : ℕ) : X := (u n).val
+  obtain ⟨p, inside, indices, increasing, converges⟩ :=
+    CompactnessBySubsequences.mp compact points (fun n => (u n).property)
+  refine ⟨⟨p, inside⟩, LimitByTails.mpr ?_⟩
+  intro ε positive
+  obtain ⟨M, pairwiseClose⟩ := CauchyTailTest.mp cauchy _ (half_pos positive)
+  obtain ⟨N, nearLimit⟩ := LimitByTails.mp converges _ (half_pos positive)
+  let j := max M N
+  have late : M ≤ indices j := (le_max_left M N).trans (increasing.id_le j)
+  have close : dist (points (indices j)) p < ε / 2 := nearLimit j (le_max_right M N)
+  refine ⟨M, ?_⟩
+  intro n later
+  change dist (points n) p < ε
+  calc
+    dist (points n) p ≤ dist (points n) (points (indices j)) + dist (points (indices j)) p :=
+      dist_triangle _ _ _
+    _ < ε / 2 + ε / 2 := add_lt_add (pairwiseClose n later (indices j) late) close
+    _ = ε := add_halves ε
+abbrev CompactImpliesComplete := @exercise_A_4_7 -- 256:24-25
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
