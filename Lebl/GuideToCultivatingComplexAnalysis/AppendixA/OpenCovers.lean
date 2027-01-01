@@ -1551,4 +1551,50 @@ theorem exercise_A_4_11 {K : Set X} [CompleteSpace X] :
   exact ⟨p, NoLimitOutsideClosedSet closed selected converges, indices, increasing, converges⟩
 abbrev CompleteSpaceFiniteNetTest := @exercise_A_4_11 -- 256:42-46
 
+/-- Index n represents the positive integer n + 1. -/
+def positiveIntegerPoints : Set ℝ := Set.range (fun n : ℕ => (n : ℝ) + 1)
+
+/-- The interval at k has radius 1/k. -/
+def shrinkingIntegerIntervals (n : ℕ) : Set ℝ :=
+  Set.Ioo ((n : ℝ) + 1 - reciprocalTerm n) ((n : ℝ) + 1 + reciprocalTerm n)
+
+/-- Exercise A.4.12, supplied construction. Each integer
+belongs only to its own interval. A proposed uniform ambient
+ball would eventually contain that interval's right endpoint. -/
+theorem exercise_A_4_12 :
+    AmbientOpenCover positiveIntegerPoints shrinkingIntegerIntervals ∧
+    (¬ ∃ δ, LebesgueCoverNumber positiveIntegerPoints shrinkingIntegerIntervals δ) ∧
+    ¬ IsSeqCompact positiveIntegerPoints := by
+  have cover : AmbientOpenCover positiveIntegerPoints shrinkingIntegerIntervals := by
+    refine ⟨fun _ => isOpen_Ioo, ?_⟩
+    rintro _ ⟨n, rfl⟩
+    have positive := (ReciprocalsLoseLimit.1 n).1
+    exact Set.mem_iUnion.mpr ⟨n, Set.mem_Ioo.mpr
+      ⟨sub_lt_self _ positive, lt_add_of_pos_right _ positive⟩⟩
+  have unique (n m : ℕ) (inside : (n : ℝ) + 1 ∈ shrinkingIntegerIntervals m) : n = m := by
+    obtain ⟨lower, upper⟩ := Set.mem_Ioo.mp inside
+    have radius := (ReciprocalsLoseLimit.1 m).2
+    rcases lt_trichotomy n m with earlier | same | later
+    · have gap : (n : ℝ) + 1 ≤ m := by exact_mod_cast (show n + 1 ≤ m from earlier)
+      linarith
+    · exact same
+    · have gap : (m : ℝ) + 1 ≤ n := by exact_mod_cast (show m + 1 ≤ n from later)
+      linarith
+  have noRadius : ¬ ∃ δ, LebesgueCoverNumber positiveIntegerPoints shrinkingIntegerIntervals δ := by
+    rintro ⟨δ, positive, fits⟩
+    obtain ⟨n, small⟩ := exists_nat_one_div_lt positive
+    have member : (n : ℝ) + 1 ∈ positiveIntegerPoints := ⟨n, rfl⟩
+    obtain ⟨m, contains⟩ := fits _ member
+    have same := unique n m (contains (Metric.mem_ball_self positive))
+    subst m
+    rw [(SymmetricIntervals _ _).1] at contains
+    have endpoint : (n : ℝ) + 1 + reciprocalTerm n ∈ shrinkingIntegerIntervals n := by
+      apply contains
+      have gap : reciprocalTerm n < δ := small
+      have radius := (ReciprocalsLoseLimit.1 n).1
+      constructor <;> linarith
+    exact (lt_irrefl _) (Set.mem_Ioo.mp endpoint).2
+  exact ⟨cover, noRadius, fun compact => noRadius (UniformCoverRadius compact cover)⟩
+abbrev IntegerCoverWithoutUniformRadius := @exercise_A_4_12 -- 257:3-4
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
