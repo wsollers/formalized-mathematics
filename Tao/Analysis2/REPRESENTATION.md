@@ -2630,6 +2630,12 @@ squared norm of the unit period residual. The residual norm tends
 to zero by Theorem 5.5.1, so the unnormalized squared error integral
 on [0,L] tends to zero as printed.
 
+In part (b), absolute summability of the given coefficients transfers
+to the Fourier coefficients of t ↦ f(Lt) by the identity from part (a).
+For each ε > 0, Theorem 5.5.3 provides one threshold independent of t.
+Set t = x/L. Since L is positive, Lt = x for every x, so the same
+threshold gives the desired uniform bound on the real line.
+
 The square wave extension on PDF 115 is supplied here. Define
 `waveInner` by integrating the square wave times the conjugate
 of its second argument. The real and imaginary Darboux areas

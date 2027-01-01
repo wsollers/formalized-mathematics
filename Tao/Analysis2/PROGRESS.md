@@ -1019,6 +1019,8 @@ the same continuous periodic inner product.
 Exercise 5.5.6(a) uses the increasing substitution of Remark 5.2.2
 to rescale both the coefficients and the integral of the squared
 error. Theorem 5.5.1 for the unit period gives the required limit.
+Part (b) applies Theorem 5.5.3 to the same rescaled input, then
+evaluates the uniform estimate at x/L for all real x.
 
 The opening of §5.2 through Remark 5.2.4 is checked. Lemmas 5.2.5 and 5.2.7, Example 5.2.6
 and Exercises 5.2.1–2 are proved. Exercises 5.2.3–4 and 5.2.6(a)

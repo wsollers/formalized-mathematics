@@ -1,6 +1,7 @@
 import Tao.Analysis2.Chapter05.FourierProjection
+import Tao.Analysis2.Chapter05.ContinuousAbsoluteFourier
 
-/-! Exercise 5.5.6(a), PDF 124. Compress the period to one by
+/-! Exercise 5.5.6(a–b), PDF 124. Compress the period to one by
 evaluating the input at Lx. Use this same substitution in the
 coefficient integral and the residual energy. -/
 
@@ -102,6 +103,24 @@ theorem exercise_5_5_6_a (periodic : Periodic L f) (continuous : Continuous f) :
   simpa using ((p120_l17 (unitPeriodInput periodic continuous)).pow 2).const_mul L
 
 abbrev GeneralPeriodMeanSquareConvergence := @exercise_5_5_6_a
+
+/-- Exercise 5.5.6(b), PDF 124. Use the single threshold for
+the unit period at the argument x/L for every real x. -/
+theorem exercise_5_5_6_b (periodic : Periodic L f) (continuous : Continuous f)
+    (absolute : Summable (fun n => ‖periodCoefficient L f n‖)) :
+    UniformLimitIn dist (periodPartialSum L f) f := by
+  simp_rw [periodCoefficientFormula periodic continuous] at absolute
+  have uniform := theorem_5_5_3 (unitPeriodInput periodic continuous) absolute
+  intro ε positive
+  obtain ⟨N, threshold, estimate⟩ := uniform ε positive
+  refine ⟨N, threshold, fun n large x => ?_⟩
+  have scaled := estimate n large (x/L)
+  change dist (continuousFourierSum n (unitPeriodInput periodic continuous) (x/L))
+    (rescaleInput L f (x/L)) < ε at scaled
+  rwa [← rescalePartialSum periodic continuous, rescaleInput, mul_div_cancel₀ _ periodic.1.ne']
+    at scaled
+
+abbrev GeneralPeriodUniformConvergence := @exercise_5_5_6_b
 
 end
 
