@@ -4938,3 +4938,24 @@ inequality. The argument also works when the centers
 alone are restricted to a compact subset of the
 domain. For zero point oscillation the same bound
 controls differences of function values.
+
+PDF 128:43–47 and 129:3–13. A property on a subset
+M has an exceptional set in the ambient space. For
+continuity of a function defined on M, compute both
+continuity and oscillation in the relative metric.
+
+The proof of necessity begins with Proposition 1.
+Definition 1 permits flat intervals, so the same
+unbounded integrable function on the flat rectangle
+contradicts this equivalence. Record the obstruction
+separately. For positive volume the earlier proof of
+boundedness applies, and the rest of the necessity
+argument starts with the following reduction.
+
+By §9.6 a point is a discontinuity precisely when its
+oscillation is positive. Choose a positive real number
+below that oscillation, even when the latter is infinite.
+Some reciprocal 1/(m + 1), with m a natural number,
+is smaller still. This proves that the discontinuities
+are the union of the indicated sets. Lemma 2(b) gives
+the required index by contradiction.

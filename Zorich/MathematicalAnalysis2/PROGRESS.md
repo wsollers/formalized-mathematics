@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 4 (printed pp. 1–111, PDF 18:1–128:42).
-The next passage begins at PDF 128:43.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the discontinuity set in Theorem 1 (printed pp. 1–112, PDF 18:1–129:13).
+The next passage begins at PDF 129:13.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Lemma 4 | 126–128 | 15 | 3 | 1 | 19 |
-| Cumulative | 18–128 | 1032 | 30 | 66 | 1128 |
+| §11.1.2 Through the discontinuity set in Theorem 1 | 126–129 | 18 | 4 | 2 | 24 |
+| Cumulative | 18–129 | 1035 | 31 | 67 | 1133 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1807,6 +1807,13 @@ volume bound.
 half-radius cover proof of Cantor’s theorem to a
 finite upper bound on point oscillations. The zero
 case (`p128_l39`) gives uniform continuity.
+
+§11.1.2 Lebesgue’s criterion (`theorem_11_1`) stays
+open as printed. The flat rectangle of Proposition 1
+refutes the boundedness implication. The first reduction
+(`p129_l05`) shows that if continuity almost everywhere
+fails, some positive oscillation level set fails to have
+measure zero. The partition argument starts on line 13.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
