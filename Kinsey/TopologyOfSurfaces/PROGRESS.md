@@ -14,7 +14,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter01, §1.1 | 7–12 | 45 | 2 | 1 | 1 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 180 | 0 | 2 | 35 | 217 | 14/21 fully drafted, 1 partial |
+| Chapter04, §§4.1–4.5 | 61–95 | 184 | 0 | 2 | 31 | 217 | 14/21 fully drafted, 1 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 157 | 1 | 3 | 32 | 193 | 16/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
@@ -23,7 +23,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 111 | 2 | 5 | 16 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 211 | 4 | 10 | 33 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1681 | 61 | 51 | 150 | 1943 | 194/218 as printed, 5 repaired, 9 partial, 10 outstanding |
+| Book | 7–261 | 1685 | 61 | 51 | 146 | 1943 | 194/218 as printed, 5 repaired, 9 partial, 10 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -105,8 +105,15 @@ example. The exact-layer assertion (`p064_l20`) and the finite ordering of
 an arbitrary surface (`theorem_4_13`) are corrected (Errata Kinsey-016 and
 Kinsey-003). The classification theorems
 are **not proved** in general. The gaps include triangulation existence,
-geometric subdivision, boundary surfaces and independence of the choices
-in a connected sum.
+boundary surfaces and independence of the choices in a connected sum.
+Subdivision is geometric: polygons are
+[cut from their centers](Chapter04/PolygonFans.lean) (`figure_4_35`), the
+second barycentric subdivision of any complex of triangles
+[triangulates its space](Chapter04/TorusSubdivision.lean) (`p081_l17`), and
+one subdivision of a triangulated surface with boundary
+[separates its rims](Chapter04/RimSubdivision.lean) (`p093_l17`, p. 87).
+The [two-triangle sphere](Chapter05/TwoTriangleSphere.lean) of Figure 4.38
+is in Chapter 5 because its identification uses the Euler number.
 The empty space is an exception to the literal 4.14 and 4.17 (Errata
 Kinsey-002). Non-Hausdorff spaces are excluded on p. 65, so
 `theorem_4_17_local` shows why that assumption is needed and is not an
@@ -144,7 +151,7 @@ The supplied [projective shell](Chapter05/ProjectiveShell.lean)
 projective plane. It is regular of type (3,5) but not a sphere: the
 tetrahedron would contradict the lower bound from Exercise 5.15.
 This last step uses the later exercise rather than general invariance
-of the Euler characteristic. The new proof awaits Lean CI.
+of the Euler characteristic.
 
 The graph Euler invariant has a direct homeomorphism argument using local
 valence. The surface work instead covers counts for named presentations,
@@ -405,7 +412,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 150 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 146 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -419,7 +426,7 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 9 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (67 open items): triangulation,
+The largest gaps are in Chapters 4–5 (63 open items): triangulation,
 classification with boundary and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, Hurewicz and recognition results, separation in

@@ -61,6 +61,11 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Latitude
 import Kinsey.TopologyOfSurfaces.Chapter04.Triangles
 import Kinsey.TopologyOfSurfaces.Chapter04.Obstructions
 import Kinsey.TopologyOfSurfaces.Chapter04.Subdivision
+import Kinsey.TopologyOfSurfaces.Chapter04.Barycentric
+import Kinsey.TopologyOfSurfaces.Chapter04.BarycentricSpaces
+import Kinsey.TopologyOfSurfaces.Chapter04.SecondSubdivision
+import Kinsey.TopologyOfSurfaces.Chapter04.FlagStars
+import Kinsey.TopologyOfSurfaces.Chapter04.RimSubdivision
 import Kinsey.TopologyOfSurfaces.Chapter04.Compact
 import Kinsey.TopologyOfSurfaces.Chapter04.Ordering
 import Kinsey.TopologyOfSurfaces.Chapter04.Incidence
@@ -85,6 +90,8 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Collars
 import Kinsey.TopologyOfSurfaces.Chapter04.Joins
 import Kinsey.TopologyOfSurfaces.Chapter04.WordSums
 import Kinsey.TopologyOfSurfaces.Chapter04.WordModels
+import Kinsey.TopologyOfSurfaces.Chapter04.PolygonFans
+import Kinsey.TopologyOfSurfaces.Chapter04.TorusSubdivision
 import Kinsey.TopologyOfSurfaces.Chapter04.Script
 import Kinsey.TopologyOfSurfaces.Chapter04.MeshWords
 import Kinsey.TopologyOfSurfaces.Chapter04.Classify
@@ -142,6 +149,7 @@ import Kinsey.TopologyOfSurfaces.Chapter05.Caps
 import Kinsey.TopologyOfSurfaces.Chapter05.BoundaryLists
 import Kinsey.TopologyOfSurfaces.Chapter05.LargeBoundaryList
 import Kinsey.TopologyOfSurfaces.Chapter05.KleinTriangulations
+import Kinsey.TopologyOfSurfaces.Chapter05.TwoTriangleSphere
 import Kinsey.TopologyOfSurfaces.Chapter05.AngleGerms
 import Kinsey.TopologyOfSurfaces.Chapter05.AnglePlane
 import Kinsey.TopologyOfSurfaces.Chapter05.AngleBonds
