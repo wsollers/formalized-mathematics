@@ -5042,3 +5042,19 @@ is counted exactly once by that family, and at least
 once by the covering family. Summing and using the
 factor 3ⁿ for dilation proves the estimate without
 requiring disjointness of the covering boxes.
+
+PDF 130:11–14. Removing the boundary of C₂ from C₂
+gives its interior. Deleting this open set from I
+gives a compact remainder K.
+
+To supply the proof, suppose the subset contains
+a point x inside the interior of C₂ and another point
+y outside C₃. The segment from x to y meets the
+boundary of C₂ at some a. Otherwise the interior
+and exterior separate the connected segment.
+Since a is in the interior of C₃, the segment
+from a to y meets the boundary of C₃ at some b.
+The Euclidean distance from a to b is at most that
+from a to y and hence at most that from x to y.
+This contradicts the diameter hypothesis. Neither
+segment needs to be contained in the subset.

@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the tripled cover volume bound in Theorem 1 (printed pp. 1–113, PDF 18:1–130:10).
-The next passage begins at PDF 130:11.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the diameter alternative in Theorem 1 (printed pp. 1–113, PDF 18:1–130:14).
+The next passage begins at PDF 130:15.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through the tripled cover volume bound in Theorem 1 | 126–130 | 24 | 4 | 2 | 30 |
-| Cumulative | 18–130 | 1041 | 31 | 67 | 1139 |
+| §11.1.2 Through the diameter alternative in Theorem 1 | 126–130 | 25 | 4 | 2 | 31 |
+| Cumulative | 18–130 | 1042 | 31 | 67 | 1140 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1840,6 +1840,11 @@ tripled unions is positive when both are nonempty.
 §11.1.2 Lebesgue’s criterion (`p130_l07`). The
 volume sum for any finite family with disjoint
 interiors inside the tripled union is at most 3ⁿε.
+
+§11.1.2 The diameter alternative in Lebesgue’s
+criterion (`p130_l11`) uses the Euclidean distance
+between the boundaries of the two enlarged covers.
+It applies to arbitrary subsets of the interval.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
