@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 2(b) (printed pp. 1–110, PDF 18:1–127:11).
-The next passage begins at PDF 127:12.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 2(c) (printed pp. 1–110, PDF 18:1–127:12).
+The next passage begins at PDF 127:13.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Lemma 2(b) | 126–127 | 3 | 0 | 0 | 3 |
-| Cumulative | 18–127 | 1020 | 27 | 65 | 1112 |
+| §11.1.2 Through Lemma 2(c) | 126–127 | 4 | 0 | 0 | 4 |
+| Cumulative | 18–127 | 1021 | 27 | 65 | 1113 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1768,6 +1768,10 @@ of the finite set argument which uses it.
 §11.1.2 Lemma 2(a) (`lemma_11_1_2_a`) covers a
 point by a single interval of arbitrarily small volume.
 Part (b) then gives the assertion for a finite set.
+
+§11.1.2 Lemma 2(c) (`lemma_11_1_2_c`) proves
+that measure zero passes to subsets by retaining
+all the covering intervals.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

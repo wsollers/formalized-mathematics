@@ -4819,3 +4819,7 @@ in the cited proof, part (b) applies to the union
 of these singleton sets. The same argument handles
 any countable set of points. A zero-dimensional
 extension would fail since an empty product is one.
+
+PDF 127:12, 14–16. The same at most countable
+cover works for the subset, with exactly the
+same summable family of volumes.

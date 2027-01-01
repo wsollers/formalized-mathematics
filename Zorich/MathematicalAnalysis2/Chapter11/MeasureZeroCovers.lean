@@ -61,4 +61,14 @@ theorem lemma_11_1_2_b {ι : Type} [Countable ι] (E : ι → Set (Fin n → ℝ
 
 abbrev CountableUnionOfMeasureZeroSets := @lemma_11_1_2_b
 
+-- PDF 127:12, 14–16. Every interval cover of E also covers F.
+-- Keep the same family and its convergent series of volumes.
+theorem lemma_11_1_2_c {E F : Set (Fin n → ℝ)} (null : MeasureZero E)
+    (subset : F ⊆ E) : MeasureZero F := by
+  intro ε positive
+  obtain ⟨κ, countable, J, cover, converges, bound⟩ := null ε positive
+  exact ⟨κ, countable, J, subset.trans cover, converges, bound⟩
+
+abbrev SubsetOfMeasureZeroHasMeasureZero := @lemma_11_1_2_c
+
 end Zorich.MathematicalAnalysis2.Chapter11
