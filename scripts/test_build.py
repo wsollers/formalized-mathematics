@@ -11,7 +11,7 @@ from lean_cache import REPO, select
 
 
 class ArtifactSelectionTests(unittest.TestCase):
-    def test_only_matching_main_push_outputs_and_one_download_per_shard(self):
+    def test_newest_matching_main_push_output_for_every_author(self):
         runs = [dict(id=i, head_sha=str(i), event=event, head_branch=branch,
                      head_repository={"full_name": REPO}) for i, event, branch in (
                          (1, "push", "main"), (2, "push", "main"),
@@ -25,9 +25,9 @@ class ArtifactSelectionTests(unittest.TestCase):
         artifacts = [artifact(1, "key-A C"), latest, artifact(3, "key-A B C"),
                      artifact(4, "key-C"), artifact(2, "key-C", expired=True),
                      artifact(2, "other-C"), artifact(2, "key-C", workflow_run={"id": 2, "head_sha": "x"})]
-        self.assertEqual(list(select(artifacts, runs, {"A", "B", "C"}, "key-", False)),
-                         [latest, artifacts[0]])
-        self.assertEqual(list(select(artifacts, runs, {"A", "B", "C"}, "key-", True)), [latest])
+        for ci in (False, True):
+            self.assertEqual(list(select(artifacts, runs, {"A", "B", "C"}, "key-", ci)),
+                             [latest, artifacts[0]])
 
     def test_only_ci_may_start_without_an_artifact(self):
         self.assertEqual(list(select([], [], {"A"}, "key-", True)), [])

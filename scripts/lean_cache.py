@@ -27,7 +27,7 @@ def api(path):
 
 
 def select(artifacts, runs, authors, key, ci):
-    """Prefer the newest matching shard per author, or one best overlap on CI."""
+    """Yield the newest matching shard for each author; only CI may miss some."""
     trusted = {run["id"]: run["head_sha"] for run in runs
                if run["event"] == "push" and run["head_branch"] == "main"
                and (run["head_repository"] or {}).get("full_name") == REPO
@@ -41,13 +41,13 @@ def select(artifacts, runs, authors, key, ci):
         overlap = authors.intersection(artifact["name"][len(key):].split())
         if overlap:
             matches.append((run["id"], len(overlap), artifact["id"], overlap, artifact))
-    # Shard membership can change between pushes. Bound CI downloads to one
-    # archive rather than pulling every previous shard for a rebalanced matrix.
+    # Shard membership can change between pushes, so one shard may need several
+    # archives. Skipping one costs a full rebuild of its authors.
     for _, _, _, overlap, artifact in sorted(matches, reverse=True):
         if overlap & authors:
             yield artifact
             authors = authors - overlap
-            if ci or not authors:
+            if not authors:
                 return
     if authors and not ci:
         sys.exit("No compatible main artifact for: " + ", ".join(sorted(authors)))
