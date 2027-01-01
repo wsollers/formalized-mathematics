@@ -4917,3 +4917,24 @@ on the sum. The chosen interiors still cover the
 set. Keeping the corresponding closed intervals
 gives the stated criterion. Conversely the sum
 of a finite family is also its countable sum.
+
+PDF 128:27–42. The oscillation on a set is the
+extended diameter used in Volume I §3.2, so an
+unbounded set of differences is allowed. The
+limit for shrinking balls is given by §9.6.
+Use the subspace metric for the function domain
+and a finite nonnegative number for the common
+upper bound. On the empty domain every positive
+radius works.
+
+The scan cites §6.2.2 for Cantor’s theorem.
+The matching proof in Volume I is in §4.2.2,
+printed pages 162–163. Compare also Volume II
+§9.6. Choose a ball at every center with oscillation
+below the required threshold. The concentric balls
+of half the radii have a finite subcover. Its least
+half-radius works at all points by the triangle
+inequality. The argument also works when the centers
+alone are restricted to a compact subset of the
+domain. For zero point oscillation the same bound
+controls differences of function values.

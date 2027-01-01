@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 3(b) (printed pp. 1–111, PDF 18:1–128:26).
-The next passage begins at PDF 128:27.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Lemma 4 (printed pp. 1–111, PDF 18:1–128:42).
+The next passage begins at PDF 128:43.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Lemma 3(b) | 126–128 | 13 | 2 | 1 | 16 |
-| Cumulative | 18–128 | 1030 | 29 | 66 | 1125 |
+| §11.1.2 Through Lemma 4 | 126–128 | 15 | 3 | 1 | 19 |
+| Cumulative | 18–128 | 1032 | 30 | 66 | 1128 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1802,6 +1802,11 @@ handles them separately.
 finite cover criterion for compact null sets.
 Its proof retains an interior cover with a strict
 volume bound.
+
+§11.1.2 Lemma 4 (`lemma_11_1_4`) extends the
+half-radius cover proof of Cantor’s theorem to a
+finite upper bound on point oscillations. The zero
+case (`p128_l39`) gives uniform continuity.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
