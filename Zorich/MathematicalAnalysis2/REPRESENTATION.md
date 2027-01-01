@@ -4993,3 +4993,22 @@ sum inequality even without a nondegeneracy assumption.
 Take c = (ε/3)v. On a sufficiently fine partition a
 common limit would place both sums within c/2 of
 itself, contradicting their separation.
+
+PDF 129:39–47. Every point of oscillation at least
+ε > 0 is a discontinuity. This gives measure zero
+by the hypothesis of continuity almost everywhere.
+To supply the closedness argument, take any point
+outside the level set. By §9.6 a relative ball about
+it has oscillation below ε. It is a neighborhood
+of every one of its points, so the whole ball misses
+the level set. The interval is compact, hence so is
+this relatively closed set.
+
+Use the finite interior cover in the proof of
+Lemma 3(b) with tolerance ε. Keeping only boxes with
+strict inequalities between the endpoints on each
+axis preserves the cover, since every discarded
+interior is empty. Their total volume remains below ε.
+The retained boxes admit the center dilations used
+in the next passage. An empty family is allowed when
+the level set is empty.
