@@ -37,8 +37,8 @@ close a false original statement.
 | Chapter06, PDF 109–133, printed 101–125 | 182 | 18 | 6 | 206 |
 | 7.1 | 63 | 13 | 0 | 76 |
 | 7.2 | 60 | 6 | 1 | 67 |
-| 7.3 | 66 | 2 | 25 | 93 |
-| Chapter07, PDF 134–161, printed 127–154 | 189 | 21 | 26 | 236 |
+| 7.3 | 67 | 2 | 24 | 93 |
+| Chapter07, PDF 134–161, printed 127–154 | 190 | 21 | 25 | 236 |
 | 8.1 | 68 | 5 | 4 | 77 |
 | 8.2 | 13 | 1 | 0 | 14 |
 | 8.3 | 22 | 5 | 0 | 27 |
@@ -47,10 +47,10 @@ close a false original statement.
 | Chapter08, PDF 162–189, printed 155–182 | 199 | 13 | 16 | 228 |
 | 9.1 | 48 | 2 | 1 | 51 |
 | 9.2 | 28 | 1 | 1 | 30 |
-| 9.3 | 15 | 7 | 1 | 23 |
+| 9.3 | 17 | 7 | 1 | 25 |
 | 9.4 | 29 | 3 | 7 | 39 |
 | 9.5 | 36 | 0 | 16 | 52 |
-| Chapter09, PDF 190–212, printed 183–205 | 156 | 13 | 26 | 195 |
+| Chapter09, PDF 190–212, printed 183–205 | 158 | 13 | 26 | 197 |
 | 10.1 | 26 | 8 | 2 | 36 |
 | 10.2 | 32 | 6 | 4 | 42 |
 | 10.3 | 24 | 5 | 2 | 31 |
@@ -59,7 +59,7 @@ close a false original statement.
 | 11.2 | 64 | 16 | 8 | 88 |
 | 11.3 (Outlook) | 43 | 15 | 7 | 65 |
 | Chapter11, PDF 224–242, printed 219–237 | 128 | 50 | 16 | 194 |
-| Book total | 1703 | 189 | 133 | 2025 |
+| Book total | 1706 | 189 | 132 | 2027 |
 
 Chapter01 includes the four sections, supplements, figure claims and Exercises
 1–23, including all lettered and primed parts. Of 54 records classified as
@@ -149,15 +149,19 @@ pullbacks, sums and pushouts treated separately. Six source items remain open:
 
 Chapter07 covers path groupoids, basepoint transport, higher loops, the
 three van Kampen statements, free products, cell attachments, and selected
-space and presentation computations. Exercises 111–126 have 27 unverified
-drafts in 31 exercise records. All four open exercise records occur in 7.3:
+space and presentation computations. Exercises 111–126 have 28 unverified
+drafts in 31 exercise records. The three open exercise records occur in 7.3:
 
-- 123: passing from the finite projective inclusions to the infinite stage.
 - 124: the diagonal cut and regluing to the two-crosscap surface.
   The change of generators does not give this homeomorphism.
 - 125: applying annular gluing to the connected sum of tori.
 - 126: identifying the open collars and the induced maps for the two solid
   tori. The group pushout calculation is separate from its geometric input.
+
+The supplied [infinite-stage proof](Chapter07/InfiniteProjective.lean)
+for Exercise 123 (`exercise_7_3_123_infinite`, p. 153) uses compactness
+of both the interval and the homotopy square. Each map factors continuously
+through a finite projective stage. This draft awaits Lean CI.
 
 The supplied [interval collapse](Chapter07/CollapseLink.lean) in §7.3
 (`p155_l16`) gives a homotopy inverse and both homotopies for the torus
@@ -229,8 +233,12 @@ and associated bundles, discrete actions and monodromy, linear charts,
 and cubical lifting. Exercises 149–160 have unverified drafts for all 14
 exercise records. The three identities in 149 are counted separately.
 Exercise 153 includes the pullback statement despite its caption. The
-lens calculation in 157 uses positive order, with the unrestricted
-modulus issue recorded separately. In [Exercise 160](Chapter09/Hopf.lean)
+lens calculation in 157 uses positive order. The supplied
+[signed-modulus proof](Chapter09/Lens.lean) for Example 9.3.4
+(`example_9_3_4_modulus`, p. 195) treats both signs for nonzero order.
+The unrestricted claim stays open: even under totalized division the
+integer generator at zero fixes a sphere point. Both drafts await Lean CI.
+In [Exercise 160](Chapter09/Hopf.lean)
 (`exercise_9_5_160`, p. 205), affine coordinates identify the projective
 line with the two-sphere. The phase charts and exact sequence give the
 inverse of the homomorphism induced by the Hopf projection.
@@ -342,14 +350,14 @@ resolution, and two cover-nerve comparisons.
 ## Final reconciliation
 
 The inventory spans all eleven chapters (PDF 12–242), including the
-Outlook. There is no next chapter. The 133 open items in
+Outlook. There is no next chapter. The 132 open items in
 `coverage/manifest.json` have matching entries in `coverage/issues.json`,
 which also records 79 exclusions. The inventory is not a compilation report.
 
-All 175 numbered exercises occur. Their 299 records comprise 283 unverified
-drafts, two direct references and 14 open records. Counting a label with
-any open part as open gives 160 fully drafted labels, two referenced labels
-(163 and 164), and 13 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
-102, 123, 124, 125, 126 and 147. Only Exercise 75
+All 175 numbered exercises occur. Their 299 records comprise 284 unverified
+drafts, two direct references and 13 open records. Counting a label with
+any open part as open gives 161 fully drafted labels, two referenced labels
+(163 and 164), and 12 with outstanding parts: 4, 12, 29, 52, 53, 70, 75,
+102, 124, 125, 126 and 147. Only Exercise 75
 contributes two open records. Counterexamples and repairs are not additional
 exercise labels. The [default build](../../BUILD.md) now includes Laures.

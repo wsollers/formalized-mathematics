@@ -276,6 +276,14 @@ Neither status indicates successful elaboration.
   `Lattice.GL` denotes automorphisms of the rank-two integer lattice
   with the discrete topology. The homeomorphism-space splitting is a
   product of spaces, not an assertion about multiplication of factors.
+- Exercise 123 (`exercise_7_3_123_infinite`, p. 153, PDF 160:25–26)
+  uses the direct limit of the cell inclusions starting at the projective
+  plane. A set is closed exactly when its trace in every stage is closed.
+  If a compact set escaped every stage, choose a point outside each
+  successive stage. Each tail is closed by the finite-trace test, but
+  these nested nonempty tails have empty intersection. The resulting
+  compactness bound applies to a loop and separately to a homotopy;
+  stage embeddings preserve the topology and reflect fixed endpoints.
 - At `p159_l14` (printed p. 152, PDF 159:13–14) the orientation is
   the ordered pair of positive circle angles. The centered parametrizations
   are local homeomorphisms with translations as changes of sheet. The
@@ -387,10 +395,13 @@ Neither status indicates successful elaboration.
   labels. The equality `[u,gm] = [g⁻¹u,m]` matches inverse precomposition.
   The natural label comparison transports the equivalence of Chapter08
   to one whose inverse is this specific associated-cover functor.
-- Lens-space moduli use positive natural orders; a negative modulus changes
-  both generator phases by inversion, and zero does not define the stated
-  phases. Weights are units modulo the order. The sphere is the unit locus
-  of two complex coordinates, compared with the real four-dimensional model.
+- In Example 9.3.4 (`example_9_3_4_modulus`, p. 195, PDF 202:16–24),
+  the cyclic group has order `d.natAbs` for nonzero `d`. Reducing
+  Bézout identities gives unit weights; for negative `d` the two
+  numerators change sign so the generator still has the printed phases.
+  At zero the group is the integers and division is undefined in the
+  source. Lean's totalized division gives phases one, so the generator
+  fixes `(1,0)` even for coprime weights. This is not a lens bundle.
 - For vector bundles the topology on the dependent sum is a parameter,
   not necessarily the coproduct topology. Linear charts use bases, with all
   choices off the open region immaterial. In `p204_l16` each input chart

@@ -47,7 +47,7 @@ private lemma extend_inj {n : ℕ} {X : Type} {f : Fin n → X} {z : X}
   intro i j
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
     simp only [Fin.lastCases_last,Fin.lastCases_castSucc]
-  · exact fun _ => rfl
+  · exact fun _ => True.intro
   · exact fun h => (fresh ⟨_,h.symm⟩).elim
   · exact fun h => (fresh ⟨_,h⟩).elim
   · exact fun h => congrArg Fin.castSucc (inj h)
@@ -266,6 +266,11 @@ private def nextIndex (n : Fin 7) (i : Index n.castSucc)
 private def decode {m : ℕ} (labels : List ℕ) (k : ℕ) (i : Fin m) : Fin (k+1) :=
   ⟨labels.getD i.val 0 % (k+1),Nat.mod_lt _ (Nat.succ_pos _)⟩
 
+private instance (G : Drawing) (e : Fin G.strokes) (x y : Fin G.vertices) :
+    Decidable (EndsAt G e x y) := by
+  unfold EndsAt
+  infer_instance
+
 set_option maxHeartbeats 3000000 in
 private lemma checked : ∀ (n : Fin 7) (i : Index n.castSucc)
     (j : Fin (entry n.castSucc i).vertices),
@@ -276,7 +281,7 @@ private lemma checked : ∀ (n : Fin 7) (i : Index n.castSucc)
     let e := decode (m := b.strokes) c.2.2 a.strokes
     (∀ x y, v x = v y → x = y) ∧ (∀ x y, e x = e y → x = y) ∧
       ∀ k, EndsAt (grow a j) (e k) (v (ports b k false)) (v (ports b k true)) := by
-  unfold EndsAt
+  dsimp only
   decide +kernel
 
 private lemma cover (connected : Graph G) (n : Fin 8) (enough : n.val+1 ≤ G.vertices) :
@@ -304,7 +309,7 @@ private lemma cover (connected : Graph G) (n : Fin 8) (enough : n.val+1 ≤ G.ve
 private lemma bijective {m n : ℕ} {f : Fin m → Fin n} (h : Injective f) (size : m = n) :
     Bijective f := by
   subst n
-  exact Finite.bijective_of_injective f h
+  exact Finite.injective_iff_bijective.mp h
 
 private lemma full (placed : Fits A G) (a : Tree A) (g : Tree G)
     (size : A.vertices = G.vertices) : Isomorphic A G := by

@@ -462,7 +462,7 @@ theorem table_5_1_bound (T : Fin 6 → Drawing) (trees : ∀ k, Tree (T k))
       rw [eq]; exact ⟨h l⟩
     obtain ⟨g⟩ := other
     exact none ⟨k,l,ne,⟨(h k).symm.trans g⟩⟩
-  have onto : Surjective r := (Finite.bijective_of_injective (show Fin 6 → Fin 6 from r) inj).2
+  have onto : Surjective r := Finite.surjective_of_injective (f := (show Fin 6 → Fin 6 from r)) inj
   obtain ⟨i,j,ne,_,⟨same⟩⟩ := table_5_1_counterexample
   obtain ⟨k,rfl⟩ := onto i
   obtain ⟨l,rfl⟩ := onto j

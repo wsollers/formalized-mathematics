@@ -128,6 +128,7 @@ import Laures.ABasicCourseInTopology.Chapter07.PuncturedPlane
 import Laures.ABasicCourseInTopology.Chapter07.StripAttachment
 import Laures.ABasicCourseInTopology.Chapter07.Cells
 import Laures.ABasicCourseInTopology.Chapter07.Radial
+import Laures.ABasicCourseInTopology.Chapter07.InfiniteProjective
 import Laures.ABasicCourseInTopology.Chapter07.Boundary
 import Laures.ABasicCourseInTopology.Chapter07.SurfaceWords
 import Laures.ABasicCourseInTopology.Chapter07.KleinSquare
