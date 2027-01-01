@@ -603,3 +603,14 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Nothing needed.
 - What would change our mind: Nothing; both are on the same page.
 - Verdict: error. The two references in the text are swapped. The definitions by direction are clear, so no statement changes.
+
+## Kinsey-055: Printed lists with a chord between boundary vertices
+- Status: closed
+- Round: 1
+- Where: Exercise 4.21, lists (1), (2) and (4), printed p. 89, PDF p. 95
+- Also affects: Exercise 5.14, printed p. 108, PDF p. 114, which uses the same lists
+- Book says: "Classify the following surfaces with boundary." Definition 4.16(3), printed p. 87, PDF p. 93, forbids an edge off the boundary with both ends on it.
+- Why we doubt it: Lists (1), (2) and (4) have such edges: DI and EI in list (1), for example AD in list (2), for example BH in list (4). As printed they are not triangulated surfaces with boundary in the sense of Definition 4.16. List (3) has no such edge.
+- Please search for: Nothing needed.
+- What would change our mind: A passage that lets a list be subdivided before the definition is applied.
+- Verdict: our misreading. The text after Figure 4.59 (p. 87) says that triangles may have to be divided to satisfy condition (3), and the proof of Theorem 4.17 starts with that step. Exercise 4.21 refers to "the entire process of Theorem 4.17", so its lists are the input and need not satisfy (3) yet. The question is about the surface, which subdividing does not change. Our proofs of both exercises do not use condition (3) and stand. Our note said that all four lists fail it; that was wrong for list (3) and is corrected.

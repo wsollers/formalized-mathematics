@@ -140,6 +140,7 @@ import Kinsey.TopologyOfSurfaces.Chapter04.VertexDiscs
 import Kinsey.TopologyOfSurfaces.Chapter05.Caps
 import Kinsey.TopologyOfSurfaces.Chapter05.BoundaryLists
 import Kinsey.TopologyOfSurfaces.Chapter05.LargeBoundaryList
+import Kinsey.TopologyOfSurfaces.Chapter05.KleinTriangulations
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter06.EdgeEnds
@@ -198,6 +199,7 @@ import Kinsey.TopologyOfSurfaces.Chapter08.SubdivisionMap
 import Kinsey.TopologyOfSurfaces.Chapter08.Examples
 import Kinsey.TopologyOfSurfaces.Chapter08.Contiguity
 import Kinsey.TopologyOfSurfaces.Chapter08.Functor
+import Kinsey.TopologyOfSurfaces.Chapter08.Homotopy
 import Kinsey.TopologyOfSurfaces.Chapter08.Comparison
 import Kinsey.TopologyOfSurfaces.Chapter08.Geometry
 import Kinsey.TopologyOfSurfaces.Chapter08.Prisms
@@ -247,6 +249,11 @@ import Kinsey.TopologyOfSurfaces.Chapter11.Sectors
 import Kinsey.TopologyOfSurfaces.Chapter11.Islands
 import Kinsey.TopologyOfSurfaces.Chapter11.Smooth
 import Kinsey.TopologyOfSurfaces.Chapter11.Sphere
+import Kinsey.TopologyOfSurfaces.Chapter11.Octahedra
+import Kinsey.TopologyOfSurfaces.Chapter11.OctahedralSphere
+import Kinsey.TopologyOfSurfaces.Chapter11.SphereDegrees
+import Kinsey.TopologyOfSurfaces.Chapter11.TurnDegree
+import Kinsey.TopologyOfSurfaces.Chapter11.SwappedSimplex
 import Kinsey.TopologyOfSurfaces.Chapter11.Surfaces
 import Kinsey.TopologyOfSurfaces.Chapter11.TorusPortraits
 import Kinsey.TopologyOfSurfaces.Chapter11.Forms

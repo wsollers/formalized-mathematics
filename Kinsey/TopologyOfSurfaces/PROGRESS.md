@@ -15,15 +15,15 @@ Statements whose corrected version is unproved stay open.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 180 | 0 | 2 | 35 | 217 | 14/21 fully drafted, 1 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 154 | 1 | 3 | 35 | 193 | 16/20 fully drafted, 1 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 155 | 1 | 3 | 34 | 193 | 16/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 153 | 4 | 6 | 11 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 104 | 1 | 6 | 10 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 104 | 13 | 3 | 12 | 132 | 11/13 fully drafted, 2 partial |
 | Chapter10, §§10.1–10.3 | 205–226 | 107 | 2 | 5 | 20 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 205 | 4 | 10 | 39 | 258 | 18/25 drafted, 1 repaired, 6 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 211 | 4 | 10 | 33 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1659 | 61 | 51 | 172 | 1943 | 189/218 as printed, 5 repaired, 14 partial, 10 outstanding |
+| Book | 7–261 | 1666 | 61 | 51 | 165 | 1943 | 190/218 as printed, 5 repaired, 13 partial, 10 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -159,7 +159,9 @@ minima $(6,15,10)$ (`exercise_5_15_3_projective`). For the torus the two
 circle coordinates have no square roots, even in combination, which bounds the Euler
 number by zero (`exercise_5_15_2_torus`). The cyclic mesh attains
 $(7,21,14)$ (`exercise_5_15_3_torus`). The sixteen faces of Exercise 5.16
-are identified with the Klein bottle in the same way. This does **not** establish
+are identified with the Klein bottle in the same way, and flipping one side gives a
+[second eight-vertex triangulation](Chapter05/KleinTriangulations.lean) that no
+renaming matches with the first (`p115_l11`). This does **not** establish
 sphere peeling, geometric uniqueness of the regular solids or the
 homeomorphism types of all the meshes.
 
@@ -337,9 +339,9 @@ run; no compilation or tests were performed. All scripts are unverified
 drafts.**
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 73 have drafts, 2 are corrected and 9 are open (404 of 443 drafted
+`exercise`, 74 have drafts, 2 are corrected and 8 are open (405 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
-coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.9, 11.12, 11.15, 11.17, 11.21 and 11.22
+coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.15, 11.17, 11.21 and 11.22
 have partial results. The sketch exercises use formulas, directed
 trajectories and contour data rather than drawings. The six readings in
 11.13 apply the supplied sector rule, not a proof of that rule.
@@ -349,10 +351,20 @@ Exercise 11.23 on p. 240 (`exercise_11_23_1`, `exercise_11_23_2`) use
 modified coefficients with exact angular models. The earlier zero sets
 and first integral alone do not determine those portraits.
 
+The degree of a sphere map is also read on
+[simplicial homology](Chapter11/SphereDegrees.lean), as in the proof of
+Theorem 11.4 (pp. 225–226), and does not depend on the triangulation. This
+gives the reflection sign (`theorem_11_4`), the antipodal degree of
+Exercise 11.9 (`exercise_11_9`) and Theorem 11.15 (`theorem_11_15`,
+pp. 235–236). The planar winding number is this degree
+([`p230_l31`](Chapter11/TurnDegree.lean), p. 224), and the simplex of
+Figure 11.8 has its [radial triangulation](Chapter11/SwappedSimplex.lean)
+(`figure_11_8`). The same statements for singular homology are not proved.
+
 The drafts distinguish continuous fields from locally unique C¹
 flows (`p228_l26`, Errata Kinsey-027), planar turns from degree in a homology coordinate, and smooth
 cubical Stokes from integration on arbitrary cells. Major gaps include
-the top singular class and reflection sign, sector geometry, intrinsic
+sector geometry, intrinsic
 index and surgery arguments, and the general geometric integration
 theorems. Corrections include the portrait sign, contours with several flow
 lines, the smoothness of an island height, the circle parameter, the order of
@@ -379,22 +391,22 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 172 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 165 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 429 have drafts, 9 are corrected
-and 30 are open.
-At heading level, 189 are fully drafted as stated. Five more have
-separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 14 are partial and
+Of 468 records of kind `exercise`, 430 have drafts, 9 are corrected
+and 29 are open.
+At heading level, 190 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 13 are partial and
 10 remain outstanding. The partial count includes the supporting
 claims for 9.2 and the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (70 open items): triangulation,
+The largest gaps are in Chapters 4–5 (69 open items): triangulation,
 surfaces with boundary, arbitrary cell complexes and map coloring.
 Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, ambient

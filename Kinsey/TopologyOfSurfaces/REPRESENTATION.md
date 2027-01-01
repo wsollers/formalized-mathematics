@@ -276,8 +276,10 @@ of intermediate facts and imported Mathlib files are not separate book items.
   coordinate is. Figures 4.40 and 4.42 describe exactly these sets.
 * `Holed X Y k` says that `X` is `Y` with the interiors of `k` disjoint closed
   discs removed. The answers to Exercise 4.21 have this form for a named `Y`.
-  The printed lists fail the chord condition of Definition 4.16, so the
-  proofs do not use that definition. They read off the boundary circuits
+  Lists 1, 2 and 4 as printed fail the chord condition of Definition 4.16
+  (list 3 meets it). The book allows this: p. 87 subdivides a complex where
+  needed before applying the definition (Kinsey-055). The proofs work on the
+  printed lists without that condition. They read off the boundary circuits
   (`Circuits`), which Lean checks by evaluation, and cap each with a cone.
   The records are proved in Chapter 5 because naming the capped list uses its
   Euler number and directions. Exercise 5.14 states these counts as well.
@@ -355,6 +357,9 @@ of intermediate facts and imported Mathlib files are not separate book items.
   other closed `Normal` form with these values, and repeats the named
   space from Exercise 4.16 or 4.17. It does not use the unproved general
   Theorem 5.14. Corner classes are counted by `Vertices`.
+* The remark in Exercise 5.16 that the eight-vertex Klein bottle is not
+  unique means up to renaming the vertices: no bijection of the vertices
+  carries one list of triangles to the other.
 * Exercise 5.18 uses the dual of the eight-vertex triangulation. A country
   is the set where one barycentric weight is strictly largest. Two
   countries are joined in `contacts` exactly when an arc lies in both
@@ -751,7 +756,16 @@ of intermediate facts and imported Mathlib files are not separate book items.
 * `Sphere n` is `Skin (n+1)`. `Degree` uses a common integral coordinate
   on top **singular** homology; changing that coordinate has no effect.
   Its existence and the comparison with the alternating simplex boundary
-  are not assumed as theorems. Ordinary $H_0(S^0)$ is not cyclic. The
+  are not assumed as theorems.
+* `complexDegree K e f` is the same construction on top simplicial homology
+  of a triangulation `K` of the sphere, with the induced maps of Chapter 8
+  and a coordinate `e`. Here the coordinate exists (`p230_l40`), and neither
+  `K` nor `e` affects the degree. Theorem 11.4, Exercise 11.9, Theorem 11.15
+  and the comparison with winding use this version, as the book does when it
+  chooses a complex for the sphere. They are computed on the octahedral
+  sphere, whose vertices are the signed unit vectors. Figure 11.8 realizes the
+  simplex that the book uses for the same sign.
+* Ordinary $H_0(S^0)$ is not cyclic. The
   winding construction uses a closed $(n+1)$-ball with an oriented
   $n$-sphere rim. Transporting the rim parametrization is essential in
   11.10. Index on a chosen disc requires an interior zero and no other
@@ -763,7 +777,9 @@ of intermediate facts and imported Mathlib files are not separate book items.
   endpoint terms. These terms cancel on cycles. Oppositely traversed
   copies use opposite chain coefficients. The annulus and tiled-disc
   computations require compatible logarithms within each cut patch.
-  Agreement with the singular degree model remains open.
+  Along the whole unit circle the number of turns equals `complexDegree` of
+  the normalized field (`p230_l31`). Agreement with the singular degree
+  model remains open.
 * In the sector calculation `returning` means elliptic and `crossing`
   means hyperbolic, following the trajectory shapes rather than the
   conflicting labels in 11.12. The relative angle is the lifted arrow
