@@ -14,6 +14,26 @@ def p251_l12 {ι : Type*} (K : Set X) (U : ι → Set X) : Prop :=
   (∀ i, IsOpen (U i)) ∧ K ⊆ ⋃ i, U i
 abbrev AmbientOpenCover := @p251_l12 -- 251:12-13
 
+/-- The forward direction works for an index set in any
+universe, in particular for countable covers of any space. -/
+theorem selectFiniteSubcover {K : Set X} (compact : IsCompact K)
+    {ι : Type*} (U : ι → Set X) (covering : AmbientOpenCover K U) :
+    ∃ t : Finset ι, K ⊆ ⋃ i ∈ t, U i := by
+  classical
+  obtain ⟨openSets, cover⟩ := covering
+  by_contra noFinite
+  have missed (t : Finset ι) : ∃ x ∈ K, x ∉ ⋃ i ∈ t, U i :=
+    Set.not_subset.mp fun covers => noFinite ⟨t, covers⟩
+  choose x member outside using missed
+  have supported : Filter.map x Filter.atTop ≤ Filter.principal K :=
+    Filter.le_principal_iff.mpr (Filter.mem_map.mpr (Filter.univ_mem' member))
+  obtain ⟨p, inSet, cluster⟩ := compact supported
+  obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (cover inSet)
+  have often := clusterPt_iff_frequently.mp cluster (U i) ((openSets i).mem_nhds inside)
+  obtain ⟨t, larger, hit⟩ := Filter.frequently_atTop.mp
+    (Filter.frequently_map.mp often) {i}
+  exact outside t (Set.mem_iUnion₂.mpr ⟨i, larger (Finset.mem_singleton_self i), hit⟩)
+
 /-- Definition A.4.7. To compare with filter compactness, use
 points missed by each finite family. Conversely, if a filter
 on K had no cluster point in K, the complements of closures
@@ -23,19 +43,7 @@ theorem definition_A_4_7 {K : Set X} :
       ∃ t : Finset ι, K ⊆ ⋃ i ∈ t, U i := by
   classical
   constructor
-  · rintro compact ι U ⟨openSets, cover⟩
-    by_contra noFinite
-    have missed (t : Finset ι) : ∃ x ∈ K, x ∉ ⋃ i ∈ t, U i :=
-      Set.not_subset.mp fun covers => noFinite ⟨t, covers⟩
-    choose x member outside using missed
-    have supported : Filter.map x Filter.atTop ≤ Filter.principal K :=
-      Filter.le_principal_iff.mpr (Filter.mem_map.mpr (Filter.univ_mem' member))
-    obtain ⟨p, inSet, cluster⟩ := compact supported
-    obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (cover inSet)
-    have often := clusterPt_iff_frequently.mp cluster (U i) ((openSets i).mem_nhds inside)
-    obtain ⟨t, larger, hit⟩ := Filter.frequently_atTop.mp
-      (Filter.frequently_map.mp often) {i}
-    exact outside t (Set.mem_iUnion₂.mpr ⟨i, larger (Finset.mem_singleton_self i), hit⟩)
+  · exact fun compact _ U cover => selectFiniteSubcover compact U cover
   · intro finite F proper supported
     by_contra noCluster
     let indices := {A : Set X // A ∈ F}
@@ -257,5 +265,76 @@ theorem proposition_A_4_9_counterexample :
   rintro ⟨center, _⟩
   exact Empty.elim center
 abbrev CompactButNoCenter := @proposition_A_4_9_counterexample -- 251:33-34
+
+/-- First step of Proposition A.4.9. Given a center, bound
+the indices of the finite subcover by their maximum. For an
+empty family the default index zero gives a ball of radius one. -/
+theorem compactInIntegerBall {K : Set X} (compact : IsCompact K) (p : X) :
+    AmbientOpenCover K (fun n : ℕ => Metric.ball p ((n : ℝ) + 1)) ∧
+    ∃ n : ℕ, K ⊆ Metric.ball p ((n : ℝ) + 1) := by
+  let balls (n : ℕ) := Metric.ball p ((n : ℝ) + 1)
+  have cover : AmbientOpenCover K balls := by
+    refine ⟨fun n => (BallMarginAndClosedBall p (show 0 < (n : ℝ) + 1 by positivity)).1, ?_⟩
+    intro x _
+    obtain ⟨n, larger⟩ := exists_nat_gt (dist x p)
+    exact Set.mem_iUnion.mpr ⟨n, Metric.mem_ball.mpr (larger.trans (lt_add_one _))⟩
+  obtain ⟨t, covers⟩ := selectFiniteSubcover compact balls cover
+  refine ⟨cover, t.sup id, ?_⟩
+  intro x member
+  obtain ⟨i, chosen, inside⟩ := Set.mem_iUnion₂.mp (covers member)
+  have earlier : i ≤ t.sup id := Finset.le_sup (f := id) chosen
+  exact Metric.ball_subset_ball (add_le_add_left (Nat.cast_le.mpr earlier) 1) inside
+
+/-- Second step of Proposition A.4.9. At a missing closure
+point the complements of the shrinking closed balls form a
+cover, but no finite family can reach the points of K inside
+the smallest of its closed balls. -/
+theorem omittedClosurePointCover {K : Set X} {x : X}
+    (nearby : x ∈ closure K) (missing : x ∉ K) :
+    NoFiniteSubcover K (fun n => (Metric.closedBall x (reciprocalTerm n))ᶜ) := by
+  let outside (n : ℕ) := (Metric.closedBall x (reciprocalTerm n))ᶜ
+  have positive (n : ℕ) : 0 < reciprocalTerm n := (ReciprocalsLoseLimit.1 n).1
+  have cover : AmbientOpenCover K outside := by
+    refine ⟨fun n => (BallMarginAndClosedBall x (positive n)).2.1.isOpen_compl, ?_⟩
+    intro y member
+    have different : y ≠ x := fun same => missing (same ▸ member)
+    obtain ⟨n, small⟩ := exists_nat_one_div_lt (dist_pos.mpr different)
+    exact Set.mem_iUnion.mpr ⟨n, fun inside => small.not_ge (Metric.mem_closedBall.mp inside)⟩
+  refine ⟨cover, ?_⟩
+  intro t covers
+  obtain ⟨y, close, member⟩ := ApproachFromWithin.mp nearby _ (positive (t.sup id))
+  obtain ⟨i, chosen, excluded⟩ := Set.mem_iUnion₂.mp (covers member)
+  have earlier : i ≤ t.sup id := Finset.le_sup (f := id) chosen
+  have smaller : reciprocalTerm (t.sup id) ≤ reciprocalTerm i :=
+    one_div_le_one_div_of_le (by positivity) (add_le_add_left (Nat.cast_le.mpr earlier) 1)
+  exact excluded (Metric.closedBall_subset_closedBall smaller (Metric.ball_subset_closedBall close))
+
+/-- The closedness argument needs no chosen center. -/
+theorem closedByMissingPointCover {K : Set X} (compact : IsCompact K) : IsClosed K := by
+  apply isClosed_of_closure_subset
+  intro x nearby
+  by_contra missing
+  obtain ⟨cover, fails⟩ := omittedClosurePointCover nearby missing
+  obtain ⟨t, covers⟩ := selectFiniteSubcover compact _ cover
+  exact fails t covers
+
+/-- Proposition A.4.9 with the ambient point needed by
+Definition A.1.10. The original assertion fails for the
+empty ambient space as shown above. -/
+theorem proposition_A_4_9_corrected {K : Set X} [Nonempty X] (compact : IsCompact K) :
+    IsClosed K ∧ BoundedAboutSomePoint K := by
+  obtain ⟨p⟩ := ‹Nonempty X›
+  obtain ⟨n, contains⟩ := (compactInIntegerBall compact p).2
+  refine ⟨closedByMissingPointCover compact, p, (n : ℝ) + 1, ?_⟩
+  intro x member
+  rw [dist_comm]
+  exact (Metric.mem_ball.mp (contains member)).le
+abbrev CompactBoundInNonemptySpace := @proposition_A_4_9_corrected -- 251:33-252:18
+
+abbrev p251_l35 := @compactInIntegerBall
+abbrev OneBallCoversCompact := @p251_l35 -- 251:35-252:6
+
+abbrev p252_l07 := @omittedClosurePointCover
+abbrev MissingClosurePointCover := @p252_l07 -- 252:7-18
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

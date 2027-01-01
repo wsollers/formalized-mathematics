@@ -23,15 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev proposition_A_4_9_corrected := @proposition_7_4_9_corrected
-abbrev CompactBoundInNonemptySpace := @proposition_A_4_9_corrected -- 251:33-252:18
-
-abbrev p251_l35 := @p281_l03
-abbrev OneBallCoversCompact := @p251_l35 -- 251:35-252:6
-
-abbrev p252_l07 := @p281_l17
-abbrev MissingClosurePointCover := @p252_l07 -- 252:7-18
-
 abbrev p252_l38 := @p281_l53
 abbrev IncompleteUnitInterval := @p252_l38 -- 252:35-39
 
