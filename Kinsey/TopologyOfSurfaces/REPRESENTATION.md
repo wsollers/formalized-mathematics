@@ -270,6 +270,17 @@ of intermediate facts and imported Mathlib files are not separate book items.
 * `triangulated_standard` is Theorem 4.14 for a nonempty connected
   Hausdorff space with a finite closed triangulation. The theorem as
   printed speaks of all compact connected surfaces and remains open.
+* `coordinate T x v` is the barycentric coordinate of `x` at the vertex `v`,
+  zero off its triangle. The open star of a side is where both end
+  coordinates are positive, and the open star of a vertex is where its own
+  coordinate is. Figures 4.40 and 4.42 describe exactly these sets.
+* `Holed X Y k` says that `X` is `Y` with the interiors of `k` disjoint closed
+  discs removed. The answers to Exercise 4.21 have this form for a named `Y`.
+  The printed lists fail the chord condition of Definition 4.16, so the
+  proofs do not use that definition. They read off the boundary circuits
+  (`Circuits`), which Lean checks by evaluation, and cap each with a cone.
+  The records are proved in Chapter 5 because naming the capped list uses its
+  Euler number and directions. Exercise 5.14 states these counts as well.
 
 ## Chapter 5
 

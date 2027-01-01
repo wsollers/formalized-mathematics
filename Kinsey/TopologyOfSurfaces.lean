@@ -134,6 +134,12 @@ import Kinsey.TopologyOfSurfaces.Chapter05.EdgeValues
 import Kinsey.TopologyOfSurfaces.Chapter05.EdgeTurns
 import Kinsey.TopologyOfSurfaces.Chapter05.MeshClasses
 import Kinsey.TopologyOfSurfaces.Chapter05.EulerInvariant
+import Kinsey.TopologyOfSurfaces.Chapter04.Stars
+import Kinsey.TopologyOfSurfaces.Chapter04.StarCharts
+import Kinsey.TopologyOfSurfaces.Chapter04.VertexDiscs
+import Kinsey.TopologyOfSurfaces.Chapter05.Caps
+import Kinsey.TopologyOfSurfaces.Chapter05.BoundaryLists
+import Kinsey.TopologyOfSurfaces.Chapter05.LargeBoundaryList
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter06.EdgeEnds
