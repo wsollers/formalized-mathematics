@@ -153,8 +153,9 @@ theorem charts : LocallyTrivial Phase proj := by
   have formula (x : Total) (hx : proj x ∈ U) : s (proj x) = (read i x)⁻¹ • x := by
     obtain ⟨a,ha⟩ := (p101_l16 _ _).mp (over (proj x))
     unfold s
-    rw [← ha,read_mul _ _ _ ((active x).mp hx),mul_inv_rev,← mul_smul,mul_assoc,
-      inv_mul_cancel,mul_one]
+    rw [← ha,read_mul _ _ _ ((active x).mp hx),mul_inv_rev]
+    exact (mul_smul (read i x)⁻¹ (a⁻¹ : Phase) (a • x)).trans
+      (congrArg (fun y : Total => (read i x)⁻¹ • y) (inv_smul_smul (a : Phase) x))
   have cs : ContinuousOn s U := by
     rw [continuousOn_iff_continuous_restrict]
     apply (quotient.restrictPreimage_isOpen opened).continuous_iff.mpr

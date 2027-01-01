@@ -107,6 +107,7 @@ lemma backward : ∃ d : Deck left.p, ∀ x : SheetsAt left.object,
     apply F.label.injective
     change F.label (shift (left.cover.monodromy b x)) = F.label (left.cover.monodromy b (shift x))
     rw [label,F.alongD,F.alongD,label]
+    rfl
   have commute := extend (P := left.object) (Q := left.object) shift ha hb
   have inj : Function.Injective shift := fun x y eq => F.label.injective
     ((show Function.Injective inverseCycle by unfold Function.Injective; decide)

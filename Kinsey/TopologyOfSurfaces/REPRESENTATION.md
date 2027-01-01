@@ -275,6 +275,20 @@ of intermediate facts and imported Mathlib files are not separate book items.
   homeomorphism contributes zero to this sum. This need not identify two
   marked graphs as isomorphic. A tree catalogue entry gives the parent of
   each successive vertex starting with vertex 1, with root 0.
+  Exercise 5.2 (p. 92, PDF 98:9–13) asks for the drawings. Preserve
+  vertex and edge incidence but not numbering or arrow direction.
+  Starting with one vertex, extend across a cut until no vertex is
+  missing. Theorem 5.5 then leaves no extra edge. For each of the 142
+  possible extensions a finite certificate gives maps from a next-row
+  drawing. Summing squared two-step walk counts gives the number of
+  four-step walks by their midpoint. This separates these rows, not
+  arbitrary trees. The unmarked-space reading is a separate claim.
+* For the common subdivision (pp. 95–96, PDF 101:28–102:4), translate
+  the real coordinate of a stroke so the mark is at zero. The two
+  open halves use the charts $-\exp(-t)$ and $\exp(t)$. Tails at the
+  new vertex together recover exactly a neighborhood of zero. Insert
+  the remaining marks in the resulting drawing. Each open stroke stays
+  inside one old stroke by connectedness, for both presentations.
 * `CellEuler` sums signed cell contributions on an actual finite Chapter 4
   complex. `euler` and `Census` instead operate on vertex, edge and face
   counts, in that order. `Peels` and `Move` describe permitted changes in
@@ -331,6 +345,10 @@ of intermediate facts and imported Mathlib files are not separate book items.
 
 ## Chapter 6
 
+* At p. 117 (PDF 123:25–29), distinguish the attaching parameter
+  from the image. With no identifications except possibly at the ends,
+  the image is an interval or a circle by the Chapter 4 quotient test.
+  The two ends still contribute with opposite signs in the latter case.
 * `Chain I` is `I →₀ ℤ`, free on the cells of one degree. In examples we
   also use products of integral coordinates, with `Null` the zero module.
   `atom i` has coefficient one. For `Chapter05.Links`, the `false` port

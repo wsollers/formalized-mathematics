@@ -101,8 +101,9 @@ def recoverAction (M : Actions (Deck P.p)) : M ≅ (homAction P).obj (associated
   apply ContinuousMap.ext
   intro u
   let d : Deck P.p := g
-  change project (Deck P.p) (u,d • (m : Labels M)) =
-    project (Deck P.p) (d⁻¹ • u,(m : Labels M))
+  let label : Labels M := m
+  change project (Deck P.p) (X := P.total × Labels M) (u,d • label) =
+    project (Deck P.p) (X := P.total × Labels M) (d⁻¹ • u,label)
   exact Quotient.sound ⟨d,Prod.ext (smul_inv_smul d u) rfl⟩
 
 def recoverNaturally : 𝟭 (Actions (Deck P.p)) ≅ assemble P sc ⋙ homAction P :=

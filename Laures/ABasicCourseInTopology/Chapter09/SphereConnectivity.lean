@@ -62,8 +62,8 @@ private lemma safeRay (x y : Rn (n+1)) (unit : ‖x‖ = 1)
   apply miss (t⁻¹ * (1-t))
   have h := congrArg (fun v : Rn (n+1) => t⁻¹ • v) eq
   change t⁻¹ • ((1-t) • x + t • y) = t⁻¹ • (0 : Rn (n+1)) at h
-  rw [smul_add,inv_smul_smul₀ ht,← mul_smul,smul_zero,add_comm] at h
-  exact h
+  rw [smul_add,inv_smul_smul₀ ht,← mul_smul,smul_zero] at h
+  exact (add_comm y _).trans h
 
 private def round (v : Rn (n+1)) (hv : v ≠ 0) : UnitSphere n :=
   ⟨NormedSpace.normalize v,norm_normalize hv⟩
@@ -87,7 +87,9 @@ lemma contract (dim : m < n) (a : ↥(GenLoop (Fin m) (↥(UnitSphere n)) b)) :
   let u (z : Box m) := min 1 (dist b.val (f z))
   have cu : Continuous u := continuous_const.min (continuous_const.dist cf)
   have fixed (z) (hz : z ∈ Cube.boundary (Fin m)) : u z = 0 := by
-    simp [u,f,a.property z hz]
+    have onBoundary : f z = b.val := congrArg Subtype.val (a.property z hz)
+    unfold u
+    rw [onBoundary,dist_self,min_eq_right zero_le_one]
   let ray (z : Box m) (t : ℝ) := blend b.val (g z) t
   have safe (z t) : ray z t ≠ 0 := safeRay _ _ b.property (miss z) t
   let v (z : Box m) := ray z (u z)
@@ -102,9 +104,12 @@ lemma contract (dim : m < n) (a : ↥(GenLoop (Fin m) (↥(UnitSphere n)) b)) :
     · have full : u z = 1 := min_eq_left (not_lt.mp h)
       apply Metric.mem_ball.mpr
       simpa [v,ray,blend,full,f] using (near z)
-  let nice : ↥(GenLoop (Fin m) (↥(UnitSphere n)) b) :=
-    ⟨⟨fun z => round (v z) (safe z (u z)),continuousRound cv (fun z => safe z (u z))⟩,
-      fun z hz => roundAt (onEdge z hz)⟩
+  have nonzero (z) : v z ≠ 0 := safe z (u z)
+  let normalized : C(Box m,↥(UnitSphere n)) :=
+    ⟨fun z => round (v z) (nonzero z),continuousRound cv nonzero⟩
+  have based (z) (hz : z ∈ Cube.boundary (Fin m)) : normalized z = b :=
+    roundAt (x := b) (hv := nonzero z) (onEdge z hz)
+  let nice : ↥(GenLoop (Fin m) (↥(UnitSphere n)) b) := ⟨normalized,based⟩
   let move (p : I × Box m) := blend (f p.2) (v p.2) p.1.val
   have cm : Continuous move :=
     ((continuous_const.sub continuous_fst.subtype_val).smul (cf.comp continuous_snd)).add
@@ -120,7 +125,8 @@ lemma contract (dim : m < n) (a : ↥(GenLoop (Fin m) (↥(UnitSphere n)) b)) :
   have first : GenLoop.Homotopic a nice := by
     refine ⟨{ toFun := fun p => round (move p) (nz p)
               continuous_toFun := continuousRound cm nz
-              map_zero_left := fun z => roundAt (by simp [move,blend,f])
+              map_zero_left := fun z => roundAt (x := a.val z) (hv := nz (0,z))
+                (by simp [move,blend,f])
               map_one_left := fun z => Subtype.ext (congrArg NormedSpace.normalize
                 (show move (1,z) = v z by simp [move,blend]))
               prop' := ?_ }⟩
@@ -138,7 +144,8 @@ lemma contract (dim : m < n) (a : ↥(GenLoop (Fin m) (↥(UnitSphere n)) b)) :
             continuous_toFun := continuousRound cr (fun p => safe _ _)
             map_zero_left := fun z => Subtype.ext (congrArg NormedSpace.normalize
               (show ray z (time (0,z)) = v z by simp [time,v]))
-            map_one_left := fun z => roundAt (x := b) (by simp [time,ray,blend])
+            map_one_left := fun z => roundAt (x := b) (hv := safe z (time (1,z)))
+              (by simp [time,ray,blend])
             prop' := ?_ }⟩
   intro t z hz
   exact (roundAt (x := b) (v := ray z (time (t,z))) (hv := safe _ _)

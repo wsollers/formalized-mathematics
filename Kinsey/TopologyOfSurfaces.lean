@@ -80,6 +80,8 @@ import Kinsey.TopologyOfSurfaces.Chapter05.Forests
 import Kinsey.TopologyOfSurfaces.Chapter05.Graphs
 import Kinsey.TopologyOfSurfaces.Chapter05.Valence
 import Kinsey.TopologyOfSurfaces.Chapter05.Trees
+import Kinsey.TopologyOfSurfaces.Chapter05.TreeCatalogue
+import Kinsey.TopologyOfSurfaces.Chapter05.TreeMarks
 import Kinsey.TopologyOfSurfaces.Chapter05.Examples
 import Kinsey.TopologyOfSurfaces.Chapter05.Cells
 import Kinsey.TopologyOfSurfaces.Chapter05.Polyhedra
@@ -99,6 +101,7 @@ import Kinsey.TopologyOfSurfaces.Chapter05.ProjectiveShell
 import Kinsey.TopologyOfSurfaces.Chapter05.Seven
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
+import Kinsey.TopologyOfSurfaces.Chapter06.EdgeEnds
 import Kinsey.TopologyOfSurfaces.Chapter06.Simplices
 import Kinsey.TopologyOfSurfaces.Chapter06.Homology
 import Kinsey.TopologyOfSurfaces.Chapter06.Traversals
