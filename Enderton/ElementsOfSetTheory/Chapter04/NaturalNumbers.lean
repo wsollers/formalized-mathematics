@@ -1,6 +1,5 @@
 import Mathlib.SetTheory.ZFC.Ordinal
 import Mathlib.Tactic.Ring
-import Enderton.AMathematicalIntroductionToLogic.Chapter04.FullSemantics
 
 noncomputable section
 namespace Enderton.ElementsOfSetTheory.Chapter04
@@ -140,8 +139,24 @@ abbrev RecursionOnNaturals := @p083_l40
 
 theorem theorem_4H {A : Type*} (e : A) (s : A → A) (nz : ∀ x, s x ≠ e) (inj : Function.Injective s)
     (ind : ∀ X : A → Prop, X e → (∀ x, X x → X (s x)) → ∀ x, X x) :
-    ∃ f : ℕ ≃ A, f 0 = e ∧ ∀ n, f (n+1) = s (f n) :=
-  Enderton.AMathematicalIntroductionToLogic.Chapter04.exercise_4_1_1_corrected e s nz inj ind
+    ∃ f : ℕ ≃ A, f 0 = e ∧ ∀ n, f (n+1) = s (f n) := by
+  obtain ⟨h, ⟨zero, succ⟩, _⟩ := p083_l40 e s
+  have onto : Function.Surjective h :=
+    ind (fun x => ∃ n, h n = x) ⟨0, zero⟩ fun _ ⟨n, hn⟩ => ⟨n+1, by rw [succ, hn]⟩
+  have one : Function.Injective h := by
+    intro m
+    induction m with
+    | zero =>
+      intro n eq
+      cases n with
+      | zero => rfl
+      | succ n => exact (nz (h n) (by rw [← succ, ← eq, zero])).elim
+    | succ m ih =>
+      intro n eq
+      cases n with
+      | zero => exact (nz (h m) (by rw [← succ, eq, zero])).elim
+      | succ n => exact congrArg _ (ih (inj (by rw [← succ, ← succ, eq])))
+  exact ⟨Equiv.ofBijective h ⟨one, onto⟩, zero, succ⟩
 abbrev PeanoCategoricity := @theorem_4H
 
 theorem theorem_4I (m n : ℕ) : m + 0 = m ∧ m + (n+1) = m+n+1 := ⟨rfl, rfl⟩

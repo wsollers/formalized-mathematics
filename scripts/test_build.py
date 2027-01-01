@@ -153,6 +153,42 @@ class BuildTests(unittest.TestCase):
         errors = list(check_build(self.root))
         self.assertTrue(any("Hunter.Book.Results: unreachable" in error for error in errors))
 
+    def test_books_do_not_import_each_other(self):
+        for path in ("Lebl/BasicAnalysis1", "Lebl/BasicAnalysis2", "scripts"):
+            (self.root / path).mkdir(parents=True)
+        self.write("Lebl.lean", "import Lebl.BasicAnalysis1\nimport Lebl.BasicAnalysis2")
+        first = "import Mathlib.Order.Basic import Init"
+        second = "-- import Hunter\nmodule\npublic import Lebl.BasicAnalysis1"
+        self.write("Lebl/BasicAnalysis1.lean", first)
+        self.write("Lebl/BasicAnalysis2.lean", second)
+        for volume in (1, 2):
+            (self.root / f"Lebl/BasicAnalysis{volume}/coverage").mkdir()
+            self.write(f"Lebl/BasicAnalysis{volume}/coverage/manifest.json", "[]")
+            self.write(f"Lebl/BasicAnalysis{volume}/coverage/issues.json", '{"open": []}')
+        self.assertEqual(list(check_build(self.root)), [])
+        for path, text, importer, imported in (
+                ("Lebl/BasicAnalysis1.lean", first, "Lebl.BasicAnalysis1", "Lebl.BasicAnalysis2"),
+                ("Lebl/BasicAnalysis2.lean", second, "Lebl.BasicAnalysis2", "Hunter.Book.Results"),
+                ("Lebl/BasicAnalysis2.lean", second, "Lebl.BasicAnalysis2", "all Hunter"),
+                ("Lebl/BasicAnalysis2.lean", second, "Lebl.BasicAnalysis2", "Lebl"),
+                ("Hunter.lean", "import Hunter.Book", "Hunter", "Lebl.BasicAnalysis1")):
+            self.write(path, f"{text} import {imported}")
+            self.assertEqual(
+                list(check_build(self.root)),
+                [f"{importer}: imports {imported.removeprefix('all ')} from another book"])
+            self.write(path, text)
+
+    def test_pending_cross_book_imports_can_only_shrink(self):
+        (self.root / "scripts").mkdir()
+        (self.root / "Other").mkdir()
+        self.write("Other.lean", "import Other.Book")
+        self.write("Other/Book.lean", "import Hunter.Book")
+        self.write("scripts/cross_book_imports.txt", "Other.Book Hunter.Book\n")
+        self.assertEqual(list(check_build(self.root)), [])
+        self.write("Other/Book.lean", "")
+        self.assertEqual(list(check_build(self.root)), [
+            "scripts/cross_book_imports.txt: remove the line Other.Book Hunter.Book"])
+
     def test_proof_gap_missing_alias_and_stale_issue(self):
         self.write("Hunter/Book/Results.lean",
                    "theorem result : True := by sorry\n-- abbrev Alias := result")

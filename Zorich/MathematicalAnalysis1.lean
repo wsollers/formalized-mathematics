@@ -24,6 +24,7 @@ import Zorich.MathematicalAnalysis1.Chapter02.InternalFields
 import Zorich.MathematicalAnalysis1.Chapter02.Bounds
 import Zorich.MathematicalAnalysis1.Chapter02.Numbers
 import Zorich.MathematicalAnalysis1.Chapter02.Archimedes
+import Zorich.MathematicalAnalysis1.Chapter02.Transcendence
 import Zorich.MathematicalAnalysis1.Chapter02.Notes
 import Zorich.MathematicalAnalysis1.Chapter02.GeneralEquation
 import Zorich.MathematicalAnalysis1.Chapter02.Constructions

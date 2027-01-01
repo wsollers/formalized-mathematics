@@ -20,8 +20,7 @@ alias. Helpers and bridges are not counted twice.
   connects this to the subtype topology when `B ⊆ A`. A relative neighborhood
   must itself lie in `A`, in addition to membership in `𝓝[A] x`. Open intervals
   in the decomposition are nonempty open order-connected sets, allowing rays
-  and the whole line. The nonempty case reuses the repository draft
-  `Bruckner.ElementaryRealAnalysis.Chapter04.theorem_4_15`.
+  and the whole line. They are the connected components of the open set.
 - `ClosedSets` relates `IsSeqClosed` and `IsClosed`. `DerivedSets` uses
   `derivedSet` and `AccPt` for sets, distinguishing them from `MapClusterPt`
   for sequences, which permits repeated values. Isolation is membership

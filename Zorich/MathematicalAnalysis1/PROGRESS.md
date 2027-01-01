@@ -14,13 +14,13 @@ and links from the two semester review lists.
 | §1.4 Supplementary material | 46–55 | 83 | 1 | 6 | 90 |
 | Chapter 1 | 22–55 | 273 | 25 | 15 | 313 |
 | §2.1 Axioms and properties | 56–67 | 43 | 10 | 3 | 56 |
-| §2.2 Number classes and computations | 67–91 | 189 | 6 | 21 | 216 |
+| §2.2 Number classes and computations | 67–91 | 190 | 5 | 21 | 216 |
 | §2.3 Completeness lemmas | 91–95 | 26 | 2 | 4 | 32 |
 | §2.4 Countable and uncountable sets | 95–99 | 46 | 1 | 6 | 53 |
-| Chapter 2 | 56–99 | 305 | 19 | 33 | 357 |
-| §3.1 Limit of a sequence | 100–127 | 152 | 9 | 12 | 173 |
+| Chapter 2 | 56–99 | 306 | 18 | 33 | 357 |
+| §3.1 Limit of a sequence | 100–127 | 153 | 8 | 12 | 173 |
 | §3.2 Limit of a function | 127–169 | 218 | 4 | 14 | 236 |
-| Chapter 3 | 100–169 | 370 | 13 | 26 | 409 |
+| Chapter 3 | 100–169 | 371 | 12 | 26 | 409 |
 | §4.1 Basic definitions and examples | 170–177 | 60 | 3 | 3 | 66 |
 | §4.2 Properties of continuous functions | 178–191 | 133 | 4 | 7 | 144 |
 | Chapter 4 | 170–191 | 193 | 7 | 10 | 210 |
@@ -96,7 +96,7 @@ and links from the two semester review lists.
 | §§F.3.5–6 Continuous and higher derivatives | 613–614 | 6 | 0 | 0 | 6 |
 | Problems 4–6 | 614 | 13 | 0 | 0 | 13 |
 | Appendix F | 606–614 | 72 | 1 | 6 | 79 |
-| Cumulative | 22–614 | 3,374 | 216 | 237 | 3,827 |
+| Cumulative | 22–614 | 3,376 | 214 | 237 | 3,827 |
 
 **Chapter 1.** Fifteen original readings have linked obstructions and corrected
 statements: unrestricted comprehension, two empty-product exceptions,
@@ -120,7 +120,7 @@ error bounds, positional notation and carries, rational cuts, integer
 rank budgets, interval endpoints, bisection and ternary expansions.
 The [construction proof](Chapter02/Constructions.lean) starts with a unit
 segment. Intersections of lines and circles preserve coordinates solvable
-by radicals. Bruckner’s proof of the transcendence of π then excludes
+by radicals. The [transcendence of π](Chapter02/Transcendence.lean) then excludes
 rectification and squaring. The supplied [proof of Abel’s theorem](Chapter02/GeneralEquation.lean)
 for `p057_l32` (printed p. 36, footnote 1) constructs the general equation
 and identifies its full symmetric Galois group.
@@ -147,7 +147,7 @@ versus attained bounds, signs, ranks, continued fractions, exponent
 rescaling, logarithmic intervals, empty families, included endpoints,
 absolute versus relative error, substitutions, inconsistent sequence
 letters and a zero factor in a product. Both mentions of the
-transcendence of e use [Bruckner’s Hermite argument](Chapter03/EulerTranscendence.lean).
+transcendence of e use [Hermite’s argument](Chapter02/Transcendence.lean).
 Two entries remain open for one result.
 
 - `p157_l45` and `example_3_2_36`: the prime number theorem. Counting

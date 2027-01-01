@@ -18,8 +18,8 @@ The namespaces are `Zorich.MathematicalAnalysis1.Chapter01`, `.Chapter02`,
 - The [manifest](coverage/manifest.json) counts source declarations, not
   helper definitions, auxiliary lemmas or the direct PascalCase aliases.
   `implemented` means a written construction or proof script;
-  `referenced` means transparent reuse of Lean, Mathlib or earlier book
-  declarations. A
+  `referenced` means transparent reuse of Lean, Mathlib or earlier
+  declarations in this book. A
   source item with multiple clauses can have one conjunction or equivalence.
   For instance, `exercise_1_3_5_ab` joins (a) and (b); (c)–(e) each give
   an equivalence with (a).

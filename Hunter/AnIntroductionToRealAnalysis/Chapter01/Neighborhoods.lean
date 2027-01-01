@@ -1,5 +1,4 @@
 import Hunter.AnIntroductionToRealAnalysis.Chapter01.Bounds
-import Bruckner.ElementaryRealAnalysis.Chapter04.Components
 import Mathlib.Topology.Order.DenselyOrdered
 import Mathlib.Topology.Perfect
 import Mathlib.Tactic.Linarith
@@ -104,11 +103,24 @@ abbrev OpenFamilyOperations := @p007_l53
 theorem p007_l54 {G : Set ℝ} (hG : IsOpen G) :
     ∃ S : Set (Set ℝ), S.Countable ∧
       (∀ I ∈ S, I.Nonempty ∧ IsOpen I ∧ I.OrdConnected) ∧ S.Pairwise Disjoint ∧ ⋃₀ S = G := by
-  rcases G.eq_empty_or_nonempty with rfl | h
-  · exact ⟨∅, countable_empty, by simp, pairwise_empty _, sUnion_empty⟩
-  obtain ⟨S, ⟨_, hc, _, hI, hd, hu⟩, _⟩ :=
-    Bruckner.ElementaryRealAnalysis.Chapter04.theorem_4_15 hG h
-  exact ⟨S, hc, hI, hd, hu⟩
+  let S := connectedComponentIn G '' G
+  have hI : ∀ I ∈ S, I.Nonempty ∧ IsOpen I ∧ I.OrdConnected := by
+    rintro _ ⟨x, hx, rfl⟩
+    refine ⟨⟨x, mem_connectedComponentIn hx⟩, (definition_1_12 _).mpr fun y hy => ?_,
+      isPreconnected_connectedComponentIn.ordConnected⟩
+    obtain ⟨r, hr, hs⟩ := (definition_1_12 G).mp hG y (connectedComponentIn_subset G x hy)
+    rw [connectedComponentIn_eq hy]
+    exact ⟨r, hr, isPreconnected_Ioo.subset_connectedComponentIn
+      ⟨by linarith, by linarith⟩ hs⟩
+  have hd : S.Pairwise Disjoint := by
+    rintro _ ⟨x, _, rfl⟩ _ ⟨y, _, rfl⟩ hne
+    refine Set.disjoint_left.mpr fun z hz hz' => hne ?_
+    exact (connectedComponentIn_eq hz).trans (connectedComponentIn_eq hz').symm
+  refine ⟨S, Set.PairwiseDisjoint.countable_of_isOpen (s := id) hd
+    (fun I h => (hI I h).2.1) (fun I h => (hI I h).1), hI, hd, ?_⟩
+  refine Subset.antisymm ?_ fun x hx => ⟨_, ⟨x, hx, rfl⟩, mem_connectedComponentIn hx⟩
+  rintro x ⟨_, ⟨y, _, rfl⟩, hx⟩
+  exact connectedComponentIn_subset G y hx
 
 abbrev DisjointOpenIntervals := @p007_l54
 

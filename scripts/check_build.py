@@ -9,7 +9,10 @@ from check_coverage import lean_code
 
 
 ROOT = Path(__file__).resolve().parents[1]
-IMPORT = re.compile(r"^\s*(?:public\s+)?import\s+([\w.]+)", re.MULTILINE)
+HEADER = re.compile(
+    r"\A\s*(?:module\s+)?(?:prelude\s+)?"
+    r"(?:(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?[\w.]+\s*)*")
+IMPORT = re.compile(r"\bimport\s+(?:all\s+)?([\w.]+)")
 DECL = re.compile(
     r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:noncomputable|protected)\s+)?"
     r"(?:abbrev|theorem|lemma|def|structure|inductive|class|instance)\s+([^\s({:]+)",
@@ -20,6 +23,33 @@ LEDGER_AUTHORS = {
     "Copson", "Hunter", "Kinsey", "Laures", "Lebl", "OSearcoid", "Trench", "Vasudeva",
     "Wilansky", "Zorich",
 }
+
+# A second volume may build on its own first volume. Otherwise each book stands alone.
+FIRST_VOLUMES = {
+    "Lebl.BasicAnalysis2": "Lebl.BasicAnalysis1",
+    "Tao.Analysis2": "Tao.Analysis1",
+    "Zorich.MathematicalAnalysis2": "Zorich.MathematicalAnalysis1",
+}
+# Imports still to be removed, one "importer imported" pair per line. Never add to it.
+PENDING_IMPORTS = "scripts/cross_book_imports.txt"
+
+
+def imports(source):
+    return IMPORT.findall(HEADER.match(source)[0])
+
+
+def book_of(module):
+    return ".".join(module.split(".")[:2])
+
+
+def crosses_books(importer, imported, authors):
+    author = imported.split(".")[0]
+    if author not in authors:
+        return False
+    if "." not in importer:
+        return author != importer
+    book = book_of(importer)
+    return book_of(imported) not in {book, FIRST_VOLUMES.get(book)}
 
 
 def confirmed_errata(book):
@@ -112,6 +142,10 @@ def check_build(root, counts=None):
             yield f"{directory.name}: missing author module {directory.name}.lean"
     if not authors:
         yield "no author modules found"
+    listed = root / PENDING_IMPORTS
+    pending_imports = {tuple(line.split()) for line in listed.read_text().splitlines()
+                       } if listed.is_file() else set()
+    crossing = set()
     for author in sorted(authors):
         # CI passes these names as space-separated Lake arguments.
         if not author.isidentifier():
@@ -121,6 +155,9 @@ def check_build(root, counts=None):
         files = [entry, *(root / author).rglob("*.lean")]
         code = {p: lean_code(p.read_text(encoding="utf-8-sig")) for p in files}
         modules = {".".join(p.relative_to(root).with_suffix("").parts): p for p in files}
+        crossing |= {(name, imported) for name, path in modules.items()
+                     for imported in imports(code[path])
+                     if crosses_books(name, imported, authors)}
         pending = [author]
         seen = set()
         while pending:
@@ -131,7 +168,7 @@ def check_build(root, counts=None):
             if name not in modules:
                 yield f"{name}: missing Lean file"
                 continue
-            for imported in IMPORT.findall(code[modules[name]]):
+            for imported in imports(code[modules[name]]):
                 if imported.startswith(author + "."):
                     pending.append(imported)
         for name in sorted(modules.keys() - seen):
@@ -147,6 +184,10 @@ def check_build(root, counts=None):
         print(f"{author}  {len(modules)} modules")
         if counts is not None:
             counts[author] = len(modules)
+    for name, imported in sorted(crossing - pending_imports):
+        yield f"{name}: imports {imported} from another book"
+    for entry in sorted(pending_imports - crossing):
+        yield f"{PENDING_IMPORTS}: remove the line {' '.join(entry)}"
 
 
 def build_groups(counts, limit=6):
