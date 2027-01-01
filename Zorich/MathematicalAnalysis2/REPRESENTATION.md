@@ -4770,3 +4770,27 @@ every choice of distinguished points. Completeness
 of the value space is unnecessary for this criterion.
 The expanded notation with n integral signs denotes
 this same limit over a multidimensional interval.
+
+PDF 126:17–34. Definition 8 requires a finite real
+limit. Its domain is the class of functions on I.
+The boundedness proof uses the factor |Iᵢ₀| in the
+display at lines 28–29. Definition 1 allows one side
+length to vanish. Footnote 2 on printed page 110
+explicitly distinguishes nondegenerate intervals
+by strict inequalities in all coordinates.
+
+When a side collapses, every cell also has that side
+length zero. Every tagged sum then vanishes. On the
+rectangle [0,1] × {0}, put f(t,0) = 1/t for t > 0
+and f(0,0) = 0. Its value at (1/(|M| + 1),0) exceeds
+any proposed bound M, yet its integral is zero.
+
+For the corrected result take a partition fine enough
+that every sum lies within one of the limit. If each
+cell had a bound, the largest of the finitely many
+bounds would work on I. Choose an unbounded cell.
+Nondegeneracy makes its volume V positive. Keeping all
+other tags fixed, choose a value whose absolute value
+exceeds the old absolute value by more than 2/V. The
+two sums differ by more than two, contrary to the
+Cauchy estimate obtained from the common limit.
