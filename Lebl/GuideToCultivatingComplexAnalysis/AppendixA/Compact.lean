@@ -23,18 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-theorem example_A_4_16 [Infinite X] (d : DiscreteDistances X) (K : Set X) :
-    CompleteSpace X ∧ (IsClosed K ∧ definition_7_1_12 K) ∧ (IsCompact K ↔ K.Finite) ∧
-    ∀ {ι : Type*} (U : ι → Set X), Covered K U →
-      ∀ δ ∈ Ioo (0 : ℝ) 1, NumberFor K U δ := by
-  obtain ⟨c, b, k, _⟩ := example_7_4_15.{_,0} d K
-  refine ⟨c, b, k, fun {_} U h δ t => ⟨t.1, fun x hx => ?_⟩⟩
-  obtain ⟨i, hi⟩ := mem_iUnion.mp (h.2 hx)
-  refine ⟨i, (ball_subset_ball t.2.le).trans ?_⟩
-  rw [discreteUnit d]
-  exact singleton_subset_iff.mpr hi
-abbrev DiscreteSpacesAllSmallRadii := @example_A_4_16 -- 256:9-16
-
 theorem remark_A_4_17 {d : X → X → ℝ} (m : definition_7_1_1 d)
     (h : ∀ s, IsOpen s ↔ Opens d s) :
     (∀ s, IsCompact s ↔ CompactBy d s) ∧ (∀ u p, SeqLim u p ↔ LimBy d u p) ∧
@@ -44,12 +32,6 @@ theorem remark_A_4_17 {d : X → X → ℝ} (m : definition_7_1_1 d)
   obtain ⟨c, t, k⟩ := remark_7_4_16 m h
   exact ⟨c, t, exercise_7_4_19_a, exercise_7_4_19_b, k⟩
 abbrev TopologyVersusCauchyStructure := @remark_A_4_17 -- 256:17-20
-
-abbrev exercise_A_4_6_a := @exercise_7_4_3_a
-abbrev DiscreteCauchySequencesConverge := @exercise_A_4_6_a -- 256:21-22
-
-abbrev exercise_A_4_6_b := @exercise_7_4_3_b
-abbrev DiscreteCompactIffFinite := @exercise_A_4_6_b -- 256:23-23
 
 abbrev exercise_A_4_7 := @exercise_7_4_6
 abbrev CompactImpliesComplete := @exercise_A_4_7 -- 256:24-25

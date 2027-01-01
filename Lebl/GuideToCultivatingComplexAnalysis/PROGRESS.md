@@ -1500,6 +1500,16 @@ the supremum in the natural numbers also covers the case
 of an empty subcover. Only the last step needs nonemptiness
 of all the sets.
 
+Example A.4.16 (example_A_4_16, p. 256) now has a supplied
+proof within the Guide. A Cauchy tail for tolerance one is
+constant. Open unit balls are singletons, so they show that
+each complement is open and a compact subset must be finite.
+The bound uses a center in the infinite space. Every smaller
+positive radius gives a ball contained in whichever cover
+member contains the center. Exercise A.4.6(a,b) references
+the completeness and compactness arguments, which do not
+require the space to be infinite.
+
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
 A.5.6 needs two nonempty factors to obtain a minimizing pair. The

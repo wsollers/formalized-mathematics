@@ -978,4 +978,79 @@ theorem proposition_A_4_15 (s : ℕ → Set X) (compact : ∀ n, IsCompact (s n)
   exact (inhabited k).ne_empty missing
 abbrev NestedNonemptyCompacts := @proposition_A_4_15 -- 255:53-256:8
 
+/-- For the discrete metric, a ball of radius at most
+one contains no point other than its center. -/
+private theorem unitBallOnlyCenter (unit : ∀ x y : X, x ≠ y → dist x y = 1)
+    {p x : X} (near : x ∈ Metric.ball p 1) : x = p := by
+  by_contra different
+  exact (unit x p different).not_lt (Metric.mem_ball.mp near)
+
+/-- Supplied proof of Example A.4.16(i), also requested in
+Exercise A.4.6(a). A Cauchy tail for tolerance one is constant. -/
+theorem completeUnitDistances (unit : ∀ x y : X, x ≠ y → dist x y = 1) :
+    CompleteSpace X := by
+  apply CompletenessBySequences.mpr
+  intro u cauchy
+  obtain ⟨M, close⟩ := definition_A_4_1.mp cauchy 1 zero_lt_one
+  refine ⟨u M, LimitByTails.mpr ?_⟩
+  intro ε positive
+  refine ⟨M, ?_⟩
+  intro n later
+  have same : u n = u M := unitBallOnlyCenter unit (Metric.mem_ball.mpr (close n later M le_rfl))
+  rw [same, dist_self]
+  exact positive
+abbrev exercise_A_4_6_a := @completeUnitDistances
+abbrev DiscreteCauchySequencesConverge := @exercise_A_4_6_a -- 256:21-22
+
+/-- Supplied proof of (iii). A finite subcover by open
+unit balls lists all points of the compact set. -/
+theorem compactDiscreteSubset (unit : ∀ x y : X, x ≠ y → dist x y = 1) (K : Set X) :
+    IsCompact K ↔ K.Finite := by
+  refine ⟨?_, CompactFiniteSet⟩
+  intro compact
+  let balls (p : X) := Metric.ball p 1
+  have cover : AmbientOpenCover K balls :=
+    ⟨fun p => (BallMarginAndClosedBall p zero_lt_one).1,
+      fun x _ => Set.mem_iUnion.mpr ⟨x, Metric.mem_ball_self zero_lt_one⟩⟩
+  obtain ⟨centers, covers⟩ := selectFiniteSubcover compact balls cover
+  apply centers.finite_toSet.subset
+  intro x inside
+  obtain ⟨p, chosen, near⟩ := Set.mem_iUnion₂.mp (covers inside)
+  rw [unitBallOnlyCenter unit near]
+  exact chosen
+
+/-- Exercise A.4.6(b) is (iii) for the whole space. -/
+abbrev exercise_A_4_6_b (unit : ∀ x y : X, x ≠ y → dist x y = 1) :
+    CompactSpace X ↔ Finite X := by
+  rw [← isCompact_univ_iff, compactDiscreteSubset unit, Set.finite_univ_iff]
+abbrev DiscreteCompactIffFinite := @exercise_A_4_6_b -- 256:23-23
+
+/-- Example A.4.16. For (ii), the complement of every
+subset is open and one point bounds the whole space. For
+(iv), take any cover member containing the center. -/
+theorem example_A_4_16 [Infinite X] (unit : ∀ x y : X, x ≠ y → dist x y = 1) (K : Set X) :
+    CompleteSpace X ∧ (IsClosed K ∧ BoundedAboutSomePoint K) ∧ (IsCompact K ↔ K.Finite) ∧
+    ∀ {ι : Type*} (U : ι → Set X), AmbientOpenCover K U →
+      ∀ δ ∈ Set.Ioo (0 : ℝ) 1, LebesgueCoverNumber K U δ := by
+  have closed : IsClosed K := by
+    apply (OpenAndClosedCriteria K).2.mpr
+    apply (OpenAndClosedCriteria Kᶜ).1.mpr
+    intro p outside
+    refine ⟨1, zero_lt_one, ?_⟩
+    intro x near
+    rw [unitBallOnlyCenter unit near]
+    exact outside
+  obtain ⟨p, radius, bound⟩ := NonemptyDiscreteBound unit
+  refine ⟨completeUnitDistances unit, ⟨closed, p, radius, fun x _ => bound x (Set.mem_univ x)⟩,
+    compactDiscreteSubset unit K, ?_⟩
+  intro ι U cover δ small
+  refine ⟨small.1, ?_⟩
+  intro x inside
+  obtain ⟨i, contains⟩ := Set.mem_iUnion.mp (cover.2 inside)
+  refine ⟨i, ?_⟩
+  intro y near
+  have same : y = x := unitBallOnlyCenter unit (Metric.ball_subset_ball small.2.le near)
+  exact same.symm ▸ contains
+abbrev DiscreteSpacesAllSmallRadii := @example_A_4_16 -- 256:9-16
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
