@@ -1460,4 +1460,95 @@ theorem exercise_A_4_10 :
   rwa [Real.dist_eq, ContinuousMap.zero_apply, sub_zero] at estimate
 abbrev CompactQuadraticFamily := @exercise_A_4_10 -- 256:32-41
 
+/-- Lebl's finite centers may be anywhere in the ambient space. -/
+theorem p256_l45 (K : Set X) : TotallyBounded K ↔
+    ∀ ε > 0, ∃ t : Set X, t.Finite ∧ K ⊆ ⋃ y ∈ t, Metric.ball y ε :=
+  Metric.totallyBounded_iff
+abbrev TotalBoundednessByNets := @p256_l45 -- 256:43-46
+
+/-- At a given scale, one ball of a finite cover contains
+terms from infinitely many of the remaining indices. Keep
+just those indices. The new terms are pairwise close. -/
+private theorem refineInfiniteIndices {K : Set X} {u : ℕ → X}
+    (member : ∀ n, u n ∈ K)
+    (nets : ∀ ε > 0, ∃ t : Set X, t.Finite ∧ K ⊆ ⋃ y ∈ t, Metric.ball y ε)
+    (n : ℕ) (pool : {A : Set ℕ // A.Infinite}) :
+    ∃ next : {A : Set ℕ // A.Infinite}, next.val ⊆ pool.val ∧
+      ∀ i ∈ next.val, ∀ j ∈ next.val, dist (u i) (u j) < reciprocalTerm n := by
+  let r := reciprocalTerm n / 2
+  obtain ⟨centers, finite, cover⟩ := nets r (half_pos (ReciprocalsLoseLimit.1 n).1)
+  let hits (p : X) := {i ∈ pool.val | u i ∈ Metric.ball p r}
+  have frequent : ∃ p ∈ centers, (hits p).Infinite := by
+    by_contra none
+    have few (p : X) (chosen : p ∈ centers) : (hits p).Finite := by
+      by_contra many
+      exact none ⟨p, chosen, many⟩
+    apply pool.property
+    apply (finite.biUnion few).subset
+    intro i inside
+    obtain ⟨p, chosen, near⟩ := Set.mem_iUnion₂.mp (cover (member i))
+    exact Set.mem_iUnion₂.mpr ⟨p, chosen, inside, near⟩
+  obtain ⟨p, _, many⟩ := frequent
+  refine ⟨⟨hits p, many⟩, fun _ h => h.1, ?_⟩
+  intro i first j second
+  calc
+    dist (u i) (u j) ≤ dist (u i) p + dist (u j) p := dist_triangle_right _ _ _
+    _ < r + r := add_lt_add (Metric.mem_ball.mp first.2) (Metric.mem_ball.mp second.2)
+    _ = reciprocalTerm n := add_halves _
+
+/-- Iterate the finite cover argument. Pick a later index
+from each successive infinite set. All later choices remain
+in that set, which gives the Cauchy bound for a whole tail. -/
+private theorem cauchySubsequenceFromNets {K : Set X} {u : ℕ → X}
+    (member : ∀ n, u n ∈ K)
+    (nets : ∀ ε > 0, ∃ t : Set X, t.Finite ∧ K ⊆ ⋃ y ∈ t, Metric.ball y ε) :
+    ∃ indices : ℕ → ℕ, StrictMono indices ∧ CauchySeq (u ∘ indices) := by
+  choose refinePool smaller close using refineInfiniteIndices member nets
+  let pools : ℕ → {A : Set ℕ // A.Infinite} :=
+    Nat.rec ⟨Set.univ, Set.infinite_univ⟩ refinePool
+  have nested : Antitone (fun n => (pools n).val) :=
+    antitone_nat_of_succ_le (fun n => smaller n (pools n))
+  obtain ⟨first, inside⟩ := (pools 0).property.nonempty
+  choose pick selected later using fun n previous => (pools (n + 1)).property.exists_gt previous
+  let indices : ℕ → ℕ := Nat.rec first pick
+  have increasing : StrictMono indices := strictMono_nat_of_lt_succ (fun n => later n (indices n))
+  have stays (n : ℕ) : indices n ∈ (pools n).val := by
+    cases n with
+    | zero => exact inside
+    | succ k => exact selected k (indices k)
+  refine ⟨indices, increasing, CauchyTailTest.mpr ?_⟩
+  intro ε positive
+  obtain ⟨n, small⟩ := exists_nat_one_div_lt positive
+  refine ⟨n + 1, ?_⟩
+  intro i lateI j lateJ
+  exact (close n (pools n) (indices i) (nested lateI (stays i))
+    (indices j) (nested lateJ (stays j))).trans small
+
+/-- Exercise A.4.11, supplied proof. A compact set admits
+a finite subcover by balls at any positive scale. Conversely
+completeness gives the Cauchy subsequence a limit, which
+closedness puts back in K. -/
+theorem exercise_A_4_11 {K : Set X} [CompleteSpace X] :
+    IsCompact K ↔ IsClosed K ∧
+      ∀ ε > 0, ∃ t : Set X, t.Finite ∧ K ⊆ ⋃ y ∈ t, Metric.ball y ε := by
+  constructor
+  · intro compact
+    refine ⟨closedByMissingPointCover compact, ?_⟩
+    intro ε positive
+    let balls (p : X) := Metric.ball p ε
+    have cover : AmbientOpenCover K balls :=
+      ⟨fun p => (BallMarginAndClosedBall p positive).1,
+        fun x _ => Set.mem_iUnion.mpr ⟨x, Metric.mem_ball_self positive⟩⟩
+    obtain ⟨t, covers⟩ := selectFiniteSubcover compact balls cover
+    exact ⟨t, t.finite_toSet, covers⟩
+  rintro ⟨closed, nets⟩
+  apply CompactnessBySubsequences.mpr
+  intro u member
+  obtain ⟨indices, increasing, cauchy⟩ := cauchySubsequenceFromNets member nets
+  obtain ⟨p, converges⟩ :=
+    CompletenessBySequences.mp (inferInstance : CompleteSpace X) (u ∘ indices) cauchy
+  have selected (j : ℕ) : (u ∘ indices) j ∈ K := member (indices j)
+  exact ⟨p, NoLimitOutsideClosedSet closed selected converges, indices, increasing, converges⟩
+abbrev CompleteSpaceFiniteNetTest := @exercise_A_4_11 -- 256:42-46
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

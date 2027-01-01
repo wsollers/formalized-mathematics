@@ -23,14 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev exercise_A_4_11 := @exercise_7_4_12
-abbrev CompleteSpaceFiniteNetTest := @exercise_A_4_11 -- 256:42-46
-
-theorem p256_l45 (K : Set X) : TotallyBounded K ↔
-    ∀ ε > 0, ∃ t : Set X, t.Finite ∧ K ⊆ ⋃ y ∈ t, ball y ε :=
-  Metric.totallyBounded_iff
-abbrev TotalBoundednessByNets := @p256_l45 -- 256:43-46
-
 abbrev exercise_A_4_12 := @exercise_7_4_13
 abbrev IntegerCoverWithoutUniformRadius := @exercise_A_4_12 -- 257:3-4
 
