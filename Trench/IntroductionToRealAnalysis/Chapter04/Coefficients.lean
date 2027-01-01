@@ -3,8 +3,8 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Binomial
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
-open Bruckner.ElementaryRealAnalysis.Chapter10
-open Bruckner.ElementaryRealAnalysis.Chapter10.PowerAlgebra
+open PowerSums (RepresentsOn zeroSeries absoluteInterior LongDivision divisionStep exponential sine cosine
+  quadratic exponentialSeries sineSeries cosineSeries quadraticSeries)
 open scoped Topology
 
 def row (c : ℕ → ℝ) (n : ℕ) := (List.range n).map c
@@ -47,7 +47,6 @@ lemma productExpansion {u v : ℕ → ℝ} {f g : ℝ → ℝ} {r : ℝ}
       (t : RepresentsOn w 0 b (Ioo (-r) r)) : inside w r := by
     intro x hx
     have a := absoluteInterior t (abs_lt.mp hx)
-    rw [sub_zero] at a
     exact absoluteBridge.mpr (Summable.of_abs a)
   intro x hx
   have e : |x-0| < r := by simpa using abs_lt.mpr hx
@@ -77,7 +76,7 @@ lemma localQuotient {u v : ℕ → ℝ} {f g : ℝ → ℝ}
     (h : RepresentsOn u 0 f (Ioo (-1) 1)) (k : RepresentsOn v 0 g (Ioo (-1) 1))
     (e : v 0 ≠ 0) :
     ∃ δ : ℝ, 0 < δ ∧ RepresentsOn (LongDivision u v) 0 (fun x => f x/g x) (Ioo (-δ) δ) := by
-  obtain ⟨δ,p,_,_,t⟩ := theorem_10_32 one_pos h k e
+  obtain ⟨δ,p,_,_,t⟩ := PowerSums.quotient one_pos h k e
   exact ⟨δ,p,t⟩
 
 lemma rowFour (c : ℕ → ℝ) : row c 4 = [c 0,c 1,c 2,c 3] := rfl
@@ -88,7 +87,7 @@ lemma quotientFour (a b : ℕ → ℝ) (e : b 0 ≠ 0) (s t u v : ℝ)
     (p : s*b 0 = a 0) (q : t*b 0+s*b 1 = a 1)
     (h : u*b 0+s*b 2+t*b 1 = a 2) (k : v*b 0+s*b 3+t*b 2+u*b 1 = a 3) :
     row (LongDivision a b) 4 = [s,t,u,v] := by
-  have w := p648_l10 a b
+  have w := divisionStep a b
   have z : LongDivision a b 0 = s := by rw [w 0,div_eq_iff e]; simp [p]
   have l : LongDivision a b 1 = t := by
     rw [w 1,div_eq_iff e]; norm_num [z]; linarith
@@ -102,7 +101,7 @@ lemma evenInverse (b : ℕ → ℝ) (p : b 0 = 1) (q : b 1 = 0) (h : b 3 = 0) (k
       [1,0,-b 2,0,b 2^2-b 4,0,-b 6+2*b 2*b 4-b 2^3] := by
   let c := LongDivision unitCoeff b
   have t (n : ℕ) : c n = unitCoeff n - ∑ j ∈ Finset.range n, c j*b (n-j) := by
-    simpa only [c,p,div_one] using p648_l10 unitCoeff b n
+    simpa only [c,p,div_one] using divisionStep unitCoeff b n
   have c0 : c 0 = 1 := by rw [t 0]; norm_num [unitCoeff,quadratic]
   have c1 : c 1 = 0 := by rw [t 1]; norm_num [unitCoeff,quadratic,c0,q]
   have c2 : c 2 = -b 2 := by rw [t 2]; norm_num [unitCoeff,quadratic,Finset.sum_range_succ,c0,c1]
@@ -217,7 +216,7 @@ theorem exercise_4_5_27_e :
     Continuous (fun x => 2*cos x) ∧
     RepresentsOn (fun n => 2*cosine n) 0 (fun x => 2*cos x) univ ∧
     row (fun n => 2*cosine n) 7 = [2,0,-1,0,1/12,0,-1/360] := by
-  refine ⟨exercise_10_6_5.2.2.2.1,by fun_prop,exercise_10_6_5.2.2.1,?_⟩
+  refine ⟨PowerSums.doubleSine.2.2.2.1,by fun_prop,PowerSums.doubleSine.2.2.1,?_⟩
   rw [rowSeven]; norm_num [cosine,Nat.factorial]
 
 def recur (u : ℕ → ℝ) := u 0 = 5 ∧ u 1 = 5 ∧ ∀ n, u (n+2) = u (n+1)-6*u n

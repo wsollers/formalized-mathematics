@@ -1,23 +1,71 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Computations
-import Bruckner.ElementaryRealAnalysis.Chapter02.UpperLower
 import Trench.IntroductionToRealAnalysis.Chapter02.Expansions
 import Mathlib.Analysis.PSeries
 import Mathlib.Topology.Instances.EReal.Lemmas
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
-open Lebl.BasicAnalysis1.Chapter02 Bruckner.ElementaryRealAnalysis.Chapter02
+open Lebl.BasicAnalysis1.Chapter02
 open Filter Set Real
 open scoped Topology
 variable {x y : ℕ → ℝ} {a b r : ℝ} {s t : EReal}
+
+lemma highSpec (x : ℕ → ℝ) (L : ℝ) : eHigh x = L ↔ ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
+    (∀ n ≥ N, x n < L+ε) ∧ {n | N ≤ n ∧ L-ε < x n}.Infinite := by
+  have coe {n : ℕ} {q : ℝ} : liftSeq x n < q ↔ x n < q := EReal.coe_lt_coe_iff
+  have coe' {n : ℕ} {q : ℝ} : (q:EReal) < liftSeq x n ↔ q < x n := EReal.coe_lt_coe_iff
+  refine ⟨fun h ε p => ?_,fun h => le_antisymm ?_ ?_⟩
+  · obtain ⟨N,g⟩ := eventually_atTop.mp (eventually_lt_of_limsup_lt (u := liftSeq x) (f := atTop)
+      (show eHigh x < ((L+ε:ℝ):EReal) by rw [h]; exact EReal.coe_lt_coe_iff.mpr (by linarith)))
+    have k := frequently_lt_of_lt_limsup (u := liftSeq x) (f := atTop) (by isBoundedDefault)
+      (show ((L-ε:ℝ):EReal) < eHigh x by rw [h]; exact EReal.coe_lt_coe_iff.mpr (by linarith))
+    exact ⟨N,fun n hn => coe.mp (g n hn),Nat.frequently_atTop_iff_infinite.mp
+      ((k.and_eventually (eventually_ge_atTop N)).mono fun n hn => ⟨hn.2,coe'.mp hn.1⟩)⟩
+  · refine EReal.le_of_forall_lt_iff_le.mp fun q hq => ?_
+    obtain ⟨N,g,_⟩ := h (q-L) (sub_pos.mpr (EReal.coe_lt_coe_iff.mp hq))
+    exact limsup_le_of_le (by isBoundedDefault) (eventually_atTop.mpr ⟨N,fun n hn =>
+      (coe.mpr (by linarith [g n hn])).le⟩)
+  · refine EReal.ge_of_forall_gt_iff_ge.mp fun q hq => ?_
+    obtain ⟨N,_,g⟩ := h (L-q) (sub_pos.mpr (EReal.coe_lt_coe_iff.mp hq))
+    exact le_limsup_of_frequently_le ((Nat.frequently_atTop_iff_infinite.mpr g).mono fun n hn =>
+      (coe'.mpr (by linarith [hn.2])).le) (by isBoundedDefault)
+
+-- @198:32-59 InfiniteExtremeCases
+theorem definition_4_1_10 (x : ℕ → ℝ) :
+    (eHigh x = ⊤ ↔ ¬ BddAbove (range x)) ∧ (eHigh x = ⊥ ↔ Tendsto x atTop atBot) ∧
+    (eLow x = ⊥ ↔ ¬ BddBelow (range x)) ∧ (eLow x = ⊤ ↔ Tendsto x atTop atTop) := by
+  have top : eHigh x = ⊤ ↔ ¬ BddAbove (range x) := by
+    refine ⟨fun h ⟨b,hb⟩ => ?_,fun h => by_contra fun ne => ?_⟩
+    · exact (EReal.coe_lt_top b).not_ge (h ▸ limsup_le_of_le (by isBoundedDefault)
+        (Eventually.of_forall fun n => EReal.coe_le_coe_iff.mpr (hb ⟨n,rfl⟩)))
+    · obtain ⟨b,hb,_⟩ := EReal.exists_between_coe_real (lt_top_iff_ne_top.mpr ne)
+      exact h (isBoundedUnder_of_eventually_le (u := x) (a := b)
+        ((eventually_lt_of_limsup_lt hb).mono fun _ hn =>
+          (EReal.coe_lt_coe_iff.mp hn).le)).bddAbove_range
+  have bot : eLow x = ⊥ ↔ ¬ BddBelow (range x) := by
+    refine ⟨fun h ⟨b,hb⟩ => ?_,fun h => by_contra fun ne => ?_⟩
+    · exact (EReal.bot_lt_coe b).not_ge (h ▸ le_liminf_of_le (by isBoundedDefault)
+        (Eventually.of_forall fun n => EReal.coe_le_coe_iff.mpr (hb ⟨n,rfl⟩)))
+    · obtain ⟨b,_,hb⟩ := EReal.exists_between_coe_real (bot_lt_iff_ne_bot.mpr ne)
+      exact h (isBoundedUnder_of_eventually_ge (u := x) (a := b)
+        ((eventually_lt_of_lt_liminf hb).mono fun _ hn =>
+          (EReal.coe_lt_coe_iff.mp hn).le)).bddBelow_range
+  have le : eLow x ≤ eHigh x := liminf_le_limsup
+  refine ⟨top,?_,bot,?_⟩
+  · rw [← EReal.tendsto_coe_nhds_bot_iff]
+    exact ⟨fun h => tendsto_of_liminf_eq_limsup (le_bot_iff.mp (le.trans h.le)) h,
+      fun h => h.limsup_eq⟩
+  · rw [← EReal.tendsto_coe_nhds_top_iff]
+    exact ⟨fun h => tendsto_of_liminf_eq_limsup h (top_le_iff.mp (h.ge.trans le)),
+      fun h => h.liminf_eq⟩
 
 -- @197:34-198:31 UpperEnvelopeCharacterization
 theorem theorem_4_1_9_a (u : BddAbove (range x)) (v : ¬ Tendsto x atTop atBot) :
     ∃! L : ℝ, ∀ ε : ℝ, 0 < ε → ∃ N : ℕ,
       (∀ n ≥ N, x n < L+ε) ∧ {n | N ≤ n ∧ L-ε < x n}.Infinite := by
-  simp_rw [← p112_l21]
-  have p : seqUpper x ≠ ⊤ := fun e => (p111_l09 x).mp e u
-  have q : seqUpper x ≠ ⊥ := mt (p111_l13 x).mp v
+  simp_rw [← highSpec]
+  have p : eHigh x ≠ ⊤ := fun e => (definition_4_1_10 x).1.mp e u
+  have q : eHigh x ≠ ⊥ := mt (definition_4_1_10 x).2.1.mp v
   exact ⟨_,(EReal.coe_toReal p q).symm,fun _ h => EReal.coe_injective
     (h.symm.trans (EReal.coe_toReal p q).symm)⟩
 
@@ -40,18 +88,13 @@ theorem theorem_4_1_9_b (u : BddBelow (range x)) (v : ¬ Tendsto x atTop atTop) 
 
 -- @197:51-198:7 MonotoneTailEnvelopes
 abbrev p197_l51 := proposition_2_3_13
--- @198:32-59 InfiniteExtremeCases
-theorem definition_4_1_10 (x : ℕ → ℝ) :
-    (eHigh x = ⊤ ↔ ¬ BddAbove (range x)) ∧ (eHigh x = ⊥ ↔ Tendsto x atTop atBot) ∧
-    (eLow x = ⊥ ↔ ¬ BddBelow (range x)) ∧ (eLow x = ⊤ ↔ Tendsto x atTop atTop) :=
-  ⟨p111_l09 x,p111_l13 x,p111_l16 x,p111_l17 x⟩
 -- @198:60-199:8 OrderedUniqueTailLimits
 theorem theorem_4_1_11 (x : ℕ → ℝ) :
     (∃! z, Tendsto (eUpper x) atTop (𝓝 z)) ∧
     (∃! z, Tendsto (eLower x) atTop (𝓝 z)) ∧ eLow x ≤ eHigh x := by
   obtain ⟨_,_,p,q⟩ := proposition_2_3_13 x
   exact ⟨⟨_,p,fun _ h => tendsto_nhds_unique h p⟩,
-    ⟨_,q,fun _ h => tendsto_nhds_unique h q⟩,theorem_2_46 x⟩
+    ⟨_,q,fun _ h => tendsto_nhds_unique h q⟩,liminf_le_limsup⟩
 -- @199:64-82 EqualEnvelopesCriterion
 theorem theorem_4_1_12 : Tendsto (liftSeq x) atTop (𝓝 s) ↔ eHigh x = s ∧ eLow x = s :=
   ⟨fun h => ⟨h.limsup_eq,h.liminf_eq⟩,fun h => tendsto_of_liminf_eq_limsup h.2 h.1⟩

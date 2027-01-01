@@ -4,7 +4,8 @@ import Trench.IntroductionToRealAnalysis.Chapter03.Envelopes
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
-open Bruckner.ElementaryRealAnalysis.Chapter09
+open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
+  SinePowerTerm HarmonicSineTerm)
 open scoped Topology
 variable {u : ℕ → ℝ} {a b r : ℝ} {S : Set ℝ}
 
@@ -105,7 +106,7 @@ lemma fourierContinuity {A : ℕ → ℝ → ℝ} (h : Monotone u ∨ Antitone u
     p229_l35.mpr fun ε he => by
       obtain ⟨N,d⟩ := definition_2_1_2.mp t ε he
       exact ⟨N,fun n hn _ _ => d n hn⟩
-  obtain ⟨f,j⟩ := theorem_9_19 (A := A) (M := 1/(|sin (x/2)|/2))
+  obtain ⟨f,j⟩ := FunctionSums.monotoneFactors (A := A) (M := 1/(|sin (x/2)|/2))
     (fun n y hy => (b n y (abs_pos.mp ((half_pos (abs_pos.mpr p)).trans hy))).trans
       (one_div_le_one_div_of_le (half_pos (abs_pos.mpr p)) (le_of_lt hy))) (fun _ _ => h) l
   have v : UniformSeriesOn F (localSum F) s :=
@@ -131,7 +132,7 @@ theorem exercise_4_4_24 (h : Monotone u ∨ Antitone u) (t : Lim u 0) :
   simp only [mem_insert_iff,mem_singleton_iff] at hg
   rcases hg with rfl|rfl
   · change |(∑ i ∈ Finset.range n, sin (((i:ℝ)+1)*x))*(2*sin (x/2))| ≤ _
-    rw [Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_2_11 _ _ hx,
+    rw [FunctionSums.sineSum _ _ hx,
       div_mul_cancel₀ _ (mul_ne_zero two_ne_zero hx)]
     exact (abs_sub _ _).trans (by linarith [abs_cos_le_one (x/2),abs_cos_le_one ((2*n+1)*x/2)])
   change |prefixSum (fun i => cos (idx i*x)) n*(2*sin (x/2))| ≤ _

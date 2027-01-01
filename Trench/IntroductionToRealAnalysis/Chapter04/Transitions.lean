@@ -174,7 +174,6 @@ theorem exercise_4_3_27_a : Conditional (fun n => pairedSigns n/√(n:ℝ)) := b
     obtain ⟨v,hv⟩ := h
     refine ⟨v,?_⟩
     unfold OrderedSum definition_2_5_1 Lim
-    unfold Bruckner.ElementaryRealAnalysis.Chapter03.OrderedSum Bruckner.ElementaryRealAnalysis.Chapter03.definition_3_6 at hv
     convert! hv using 1
     funext n; simp [prefixSum,Tail,definition_2_1_14,idx,div_eq_mul_inv]
   intro z

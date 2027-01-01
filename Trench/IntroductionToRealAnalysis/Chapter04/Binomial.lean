@@ -1,4 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Endpoints
+import Trench.IntroductionToRealAnalysis.Chapter04.BinomialSums
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
@@ -11,7 +12,7 @@ lemma binInside (q : ℝ) : inside (Ring.choose q) 1 := by
   exact absoluteBridge.mpr (by
     apply summable_norm_iff.mp
     simpa only [Real.norm_eq_abs] using!
-      Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_26_b q x hx)
+      BinomialSums.inside q hx)
 
 lemma constByDerivative {f : ℝ → ℝ} {I : Set ℝ} {a x : ℝ} (s : I.OrdConnected)
     (d : ∀ t ∈ I, HasDerivAt f 0 t) (ha : a ∈ I) (hx : x ∈ I) : f x = f a := by
@@ -36,7 +37,7 @@ lemma binODE (q : ℝ) (hx : |x| < 1) :
     ext n
     rw [Pi.add_apply,dc]
     have c : u (n+1) = u n*(q-n)/idx n :=
-      Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.choose_step q n
+      BinomialSums.chooseStep q n
     rw [c]
     have := idxPos n
     field_simp; ring
@@ -71,7 +72,7 @@ theorem example_4_5_10 (q : ℝ) (hx : |x| < 1) :
   rw [rpow_neg p.le,← div_eq_inv_mul,div_eq_iff (rpow_pos_of_pos p q).ne',one_mul] at e
   rwa [e] at t
 -- @276:42-276:82 FiniteBinomialExpansion
-abbrev p276_l42 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_26_a
+abbrev p276_l42 := BinomialSums.finite
 -- @278:63-279:51 RealVandermondeConvolution
 theorem example_4_5_12 (p q : ℝ) :
     Convolution (Ring.choose p) (Ring.choose q) = Ring.choose (p+q) := by
@@ -90,11 +91,7 @@ theorem example_4_5_12 (p q : ℝ) :
   exact (theorem_4_3_2 i u).trans (theorem_4_3_2 (example_4_5_10 _ hx) j)
 
 lemma binAtOne (h : -1 < q) : OrderedSum (Ring.choose q) ((2:ℝ)^q) := by
-  obtain ⟨s,t⟩ := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_26_c q h
-  have u : OrderedSum (Ring.choose q) s := by
-    have e : Bruckner.ElementaryRealAnalysis.Chapter03.PowerSeriesTerms (Ring.choose q) 1 = Ring.choose q := by
-      funext n; simp [Bruckner.ElementaryRealAnalysis.Chapter03.PowerSeriesTerms,Bruckner.ElementaryRealAnalysis.Chapter03.p193_l22]
-    rw [← e]; exact t
+  obtain ⟨s,u⟩ : seriesConv (Ring.choose q) := BinomialSums.atOne h
   have l := Real.tendsto_tsum_powerSeries_nhdsWithin_lt (f := Ring.choose q) u
   have k : Tendsto (fun x : ℝ => (1+x)^q) (𝓝[<] 1) (𝓝 ((2:ℝ)^q)) := by
     have d : ContinuousAt (fun x : ℝ => (1+x)^q) 1 :=
@@ -112,7 +109,7 @@ theorem example_4_5_17 (h : 0 ≤ q) :
     absolute (Power (Ring.choose q) 1) ∧ absolute (Power (Ring.choose q) (-1)) ∧
       OrderedSum (Ring.choose q) ((2:ℝ)^q) := by
   have t : absolute (Power (Ring.choose q) 1) :=
-    (Bruckner.ElementaryRealAnalysis.Chapter03.example_3_42 q).mpr h
+    absoluteBridge.mpr ((BinomialSums.absoluteOne h).of_abs.congr fun n => by simp [p106_l65])
   exact ⟨t,(exercise_4_5_1 _ _).mpr t,binAtOne (by linarith)⟩
 -- @285:80-89 BinomialZeroExponentException
 theorem p285_l81_counterexample : OrderedSum (Power (Ring.choose (0:ℝ)) (-1)) 1 ∧
@@ -121,22 +118,18 @@ theorem p285_l81_counterexample : OrderedSum (Power (Ring.choose (0:ℝ)) (-1)) 
     simpa using! (p276_l42 0 (-1)).2
   exact ⟨h,fun k => one_ne_zero (theorem_4_3_2 h k)⟩
 -- @285:80-89 PositiveBinomialAtMinusOne
-abbrev p285_l81_corrected := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_26_d
+abbrev p285_l81_corrected := BinomialSums.positiveAtMinusOne
 -- @289:47-59 NegativeBinomialThreshold
 theorem exercise_4_5_30 (h : q < 0) :
     (seriesConv (Ring.choose q) ↔ -1 < q) ∧ (-1 < q → OrderedSum (Ring.choose q) ((2:ℝ)^q)) := by
-  refine ⟨?_,binAtOne⟩
-  have e : Bruckner.ElementaryRealAnalysis.Chapter03.BinomialSeriesTerm q 1 = Ring.choose q := by
-    funext n; simp [Bruckner.ElementaryRealAnalysis.Chapter03.BinomialSeriesTerm,Bruckner.ElementaryRealAnalysis.Chapter03.p183_l22]
-  simpa [e] using!
-      (Bruckner.ElementaryRealAnalysis.Chapter03.p184_l08 h).2.2
+  exact ⟨BinomialSums.threshold h,binAtOne⟩
 
 -- @287:58-63 GaussianDifferentialEquation
 theorem exercise_4_5_12 {u : ℕ → ℝ} {r : ℝ} (p : 0 < r) (h : inside u r)
     (d : ∀ t ∈ Ioo (-r) r, HasDerivAt (value u 0) (-2*t*value u 0 t) t)
     (e : value u 0 0 = 1) :
     EqOn (value u 0) (fun t => exp (-(t^2))) (Ioo (-r) r) ∧
-    ∀ n, u n = Bruckner.ElementaryRealAnalysis.Chapter10.RadiusExercises.evenSlots
+    ∀ n, u n = PowerSums.evenSlots
       (fun k => (-1:ℝ)^k/k.factorial) n := by
   have k : (0:ℝ) ∈ Ioo (-r) r := ⟨neg_neg_of_pos p,p⟩
   have w : EqOn (value u 0) (fun t => exp (-(t^2))) (Ioo (-r) r) := by

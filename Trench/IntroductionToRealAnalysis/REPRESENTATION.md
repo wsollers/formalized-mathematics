@@ -197,8 +197,8 @@ license and page conventions.
 - **Function sequences and series.** `PW` and `UC` distinguish pointwise
   and uniform convergence on a specified set. `p246_l35` is the supremum
   of extended norms, so unbounded functions can have infinite magnitude.
-  `FunctionPartialSum`, `PointwiseSeriesOn` and `UniformSeriesOn` come
-  from Bruckner Chapter 9. `strongAbs` means uniform convergence of the
+  `FunctionPartialSum`, `PointwiseSeriesOn` and `UniformSeriesOn` are
+  defined in `Chapter04/FunctionSums.lean`. `strongAbs` means uniform convergence of the
   series of absolute values, not summability of the individual suprema.
   `p265_l102` separates it from uniform convergence plus absolute
   convergence at every point. The direct integral estimates in 4.4.15–16

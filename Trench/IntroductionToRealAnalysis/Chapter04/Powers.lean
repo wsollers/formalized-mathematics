@@ -3,7 +3,7 @@ import Trench.IntroductionToRealAnalysis.Chapter02.EndpointTaylor
 import Trench.IntroductionToRealAnalysis.Chapter02.SeriesModels
 import Trench.IntroductionToRealAnalysis.Chapter02.Convolution
 import Lebl.BasicAnalysis1.Chapter06.Series
-import Bruckner.ElementaryRealAnalysis.Chapter03.PowerTestsEndpoints
+import Trench.IntroductionToRealAnalysis.Chapter04.PowerSums
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
 
@@ -16,7 +16,7 @@ variable {u v : ℕ → ℝ} {a x y r R : ℝ}
 -- @267:6-13 CenteredPowerTerms
 def definition_4_5_1 (u : ℕ → ℝ) (a : ℝ) (n : ℕ) (x : ℝ) := u n*(x-a)^n
 -- @267:14-21 ReciprocalUpperRootRate
-abbrev p267_l14 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_25_g
+abbrev p267_l14 := PowerSums.rootRadius
 -- @267:34-39 AbsoluteAtRadiusGivesClosedUniformMajorant
 theorem p267_l34 (p : 0 ≤ r) (h : absolute (Power u r)) (a : ℝ) :
     strongAbs (definition_4_5_1 u a) (Icc (a-r) (a+r)) := by
@@ -63,11 +63,11 @@ theorem theorem_4_5_2_c (p : 0 < R) (e : rootRate u = R) :
     obtain ⟨l,m⟩ := abs_le.mp (show |y-a| ≤ |x-a| from w hy)
     exact ⟨by linarith,by linarith⟩⟩
 -- @267:29-32 AllBoundaryPairings
-abbrev p267_l29 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_25_h
+abbrev p267_l29 := PowerSums.endpoints
 -- @267:33-34 ConstantTermAtCenter
 abbrev p267_l33 := p106_l73
 -- @268:17-23 RadiusFromOrderedDomain
-abbrev p268_l17 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_25_c
+abbrev p268_l17 := PowerSums.domainRadius
 -- @268:46-64 LogarithmicBoundaryAsymmetry
 abbrev example_4_5_2 := example_2_6_8
 -- @269:5-64 ExtendedCoefficientRatioRadius
@@ -236,9 +236,9 @@ lemma trigUniform (r : ℝ) (p : 0 ≤ r) (j : ℕ) :
   exact div_le_div_of_nonneg_right (pow_le_pow_left₀ (abs_nonneg _) (abs_le.mpr hx) _) (by positivity)
 -- @275:50-276:26 TrigonometricMaclaurinUniform
 theorem example_4_5_8 (r : ℝ) (p : 0 ≤ r) :
-    Bruckner.ElementaryRealAnalysis.Chapter09.UniformSeriesOn
+    FunctionSums.UniformSeriesOn
       (fun n x => (-1:ℝ)^n*x^(2*n+1)/(2*n+1).factorial) sin (Icc (-r) r) ∧
-    Bruckner.ElementaryRealAnalysis.Chapter09.UniformSeriesOn
+    FunctionSums.UniformSeriesOn
       (fun n x => (-1:ℝ)^n*x^(2*n)/(2*n).factorial) cos (Icc (-r) r) := by
   obtain ⟨f,h⟩ := (exercise_4_4_20_b (trigUniform r p 1)).1
   obtain ⟨g,k⟩ := (exercise_4_4_20_b (trigUniform r p 0)).1

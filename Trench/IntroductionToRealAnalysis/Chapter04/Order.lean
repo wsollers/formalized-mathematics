@@ -4,11 +4,11 @@ noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02
 open scoped Topology
-open Bruckner.ElementaryRealAnalysis.Chapter03.Rearrange
+open Rearranging (pos neg toTop prescribe diff)
 variable {x y : ℕ → ℝ} {a b : ℝ}
 
 -- @234:31-235:58 GrowingSquareEnumeration
-abbrev p234_l31_square := Bruckner.ElementaryRealAnalysis.Chapter03.p208_l06
+abbrev p234_l31_square := Ordered.squares
 
 -- @235:59-236:43 EveryProductEnumerationCriterion
 theorem theorem_4_3_27 (t : OrderedSum x a) (u : OrderedSum y b)
@@ -16,13 +16,12 @@ theorem theorem_4_3_27 (t : OrderedSum x a) (u : OrderedSum y b)
     ((∀ e : ℕ ≃ ℕ × ℕ, OrderedSum (p234_l31 x y e) (a*b)) ↔ absolute x ∧ absolute y) ∧
     (absolute x → absolute y → ∀ e, absolute (p234_l31 x y e)) := by
   have h (v : absolute x) (w : absolute y) (e : ℕ ≃ ℕ × ℕ) :=
-    Bruckner.ElementaryRealAnalysis.Chapter03.p207_l89 (unconditional v t) (unconditional w u) e
+    Ordered.enumerated (unconditional v t) (unconditional w u) e
   refine ⟨⟨fun k => ?_,fun ⟨v,w⟩ e => (h v w e).1⟩,fun v w e =>
-    ⟨_,(h v w e).2.1.tendsto_sum_nat⟩⟩
+    ⟨_,(h v w e).2.tendsto_sum_nat⟩⟩
   let e := Nat.pairEquiv.symm
   have m : absolute (p234_l31 x y e) :=
-    (Bruckner.ElementaryRealAnalysis.Chapter03.p196_l26 _).mp
-      ⟨a*b,fun σ => k (σ.trans e)⟩
+    Ordered.everyOrder fun σ => k (σ.trans e)
   have s : Summable (fun z : ℕ × ℕ => x z.1*y z.2) :=
     e.summable_iff.mp (absoluteBridge.mp m)
   obtain ⟨i,hi⟩ := p
@@ -39,7 +38,7 @@ theorem exercise_4_3_33 :
     OrderedSum (fun n => (-1:ℝ)^n/idx n) (log 2) ∧
     OrderedSum (fun n => 1/(idx n*(2*idx n-1))) (2*log 2) := by
   have h : OrderedSum (fun n => (-1:ℝ)^n/idx n) (log 2) :=
-    Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_8_3_premise
+    Ordered.logTwo
   let k := fun n : ℕ => 2*n
   let f := fun n => (-1:ℝ)^n/idx n
   have t : OrderedSum (block f k) (log 2) := by
@@ -135,13 +134,12 @@ theorem exercise_4_3_37 (d : ¬seriesConv x) :
   · rintro ⟨σ,s,t⟩
     have k : ¬absolute (x ∘ σ) := fun h =>
       d (summableOrdered (σ.summable_iff.mp (absoluteBridge.mp h)))
-    obtain ⟨p,q,u⟩ := Bruckner.ElementaryRealAnalysis.Chapter03.p198_l27 t k
+    obtain ⟨p,q,u⟩ := Ordered.bothEscape t k
     exact ⟨by simpa [Function.comp_def] using u.comp (permTendsto σ.symm),
       mt σ.summable_iff.mpr p,mt σ.summable_iff.mpr q⟩
   · rintro ⟨t,p,q⟩
-    obtain ⟨w⟩ := twoLevels p q (fun _ => 0) (fun _ => 0)
-    obtain ⟨l,u⟩ := traceLimits t w (le_refl ((0:ℝ) : EReal)) tendsto_const_nhds tendsto_const_nhds
-    exact ⟨w.σ,0,EReal.tendsto_coe.mp (theorem_4_1_12.mpr ⟨u,l⟩)⟩
+    obtain ⟨σ,l,u⟩ := prescribe p q t (le_refl ((0:ℝ) : EReal))
+    exact ⟨σ,0,EReal.tendsto_coe.mp (theorem_4_1_12.mpr ⟨u,l⟩)⟩
 
 lemma positiveAndNegative (x : ℕ → ℝ) (n) :
     prefixSum x n = prefixSum (pos x) n - prefixSum (neg x) n := by

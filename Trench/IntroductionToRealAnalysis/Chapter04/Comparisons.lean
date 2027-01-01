@@ -162,7 +162,7 @@ theorem exercise_4_3_21_b :
     rw [proposition_2_5_6 2] at k
     exact lt_irrefl (1:ℝ) ((example_4_3_7_log 1).mp (by
       unfold Tail definition_2_1_14 at k
-      simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next] using! k))
+      simpa [Ordered.next] using! k))
 
 lemma threeHalvesMajorant (C : ℝ) :
     Summable (fun n : ℕ => C/((n:ℝ)*√n)) := by

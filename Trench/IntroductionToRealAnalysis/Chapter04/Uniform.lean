@@ -2,9 +2,6 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Tests
 import Lebl.BasicAnalysis1.Chapter06.Derivatives
 import Lebl.BasicAnalysis1.Chapter06.BoundedConvergence
 import Lebl.BasicAnalysis1.Chapter06.UniformExercises
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformCauchy
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformIntegral
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformTestsFourier
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
@@ -245,7 +242,7 @@ theorem p249_l45 (c : IsClosed S) (h : S ⊆ Ico 0 1) :
   exact (example_4_4_7.2.2 r (h hr).1 (h hr).2).mono fun x hx => ⟨(h hx).1,b hx⟩
 
 -- @250:3-250:54 UniformCauchyCriterion
-abbrev theorem_4_4_6 := Bruckner.ElementaryRealAnalysis.Chapter09.theorem_9_12
+abbrev theorem_4_4_6 := FunctionSums.cauchy
 -- @251:3-42 ContractiveFamilyConvergence
 theorem example_4_4_8 (d : Differentiable ℝ g) (p : r < 1)
     (h : ∀ x, |deriv g x| ≤ r) (q : ∀ x, |f x| ≤ b) :

@@ -1,7 +1,6 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Vectors
 import Trench.IntroductionToRealAnalysis.Chapter01.Covers
 import Trench.IntroductionToRealAnalysis.Chapter04.Computations
-import Bruckner.ElementaryRealAnalysis.Chapter11.SequencesSubsequences
 import Mathlib.Topology.MetricSpace.Thickening
 import Mathlib.Topology.DerivedSet
 import Mathlib.Topology.DiscreteSubset
@@ -9,7 +8,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
-open Set Filter Metric Real Bornology Bruckner.ElementaryRealAnalysis.Chapter11
+open Set Filter Metric Real Bornology
 open scoped Topology ENNReal
 variable {n : ℕ} {x y : E n} {u v : ℕ → E n} {S T : Set (E n)} {r : ℝ}
 
@@ -98,7 +97,10 @@ theorem p301_l27 {ι : Type*} (U : ι → Set (E n)) :
 theorem definition_5_1_13 : Tendsto u atTop (𝓝 x) ↔
     Tendsto (fun k => ‖u k-x‖) atTop (𝓝 0) := tendsto_iff_norm_sub_tendsto_zero
 
-abbrev theorem_5_1_14 := @theorem_11_15
+theorem theorem_5_1_14 : Tendsto u atTop (𝓝 x) ↔
+    ∀ i, Tendsto (fun k => u k i) atTop (𝓝 (x i)) := by
+  rw [(PiLp.homeomorph 2 (fun _ : Fin n => ℝ)).isInducing.tendsto_nhds_iff]
+  exact tendsto_pi_nhds
 
 theorem theorem_5_1_15 : (∃ x, Tendsto u atTop (𝓝 x)) ↔
     ∀ ε : ℝ, 0 < ε → ∃ N, ∀ i ≥ N, ∀ j ≥ N, ‖u i-u j‖ < ε := by
@@ -161,7 +163,9 @@ theorem p304_l41 (b : IsBounded S) (i : S.Infinite) : ∃ x, AccPt x (𝓟 S) :=
   obtain ⟨x,_,h⟩ := i.exists_accPt_of_subset_isCompact b.isCompact_closure subset_closure
   exact ⟨x,h⟩
 
-abbrev p307_l48 := @definition_11_14
+theorem p307_l48 (u : ℕ → E n) (x : E n) :
+    Tendsto u atTop (𝓝 x) ↔ ∀ ε > 0, ∃ N : ℕ, ∀ k ≥ N, ‖u k-x‖ < ε := by
+  simp only [Metric.tendsto_atTop,dist_eq_norm]
 
 theorem p308_l03 (h : Tendsto u atTop (𝓝 x)) (k : Tendsto v atTop (𝓝 y)) (c : ℝ) :
     IsBounded (range u) ∧ Tendsto (fun i => u i+v i) atTop (𝓝 (x+y)) ∧
@@ -187,7 +191,7 @@ private theorem trigTail : Tendsto
     (fun i : ℕ => (!₂[i*sin (π/i),cos (π/i),exp (-(i:ℝ))] : E 3))
     atTop (𝓝 !₂[π,1,0]) := by
   have p := tendsto_const_div_atTop_nhds_zero_nat π
-  rw [theorem_11_15]; intro j; fin_cases j
+  rw [theorem_5_1_14]; intro j; fin_cases j
   · have h := ((continuous_sinc.tendsto 0).comp p).const_mul π
     rw [sinc_zero,mul_one] at h
     refine h.congr' ?_
@@ -201,7 +205,7 @@ private theorem expTail : Tendsto
     (fun i : ℕ => (!₂[1-1/(i:ℝ)^2,log (((i:ℝ)+1)/(i+2)),(1+1/(i:ℝ))^i] : E 3))
     atTop (𝓝 !₂[1,0,exp 1]) := by
   have t : Tendsto (fun i : ℕ => (i:ℝ)) atTop atTop := tendsto_natCast_atTop_atTop
-  rw [theorem_11_15]; intro j; fin_cases j
+  rw [theorem_5_1_14]; intro j; fin_cases j
   · simpa [div_pow] using ((tendsto_const_div_atTop_nhds_zero_nat (1:ℝ)).pow 2).const_sub 1
   · have q : Tendsto (fun i : ℕ => ((i:ℝ)+1)/(i+2)) atTop (𝓝 1) := by
       have u := (tendsto_const_nhds (x := (1:ℝ))).div_atTop (tendsto_atTop_add_const_right _ 2 t)
@@ -225,7 +229,10 @@ abbrev exercise_5_1_20 := @Metric.ediam_closure
 theorem exercise_5_1_21 (s : S.Nonempty) (h : IsClopen S) : S = univ :=
   h.eq_univ s
 
-abbrev exercise_5_1_32 := @theorem_11_19
+theorem exercise_5_1_32 (h : IsBounded (range u)) :
+    ∃ x : E n, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (u ∘ φ) atTop (𝓝 x) := by
+  obtain ⟨x,_,φ,p,t⟩ := tendsto_subseq_of_bounded h fun k => mem_range_self k
+  exact ⟨x,φ,p,t⟩
 
 theorem exercise_5_1_33 : Tendsto (fun k => ‖u k‖) atTop atTop ↔
     ∀ A : ℝ, ∃ R, ∀ k ≥ R, A < ‖u k‖ := by

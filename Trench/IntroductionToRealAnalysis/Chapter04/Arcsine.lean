@@ -15,7 +15,7 @@ lemma halfChoose (n : ℕ) : Ring.choose (-(1/2:ℝ)) n * (-1)^n = wallisCoeff n
   | succ n ih =>
     have k : Ring.choose (-(1/2:ℝ)) (n+1) =
         Ring.choose (-(1/2:ℝ)) n * (-(1/2:ℝ)-n)/idx n :=
-      Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.choose_step _ _
+      BinomialSums.chooseStep _ _
     have h := congrArg (fun r : ℕ => (r:ℝ)) (Nat.succ_mul_centralBinom_succ n)
     push_cast at h
     rw [k,pow_succ,show ∀ a b c d : ℝ, a*b/c*(d*(-1)) = a*d*(-b)/c by

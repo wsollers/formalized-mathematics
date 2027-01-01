@@ -1,16 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Uniform
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformExercisesAbel
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformExercisesSeries
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformDerivativesLimit
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformCauchyGeometric
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformContinuity
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformIntegralExamples
-import Bruckner.ElementaryRealAnalysis.Chapter09.IntegralExercisesSeries
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
-open Bruckner.ElementaryRealAnalysis.Chapter09
+open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
+  SinePowerTerm HarmonicSineTerm)
 open scoped Topology
 variable {S : Set ℝ} {F G : ℕ → ℝ → ℝ} {f g : ℝ → ℝ} {a b c r : ℝ}
 
@@ -21,7 +15,7 @@ abbrev p254_l53 := PointwiseSeriesOn
 -- @255:3-5 UniformSeriesLimit
 abbrev p255_l03 := UniformSeriesOn
 -- @255:6-255:52 GeometricSeriesFailureOnFullInterval
-abbrev example_4_4_10 := exercise_9_3_16
+abbrev example_4_4_10 := FunctionSums.geometric
 -- @255:38-255:52 GeometricSeriesOnClosedCore
 abbrev p255_l38 := @exercise_6_1_14_a
 -- @256:3-7 PointwiseFiniteAlteration
@@ -38,7 +32,7 @@ theorem p256_l04_pointwise (k : ℕ) (x : ℝ) :
 theorem p256_l03 (h : ∀ᶠ n in atTop, EqOn (F n) (G n) S) :
     (∃ f, UniformSeriesOn F f S) ↔ ∃ g, UniformSeriesOn G g S := by
   obtain ⟨K,hK⟩ := eventually_atTop.mp h
-  rw [theorem_9_14,theorem_9_14]
+  rw [FunctionSums.blocks,FunctionSums.blocks]
   constructor <;> intro p ε he <;> obtain ⟨N,t⟩ := p ε he <;>
     refine ⟨max N K,fun m hm n hn x hx => ?_⟩
   all_goals
@@ -50,7 +44,7 @@ theorem p256_l03 (h : ∀ᶠ n in atTop, EqOn (F n) (G n) S) :
 -- @256:3-7 UniformSeriesWithoutInitialTerms
 theorem p256_l04 (k : ℕ) :
     (∃ f, UniformSeriesOn F f S) ↔ ∃ g, UniformSeriesOn (fun n => F (n+k)) g S := by
-  rw [theorem_9_14,theorem_9_14]
+  rw [FunctionSums.blocks,FunctionSums.blocks]
   have e (m n : ℕ) (x : ℝ) :
       (∑ i ∈ Finset.Icc m n, F (i+k) x) = ∑ i ∈ Finset.Icc (m+k) (n+k), F i x := by
     refine Finset.sum_bij' (fun i _ => i+k) (fun i _ => i-k) ?_ ?_ ?_ ?_ ?_
@@ -68,11 +62,11 @@ theorem p256_l04 (k : ℕ) :
     rwa [e,Nat.sub_add_cancel (by omega : k ≤ m),Nat.sub_add_cancel (by omega : k ≤ n)] at b
 
 -- @256:11-22 UniformSeriesCauchyCriterion
-abbrev theorem_4_4_13 := theorem_9_14
+abbrev theorem_4_4_13 := FunctionSums.blocks
 -- @256:23-23 UniformTermDecay
-abbrev corollary_4_4_14 := @exercise_9_3_21
+abbrev corollary_4_4_14 := @FunctionSums.terms
 -- @256:26-42 WeierstrassIncludingMagnitudes
-abbrev theorem_4_4_15 := @p577_l36
+abbrev theorem_4_4_15 := @FunctionSums.majorant
 
 -- @257:45-48 AbsoluteSeriesAtEachPoint
 def p257_l47 (F : ℕ → ℝ → ℝ) (S : Set ℝ) := ∀ x ∈ S, absolute (fun n => F n x)
@@ -81,7 +75,7 @@ def p257_l45 (F : ℕ → ℝ → ℝ) (S : Set ℝ) :=
   ∃ f, UniformSeriesOn (fun n x => |F n x|) f S
 abbrev strongAbs := p257_l45
 lemma byMajorant {M : ℕ → ℝ} (s : Summable M)
-    (h : ∀ n, ∀ x ∈ S, |F n x| ≤ M n) : strongAbs F S := ⟨_,(p577_l36 h s).2.1⟩
+    (h : ∀ n, ∀ x ∈ S, |F n x| ≤ M n) : strongAbs F S := ⟨_,(FunctionSums.majorant h s).2.1⟩
 lemma shiftedSquares : Summable (fun n => 1/(idx n)^2) := by
   simpa [idx] using (summable_nat_add_iff 1).mpr
     (Real.summable_one_div_nat_pow.mpr (by decide : 1 < 2))
@@ -189,9 +183,9 @@ theorem p257_l42 (p : -1/2 < b) (q : -1/2 < a) :
     exact (not_le.mpr (ENNReal.ofReal_lt_one.mpr (by norm_num))) z
   exact ⟨obstruction fun n => (p257_l43 p q n).1,obstruction fun n => (p257_l43 p q n).2⟩
 -- @258:3-259:50 UniformDirichletVariation
-abbrev theorem_4_4_16 := @exercise_9_3_27
+abbrev theorem_4_4_16 := @FunctionSums.variation
 -- @259:51-60 MonotoneUniformDirichlet
-abbrev corollary_4_4_17 := @theorem_9_19
+abbrev corollary_4_4_17 := @FunctionSums.monotoneFactors
 
 -- @259:69-75 IndexRestrictionDoesNotControlPhase
 theorem p259_l69_counterexample :
@@ -207,7 +201,7 @@ theorem p259_l69_corrected (x : ℝ) (h : sin (x/2) ≠ 0) (n : ℕ) :
     |∑ j ∈ Finset.range n, sin (idx j*x)| ≤ 1/|sin (x/2)| := by
   have q := abs_pos.mpr h
   change |∑ j ∈ Finset.range n, sin (((j:ℝ)+1)*x)| ≤ _
-  rw [Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_2_11 _ _ h,
+  rw [FunctionSums.sineSum _ _ h,
     abs_div,abs_mul,abs_of_pos (by norm_num : (0:ℝ) < 2),div_le_div_iff₀ (by positivity) q,
     one_mul]
   apply mul_le_mul_of_nonneg_right _ q.le
@@ -226,7 +220,7 @@ theorem example_4_4_13 (p : 0 < r) (h : ∀ x ∈ S, r ≤ |sin (x/2)|) :
     change sin (idx j*x)/idx j = 1/idx j * sin (idx j*x)
     ring
   rw [e]
-  exact corollary_9_20 k (.inr (fun _ _ t => one_div_le_one_div_of_le (idxPos _) (idxMono t)))
+  exact FunctionSums.scalarFactors k (.inr (fun _ _ t => one_div_le_one_div_of_le (idxPos _) (idxMono t)))
     example_2_1_4
 -- @260:4-14 HarmonicSineOnPeriodicClosedCores
 theorem p260_l04 (p : 0 < r) (q : r < π) :
@@ -248,12 +242,12 @@ theorem p260_l04 (p : 0 < r) (q : r < π) :
 -- @260:15-21 HarmonicSineAbsoluteObstruction
 theorem p260_l15 (x : ℝ) (h : sin x ≠ 0) :
     ¬ absolute (fun n => HarmonicSineTerm n x) := by
-  simpa [HarmonicSineTerm,example_9_21_terms,SinePowerTerm,example_9_18_terms,absolute,seriesConv] using!
+  simpa [HarmonicSineTerm,SinePowerTerm,absolute,seriesConv] using!
     ((exercise_4_3_32_b one_pos le_rfl x).mpr h).2
 -- @260:22-44 AlternatingShiftedSquares
 theorem example_4_4_14 : ∃ f, UniformSeriesOn
     (fun n x => (-1:ℝ)^(n+1)*(1/(idx n+x^2))) f univ := by
-  apply theorem_9_19 (M := 1)
+  apply FunctionSums.monotoneFactors (M := 1)
   · intro n x _
     change |∑ i ∈ Finset.range n, (-1:ℝ)^(i+1)| ≤ 1
     simp_rw [pow_succ]
@@ -284,23 +278,39 @@ theorem example_4_4_15 : ContinuousOn (fun x : ℝ => ∑' n : ℕ, (x/(1+x))^n)
 theorem p261_l15 : ∃ f, UniformSeriesOn (fun n x => (-1:ℝ)^(n+1)*(1/(idx n+x^2))) f univ ∧
     Continuous f := by
   obtain ⟨f,h⟩ := example_4_4_14
-  refine ⟨f,h,continuousOn_univ.mp (corollary_9_23 h fun n => ?_)⟩
+  refine ⟨f,h,continuousOn_univ.mp (FunctionSums.continuousSum h fun n => ?_)⟩
   have := idxPos n
   exact continuousOn_const.mul (continuousOn_const.div
     (continuousOn_const.add (continuousOn_id.pow 2)) (by intro x _; change idx n+x^2 ≠ 0; positivity))
 -- @261:27-40 UniformTaggedTermwiseIntegral
-abbrev theorem_4_4_19 := @corollary_9_30
+theorem theorem_4_4_19 (hF : ∀ n, Lebl.BasicAnalysis1.Chapter05.RI (F n) a b)
+    (hu : UniformSeriesOn F f (Icc a b)) :
+    Lebl.BasicAnalysis1.Chapter05.RI f a b ∧
+    OrderedSum (fun n => Lebl.BasicAnalysis1.Chapter05.area (F n) a b)
+      (Lebl.BasicAnalysis1.Chapter05.area f a b) := by
+  have s (n : ℕ) : Lebl.BasicAnalysis1.Chapter05.Has (fun x => ∑ k ∈ Finset.range n, F k x) a b
+      (∑ k ∈ Finset.range n, Lebl.BasicAnalysis1.Chapter05.area (F k) a b) := by
+    induction n with
+    | zero =>
+      simpa using
+        (Lebl.BasicAnalysis1.Chapter05.proposition_5_2_4 (hF 0) (hF 0) 0).1
+    | succ n ih =>
+      have k := Lebl.BasicAnalysis1.Chapter05.exercise_5_2_2 ih.1 (hF n)
+      rw [ih.2] at k
+      simpa only [Finset.sum_range_succ] using k
+  obtain ⟨p,q⟩ := theorem_4_4_10_a (fun n => (s n).1) hu
+  exact ⟨p,q.congr fun n => (s n).2⟩
 -- @261:41-261:74 IntegratedGeometricDifference
 theorem example_4_4_16 (u : a ∈ Ioo (-1:ℝ) 1) (v : b ∈ Ioo (-1:ℝ) 1) :
     OrderedSum (fun n => (b^(n+1)-a^(n+1))/idx n) (log (1-a)-log (1-b)) := by
-  have h := (theorem_4_3_3 (p591_l14 v).2 (p591_l14 u).2 1).2.2
+  have h := (theorem_4_3_3 (FunctionSums.logarithm v).2 (FunctionSums.logarithm u).2 1).2.2
   simpa [idx,sub_div,Pi.sub_def,Pi.add_def,Pi.neg_def,neg_div,sub_eq_add_neg,add_comm,add_div] using h
 -- @262:5-39 AnchoredTermwiseDerivative
-abbrev theorem_4_4_20 := @corollary_9_38
+abbrev theorem_4_4_20 := @FunctionSums.derivativeSum
 -- @262:76-263:27 UniformExponentialExpansion
 theorem example_4_4_18 (r : ℝ) :
     UniformSeriesOn (fun k x => x^k/k.factorial) exp (Icc (-r) r) ∧
-    ∀ x, HasDerivAt exp (exp x) x := ⟨exercise_9_5_5_uniform r,hasDerivAt_exp⟩
+    ∀ x, HasDerivAt exp (exp x) x := ⟨FunctionSums.exponential r,hasDerivAt_exp⟩
 -- @263:28-56 MissingAnchorObstruction
 theorem example_4_4_19 (r : ℝ) :
     (∀ x : ℝ, ¬seriesConv (fun n => cos (x/idx n))) ∧
@@ -402,11 +412,11 @@ theorem exercise_4_4_18 {u : ℕ → ℝ} (h : absolute u) :
   have t := (absoluteBridge.mp h).abs
   constructor
   · apply continuousOn_univ.mp
-    exact corollary_9_23 (p577_l36 (F := fun n x => u n*cos (n*x)) (fun n x _ => by
+    exact FunctionSums.continuousSum (FunctionSums.majorant (F := fun n x => u n*cos (n*x)) (fun n x _ => by
       rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (abs_cos_le_one _)) t).1
       (by intro n; fun_prop)
   · apply continuousOn_univ.mp
-    exact corollary_9_23 (p577_l36 (F := fun n x => u n*sin (n*x)) (fun n x _ => by
+    exact FunctionSums.continuousSum (FunctionSums.majorant (F := fun n x => u n*sin (n*x)) (fun n x _ => by
       rw [abs_mul]; exact mul_le_of_le_one_right (abs_nonneg _) (abs_sin_le_one _)) t).1
       (by intro n; fun_prop)
 -- @265:94-97 ConditionalConstantComparison
@@ -425,7 +435,7 @@ theorem exercise_4_4_19_a {u : ℕ → ℝ} (h : Conditional u) :
 theorem exercise_4_4_19_b_corrected (h : ∀ n, ∀ x ∈ S, |G n x| ≤ |F n x|)
     (k : strongAbs F S) : strongAbs G S := by
   obtain ⟨f,hf⟩ := k
-  exact exercise_9_3_25 (fun n x hx => by rw [abs_abs]; exact h n x hx) hf
+  exact FunctionSums.majorized (fun n x hx => by rw [abs_abs]; exact h n x hx) hf
 -- @265:98-100 SummableUniformMajorantsRespectComparison
 theorem p265_l98 {M : ℕ → ℝ} (h : Summable M)
     (k : ∀ n, ∀ x ∈ S, |G n x| ≤ M n) : strongAbs G S := by
@@ -438,7 +448,7 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
   let b := fun n : ℕ => fun x : ℝ => if (n:ℝ) ≤ x then reciprocal n else 0
   let A := fun n : ℕ => fun x : ℝ => (-1:ℝ)^n*b n x
   refine ⟨A,⟨?_,?_⟩,?_⟩
-  · apply theorem_9_19 (A := fun n _ => (-1:ℝ)^n) (B := b) (M := 1)
+  · apply FunctionSums.monotoneFactors (A := fun n _ => (-1:ℝ)^n) (B := b) (M := 1)
     · intro n x _
       change |∑ i ∈ Finset.range n, (-1:ℝ)^i| ≤ 1
       rw [geom_sum_eq (by norm_num : (-1:ℝ) ≠ 1)]
@@ -464,7 +474,7 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
   intro h
   apply example_2_5_11.2
   refine theorem_4_3_5.mpr fun ε p => ?_
-  obtain ⟨N,t⟩ := (theorem_9_14 _ _).mp h ε p
+  obtain ⟨N,t⟩ := (FunctionSums.blocks _ _).mp h ε p
   refine ⟨N,fun m hm n hn => ?_⟩
   obtain ⟨k,rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : n ≠ 0)
   have e : (∑ i ∈ Finset.Icc m k, |A i k|) = ∑ i ∈ Finset.Icc m k, reciprocal i := by
@@ -475,7 +485,7 @@ theorem p265_l102 : ∃ A, exercise_4_4_20_a A univ ∧ ¬strongAbs A univ := by
 -- @266:3-5 UniformAbsoluteImpliesUniform
 theorem exercise_4_4_20_b (h : strongAbs F S) : exercise_4_4_20_a F S := by
   obtain ⟨f,t⟩ := h
-  exact ⟨exercise_9_3_25 (fun n x _ => le_rfl) t,fun x hx => ⟨_,t.tendsto_at hx⟩⟩
+  exact ⟨FunctionSums.majorized (fun n x _ => le_rfl) t,fun x hx => ⟨_,t.tendsto_at hx⟩⟩
 -- @266:6-8 AbsoluteUniformMajorant
 abbrev exercise_4_4_21 := @byMajorant
 -- @266:9-10 UniformMonotoneTestExercise

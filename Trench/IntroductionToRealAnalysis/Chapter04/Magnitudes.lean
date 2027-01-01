@@ -5,7 +5,9 @@ import Lebl.BasicAnalysis1.Chapter05.Grids
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter05
-open Lebl.BasicAnalysis1.Chapter06 Bruckner.ElementaryRealAnalysis.Chapter09
+open Lebl.BasicAnalysis1.Chapter06
+open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
+  SinePowerTerm HarmonicSineTerm)
 open scoped Topology ENNReal
 variable {S : Set ℝ} {F : ℕ → ℝ → ℝ} {f g : ℝ → ℝ} {a b r : ℝ}
 
@@ -148,7 +150,7 @@ theorem exercise_4_4_19_b_counterexample :
   let B := fun n : ℕ => fun _ : ℝ => reciprocal n
   refine ⟨A,B,?_,fun n => mag_le (fun x _ => ?_),?_⟩
   · unfold strongAbs p257_l45
-    rw [theorem_9_14]
+    rw [FunctionSums.blocks]
     intro ε he
     obtain ⟨N,hN⟩ := eventually_atTop.mp (example_2_1_4.eventually (gt_mem_nhds he))
     refine ⟨N,fun m hm n hn x _ => ?_⟩
@@ -163,7 +165,7 @@ theorem exercise_4_4_19_b_counterexample :
         intro i p; simp [A,e i p])] using he
   · simpa [A,B] using at_le_mag (mem_univ (n:ℝ)) (A n)
   · rintro ⟨g,h⟩
-    apply Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.harmonic
+    apply Ordered.harmonic
     refine ⟨g 0,?_⟩
     simpa only [B,abs_of_pos (p190_l26.1 _)] using! h.tendsto_at (mem_univ 0)
 

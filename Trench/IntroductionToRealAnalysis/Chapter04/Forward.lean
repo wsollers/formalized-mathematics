@@ -1,7 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Tests
 import Trench.IntroductionToRealAnalysis.Chapter02.Convolution
-import Bruckner.ElementaryRealAnalysis.Chapter03.AdvancedTestsGauss
-import Bruckner.ElementaryRealAnalysis.Chapter03.IntegralRemainders
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 

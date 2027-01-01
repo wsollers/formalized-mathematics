@@ -88,6 +88,10 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Computations
 import Trench.IntroductionToRealAnalysis.Chapter04.Envelopes
 import Trench.IntroductionToRealAnalysis.Chapter04.Residues
 import Trench.IntroductionToRealAnalysis.Chapter04.Subsequences
+import Trench.IntroductionToRealAnalysis.Chapter04.Rearranging
+import Trench.IntroductionToRealAnalysis.Chapter04.OrderedSeries
+import Trench.IntroductionToRealAnalysis.Chapter04.FunctionSums
+import Trench.IntroductionToRealAnalysis.Chapter04.EulerDecimal
 import Trench.IntroductionToRealAnalysis.Chapter04.Series
 import Trench.IntroductionToRealAnalysis.Chapter04.Operations
 import Trench.IntroductionToRealAnalysis.Chapter04.Tests
@@ -98,6 +102,8 @@ import Trench.IntroductionToRealAnalysis.Chapter04.FunctionSeries
 import Trench.IntroductionToRealAnalysis.Chapter04.Order
 import Trench.IntroductionToRealAnalysis.Chapter04.Geometric
 import Trench.IntroductionToRealAnalysis.Chapter04.Magnitudes
+import Trench.IntroductionToRealAnalysis.Chapter04.PowerSums
+import Trench.IntroductionToRealAnalysis.Chapter04.BinomialSums
 import Trench.IntroductionToRealAnalysis.Chapter04.Powers
 import Trench.IntroductionToRealAnalysis.Chapter04.Endpoints
 import Trench.IntroductionToRealAnalysis.Chapter04.Integrals

@@ -6,7 +6,8 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real MeasureTheory Lebl.BasicAnalysis1.Chapter02
-open Bruckner.ElementaryRealAnalysis.Chapter09
+open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
+  SinePowerTerm HarmonicSineTerm)
 open scoped Topology Interval
 variable {a b r : ℝ} {u : ℕ → ℝ}
 
@@ -105,10 +106,10 @@ lemma orientedIntegral {F : ℕ → ℝ → ℝ} {f : ℝ → ℝ}
     OrderedSum (fun n => ∫ x in a..b, F n x) (∫ x in a..b, f x) := by
   rcases lt_trichotomy a b with k|k|k
   · rw [uIcc_of_le k.le] at u
-    exact (corollary_9_27 k (fun n => (h n).continuousOn) u).2
+    exact (FunctionSums.integralSum k (fun n => (h n).continuousOn) u).2
   · subst b; simp [OrderedSum,definition_2_5_1,prefixSum,Lim]; exact tendsto_const_nhds.congr' (Eventually.of_forall fun n => by simp [prefixSum])
   · rw [uIcc_of_ge k.le] at u
-    have t := scaleOrdered (-1) (corollary_9_27 k (fun n => (h n).continuousOn) u).2
+    have t := scaleOrdered (-1) (FunctionSums.integralSum k (fun n => (h n).continuousOn) u).2
     simpa only [neg_one_mul,← intervalIntegral.integral_symm] using t
 
 -- @266:30-52 IntegratedGaussianExpansion
@@ -117,14 +118,14 @@ theorem exercise_4_4_27_a (x : ℝ) :
       (∫ t in (0:ℝ)..x, exp (-t^2)) := by
   let F := fun n : ℕ => fun t : ℝ => (-1:ℝ)^n*t^(2*n)/n.factorial
   have h : UniformSeriesOn F (fun t => exp (-t^2)) (uIcc 0 x) := by
-    have k := exercise_9_5_5_uniform (x^2)
+    have k := FunctionSums.exponential (x^2)
     refine Lebl.BasicAnalysis1.Chapter06.p229_l35.mpr fun ε p => ?_
     obtain ⟨N,w⟩ := Lebl.BasicAnalysis1.Chapter06.p229_l35.mp k ε p
     refine ⟨N,fun n hn y hy => ?_⟩
     have l : y^2 ≤ x^2 := by
       rcases mem_uIcc.mp hy with e|e <;> nlinarith [e.1,e.2]
     have hy' := w n hn (-y^2) ⟨by linarith,by nlinarith [sq_nonneg y,sq_nonneg x]⟩
-    unfold FunctionPartialSum p562_l05 at hy' ⊢
+    unfold FunctionPartialSum at hy' ⊢
     convert! hy' using 3
     apply Finset.sum_congr rfl; intro i _
     simp only [F,pow_mul]; rw [neg_pow (y^2)]
@@ -145,14 +146,14 @@ theorem example_4_4_17 (p : 0 ≤ r) :
     intro n x _
     rw [acD,abs_mul,abs_div,abs_pow,abs_pow,abs_of_pos (idxPos n),abs_neg,abs_one,one_pow]
     exact mul_le_of_le_one_right (by positivity) (abs_sin_le_one _)
-  have u := (p577_l36 w shiftedSquares).1
+  have u := (FunctionSums.majorant w shiftedSquares).1
   refine ⟨_,u,theorem_4_4_20 (F := ac) (D := acD) (c := log 2) ?_ (u.mono (subset_univ _))
     (show (0:ℝ) ∈ Icc (-r) r from ⟨by linarith,p⟩) ?_⟩
   · intro n x _
     apply HasDerivAt.hasDerivWithinAt
     apply (((hasDerivAt_id' x).div_const (idx n)).cos.const_mul ((-1:ℝ)^n/idx n)).congr_deriv
     rw [acD,pow_succ]; have := idxPos n; field_simp <;> ring
-  · simpa [ac,idx] using Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_8_3_premise
+  · simpa [ac,idx] using Ordered.logTwo
 
 -- @266:63-66 SineReciprocalsByRepeatedDifferentiation
 theorem exercise_4_4_29 (p : 0 ≤ r) :
@@ -185,8 +186,8 @@ theorem exercise_4_4_30 (p : 0 ≤ r) (hp : ∀ i, 0 < u i) (hu : StrictAnti u)
   let B := fun n x => sin (u (max N n)*x)
   rw [p256_l03 (G := fun n x => (-1:ℝ)^n*B n x) (by
     filter_upwards [eventually_ge_atTop N] with n hn; simp [B,max_eq_right hn,EqOn])]
-  apply theorem_9_19 (A := fun n _ => (-1:ℝ)^n) (B := B) (M := 1)
-  · exact fun n _ _ => Bruckner.ElementaryRealAnalysis.Chapter03.p155_l15.1 n
+  apply FunctionSums.monotoneFactors (A := fun n _ => (-1:ℝ)^n) (B := B) (M := 1)
+  · exact fun n _ _ => Ordered.unitSigns.1 n
   · intro x hx
     have b (i) : u (max N i)*x ∈ Icc (-(π/2)) (π/2) := by
       rw [mem_Icc,← abs_le,abs_mul,abs_of_pos (hp _)]

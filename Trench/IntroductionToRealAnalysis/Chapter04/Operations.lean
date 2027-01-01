@@ -1,6 +1,6 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Series
 import Lebl.BasicAnalysis1.Chapter05.IntegralTest
-import Bruckner.ElementaryRealAnalysis.Chapter03.EulerConstant
+import Trench.IntroductionToRealAnalysis.Chapter04.EulerDecimal
 import Mathlib.Analysis.Normed.Group.Tannery
 
 noncomputable section
@@ -14,9 +14,9 @@ abbrev theorem_4_3_10 := @Lebl.BasicAnalysis1.Chapter05.proposition_5_5_13
 -- @217:53-79 PowerSeriesOfReciprocals
 abbrev example_4_3_7_power := proposition_2_5_17
 -- @217:53-79 SingleLogarithmDenominatorThreshold
-abbrev example_4_3_7_log := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_2_e
+abbrev example_4_3_7_log := Ordered.logThreshold
 -- @238:49-50 ConvergentProductValue
-abbrev p238_l49 := @Bruckner.ElementaryRealAnalysis.Chapter03.theorem_3_53
+abbrev p238_l49 := @Ordered.productValue
 -- @236:65-87 SymmetryOfConvolution
 abbrev p236_l65 := swapConv
 -- @238:53-85 TwoConditionalFactors
@@ -35,7 +35,7 @@ abbrev exercise_4_3_1 := @theorem_4_3_2
 -- @238:89-90 OrderedLinearityExercise
 abbrev exercise_4_3_2 := @theorem_4_3_3
 -- @239:3-18 ZeroInsertion
-abbrev exercise_4_3_3_b := @Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_7_8
+abbrev exercise_4_3_3_b := @Ordered.insertion
 -- @239:19-24 FixedLengthBlocksVanish
 theorem exercise_4_3_4_a (h : seriesConv x) (k : ℕ) :
     Lim (fun n => ∑ i ∈ Finset.range (k+1), x (n+i)) 0 := by
@@ -63,8 +63,8 @@ theorem exercise_4_3_6_a (p : 1 < r) : SmallRemainder (pTerm r) :=
 theorem exercise_4_3_6_b : SmallRemainder (fun n => (-1:ℝ)^(n+1)/idx n) := by
   apply smallOfConv
   obtain ⟨s,t⟩ := (example_4_3_19 1).2.1.mpr one_pos
-  exact ⟨-1*s,by simpa [Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.alternating,
-    Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.index,idx,pow_succ,div_eq_mul_inv,mul_assoc]
+  exact ⟨-1*s,by simpa [Ordered.alternating,
+    Ordered.index,idx,pow_succ,div_eq_mul_inv,mul_assoc]
     using scaleOrdered (-1) t⟩
 -- @239:35-36 InterleavingComparison
 theorem exercise_4_3_7 (h : ∀ n, 0 ≤ y n ∧ y n ≤ x n ∧ x n ≤ y (n+1)) :
@@ -95,9 +95,9 @@ theorem exercise_4_3_9 {f : ℝ → ℝ} (u : Ray f a) (p : ∀ z ≥ a, 0 ≤ f
       (((proposition_5_5_4_i u p).2 (fun b => k (positiveConverges u p b))).comp t) L h
 
 -- @240:46-60 EulerDecimalBounds
-abbrev p240_l46 := Bruckner.ElementaryRealAnalysis.Chapter03.note_58
+abbrev p240_l46 := EulerDecimal.bounds
 -- @241:80-84 BoundedPrefixesCounterexample
-abbrev exercise_4_3_21_a := Bruckner.ElementaryRealAnalysis.Chapter03.p155_l15
+abbrev exercise_4_3_21_a := Ordered.unitSigns
 -- @241:88-89 NegativeRatioCounterexample
 theorem exercise_4_3_21_c :
     let z := fun n : ℕ => (-1:ℝ)^n*2^n
@@ -189,7 +189,8 @@ theorem exercise_4_3_36_b (h : OrderedSum x a) (k : ¬absolute x) :
 -- @243:39-41 BothExtremesPositiveInfinity
 theorem exercise_4_3_36_c (h : OrderedSum x a) (k : ¬absolute x) :
     ∃ σ : Equiv.Perm ℕ, Tendsto (prefixSum (x ∘ σ)) atTop atTop :=
-  (Bruckner.ElementaryRealAnalysis.Chapter03.theorem_3_49 h k).2.1
+  let ⟨p,q,_⟩ := Ordered.bothEscape h k
+  Rearranging.toTop p q
 -- @243:72-97 MertensProductExercise
 abbrev exercise_4_3_40 := @mertensLeft
 -- @243:90-97 MertensPrefixIdentity

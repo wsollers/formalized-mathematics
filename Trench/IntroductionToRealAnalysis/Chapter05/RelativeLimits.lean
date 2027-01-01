@@ -1,6 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Profiles
 import Trench.IntroductionToRealAnalysis.Chapter05.Regions
-import Bruckner.ElementaryRealAnalysis.Chapter11.LimitsCoordinates
 import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import Mathlib.Topology.UniformSpace.HeineCantor
 
@@ -96,7 +95,10 @@ theorem theorem_5_2_8_corrected {T : Set (E n)} (a : p320_l13 f D S) (c : p320_l
       ext; simp [and_assoc,and_left_comm,and_comm],nhdsWithin_inter_of_mem' v]
   exact accPt_principal_iff_nhdsWithin.mp (u x hx)
 
-abbrev p321_l07 := @Bruckner.ElementaryRealAnalysis.Chapter11.theorem_11_36
+theorem p321_l07 (_h : AccPt x (𝓟 S)) (G : E n → E m) (y : E m) :
+    Tendsto G (𝓝[S \ {x}] x) (𝓝 y) ↔ ∀ i, Tendsto (fun z => G z i) (𝓝[S \ {x}] x) (𝓝 (y i)) := by
+  rw [(PiLp.homeomorph 2 (fun _ : Fin m => ℝ)).isInducing.tendsto_nhds_iff]
+  exact tendsto_pi_nhds
 
 theorem p321_l17 {G : E n → E m} :
     ContinuousWithinAt G D x ↔ ∀ i, ContinuousWithinAt (fun y => G y i) D x := by
@@ -110,7 +112,7 @@ theorem theorem_5_2_9_corrected (G : E n → E m) (y : E m) (h : AccPt x (𝓟 D
       ∀ ε > 0, ∃ δ > 0, ∀ z ∈ D, ‖z-x‖ < δ → ‖G z-G x‖ < ε)) := by
   constructor
   · simp only [definition_5_2_1,and_iff_right (accPt_principal_iff_nhdsWithin.mp h),puncture]
-    rw [← Bruckner.ElementaryRealAnalysis.Chapter11.theorem_11_36 h G y,
+    rw [← p321_l07 h G y,
       Metric.tendsto_nhdsWithin_nhds]
     simp only [Set.mem_sdiff,mem_singleton_iff,and_imp,dist_eq_norm]
   · intro hx

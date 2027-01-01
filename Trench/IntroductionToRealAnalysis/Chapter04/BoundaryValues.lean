@@ -4,7 +4,8 @@ import Trench.IntroductionToRealAnalysis.Chapter04.Averages
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Filter Set Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
-open Bruckner.ElementaryRealAnalysis.Chapter09
+open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
+  SinePowerTerm HarmonicSineTerm)
 open scoped Topology Interval
 variable {a x R : ℝ} {u : ℕ → ℝ}
 
@@ -34,7 +35,7 @@ theorem exercise_4_4_27_b (x : ℝ) :
     convert! (hasSum_sin t).div_const t using 1
     funext n; unfold F; rw [pow_succ]; field_simp
   have h : UniformSeriesOn F sinc (uIcc 0 x) :=
-    (p577_l36 b k).1.congr_right fun t _ => (s t).tsum_eq
+    (FunctionSums.majorant b k).1.congr_right fun t _ => (s t).tsum_eq
   convert orientedIntegral h (fun n => by unfold F; fun_prop) using 1
   ext n
   simp [F,idx,intervalIntegral.integral_div,intervalIntegral.integral_const_mul,integral_pow]
@@ -92,19 +93,19 @@ theorem example_4_5_5 (p : ℝ) :
   refine ⟨⟨by norm_num,fun x h => ?_,fun x h => ?_⟩,fun x hx => ?_⟩
   · rw [m]; apply k.2.1; rw [abs_div,abs_neg,abs_pow]; norm_num; nlinarith [sq_abs x,abs_nonneg x]
   · rw [m]; apply k.2.2; rw [abs_div,abs_neg,abs_pow]; norm_num; nlinarith [sq_abs x]
-  let f := Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.alternating
+  let f := Ordered.alternating
     (fun n => 1/idx n^p)
   have e : Tail (evenWeighted p x) 1 = fun n => -1*f n := by
     ext n
     have z : x^2 = 4 := by rw [← sq_abs,hx]; norm_num
     simp only [Tail,definition_2_1_14,evenWeighted,pow_mul,z,f,
-      Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.alternating,idx,Nat.cast_add,Nat.cast_one,
+      Ordered.alternating,idx,Nat.cast_add,Nat.cast_one,
       pow_succ]
     field_simp <;> ring
   have c : seriesConv (evenWeighted p x) ↔ 0 < p := by
     rw [proposition_2_5_6 1,e]
     refine Iff.trans ?_ (example_4_3_19 p).2.1
-    constructor <;> rintro ⟨s,t⟩ <;> exact ⟨-s,by simpa [f,idx,Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.index] using! scaleOrdered (-1) t⟩
+    constructor <;> rintro ⟨s,t⟩ <;> exact ⟨-s,by simpa [f,idx,Ordered.index] using! scaleOrdered (-1) t⟩
   have d : absolute (evenWeighted p x) ↔ 1 < p := by
     unfold absolute
     rw [proposition_2_5_6 1,show Tail (fun n => |evenWeighted p x n|) 1 = fun n => |f n| by
@@ -116,7 +117,7 @@ def reciprocalPair (n : ℕ) := 1/(idx n*(idx n+1))
 
 lemma logarithmPair (p : |x| < 1) :
     OrderedSum (fun n => x^2*(reciprocalPair n*x^n)) (x+log (1-x)*(1-x)) := by
-  have t := (p591_l14 (abs_lt.mp p)).2
+  have t := (FunctionSums.logarithm (abs_lt.mp p)).2
   have d := remainderOrdered t 1
   have k := (theorem_4_3_3 (scaleOrdered x t) d 1).2.2
   convert k using 1

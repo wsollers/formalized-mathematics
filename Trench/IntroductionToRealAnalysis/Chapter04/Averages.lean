@@ -15,9 +15,8 @@ lemma sineHarmonic (θ : ℝ) : seriesConv (fun n => sin (n*θ)/n) := by
   unfold OrderedSum definition_2_5_1 Lim
   convert! h θ (mem_univ θ) using 1
   funext n
-  simp [prefixSum,Tail,definition_2_1_14,Bruckner.ElementaryRealAnalysis.Chapter09.SinePowerTerm,
-    Bruckner.ElementaryRealAnalysis.Chapter09.FunctionPartialSum,Bruckner.ElementaryRealAnalysis.Chapter09.p562_l05,
-    Bruckner.ElementaryRealAnalysis.Chapter09.example_9_18_terms,Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.index]
+  simp [prefixSum,Tail,definition_2_1_14,FunctionSums.SinePowerTerm,
+    FunctionSums.FunctionPartialSum,Ordered.index]
 
 lemma sinePerturbation (θ : ℝ) (g : ℕ → ℝ)
     (e : ∀ n ≥ 2, |g n - 1/n| ≤ 2/(n:ℝ)^2) :
@@ -56,8 +55,8 @@ theorem p228_l46 (h : sin (θ/2) ≠ 0) (n : ℕ) :
     s = (cos (3*θ/2)-cos ((2*(n:ℝ)+3)*θ/2))/(2*sin (θ/2)) ∧
       |s| ≤ 1/|sin (θ/2)| := by
   intro s
-  have k := Bruckner.ElementaryRealAnalysis.Chapter03.note_39 θ (n+1)
-  have v := Bruckner.ElementaryRealAnalysis.Chapter03.note_39 θ 1
+  have k := FunctionSums.sineProduct θ (n+1)
+  have v := FunctionSums.sineProduct θ 1
   rw [Finset.sum_range_succ'] at k
   norm_num [Nat.cast_add,add_assoc] at k v
   have e : s = (cos (3*θ/2)-cos ((2*(n:ℝ)+3)*θ/2))/(2*sin (θ/2)) := by

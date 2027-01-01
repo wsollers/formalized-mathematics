@@ -1,25 +1,18 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Powers
 import Mathlib.Analysis.Complex.AbelLimit
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
-import Bruckner.ElementaryRealAnalysis.Chapter10.UniformPowers
-import Bruckner.ElementaryRealAnalysis.Chapter10.RadiusExercises
-import Bruckner.ElementaryRealAnalysis.Chapter10.RadiusExamples
-import Bruckner.ElementaryRealAnalysis.Chapter10.PowerAlgebraExamples
-import Bruckner.ElementaryRealAnalysis.Chapter10.BernsteinExamples
-import Bruckner.ElementaryRealAnalysis.Chapter03.PowerTestsBinomial
-import Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTestsPower
-import Bruckner.ElementaryRealAnalysis.Chapter03.SummabilityMethodsAbel
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
 open Set Filter Real Lebl.BasicAnalysis1.Chapter02 Lebl.BasicAnalysis1.Chapter06
-open Bruckner.ElementaryRealAnalysis.Chapter09
+open FunctionSums (PointwiseLimitOn PointwiseSeriesOn UniformLimitOn UniformSeriesOn FunctionPartialSum
+  SinePowerTerm HarmonicSineTerm)
 open scoped Topology
 variable {u v : ℕ → ℝ} {a x r R s : ℝ}
 
 -- @267:26-268:16 CenteredRadiusTrichotomy
-abbrev p267_l26 := Bruckner.ElementaryRealAnalysis.Chapter10.theorem_10_9
-open Bruckner.ElementaryRealAnalysis.Chapter10 in
+abbrev p267_l26 := PowerSums.trichotomy
+open PowerSums (RepresentsOn LongDivision) in
 -- @279:52-85 LocalAnalyticDivision
 theorem p279_l52 {f g : ℝ → ℝ} (hr : 0 < r) (hR : 0 < R)
     (hf : RepresentsOn u a f (Ioo (a-r) (a+r)))
@@ -35,27 +28,27 @@ theorem p279_l52 {f g : ℝ → ℝ} (hr : 0 < r) (hR : 0 < R)
     change OrderedSum (Power w (a+y-a)) (h (a+y)) at b
     change OrderedSum (Power w (y-0)) (h (a+y))
     simpa using b
-  obtain ⟨δ,d,k,b,t⟩ := theorem_10_32 (lt_min hr hR)
+  obtain ⟨δ,d,k,b,t⟩ := PowerSums.quotient (lt_min hr hR)
     (shift (min_le_left _ _) hf) (shift (min_le_right _ _) hg) hv
   have l (x : ℝ) (hx : x ∈ Ioo (a-δ) (a+δ)) : x-a ∈ Ioo (-δ) δ :=
     ⟨by linarith [hx.1],by linarith [hx.2]⟩
   refine ⟨δ,d,k,fun x hx => ?_,fun x hx => ?_⟩
-  · simpa using (b (x-a) (l x hx)).1
+  · simpa using b (x-a) (l x hx)
   · have z := t (x-a) (l x hx)
     change OrderedSum (Power (LongDivision u v) (x-a-0)) (f (a+(x-a))/g (a+(x-a))) at z
     change OrderedSum (Power (LongDivision u v) (x-a)) (f x/g x)
     simpa using z
 -- @280:3-26 RecursiveQuotientCoefficients
-abbrev p280_l03 := Bruckner.ElementaryRealAnalysis.Chapter10.p648_l10
+abbrev p280_l03 := PowerSums.divisionStep
 -- @280:27-281:6 TangentThroughDegreeFive
-abbrev example_4_5_13 := Bruckner.ElementaryRealAnalysis.Chapter10.exercise_10_6_4
+abbrev example_4_5_13 := PowerSums.tangent
 -- @280:29-31 VanishingEvenTangentDerivatives
 theorem p280_l29 (n : ℕ) : iteratedDeriv (2*n) tan 0 = 0 := by
   have h := iteratedDeriv_comp_neg (2*n) tan 0
   simp [tan_neg,pow_mul] at h
   linarith
 -- @283:15-24 ContinuityAtConvergentEndpoints
-abbrev p283_l15 := @Bruckner.ElementaryRealAnalysis.Chapter10.theorem_10_11
+abbrev p283_l15 := @PowerSums.continuousOn_domain
 
 lemma abelScale (e : R ≠ 0) {l : Filter ℝ}
     (p : Tendsto (fun x => (x-a)/R) l (𝓝[<] 1)) (h : OrderedSum (Power u R) s) :
@@ -106,13 +99,13 @@ theorem example_4_5_16 : ¬seriesConv (fun n => (-1:ℝ)^n) ∧
 -- @285:14-26 LogOnePlusSeries
 theorem p285_l14 (p : |x| < 1) :
     OrderedSum (fun n => (-1:ℝ)^n*x^(n+1)/idx n) (log (1+x)) := by
-  have k := (p591_l14 (x := -x) (abs_lt.mp (by rwa [abs_neg]))).2
+  have k := (FunctionSums.logarithm (x := -x) (abs_lt.mp (by rwa [abs_neg]))).2
   have l := scaleOrdered (-1) k
   simp only [sub_neg_eq_add,neg_one_mul,neg_neg] at l
   convert! l using 1
   funext n; rw [neg_pow x,pow_succ (-1:ℝ)]; unfold idx; ring
 -- @285:20-26 LogTwoAlternatingValue
-abbrev p285_l20_corrected := Bruckner.ElementaryRealAnalysis.Chapter09.p560_l43
+abbrev p285_l20_corrected := FunctionSums.logarithmAtOne
 -- @285:20-26 ReversedLogarithmicSignAtOne
 theorem p285_l20_counterexample :
     OrderedSum (fun n => (-1:ℝ)^(n+1)/idx n) (-(log 2)) ∧
@@ -125,7 +118,7 @@ theorem p285_l20_counterexample :
 theorem exercise_4_5_1 (u : ℕ → ℝ) (R : ℝ) : absolute (Power u (-R)) ↔ absolute (Power u R) := by
   simp [absolute,Power,p106_l65,abs_mul,abs_pow]
 -- @286:20-23 ReciprocalDiagonalInfiniteRadius
-abbrev exercise_4_5_2_e := Bruckner.ElementaryRealAnalysis.Chapter10.example_10_6
+abbrev exercise_4_5_2_e := PowerSums.inverseDiagonal
 -- @286:31-33 ZeroRationalMultiplier
 theorem exercise_4_5_4_counterexample :
     Radius (Power (fun _ => 1)) 1 ∧ entire (Power (fun _ => 1*0)) := by
@@ -148,25 +141,23 @@ theorem p286_l48 {k : ℕ} (hk : 0 < k) (h : entire (Power u)) :
 theorem exercise_4_5_8_a : Radius (Power (fun n => log n)) 1 := by
   have e (x) : seriesConv (Power (fun n => log n) x) ↔ |x| < 1 := by
     rw [proposition_2_5_6 2]
-    exact Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_3_b x
+    exact PowerSums.logSeries x
   refine ⟨zero_le_one,fun x hx => ?_,fun x hx h => hx.not_ge ((e x).mp h).le⟩
   obtain ⟨y,l,p⟩ := exists_between hx
   have h : |y| = y := abs_of_pos ((abs_nonneg _).trans_lt l)
   exact innerOfConv ((e y).mpr (by rwa [h])) x (by rwa [h])
-open Bruckner.ElementaryRealAnalysis.Chapter02 in
 -- @287:3-13 RootLowerBoundFromRatio
 theorem exercise_4_5_9_a (u : ℕ → ℝ) (h : ∀ᶠ n in atTop, u n ≠ 0) :
-    seqLower (fun n => |u (n+1)/u n|) ≤ seqLower (fun n => |u n|^(1/(n:ℝ))) :=
-  (Bruckner.ElementaryRealAnalysis.Chapter10.note_250 u h).1
-open Bruckner.ElementaryRealAnalysis.Chapter02 in
+    Ordered.lower (fun n => |u (n+1)/u n|) ≤ Ordered.lower (fun n => |u n|^(1/(n:ℝ))) :=
+  (PowerSums.rootRatio u h).1
 -- @287:14-21 RootUpperBoundFromRatio
 theorem exercise_4_5_9_b (u : ℕ → ℝ) (h : ∀ᶠ n in atTop, u n ≠ 0) :
-    seqUpper (fun n => |u n|^(1/(n:ℝ))) ≤ seqUpper (fun n => |u (n+1)/u n|) :=
-  (Bruckner.ElementaryRealAnalysis.Chapter10.note_250 u h).2.2
+    Ordered.upper (fun n => |u n|^(1/(n:ℝ))) ≤ Ordered.upper (fun n => |u (n+1)/u n|) :=
+  (PowerSums.rootRatio u h).2
 -- @287:22-22 RatioDeterminesRootRadius
-abbrev p287_l22 := @Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_25_e
+abbrev p287_l22 := @PowerSums.ratioRadius
 -- @566:85-85 GaussianCoefficientIdentification
-abbrev answer_4_5_12 := Bruckner.ElementaryRealAnalysis.Chapter10.exercise_10_5_7_b
+abbrev answer_4_5_12 := PowerSums.gaussian
 -- @288:3-14 ArctangentAndSixthTurn
 theorem p288_l03 (h : |x| < 1) :
     OrderedSum (fun n => (-1:ℝ)^n*x^(2*n+1)/↑(2*n+1)) (arctan x) ∧
@@ -215,7 +206,7 @@ theorem hint_4_5_31_a {ε : ℝ} {m n : ℕ} (p : 0 < ε) (h : m ≤ n)
 -- @289:60-73 UniformAbelOnClosedUnitInterval
 theorem exercise_4_5_31_a (h : OrderedSum u s) :
     ∃ f, UniformSeriesOn (fun n x => u n*x^n) f (Icc 0 1) := by
-  refine (theorem_9_14 _ _).mpr fun ε he => ?_
+  refine (FunctionSums.blocks _ _).mpr fun ε he => ?_
   obtain ⟨N,t⟩ := theorem_4_3_5.mp ⟨s,h⟩ (ε/2) (half_pos he)
   refine ⟨N,fun m hm n hn x hx => ?_⟩
   have a (k : ℕ) (hk : m ≤ k) : |∑ i ∈ Finset.Icc m k, u i| < ε/2 := by
@@ -231,7 +222,7 @@ theorem exercise_4_5_31_b (h : OrderedSum u s) :
     change OrderedSum (fun n => u n*1^n) s; simpa using h)
   refine ⟨f,e,k,?_⟩
   rw [← k]
-  exact (corollary_9_23 e (by intro n; fun_prop) 1 p).mono_left
+  exact (FunctionSums.continuousSum e (by intro n; fun_prop) 1 p).mono_left
     (nhdsWithin_le_iff.mpr (mem_of_superset (Ioo_mem_nhdsLT zero_lt_one)
       (fun _ hx => ⟨hx.1.le,hx.2.le⟩)))
 -- @290:6-25 AbelProductByEndpointContinuity

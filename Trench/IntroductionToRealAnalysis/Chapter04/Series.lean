@@ -1,15 +1,8 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Subsequences
+import Trench.IntroductionToRealAnalysis.Chapter04.OrderedSeries
 import Lebl.BasicAnalysis1.Chapter02.Rearrangements
 import Lebl.BasicAnalysis1.Chapter02.SeriesExercises
 import Lebl.BasicAnalysis1.Chapter02.MoreSeries
-import Bruckner.ElementaryRealAnalysis.Chapter03.AdvancedTestsSigned
-import Bruckner.ElementaryRealAnalysis.Chapter03.AdvancedTestsRoots
-import Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTestsLog
-import Bruckner.ElementaryRealAnalysis.Chapter03.RearrangementsExercises
-import Bruckner.ElementaryRealAnalysis.Chapter03.RearrangementsRiemann
-import Bruckner.ElementaryRealAnalysis.Chapter03.SeriesProductExercises
-import Bruckner.ElementaryRealAnalysis.Chapter03.SeriesProductPowers
-import Bruckner.ElementaryRealAnalysis.Chapter03.CriteriaSchwarz
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter04
@@ -76,7 +69,7 @@ abbrev corollary_4_3_6 := @proposition_2_5_9
 -- @215:3-6 VanishingIsNotSufficient
 abbrev p215_l03 := example_2_5_11
 -- @215:7-23 SmallInfiniteRemainders
-abbrev corollary_4_3_7 := @Bruckner.ElementaryRealAnalysis.Chapter03.p156_l39
+abbrev corollary_4_3_7 := @Ordered.tails
 -- @215:24-57 GeometricRemainder
 theorem example_4_3_4 (h : |r| < 1) :
     (∀ m, OrderedSum (fun i => r^(m+i)) (r^m/(1-r))) ∧
@@ -205,7 +198,7 @@ theorem corollary_4_3_12 (p : ∀ᶠ i in atTop, 0 ≤ x i ∧ 0 < y i)
 theorem theorem_4_3_13 (p : ∀ n, 0 < x n) (q : ∀ n, 0 < y n)
     (e : ∀ᶠ n in atTop, x (n+1)/x n ≤ y (n+1)/y n) :
     (seriesConv y → seriesConv x) ∧ (¬seriesConv x → ¬seriesConv y) :=
-  let h := Bruckner.ElementaryRealAnalysis.Chapter03.theorem_3_27 p q e
+  let h := Ordered.succession p q e
   ⟨h,mt h⟩
 
 -- @238:91-94 FiniteAlterations
@@ -214,24 +207,23 @@ theorem exercise_4_3_3_a (h : x =ᶠ[atTop] y) : seriesConv x ↔ seriesConv y :
   rw [proposition_2_5_6 N,proposition_2_5_6 (x := y) N,
     show Tail x N = Tail y N from funext fun i => p _ (by omega : N ≤ i+N)]
 
-open Bruckner.ElementaryRealAnalysis.Chapter03 in
 -- @220:53-221:51 UpperAndLowerRatioTests
 theorem theorem_4_3_14 (p : ∀ᶠ n in atTop, 0 < x n) :
-    (eHigh (Advanced.ratio x) < 1 → seriesConv x) ∧
-    (1 < eLow (Advanced.ratio x) → Tendsto (prefixSum x) atTop atTop) := by
+    (eHigh (Ordered.ratio x) < 1 → seriesConv x) ∧
+    (1 < eLow (Ordered.ratio x) → Tendsto (prefixSum x) atTop atTop) := by
   let z := fun n => if 0 < x n then x n else 1
   have q (n) : 0 < z n := by unfold z; split <;> positivity
   have e : x =ᶠ[atTop] z := p.mono fun n hn => (if_pos hn).symm
-  have t : liftSeq (Advanced.ratio x) =ᶠ[atTop] liftSeq (Advanced.ratio z) := by
+  have t : liftSeq (Ordered.ratio x) =ᶠ[atTop] liftSeq (Ordered.ratio z) := by
     filter_upwards [e,(tendsto_add_atTop_nat 1).eventually e] with n hn hn'
     change (↑(x (n+1)/x n) : EReal) = ↑(z (n+1)/z n)
     rw [hn,hn']
   have k := exercise_4_3_3_a e
   rw [eHigh,eLow,limsup_congr t,liminf_congr t]
-  exact ⟨fun h => k.mpr (exercise_3_6_11_a q h),
-    fun h => p216_l06 (p.mono fun _ hn => hn.le) (mt k.mp (exercise_3_6_11_b q h).1)⟩
+  exact ⟨fun h => k.mpr (Ordered.upperRatio q h),
+    fun h => p216_l06 (p.mono fun _ hn => hn.le) (mt k.mp (Ordered.lowerRatio q h).1)⟩
 -- @221:39-51 RatioBoundaryInconclusive
-abbrev p221_l39 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_11_c
+abbrev p221_l39 := Ordered.ratioBoundary
 -- @222:4-15 RatioLimitCriterion
 theorem corollary_4_3_15 (p : ∀ᶠ n in atTop, 0 < x n) {L : EReal}
     (t : Tendsto (liftSeq (fun n => x (n+1)/x n)) atTop (𝓝 L)) :
@@ -246,7 +238,7 @@ theorem theorem_4_3_17 (p : ∀ᶠ n in atTop, 0 ≤ x n) :
   ⟨fun h => proposition_2_5_15 (proposition_2_6_1.1 h),
     fun h => p216_l06 p (proposition_2_6_1.2 h)⟩
 -- @225:31-53 RootBoundaryInconclusive
-abbrev p225_l31 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_12_c
+abbrev p225_l31 := Ordered.rootBoundary
 -- @225:78-79 AbsoluteConvergence
 abbrev definition_4_3_18 := absolute
 -- @226:3-5 NonnegativeAbsoluteEquivalence
@@ -261,7 +253,7 @@ theorem example_4_3_18 (θ : ℝ) (p : 1 < r) :
   rw [abs_div,abs_of_pos (rpow_pos_of_pos this r)]
   exact div_le_div_of_nonneg_right (abs_sin_le_one _) (by positivity)
 -- @226:24-37 AlternatingPowerClassification
-abbrev example_4_3_19 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_18
+abbrev example_4_3_19 := Ordered.alternatingPowers
 -- @227:5-11 AbsoluteImpliesOrdinary
 abbrev theorem_4_3_19 := @proposition_2_5_15
 -- @227:12-14 ConditionalConvergence
@@ -269,11 +261,11 @@ abbrev p227_l12 := Conditional
 -- @227:18-228:24 DirichletWithSummableVariation
 abbrev theorem_4_3_20 := @exercise_2_5_17
 -- @227:36-228:13 DiscretePartsIdentity
-abbrev p227_l36 := Bruckner.ElementaryRealAnalysis.Chapter03.p185_l30
+abbrev p227_l36 := Ordered.parts
 -- @229:31-51 DecreasingWeightTest
-abbrev corollary_4_3_21 := @Bruckner.ElementaryRealAnalysis.Chapter03.theorem_3_44
+abbrev corollary_4_3_21 := @Ordered.dirichlet
 -- @229:59-230:5 AlternatingSeriesTest
-abbrev corollary_4_3_22 := @Bruckner.ElementaryRealAnalysis.Chapter03.theorem_3_43
+abbrev corollary_4_3_22 := @Ordered.leibniz
 
 def block (x : ℕ → ℝ) (k : ℕ → ℕ) (i : ℕ) := prefixSum x (k (i+1))-prefixSum x (k i)
 lemma blockSum (k : ℕ → ℕ) (h : k 0 = 0) :
@@ -304,7 +296,7 @@ theorem theorem_4_3_23_counterexample :
   exact ⟨u,(v 1 one_pos) ▸ p212_l03 (x := u) 1 (fun i hi => if_neg (by omega)),w,
     fun t => zero_ne_one (theorem_4_3_2 w t)⟩
 -- @230:33-58 AlternatingRemainderBracket
-abbrev example_4_3_23 := @Bruckner.ElementaryRealAnalysis.Chapter03.theorem_3_43
+abbrev example_4_3_23 := @Ordered.leibniz
 
 lemma orderedPairs (t : OrderedSum x a) : OrderedSum (pairs x) a :=
   ((show Lim (prefixSum x) a from t).comp oddsStrict.tendsto_atTop).congr'
@@ -373,7 +365,7 @@ theorem theorem_4_3_25 (h : Conditional x) :
     Tendsto (prefixSum (fun n => max (x n) 0)) atTop atTop ∧
     Tendsto (prefixSum (fun n => min (x n) 0)) atTop atBot := by
   obtain ⟨⟨l,t⟩,k⟩ := h
-  obtain ⟨p,q,_⟩ := Bruckner.ElementaryRealAnalysis.Chapter03.p198_l27 t k
+  obtain ⟨p,q,_⟩ := Ordered.bothEscape t k
   have g := (not_summable_iff_tendsto_nat_atTop_of_nonneg (fun n => le_max_right (-x n) 0)).mp q
   refine ⟨(not_summable_iff_tendsto_nat_atTop_of_nonneg (fun n => le_max_right (x n) 0)).mp p,?_⟩
   have e (y : ℝ) : -max (-y) 0 = min y 0 := by
@@ -383,7 +375,7 @@ theorem theorem_4_3_25 (h : Conditional x) :
   simpa only [prefixSum,Function.comp_def,← Finset.sum_neg_distrib,e] using
     tendsto_neg_atTop_atBot.comp g
 -- @232:37-233:61 PrescribeBothExtendedExtremes
-abbrev theorem_4_3_26 := @Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_7_14
+abbrev theorem_4_3_26 := @Ordered.extremes
 -- @233:63-234:5 FiniteRectangleProduct
 theorem p233_l63 (x y : ℕ → ℝ) (n m : ℕ) :
     prefixSum x n * prefixSum y m = ∑ i ∈ Finset.range n, ∑ j ∈ Finset.range m, x i*y j := by
@@ -397,11 +389,11 @@ theorem theorem_4_3_29 (p : absolute x) (q : absolute y) (t : OrderedSum x a) (u
     absolute (Convolution x y) ∧ OrderedSum (Convolution x y) (a*b) :=
   ⟨exercise_2_6_2 p q,theorem_2_6_5 t u (.inl p)⟩
 -- @237:32-62 GeometricSquare
-abbrev example_4_3_25 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_8_2_corrected
+abbrev example_4_3_25 := Ordered.geometricSquare
 -- @237:63-238:20 ExponentialSeriesCoefficients
-abbrev example_4_3_26 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_8_4_coefficients
+abbrev example_4_3_26 := Ordered.expCoefficients
 -- @238:21-40 ExponentialAdditionFromProducts
-abbrev p238_l21 := Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_8_4
+abbrev p238_l21 := Ordered.expProduct
 -- @238:41-45 ExponentialAdditionLaw
 abbrev p238_l41 := @Real.exp_add
 -- @238:46-49 OneAbsoluteFactorSufficesForConvolution

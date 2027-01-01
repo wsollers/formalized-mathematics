@@ -111,8 +111,25 @@ theorem exercise_4_3_14_a (f : ℝ → ℝ) (h : StrictAntiOn f (Ici 1))
       ← intervalIntegral.integral_add_adjacent_intervals (g le_rfl b) (g b u.le)]
     unfold x at t; linarith
   let e (n : ℕ) := (∑ i ∈ Finset.range n, f (1+i)) - ∫ t in (1:ℝ)..1+n, f t
-  have m : StrictMono e :=
-    (Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_21 f h (fun x hx => (p x hx).le)).1
+  have m : StrictMono e := by
+    apply strictMono_nat_of_lt_succ
+    intro n
+    let x : ℝ := 1+n
+    have b : 1 ≤ x := le_add_of_nonneg_right (Nat.cast_nonneg _)
+    have u : x < x+1 := lt_add_one _
+    have g {r s : ℝ} (i : 1 ≤ r) (j : r ≤ s) : IntervalIntegrable f volume r s := by
+      apply AntitoneOn.intervalIntegrable
+      rw [uIcc_of_le j]
+      exact h.antitoneOn.mono (fun _ e => i.trans e.1)
+    have t : 0 < ∫ y in x..x+1, f x-f y := by
+      apply intervalIntegral.intervalIntegral_pos_of_pos_on (intervalIntegrable_const.sub (g b u.le)) _ u
+      exact fun y hy => sub_pos.mpr (h b (b.trans hy.1.le) hy.1)
+    rw [intervalIntegral.integral_sub intervalIntegrable_const (g b u.le),
+      intervalIntegral.integral_const,smul_eq_mul,add_sub_cancel_left,one_mul] at t
+    unfold e
+    rw [Finset.sum_range_succ,Nat.cast_succ,← add_assoc (1:ℝ) (n:ℝ),
+      ← intervalIntegral.integral_add_adjacent_intervals (g le_rfl b) (g b u.le)]
+    unfold x at t; linarith
   have l (n) : e n < discrepancy f n := by
     unfold discrepancy e
     rw [Finset.sum_range_succ]

@@ -1,10 +1,10 @@
 import Trench.IntroductionToRealAnalysis.Chapter05.Convergence
-import Bruckner.ElementaryRealAnalysis.Chapter11.ConnectedPolygonal
+import Mathlib.Logic.Relation
 import Mathlib.Analysis.Normed.Module.Connected
 
 noncomputable section
 namespace Trench.IntroductionToRealAnalysis.Chapter05
-open Set Filter Metric Relation Bruckner.ElementaryRealAnalysis.Chapter11
+open Set Filter Metric Relation
 open scoped Topology
 variable {n : ℕ} {S A B : Set (E n)}
 
@@ -52,11 +52,10 @@ theorem example_5_1_8 (x : E n) :
 
 theorem example_5_1_9 (n : ℕ) : IsPreconnected (univ : Set (E n)) := isPreconnected_univ
 
-abbrev p306_l10 := @PolygonallyConnected
+def p306_l10 (S : Set (E n)) : Prop :=
+  ∀ x ∈ S, ∀ y ∈ S, ReflTransGen (fun u v => segment ℝ u v ⊆ S) x y
 
-abbrev theorem_5_1_20 := @note_266
-
-theorem p307_l16 (h : PolygonallyConnected S) : IsPreconnected S := by
+theorem p307_l16 (h : p306_l10 S) : IsPreconnected S := by
   apply isPreconnected_of_forall_pair
   intro x hx y hy
   have k := h x hx y hy
@@ -67,6 +66,25 @@ theorem p307_l16 (h : PolygonallyConnected S) : IsPreconnected S := by
     obtain ⟨K,hK,a,b,c⟩ := ih
     exact ⟨K ∪ segment ℝ u v,union_subset hK huv,Or.inl a,Or.inr (right_mem_segment ..),
       c.union u b (left_mem_segment ..) (convex_segment (𝕜 := ℝ) u v).isPreconnected⟩
+
+/-- The points a polygonal path reaches from `x`, and those it does not, are both open. -/
+theorem theorem_5_1_20 (o : IsOpen S) : p306_l10 S ↔ IsPreconnected S := by
+  refine ⟨p307_l16,fun c x hx y hy => ?_⟩
+  let R := ReflTransGen (fun u v : E n => segment ℝ u v ⊆ S) x
+  have near {z : E n} (hz : z ∈ S) : ∃ r > 0, ∀ w ∈ ball z r, w ∈ S ∧ (R z ↔ R w) := by
+    obtain ⟨r,p,q⟩ := Metric.isOpen_iff.mp o z hz
+    have s {u v : E n} (hu : u ∈ ball z r) (hv : v ∈ ball z r) : segment ℝ u v ⊆ S :=
+      ((convex_ball z r).segment_subset hu hv).trans q
+    have m := mem_ball_self (x := z) p
+    exact ⟨r,p,fun w hw => ⟨q hw,fun h => h.tail (s m hw),fun h => h.tail (s hw m)⟩⟩
+  have a : IsOpen {z ∈ S | R z} := Metric.isOpen_iff.mpr fun z hz => by
+    obtain ⟨r,p,q⟩ := near hz.1
+    exact ⟨r,p,fun w hw => ⟨(q w hw).1,(q w hw).2.mp hz.2⟩⟩
+  have b : IsOpen {z ∈ S | ¬R z} := Metric.isOpen_iff.mpr fun z hz => by
+    obtain ⟨r,p,q⟩ := near hz.1
+    exact ⟨r,p,fun w hw => ⟨(q w hw).1,fun h => hz.2 ((q w hw).2.mpr h)⟩⟩
+  exact (c.subset_left_of_subset_union a b (Set.disjoint_left.mpr fun z h k => k.2 h.2)
+    (fun z hz => (em (R z)).imp (⟨hz,·⟩) (⟨hz,·⟩)) ⟨x,hx,hx,.refl⟩ hy).2
 
 def definition_5_1_21 {X : Type*} [TopologicalSpace X] (S : Set X) :=
   ∃ U, IsOpen U ∧ IsPreconnected U ∧ U ⊆ S ∧ S ⊆ closure U
@@ -99,7 +117,7 @@ private theorem planeRank : 1 < Module.rank ℝ (E 2) := by
   rw [← Module.finrank_eq_rank]; simp [E,p291_l19]
 
 theorem exercise_5_1_29 :
-    IsPreconnected (sphere (0 : E 2) 1) ∧ ¬PolygonallyConnected (sphere (0 : E 2) 1) := by
+    IsPreconnected (sphere (0 : E 2) 1) ∧ ¬p306_l10 (sphere (0 : E 2) 1) := by
   refine ⟨isPreconnected_sphere planeRank _ _,?_⟩
   have h : ∀ u v : E 2, segment ℝ u v ⊆ sphere 0 1 → u = v := by
     intro u v huv

@@ -1,5 +1,5 @@
 import Trench.IntroductionToRealAnalysis.Chapter04.Operations
-import Bruckner.ElementaryRealAnalysis.Chapter09.UniformTestsSine
+import Trench.IntroductionToRealAnalysis.Chapter04.FunctionSums
 import Mathlib.Analysis.SpecialFunctions.Exp
 
 noncomputable section
@@ -22,7 +22,7 @@ lemma noSumOfNonzero (t : Lim x a) (h : a ≠ 0) : ¬seriesConv x :=
   fun k => h (tendsto_nhds_unique t (proposition_2_5_9 k))
 
 -- @229:52-58 SineSeriesWithPositivePower
-abbrev example_4_3_22 := @Bruckner.ElementaryRealAnalysis.Chapter09.p577_l32
+abbrev example_4_3_22 := @FunctionSums.sinePowers
 -- @239:37-43 QuotientOfRadicals
 theorem exercise_4_3_8_a : seriesConv (fun n => √((n:ℝ)^2-1)/√(n^5+1)) := by
   apply proposition_2_5_15
@@ -97,10 +97,10 @@ theorem exercise_4_3_8_g : ¬seriesConv (fun n => 1/(n:ℝ)*(cos (π/n)/sin (π/
 -- @239:68-70 LogarithmicNumerator
 theorem exercise_4_3_8_h : seriesConv (fun n => log n/(n:ℝ)^2) := by
   rw [proposition_2_5_6 2]
-  have h := (Bruckner.ElementaryRealAnalysis.Chapter03.exercise_3_6_2_f 2 (-1)).mpr
+  have h := (Ordered.logPowers 2 (-1)).mpr
     (.inl (by norm_num))
   unfold Tail definition_2_1_14
-  simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next,
+  simpa [Ordered.next,
     rpow_neg_one,div_eq_mul_inv,mul_comm] using! h
 
 -- @240:61-65 OscillationInBothQuadraticTerms
@@ -134,10 +134,10 @@ theorem exercise_4_3_15_c (p : 0 < r) :
     linarith [mul_pos (exp_pos (-(n*r))) (exp_pos (-(n*r)))])
   norm_num at u
 lemma logShift (p : ℝ) : seriesConv (fun n => ((n:ℝ)+log n)/(n^2*log n^p)) ↔ 1 < p := by
-  let m := Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next
+  let m := Ordered.next
   rw [proposition_2_5_6 2,← example_4_3_7_log]
   have d (n) : 1 < m n := by
-    unfold m Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next
+    unfold m Ordered.next
     exact_mod_cast (by omega : 1 < n+2)
   refine corollary_4_3_12 (a := 1) ?_ one_pos ?_
   · filter_upwards with n
@@ -265,7 +265,7 @@ theorem exercise_4_3_25_a : absolute (fun n => (-1:ℝ)^n*(1/(n*log n^2))) := by
   simp only [Tail,definition_2_1_14,abs_mul,abs_pow,abs_neg,abs_one,one_pow,one_mul,
     e]
   unfold definition_2_1_14
-  simpa [Bruckner.ElementaryRealAnalysis.Chapter03.PositiveTest.next] using! h
+  simpa [Ordered.next] using! h
 -- @242:10-12 GeometricallyDampedSine
 theorem exercise_4_3_25_b (θ : ℝ) : absolute (fun n => sin (n*θ)/2^n) := by
   apply majorize summable_geometric_two
@@ -273,8 +273,8 @@ theorem exercise_4_3_25_b (θ : ℝ) : absolute (fun n => sin (n*θ)/2^n) := by
   exact div_le_div_of_nonneg_right (abs_sin_le_one _) (by positivity)
 -- @242:39-42 ConditionalSixthAngle
 theorem exercise_4_3_27_b : Conditional (fun i => sin (idx i*π/6)/idx i) := by
-  simpa [Bruckner.ElementaryRealAnalysis.Chapter09.SinePowerTerm,Bruckner.ElementaryRealAnalysis.Chapter09.example_9_18_terms,Bruckner.ElementaryRealAnalysis.Chapter03.Advanced.index,idx,mul_div_assoc] using!
-    (Bruckner.ElementaryRealAnalysis.Chapter09.p577_l33_corrected one_pos le_rfl (π/6)).mpr
+  simpa [FunctionSums.SinePowerTerm,Ordered.index,idx,mul_div_assoc] using!
+    (FunctionSums.sineNonabsolute one_pos le_rfl (π/6)).mpr
       (by rw [sin_pi_div_six]; norm_num)
 -- @242:43-46 CosineWithSquareDecay
 theorem exercise_4_3_27_c : absolute (fun n => 1/(n:ℝ)^2*cos (n*π/7)) := by
@@ -283,7 +283,7 @@ theorem exercise_4_3_27_c : absolute (fun n => 1/(n:ℝ)^2*cos (n*π/7)) := by
   rw [abs_mul,abs_of_nonneg (by positivity : (0:ℝ) ≤ 1/(n:ℝ)^2)]
   exact mul_le_of_le_one_right (by positivity) (abs_cos_le_one _)
 -- @243:3-8 ConditionalSinePowerOffMultiples
-abbrev exercise_4_3_32_b := @Bruckner.ElementaryRealAnalysis.Chapter09.p577_l33_corrected
+abbrev exercise_4_3_32_b := @FunctionSums.sineNonabsolute
 
 abbrev SineSeriesWithPositivePower := @example_4_3_22 -- 229:52-58
 abbrev QuotientOfRadicals := @exercise_4_3_8_a -- 239:37-43
