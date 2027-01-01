@@ -23,31 +23,6 @@ theorem proposition_A_4_4 (n : ℕ) : CompleteSpace (E n) := by
   exact (p247_l70 u).mpr fun i => cauchySeq_tendsto_of_complete (p250_l24 hu i)
 abbrev EuclideanCompleteByCoordinates := @proposition_A_4_4 -- 250:15-45
 
-abbrev theorem_A_4_11 := @theorem_7_4_11
-abbrev CompactnessBySubsequences := @theorem_A_4_11 -- 253:46-254:48
-
-abbrev p253_l48 := @p283_l14
-abbrev FiniteVisitObstruction := @p253_l48 -- 253:48-254:10
-
-abbrev p254_l11 := @p283_l28
-abbrev RecurrentPointOfSequence := @p254_l11 -- 254:11-13
-
-theorem p254_l13 {u : ℕ → X} (c : IsCompact K) (h : ∀ n, u n ∈ K) :
-    ∃ x ∈ K, ∃ φ : ℕ → ℕ, StrictMono φ ∧
-      (∀ j, dist (u (φ j)) x < recip j) ∧ SeqLim (u ∘ φ) x := by
-  obtain ⟨x, hx, ψ, m, t⟩ := c.tendsto_subseq h
-  obtain ⟨θ, e, d⟩ := extraction_forall_of_eventually
-    (P := fun j k => dist (u (ψ k)) x < recip j)
-    (fun j => t.eventually (ball_mem_nhds x (recipPos j)))
-  exact ⟨x, hx, ψ ∘ θ, m.comp e, d, t.comp e.tendsto_atTop⟩
-abbrev ReciprocalSubsequenceRate := @p254_l13 -- 254:13-17
-
-abbrev p254_l21 := @p284_l12
-abbrev EnlargeSeparatedCenters := @p254_l21 -- 254:18-42
-
-abbrev p254_l43 := @p283_l47
-abbrev NoCauchySubsequence := @p254_l43 -- 254:43-48
-
 theorem p254_l49 {u : ℕ → ℝ} (h : definition_7_1_12 (range u)) :
     ∃ x, ∃ φ : ℕ → ℕ, StrictMono φ ∧ SeqLim (u ∘ φ) x := by
   obtain ⟨x, _, k⟩ := tendsto_subseq_of_bounded (x := u) (boundBridge.mp h)

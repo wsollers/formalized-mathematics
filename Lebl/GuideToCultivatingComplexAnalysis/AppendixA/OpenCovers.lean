@@ -92,11 +92,293 @@ private theorem growingCover {K : Set ℝ} {U : ℕ → Set ℝ}
 def innerIntervals (n : ℕ) : Set ℝ :=
   Set.Ioo (1 / ((n : ℝ) + 3)) (1 - 1 / ((n : ℝ) + 3))
 
+/-- Sequential compactness on p. 252. Every sequence in K has
+a subsequence converging to a point of K. -/
+def p252_l45 (K : Set X) : Prop :=
+  ∀ u : ℕ → X, (∀ n, u n ∈ K) →
+    ∃ v : ℕ → X, IsSubsequence u v ∧ ∃ p ∈ K, SequenceLimit v p
+abbrev InSetSubsequenceProperty := @p252_l45 -- 252:45-48
+
+/-- The index map in Definition A.3.1 records the terms chosen
+for the subsequence. Keep the same limit and its membership
+in K in both directions. -/
+theorem inSetSubsequenceProperty_iff {K : Set X} :
+    InSetSubsequenceProperty K ↔ IsSeqCompact K := by
+  constructor
+  · intro subsequences u member
+    obtain ⟨v, ⟨indices, increasing, selected⟩, p, inSet, converges⟩ := subsequences u member
+    subst v
+    exact ⟨p, inSet, indices, increasing, converges⟩
+  · intro compact u member
+    obtain ⟨p, inSet, indices, increasing, converges⟩ := compact member
+    exact ⟨u ∘ indices, ⟨indices, increasing, rfl⟩, p, inSet, converges⟩
+
+/-- A Lebesgue number uses full ambient balls at all points
+of K, even if K is a proper subset of the space. -/
+def p253_l51 {ι : Type*} (K : Set X) (U : ι → Set X) (r : ℝ) : Prop :=
+  0 < r ∧ ∀ x ∈ K, ∃ i, Metric.ball x r ⊆ U i
+abbrev LebesgueCoverNumber := @p253_l51 -- 253:51
+
+/-- The half-radius inclusion in Figure A.10. -/
+theorem shiftedHalfBall {x y : X} {r : ℝ} (inside : y ∈ Metric.ball x (r / 2)) :
+    Metric.ball y (r / 2) ⊆ Metric.ball x r := by
+  intro z near
+  apply Metric.mem_ball.mpr
+  calc
+    dist z x ≤ dist z y + dist y x := dist_triangle _ _ _
+    _ < r / 2 + r / 2 := add_lt_add (Metric.mem_ball.mp near) (Metric.mem_ball.mp inside)
+    _ = r := add_halves r
+abbrev p253_l14 := @shiftedHalfBall
+abbrev NestHalfBalls := @p253_l14 -- 253:12-29
+
+/-- If no radius works, pick one failing center at each
+reciprocal scale. Near a fixed point of K, a containing
+member of the cover excludes all late centers. -/
+theorem escapingCoverCenters {K : Set X} {ι : Type*} {U : ι → Set X}
+    (cover : AmbientOpenCover K U) (failure : ¬ ∃ r, LebesgueCoverNumber K U r) :
+    ∃ u : ℕ → X, (∀ n, u n ∈ K ∧ ∀ i, ¬ Metric.ball (u n) (reciprocalTerm n) ⊆ U i) ∧
+      ∀ x ∈ K, ∃ r > 0, ∀ᶠ n in Filter.atTop, u n ∉ Metric.ball x r := by
+  have bad (n : ℕ) : ∃ y ∈ K, ∀ i, ¬ Metric.ball y (reciprocalTerm n) ⊆ U i := by
+    by_contra none
+    apply failure
+    refine ⟨reciprocalTerm n, (ReciprocalsLoseLimit.1 n).1, ?_⟩
+    intro y member
+    by_contra missed
+    exact none ⟨y, member, fun i fits => missed ⟨i, fits⟩⟩
+  choose u centers outside using bad
+  refine ⟨u, fun n => ⟨centers n, outside n⟩, ?_⟩
+  intro x member
+  obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (cover.2 member)
+  obtain ⟨ε, positive, fits⟩ := (OpenAndClosedCriteria (U i)).1.mp (cover.1 i) x inside
+  obtain ⟨M, small⟩ := exists_nat_one_div_lt (half_pos positive)
+  refine ⟨ε / 2, half_pos positive, Filter.eventually_atTop.mpr ⟨M, ?_⟩⟩
+  intro n later near
+  have smaller : reciprocalTerm n ≤ reciprocalTerm M :=
+    one_div_le_one_div_of_le (by positivity) (add_le_add_left (Nat.cast_le.mpr later) 1)
+  apply outside n i
+  calc
+    Metric.ball (u n) (reciprocalTerm n) ⊆ Metric.ball (u n) (reciprocalTerm M) :=
+      Metric.ball_subset_ball smaller
+    _ ⊆ Metric.ball (u n) (ε / 2) := Metric.ball_subset_ball small.le
+    _ ⊆ Metric.ball x ε := NestHalfBalls near
+    _ ⊆ U i := fits
+abbrev p253_l08 := @escapingCoverCenters
+abbrev CentersAvoidEachPoint := @p253_l08 -- 253:8-18
+
+/-- Lemma A.4.10. At the limit of an in-set subsequence,
+the forbidden neighborhood must contain a late center. -/
+theorem lemma_A_4_10 {K : Set X} {ι : Type*} (compact : IsSeqCompact K)
+    {U : ι → Set X} (cover : AmbientOpenCover K U) :
+    ∃ r, LebesgueCoverNumber K U r := by
+  by_contra failure
+  obtain ⟨u, centers, avoids⟩ := CentersAvoidEachPoint cover failure
+  obtain ⟨v, ⟨indices, increasing, selected⟩, p, member, converges⟩ :=
+    inSetSubsequenceProperty_iff.mpr compact u (fun n => (centers n).1)
+  subst v
+  obtain ⟨r, positive, eventuallyOutside⟩ := avoids p member
+  obtain ⟨M, outside⟩ := Filter.eventually_atTop.mp eventuallyOutside
+  obtain ⟨N, close⟩ := LimitByTails.mp converges r positive
+  let j := max M N
+  have late : M ≤ indices j := (le_max_left M N).trans (increasing.id_le j)
+  exact outside _ late (Metric.mem_ball.mpr (close j (le_max_right M N)))
+abbrev UniformCoverRadius := @lemma_A_4_10 -- 253:3-32
+
+/-- Lebl's intervals with integer endpoints. -/
+def integerIntervals (n : ℤ) : Set ℝ := Set.Ioo n ((n : ℝ) + 2)
+
+/-- Halve both endpoints of each interval. -/
+def halfIntegerIntervals (n : ℤ) : Set ℝ :=
+  Set.Ioo ((n : ℝ) / 2) (((n : ℝ) + 2) / 2)
+
+/-- Split the unit interval containing x at its midpoint.
+The left half uses the preceding index. -/
+private theorem fitHalfRadius (x : ℝ) :
+    ∃ n : ℤ, Metric.ball x (1 / 2) ⊆ integerIntervals n := by
+  let n := ⌊x⌋
+  have lower : (n : ℝ) ≤ x := Int.floor_le x
+  have upper : x < (n : ℝ) + 1 := Int.lt_floor_add_one x
+  rw [(SymmetricIntervals x _).1]
+  by_cases left : x < (n : ℝ) + 1 / 2
+  · refine ⟨n - 1, ?_⟩
+    intro y inside
+    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
+    rw [integerIntervals, Set.mem_Ioo, Int.cast_sub, Int.cast_one]
+    constructor <;> linarith
+  · refine ⟨n, ?_⟩
+    intro y inside
+    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
+    exact Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩
+
+/-- Supplied details for the second cover. Doubling the
+center and the test point reduces the inclusion to the
+first cover. At 1/4 any larger ball contains both 0 and
+1/2, which no one open interval of this cover can do. -/
+private theorem bestQuarterRadius :
+    IsGreatest {r | LebesgueCoverNumber (Set.Icc (-10) 10) halfIntegerIntervals r}
+      (1 / 4) := by
+  constructor
+  · refine ⟨by norm_num, ?_⟩
+    intro x _
+    obtain ⟨n, fits⟩ := fitHalfRadius (2 * x)
+    refine ⟨n, ?_⟩
+    rw [(SymmetricIntervals (2 * x) _).1] at fits
+    rw [(SymmetricIntervals x _).1]
+    intro y inside
+    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
+    have doubled : 2 * y ∈ integerIntervals n :=
+      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
+    obtain ⟨lower, upper⟩ := Set.mem_Ioo.mp doubled
+    exact Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩
+  · intro r works
+    by_contra! larger
+    obtain ⟨n, fits⟩ := works.2 (1 / 4) (by constructor <;> norm_num)
+    rw [(SymmetricIntervals (1 / 4) r).1] at fits
+    have zero : (0 : ℝ) ∈ halfIntegerIntervals n :=
+      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
+    have half : (1 / 2 : ℝ) ∈ halfIntegerIntervals n :=
+      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
+    have below : (n : ℝ) < 0 := by linarith [(Set.mem_Ioo.mp zero).1]
+    have above : (-1 : ℝ) < n := by linarith [(Set.mem_Ioo.mp half).2]
+    have negative : n < 0 := by exact_mod_cast below
+    have greater : -1 < n := by exact_mod_cast above
+    omega
+
+/-- The two covers of [-10,10] on p. 253. Each ball
+contains its center, so the inclusions also give coverage. -/
+theorem p253_l33 :
+    AmbientOpenCover (Set.Icc (-10) 10) integerIntervals ∧
+    LebesgueCoverNumber (Set.Icc (-10) 10) integerIntervals (1 / 2) ∧
+    AmbientOpenCover (Set.Icc (-10) 10) halfIntegerIntervals ∧
+    IsGreatest {r | LebesgueCoverNumber (Set.Icc (-10) 10) halfIntegerIntervals r}
+      (1 / 4) := by
+  have covers {U : ℤ → Set ℝ} {r : ℝ} (openSets : ∀ n, IsOpen (U n))
+      (works : LebesgueCoverNumber (Set.Icc (-10) 10) U r) :
+      AmbientOpenCover (Set.Icc (-10) 10) U := by
+    refine ⟨openSets, ?_⟩
+    intro x member
+    obtain ⟨n, fits⟩ := works.2 x member
+    exact Set.mem_iUnion.mpr ⟨n, fits (Metric.mem_ball_self works.1)⟩
+  have first : LebesgueCoverNumber (Set.Icc (-10) 10) integerIntervals (1 / 2) :=
+    ⟨by norm_num, fun x _ => fitHalfRadius x⟩
+  exact ⟨covers (fun _ => isOpen_Ioo) first, first,
+    covers (fun _ => isOpen_Ioo) bestQuarterRadius.1, bestQuarterRadius⟩
+abbrev TwoGridRadii := @p253_l33 -- 253:33-45
+
+/-- First claim of Theorem A.4.11. Count the indices visiting
+each ball, so repeated terms cause no difficulty. -/
+theorem p253_l48 {K : Set X} {u : ℕ → X} (member : ∀ n, u n ∈ K)
+    (few : ∀ p ∈ K, ∃ r > 0, {i | u i ∈ Metric.ball p r}.Finite) : ¬ IsCompact K := by
+  intro compact
+  choose radius positive finite using fun p : K => few p p.property
+  let balls (p : K) := Metric.ball p.val (radius p)
+  have cover : AmbientOpenCover K balls := by
+    refine ⟨fun p => (BallMarginAndClosedBall p.val (positive p)).1, ?_⟩
+    intro x inside
+    exact Set.mem_iUnion.mpr ⟨⟨x, inside⟩, Metric.mem_ball_self (positive ⟨x, inside⟩)⟩
+  obtain ⟨t, covers⟩ := selectFiniteSubcover compact balls cover
+  have visits : (⋃ p ∈ t, {i | u i ∈ balls p}).Finite :=
+    t.finite_toSet.biUnion (fun p _ => finite p)
+  apply Set.infinite_univ (α := ℕ)
+  apply visits.subset
+  intro i _
+  obtain ⟨p, selected, inside⟩ := Set.mem_iUnion₂.mp (covers (member i))
+  exact Set.mem_iUnion₂.mpr ⟨p, selected, inside⟩
+abbrev FiniteVisitObstruction := @p253_l48 -- 253:48-254:10
+
+/-- Thus one point of K has infinitely many visits at every scale. -/
+theorem p254_l11 {K : Set X} {u : ℕ → X} (compact : IsCompact K)
+    (member : ∀ n, u n ∈ K) :
+    ∃ p ∈ K, ∀ r > 0, {i | u i ∈ Metric.ball p r}.Infinite := by
+  by_contra none
+  refine FiniteVisitObstruction member (fun p inside => ?_) compact
+  by_contra noRadius
+  exact none ⟨p, inside, fun r positive finite => noRadius ⟨r, positive, finite⟩⟩
+abbrev RecurrentPointOfSequence := @p254_l11 -- 254:11-13
+
+/-- Start with a visit to the unit ball. Each next visit
+must come later and lie in the next smaller reciprocal ball. -/
+theorem p254_l13 {K : Set X} {u : ℕ → X} (compact : IsCompact K)
+    (member : ∀ n, u n ∈ K) :
+    ∃ p ∈ K, ∃ indices : ℕ → ℕ, StrictMono indices ∧
+      (∀ j, dist (u (indices j)) p < reciprocalTerm j) ∧
+      SequenceLimit (u ∘ indices) p := by
+  obtain ⟨p, inside, recurrent⟩ := RecurrentPointOfSequence compact member
+  have visits (j : ℕ) := recurrent (reciprocalTerm j) (ReciprocalsLoseLimit.1 j).1
+  obtain ⟨first, near⟩ := (visits 0).nonempty
+  choose later close after using fun j previous => (visits (j + 1)).exists_gt previous
+  let indices : ℕ → ℕ := Nat.rec first later
+  have increasing : StrictMono indices := strictMono_nat_of_lt_succ (fun j => after j (indices j))
+  have bounds (j : ℕ) : dist (u (indices j)) p < reciprocalTerm j := by
+    cases j with
+    | zero => exact Metric.mem_ball.mp near
+    | succ k => exact Metric.mem_ball.mp (close k (indices k))
+  exact ⟨p, inside, indices, increasing, bounds,
+    VanishingUpperBound.mpr ⟨reciprocalTerm, fun j => (bounds j).le, reciprocalTermsToZero⟩⟩
+abbrev ReciprocalSubsequenceRate := @p254_l13 -- 254:13-17
+
+/-- Figure A.11. Choose a member containing the full radius
+ball at each center, then take a point missed by their union. -/
+theorem p254_l21 {K : Set X} {ι : Type*} {U : ι → Set X} {r : ℝ}
+    (uniform : LebesgueCoverNumber K U r)
+    (noFinite : ∀ t : Finset ι, ¬ K ⊆ ⋃ i ∈ t, U i) (s : Finset K) :
+    ∃ x ∈ K, ∀ y ∈ s, r ≤ dist x y.val := by
+  classical
+  choose index fits using fun p : K => uniform.2 p p.property
+  obtain ⟨x, member, missed⟩ := Set.not_subset.mp (noFinite (s.image index))
+  refine ⟨x, member, fun y selected => le_of_not_gt (fun near => ?_)⟩
+  exact missed (Set.mem_iUnion₂.mpr ⟨index y, Finset.mem_image_of_mem index selected,
+    fits y (Metric.mem_ball.mpr near)⟩)
+abbrev EnlargeSeparatedCenters := @p254_l21 -- 254:18-42
+
+/-- In each proposed Cauchy tail even two successive terms
+of the subsequence remain at least δ apart. -/
+theorem p254_l43 {u : ℕ → X} {δ : ℝ} (positive : 0 < δ)
+    (separated : ∀ i j, i ≠ j → δ ≤ dist (u i) (u j))
+    {indices : ℕ → ℕ} (increasing : StrictMono indices) :
+    ¬ CauchySeq (u ∘ indices) := by
+  intro cauchy
+  obtain ⟨M, close⟩ := definition_A_4_1.mp cauchy δ positive
+  exact (separated _ _ (increasing (Nat.lt_succ_self M)).ne).not_gt
+    (close M le_rfl (M + 1) (Nat.le_succ M))
+abbrev NoCauchySubsequence := @p254_l43 -- 254:43-48
+
+/-- Theorem A.4.11. Recurrence gives the required subsequence.
+Conversely, if a finite subcover never appears, iterate the
+step in Figure A.11 to obtain an infinite separated sequence. -/
+theorem theorem_A_4_11 {K : Set X} :
+    IsCompact K ↔ ∀ u : ℕ → X, (∀ n, u n ∈ K) →
+      ∃ p ∈ K, ∃ indices : ℕ → ℕ, StrictMono indices ∧ SequenceLimit (u ∘ indices) p := by
+  constructor
+  · intro compact u member
+    obtain ⟨p, inside, indices, increasing, _, limit⟩ := ReciprocalSubsequenceRate compact member
+    exact ⟨p, inside, indices, increasing, limit⟩
+  intro subsequences
+  have sequential : IsSeqCompact K := fun {u} member => subsequences u member
+  apply FiniteSubcoverCriterion.mpr
+  intro ι U cover
+  obtain ⟨δ, uniform⟩ := UniformCoverRadius sequential cover
+  by_contra none
+  have noFinite (t : Finset ι) : ¬ K ⊆ ⋃ i ∈ t, U i := fun covers => none ⟨t, covers⟩
+  obtain ⟨centers, _, apart⟩ := exists_seq_of_forall_finset_exists (fun _ : K => True)
+    (fun earlier later => δ ≤ dist later.val earlier.val) (by
+      intro s _
+      obtain ⟨x, member, outside⟩ := EnlargeSeparatedCenters uniform noFinite s
+      exact ⟨⟨x, member⟩, trivial, outside⟩)
+  let u (n : ℕ) := (centers n).val
+  have separated (i j : ℕ) (distinct : i ≠ j) : δ ≤ dist (u i) (u j) := by
+    rcases lt_or_gt_of_ne distinct with before | after
+    · rw [dist_comm]
+      exact apart _ _ before
+    · exact apart _ _ after
+  obtain ⟨p, _, indices, increasing, limit⟩ := subsequences u (fun n => (centers n).property)
+  exact NoCauchySubsequence uniform.1 separated increasing (proposition_A_4_2 limit)
+abbrev CompactnessBySubsequences := @theorem_A_4_11 -- 253:46-254:48
+
 /-- The forward reference on p. 251 to Example A.4.12.
 Real Bolzano–Weierstrass follows here by choosing a monotone
 subsequence. Both weak bounds persist at its limit. -/
 private theorem closedSegmentCompact (a b : ℝ) : IsCompact (Set.Icc a b) := by
-  apply IsSeqCompact.isCompact
+  apply CompactnessBySubsequences.mpr
   intro u member
   obtain ⟨indices, order⟩ := exists_increasing_or_nonincreasing_subseq (· < ·) u
   have lower (n : ℕ) : a ≤ (u ∘ indices) n := (member _).1
@@ -491,177 +773,5 @@ theorem p252_l39 {a b : ℝ} (ordered : a < b) :
   rw [apart _ _ different, add_halves] at tooClose
   exact (lt_irrefl _) tooClose
 abbrev NoncompactContinuousFunctionBall := @p252_l39 -- 252:39-44
-
-/-- Sequential compactness on p. 252. Every sequence in K has
-a subsequence converging to a point of K. -/
-def p252_l45 (K : Set X) : Prop :=
-  ∀ u : ℕ → X, (∀ n, u n ∈ K) →
-    ∃ v : ℕ → X, IsSubsequence u v ∧ ∃ p ∈ K, SequenceLimit v p
-abbrev InSetSubsequenceProperty := @p252_l45 -- 252:45-48
-
-/-- The index map in Definition A.3.1 records the terms chosen
-for the subsequence. Keep the same limit and its membership
-in K in both directions. -/
-theorem inSetSubsequenceProperty_iff {K : Set X} :
-    InSetSubsequenceProperty K ↔ IsSeqCompact K := by
-  constructor
-  · intro subsequences u member
-    obtain ⟨v, ⟨indices, increasing, selected⟩, p, inSet, converges⟩ := subsequences u member
-    subst v
-    exact ⟨p, inSet, indices, increasing, converges⟩
-  · intro compact u member
-    obtain ⟨p, inSet, indices, increasing, converges⟩ := compact member
-    exact ⟨u ∘ indices, ⟨indices, increasing, rfl⟩, p, inSet, converges⟩
-
-/-- A Lebesgue number uses full ambient balls at all points
-of K, even if K is a proper subset of the space. -/
-def p253_l51 {ι : Type*} (K : Set X) (U : ι → Set X) (r : ℝ) : Prop :=
-  0 < r ∧ ∀ x ∈ K, ∃ i, Metric.ball x r ⊆ U i
-abbrev LebesgueCoverNumber := @p253_l51 -- 253:51
-
-/-- The half-radius inclusion in Figure A.10. -/
-theorem shiftedHalfBall {x y : X} {r : ℝ} (inside : y ∈ Metric.ball x (r / 2)) :
-    Metric.ball y (r / 2) ⊆ Metric.ball x r := by
-  intro z near
-  apply Metric.mem_ball.mpr
-  calc
-    dist z x ≤ dist z y + dist y x := dist_triangle _ _ _
-    _ < r / 2 + r / 2 := add_lt_add (Metric.mem_ball.mp near) (Metric.mem_ball.mp inside)
-    _ = r := add_halves r
-abbrev p253_l14 := @shiftedHalfBall
-abbrev NestHalfBalls := @p253_l14 -- 253:12-29
-
-/-- If no radius works, pick one failing center at each
-reciprocal scale. Near a fixed point of K, a containing
-member of the cover excludes all late centers. -/
-theorem escapingCoverCenters {K : Set X} {ι : Type*} {U : ι → Set X}
-    (cover : AmbientOpenCover K U) (failure : ¬ ∃ r, LebesgueCoverNumber K U r) :
-    ∃ u : ℕ → X, (∀ n, u n ∈ K ∧ ∀ i, ¬ Metric.ball (u n) (reciprocalTerm n) ⊆ U i) ∧
-      ∀ x ∈ K, ∃ r > 0, ∀ᶠ n in Filter.atTop, u n ∉ Metric.ball x r := by
-  have bad (n : ℕ) : ∃ y ∈ K, ∀ i, ¬ Metric.ball y (reciprocalTerm n) ⊆ U i := by
-    by_contra none
-    apply failure
-    refine ⟨reciprocalTerm n, (ReciprocalsLoseLimit.1 n).1, ?_⟩
-    intro y member
-    by_contra missed
-    exact none ⟨y, member, fun i fits => missed ⟨i, fits⟩⟩
-  choose u centers outside using bad
-  refine ⟨u, fun n => ⟨centers n, outside n⟩, ?_⟩
-  intro x member
-  obtain ⟨i, inside⟩ := Set.mem_iUnion.mp (cover.2 member)
-  obtain ⟨ε, positive, fits⟩ := (OpenAndClosedCriteria (U i)).1.mp (cover.1 i) x inside
-  obtain ⟨M, small⟩ := exists_nat_one_div_lt (half_pos positive)
-  refine ⟨ε / 2, half_pos positive, Filter.eventually_atTop.mpr ⟨M, ?_⟩⟩
-  intro n later near
-  have smaller : reciprocalTerm n ≤ reciprocalTerm M :=
-    one_div_le_one_div_of_le (by positivity) (add_le_add_left (Nat.cast_le.mpr later) 1)
-  apply outside n i
-  calc
-    Metric.ball (u n) (reciprocalTerm n) ⊆ Metric.ball (u n) (reciprocalTerm M) :=
-      Metric.ball_subset_ball smaller
-    _ ⊆ Metric.ball (u n) (ε / 2) := Metric.ball_subset_ball small.le
-    _ ⊆ Metric.ball x ε := NestHalfBalls near
-    _ ⊆ U i := fits
-abbrev p253_l08 := @escapingCoverCenters
-abbrev CentersAvoidEachPoint := @p253_l08 -- 253:8-18
-
-/-- Lemma A.4.10. At the limit of an in-set subsequence,
-the forbidden neighborhood must contain a late center. -/
-theorem lemma_A_4_10 {K : Set X} {ι : Type*} (compact : IsSeqCompact K)
-    {U : ι → Set X} (cover : AmbientOpenCover K U) :
-    ∃ r, LebesgueCoverNumber K U r := by
-  by_contra failure
-  obtain ⟨u, centers, avoids⟩ := CentersAvoidEachPoint cover failure
-  obtain ⟨v, ⟨indices, increasing, selected⟩, p, member, converges⟩ :=
-    inSetSubsequenceProperty_iff.mpr compact u (fun n => (centers n).1)
-  subst v
-  obtain ⟨r, positive, eventuallyOutside⟩ := avoids p member
-  obtain ⟨M, outside⟩ := Filter.eventually_atTop.mp eventuallyOutside
-  obtain ⟨N, close⟩ := LimitByTails.mp converges r positive
-  let j := max M N
-  have late : M ≤ indices j := (le_max_left M N).trans (increasing.id_le j)
-  exact outside _ late (Metric.mem_ball.mpr (close j (le_max_right M N)))
-abbrev UniformCoverRadius := @lemma_A_4_10 -- 253:3-32
-
-/-- Lebl's intervals with integer endpoints. -/
-def integerIntervals (n : ℤ) : Set ℝ := Set.Ioo n ((n : ℝ) + 2)
-
-/-- Halve both endpoints of each interval. -/
-def halfIntegerIntervals (n : ℤ) : Set ℝ :=
-  Set.Ioo ((n : ℝ) / 2) (((n : ℝ) + 2) / 2)
-
-/-- Split the unit interval containing x at its midpoint.
-The left half uses the preceding index. -/
-private theorem fitHalfRadius (x : ℝ) :
-    ∃ n : ℤ, Metric.ball x (1 / 2) ⊆ integerIntervals n := by
-  let n := ⌊x⌋
-  have lower : (n : ℝ) ≤ x := Int.floor_le x
-  have upper : x < (n : ℝ) + 1 := Int.lt_floor_add_one x
-  rw [(SymmetricIntervals x _).1]
-  by_cases left : x < (n : ℝ) + 1 / 2
-  · refine ⟨n - 1, ?_⟩
-    intro y inside
-    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
-    rw [integerIntervals, Set.mem_Ioo, Int.cast_sub, Int.cast_one]
-    constructor <;> linarith
-  · refine ⟨n, ?_⟩
-    intro y inside
-    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
-    exact Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩
-
-/-- Supplied details for the second cover. Doubling the
-center and the test point reduces the inclusion to the
-first cover. At 1/4 any larger ball contains both 0 and
-1/2, which no one open interval of this cover can do. -/
-private theorem bestQuarterRadius :
-    IsGreatest {r | LebesgueCoverNumber (Set.Icc (-10) 10) halfIntegerIntervals r}
-      (1 / 4) := by
-  constructor
-  · refine ⟨by norm_num, ?_⟩
-    intro x _
-    obtain ⟨n, fits⟩ := fitHalfRadius (2 * x)
-    refine ⟨n, ?_⟩
-    rw [(SymmetricIntervals (2 * x) _).1] at fits
-    rw [(SymmetricIntervals x _).1]
-    intro y inside
-    obtain ⟨lo, hi⟩ := Set.mem_Ioo.mp inside
-    have doubled : 2 * y ∈ integerIntervals n :=
-      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
-    obtain ⟨lower, upper⟩ := Set.mem_Ioo.mp doubled
-    exact Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩
-  · intro r works
-    by_contra! larger
-    obtain ⟨n, fits⟩ := works.2 (1 / 4) (by constructor <;> norm_num)
-    rw [(SymmetricIntervals (1 / 4) r).1] at fits
-    have zero : (0 : ℝ) ∈ halfIntegerIntervals n :=
-      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
-    have half : (1 / 2 : ℝ) ∈ halfIntegerIntervals n :=
-      fits (Set.mem_Ioo.mpr ⟨by linarith, by linarith⟩)
-    have below : (n : ℝ) < 0 := by linarith [(Set.mem_Ioo.mp zero).1]
-    have above : (-1 : ℝ) < n := by linarith [(Set.mem_Ioo.mp half).2]
-    have negative : n < 0 := by exact_mod_cast below
-    have greater : -1 < n := by exact_mod_cast above
-    omega
-
-/-- The two covers of [-10,10] on p. 253. Each ball
-contains its center, so the inclusions also give coverage. -/
-theorem p253_l33 :
-    AmbientOpenCover (Set.Icc (-10) 10) integerIntervals ∧
-    LebesgueCoverNumber (Set.Icc (-10) 10) integerIntervals (1 / 2) ∧
-    AmbientOpenCover (Set.Icc (-10) 10) halfIntegerIntervals ∧
-    IsGreatest {r | LebesgueCoverNumber (Set.Icc (-10) 10) halfIntegerIntervals r}
-      (1 / 4) := by
-  have covers {U : ℤ → Set ℝ} {r : ℝ} (openSets : ∀ n, IsOpen (U n))
-      (works : LebesgueCoverNumber (Set.Icc (-10) 10) U r) :
-      AmbientOpenCover (Set.Icc (-10) 10) U := by
-    refine ⟨openSets, ?_⟩
-    intro x member
-    obtain ⟨n, fits⟩ := works.2 x member
-    exact Set.mem_iUnion.mpr ⟨n, fits (Metric.mem_ball_self works.1)⟩
-  have first : LebesgueCoverNumber (Set.Icc (-10) 10) integerIntervals (1 / 2) :=
-    ⟨by norm_num, fun x _ => fitHalfRadius x⟩
-  exact ⟨covers (fun _ => isOpen_Ioo) first, first,
-    covers (fun _ => isOpen_Ioo) bestQuarterRadius.1, bestQuarterRadius⟩
-abbrev TwoGridRadii := @p253_l33 -- 253:33-45
 
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA

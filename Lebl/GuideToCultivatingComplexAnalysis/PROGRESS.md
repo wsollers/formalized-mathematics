@@ -27,10 +27,10 @@ results of proof checking.
 | Chapter 8, Weierstrass Factorization | 195–207 | 19 | 101 | 5 | 2 | 108 |
 | Chapter 9, Rational Approximation | 208–219 | 25 | 105 | 3 | 2 | 110 |
 | Chapter 10, Analytic Continuation | 220–230 | 23 | 94 | 9 | 4 | 107 |
-| Appendix A, Metric Spaces | 231–265 | 79 | 187 | 100 | 6 | 293 |
+| Appendix A, Metric Spaces | 231–265 | 79 | 188 | 99 | 6 | 293 |
 | Appendix B, Results From Basic Analysis | 266–293 | 38 | 57 | 133 | 6 | 196 |
 | Appendix C, Basic Notation and Terminology | 294 | 0 | 1 | 21 | 0 | 22 |
-| Cumulative | 6–294 | 607 | 1926 | 351 | 37 | 2314 |
+| Cumulative | 6–294 | 607 | 1927 | 350 | 37 | 2314 |
 
 Chapter 1 includes §§1.1–1.5, including the optional cross ratio. There
 are 8, 5, 9, 7 and 4 exercise headings respectively. The 36 exercise
@@ -1375,8 +1375,8 @@ on (0,1). An endpoint of a containing member escapes each
 finite family. One member covers the singleton. For the
 forward reference to Example A.4.12, take a monotone
 subsequence and pass both weak bounds to its limit. The
-last step uses Mathlib's implication from sequential
-compactness to compactness, as in Theorem A.4.11.
+last step now applies the Guide's proof of Theorem A.4.11
+to obtain compactness from sequential compactness.
 
 For Exercise A.4.2 the supplied proof repeats the singleton
 argument of Example A.4.8 at each point. The selected indices
@@ -1454,6 +1454,19 @@ cover doubles both the center and the test point. A ball
 about 1/4 of radius greater than 1/4 contains both 0 and
 1/2, which cannot lie together in any one of the rescaled
 open intervals.
+
+Theorem A.4.11 (theorem_A_4_11, pp. 253–254) follows both
+of Lebl's constructions. A finite union of balls with finitely
+many visits misses an index. At the resulting recurrent point,
+choose successively later visits at reciprocal radii and apply
+Proposition A.3.5. Conversely, use Lemma A.4.10 and Figure A.11
+to select a point missed by the cover members chosen so far.
+If the process never stops, its separated sequence has no
+Cauchy subsequence. By Proposition A.4.2 this precludes the
+convergent subsequence promised by sequential compactness.
+The five intermediate claims share this proof in OpenCovers.
+Its declarations precede Example A.4.8 for the forward
+reference on p. 251.
 
 Six literal items remain open. The claim on page 235, Exercise A.2.9 and
 Proposition A.4.9 need a nonempty ambient space for a center bound.
