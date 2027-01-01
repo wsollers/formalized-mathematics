@@ -492,4 +492,25 @@ theorem p252_l39 {a b : ℝ} (ordered : a < b) :
   exact (lt_irrefl _) tooClose
 abbrev NoncompactContinuousFunctionBall := @p252_l39 -- 252:39-44
 
+/-- Sequential compactness on p. 252. Every sequence in K has
+a subsequence converging to a point of K. -/
+def p252_l45 (K : Set X) : Prop :=
+  ∀ u : ℕ → X, (∀ n, u n ∈ K) →
+    ∃ v : ℕ → X, IsSubsequence u v ∧ ∃ p ∈ K, SequenceLimit v p
+abbrev InSetSubsequenceProperty := @p252_l45 -- 252:45-48
+
+/-- The index map in Definition A.3.1 records the terms chosen
+for the subsequence. Keep the same limit and its membership
+in K in both directions. -/
+theorem inSetSubsequenceProperty_iff {K : Set X} :
+    InSetSubsequenceProperty K ↔ IsSeqCompact K := by
+  constructor
+  · intro subsequences u member
+    obtain ⟨v, ⟨indices, increasing, selected⟩, p, inSet, converges⟩ := subsequences u member
+    subst v
+    exact ⟨p, inSet, indices, increasing, converges⟩
+  · intro compact u member
+    obtain ⟨p, inSet, indices, increasing, converges⟩ := compact member
+    exact ⟨u ∘ indices, ⟨indices, increasing, rfl⟩, p, inSet, converges⟩
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
