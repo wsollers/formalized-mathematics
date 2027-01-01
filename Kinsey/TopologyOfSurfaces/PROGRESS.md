@@ -15,15 +15,15 @@ Statements whose corrected version is unproved stay open.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 180 | 0 | 2 | 35 | 217 | 14/21 fully drafted, 1 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 155 | 1 | 3 | 34 | 193 | 16/20 fully drafted, 1 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 157 | 1 | 3 | 32 | 193 | 16/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 153 | 4 | 6 | 11 | 174 | 12/15 fully drafted, 3 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 104 | 1 | 6 | 10 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 105 | 13 | 3 | 11 | 132 | 12/13 fully drafted, 1 partial |
+| Chapter09, §§9.1–9.2 | 190–204 | 107 | 13 | 3 | 9 | 132 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 111 | 2 | 5 | 16 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 211 | 4 | 10 | 33 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1671 | 61 | 51 | 160 | 1943 | 191/218 as printed, 5 repaired, 12 partial, 10 outstanding |
+| Book | 7–261 | 1675 | 61 | 51 | 156 | 1943 | 192/218 as printed, 5 repaired, 11 partial, 10 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -162,17 +162,22 @@ $(7,21,14)$ (`exercise_5_15_3_torus`). The sixteen faces of Exercise 5.16
 are identified with the Klein bottle in the same way, and flipping one side gives a
 [second eight-vertex triangulation](Chapter05/KleinTriangulations.lean) that no
 renaming matches with the first (`p115_l11`). This does **not** establish
-sphere peeling, geometric uniqueness of the regular solids or the
+geometric uniqueness of the regular solids or the
 homeomorphism types of all the meshes.
 
 The standard closed surfaces are [pairwise different](Chapter05/Distinct.lean)
 (`p096_l07`, p. 90): functions without square roots count the handles or
-crosscaps, and a further obstruction separates the two families. For finite
-triangulations of closed connected surfaces the Euler number is a topological
-invariant, and together with orientability it classifies them
-([`theorem_5_13_triangulated`, `theorem_5_14_triangulated`](Chapter05/EulerInvariant.lean)).
-Theorems 5.13 and 5.14 themselves stay open: arbitrary cell complexes, surfaces
-with boundary and the existence of a triangulation are not covered.
+crosscaps, and a further obstruction separates the two families.
+
+[Theorems 5.10 and 5.13](Chapter05/EulerInvariance.lean) are proved for
+arbitrary finite two-complexes, and 5.13 also for surfaces with boundary.
+The book cuts into triangles and then follows the moves. Here the Euler number
+is two less the rank of the circle-valued maps off one interior point, counted
+up to maps with a continuous angle; this rank does not mention the complex.
+For finite triangulations of closed connected surfaces the Euler number together
+with orientability [classifies](Chapter05/EulerInvariant.lean) them
+(`theorem_5_14_triangulated`). Theorem 5.14 itself stays open, because the
+existence of a triangulation is not proved.
 
 Exercise 5.10 (p. 107) is [settled](Chapter05/Reclassified.lean) for the three
 triangle lists and the three remaining polygons. Each proof computes the
@@ -285,13 +290,13 @@ distinguishes the printed degree shift, orientation and noncycle claims
 from their qualified versions.
 
 Chapter 9 inventories 21 exercise records under 13 headings. Of these,
-19 have drafts as stated, including both junction checks and the full
+all have drafts as stated, including both junction checks and the full
 associating homotopy in 9.8. Exercise 9.2 [classifies](Chapter09/GlyphTypes.lean)
 all 36 letters and digits up to homotopy type.
-For 9.6 the sphere is drafted, and 9.5 handles the torus. A general
-punctured-polygon deformation and cellular spine computations do not
-identify the geometric spines of every punctured standard surface.
-Cumulatively 316 of 343 exercise records have drafts as stated.
+For 9.6 a homeomorphism first moves the missing point to the middle of the
+polygon; the [punctured polygon](Chapter09/PuncturedPolygons.lean) then
+contracts to a bouquet of circles, one for each pair of sides.
+Cumulatively 318 of 343 exercise records have drafts as stated.
 
 The drafts cover homotopy invariance in both the finite simplicial and
 singular models, retractions, based loop arithmetic, a noncommuting example
@@ -310,7 +315,7 @@ have drafts, including three observations in 10.6, the three counts in
 10.8 and all four seam systems in 10.9. The last identification in each
 printed system acts on the lower face alone, leaving an exposed upper
 face. None is a boundaryless three-manifold, so no conditional orientation
-classification is required. Cumulatively 332 of 359 exercise records have
+classification is required. Cumulatively 334 of 359 exercise records have
 drafts as stated.
 
 The drafts derive Brouwer's theorem by subdivision, the antipodal
@@ -342,7 +347,7 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 74 have drafts, 2 are corrected and 8 are open (406 of 443 drafted
+`exercise`, 74 have drafts, 2 are corrected and 8 are open (408 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
 coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.15, 11.17, 11.21 and 11.22
 have partial results. The sketch exercises use formulas, directed
@@ -392,22 +397,22 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 160 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 156 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 431 have drafts, 9 are corrected
-and 28 are open.
-At heading level, 191 are fully drafted as stated. Five more have
-separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 12 are partial and
+Of 468 records of kind `exercise`, 433 have drafts, 9 are corrected
+and 26 are open.
+At heading level, 192 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 11 are partial and
 10 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (69 open items): triangulation,
-surfaces with boundary, arbitrary cell complexes and map coloring.
+The largest gaps are in Chapters 4–5 (67 open items): triangulation,
+classification with boundary and map coloring.
 Later gaps include general cellular invariance and refinements, covering
 and spine identifications, Hurewicz and recognition results, separation in
 higher dimensions, ambient extension, intrinsic index theory and geometric Stokes.

@@ -97,6 +97,7 @@ import Kinsey.TopologyOfSurfaces.Chapter04.MeshDevelop
 import Kinsey.TopologyOfSurfaces.Chapter04.TenTriangles
 import Kinsey.TopologyOfSurfaces.Chapter04.NineVertexTorus
 import Kinsey.TopologyOfSurfaces.Chapter04.ClosedLists
+import Kinsey.TopologyOfSurfaces.Chapter04.Homogeneous
 import Kinsey.TopologyOfSurfaces.Chapter05.Forests
 import Kinsey.TopologyOfSurfaces.Chapter05.Graphs
 import Kinsey.TopologyOfSurfaces.Chapter05.Valence
@@ -141,6 +142,16 @@ import Kinsey.TopologyOfSurfaces.Chapter05.Caps
 import Kinsey.TopologyOfSurfaces.Chapter05.BoundaryLists
 import Kinsey.TopologyOfSurfaces.Chapter05.LargeBoundaryList
 import Kinsey.TopologyOfSurfaces.Chapter05.KleinTriangulations
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleGerms
+import Kinsey.TopologyOfSurfaces.Chapter05.AnglePlane
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleBonds
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleSurfaces
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleRank
+import Kinsey.TopologyOfSurfaces.Chapter05.AnglePatches
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleNets
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleArcs
+import Kinsey.TopologyOfSurfaces.Chapter05.AngleCells
+import Kinsey.TopologyOfSurfaces.Chapter05.EulerInvariance
 import Kinsey.TopologyOfSurfaces.Chapter06.Chains
 import Kinsey.TopologyOfSurfaces.Chapter06.Boundary
 import Kinsey.TopologyOfSurfaces.Chapter06.EdgeEnds
@@ -226,6 +237,7 @@ import Kinsey.TopologyOfSurfaces.Chapter09.Spiral
 import Kinsey.TopologyOfSurfaces.Chapter09.Comparison
 import Kinsey.TopologyOfSurfaces.Chapter09.LoopClasses
 import Kinsey.TopologyOfSurfaces.Chapter09.SurfaceLoops
+import Kinsey.TopologyOfSurfaces.Chapter09.PuncturedPolygons
 import Kinsey.TopologyOfSurfaces.Chapter09.ThreeSphere
 import Kinsey.TopologyOfSurfaces.Chapter10.Sperner
 import Kinsey.TopologyOfSurfaces.Chapter10.Balls

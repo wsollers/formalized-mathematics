@@ -335,6 +335,16 @@ of intermediate facts and imported Mathlib files are not separate book items.
   the regular shell and its realization in `MeshSpace`. Transporting
   the tetrahedral charts would give four projective triangles, so the
   nonsphericity proof needs no classification of surfaces.
+* Theorems 5.10 and 5.13 take any complex of Definition 4.2 with largest cell
+  dimension two whose realization, as a subspace, is the surface. The cells
+  need no attaching maps, and the ambient space is arbitrary. A surface
+  with boundary is meant as in Definition 4.6. `Winding S` is the group of
+  continuous maps from `S` to the circle modulo those with a continuous
+  angle. Removing the open faces leaves the graph of vertices and edges,
+  where its rank is e − v + 1; filling all face centers
+  but one lowers the rank by f − 1. Neither the peeling of 5.10 nor the
+  common subdivision of 5.13 is used, so the records for these steps
+  (`p104_l07_faces`, `p110_l26_refinement`, `p111_l15`) keep their own status.
 * `Normal` records an orientation bit (`true` for nonorientable), genus and
   number of removed discs. The untwisted genus-zero case starts from the
   sphere. Genus formulas use rationals to avoid truncation. `BoundaryParam`
@@ -619,14 +629,18 @@ of intermediate facts and imported Mathlib files are not separate book items.
   presentation calculation, not a claim of contractibility. For the
   filled torus use product cells: the meridian is filled, the boundary
   torus bounds the volume and the longitudinal edge survives.
+* In Exercise 9.6 a standard surface is any space homeomorphic to the
+  standard polygon with its sides glued. The result is a homotopy
+  equivalence with a bouquet and equality of the singular groups. The ranks
+  are then those of the cellular chain complex of the bouquet, as in 9.5.
 * The punctured square has the maximum norm. Its radial homotopy fixes
   the boundary and descends through a quotient identifying points only
   there. The torus bouquet consists of the coordinate circles through
   $(1,1)$; translation changes the puncture. The singular isomorphism
   to the bouquet and the one-vertex cellular calculation are separate
   conclusions. For the other polygon words the spine calculation uses
-  an edge per pair and one vertex. Identifying the glued rim with this
-  graph remains a separate problem.
+  an edge per pair and one vertex. `exercise_9_6_handles` and
+  `exercise_9_6_crosscaps` identify the glued rim with this graph.
 * A path product `p.trans q` runs `p` first. Categorical endomorphisms
   multiply in the reverse order, so `LoopGroup` takes the opposite of
   `FundamentalGroup`. `p201_l10` records the convention on classes.
