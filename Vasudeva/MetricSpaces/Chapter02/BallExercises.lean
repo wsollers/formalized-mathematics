@@ -29,6 +29,7 @@ theorem exercise_2_5_2_strict [Nontrivial X] (unit : UnitDiscrete X) (x : X) :
   exact ⟨rfl, rfl, subset_univ _, fun covers => different (covers (mem_univ y))⟩
 abbrev DiscreteClosureGap := @exercise_2_5_2_strict
 
+-- `different` added because of Errata Vasudeva-021.
 theorem exercise_2_5_3 (different : x ≠ y) :
     0 < dist x y / 2 ∧ Disjoint (ball x (dist x y / 2)) (ball y (dist x y / 2)) :=
   ⟨half_pos (dist_pos.mpr different), ball_disjoint_ball (by linarith)⟩

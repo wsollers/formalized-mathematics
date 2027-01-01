@@ -45,6 +45,7 @@ theorem p026_l36_counterexample :
     norm_num
 abbrev DoubleToleranceInsufficient := p026_l36_counterexample
 
+-- Holds from a later index, because of Errata Vasudeva-005.
 theorem equation_0_4_corrected (x : RationalCauchy) {α : ℚ} (positive : 0 < α) :
     ∃ start, ∀ n ≥ start, |Real.mk x - (x n : ℝ)| < (α : ℝ) := by
   obtain ⟨start, close⟩ := x.cauchy₂ (half_pos positive)
@@ -93,6 +94,7 @@ theorem corollary_0_11_4 {ξ η : ℝ} (positive : 0 < ξ) : ∃ n : ℕ, 0 < n 
     (mul_lt_mul_of_pos_left small (by positivity))
 abbrev ArchimedeanMultiples := @corollary_0_11_4
 
+-- Errata Vasudeva-006: the proof uses the weak triangle inequality.
 theorem p027_l33 {x : RealSequence} (cauchy : CauchySeq x) :
     ∃ y : RationalCauchy, (∀ n, |x n - (y n : ℝ)| < 1 / ((n : ℝ) + 1)) ∧
       Tendsto x atTop (𝓝 (Real.mk y)) := by
@@ -140,6 +142,7 @@ abbrev TriangleCanBeEquality := p028_l25_counterexample
 section OrderedField
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
 
+-- Errata Vasudeva-007 and 008: no bound lies in `S`, and the last inequality is weak.
 theorem p028_l31 {S : Set K} {base : K} (member : base ∈ S) (bounded : BddAbove S) (n : ℕ) :
     ∃ k : ℕ, (base + ((k : K) + 1) / (n + 1 : K) ∈ upperBounds S) ∧
       (∀ j : ℕ, j < k → base + ((j : K) + 1) / (n + 1 : K) ∉ upperBounds S) ∧

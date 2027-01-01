@@ -62,6 +62,7 @@ theorem p181_l08_counterexample :
   exact (not_lt_of_ge member.1) member.2
 abbrev OneCellHasNoInteriorGridPoint := p181_l08_counterexample
 
+-- `enough` added because of Errata Vasudeva-038.
 theorem p181_l08_corrected {a b ε : ℝ} (ordered : a < b) (positive : 0 < ε)
     {n : ℕ} (enough : 2 ≤ n) (fine : (b-a)/ε < n)
     {A : Set ℝ} (chosen : ∀ k : ℕ, k < n → grid a b n k ∈ A ∨ grid a b n (k+1) ∈ A) :

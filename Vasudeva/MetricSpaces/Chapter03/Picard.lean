@@ -146,6 +146,7 @@ theorem p146_l19_counterexample :
 abbrev ZeroFieldRadiusException := p146_l19_counterexample
 
 -- 146:11-147:9 The chosen radius keeps the integral step in the vertical band.
+-- `picardRadius` is `a` when `K = 0`, because of Errata Vasudeva-030.
 theorem p146_l11 {K : ℝ} (width : 0 < a) (height : 0 < b)
     (supremum : IsLUB ((fun p => |uncurry f p|) ''
       (Icc (x₀-a) (x₀+a) ×ˢ Icc (y₀-b) (y₀+b))) K) :

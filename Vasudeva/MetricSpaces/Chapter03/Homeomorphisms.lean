@@ -146,6 +146,7 @@ theorem p127_l19 {f : X → Y} (preserves : Isometry f) :
 abbrev IsometricEmbeddingProperties := @p127_l19
 
 -- 127:23-24 Onto isometries are homeomorphisms whereas doubling is not isometric.
+-- `X ≃ᵢ Y` is an isometry onto `Y`, because of Errata Vasudeva-027.
 theorem p127_l23 (e : X ≃ᵢ Y) :
     (∃ h : X ≃ₜ Y, ∀ x, h x = e x) ∧ ¬Isometry example_3_5_2_i := by
   refine ⟨⟨e.toHomeomorph, fun _ => rfl⟩, fun preserves => ?_⟩

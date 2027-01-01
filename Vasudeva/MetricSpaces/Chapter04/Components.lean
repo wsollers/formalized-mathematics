@@ -22,6 +22,7 @@ theorem theorem_4_1_16_counterexample :
   exact i.elim
 abbrev EmptyFamilyObstruction := theorem_4_1_16_counterexample
 
+-- `[Nonempty ι]` added because of Errata Vasudeva-036.
 theorem theorem_4_1_16_corrected {ι : Type*} [Nonempty ι] {family : ι → Set X}
     (together : ∀ i, IsConnected (family i)) (common : (⋂ i, family i).Nonempty) :
     IsConnected (⋃ i, family i) := by

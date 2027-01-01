@@ -142,6 +142,7 @@ theorem p157_l25_counterexample :
 abbrev NegativeBoundEmptyDomain := p157_l25_counterexample
 
 -- 157:25-37 The same nonnegative absolute bound can be preserved.
+-- `nonnegative` added because of Errata Vasudeva-034.
 theorem exercise_3_8_22_bound {F : Set ℝ} (closed : IsClosed F) (f : C(F, ℝ)) {M : ℝ}
     (nonnegative : 0 ≤ M) (bound : ∀ x, |f x| ≤ M) :
     ∃ g : C(ℝ, ℝ), (∀ x, |g x| ≤ M) ∧ g.restrict F = f := by

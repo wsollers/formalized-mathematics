@@ -58,6 +58,7 @@ theorem p108_l30_counterexample (k n : ℕ) :
   linarith [(fits inside).2]
 abbrev PositiveIndexGapException := p108_l30_counterexample
 
+-- `k : ℤ` because of Errata Vasudeva-022.
 theorem p108_l30_corrected {a b : ℝ} (n : ℕ) (small : (1/3 : ℝ)^(n+1) < (b-a)/6) :
     ∃ k : ℤ, (ternaryGap k n).Nonempty ∧ ternaryGap k n ⊆ Ioo a b := by
   rw [div_pow, one_pow, div_lt_div_iff₀ (by positivity) (by norm_num), pow_succ] at small

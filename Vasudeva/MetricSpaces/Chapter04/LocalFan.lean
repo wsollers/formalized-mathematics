@@ -48,6 +48,7 @@ def rayTrace (U : Set closedBaseFan) (n : ℕ) : Set U :=
   {p | p.val.val ∈ arm (stepRadius n) (Icc 0 1)}
 
 -- Relative neighborhoods avoiding the vertex see isolated nonzero slopes.
+-- `positive` (the vertex is avoided) added because of Errata Vasudeva-037.
 theorem p171_l03_corrected (U : Set closedBaseFan) (near : U ∈ 𝓝 axisCenter)
     (positive : ∀ p ∈ U, 0 < p.val.1) :
     ∃ n, (rayTrace U n).Nonempty ∧ rayTrace U n ≠ univ ∧ IsClopen (rayTrace U n) := by

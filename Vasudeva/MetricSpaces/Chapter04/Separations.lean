@@ -235,6 +235,7 @@ theorem theorem_4_1_3_iv_counterexample :
     isClopen_empty⟩
 abbrev EmptyProperClopen := theorem_4_1_3_iv_counterexample
 
+-- `S.Nonempty` added because of Errata Vasudeva-035.
 theorem theorem_4_1_3_iv_corrected (X : Type*) [MetricSpace X] :
     Disconnected X ↔ ∃ S : Set X, S.Nonempty ∧ S ≠ univ ∧ IsClopen S := by
   constructor

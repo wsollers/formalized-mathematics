@@ -180,6 +180,7 @@ theorem p090_l36_counterexample :
   exact eq_empty_of_forall_notMem fun x member => x.property.not_ge member.2.le
 abbrev EmptyTraceException := p090_l36_counterexample
 
+-- `\ {∅}` added because of Errata Vasudeva-014.
 theorem p090_l36_corrected (basis : definition_2_3_4 B) (countable : B.Countable) (Y : Set X) :
     let traces := (preimage (Subtype.val : Y → X) '' B) \ {∅}
     traces.Countable ∧ definition_2_3_4 traces ∧ SecondCountableTopology Y := by

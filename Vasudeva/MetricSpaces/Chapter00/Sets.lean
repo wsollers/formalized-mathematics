@@ -103,6 +103,7 @@ theorem p010_l50_counterexample :
   exact Bool.false_ne_true (first.symm.trans second)
 abbrev ConstantMapMergesSingletons := p010_l50_counterexample
 
+-- Only one inclusion, because of Errata Vasudeva-001.
 theorem p010_l50_corrected (f : X → Y) (family : ι → Set X) :
     f '' (⋂ i, family i) ⊆ ⋂ i, f '' family i :=
   image_iInter_subset family f

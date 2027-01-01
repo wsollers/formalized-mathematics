@@ -71,6 +71,7 @@ theorem p012_l30_counterexample :
     ¬ |(0 : ℝ) - 1| ≤ |(0 : ℝ) - 0| + |(0 : ℝ) - 0| := by norm_num
 abbrev RepeatedEndpointFails := p012_l30_counterexample
 
+-- Last term changed because of Errata Vasudeva-003.
 theorem p012_l30_corrected (x y z : K) : |x - y| ≤ |x - z| + |z - y| := by
   simpa only [sub_add_sub_cancel] using abs_add_le (x - z) (z - y)
 abbrev ThreePointTriangle := @p012_l30_corrected

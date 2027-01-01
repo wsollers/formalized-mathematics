@@ -158,6 +158,7 @@ theorem p200_l39_counterexample :
   simp [cutoffValue, x, basis] at coordinate
 abbrev TruncationCanLeaveSet := p200_l39_counterexample
 
+-- `A ⊆ Y` required because of Errata Vasudeva-044.
 theorem p200_l39_corrected (finitePower : p ≠ ∞) {Y : Set (PowerSpace ℝ p)}
     (bounded : ∃ M > 0, ∀ x ∈ Y, ‖x‖ ≤ M) (small : ∀ ε > 0, ∃ n, ∀ x ∈ Y, ‖tail n x‖ < ε)
     {ε : ℝ} (positive : 0 < ε) :

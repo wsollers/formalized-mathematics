@@ -66,6 +66,7 @@ theorem p192_l27_counterexample :
     (show (0 : ℝ) ∈ ({0,3} : Set ℝ) by simp)]
 abbrev DistantMemberDoesNotControlInfimum := p192_l27_counterexample
 
+-- Errata Vasudeva-041: the proof uses the infimum, not one point of `A`.
 theorem p192_l27_corrected (A : Set X) (x : X) (r : ℝ) :
     ball x (r - infDist x A) ⊆ {y | infDist y A < r} := by
   intro y near
@@ -85,6 +86,7 @@ theorem p193_l27_counterexample :
   simp [isCompact_univ]
 abbrev FullNeighborhoodHasEmptyComplement := p193_l27_counterexample
 
+-- `outside` added because of Errata Vasudeva-042.
 theorem p193_l27_corrected {K U : Set X} (compact : IsCompact K) (inhabited : K.Nonempty)
     (opened : IsOpen U) (inside : K ⊆ U) (outside : Uᶜ.Nonempty) :
     ∃ x ∈ K, 0 < infDist x Uᶜ ∧ IsMinOn (fun y => infDist y Uᶜ) K x ∧

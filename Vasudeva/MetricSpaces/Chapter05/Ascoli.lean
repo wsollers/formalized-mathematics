@@ -142,6 +142,7 @@ theorem p197_l34_counterexample (points : ℕ → UnitSegment) (δ : ℝ) :
   exact (lt_asymm lower upper)
 abbrev EqualEndpointsDoNotCover := p197_l34_counterexample
 
+-- Balls of radius `δ` because of Errata Vasudeva-043.
 theorem p197_l34_corrected {points : ℕ → UnitSegment} (dense : DenseRange points)
     {δ : ℝ} (positive : 0 < δ) :
     ∃ indices : Finset ℕ, ∀ x : UnitSegment, ∃ i ∈ indices, dist x (points i) < δ := by

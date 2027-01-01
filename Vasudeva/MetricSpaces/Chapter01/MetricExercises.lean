@@ -64,6 +64,7 @@ theorem p066_l28_counterexample :
   norm_num [separated, discrete, Real.dist_eq]
 abbrev MisplacedZeroToll := p066_l28_counterexample
 
+-- Zero is not shifted, because of Errata Vasudeva-013.
 theorem p066_l28_corrected (x y : ℝ) :
     let shift := fun t : ℝ => if 0 < t then t+1 else t
     dist (shift x) (shift y) = separated (Ioi 0) x y := by

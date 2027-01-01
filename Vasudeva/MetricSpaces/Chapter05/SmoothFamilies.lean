@@ -15,6 +15,7 @@ theorem p205_l41_counterexample :
     fun ⟨_, lower, upper⟩ => (not_lt_of_ge zero_le_one) (lower.trans upper)⟩
 abbrev ReversePairHasNoOrderedIntermediatePoint := p205_l41_counterexample
 
+-- `ordered` added because of Errata Vasudeva-046.
 theorem p205_l41_corrected {f g : ℝ → ℝ} (derivative : ∀ x ∈ UnitSegment,
     HasDerivWithinAt f (g x) UnitSegment x) (x y : UnitSegment) (ordered : x.val < y.val) :
     ∃ t ∈ Ioo x.val y.val, |(f x.val - f y.val)/(x.val-y.val)| = |g t| := by

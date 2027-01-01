@@ -91,6 +91,7 @@ theorem p217_l24_counterexample :
     dist (0:ℝ) 0 < margin ∧ ¬ margin + dist (0:ℝ) 0 < 1 := by norm_num
 abbrev MarginCanReachOriginalRadius := p217_l24_counterexample
 
+-- Weak middle inequality because of Errata Vasudeva-050.
 theorem p217_l24_corrected {r margin distance step : ℝ}
     (slack : margin ≤ r - distance) (short : step < margin) :
     margin + distance ≤ r ∧ step + distance < r := by constructor <;> linarith

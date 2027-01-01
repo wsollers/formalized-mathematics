@@ -144,6 +144,7 @@ theorem p152_l48_counterexample :
 abbrev EqualCompressionInputs := p152_l48_counterexample
 
 -- 152:48-56 For distinct inputs of the same sign the exact quotient gives strict decrease.
+-- `different` added because of Errata Vasudeva-029.
 theorem p152_l48_corrected {x y : ℝ} (sameSign : 0 < x*y) (different : x ≠ y) :
     dist (compressLine x) (compressLine y) = |x-y| / ((1+|x|)*(1+|y|)) ∧
     dist (compressLine x) (compressLine y) < dist x y := by
@@ -220,6 +221,7 @@ abbrev ClosedAngleCollision := exercise_3_8_9_counterexample
 
 open Real in
 -- 152:76-153:8 The half-open turn parametrizes the circle but cannot be homeomorphic to it.
+-- Half-open interval because of Errata Vasudeva-031.
 theorem exercise_3_8_9_corrected :
     let turn := fun t : Ico 0 (2*π) => Circle.exp t
     Continuous turn ∧ Bijective turn ∧ ¬IsHomeomorph turn := by
@@ -318,6 +320,7 @@ theorem exercise_3_8_11_counterexample :
 abbrev OpenInjectionNotOnto := exercise_3_8_11_counterexample
 
 -- 153:46-55 For a bijection either forward-image test characterizes homeomorphisms.
+-- `Bijective` replaces one-to-one because of Errata Vasudeva-032.
 theorem exercise_3_8_11_corrected {f : X → Y} (bijective : Bijective f) :
     IsHomeomorph f ↔ Continuous f ∧ (IsOpenMap f ∨ IsClosedMap f) := by
   refine ⟨fun homeo => ⟨homeo.continuous, Or.inl homeo.isOpenMap⟩, ?_⟩

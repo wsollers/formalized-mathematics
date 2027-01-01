@@ -82,6 +82,7 @@ theorem p204_l44_counterexample :
   simp [p204_l33]
 abbrev StationaryOrbitCannotStrictlyDecrease := p204_l44_counterexample
 
+-- Strict only before the fixed point is reached, because of Errata Vasudeva-029.
 theorem p204_l44_corrected (shrinks : p204_l33 T) {x : X} (fixed : T x = x) (start : X) :
     let error := fun n : ℕ => dist (T^[n] start) x
     Antitone error ∧ (∀ n, T^[n] start ≠ x → error (n+1) < error n) ∧

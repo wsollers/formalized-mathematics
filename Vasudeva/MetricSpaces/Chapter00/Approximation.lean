@@ -333,6 +333,7 @@ theorem p020_l47_counterexample :
     (1 : ℝ) - (1 / 2)^2 ≠ (1 + 4 / 3)⁻¹ := by norm_num
 abbrev ReciprocalParameterMismatch := p020_l47_counterexample
 
+-- `1 + β` in the denominator because of Errata Vasudeva-004.
 theorem p020_l47_corrected {δ : ℝ} (radius : 0 < δ) (small : δ < 1) :
     ∃ β : ℝ, 0 < β ∧ 1 - δ ^ 2 = (1 + β)⁻¹ ∧ ∀ n : ℕ, 0 < n →
       Real.sqrt n * (1 - δ ^ 2)^n ≤ β⁻¹ / Real.sqrt n := by

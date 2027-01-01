@@ -110,6 +110,7 @@ def insertZero {p : ℝ≥0∞} [Fact (1 ≤ p)] (positive : 0 < p.toReal)
     exact (lp.memℓp x).summable positive⟩
 
 -- 154:58-155:2 Prepending zero is an isometry for every finite exponent at least one.
+-- Errata Vasudeva-033: the distance includes the `p`-th root.
 theorem exercise_3_8_16 {p : ℝ≥0∞} [Fact (1 ≤ p)] (positive : 0 < p.toReal) :
     Isometry (insertZero positive) := by
   apply Isometry.of_dist_eq
@@ -240,6 +241,7 @@ theorem exercise_3_8_18_counterexample :
 abbrev IsometricInclusionNotHomeomorphic := exercise_3_8_18_counterexample
 
 -- 155:44-156:2 Isometric embeddings require surjectivity for a homeomorphism of the codomain.
+-- `onto` added because of Errata Vasudeva-027.
 theorem exercise_3_8_18_corrected {f : X → Y} (iso : Isometry f) (onto : Surjective f) :
     IsHomeomorph f := isHomeomorph_iff_exists_homeomorph.mpr ⟨(ontoEquivalence iso onto).toHomeomorph, rfl⟩
 abbrev OntoIsometryHomeomorphism := @exercise_3_8_18_corrected

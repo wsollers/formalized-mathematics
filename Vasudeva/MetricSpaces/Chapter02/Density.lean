@@ -22,6 +22,7 @@ theorem p092_l03_counterexample :
   exact dense.nonempty.ne_empty rfl
 abbrev DensityDoesNotDescend := p092_l03_counterexample
 
+-- The complement is that of the set itself, because of Errata Vasudeva-015.
 theorem p092_l03_corrected (D : Set X) : (Dense D ↔ interior Dᶜ = ∅) ∧ Dense (univ : Set X) :=
   ⟨by rw [interior_eq_empty_iff_dense_compl, compl_compl], dense_univ⟩
 abbrev ComplementInteriorDensity := @p092_l03_corrected

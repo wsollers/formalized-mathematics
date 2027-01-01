@@ -12,6 +12,7 @@ theorem p185_l38_counterexample :
     exact Set.Infinite.of_accPt point (finite_singleton 0)⟩
 abbrev SingletonWithoutAccumulationPoint := p185_l38_counterexample
 
+-- `infinite` added because of Errata Vasudeva-039.
 theorem p185_l38_corrected {S : Set ℝ} (bounded : IsBounded S) (infinite : S.Infinite) :
     ∃ x : ℝ, AccPt x (𝓟 S) := by
   obtain ⟨x, _, point⟩ := infinite.exists_accPt_of_subset_isCompact

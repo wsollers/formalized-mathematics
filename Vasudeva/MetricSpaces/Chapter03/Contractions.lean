@@ -140,6 +140,7 @@ theorem p141_l19_counterexample (x : X) (T : X → X) :
 abbrev StrictDecreaseFailsOnDiagonal := @p141_l19_counterexample
 
 -- 141:16-26 Strict decrease for distinct points is not enough.
+-- `x ≠ y` added because of Errata Vasudeva-029.
 theorem remark_3_7_5 :
     let halfLine := Ici (1:ℝ)
     CompleteSpace halfLine ∧ ∃ T : halfLine → halfLine,

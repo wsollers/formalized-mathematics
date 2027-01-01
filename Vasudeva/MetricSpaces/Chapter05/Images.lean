@@ -33,6 +33,7 @@ theorem proposition_5_3_4_counterexample :
   simp
 abbrev EmptyCompactSetHasNoExtremes := proposition_5_3_4_counterexample
 
+-- `inhabited` added because of Errata Vasudeva-040.
 theorem proposition_5_3_4_corrected {K : Set ℝ} (inhabited : K.Nonempty) (closed : IsClosed K)
     (bounded : IsBounded K) : sSup K ∈ K ∧ sInf K ∈ K :=
   ⟨closed.csSup_mem inhabited bounded.bddAbove, closed.csInf_mem inhabited bounded.bddBelow⟩

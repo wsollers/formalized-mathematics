@@ -46,6 +46,7 @@ theorem exercise_2_5_17 : ¬IsGδ rationalPoints :=
     (remark_2_4_2_v (X := ℝ)).2
 abbrev RationalsNotGDelta := exercise_2_5_17
 
+-- Errata Vasudeva-023: reduces to `Aᶜ` closed, not open.
 theorem exercise_2_5_19_thin (regular : IsOpen A ∨ IsClosed A) :
     interior (frontier A) = ∅ ∧ IsNowhereDense (frontier A) := by
   have empty : interior (frontier A) = ∅ := by
@@ -84,6 +85,7 @@ theorem p109_l23_counterexample (X : Type*) [MetricSpace X] :
   rintro ⟨x, r, positive, fits⟩
   exact (fits (mem_ball_self positive)).1
 abbrev EmptyOpenBallObstruction := @p109_l23_counterexample
+-- `G.Nonempty` added because of Errata Vasudeva-024.
 theorem exercise_2_5_21 (closed : IsClosed A) :
     IsNowhereDense A ↔ ∀ G : Set X, IsOpen G → G.Nonempty → ∃ x, ∃ r > 0, ball x r ⊆ G \ A := by
   rw [closed.isNowhereDense_iff, interior_eq_empty_iff_dense_compl, dense_iff_inter_open]

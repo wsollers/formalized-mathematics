@@ -28,6 +28,7 @@ abbrev EquivalenceClassesPartition := @p011_l15
 
 def sameBlock (blocks : ι → Set X) (x y : X) : Prop := ∃ i, x ∈ blocks i ∧ y ∈ blocks i
 
+-- `B.Nonempty` added because of Errata Vasudeva-002.
 theorem p011_l18 (blocks : ι → Set X) (apart : p009_l46 blocks)
     (cover : (⋃ i, blocks i) = univ) :
     Equivalence (sameBlock blocks) ∧

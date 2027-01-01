@@ -126,6 +126,7 @@ theorem p214_l27_counterexample :
   exact continuous_bot
 abbrev WrongAmbientTopologyForPreimages := p214_l27_counterexample
 
+-- Open in the domain `Z`, because of Errata Vasudeva-048.
 theorem p214_l27_corrected {f : Z → ∀ i, X i}
     (each : ∀ i, Continuous (p208_l27 i ∘ f)) (i : ι) {G : Set (X i)} (opened : IsOpen G) :
     IsOpen (f ⁻¹' p209_l40 i G : Set Z) :=
@@ -167,6 +168,7 @@ theorem p215_l18_counterexample :
   linarith
 abbrev OmittingSecondModulusFails := p215_l18_counterexample
 
+-- Minimum over every factor, because of Errata Vasudeva-049.
 theorem p215_l18_corrected [Fintype ι] [Nonempty ι] (f : Z → ∀ i, X i)
     {ε : ℝ} (positive : 0 < ε) (δ : ι → ℝ) (radii : ∀ i, 0 < δ i)
     (each : ∀ i x y, dist x y < δ i → dist (f x i) (f y i) < ε) :

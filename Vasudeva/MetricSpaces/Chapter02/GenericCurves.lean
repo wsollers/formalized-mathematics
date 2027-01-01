@@ -128,6 +128,7 @@ private lemma probes (u : ℝ) {P : ℝ} (positive : 0 < P) :
   · rw [show (u+(a+P/2))/P = 1/2 + (j : ℝ) by unfold a; field_simp; ring, shiftTent]
     exact (figure_2_7 _).1 ⟨by norm_num, le_rfl⟩
 
+-- Errata Vasudeva-018: the proof does not use a rectangle.
 theorem p100_l17 {σ : ℝ} (direction : |σ| = 1) (n : ℕ) :
     Dense (BoundedSlopeClass σ n)ᶜ := by
   intro f
@@ -194,6 +195,7 @@ theorem p099_l28_ii {σ : ℝ} (direction : |σ| = 1) (n : ℕ) :
   ⟨empty, (p099_l28_i σ n).isNowhereDense_iff.mpr empty⟩
 abbrev ThinSlopeClasses := @p099_l28_ii
 
+-- The one-sided derivative needs room in its direction because of Errata Vasudeva-017.
 theorem p099_l20 {σ : ℝ} (direction : |σ| = 1) :
     IsMeagre (sideDifferentiable σ) ∧ SecondCategory (sideDifferentiable σ)ᶜ := by
   have small := (isMeagre_iUnion fun n => (p099_l28_ii direction n).2.isMeagre).mono

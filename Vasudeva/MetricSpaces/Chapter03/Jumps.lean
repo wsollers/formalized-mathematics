@@ -104,6 +104,7 @@ theorem example_3_2_5_iii_irrational (listed : enumerates r) :
 abbrev DenseIrrationalContinuity := example_3_2_5_iii_irrational
 
 -- 118:80-84 At interior atoms even the irrational trace has incompatible limits.
+-- `inside` added because of Errata Vasudeva-026.
 theorem example_3_2_5_iii_jump {x : ℝ} (inside : x ∈ Ioo (0 : ℝ) 1) (atom : x ∈ range r) :
     ∀ A : Set ℝ, irrationalSegment ⊆ A → ¬∃ b, Tendsto (staircase r) (𝓝[A \ {x}] x) (𝓝 b) := by
   rintro A includes ⟨b, limit⟩

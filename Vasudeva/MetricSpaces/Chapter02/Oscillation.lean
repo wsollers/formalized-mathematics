@@ -63,6 +63,7 @@ abbrev PointOscillationByIntervals := definition_2_4_11_point
 theorem p103_l01 (f : ℝ → ℝ) (x a b : ℝ) :
     0 ≤ IntervalOscillation f a b ∧ 0 ≤ oscillation f x := ⟨bot_le, bot_le⟩
 abbrev OscillationsNonnegative := p103_l01
+-- Errata Vasudeva-019 and 020: two bounds in the printed proof are wrong.
 theorem proposition_2_4_12 (f : ℝ → ℝ) (x : ℝ) :
     oscillation f x = 0 ↔ ContinuousAt f x := Oscillation.eq_zero_iff_continuousAt _ _
 abbrev ZeroOscillationContinuity := proposition_2_4_12

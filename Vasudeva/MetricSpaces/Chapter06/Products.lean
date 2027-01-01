@@ -83,6 +83,7 @@ theorem p209_l42 (i : ι) : p209_l40 i (A i) = ({i} : Set ι).pi A := by
   simp [p209_l40, p208_l27, Set.mem_pi]
 abbrev CylinderRestrictsOneCoordinate := @p209_l42
 
+-- One shared product of free factors, because of Errata Vasudeva-047.
 theorem p209_l46 (indices : Finset ι) :
     (indices : Set ι).pi A = ⋂ i ∈ indices, p209_l40 i (A i) := by
   ext x

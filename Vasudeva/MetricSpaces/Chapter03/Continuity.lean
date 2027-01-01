@@ -134,6 +134,7 @@ theorem p114_l21_counterexample :
 abbrev RangeNeedNotContainClosure := p114_l21_counterexample
 
 -- 114:21-21 The inverse image argument needs only inclusion.
+-- Only an inclusion, because of Errata Vasudeva-025.
 theorem p114_l21_corrected (f : X → Y) (B : Set Y) :
     f '' (f ⁻¹' closure B) ⊆ closure B := image_preimage_subset _ _
 abbrev PullbackClosureInclusion := @p114_l21_corrected

@@ -163,6 +163,7 @@ theorem p098_l07 {F : ℕ → ℝ → ℝ} (tower : PrimitiveTower F) (n : ℕ)
   fun x inside => descendZero tower isOpen_univ n (fun t member => zeros t member.1) x ⟨inside, trivial⟩
 abbrev ZeroPrimitiveForcesZero := @p098_l07
 
+-- Errata Vasudeva-016: the proof works in neighborhoods relative to `[0, 1]`.
 theorem theorem_2_4_7 {F : ℕ → ℝ → ℝ} (tower : PrimitiveTower F)
     (cover : ∀ x ∈ segment, ∃ n : ℕ, F (n+1) x = 0) : ∀ x ∈ segment, F 0 x = 0 := by
   let Z := fun n : ℕ => {x : segment | F (n+1) x = 0}

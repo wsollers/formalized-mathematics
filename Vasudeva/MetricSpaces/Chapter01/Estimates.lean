@@ -20,6 +20,7 @@ theorem p042_l47_counterexample : compress 0 ≠ 1 / (1 + 1 / (0:ℝ)) := by
   norm_num [compress]
 abbrev ReciprocalAtZero := p042_l47_counterexample
 
+-- `positive` added because of Errata Vasudeva-010.
 theorem p042_l47_corrected {t : ℝ} (positive : 0 < t) : compress t = 1 / (1 + 1/t) := by
   unfold compress; field_simp; ring
 abbrev PositiveReciprocalCompression := @p042_l47_corrected

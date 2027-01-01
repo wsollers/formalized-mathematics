@@ -102,6 +102,7 @@ theorem exercise_5_6_9_counterexample :
   exact (positive.trans_le (le_csSup upper (mem_range_self endpoint))).ne'
 abbrev OneCurveFormulaFailsOnDiagonal := exercise_5_6_9_counterexample
 
+-- Uniform distance used because of Errata Vasudeva-045.
 theorem exercise_5_6_9_corrected : IsCompact shortSelfMaps := by
   have closed : IsClosed shortSelfMaps := by
     rw [show shortSelfMaps =

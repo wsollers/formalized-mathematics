@@ -72,6 +72,7 @@ abbrev RatioMonotonicityAndLimit := @p065_l12
 def rooted (p : ℝ) {n : ℕ} (x y : Fin n → ℂ) :=
   (∑ i, ‖x i - y i‖^p)^(1/p)
 
+-- `n ≤ 1` is an exception because of Errata Vasudeva-012.
 theorem exercise_1_6_2 (positive : 0 < p) (small : p < 1) (n : ℕ) :
     definition_1_2_1 (rooted p (n := n)) ↔ n ≤ 1 := by
   cases n with

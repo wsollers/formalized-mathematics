@@ -91,6 +91,7 @@ theorem p175_l18 {x y : ℚ} (ordered : x < y) :
   exact ⟨c, irrational, lower, upper, rationalCut irrational lower upper⟩
 abbrev SeparatingIrrationalCut := @p175_l18
 
+-- Separates distinct points only, because of Errata Vasudeva-021.
 theorem exercise_4_4_4 : TotallySeparatedSpace ℚ := by
   apply (definition_4_4_4 ℚ).mpr
   intro x y distinct

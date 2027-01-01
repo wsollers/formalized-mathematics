@@ -211,6 +211,7 @@ theorem p133_l31_counterexample :
 abbrev ArctangentThresholdEquality := p133_l31_counterexample
 
 -- 133:29-33 A strict threshold gives a strict error for acute tolerances.
+-- Strict cutoff because of Errata Vasudeva-028.
 theorem p133_l31_corrected {a x ε : ℝ} (positive : 0 < a) (member : a ≤ x)
     (acute : ε ∈ Ioo (0:ℝ) (π/2)) {n : ℕ}
     (large : (tan ε)⁻¹/a < (n+1:ℝ)) : |angles n x - angleLimit x| < ε := by
