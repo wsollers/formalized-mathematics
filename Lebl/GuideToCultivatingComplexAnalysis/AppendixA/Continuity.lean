@@ -8,9 +8,6 @@ namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric Filter
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
 
-abbrev p257_l27 := @p288_l13
-abbrev ContinuityAtAllPoints := @p257_l27 -- 257:27-27
-
 abbrev proposition_A_5_2 := @proposition_7_5_2
 abbrev ContinuityBySequences := @proposition_A_5_2 -- 257:28-47
 
