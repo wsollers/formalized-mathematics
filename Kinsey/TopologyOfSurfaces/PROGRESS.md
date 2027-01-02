@@ -21,9 +21,9 @@ Statements whose corrected version is unproved stay open.
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 223 | 4 | 11 | 23 | 261 | 21/25 drafted, 1 repaired, 3 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 230 | 4 | 11 | 16 | 261 | 23/25 drafted, 1 repaired, 1 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1748 | 61 | 62 | 92 | 1963 | 203/218 as printed, 5 repaired, 5 partial, 5 outstanding |
+| Book | 7–261 | 1755 | 61 | 62 | 85 | 1963 | 205/218 as printed, 5 repaired, 3 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -462,10 +462,10 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 76 have drafts, 2 are corrected and 6 are open (422 of 443 drafted
+`exercise`, 78 have drafts, 2 are corrected and 4 are open (424 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
-coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.21 and 11.22
-have partial results. The sketch exercises use formulas, directed
+coefficients, as is 11.23(1) (Errata Kinsey-007). Exercise 11.12
+has partial results. The sketch exercises use formulas, directed
 trajectories and contour data rather than drawings. The six readings in
 11.13 apply the supplied sector rule, not a proof of that rule.
 
@@ -499,12 +499,23 @@ coasts of any shape: the flow winds once (`exercise_11_15`), peaks and pits
 have index one and passes minus one (`p238_l07`), and the count is one, also
 with lakes (`p238_l12`, `exercise_11_17`).
 
+The [index theorem for surfaces](Chapter11/IndexSum.lean) (`theorem_11_17`,
+p. 236) is proved for every compact smooth surface. The index does not depend
+on the chart (`p241_l07`, p. 235), two fields with isolated zeros have the same
+index sum, and one field with the right sum comes from a triangulation. That
+field also has the local forms of [Figure 11.26](Chapter11/ModelFields.lean)
+(`figure_11_26`, p. 240). Exercises 11.21 and 11.22 follow for
+[sums of tori and of projective planes](Chapter11/HandledIndex.lean). The
+[sphere](Chapter11/SphereIndex.lean) with a small cap removed (`figure_11_22`)
+and the [lift to the sphere](Chapter11/LiftedFields.lean) of a field on the
+projective plane (`p243_l15`, p. 237) are proved too. The book's surgery on
+handles, Figures 11.23 to 11.25, is not used and stays open.
+
 The drafts distinguish continuous fields from locally unique C¹
 flows (`p228_l26`, Errata Kinsey-027), planar turns from degree in a homology coordinate, and smooth
 cubical Stokes from integration on arbitrary cells. Major gaps include
-sector geometry, intrinsic
-index and surgery arguments, and the general geometric integration
-theorems. Corrections include the portrait sign, contours with several flow
+sector geometry, the surgery pictures of §11.3, and the general geometric
+integration theorems. Corrections include the portrait sign, contours with several flow
 lines, the smoothness of an island height, the circle parameter, the order of
 integration (Errata Kinsey-028 and Kinsey-046 to Kinsey-049) and regularity
 for successive differentials. The displayed Green formula remains open.
@@ -527,16 +538,16 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,963 distinct item IDs, 92 matching open issues, 62 corrected items and
+1,963 distinct item IDs, 85 matching open issues, 62 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 447 have drafts, 9 are corrected
-and 12 are open.
-At heading level, 203 are fully drafted as stated. Five more have
-separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 5 are partial and
+Of 468 records of kind `exercise`, 449 have drafts, 9 are corrected
+and 10 are open.
+At heading level, 205 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 3 are partial and
 5 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
@@ -545,5 +556,5 @@ The largest gaps are in Chapters 4–5 (28 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, sphere recognition in higher dimensions, separation and
-ambient extension in higher dimensions, intrinsic index theory and geometric Stokes.
+ambient extension in higher dimensions, and geometric Stokes.
 The remaining work is issue resolution, not more pages.

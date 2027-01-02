@@ -1057,6 +1057,32 @@ of intermediate facts and imported Mathlib files are not separate book items.
 * In Exercise 11.17 the lakes are finitely many disjoint closed discs inside
   the island, and each shore is a regular level curve at its own height. The
   height is used only on the land, and critical points are counted there.
+* A `Window` is a smooth chart defined on a whole plane. `W.pull v` is a tangent
+  field read in the chart, with the frame changed by the derivative, and `site h v p`
+  is its index at `p` in some chart; `p241_l07` says that the chart does not
+  matter. As in Chapter 11.1 the dimension is at least two.
+* Theorem 11.17 (p. 236) assumes that the surface is compact. The Euler number on
+  the right is defined for finite complexes only (Definition 5.9, p. 97), and the
+  sum on the left is finite by Exercise 11.19 (p. 236), which asks for
+  compactness. The surface need not be connected. The proof does not follow the
+  book's cases: it deforms one field into another in charts, and compares with
+  the field of Figure 11.26.
+* Exercises 11.21 and 11.22 (p. 240) ask for a proof by surgery. Their records
+  hold the statement to be proved, for every smooth surface that is such a sum;
+  the proof is by Theorem 11.17 and not by surgery. The surgery itself is in the
+  open records for Figures 11.23 to 11.25.
+* In `figure_11_22` (p. 237) the winding on each side of the circle is read in the
+  stereographic chart that maps this side to a round disc. The value two is
+  derived from Theorem 11.17, while the book reads it from the figure.
+* In `p243_l15` (p. 237) the projective plane is a smooth surface `M` with a local
+  diffeomorphism from the sphere that identifies exactly the opposite points;
+  `antipodal_plane` shows that `M` is the plane of Example 7.17, and
+  `projective_smooth` gives such an `M`. The printed $\tilde v(x)=v(p(x))$
+  is read with the inverse of the derivative of $p$, because the two vectors lie in
+  different tangent planes.
+* In Figure 11.26 (p. 240) the source, hyperbolic point and sink are exact linear
+  models in suitable charts. The zeros inside the edges and triangles are the
+  points with equal weights.
 * Planar turns use a continuous logarithm along a positively traversed
   circuit, divided by $2\pi i$ after taking the endpoint difference.
   An edge contributes an integer after removal of the principal-log
