@@ -350,9 +350,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
   is finite, and is empty for the empty surface. The surface need not be
   connected. The proof covers it by discs, moves their rims by
   Theorem 10.16 until they cross finitely often, and cuts along them.
-* `exercise_4_11_compact` covers connected sums of compact surfaces only.
-  P. 78 (PDF 84) also triangulates a noncompact surface, so the record of
-  Exercise 4.11 stays open.
+* `exercise_4_11` (p. 78, PDF 84) takes two surfaces with triangulations in the
+  sense of `p083_l09`, which may be infinite, because the same page
+  triangulates a noncompact surface. They need not be connected. The discs
+  and the gluing are arbitrary and need not fit the triangulations.
+  `exercise_4_11_compact` adds that the sum of two compact surfaces has a
+  finite triangulation.
 * `coordinate T x v` is the barycentric coordinate of `x` at the vertex `v`,
   zero off its triangle. The open star of a side is where both end
   coordinates are positive, and the open star of a vertex is where its own
@@ -997,9 +1000,22 @@ of intermediate facts and imported Mathlib files are not separate book items.
   incidence conditions use reflexive containment for purity and distinct
   solids at a common face; nonorientability here uses the book's
   Klein-bottle criterion, not a general comparison with orientation covers.
+* `figure_10_21` (pp. 216–217, PDF 222–223) takes the parts of
+  the cube within distance r of the four corners P₁–P₄, for any r below half
+  an edge. The frontier of their image is a projective plane. That the vertex has no
+  ball neighborhood is proved separately: near it the space is a cone with an
+  antipodal identification, and removing the vertex would leave a small punctured
+  neighborhood with a nontrivial two-fold cover.
+  Definition 10.20 asks for two different solids at each square. With the whole cube as the
+  only solid every square lies on one solid, twice. So the
+  theorem first cuts the cube by its three middle squares into eight cubes.
 
 ## Chapter 11
 
+* `figure_11_17` (p. 233, PDF 239) compares the unit sphere with the surfaces of
+  one regular tetrahedron and one cube. Diffeomorphic has the meaning of
+  Definition 11.12, smoothness in the surrounding space both ways. A corner is
+  a point where every smooth curve in the surface has velocity zero.
 * `p230_l27` (p. 224, PDF 230:27–30) says that the bounded component of the
   complement of a Jordan curve, together with the curve, is a disc. It is
   proved with Theorem 10.16 in `Chapter10/Schoenflies.lean`.

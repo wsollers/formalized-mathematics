@@ -14,16 +14,16 @@ Statements whose corrected version is unproved stay open.
 | Chapter01, §1.1 | 7–12 | 46 | 2 | 1 | 0 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 204 | 0 | 5 | 13 | 222 | 18/21 fully drafted |
+| Chapter04, §§4.1–4.5 | 61–95 | 205 | 0 | 5 | 12 | 222 | 19/21 fully drafted |
 | Chapter05, §§5.1–5.5 | 96–121 | 177 | 1 | 6 | 15 | 199 | 19/20 fully drafted |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 160 | 4 | 6 | 4 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
-| Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 230 | 4 | 11 | 16 | 261 | 23/25 drafted, 1 repaired, 1 partial |
+| Chapter10, §§10.1–10.3 | 205–226 | 113 | 2 | 5 | 14 | 134 | 9/9 fully drafted |
+| Chapter11, §§11.1–11.4 | 227–252 | 231 | 4 | 11 | 15 | 261 | 23/25 drafted, 1 repaired, 1 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1756 | 61 | 62 | 84 | 1963 | 205/218 as printed, 5 repaired, 3 partial, 5 outstanding |
+| Book | 7–261 | 1759 | 61 | 62 | 81 | 1963 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -57,15 +57,17 @@ integer-indexed reciprocal cover is corrected too (Errata Kinsey-025).
 Boundedness of the ambient sequence space and infinite overlap without
 excluding empty opens are corrected (Errata Kinsey-032 and Kinsey-033).
 
-Chapter 4 inventories all 21 exercises in 59 records: 56 drafted, 3 open.
-The fully drafted headings are 4.1, 4.2, 4.4, 4.5, 4.7–4.10, 4.12–4.21.
-Exercises 4.3, 4.6 and 4.11 are open. Supplied proofs for Exercise 4.13 (p. 85)
+Chapter 4 inventories all 21 exercises in 59 records: 57 drafted, 2 open.
+The fully drafted headings are 4.1, 4.2, 4.4, 4.5 and 4.7–4.21.
+Exercises 4.3 and 4.6 are open. A [connected sum of triangulated
+surfaces](Chapter05/SumTriangulation.lean) is triangulated (`exercise_4_11`,
+p. 78), also with infinitely many triangles. Supplied proofs for Exercise 4.13 (p. 85)
 identify the bipyramid with a sphere (`exercise_4_13_1`) and the two
 tetrahedral shells with a disjoint sum of spheres (`exercise_4_13_4`).
 The supplied six-vertex triangulation for Exercise 4.10 (p. 76,
 `exercise_4_10`) identifies list 3 with the projective plane
 (`exercise_4_13_3`), and list 5 is the torus (`exercise_4_13_5`). Across
-Chapters 1–4, 163 of 168 exercise records have drafts as stated.
+Chapters 1–4, 164 of 168 exercise records have drafts as stated.
 
 The cutting and pasting of Theorem 4.14 (pp. 79–85) is proved for polygons
 (`figure_4_45` to `figure_4_57`), with the connected sums of Figures 4.27
@@ -166,7 +168,7 @@ exception. See
 `coverage/issues.json` for each unresolved statement.
 
 Chapter 5 inventories all 20 exercises in 46 records: 45 drafted, 1 open.
-The complete headings are 5.2–5.20; 5.1 is open. Across Chapters 1–5, 208 of 214 exercise records have
+The complete headings are 5.2–5.20; 5.1 is open. Across Chapters 1–5, 209 of 214 exercise records have
 drafts as stated. The supplied [classification](Chapter05/TreeCatalogue.lean)
 for Exercise 5.2 (`exercise_5_2`, p. 92) checks the 48 parent lists as
 drawings with vertices marked, including completeness and uniqueness.
@@ -301,7 +303,7 @@ drafted as stated, including all nine parts of Exercise 6.10. Exercise
 6.6 points to an exercise without a complex; its three parts are
 corrected to use Figure 6.9 (Errata Kinsey-023). All seven classifications in
 6.16 are drafted; six of them compute the second Betti number from the
-faces or the word. Cumulatively 248 of 257 exercise records
+faces or the word. Cumulatively 249 of 257 exercise records
 have drafts as stated.
 
 On p. 130 the [cycle decomposition](Chapter06/Comparisons.lean)
@@ -347,7 +349,7 @@ compact connected covers of the two-handled torus are exactly the
 noncompact covers are not described, so 7.11(3) stays open. The
 drawings of Example 7.20 and Exercises 7.13 and 7.14 are realized by
 [cutting both handles](Chapter07/HandleCuts.lean); their total spaces have
-five, three and six handles. Cumulatively 286 of 296 exercise records have
+five, three and six handles. Cumulatively 287 of 296 exercise records have
 drafts as stated.
 
 The drafts construct integral chain and quotient maps, including the
@@ -381,7 +383,7 @@ drafts as stated. Exercises 8.1, 8.2, 8.4–8.6 and 8.9–8.13 have drafts
 throughout. Exercise 8.3 still needs the geometric reduction to the
 standard diagram. The equilateral mesh in 8.7 and the directed prism in
 8.8(2) are corrected (Errata Kinsey-021 and Kinsey-022); 8.8(1) uses the
-rectangle orientation. Cumulatively 309 of 322 exercise records have
+rectangle orientation. Cumulatively 310 of 322 exercise records have
 drafts as stated.
 
 The finite simplicial work constructs barycentric subdivisions on the
@@ -404,7 +406,7 @@ all 36 letters and digits up to homotopy type.
 For 9.6 a homeomorphism first moves the missing point to the middle of the
 polygon; the [punctured polygon](Chapter09/PuncturedPolygons.lean) then
 contracts to a bouquet of circles, one for each pair of sides.
-Cumulatively 330 of 343 exercise records have drafts as stated.
+Cumulatively 331 of 343 exercise records have drafts as stated.
 
 The drafts cover homotopy invariance in both the finite simplicial and
 singular models, retractions, based loop arithmetic, a noncommuting example
@@ -429,7 +431,7 @@ have drafts, including three observations in 10.6, the three counts in
 10.8 and all four seam systems in 10.9. The last identification in each
 printed system acts on the lower face alone, leaving an exposed upper
 face. None is a boundaryless three-manifold, so no conditional orientation
-classification is required. Cumulatively 346 of 359 exercise records have
+classification is required. Cumulatively 347 of 359 exercise records have
 drafts as stated.
 
 The drafts derive Brouwer's theorem by subdivision, the antipodal
@@ -456,6 +458,10 @@ In the untwisted cube, the supplied displacement charts identify the
 interior and face balls (`figure_10_17`, p. 214), the four edge lunes
 (`figure_10_18`, pp. 214–215) and the eight vertex triangles (`p222_l04`,
 pp. 215–216), including the identifications on their common sides.
+In the cube of Example 10.19 the four corner pieces at the vertex have a
+[projective plane as frontier](Chapter10/FlippedCube.lean), so the vertex has no
+ball neighborhood, and [eight small cubes](Chapter10/FlippedCells.lean) make the
+space a pseudomanifold that is not a manifold (`figure_10_21`, pp. 216–217).
 The projection in Figure 10.6 (`p210_l02`, p. 204) now has all six cell
 images. Supplied proofs identify the complementary intervals on the
 transverse line (`p214_l23`, pp. 208–209) and contract loops in the round
@@ -464,7 +470,7 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 78 have drafts, 2 are corrected and 4 are open (424 of 443 drafted
+`exercise`, 78 have drafts, 2 are corrected and 4 are open (425 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
 coefficients, as is 11.23(1) (Errata Kinsey-007). Exercise 11.12
 has partial results. The sketch exercises use formulas, directed
@@ -475,6 +481,10 @@ The supplied [torus portraits](Chapter11/TorusPortraits.lean) for
 Exercise 11.23 on p. 240 (`exercise_11_23_1`, `exercise_11_23_2`) use
 modified coefficients with exact angular models. The earlier zero sets
 and first integral alone do not determine those portraits.
+
+The three surfaces of [Figure 11.17](Chapter11/Corners.lean) (`figure_11_17`,
+p. 233) are homeomorphic, and no two are diffeomorphic: a diffeomorphism
+keeps the number of corners, which is 0, 4 and 8.
 
 The degree of a sphere map is also read on
 [simplicial homology](Chapter11/SphereDegrees.lean), as in the proof of
@@ -540,21 +550,21 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,963 distinct item IDs, 84 matching open issues, 62 corrected items and
+1,963 distinct item IDs, 81 matching open issues, 62 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 449 have drafts, 9 are corrected
-and 10 are open.
-At heading level, 205 are fully drafted as stated. Five more have
+Of 468 records of kind `exercise`, 450 have drafts, 9 are corrected
+and 9 are open.
+At heading level, 206 are fully drafted as stated. Five more have
 separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 3 are partial and
-5 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
+4 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (28 open items): the
+The largest gaps are in Chapters 4–5 (27 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, sphere recognition in higher dimensions, separation and

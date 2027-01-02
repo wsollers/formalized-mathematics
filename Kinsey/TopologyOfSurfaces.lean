@@ -432,6 +432,13 @@ import Kinsey.TopologyOfSurfaces.Chapter11.SphereCharts
 import Kinsey.TopologyOfSurfaces.Chapter11.SphereIndex
 import Kinsey.TopologyOfSurfaces.Chapter11.LiftedFields
 import Kinsey.TopologyOfSurfaces.Chapter11.ProjectiveModel
+import Kinsey.TopologyOfSurfaces.Chapter11.Corners
+import Kinsey.TopologyOfSurfaces.Chapter04.TriangleDiscs
+import Kinsey.TopologyOfSurfaces.Chapter05.SumTriangulation
+import Kinsey.TopologyOfSurfaces.Chapter04.FoldedCells
+import Kinsey.TopologyOfSurfaces.Chapter10.ConePoints
+import Kinsey.TopologyOfSurfaces.Chapter10.FlippedCube
+import Kinsey.TopologyOfSurfaces.Chapter10.FlippedCells
 import Kinsey.TopologyOfSurfaces.Appendix.Groups
 import Kinsey.TopologyOfSurfaces.Appendix.Presentations
 import Kinsey.TopologyOfSurfaces.Appendix.Subgroups

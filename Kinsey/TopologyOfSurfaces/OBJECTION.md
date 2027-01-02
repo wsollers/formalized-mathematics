@@ -647,3 +647,14 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Nothing needed.
 - What would change our mind: A reading of the formula in which the inside of the tubes is removed too.
 - Verdict: error. Misprint: the figure and the next paragraph, where the tubes are part of the boundary of D′, show that the whole tubes are meant. With the tubes and the discs removed and the closure taken, D′ is a closed ball. The claim for dimension 2 on the same page, with edges, is right as printed.
+
+## Kinsey-059: Quarter-balls at the corners of the cube
+- Status: closed
+- Round: 1
+- Where: text after Figure 10.21, printed p. 217, PDF p. 223
+- Also affects: none. The boundary of the neighborhood is a projective plane, as the book says.
+- Book says: A neighborhood of the point P made from P₁, P₂, P₃, P₄ "is built from four 1/4-balls".
+- Why we doubt it: The four points are corners of the cube. A small ball around a corner meets the cube in an eighth of a ball.
+- Please search for: Nothing needed.
+- What would change our mind: Nothing; it follows from the shape of a cube.
+- Verdict: error. Misprint for 1/8-balls. The page before (p. 216, PDF 222) says "eight 1/8-balls" for the corners of the same cube. The four triangles in Figure 10.21 are right.
