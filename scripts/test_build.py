@@ -122,6 +122,16 @@ class BuildTests(unittest.TestCase):
         (self.book / "errata.tex").write_text("% \\erratum{Hunter-001}{p. 1}\n")
         self.assertTrue(any("unconfirmed errata" in e for e in check_build(self.root)))
 
+    def test_added_condition_needs_confirmed_errata(self):
+        manifest = self.book / "coverage/manifest.json"
+        self.write_corrected()
+        records = json.loads(manifest.read_text())
+        for name, expected in (("Hunter-001", []),
+                               ("Hunter-002", ["Book/one: unconfirmed errata Hunter-002"])):
+            records[0]["errata"] = name
+            manifest.write_text(json.dumps(records))
+            self.assertEqual(list(check_build(self.root)), expected)
+
     def test_open_record_without_module_and_open_repair(self):
         records = json.loads((self.coverage / "manifest.json").read_text())
         records[1]["file"] = None

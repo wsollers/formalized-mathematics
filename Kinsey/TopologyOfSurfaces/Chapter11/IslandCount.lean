@@ -107,6 +107,7 @@ abbrev CoastWindsOnce := @exercise_11_15
 isolated pass, read on any disc around the point without other critical
 points. -/
 theorem p238_l07 {x : Space 0} (d : Ball 0 ≃ₜ D) (u : Rim 0 ≃ₜ Rim 0) (near : D ∈ 𝓝 x)
+    -- C¹: added because of Errata Kinsey-047.
     (smooth : ∀ y ∈ D, ContDiffAt ℝ 1 h y) (only : ∀ y ∈ D, ∇ h y = 0 → y = x) :
     (IsLocalMax h x ∨ IsLocalMin h x →
       IndexDisc (flow h) x D ∧ rimWinding (flow h) d u = orientation d u) ∧
@@ -160,6 +161,7 @@ shore are regular level curves, each at its own level. -/
 theorem exercise_11_17 {ι : Type} [Finite ι] {L : ι → Set (Space 0)} (d : Ball 0 ≃ₜ D)
     (e : ∀ i, Ball 0 ≃ₜ L i) (inside : ∀ i, L i ⊆ interior D)
     (apart : Pairwise fun i j => Disjoint (L i) (L j))
+    -- C¹, and nonzero on the coast and the shores: added because of Errata Kinsey-047.
     (smooth : ∀ x ∈ land D L, ContDiffAt ℝ 1 h x) {c : ℝ} {b : ι → ℝ}
     (coast : ∀ y ∈ frontier D, h y = c ∧ ∇ h y ≠ 0)
     (shore : ∀ i, ∀ y ∈ frontier (L i), h y = b i ∧ ∇ h y ≠ 0)
@@ -251,7 +253,9 @@ abbrev IslandWithLakesCount := @exercise_11_17
 
 /-- On an island whose isolated critical points are all peaks, pits or passes,
 peaks plus pits minus passes is one. -/
-theorem p238_l12 (d : Ball 0 ≃ₜ D) (smooth : ∀ x ∈ D, ContDiffAt ℝ 1 h x) {c : ℝ}
+theorem p238_l12 (d : Ball 0 ≃ₜ D)
+    -- C¹, and nonzero on the coast: added because of Errata Kinsey-047.
+    (smooth : ∀ x ∈ D, ContDiffAt ℝ 1 h x) {c : ℝ}
     (coast : ∀ y ∈ frontier D, h y = c ∧ ∇ h y ≠ 0)
     (isolated : IsolatedZeros (D.restrict (∇ h)))
     (kinds : ∀ x ∈ D, ∇ h x = 0 → IsLocalMax h x ∨ IsLocalMin h x ∨ Pass h x) :

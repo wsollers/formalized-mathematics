@@ -95,8 +95,13 @@ def check_book(book, code):
         # A repair that is stated but not yet proved.
         if "proposed" in issue and issue["proposed"] not in open_ids:
             yield f"{book.name}/{issue['id']}: proposed {issue['proposed']} is not open"
-    confirmed = confirmed_errata(book) if corrected else set()
     errata = {item["id"]: item.get("errata") for item in records}
+    confirmed = confirmed_errata(book) if corrected or any(errata.values()) else set()
+    # An added condition also needs a confirmed entry behind it.
+    for item in records:
+        if (item["status"] == "implemented" and item.get("errata")
+                and item["errata"] not in confirmed):
+            yield f"{book.name}/{item['id']}: unconfirmed errata {item['errata']}"
     for issue in corrected:
         label = f"{book.name}/{issue['id']}"
         if "correction" not in issue:

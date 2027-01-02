@@ -101,7 +101,9 @@ files, reconciles open IDs with the issue lists and checks the links to
 corrections and counterexamples. An open source record can indicate a
 missing proof, an ambiguous statement or a false claim in the text. A
 `corrected` record is a false claim with a closed entry in `OBJECTION.md`, a
-write-up in `errata.tex` and a proved corrected version.
+write-up in `errata.tex` and a proved corrected version. An `implemented`
+record with an `errata` field is proved with a condition the book left
+unstated, given in that entry.
 
 Each book stands alone: it may import only its own modules, Mathlib and Lean.
 The one exception is a second volume, which may use its own first volume (Lebl,

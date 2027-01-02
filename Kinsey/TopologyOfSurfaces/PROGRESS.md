@@ -534,9 +534,9 @@ verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
 Of 468 records of kind `exercise`, 447 have drafts, 9 are corrected
-and 14 are open.
-At heading level, 201 are fully drafted as stated. Five more have
-separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 7 are partial and
+and 12 are open.
+At heading level, 203 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 5 are partial and
 5 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
