@@ -80,12 +80,12 @@ marked `closed` have a verdict and need no reply.
 - Status: closed
 - Round: 1
 - Where: Theorem 11.23(1), printed p. 242, PDF p. 248
-- Also affects: the corresponding parts of Exercise 11.25(1) and (2), printed p. 243, PDF p. 249
+- Also affects: the corresponding parts of Exercise 11.25(1) and (2), printed p. 243, PDF p. 249; the integral theorems, Theorem 11.27 (p. 244, PDF 250) and the circulation and divergence theorems (p. 245, PDF 251), where d(omega) must be integrable
 - Book says: d(d(omega)) = 0 for every form. Definition 11.20 (p. 241, PDF 247) asks only that the coefficients be differentiable functions.
 - Why we doubt it: The first derivative of a differentiable function need not be differentiable, so the second d may not exist. Equality of mixed partial derivatives also needs more than one derivative.
 - Please search for: Any statement in Chapter 11 that "differentiable" means smooth, infinitely differentiable, or as often as needed; any mention of equality of mixed partial derivatives; the wording around Definition 11.24 (p. 244, PDF 250), which says "smooth manifold".
 - What would change our mind: A convention that differentiable means at least twice continuously differentiable.
-- Verdict: unstated assumption. Definition 11.20 (p. 241, PDF 247) asks only for differentiable coefficients, and we found no convention that differentiable means more. Page 224 (PDF 230) shows that the author knows mixed partial derivatives need continuity. Twice continuously differentiable coefficients are enough.
+- Verdict: unstated assumption. Definition 11.20 (p. 241, PDF 247) asks only for differentiable coefficients, and we found no convention that differentiable means more. Page 224 (PDF 230) shows that the author knows mixed partial derivatives need continuity. Twice continuously differentiable coefficients are enough. For the integral theorems on pp. 244-245, coefficients that are continuously differentiable near the region are enough; these are now proved with that condition.
 
 ## Kinsey-008: Wrong variable in Green's Theorem
 - Status: closed
@@ -96,7 +96,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: Green's Theorem needs the y-derivative of P. With P = y and Q = 0 on the unit square, the line integral is -1 but the printed double integral is 0.
 - Please search for: Nothing needed.
 - What would change our mind: Nothing likely.
-- Verdict: error. Misprint: the next display on the same page uses the y-derivative.
+- Verdict: error. Misprint: the next display on the same page uses the y-derivative. The corrected theorem is proved for regions between one outer and finitely many inner piecewise smooth simple closed curves.
 
 ## Kinsey-009: Shifted index in the chain homotopy formula
 - Status: closed

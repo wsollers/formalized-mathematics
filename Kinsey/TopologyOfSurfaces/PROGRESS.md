@@ -21,9 +21,9 @@ Statements whose corrected version is unproved stay open.
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 115 | 2 | 5 | 12 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 231 | 4 | 11 | 15 | 261 | 23/25 drafted, 1 repaired, 1 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 236 | 4 | 12 | 11 | 263 | 23/25 drafted, 1 repaired, 1 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1763 | 61 | 62 | 78 | 1964 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
+| Book | 7–261 | 1768 | 61 | 63 | 74 | 1966 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -527,14 +527,24 @@ and the [lift to the sphere](Chapter11/LiftedFields.lean) of a field on the
 projective plane (`p243_l15`, p. 237) are proved too. The book's surgery on
 handles, Figures 11.23 to 11.25, is not used and stays open.
 
+The classical integral theorems of §11.4 (pp. 244–245) are proved.
+[Green's theorem](Chapter11/GreenRegions.lean) (`theorem_11_27_corrected`, Errata
+Kinsey-008) holds for a region between one outer and finitely many inner
+piecewise smooth simple closed curves, and `p250_l25` states it for
+[one-forms](Chapter11/PlaneForms.lean). The
+[circulation theorem](Chapter11/SurfaceStokes.lean) (`p251_l02_stokes`) holds for
+compact oriented surfaces with boundary, and the
+[divergence theorem](Chapter11/SolidFlux.lean) (`p251_l02_divergence`) for compact
+solids with smooth boundary.
+
 The drafts distinguish continuous fields from locally unique C¹
 flows (`p228_l26`, Errata Kinsey-027), planar turns from degree in a homology coordinate, and smooth
 cubical Stokes from integration on arbitrary cells. Major gaps include
-sector geometry, the surgery pictures of §11.3, and the general geometric
-integration theorems. Corrections include the portrait sign, contours with several flow
+sector geometry, the surgery pictures of §11.3, and Stokes' theorem on the
+cellular chains of earlier chapters. Corrections include the portrait sign, contours with several flow
 lines, the smoothness of an island height, the circle parameter, the order of
-integration (Errata Kinsey-028 and Kinsey-046 to Kinsey-049) and regularity
-for successive differentials. The displayed Green formula remains open.
+integration (Errata Kinsey-028 and Kinsey-046 to Kinsey-049), regularity
+for successive differentials and the displayed Green formula.
 
 The Appendix (printed 247–255) includes all 13 exercise headings in 25
 draft records. These separate the three sums in A.3, both conclusions
@@ -554,7 +564,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,964 distinct item IDs, 78 matching open issues, 62 corrected items and
+1,966 distinct item IDs, 74 matching open issues, 63 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -572,5 +582,5 @@ The largest gaps are in Chapters 4–5 (26 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, sphere recognition in higher dimensions, separation and
-ambient extension in higher dimensions, and geometric Stokes.
+ambient extension in higher dimensions, and Stokes on arbitrary cells.
 The remaining work is issue resolution, not more pages.

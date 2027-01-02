@@ -73,11 +73,7 @@
     {"id":"figure_11_23","pdf":[244,244],"lines":[4,17],"issue":"Theorem 11.17 is proved without surgery. The construction in this figure is still missing: a smooth cut of the torus along a meridian without zeros, smooth caps, and a field on the capped surface that keeps the old indices."},
     {"id":"figure_11_24","pdf":[244,245],"lines":[18,2],"issue":"Theorem 11.17 is proved without surgery. The gluing of the two capped discs to a sphere, with a field whose indices are exactly the new ones, has not been constructed."},
     {"id":"figure_11_25","pdf":[245,246],"lines":[8,2],"issue":"Theorem 11.17 is proved without surgery. The cut along the twisted seam of the Klein bottle and the field on the capped surface have not been constructed."},
-    {"id":"theorem_11_26","pdf":[250,250],"lines":[15,17],"issue":"The smooth cubical version does not by itself identify the earlier cellular chains with integrable smooth chains. An arbitrary continuous cell need not admit the required pullback."},
-    {"id":"theorem_11_27","pdf":[250,250],"lines":[23,24],"issue":"The second derivative direction in the display conflicts with the next calculation. Even smooth coefficients on the unit square disprove the display.","counterexample":"theorem_11_27_counterexample"},
-    {"id":"p250_l25","pdf":[250,250],"lines":[25,27],"issue":"An admissible boundary and region class, and the passage from parametrized chains to its positively oriented boundary, remain to be proved."},
-    {"id":"p251_l02_stokes","pdf":[251,251],"lines":[2,4],"issue":"The identification of oriented pullback minors with the geometric normal and the boundary line integral has not been formalized."},
-    {"id":"p251_l02_divergence","pdf":[251,251],"lines":[2,4],"issue":"The signed cubical divergence identity has not been transported to all classical smooth solid boundaries."}
+    {"id":"theorem_11_26","pdf":[250,250],"lines":[15,17],"issue":"The smooth cubical version does not by itself identify the earlier cellular chains with integrable smooth chains. An arbitrary continuous cell need not admit the required pullback."}
   ],
   "corrected": [
     {"id":"p010_l04","pdf":[10,10],"lines":[3,4],"errata":"Kinsey-030","issue":"Similarity permits unit scale, even for different vertex sets. Inequality of positive corresponding lengths requires a nonunit factor.","counterexample":"p010_l04_counterexample","correction":"p010_l04_corrected"},
@@ -141,6 +137,7 @@
     {"id":"theorem_11_23_1","pdf":[248,248],"lines":[29,30],"errata":"Kinsey-007","issue":"A first derivative need not itself be differentiable. The displayed operator is not closed on this class; a C² input suffices for the second operation.","counterexample":"theorem_11_23_1_obstruction","correction":"theorem_11_23_1_corrected"},
     {"id":"exercise_11_25_1_sq","pdf":[249,249],"lines":[2,3],"errata":"Kinsey-007","issue":"The first partial need not be differentiable; the corrected case uses C².","correction":"exercise_11_25_1_sq_corrected"},
     {"id":"exercise_11_25_2_sq","pdf":[249,249],"lines":[2,4],"errata":"Kinsey-007","issue":"Placing the scalar obstruction on a different coordinate differential gives a nondifferentiable first exterior coefficient. The repaired case assumes C².","correction":"exercise_11_25_2_sq_corrected"},
+    {"id":"theorem_11_27","pdf":[250,250],"lines":[23,24],"errata":"Kinsey-008","issue":"The second derivative direction in the display conflicts with the next calculation. Even smooth coefficients on the unit square disprove the display.","counterexample":"theorem_11_27_counterexample","correction":"theorem_11_27_corrected"},
     {"id":"p256_l31","pdf":[256,257],"lines":[31,3],"errata":"Kinsey-026","issue":"A lone nonzero element of order two lies outside the span of the empty set but satisfies a nontrivial integral relation. Exclude every nonzero coefficient times the element instead.","counterexample":"p256_l31_counterexample","correction":"p256_l31_corrected"}
   ],
   "exclusions": [

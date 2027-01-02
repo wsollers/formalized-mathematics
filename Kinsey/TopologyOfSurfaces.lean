@@ -457,3 +457,14 @@ import Kinsey.TopologyOfSurfaces.Chapter05.JunctionCorners
 import Kinsey.TopologyOfSurfaces.Chapter05.SevenAround
 import Kinsey.TopologyOfSurfaces.Chapter05.SevenHexagons
 import Kinsey.TopologyOfSurfaces.Chapter05.KleinSix
+import Kinsey.TopologyOfSurfaces.Chapter11.CauchyPompeiu
+import Kinsey.TopologyOfSurfaces.Chapter11.Contours
+import Kinsey.TopologyOfSurfaces.Chapter11.WindingNumbers
+import Kinsey.TopologyOfSurfaces.Chapter11.SimpleCurves
+import Kinsey.TopologyOfSurfaces.Chapter11.GreenRegions
+import Kinsey.TopologyOfSurfaces.Chapter11.PlaneForms
+import Kinsey.TopologyOfSurfaces.Chapter11.GraphFlux
+import Kinsey.TopologyOfSurfaces.Chapter11.SolidFlux
+import Kinsey.TopologyOfSurfaces.Chapter11.SurfacePatches
+import Kinsey.TopologyOfSurfaces.Chapter11.PatchChange
+import Kinsey.TopologyOfSurfaces.Chapter11.SurfaceStokes

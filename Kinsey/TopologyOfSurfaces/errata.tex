@@ -630,10 +630,16 @@ differentiable, so $d(d\omega)$ may not exist.
 \field{Fix:} Assume that the coefficients are twice continuously
 differentiable.
 \field{Affects:} The same rule in Exercise 11.25(1) and (2), p.~243 (PDF 249).
+The integral theorems on pp.~244--245 (PDF 250--251) need $d\omega$ to be
+integrable; there it is enough that the coefficients are continuously
+differentiable near the region.
 \field{Lean:} \lean{theorem_11_23_1_obstruction}
 (\texttt{Chapter11/Integrals.lean}); \lean{theorem_11_23_1_corrected},
 \lean{exercise_11_25_1_sq_corrected}, \lean{exercise_11_25_2_sq_corrected}
-(\texttt{Chapter11/Forms.lean}).
+(\texttt{Chapter11/Forms.lean}); \lean{p250_l25}
+(\texttt{Chapter11/PlaneForms.lean}), \lean{p251_l02_stokes}
+(\texttt{Chapter11/SurfaceStokes.lean}), \lean{p251_l02_divergence}
+(\texttt{Chapter11/SolidFlux.lean}).
 \field{Status:} Proved.
 
 \erratum{Kinsey-008}{Theorem 11.27 (Green's Theorem), p.~244 (PDF 250)}
@@ -644,8 +650,10 @@ $-1$ and the printed double integral is $0$.
 next display.
 \field{Affects:} This theorem only.
 \field{Lean:} \lean{theorem_11_27_counterexample}
-(\texttt{Chapter11/Integrals.lean}), \lean{theorem_11_27_rectangle}.
-\field{Status:} Proved for rectangles. The general theorem is not yet proved.
+(\texttt{Chapter11/Integrals.lean}), \lean{theorem_11_27_corrected}
+(\texttt{Chapter11/GreenRegions.lean}).
+\field{Status:} Proved, for regions between one outer and finitely many inner
+piecewise smooth simple closed curves.
 
 \erratum{Kinsey-026}{Definition A.5(2), pp.~250--251 (PDF 256--257)}
 \field{Printed:} A set is independent if no element is a combination of the

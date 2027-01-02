@@ -1178,10 +1178,32 @@ of intermediate facts and imported Mathlib files are not separate book items.
   Face $i$ has coefficient $(-1)^i$ on the upper side and its negative
   on the lower side, counting from zero. The divergence formula on the
   parameter cube gives the signed boundary pairing. The closed and
-  exact pairing results use this same chain model. Green's formula
-  uses counterclockwise traversal and $Q_x-P_y$ on a rectangle with
-  continuous boundary data, interior differentiability and integrable
-  curl. The printed $Q_x-P_x$ fails even for a smooth field on a square.
+  exact pairing results use this same chain model.
+* Green's theorem (p. 244) says only "a region in the plane". `Green.Region` is
+  the region inside one outer simple closed curve and outside finitely many
+  disjoint ones within it. Each curve is differentiable off a countable set with
+  bounded speed, so corners are allowed. `Counterclockwise` means winding number
+  one inside, and `SimpleCurve.oriented` shows that each simple closed curve has
+  exactly one such direction. The holes are run backwards, so that the region is
+  on the left. The printed $Q_x-P_x$ fails even for a smooth field on a square
+  (Errata Kinsey-008). `theorem_11_27_rectangle` needs less regularity.
+* The book names the circulation and divergence theorems of "classical
+  multivariable calculus" (p. 245) without stating them. We use the usual smooth
+  forms. `OrientedSurface S ν` covers `S` by C² patches modelled on the half
+  plane `x ≤ 0`, whose normal is a positive multiple of `ν`. The boundary line
+  runs in the direction of `y`, so the surface is on its left. A `SurfaceAtlas`
+  adds finitely many weights with sum one near `S`. `area` and `line` are the
+  weighted sums of the integrals over the patches and their boundary lines, and
+  they do not depend on the atlas. In `p251_l02_region` the boundary may have
+  corners.
+* `SmoothBoundary T` says that near each boundary point the solid `T` is one side of a
+  C¹ graph over a coordinate plane. `Walls.flux` is the outward flux through
+  these graphs, again with weights, and `Walls.integral` is the integral of
+  the two-form with the outward orientation. Solids with corners are not covered
+  here; for solids cut into smooth cubes, `theorem_11_26_cubical` gives the
+  pairing of the form with the boundary chain.
+* These theorems assume C¹ coefficients near the region, because a derivative
+  that is only defined everywhere need not be integrable (Errata Kinsey-007).
 
 ## Appendix: groups
 
