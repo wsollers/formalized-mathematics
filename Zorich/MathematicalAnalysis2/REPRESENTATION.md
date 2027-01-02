@@ -5173,3 +5173,24 @@ covering bound for finite families gives a total
 length at most 2d. This also holds for coordinates
 not used by the tags. The common bound tends to
 zero, proving convergence of the sums in norm.
+
+PDF 131:10–26 and 35–37. The text first assumes
+boundedness in Theorem 2. For the unrestricted real
+functions in Definition 10 and Lemma 5, take extrema
+in the extended real line. Every cell contains its
+lower corner, so an infimum can never be positive
+infinity and a supremum can never be negative infinity.
+A zero volume gives zero weight. This agrees with
+the actual contribution for every possible tag.
+
+For part (a), supply the simultaneous approximation
+step using the definition of the greatest lower bound
+and least upper bound. Each endpoint lies in the
+closure of the cell values. Taking the finite product
+allows independent choices of tags, even when cells
+meet. Weighted summation is continuous at either
+vector of endpoints. Each volume is a fixed finite
+scalar, and all partial sums avoid the opposite
+infinity. Thus both endpoint sums lie in the closure
+of the actual tagged sums. Monotonicity supplies
+the two bounds, and closed half-lines give optimality.

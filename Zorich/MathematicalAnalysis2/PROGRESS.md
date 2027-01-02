@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Remark 2 (printed pp. 1–114, PDF 18:1–131:6).
-The next passage begins at PDF 131:7.
+The source pass covers Chapters 9 and 10, §§11.1.1–2 and §11.1.3 through Lemma 5(a) (printed pp. 1–114, PDF 18:1–131:26).
+The next passage begins at PDF 131:27.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,9 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Remark 2 | 126–131 | 35 | 4 | 2 | 41 |
-| Cumulative | 18–131 | 1052 | 31 | 67 | 1150 |
+| §11.1.2 Lebesgue’s criterion | 126–131 | 35 | 4 | 2 | 41 |
+| §11.1.3 Through Lemma 5(a) | 131 | 3 | 1 | 0 | 4 |
+| Cumulative | 18–131 | 1055 | 32 | 67 | 1154 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1878,6 +1879,12 @@ A supplied example on the unit interval has norm
 one everywhere and Riemann integral zero in a
 complete normed space, yet it is discontinuous
 everywhere. This finishes the remark.
+
+§11.1.3 Definition 10 and Lemma 5(a)
+(`definition_11_1_10`, `lemma_11_1_5_a`).
+Both Darboux sums are the corresponding extrema
+of the tagged sums, including when an extremum
+is infinite or unattained.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)

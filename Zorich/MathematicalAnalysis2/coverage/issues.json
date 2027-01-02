@@ -267,6 +267,7 @@
     {"id":"p129_l01","pdf":[129,129],"printed":["112","112"],"lines":[1,2],"reason":"Running head and printed page number."},
     {"id":"p129_l48","pdf":[129,129],"printed":["112","112"],"lines":[48,52],"reason":"OCR fragments of the displayed inequality on line 32. The two summation indices and the strict lower bounds are included in p129_l24."},
     {"id":"p130_l01","pdf":[130,130],"printed":["113","113"],"lines":[1,2],"reason":"Running head and printed page number."},
-    {"id":"p131_l01","pdf":[131,131],"printed":["114","114"],"lines":[1,2],"reason":"Running head and printed page number."}
+    {"id":"p131_l01","pdf":[131,131],"printed":["114","114"],"lines":[1,2],"reason":"Running head and printed page number."},
+    {"id":"p131_l07","pdf":[131,131],"printed":["114","114"],"lines":[7,9],"reason":"Section heading and introduction restricting the Darboux criterion to real-valued functions."}
   ]
 }
