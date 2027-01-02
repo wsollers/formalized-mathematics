@@ -529,3 +529,4 @@ import Zorich.MathematicalAnalysis2.Chapter11.OscillationOnRemainder
 import Zorich.MathematicalAnalysis2.Chapter11.IntersectionSubdivision
 import Zorich.MathematicalAnalysis2.Chapter11.CommonSumEstimate
 import Zorich.MathematicalAnalysis2.Chapter11.LebesgueCriterion
+import Zorich.MathematicalAnalysis2.Chapter11.CoordinateSpikes

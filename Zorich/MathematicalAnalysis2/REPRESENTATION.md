@@ -5152,3 +5152,24 @@ The real statements remain available by taking the
 norm to be absolute value. The necessity argument
 that orders a pair of real values on each selected
 cell is separate from this extension.
+
+PDF 131:4–6. Supply an example for the parenthetical
+qualification about necessity. Take the complete
+space of bounded real families indexed by the points
+of [0,1], with the supremum norm. Map x to the vector
+equal to one in coordinate x and zero elsewhere.
+All vectors have norm one. Two different points give
+vectors at least one unit apart in norm, and moving
+a short distance towards the opposite half gives
+a distinct neighbor even at an endpoint. The whole
+unit interval is the discontinuity set, and Lemma 2(d)
+shows it does not have measure zero.
+
+In the sum for a tagged partition, coordinate x is
+the combined length of the subintervals tagged at x.
+If the mesh is less than d, these subintervals lie
+in [x−d,x+d]. Their interiors are disjoint, so the
+covering bound for finite families gives a total
+length at most 2d. This also holds for coordinates
+not used by the tags. The common bound tends to
+zero, proving convergence of the sums in norm.
