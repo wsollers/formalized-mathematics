@@ -1,4 +1,3 @@
-Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Compact Lebl.BasicAnalysis1.Chapter07.CompactExamples
 Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Continuity Lebl.BasicAnalysis1.Chapter07.DerivativeOperator
 Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Continuity Lebl.BasicAnalysis1.Chapter07.Limits
 Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Continuity Lebl.BasicAnalysis1.Chapter07.Parameters

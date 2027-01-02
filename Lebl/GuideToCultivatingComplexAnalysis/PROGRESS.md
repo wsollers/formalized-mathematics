@@ -1340,6 +1340,14 @@ then take the nth term in the intersection of the first n+1
 sets. This sequence is Cauchy. Its limit is a limit of the
 filter by the triangle inequality at tolerance ε/2.
 
+Proposition A.4.4 (proposition_A_4_4, p. 250) now uses
+the Guide's own Cauchy and completeness criteria. The
+square root estimate in Proposition A.3.8 gives the same
+Cauchy tail for each coordinate. Real completeness gives
+the coordinate limits, which Proposition A.3.8 assembles
+into the Euclidean limit. This removes the last dependency
+of AppendixA/Compact.lean on Basic Analysis I.
+
 For the example after Proposition A.4.4 the supplied details
 use Lebl's reciprocals, indexed in Lean by `1/(n + 1)`.
 Their real limit is zero. The Cauchy inequalities carry over
