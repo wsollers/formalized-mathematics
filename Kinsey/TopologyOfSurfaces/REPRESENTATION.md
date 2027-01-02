@@ -196,7 +196,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
   every pair of patches and every matching of the rims, and do not assume
   that the surfaces are compact or connected. `exercise_4_18_surface` (p. 86,
   PDF 92) takes two disjoint patches of one surface, which may lie in
-  different components. It answers only whether the result is a surface.
+  different components. `exercise_4_18_type` answers which surface it is. In
+  one component the torus and the Klein bottle both occur; the exercise does
+  not fix the matching of the rims, so neither is the single answer.
+* `exercise_4_15` (p. 86, PDF 92:3–5) takes `m` and `n` positive, as sums of
+  tori and projective planes. Both spaces are surfaces, hence have no boundary.
+  Each pair of rims has its own matching, and the answer does not depend on it.
 * Figure 4.18 turns the squared transverse coordinate of `Oval` by a
   half-turn. In the resulting open disc the two signs of the imaginary
   coordinate select opposite banks of the zipper; the diameter has both
@@ -321,6 +326,15 @@ of intermediate facts and imported Mathlib files are not separate book items.
   surfaces are compact and connected without boundary, as printed, and
   nonempty. In `theorem_5_14_counterexample` the empty surface is given the
   complex without cells, whose characteristic is zero.
+* `exercise_5_11_1` (p. 107, PDF 113:19) is about "any surfaces". Connected
+  sums are defined for surfaces (Definition 4.8, p. 69), and p. 66 (PDF 72) says
+  that spaces with boundary points are "not quite surfaces", so boundary is not
+  considered. Connectedness is not assumed. Compactness is, because the
+  characteristic is that of a complex (Definition 5.9, p. 97, PDF 103), which is a
+  finite set of points, segments and polygons (Definitions 4.1 and 4.2, pp. 56–57,
+  PDF 62–63), and so fills only compact spaces. `CellComplex` is looser: it also
+  admits an open cell without faces, such as a whole plane. The three complexes
+  are unrelated to each other.
 * `p113_l14` (p. 107, PDF 113:6–16) reads "a twisted pair" as two equal
   letters with the same direction in a polygon whose sides are paired. The
   polygon need not be reduced first.

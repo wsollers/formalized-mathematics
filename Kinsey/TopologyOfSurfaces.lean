@@ -211,6 +211,14 @@ import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceTopGroup
 import Kinsey.TopologyOfSurfaces.Chapter05.ClosedCurves
 import Kinsey.TopologyOfSurfaces.Chapter05.DiscFamilies
 import Kinsey.TopologyOfSurfaces.Chapter05.SurfaceRims
+import Kinsey.TopologyOfSurfaces.Chapter04.SeamOrder
+import Kinsey.TopologyOfSurfaces.Chapter04.SphereSeam
+import Kinsey.TopologyOfSurfaces.Chapter04.Reversals
+import Kinsey.TopologyOfSurfaces.Chapter05.SelfSeams
+import Kinsey.TopologyOfSurfaces.Chapter05.SplitSeams
+import Kinsey.TopologyOfSurfaces.Chapter05.SumTable
+import Kinsey.TopologyOfSurfaces.Chapter05.DoubleSeams
+import Kinsey.TopologyOfSurfaces.Chapter05.SumEuler
 import Kinsey.TopologyOfSurfaces.Chapter04.PastedPoints
 import Kinsey.TopologyOfSurfaces.Chapter05.PastedCells
 import Kinsey.TopologyOfSurfaces.Chapter05.FlagTables
