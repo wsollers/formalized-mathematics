@@ -1739,4 +1739,54 @@ theorem exercise_A_4_16 {K : Set X} :
     exact ⟨p.val, p.property, indices, increasing, LimitByTails.mpr tails⟩
 abbrev CompactnessIntrinsic := @exercise_A_4_16 -- 257:14-15
 
+/-- Relative compactness on p. 257 refers to closure in X. -/
+def p257_l16 (S : Set X) : Prop := IsCompact (closure S)
+abbrev CompactClosureProperty := @p257_l16 -- 257:16-17
+
+/-- Exercise A.4.17, supplied proof. Approximate the nth
+term in the closure by a point of S at reciprocal distance.
+The selected errors tend to zero, so the same indices work
+in the closure. This also proves the criterion without
+assuming that the ambient space is complete. -/
+theorem exercise_A_4_17 {K : Set X} :
+    IsCompact (closure K) ↔ ∀ u : ℕ → X, (∀ n, u n ∈ K) →
+      ∃ p, ∃ indices : ℕ → ℕ, StrictMono indices ∧ SequenceLimit (u ∘ indices) p := by
+  constructor
+  · intro compact u member
+    obtain ⟨p, _, indices, increasing, converges⟩ :=
+      CompactnessBySubsequences.mp compact u (fun n => (ClosureProperties K).2.1 (member n))
+    exact ⟨p, indices, increasing, converges⟩
+  intro subsequences
+  apply CompactnessBySubsequences.mpr
+  intro u member
+  have approximate (n : ℕ) : ∃ y ∈ K, dist (u n) y < reciprocalTerm n := by
+    obtain ⟨y, near, belongs⟩ :=
+      ApproachFromWithin.mp (member n) _ (ReciprocalsLoseLimit.1 n).1
+    exact ⟨y, belongs, (dist_comm _ _).trans_lt (Metric.mem_ball.mp near)⟩
+  choose v inside error using approximate
+  obtain ⟨p, indices, increasing, converges⟩ := subsequences v inside
+  have selected (j : ℕ) : (v ∘ indices) j ∈ K := inside (indices j)
+  refine ⟨p, exercise_A_3_11 selected converges, indices, increasing, LimitByTails.mpr ?_⟩
+  intro ε positive
+  obtain ⟨M, small⟩ := LimitByTails.mp reciprocalTermsToZero _ (half_pos positive)
+  obtain ⟨N, near⟩ := LimitByTails.mp converges _ (half_pos positive)
+  refine ⟨max M N, ?_⟩
+  intro j later
+  have late : M ≤ indices j := ((le_max_left M N).trans later).trans (increasing.id_le j)
+  have bound := small (indices j) late
+  rw [Real.dist_eq, sub_zero, abs_of_pos (ReciprocalsLoseLimit.1 _).1] at bound
+  calc
+    dist (u (indices j)) p ≤ dist (u (indices j)) (v (indices j)) + dist (v (indices j)) p :=
+      dist_triangle _ _ _
+    _ < ε / 2 + ε / 2 := add_lt_add ((error _).trans bound)
+      (near j ((le_max_right M N).trans later))
+    _ = ε := add_halves ε
+abbrev RelativeCompactnessCriterion := @exercise_A_4_17 -- 257:16-18
+
+/-- The printed formulation with a complete ambient space. -/
+theorem relativeCompactnessInCompleteSpace [CompleteSpace X] {S : Set X} :
+    CompactClosureProperty S ↔ ∀ u : ℕ → X, (∀ n, u n ∈ S) →
+      ∃ p, ∃ indices : ℕ → ℕ, StrictMono indices ∧ SequenceLimit (u ∘ indices) p :=
+  RelativeCompactnessCriterion
+
 end Lebl.GuideToCultivatingComplexAnalysis.AppendixA
