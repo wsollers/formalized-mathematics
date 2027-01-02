@@ -63,13 +63,6 @@
     {"id":"theorem_10_21","pdf":[223,225],"lines":[25,11],"issue":"The flag-count argument needs an actual polyhedral presentation, spherical links and comparison with the topological invariant."},
     {"id":"p223_l30","pdf":[223,223],"lines":[29,35],"issue":"No construction of a compatible spherical-link decomposition from the local charts."},
     {"id":"theorem_10_22","pdf":[225,225],"lines":[13,16],"issue":"The numerical converse for paired shells does not prove the geometric criterion or justify the required local regularity for arbitrary identifications."},
-    {"id":"figure_11_11","pdf":[235,235],"lines":[2,7],"issue":"The explicit linear families do not classify general germs. A small perturbation need not destroy a center; changing only the rotation speed preserves it."},
-    {"id":"figure_11_12","pdf":[235,235],"lines":[8,12],"issue":"The two nonradial labels conflict with the drawing and the caption. No decomposition theorem deriving finite angular sectors from trajectories is proved."},
-    {"id":"theorem_11_9","pdf":[235,235],"lines":[13,17],"issue":"Isolation alone does not provide a finite sector partition with controlled boundary angles. Only the finite angular computation is available."},
-    {"id":"exercise_11_12_2","pdf":[236,236],"lines":[8,9],"issue":"It remains to derive the ray avoidance hypothesis for a representative transverse arc of the sector."},
-    {"id":"exercise_11_12_3","pdf":[236,236],"lines":[10,11],"issue":"No proof yet that the returning trajectories admit a transversal with these handedness and avoidance properties."},
-    {"id":"exercise_11_12_4","pdf":[236,236],"lines":[12,13],"issue":"An adapted transversal for the crossing trajectories has not been constructed."},
-    {"id":"exercise_11_12_5","pdf":[236,236],"lines":[14,15],"issue":"Compatibility of the local transversals with one oriented circuit is unproved."},
     {"id":"theorem_11_26","pdf":[250,250],"lines":[15,17],"issue":"The smooth cubical version does not by itself identify the earlier cellular chains with integrable smooth chains. An arbitrary continuous cell need not admit the required pullback."}
   ],
   "corrected": [

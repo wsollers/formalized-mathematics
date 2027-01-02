@@ -1157,10 +1157,32 @@ of intermediate facts and imported Mathlib files are not separate book items.
   means hyperbolic, following the trajectory shapes rather than the
   conflicting labels in 11.12. The relative angle is the lifted arrow
   angle minus the polar angle, based at zero. Ray avoidance and sweep
-  sign are explicit; deriving them from arbitrary phase portraits is
-  separate. For the six diagrams the inputs after the focus are
+  sign are explicit in `exercise_11_12_2_radial`, `exercise_11_12_3_returning` and
+  `exercise_11_12_4_crossing`; `exercise_11_12_2`, `exercise_11_12_3` and
+  `exercise_11_12_4` derive them from the flow lines. For the six diagrams the inputs after the focus are
   $(e,h)=(0,6),(2,0),(0,4),(4,0),(2,4)$. Numerical index identities
   do not establish the geometric hypotheses needed to apply them.
+* A sector (p. 229, PDF 235, Figure 11.12) is a homeomorphic copy of one of the
+  three drawings on the closed quadrant: lines running into the corner, loops from the
+  corner back to it, or lines passing it. The drawn lines go to flow lines, all in
+  their own direction or all reversed, possibly run at another speed and for a
+  bounded time. Each sector has an angle below a full turn in the drawing.
+  A sink is therefore cut into at least two parabolic sectors, which does not change
+  the formula. One elliptic or hyperbolic sector all around cannot occur, because the
+  index would not be a whole number.
+* Exercise 11.12 (2)–(4) (p. 230, PDF 236) gives a sector a measure θ, so
+  `SectorAt` bounds it by two straight rays; the change of angle is read along an arc
+  of any small circle. Theorem 11.9 and Exercise 11.12 (5) mention no measure. There
+  `Sectored` allows curved boundary lines: an open embedding of the plane takes the
+  drawing with straight rays to a neighborhood of x and winds once counterclockwise
+  around x.
+* `theorem_11_9` asks for finitely many sectors of the three types. Exercise
+  11.12 (5) states this condition (Errata Kinsey-061). With it, a center or a focus is
+  excluded by the hypothesis itself.
+* `figure_11_11` uses one explicit field for each picture, and draws the center with
+  circles instead of ellipses. The remark that a slight perturbation turns a
+  center into a focus is read as: arbitrarily small perturbations do. Not every small
+  one does; changing only the speed keeps the center.
 * Smoothness on Euclidean subsets means locally agreeing with ambient
   smooth extensions. The chart differential acts at the **parameter**;
   its range is compared with velocities of curves through the image.

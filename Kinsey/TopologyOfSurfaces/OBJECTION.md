@@ -658,3 +658,25 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Nothing needed.
 - What would change our mind: Nothing; it follows from the shape of a cube.
 - Verdict: error. Misprint for 1/8-balls. The page before (p. 216, PDF 222) says "eight 1/8-balls" for the corners of the same cube. The four triangles in Figure 10.21 are right.
+
+## Kinsey-060: Labels of the sectors in Figure 11.12
+- Status: closed
+- Round: 1
+- Where: Figure 11.12, printed p. 229, PDF p. 235
+- Also affects: none. Theorem 11.9 and Exercise 11.12 use the right names.
+- Book says: The labels under the three drawings read, from left to right, "parabolic sector", "hyperbolic sector", "elliptic sector".
+- Why we doubt it: The middle drawing shows loops that leave the point and return to it, which is the elliptic type. The right one shows lines that pass the point, which is the hyperbolic type.
+- Please search for: Nothing needed.
+- What would change our mind: Nothing; the caption of the same figure lists them in the order parabolic, elliptic, hyperbolic.
+- Verdict: error. Misprint: the two labels are exchanged. The caption is right, and so are the signs in Theorem 11.9 with these names: a dipole has two elliptic sectors and index 2, a saddle point has four hyperbolic ones and index −1.
+
+## Kinsey-061: Finitely many sectors in Theorem 11.9
+- Status: closed
+- Round: 1
+- Where: Theorem 11.9 (Poincaré-Bendixson), printed p. 229, PDF p. 235
+- Also affects: none. Exercise 11.12 (5), printed p. 230, PDF p. 236, already has the condition.
+- Book says: For an isolated critical point that is not a center or a focus, the index is 1+(e−h)/2, where e and h count the elliptic and hyperbolic sectors.
+- Why we doubt it: The statement takes for granted that the point is surrounded by finitely many sectors of the three types. Being isolated does not say so, and without it e and h need not be finite numbers.
+- Please search for: Nothing needed.
+- What would change our mind: Nothing; the exercise that proves the theorem states the condition.
+- Verdict: unstated assumption. Exercise 11.12 (5) asks for the proof when the point "has a finite number of sectors of these three types". We prove the theorem with that condition.

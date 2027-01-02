@@ -21,9 +21,9 @@ Statements whose corrected version is unproved stay open.
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 115 | 2 | 5 | 12 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 239 | 4 | 12 | 8 | 263 | 23/25 drafted, 1 repaired, 1 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 246 | 4 | 12 | 1 | 263 | 24/25 drafted, 1 repaired |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1771 | 61 | 63 | 71 | 1966 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
+| Book | 7–261 | 1778 | 61 | 63 | 64 | 1966 | 207/218 as printed, 5 repaired, 2 partial, 4 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -474,12 +474,16 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 78 have drafts, 2 are corrected and 4 are open (425 of 443 drafted
+`exercise`, 82 have drafts and 2 are corrected (429 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
-coefficients, as is 11.23(1) (Errata Kinsey-007). Exercise 11.12
-has partial results. The sketch exercises use formulas, directed
-trajectories and contour data rather than drawings. The six readings in
-11.13 apply the supplied sector rule, not a proof of that rule.
+coefficients, as is 11.23(1) (Errata Kinsey-007). The sketch
+exercises use formulas, directed trajectories and contour data rather than
+drawings. Exercise 11.12 is proved: the [angle across one
+sector](Chapter11/SectorIndex.lean) and then [Theorem 11.9](Chapter11/CurvedIndex.lean)
+(`theorem_11_9`, p. 229), also with curved boundary lines. The [model critical
+points](Chapter11/PhaseFigures.lean) of Figures 11.11 and 11.12 are divided into
+such sectors (`figure_11_12`, p. 229). The six readings in 11.13 put the sector
+counts of the drawings into the formula.
 
 The supplied [torus portraits](Chapter11/TorusPortraits.lean) for
 Exercise 11.23 on p. 240 (`exercise_11_23_1`, `exercise_11_23_2`) use
@@ -541,8 +545,8 @@ solids with smooth boundary.
 
 The drafts distinguish continuous fields from locally unique C¹
 flows (`p228_l26`, Errata Kinsey-027), planar turns from degree in a homology coordinate, and smooth
-cubical Stokes from integration on arbitrary cells. Major gaps include
-sector geometry and Stokes' theorem on the cellular chains of earlier chapters. Corrections include the portrait sign, contours with several flow
+cubical Stokes from integration on arbitrary cells. The remaining gap
+is Stokes' theorem on the cellular chains of earlier chapters. Corrections include the portrait sign, contours with several flow
 lines, the smoothness of an island height, the circle parameter, the order of
 integration (Errata Kinsey-028 and Kinsey-046 to Kinsey-049), regularity
 for successive differentials and the displayed Green formula.
@@ -565,16 +569,16 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,966 distinct item IDs, 71 matching open issues, 63 corrected items and
+1,966 distinct item IDs, 64 matching open issues, 63 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 450 have drafts, 9 are corrected
-and 9 are open.
-At heading level, 206 are fully drafted as stated. Five more have
-separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 3 are partial and
+Of 468 records of kind `exercise`, 454 have drafts, 9 are corrected
+and 5 are open.
+At heading level, 207 are fully drafted as stated. Five more have
+separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 2 are partial and
 4 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.

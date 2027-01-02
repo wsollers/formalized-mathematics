@@ -476,3 +476,12 @@ import Kinsey.TopologyOfSurfaces.Chapter11.SeamedPlane
 import Kinsey.TopologyOfSurfaces.Chapter11.Surgery
 import Kinsey.TopologyOfSurfaces.Chapter11.HandleSurgery
 import Kinsey.TopologyOfSurfaces.Chapter11.RolledModels
+import Kinsey.TopologyOfSurfaces.Chapter11.SecantTurn
+import Kinsey.TopologyOfSurfaces.Chapter11.SectorShapes
+import Kinsey.TopologyOfSurfaces.Chapter11.SectorRule
+import Kinsey.TopologyOfSurfaces.Chapter11.SectorTurn
+import Kinsey.TopologyOfSurfaces.Chapter11.SectorIndex
+import Kinsey.TopologyOfSurfaces.Chapter11.Bearings
+import Kinsey.TopologyOfSurfaces.Chapter11.CurvedSectors
+import Kinsey.TopologyOfSurfaces.Chapter11.CurvedIndex
+import Kinsey.TopologyOfSurfaces.Chapter11.PhaseFigures

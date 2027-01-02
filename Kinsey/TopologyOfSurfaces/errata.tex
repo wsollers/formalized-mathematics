@@ -574,6 +574,27 @@ $n$-dimensional ball, with boundary $\mathbb S^n$.
 (\texttt{Chapter11/Degree.lean}), \lean{theorem_11_6}.
 \field{Status:} Corrected definition in place; Theorem 11.6 is proved for it.
 
+\erratum{Kinsey-060}{Figure 11.12, p.~229 (PDF 235)}
+\field{Printed:} The labels under the drawings read ``parabolic sector'',
+``hyperbolic sector'', ``elliptic sector''.
+\field{Problem:} The middle drawing shows loops, the elliptic type, and the right
+one shows lines that pass the point, the hyperbolic type.
+\field{Fix:} Exchange the last two labels. The caption has the right order.
+\field{Affects:} The labels only.
+\field{Lean:} \lean{figure_11_12} (\texttt{Chapter11/PhaseFigures.lean}).
+\field{Status:} Nothing to correct in a theorem.
+
+\erratum{Kinsey-061}{Theorem 11.9, p.~229 (PDF 235)}
+\field{Printed:} $I_v(x)=1+\frac{e-h}{2}$ for every isolated critical point that is
+not a center or a focus.
+\field{Problem:} The statement does not say that finitely many elliptic,
+hyperbolic and parabolic sectors surround the point, and being isolated does not
+give this.
+\field{Fix:} Add the condition, as Exercise 11.12(5), p.~230 (PDF 236), does.
+\field{Affects:} Theorem 11.9 only.
+\field{Lean:} \lean{theorem_11_9} (\texttt{Chapter11/CurvedIndex.lean}).
+\field{Status:} Proved with the condition.
+
 \erratum{Kinsey-058}{Proof of Theorem 11.10 and Figure 11.15, p.~231 (PDF 237)}
 \field{Printed:} $D'=D-\bigcup\partial(\mathrm{tube}_i)-\bigcup D_i$ is
 homeomorphic to the $n$-ball.
