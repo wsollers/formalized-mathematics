@@ -1112,8 +1112,26 @@ of intermediate facts and imported Mathlib files are not separate book items.
   the field of Figure 11.26.
 * Exercises 11.21 and 11.22 (p. 240) ask for a proof by surgery. Their records
   hold the statement to be proved, for every smooth surface that is such a sum;
-  the proof is by Theorem 11.17 and not by surgery. The surgery itself is in the
-  open records for Figures 11.23 to 11.25.
+  the proof is by Theorem 11.17 and not by surgery. The surgery itself is in
+  Figures 11.23 to 11.25, for one handle.
+* In Figures 11.23 to 11.25 (pp. 238–240) the torus and the Klein bottle are smooth
+  surfaces `M` onto which the plane is rolled up by a smooth map with injective
+  derivative: `RolledTorus` and `RolledKlein` ask for the identifications of the
+  square and no others. `RolledTorus.torus` and `RolledKlein.klein` show that `M`
+  is the torus of chapter 3 and the Klein bottle of Figure 4.21, and `torus_smooth`
+  and `klein_smooth` give such surfaces. We do not show that every smooth surface
+  homeomorphic to them has such a map; Exercises 11.21 and 11.22 cover the index
+  sums of those without surgery.
+* The capped surface is the unit sphere itself. `roll` winds the cylinder around
+  it smoothly, `band` is the part between two heights, and the caps are the rest.
+  `closing q` sews `band` back to `M`. The extended field has the same coordinates
+  on `band` in `roll` as the old field has in `q`. `figure_11_23` proves that an
+  extension exists, and the counts hold for every extension with isolated zeros.
+* The sphere made of the two discs is again the unit sphere: `step` matches the
+  upper cap with the upper half, and `SewnField` is the field there. That indices
+  on a sphere add up to two comes from Theorem 11.17, as in `figure_11_22`. The
+  clause `euler` of `IndexBalance` uses Theorem 11.17 to read the sum zero as the Euler
+  number of any finite complex on `M`.
 * In `figure_11_22` (p. 237) the winding on each side of the circle is read in the
   stereographic chart that maps this side to a round disc. The value two is
   derived from Theorem 11.17, while the book reads it from the figure.

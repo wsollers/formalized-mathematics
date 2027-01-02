@@ -70,9 +70,6 @@
     {"id":"exercise_11_12_3","pdf":[236,236],"lines":[10,11],"issue":"No proof yet that the returning trajectories admit a transversal with these handedness and avoidance properties."},
     {"id":"exercise_11_12_4","pdf":[236,236],"lines":[12,13],"issue":"An adapted transversal for the crossing trajectories has not been constructed."},
     {"id":"exercise_11_12_5","pdf":[236,236],"lines":[14,15],"issue":"Compatibility of the local transversals with one oriented circuit is unproved."},
-    {"id":"figure_11_23","pdf":[244,244],"lines":[4,17],"issue":"Theorem 11.17 is proved without surgery. The construction in this figure is still missing: a smooth cut of the torus along a meridian without zeros, smooth caps, and a field on the capped surface that keeps the old indices."},
-    {"id":"figure_11_24","pdf":[244,245],"lines":[18,2],"issue":"Theorem 11.17 is proved without surgery. The gluing of the two capped discs to a sphere, with a field whose indices are exactly the new ones, has not been constructed."},
-    {"id":"figure_11_25","pdf":[245,246],"lines":[8,2],"issue":"Theorem 11.17 is proved without surgery. The cut along the twisted seam of the Klein bottle and the field on the capped surface have not been constructed."},
     {"id":"theorem_11_26","pdf":[250,250],"lines":[15,17],"issue":"The smooth cubical version does not by itself identify the earlier cellular chains with integrable smooth chains. An arbitrary continuous cell need not admit the required pullback."}
   ],
   "corrected": [

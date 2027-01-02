@@ -468,3 +468,11 @@ import Kinsey.TopologyOfSurfaces.Chapter11.SolidFlux
 import Kinsey.TopologyOfSurfaces.Chapter11.SurfacePatches
 import Kinsey.TopologyOfSurfaces.Chapter11.PatchChange
 import Kinsey.TopologyOfSurfaces.Chapter11.SurfaceStokes
+import Kinsey.TopologyOfSurfaces.Chapter11.UnrolledCharts
+import Kinsey.TopologyOfSurfaces.Chapter11.CylinderSphere
+import Kinsey.TopologyOfSurfaces.Chapter11.SphereShift
+import Kinsey.TopologyOfSurfaces.Chapter11.SewnCaps
+import Kinsey.TopologyOfSurfaces.Chapter11.SeamedPlane
+import Kinsey.TopologyOfSurfaces.Chapter11.Surgery
+import Kinsey.TopologyOfSurfaces.Chapter11.HandleSurgery
+import Kinsey.TopologyOfSurfaces.Chapter11.RolledModels
