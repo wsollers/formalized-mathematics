@@ -438,6 +438,27 @@ of intermediate facts and imported Mathlib files are not separate book items.
   incidence witness with hexagonal boundaries. No surface realization is
   part of this structure. The Heawood number uses the natural floor of the
   larger real root on the surface range of Euler characteristics.
+* A map on a surface `X` is a `DrawnMap X`: a finite list of polygons, each
+  side label used at most twice, and a homeomorphism from the pasted polygons
+  onto `X`. This is the book's own reading: "the countries can be regarded as
+  polygons, the borders with other countries as edges" (p. 109, PDF 115), and
+  a map on `S` "is represented by a complex K on S" (p. 110, PDF 116). That a
+  map drawn in another way, for example with a ring-shaped country, can be
+  put in this form is the separate open record `p115_l19`. A label used once
+  is a stretch of the boundary of `X`, as needed for the band.
+  `neighbors` joins two different countries that share a side; meeting at a
+  vertex only does not count (p. 109).
+* The book puts vertices "wherever three or more countries meet" (p. 109).
+  `Meeting` expresses this: around every vertex there are three different
+  countries, or the vertex is on the boundary. The upper bounds are proved without
+  it, so they allow extra vertices and countries that border themselves. The
+  sharp maps satisfy it. Theorems 5.22, 5.23 and Exercise 5.20 therefore
+  state both versions.
+* A `PlaneMap` is a pile with one inner point of one country removed and a
+  homeomorphism from the rest onto the plane. That country is the "sort of
+  ocean surrounding the other countries" on p. 110 (PDF 116), and it is
+  colored like the others. A plane map whose outside is left uncolored has
+  one country less to color, so the upper bounds cover it too.
 
 * For `p096_l07` (p. 90, PDF 96) a standard surface is the pasted polygon
   `Pasted [a.word]` of a `Normal` form `a` without holes: two sides folded

@@ -11,11 +11,11 @@ Statements whose corrected version is unproved stay open.
 
 | Unit | PDF | Implemented | Referenced | Corrected | Open | Total | Exercises |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Chapter01, §1.1 | 7–12 | 45 | 2 | 1 | 1 | 49 | 1/1 drafted |
+| Chapter01, §1.1 | 7–12 | 46 | 2 | 1 | 0 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 185 | 0 | 2 | 30 | 217 | 15/21 fully drafted, 1 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 160 | 1 | 3 | 29 | 193 | 16/20 fully drafted, 1 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 167 | 1 | 3 | 22 | 193 | 17/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
@@ -23,14 +23,15 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 111 | 2 | 5 | 16 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 211 | 4 | 10 | 33 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1690 | 61 | 51 | 141 | 1943 | 195/218 as printed, 5 repaired, 9 partial, 9 outstanding |
+| Book | 7–261 | 1698 | 61 | 51 | 133 | 1943 | 196/218 as printed, 5 repaired, 9 partial, 8 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
 
 The exclusion of equal lengths for similar figures fails at scale one and
 is corrected (Errata Kinsey-030).
-Seven-colorability for arbitrary maps on a torus remains open. The sandwich
+The seven-color preview for a doughnut (`p012_l25`) is proved with
+[Chapter 5](Chapter05/MapColors.lean). The sandwich
 preview (`p012_l28`) uses the volume interpretation given just before and in
 Theorem 10.13. Its median argument needs only boundedness, so it also
 handles each ingredient as a finite union of bounded pieces.
@@ -124,9 +125,9 @@ Kinsey-002). Non-Hausdorff spaces are excluded on p. 65, so
 exception. See
 `coverage/issues.json` for each unresolved statement.
 
-Chapter 5 inventories all 20 exercises in 46 records: 42 drafted, 4 open.
-The complete headings are 5.2–5.10, 5.12–5.16, 5.18 and 5.19; 5.11 has
-some drafted parts. Across Chapters 1–5, 200 of 214 exercise records have
+Chapter 5 inventories all 20 exercises in 46 records: 43 drafted, 3 open.
+The complete headings are 5.2–5.10, 5.12–5.16 and 5.18–5.20; 5.11 has
+some drafted parts. Across Chapters 1–5, 201 of 214 exercise records have
 drafts as stated. The supplied [classification](Chapter05/TreeCatalogue.lean)
 for Exercise 5.2 (`exercise_5_2`, p. 92) checks the 48 parent lists as
 drawings with vertices marked, including completeness and uniqueness.
@@ -216,19 +217,27 @@ incidence example at zero. A supplied construction for Exercise 5.19
 projective plane with an arc of shared border for every pair. The same
 dual map works for any triangulation and gives the Klein map of Exercise
 5.18 (p. 112, `exercise_5_18`) and seven mutually adjacent countries on the torus
-(`seven_countries`). The
-universal upper bound for projective maps is separate. Chapter 1's torus
-preview remains open: arbitrary
-toroidal maps still need compatible incidence data and the characteristic
-calculation. The remaining geometric lower bounds, planar four-color theorem and
-general sharpness also remain open.
+(`seven_countries`).
+
+A [map](Chapter05/PolygonCountries.lean) on a surface is a pile of polygons
+pasted onto it, as on pp. 109–110. Its Euler number depends
+[only on the surface](Chapter05/PileSurfaces.lean), which gives seven colors for
+the torus and the Klein bottle and six for the projective plane and the
+Möbius band. [Explicit maps](Chapter05/SharpMaps.lean) show that seven, six and
+six are needed on the torus, the projective plane and the band
+(`theorem_5_22`, `theorem_5_23`, `exercise_5_20`). Plane and sphere need
+[equally many colors](Chapter05/PlaneMaps.lean) (`p116_l14_projection`), and
+[five are enough](Chapter05/FiveColors.lean) (`p116_l06`). Theorem 5.25 is
+proved for all surfaces except the sphere (`heawood_maps`), where it is the
+four-color theorem. That theorem, six colors on the Klein bottle and maps
+attaining the bound on surfaces of negative characteristic remain open.
 
 Chapter 6 has 43 exercise records across 18 headings. Of these, 40 are
 drafted as stated, including all nine parts of Exercise 6.10. Exercise
 6.6 points to an exercise without a complex; its three parts are
 corrected to use Figure 6.9 (Errata Kinsey-023). All seven classifications in
 6.16 are drafted; six of them compute the second Betti number from the
-faces or the word. Cumulatively 240 of 257 exercise records
+faces or the word. Cumulatively 241 of 257 exercise records
 have drafts as stated.
 
 On p. 130 the [cycle decomposition](Chapter06/Comparisons.lean)
@@ -272,7 +281,7 @@ compact connected covers of the two-handled torus are exactly the
 noncompact covers are not described, so 7.11(3) stays open. The
 drawings of Example 7.20 and Exercises 7.13 and 7.14 are realized by
 [cutting both handles](Chapter07/HandleCuts.lean); their total spaces have
-five, three and six handles. Cumulatively 278 of 296 exercise records have
+five, three and six handles. Cumulatively 279 of 296 exercise records have
 drafts as stated.
 
 The drafts construct integral chain and quotient maps, including the
@@ -304,7 +313,7 @@ drafts as stated. Exercises 8.1, 8.2, 8.4–8.6 and 8.9–8.13 have drafts
 throughout. Exercise 8.3 still needs the geometric reduction to the
 standard diagram. The equilateral mesh in 8.7 and the directed prism in
 8.8(2) are corrected (Errata Kinsey-021 and Kinsey-022); 8.8(1) uses the
-rectangle orientation. Cumulatively 301 of 322 exercise records have
+rectangle orientation. Cumulatively 302 of 322 exercise records have
 drafts as stated.
 
 The finite simplicial work constructs barycentric subdivisions on the
@@ -327,7 +336,7 @@ all 36 letters and digits up to homotopy type.
 For 9.6 a homeomorphism first moves the missing point to the middle of the
 polygon; the [punctured polygon](Chapter09/PuncturedPolygons.lean) then
 contracts to a bouquet of circles, one for each pair of sides.
-Cumulatively 322 of 343 exercise records have drafts as stated.
+Cumulatively 323 of 343 exercise records have drafts as stated.
 
 The drafts cover homotopy invariance in both the finite simplicial and
 singular models, retractions, based loop arithmetic, a noncommuting example
@@ -346,7 +355,7 @@ have drafts, including three observations in 10.6, the three counts in
 10.8 and all four seam systems in 10.9. The last identification in each
 printed system acts on the lower face alone, leaving an exposed upper
 face. None is a boundaryless three-manifold, so no conditional orientation
-classification is required. Cumulatively 338 of 359 exercise records have
+classification is required. Cumulatively 339 of 359 exercise records have
 drafts as stated.
 
 The drafts derive Brouwer's theorem by subdivision, the antipodal
@@ -378,7 +387,7 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 74 have drafts, 2 are corrected and 8 are open (412 of 443 drafted
+`exercise`, 74 have drafts, 2 are corrected and 8 are open (413 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
 coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.15, 11.17, 11.21 and 11.22
 have partial results. The sketch exercises use formulas, directed
@@ -428,21 +437,21 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 141 matching open issues, 51 corrected items and
+1,943 distinct item IDs, 133 matching open issues, 51 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 437 have drafts, 9 are corrected
-and 22 are open.
-At heading level, 195 are fully drafted as stated. Five more have
+Of 468 records of kind `exercise`, 438 have drafts, 9 are corrected
+and 21 are open.
+At heading level, 196 are fully drafted as stated. Five more have
 separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 9 are partial and
-9 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
+8 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (59 open items): existence of triangulations,
+The largest gaps are in Chapters 4–5 (52 open items): existence of triangulations,
 discs without collars and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, Hurewicz and recognition results, separation in

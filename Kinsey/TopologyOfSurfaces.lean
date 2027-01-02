@@ -162,6 +162,14 @@ import Kinsey.TopologyOfSurfaces.Chapter05.AngleCells
 import Kinsey.TopologyOfSurfaces.Chapter05.EulerInvariance
 import Kinsey.TopologyOfSurfaces.Chapter05.AngleTotals
 import Kinsey.TopologyOfSurfaces.Chapter05.SimplexCells
+import Kinsey.TopologyOfSurfaces.Chapter05.PolygonCountries
+import Kinsey.TopologyOfSurfaces.Chapter04.PileWords
+import Kinsey.TopologyOfSurfaces.Chapter05.PileSurfaces
+import Kinsey.TopologyOfSurfaces.Chapter04.BandPolygon
+import Kinsey.TopologyOfSurfaces.Chapter05.MapColors
+import Kinsey.TopologyOfSurfaces.Chapter05.SharpMaps
+import Kinsey.TopologyOfSurfaces.Chapter05.PlaneMaps
+import Kinsey.TopologyOfSurfaces.Chapter05.FiveColors
 import Kinsey.TopologyOfSurfaces.Chapter04.PastedPoints
 import Kinsey.TopologyOfSurfaces.Chapter05.PastedCells
 import Kinsey.TopologyOfSurfaces.Chapter05.FlagTables
