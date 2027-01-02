@@ -324,6 +324,18 @@ of intermediate facts and imported Mathlib files are not separate book items.
 * `p113_l14` (p. 107, PDF 113:6–16) reads "a twisted pair" as two equal
   letters with the same direction in a polygon whose sides are paired. The
   polygon need not be reduced first.
+* `theorem_4_17_corrected` and `theorem_5_17_corrected` (pp. 87 and 108, PDF 93
+  and 114) use Definition 4.6, so the boundary may be empty. Both pages assume
+  a compact connected surface. Hausdorff is the standing assumption of p. 65.
+  The removed discs are the interiors of separate closed discs. Theorem 5.17
+  counts boundary circles by any parametrization of the boundary; `rims_exist`
+  proves that one exists for every compact surface. Orientability and the
+  characteristic are as in `theorem_5_14_corrected`.
+* `exercise_5_17` (p. 109, PDF 115:12–13) is stated as an equivalence for every
+  compact connected surface, so it also shows that the four surfaces have
+  characteristic zero. Definition 3.14 admits the empty surface, which is listed
+  separately. A complex for it has no cells; the complex of a nonempty surface
+  has dimension two.
 * `p114_l08_topology` (p. 108, PDF 114:8–12) takes any surface with finitely
   many boundary circles and any parametrization of them, as Definition 5.16
   does. Its second part assumes a complex of dimension two that fills the

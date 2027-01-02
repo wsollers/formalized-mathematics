@@ -208,6 +208,9 @@ import Kinsey.TopologyOfSurfaces.Chapter05.BandSplit
 import Kinsey.TopologyOfSurfaces.Chapter05.BandCriterion
 import Kinsey.TopologyOfSurfaces.Chapter05.BandOrientation
 import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceTopGroup
+import Kinsey.TopologyOfSurfaces.Chapter05.ClosedCurves
+import Kinsey.TopologyOfSurfaces.Chapter05.DiscFamilies
+import Kinsey.TopologyOfSurfaces.Chapter05.SurfaceRims
 import Kinsey.TopologyOfSurfaces.Chapter04.PastedPoints
 import Kinsey.TopologyOfSurfaces.Chapter05.PastedCells
 import Kinsey.TopologyOfSurfaces.Chapter05.FlagTables

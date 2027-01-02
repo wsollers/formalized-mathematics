@@ -32,14 +32,13 @@ lemma circle_loop {r : ℝ} (hr : 0 < r) : Loop (sphere (0:ℂ) r) ∧ inside (s
     (fun z hz k => (mem_ball_zero_iff.mp hz).ne (mem_sphere_zero_iff_norm.mp k)) ?_⟩
   rw [frontier_ball _ hr.ne']
 
-/-- Round discs of two open planes in a connected surface correspond. -/
-theorem plane_move {X : Type} [TopologicalSpace X] [ConnectedSpace X] (hX : Surface X)
-    {F G : ℂ → X} (hF : IsOpenEmbedding F) (hG : IsOpenEmbedding G) :
-    ∃ e : X ≃ₜ X, e '' (F '' ball 0 1) = G '' ball 0 1 := by
-  letI : T2Space X := hX.1
-  obtain ⟨a,ha⟩ := homogeneous hX (F 0) (G 0)
-  have hP : IsOpenEmbedding (a ∘ F) := a.isOpenEmbedding.comp hF
-  have oU : IsOpen ((a ∘ F) ⁻¹' (G '' ball 0 2)) :=
+/-- Two open planes with a common centre: a small disc of the first can be made the unit disc of
+either, moving nothing far away. -/
+lemma round_pair {X : Type} [TopologicalSpace X] [T2Space X] {P G : ℂ → X} (hP : IsOpenEmbedding P)
+    (hG : IsOpenEmbedding G) (ha : P 0 = G 0) : ∃ (r : ℝ) (E D : ℂ ≃ₜ ℂ) (T : Set ℂ),
+      (∀ z ∉ closedBall (0:ℂ) 2, E z = z) ∧ (∀ z ∉ closedBall (0:ℂ) 2, D z = z) ∧
+      E '' ball 0 r = ball 0 1 ∧ G '' T = P '' ball 0 r ∧ D '' T = ball 0 1 := by
+  have oU : IsOpen (P ⁻¹' (G '' ball 0 2)) :=
     (hG.isOpenMap _ isOpen_ball).preimage hP.continuous
   obtain ⟨s,s0,hs⟩ := Metric.isOpen_iff.mp oU 0 ⟨0,mem_ball_self two_pos,ha.symm⟩
   let r := min (s/2) 1
@@ -50,20 +49,19 @@ theorem plane_move {X : Type} [TopologicalSpace X] [ConnectedSpace X] (hX : Surf
   obtain ⟨lr,ir⟩ := circle_loop r0
   obtain ⟨E,hE,fE⟩ := round_off lr fun z hz => by
     rw [mem_ball_zero_iff,mem_sphere_zero_iff_norm.mp hz]; linarith
-  obtain ⟨b,hb⟩ := spread_homeomorph hP E (isCompact_closedBall 0 2) fE
-  have land (z : ℂ) (hz : z ∈ closedBall (0:ℂ) r) : ∃ w ∈ ball (0:ℂ) 2, G w = a (F z) := hs (rs hz)
-  have cJ : Loop (G ⁻¹' ((a ∘ F) '' sphere 0 r)) := by
+  have land (z : ℂ) (hz : z ∈ closedBall (0:ℂ) r) : ∃ w ∈ ball (0:ℂ) 2, G w = P z := hs (rs hz)
+  have cJ : Loop (G ⁻¹' (P '' sphere 0 r)) := by
     obtain ⟨g,cg,ig,eg⟩ := lr.map
-    have over (u : Circle) : ∃ w, G w = a (F (g u)) := by
+    have over (u : Circle) : ∃ w, G w = P (g u) := by
       obtain ⟨w,-,e⟩ := land (g u) (sphere_subset_closedBall (eg ▸ mem_range_self u))
       exact ⟨w,e⟩
     choose j hj using over
     have jc : Continuous j := by
       rw [hG.isEmbedding.continuous_iff]
-      have : G ∘ j = a ∘ F ∘ g := funext hj
+      have : G ∘ j = P ∘ g := funext hj
       rw [this]
-      exact a.continuous.comp (hF.continuous.comp cg)
-    have : range j = G ⁻¹' ((a ∘ F) '' sphere 0 r) := by
+      exact hP.continuous.comp cg
+    have : range j = G ⁻¹' (P '' sphere 0 r) := by
       ext w
       constructor
       · rintro ⟨u,rfl⟩; exact ⟨g u,eg ▸ mem_range_self u,(hj u).symm⟩
@@ -72,17 +70,17 @@ theorem plane_move {X : Type} [TopologicalSpace X] [ConnectedSpace X] (hX : Surf
         exact ⟨u,hG.injective ((hj u).trans e)⟩
     rw [← this]
     exact loop_of_map jc fun u v e => ig (hP.injective ((hj u).symm.trans ((congrArg G e).trans (hj v))))
-  have sub {T : Set ℂ} (hT : T ⊆ closedBall 0 r) : G ⁻¹' ((a ∘ F) '' T) ⊆ ball 0 2 := by
+  have sub {T : Set ℂ} (hT : T ⊆ closedBall 0 r) : G ⁻¹' (P '' T) ⊆ ball 0 2 := by
     rintro w ⟨z,hz,e⟩
     obtain ⟨v,hv,e'⟩ := land z (hT hz)
     exact hG.injective (e'.trans e) ▸ hv
   have whole {T : Set ℂ} (hT : T ⊆ closedBall 0 r) :
-      G '' (G ⁻¹' ((a ∘ F) '' T)) = (a ∘ F) '' T := by
+      G '' (G ⁻¹' (P '' T)) = P '' T := by
     refine image_preimage_eq_of_subset ?_
     rintro _ ⟨z,hz,rfl⟩
     obtain ⟨v,-,e⟩ := land z (hT hz)
     exact ⟨v,e⟩
-  have iJ : inside (G ⁻¹' ((a ∘ F) '' sphere 0 r)) = G ⁻¹' ((a ∘ F) '' ball 0 r) := by
+  have iJ : inside (G ⁻¹' (P '' sphere 0 r)) = G ⁻¹' (P '' ball 0 r) := by
     refine inside_unique cJ ((hP.isOpenMap _ isOpen_ball).preimage hG.continuous) ⟨?_,?_⟩
       (isBounded_ball.subset (sub ball_subset_closedBall)) ?_ ?_
     · obtain ⟨w,-,e⟩ := land 0 (mem_closedBall_self r0.le)
@@ -92,7 +90,7 @@ theorem plane_move {X : Type} [TopologicalSpace X] [ConnectedSpace X] (hX : Surf
     · rintro w ⟨x,hx,e⟩ ⟨y,hy,e'⟩
       obtain rfl := hP.injective (e.trans e'.symm)
       exact (mem_ball_zero_iff.mp hx).ne (mem_sphere_zero_iff_norm.mp hy)
-    · have cl : closure (G ⁻¹' ((a ∘ F) '' ball 0 r)) ⊆ G ⁻¹' ((a ∘ F) '' closedBall 0 r) :=
+    · have cl : closure (G ⁻¹' (P '' ball 0 r)) ⊆ G ⁻¹' (P '' closedBall 0 r) :=
         closure_minimal (preimage_mono (image_mono ball_subset_closedBall))
           (((isCompact_closedBall 0 r).image hP.continuous).isClosed.preimage hG.continuous)
       rw [((hP.isOpenMap _ isOpen_ball).preimage hG.continuous).frontier_eq]
@@ -103,12 +101,23 @@ theorem plane_move {X : Type} [TopologicalSpace X] [ConnectedSpace X] (hX : Surf
       · exact (n ⟨z,mem_ball_zero_iff.mpr l,e⟩).elim
       · exact mem_sphere_zero_iff_norm.mpr l
   obtain ⟨D,hD,fD⟩ := round_off cJ (sub sphere_subset_closedBall)
+  exact ⟨r,E,D,_,fE,fD,ir ▸ hE,whole ball_subset_closedBall,iJ ▸ hD⟩
+
+/-- Round discs of two open planes in a connected surface correspond. -/
+theorem plane_move {X : Type} [TopologicalSpace X] [ConnectedSpace X] (hX : Surface X)
+    {F G : ℂ → X} (hF : IsOpenEmbedding F) (hG : IsOpenEmbedding G) :
+    ∃ e : X ≃ₜ X, e '' (F '' ball 0 1) = G '' ball 0 1 := by
+  letI : T2Space X := hX.1
+  obtain ⟨a,ha⟩ := homogeneous hX (F 0) (G 0)
+  have hP : IsOpenEmbedding (a ∘ F) := a.isOpenEmbedding.comp hF
+  obtain ⟨r,E,D,T,fE,fD,iE,eT,iD⟩ := round_pair hP hG ha
+  obtain ⟨b,hb⟩ := spread_homeomorph hP E (isCompact_closedBall 0 2) fE
   obtain ⟨c,hc⟩ := spread_homeomorph hG D (isCompact_closedBall 0 2) fD
   have e1 : b '' ((a ∘ F) '' ball 0 r) = (a ∘ F) '' ball 0 1 := by
-    rw [← hE,ir,image_image,image_image]
+    rw [← iE,image_image,image_image]
     exact image_congr fun z _ => hb z
   have e2 : c '' ((a ∘ F) '' ball 0 r) = G '' ball 0 1 := by
-    rw [← whole ball_subset_closedBall,← iJ,← hD,image_image,image_image]
+    rw [← eT,← iD,image_image,image_image]
     exact image_congr fun z _ => hc z
   refine ⟨a.trans (b.symm.trans c),?_⟩
   rw [← e2]

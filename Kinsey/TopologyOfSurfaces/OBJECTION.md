@@ -25,12 +25,12 @@ marked `closed` have a verdict and need no reply.
 - Status: closed
 - Round: 1
 - Where: Definition 3.14, printed p. 43, PDF p. 49
-- Also affects: Exercise 3.11 (p. 43, PDF 49); Theorem 4.14 (p. 79, PDF 85); Theorem 4.17 (p. 87, PDF 93); Theorem 5.14 (p. 107, PDF 113); Theorem 6.20 (p. 136, PDF 142); the remark on surfaces with trivial first homology (p. 198, PDF 204)
+- Also affects: Exercise 3.11 (p. 43, PDF 49); Theorem 4.14 (p. 79, PDF 85); Theorem 4.17 (p. 87, PDF 93); Theorem 5.14 (p. 107, PDF 113); Theorem 5.17 (p. 108, PDF 114); Theorem 6.20 (p. 136, PDF 142); the remark on surfaces with trivial first homology (p. 198, PDF 204)
 - Book says: A space is connected if it cannot be written as a union of two non-empty disjoint open sets.
-- Why we doubt it: The empty set passes this test. It is not a one-point set (3.11), it is not a sphere or a connected sum (4.14), with or without discs removed (4.17), it has the characteristic and orientability of the torus (5.14), and its first and second homology groups are zero (6.20 and p. 198).
+- Why we doubt it: The empty set passes this test. It is not a one-point set (3.11), it is not a sphere or a connected sum (4.14), with or without discs removed (4.17), it has the characteristic, orientability and number of boundary circles of the torus (5.14, 5.17), and its first and second homology groups are zero (6.20 and p. 198).
 - Please search for: Nothing needed.
 - What would change our mind: A statement that spaces or surfaces are non-empty.
-- Verdict: edge case. Exercise 3.12 says any subset of an indiscrete space is connected, so the empty set is allowed by the book's own usage. The six results need "non-empty".
+- Verdict: edge case. Exercise 3.12 says any subset of an indiscrete space is connected, so the empty set is allowed by the book's own usage. The seven results need "non-empty".
 
 ## Kinsey-003: Ordering the triangles of a surface needs compactness
 - Status: closed

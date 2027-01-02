@@ -14,8 +14,8 @@ Statements whose corrected version is unproved stay open.
 | Chapter01, §1.1 | 7–12 | 46 | 2 | 1 | 0 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 190 | 0 | 3 | 25 | 218 | 16/21 fully drafted, 1 partial |
-| Chapter05, §§5.1–5.5 | 96–121 | 171 | 1 | 4 | 19 | 195 | 17/20 fully drafted, 1 partial |
+| Chapter04, §§4.1–4.5 | 61–95 | 192 | 0 | 4 | 24 | 220 | 16/21 fully drafted, 1 partial |
+| Chapter05, §§5.1–5.5 | 96–121 | 174 | 1 | 5 | 17 | 197 | 18/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
@@ -23,7 +23,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 212 | 4 | 10 | 32 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1714 | 61 | 55 | 120 | 1950 | 197/218 as printed, 5 repaired, 9 partial, 7 outstanding |
+| Book | 7–261 | 1719 | 61 | 57 | 117 | 1954 | 198/218 as printed, 5 repaired, 9 partial, 6 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -116,9 +116,7 @@ covers of Chapter 7. The chapter includes the compactness argument for a given t
 the finite edge-order criterion, quotient models and the local separation
 example. The exact-layer assertion (`p064_l20`) and the finite ordering of
 an arbitrary surface (`theorem_4_13`) are corrected (Errata Kinsey-016 and
-Kinsey-003). The classification with boundary, Theorem 4.17,
-is **not proved** in general. The gaps include the finite number of boundary
-circles and independence of the choices in a connected sum.
+Kinsey-003).
 Subdivision is geometric: polygons are
 [cut from their centers](Chapter04/PolygonFans.lean) (`figure_4_35`), the
 second barycentric subdivision of any complex of triangles
@@ -128,7 +126,13 @@ one subdivision of a triangulated surface with boundary
 With boundary, the unmatched edges of a finite triangulation
 [form circles](Chapter05/RimCircles.lean) (`exercise_4_19`, p. 88). Capping
 them gives Theorem 4.17 for every triangulated surface
-(`theorem_4_17_triangulated`).
+(`theorem_4_17_triangulated`). The boundary of any compact surface also is
+[finitely many circles](Chapter05/ClosedCurves.lean) (`rims_exist`), because a
+compact connected curve without endpoints is a circle. Filling them gives a
+closed surface, so Theorem 4.17 [holds for every nonempty
+surface](Chapter05/SurfaceRims.lean) without a given triangulation
+(`theorem_4_17_corrected`, Errata Kinsey-002). This proof is in Chapter 5
+because it uses the filled surface of Definition 5.16.
 The [two-triangle sphere](Chapter05/TwoTriangleSphere.lean) of Figure 4.38
 is in Chapter 5 because its identification uses the Euler number.
 The empty space is an exception to the literal 4.14 and 4.17 (Errata
@@ -137,9 +141,9 @@ Kinsey-002). Non-Hausdorff spaces are excluded on p. 65, so
 exception. See
 `coverage/issues.json` for each unresolved statement.
 
-Chapter 5 inventories all 20 exercises in 46 records: 43 drafted, 3 open.
-The complete headings are 5.2–5.10, 5.12–5.16 and 5.18–5.20; 5.11 has
-some drafted parts. Across Chapters 1–5, 204 of 214 exercise records have
+Chapter 5 inventories all 20 exercises in 46 records: 44 drafted, 2 open.
+The complete headings are 5.2–5.10 and 5.12–5.20; 5.11 has
+some drafted parts. Across Chapters 1–5, 205 of 214 exercise records have
 drafts as stated. The supplied [classification](Chapter05/TreeCatalogue.lean)
 for Exercise 5.2 (`exercise_5_2`, p. 92) checks the 48 parent lists as
 drawings with vertices marked, including completeness and uniqueness.
@@ -226,6 +230,14 @@ contains a band. This proves Theorem 5.14 for all nonempty surfaces and for
 counts from any finite complex (`theorem_5_14_corrected`, Errata Kinsey-002),
 together with the shortcuts after it (`p113_l14`).
 
+On a connected surface any finite family of separate closed discs can be
+[moved to any other](Chapter05/DiscFamilies.lean) of the same size, so a
+surface with discs removed depends only on their number. This proves
+Theorem 5.17 [for all nonempty surfaces](Chapter05/SurfaceRims.lean)
+(`theorem_5_17_corrected`, p. 108, Errata Kinsey-002), and the list in
+Exercise 5.17 (`exercise_5_17`, p. 109) is complete: torus, cylinder, Möbius
+band and Klein bottle, besides the empty surface.
+
 Exercise 5.10 (p. 107) is [settled](Chapter05/Reclassified.lean) for the three
 triangle lists and the three remaining polygons. Each proof computes the
 Euler number and a consistent direction or a twisted pair, shows that only
@@ -260,7 +272,7 @@ drafted as stated, including all nine parts of Exercise 6.10. Exercise
 6.6 points to an exercise without a complex; its three parts are
 corrected to use Figure 6.9 (Errata Kinsey-023). All seven classifications in
 6.16 are drafted; six of them compute the second Betti number from the
-faces or the word. Cumulatively 244 of 257 exercise records
+faces or the word. Cumulatively 245 of 257 exercise records
 have drafts as stated.
 
 On p. 130 the [cycle decomposition](Chapter06/Comparisons.lean)
@@ -306,7 +318,7 @@ compact connected covers of the two-handled torus are exactly the
 noncompact covers are not described, so 7.11(3) stays open. The
 drawings of Example 7.20 and Exercises 7.13 and 7.14 are realized by
 [cutting both handles](Chapter07/HandleCuts.lean); their total spaces have
-five, three and six handles. Cumulatively 282 of 296 exercise records have
+five, three and six handles. Cumulatively 283 of 296 exercise records have
 drafts as stated.
 
 The drafts construct integral chain and quotient maps, including the
@@ -338,7 +350,7 @@ drafts as stated. Exercises 8.1, 8.2, 8.4–8.6 and 8.9–8.13 have drafts
 throughout. Exercise 8.3 still needs the geometric reduction to the
 standard diagram. The equilateral mesh in 8.7 and the directed prism in
 8.8(2) are corrected (Errata Kinsey-021 and Kinsey-022); 8.8(1) uses the
-rectangle orientation. Cumulatively 305 of 322 exercise records have
+rectangle orientation. Cumulatively 306 of 322 exercise records have
 drafts as stated.
 
 The finite simplicial work constructs barycentric subdivisions on the
@@ -361,7 +373,7 @@ all 36 letters and digits up to homotopy type.
 For 9.6 a homeomorphism first moves the missing point to the middle of the
 polygon; the [punctured polygon](Chapter09/PuncturedPolygons.lean) then
 contracts to a bouquet of circles, one for each pair of sides.
-Cumulatively 326 of 343 exercise records have drafts as stated.
+Cumulatively 327 of 343 exercise records have drafts as stated.
 
 The drafts cover homotopy invariance in both the finite simplicial and
 singular models, retractions, based loop arithmetic, a noncommuting example
@@ -383,7 +395,7 @@ have drafts, including three observations in 10.6, the three counts in
 10.8 and all four seam systems in 10.9. The last identification in each
 printed system acts on the lower face alone, leaving an exposed upper
 face. None is a boundaryless three-manifold, so no conditional orientation
-classification is required. Cumulatively 342 of 359 exercise records have
+classification is required. Cumulatively 343 of 359 exercise records have
 drafts as stated.
 
 The drafts derive Brouwer's theorem by subdivision, the antipodal
@@ -418,7 +430,7 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 74 have drafts, 2 are corrected and 8 are open (416 of 443 drafted
+`exercise`, 74 have drafts, 2 are corrected and 8 are open (417 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
 coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.15, 11.17, 11.21 and 11.22
 have partial results. The sketch exercises use formulas, directed
@@ -468,23 +480,22 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,950 distinct item IDs, 120 matching open issues, 55 corrected items and
+1,954 distinct item IDs, 117 matching open issues, 57 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 441 have drafts, 9 are corrected
-and 18 are open.
-At heading level, 197 are fully drafted as stated. Five more have
+Of 468 records of kind `exercise`, 442 have drafts, 9 are corrected
+and 17 are open.
+At heading level, 198 are fully drafted as stated. Five more have
 separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 9 are partial and
-7 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
+6 remain outstanding. The partial count includes the repaired second part of 8.8; 11.25 is counted
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (44 open items): surfaces
-with boundary and no given triangulation, the type of a surface glued along
-arbitrary discs, and map coloring.
+The largest gaps are in Chapters 4–5 (41 open items): the
+type of a surface glued along arbitrary discs, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, Hurewicz and recognition results, separation and
 ambient extension in higher dimensions, intrinsic index theory and geometric Stokes.
