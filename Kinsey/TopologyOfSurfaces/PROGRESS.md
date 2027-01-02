@@ -14,7 +14,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter01, §1.1 | 7–12 | 46 | 2 | 1 | 0 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 197 | 0 | 4 | 19 | 220 | 18/21 fully drafted |
+| Chapter04, §§4.1–4.5 | 61–95 | 201 | 0 | 4 | 15 | 220 | 18/21 fully drafted |
 | Chapter05, §§5.1–5.5 | 96–121 | 177 | 1 | 5 | 16 | 199 | 19/20 fully drafted |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
@@ -23,7 +23,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 212 | 4 | 10 | 32 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1727 | 61 | 57 | 111 | 1956 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
+| Book | 7–261 | 1731 | 61 | 57 | 107 | 1956 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -111,6 +111,14 @@ The supplied [interlacing proof](Chapter04/Interlacing.lean) for
 Figure 4.55 (`figure_4_55`, pp. 83–84) extracts a second opposing pair
 from a binary cut of the cyclic word. It does not assume that the cut
 or the subsequent handle moves have already been realized geometrically.
+
+The cells and complexes drawn in §4.1 (pp. 56–58) are built: a
+[simplex with all its faces](Chapter05/SimplicialCells.lean) in every dimension
+(`figure_4_1`), the [deer, the book](Chapter05/LineDrawings.lean) and the
+[globe](Chapter05/GlobePicture.lean) (`figure_4_4`), and
+[three complexes on the sphere](Chapter05/ShellPictures.lean) (`figure_4_5`).
+A compact surface has diagrams and complexes with
+[arbitrarily many polygons](Chapter05/ManyDiagrams.lean) (`p068_l12`, p. 62).
 
 The neighborhoods of [Figures 4.10 and 4.11](Chapter04/PatchPictures.lean)
 (pp. 60–61) are assembled from [flat pieces](Chapter04/FlatPieces.lean) with one
@@ -500,7 +508,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,956 distinct item IDs, 111 matching open issues, 57 corrected items and
+1,956 distinct item IDs, 107 matching open issues, 57 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -514,7 +522,7 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 7 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (35 open items): the
+The largest gaps are in Chapters 4–5 (31 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, Hurewicz and recognition results, separation and

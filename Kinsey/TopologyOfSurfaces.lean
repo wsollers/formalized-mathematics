@@ -225,6 +225,13 @@ import Kinsey.TopologyOfSurfaces.Chapter04.AssemblyNeighborhoods
 import Kinsey.TopologyOfSurfaces.Chapter04.FlatPieces
 import Kinsey.TopologyOfSurfaces.Chapter04.PatchPictures
 import Kinsey.TopologyOfSurfaces.Chapter05.HolesInside
+import Kinsey.TopologyOfSurfaces.Chapter04.CellTools
+import Kinsey.TopologyOfSurfaces.Chapter05.SimplicialCells
+import Kinsey.TopologyOfSurfaces.Chapter05.SphereShells
+import Kinsey.TopologyOfSurfaces.Chapter05.ShellPictures
+import Kinsey.TopologyOfSurfaces.Chapter05.LineDrawings
+import Kinsey.TopologyOfSurfaces.Chapter05.GlobePicture
+import Kinsey.TopologyOfSurfaces.Chapter05.ManyDiagrams
 import Kinsey.TopologyOfSurfaces.Chapter04.PastedPoints
 import Kinsey.TopologyOfSurfaces.Chapter05.PastedCells
 import Kinsey.TopologyOfSurfaces.Chapter05.FlagTables

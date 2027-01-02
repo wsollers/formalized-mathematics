@@ -170,6 +170,24 @@ of intermediate facts and imported Mathlib files are not separate book items.
   A cut retains both banks. In 4.2 reversal pairs strip `i` with `n−1−i`
   (from zero); a fixed strip has the original twisted seam. The models
   describe intrinsic types, not knotting or linking of material strips.
+* `figure_4_1_simplex` (p. 56, PDF 62) covers what Figure 4.1 draws, and the
+  tetrahedron. The list in Definition 4.1 also allows other polygons and solid
+  polyhedra. They fit the general `CellCondition`, but the theorem does not
+  treat them.
+* `figure_4_4` (p. 57, PDF 63) fixes coordinates for the drawings. The globe
+  does not say which regions are filled, so the theorem covers three readings:
+  the curves alone, the sphere with its axes, and the solid ball. In
+  `figure_4_5` (pp. 57–58, PDF 63–64) the tetrahedron is arbitrary and the cube
+  is fixed.
+* `p068_l12` (p. 62, PDF 68:12–13) speaks of planar diagrams and complexes for
+  "any surface". A planar diagram gives directions for building a complex
+  (p. 61, PDF 67), and Definition 4.2 (p. 57, PDF 63) makes a complex a finite
+  set of cells. So the sentence concerns compact surfaces; a noncompact space
+  has no diagram (`p068_l12_noncompact`). Nothing else is assumed except that
+  the surface is not empty. For a space with boundary, `p068_l12_diagrams`
+  starts from one diagram with at least two sides to each polygon and gives all
+  larger numbers of polygons. Diagrams count as different when they have
+  different numbers of polygons.
 * `figure_4_10` and `figure_4_11` (pp. 60–61, PDF 66:13–67:13) build the
   complex from finitely many convex polygons and loose segments in the plane.
   Any sides may be glued, and any corners besides. Glued sides have equal
