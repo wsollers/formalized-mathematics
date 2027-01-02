@@ -183,7 +183,8 @@ of intermediate facts and imported Mathlib files are not separate book items.
   "any surface". A planar diagram gives directions for building a complex
   (p. 61, PDF 67), and Definition 4.2 (p. 57, PDF 63) makes a complex a finite
   set of cells. So the sentence concerns compact surfaces; a noncompact space
-  has no diagram (`p068_l12_noncompact`). Nothing else is assumed except that
+  has no diagram (`p068_l12_noncompact`). Infinite complexes first appear on
+  p. 78 (PDF 84), as a separate example. Nothing else is assumed except that
   the surface is not empty. For a space with boundary, `p068_l12_diagrams`
   starts from one diagram with at least two sides to each polygon and gives all
   larger numbers of polygons. Diagrams count as different when they have
@@ -549,8 +550,7 @@ of intermediate facts and imported Mathlib files are not separate book items.
   follow the printed induction, which contracts a country (Figure 5.29, still
   open). It uses the classification: for each type of surface one map shows how
   large `N` must be, and the color bounds already proved are at most that.
-  The empty surface has no countries and is left out. The record `lemma_5_20`
-  is open while Kinsey-056 waits for a search for a connectedness convention.
+  The empty surface has no countries and is left out.
 * A `PlaneMap` is a pile with one inner point of one country removed and a
   homeomorphism from the rest onto the plane. That country is the "sort of
   ocean surrounding the other countries" on p. 110 (PDF 116), and it is
