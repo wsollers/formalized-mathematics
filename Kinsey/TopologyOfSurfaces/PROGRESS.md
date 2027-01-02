@@ -15,7 +15,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 205 | 0 | 5 | 12 | 222 | 19/21 fully drafted |
-| Chapter05, §§5.1–5.5 | 96–121 | 177 | 1 | 6 | 15 | 199 | 19/20 fully drafted |
+| Chapter05, §§5.1–5.5 | 96–121 | 179 | 1 | 6 | 14 | 200 | 19/20 fully drafted |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 160 | 4 | 6 | 4 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
@@ -23,7 +23,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 115 | 2 | 5 | 12 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 231 | 4 | 11 | 15 | 261 | 23/25 drafted, 1 repaired, 1 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1761 | 61 | 62 | 79 | 1963 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
+| Book | 7–261 | 1763 | 61 | 62 | 78 | 1964 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -295,8 +295,11 @@ six are needed on the torus, the projective plane and the band
 [equally many colors](Chapter05/PlaneMaps.lean) (`p116_l14_projection`), and
 [five are enough](Chapter05/FiveColors.lean) (`p116_l06`). Theorem 5.25 is
 proved for all surfaces except the sphere (`heawood_maps`), where it is the
-four-color theorem. That theorem, six colors on the Klein bottle and maps
-attaining the bound on surfaces of negative characteristic remain open.
+four-color theorem. On the Klein bottle [six colors are
+enough](Chapter05/KleinSix.lean) and needed (`p121_l12`, p. 115), one fewer than
+the Heawood number, so Conjecture 5.26 fails there
+(`conjecture_5_26_counterexample`), as the book says itself. The four-color theorem
+and maps attaining the bound on surfaces of negative characteristic remain open.
 
 Chapter 6 has 43 exercise records across 18 headings. Of these, 40 are
 drafted as stated, including all nine parts of Exercise 6.10. Exercise
@@ -551,7 +554,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,963 distinct item IDs, 79 matching open issues, 62 corrected items and
+1,964 distinct item IDs, 78 matching open issues, 62 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -565,7 +568,7 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 3 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (27 open items): the
+The largest gaps are in Chapters 4–5 (26 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, sphere recognition in higher dimensions, separation and

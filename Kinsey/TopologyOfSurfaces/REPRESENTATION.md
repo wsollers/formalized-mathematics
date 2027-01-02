@@ -561,6 +561,17 @@ of intermediate facts and imported Mathlib files are not separate book items.
   it, so they allow extra vertices and countries that border themselves. The
   sharp maps satisfy it. Theorems 5.22, 5.23 and Exercise 5.20 therefore
   state both versions.
+* `p121_l12` (p. 115, PDF 121) is stated in the same two versions. The book cites
+  Franklin (1934) without a proof, so the argument is supplied. In a map that
+  needs seven colors and has the fewest sides, merging two neighbors, or two
+  neighbors with a third country, leaves a map that six colors are enough
+  for. A count of neighbors then leaves exactly seven countries, all meeting each
+  other. A side that could be removed without losing an adjacency would
+  give a smaller example. So there are seven hexagons with three at each
+  vertex. A finite search, checked by the Lean kernel, shows that such
+  hexagons can be turned over until every border is read in opposite
+  directions. The surface is then orientable, so it is not the Klein
+  bottle.
 * `lemma_5_20_corrected` (p. 110, PDF 116) takes the average `2e/f` over all
   maps with at least three corners at each vertex (`Trivalent`), the condition
   of p. 109 (PDF 115). Without it the printed hypothesis holds on no nonempty

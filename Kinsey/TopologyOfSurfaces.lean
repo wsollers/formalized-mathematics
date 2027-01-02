@@ -449,3 +449,11 @@ import Kinsey.TopologyOfSurfaces.Appendix.Quotients
 import Kinsey.TopologyOfSurfaces.Appendix.Reductions
 import Kinsey.TopologyOfSurfaces.Appendix.Homomorphisms
 import Kinsey.TopologyOfSurfaces.Appendix.Coordinates
+import Kinsey.TopologyOfSurfaces.Chapter05.CliqueFromMerging
+import Kinsey.TopologyOfSurfaces.Chapter05.MergedCountries
+import Kinsey.TopologyOfSurfaces.Chapter05.SlimBorders
+import Kinsey.TopologyOfSurfaces.Chapter05.SharedBorders
+import Kinsey.TopologyOfSurfaces.Chapter05.JunctionCorners
+import Kinsey.TopologyOfSurfaces.Chapter05.SevenAround
+import Kinsey.TopologyOfSurfaces.Chapter05.SevenHexagons
+import Kinsey.TopologyOfSurfaces.Chapter05.KleinSix
