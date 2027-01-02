@@ -531,7 +531,8 @@ of intermediate facts and imported Mathlib files are not separate book items.
   follow the printed induction, which contracts a country (Figure 5.29, still
   open). It uses the classification: for each type of surface one map shows how
   large `N` must be, and the color bounds already proved are at most that.
-  The empty surface has no countries and is left out.
+  The empty surface has no countries and is left out. The record `lemma_5_20`
+  is open while Kinsey-056 waits for a search for a connectedness convention.
 * A `PlaneMap` is a pile with one inner point of one country removed and a
   homeomorphism from the rest onto the plane. That country is the "sort of
   ocean surrounding the other countries" on p. 110 (PDF 116), and it is
