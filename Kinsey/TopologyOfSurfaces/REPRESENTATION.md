@@ -288,8 +288,17 @@ of intermediate facts and imported Mathlib files are not separate book items.
   every move by evaluation. The general development (`develop_mesh`) and
   the normal form of a paired word (`word_types`) do not use such lists.
 * `triangulated_standard` is Theorem 4.14 for a nonempty connected
-  Hausdorff space with a finite closed triangulation. The theorem as
-  printed speaks of all compact connected surfaces and remains open.
+  Hausdorff space with a finite closed triangulation.
+  `theorem_4_14_corrected` is the theorem for all nonempty compact connected
+  surfaces, with no triangulation given.
+* `p083_l04` (p. 77, PDF 83:4–5) has a compact surface as its only
+  hypothesis; a surface is Hausdorff and has no boundary. The triangulation
+  is finite, and is empty for the empty surface. The surface need not be
+  connected. The proof covers it by discs, moves their rims by
+  Theorem 10.16 until they cross finitely often, and cuts along them.
+* `exercise_4_11_compact` covers connected sums of compact surfaces only.
+  P. 78 (PDF 84) also triangulates a noncompact surface, so the record of
+  Exercise 4.11 stays open.
 * `coordinate T x v` is the barycentric coordinate of `x` at the vertex `v`,
   zero off its triangle. The open star of a side is where both end
   coordinates are positive, and the open star of a vertex is where its own
@@ -759,6 +768,10 @@ of intermediate facts and imported Mathlib files are not separate book items.
   first and second groups; the group in degree zero is always infinite cyclic.
   `loops_identify_surface` extends the statement for the fundamental group to
   all triangulated closed connected surfaces.
+* `p204_l08` (p. 198, PDF 204:6–8) takes H₁ from the edges and triangles of
+  a finite triangulation, as Chapter 6 does for a complex. The surface is not
+  assumed to be triangulated: the theorem includes that such a triangulation
+  exists, and it holds for each one.
 
 ## Chapter 10
 

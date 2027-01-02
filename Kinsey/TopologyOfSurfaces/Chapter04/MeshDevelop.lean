@@ -135,8 +135,8 @@ theorem develop_mesh (hm : 0 < m) {L : Mesh m n} (h : ClosedSurfaceIncidence L)
   exact ⟨v,v0,vp,⟨e.trans f⟩⟩
 
 /-- The triangulated case of Theorem 4.14: a connected space with a finite closed surface
-triangulation is a closed surface of one of the three standard kinds. Theorem 4.14 itself also
-needs the fact that every compact surface can be triangulated, which the book only quotes. -/
+triangulation is a closed surface of one of the three standard kinds. Every compact surface has
+such a triangulation (`p083_l04`), which gives Theorem 4.14 in `Chapter05.SurfaceClassification`. -/
 theorem triangulated_standard {X : Type} [TopologicalSpace X] [ConnectedSpace X] [T2Space X]
     (T : Triangulation (Fin m) (Fin n) X) (h : TriangulatedSurface T) :
     Surface X ∧ CompactSpace X ∧ Standard X := by

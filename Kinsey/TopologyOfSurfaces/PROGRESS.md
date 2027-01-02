@@ -14,16 +14,16 @@ Statements whose corrected version is unproved stay open.
 | Chapter01, §1.1 | 7–12 | 46 | 2 | 1 | 0 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 188 | 0 | 2 | 27 | 217 | 16/21 fully drafted, 1 partial |
+| Chapter04, §§4.1–4.5 | 61–95 | 190 | 0 | 3 | 25 | 218 | 16/21 fully drafted, 1 partial |
 | Chapter05, §§5.1–5.5 | 96–121 | 168 | 1 | 3 | 21 | 193 | 17/20 fully drafted, 1 partial |
 | Chapter06, §§6.1–6.4 | 122–149 | 155 | 4 | 7 | 9 | 175 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 107 | 13 | 3 | 9 | 132 | 13/13 fully drafted |
+| Chapter09, §§9.1–9.2 | 190–204 | 108 | 13 | 3 | 8 | 132 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 212 | 4 | 10 | 32 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1704 | 61 | 51 | 127 | 1943 | 197/218 as printed, 5 repaired, 9 partial, 7 outstanding |
+| Book | 7–261 | 1707 | 61 | 52 | 124 | 1944 | 197/218 as printed, 5 repaired, 9 partial, 7 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -72,8 +72,12 @@ The cutting and pasting of Theorem 4.14 (pp. 79–85) is proved for polygons
 (`figure_4_45` to `figure_4_57`), with the connected sums of Figures 4.27
 and 4.30, Lemma 4.15 and the conversion after it. This settles the theorem
 for every surface with a finite triangulation (`triangulated_standard`).
-Theorem 4.14 itself stays open: it still needs a triangulation of an
-arbitrary compact surface (`p083_l04`).
+Radó's theorem that every compact surface has one (`p083_l04`, p. 77), which
+the book cites without proof, is [proved here](Chapter04/SurfaceTriangulation.lean):
+finitely many closed curves, moved so that they meet in finitely many points,
+cut the surface into polygons. Theorem 4.14 therefore
+[holds for every nonempty surface](Chapter05/SurfaceClassification.lean)
+(`theorem_4_14_corrected`, Errata Kinsey-002).
 
 The discs of a connected sum may be chosen freely. By Theorem 10.16 a closed
 disc in a surface has a [plane chart around it](Chapter04/HoleCharts.lean), so
@@ -112,9 +116,9 @@ covers of Chapter 7. The chapter includes the compactness argument for a given t
 the finite edge-order criterion, quotient models and the local separation
 example. The exact-layer assertion (`p064_l20`) and the finite ordering of
 an arbitrary surface (`theorem_4_13`) are corrected (Errata Kinsey-016 and
-Kinsey-003). The classification theorems
-are **not proved** in general. The gaps include triangulation existence
-and independence of the choices in a connected sum.
+Kinsey-003). The classification with boundary, Theorem 4.17,
+is **not proved** in general. The gaps include the finite number of boundary
+circles and independence of the choices in a connected sum.
 Subdivision is geometric: polygons are
 [cut from their centers](Chapter04/PolygonFans.lean) (`figure_4_35`), the
 second barycentric subdivision of any complex of triangles
@@ -213,8 +217,8 @@ is two less the rank of the circle-valued maps off one interior point, counted
 up to maps with a continuous angle; this rank does not mention the complex.
 For finite triangulations of closed connected surfaces the Euler number together
 with orientability [classifies](Chapter05/EulerInvariant.lean) them
-(`theorem_5_14_triangulated`). Theorem 5.14 itself stays open, because the
-existence of a triangulation is not proved.
+(`theorem_5_14_triangulated`). Theorem 5.14 itself stays open, because a
+consistent direction is not yet compared with embedded twisted bands.
 
 Exercise 5.10 (p. 107) is [settled](Chapter05/Reclassified.lean) for the three
 triangle lists and the three remaining polygons. Each proof computes the
@@ -361,7 +365,9 @@ Connectedness alone is insufficient for 9.15 and 9.17 (Errata Kinsey-001).
 The path-connected version of 9.15 is proved, but the degree-one Hurewicz
 comparison and the sphere recognition results remain open. The fundamental
 group and the homology groups are [equally good](Chapter09/SurfaceLoops.lean)
-at telling the standard surfaces apart (`p203_l22`, p. 197).
+at telling the standard surfaces apart (`p203_l22`, p. 197). A compact
+connected surface whose first homology group is zero is
+[a sphere](Chapter09/TrivialFirstGroup.lean) (`p204_l08`, p. 198).
 
 Chapter 10 inventories 16 exercise records under nine headings. All 16
 have drafts, including three observations in 10.6, the three counts in
@@ -453,7 +459,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,943 distinct item IDs, 127 matching open issues, 51 corrected items and
+1,944 distinct item IDs, 124 matching open issues, 52 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -467,8 +473,9 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 9 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (48 open items): existence of triangulations,
-the type of a surface glued along arbitrary discs, and map coloring.
+The largest gaps are in Chapters 4–5 (46 open items): surfaces
+with boundary and no given triangulation, the type of a surface glued along
+arbitrary discs, orientability by embedded bands, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, Hurewicz and recognition results, separation and
 ambient extension in higher dimensions, intrinsic index theory and geometric Stokes.
