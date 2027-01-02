@@ -837,8 +837,17 @@ of intermediate facts and imported Mathlib files are not separate book items.
   prevents a based loop on the graph from reaching that circle. Projection
   onto the angle splits the circle inclusion, and circle loop classes
   commute by comparison with pointwise multiplication. Thus even the
-  abelianized groups at the two marked points disagree. No first
-  homology calculation for that space is needed.
+  abelianized groups at the two marked points disagree. That refutes 9.17
+  without a homology calculation. For the remark after it (p. 197, PDF
+  203:34–35) `p203_l34_h1_counterexample` also shows that the first homology
+  group of this space is not zero.
+* `theorem_9_17_corrected` is about integral singular homology, which the
+  book names on p. 197 as the extension to spaces that are not complexes. It
+  says nothing about the cellular groups of Chapter 6. Singular one-chains are
+  taken modulo boundaries of singular triangles (`Reduced`); homology classes
+  embed there by `reduce`. The theorem gives an isomorphism that sends the
+  class of a loop to the loop itself as a one-simplex (`mark (arc p)`). Any
+  point can be the base point.
 * The three-sphere is the Euclidean unit sphere in four dimensions.
   Two stereographic charts with path-connected intersection allow
   replacement of a loop prefix at each change of chart. `roundSphereLoops`

@@ -442,12 +442,15 @@ itself to them.
 \field{Fix:} Replace ``connected'' by ``path-connected'' in both theorems. For
 9.17 this uses singular homology. The book defines homology only for complexes
 (p.~197, PDF 203); for a complex, ``connected'' is already enough.
-\field{Affects:} Theorems 9.15 and 9.17.
+\field{Affects:} Theorems 9.15 and 9.17, and the remark after 9.17 that the
+first homology group tells us nothing beyond the fundamental group.
 \field{Lean:} \lean{theorem_9_15_counterexample}
 (\texttt{Chapter09/Spiral.lean}), \lean{theorem_9_15_corrected}
 (\texttt{Chapter09/Loops.lean}), \lean{theorem_9_17_counterexample}
-(\texttt{Chapter09/Comparison.lean}).
-\field{Status:} Theorem 9.15 is proved. Theorem 9.17 is not yet proved.
+(\texttt{Chapter09/Comparison.lean}), \lean{theorem_9_17_corrected},
+\lean{p203_l34_h1_counterexample}, \lean{p203_l34_h1_corrected}
+(\texttt{Chapter09/Hurewicz.lean}).
+\field{Status:} Proved.
 
 \erratum{Kinsey-043}{Homology of spheres and balls, pp.~199--200 (PDF 205--206)}
 \field{Printed:} $H_n(S^n)\cong\mathbb Z$ and $H_n(B^{n+1})\cong 0$.

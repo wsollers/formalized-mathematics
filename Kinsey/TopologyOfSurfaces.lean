@@ -340,6 +340,8 @@ import Kinsey.TopologyOfSurfaces.Chapter09.Loops
 import Kinsey.TopologyOfSurfaces.Chapter09.Configurations
 import Kinsey.TopologyOfSurfaces.Chapter09.Spiral
 import Kinsey.TopologyOfSurfaces.Chapter09.Comparison
+import Kinsey.TopologyOfSurfaces.Chapter09.SingularPaths
+import Kinsey.TopologyOfSurfaces.Chapter09.Hurewicz
 import Kinsey.TopologyOfSurfaces.Chapter09.LoopClasses
 import Kinsey.TopologyOfSurfaces.Chapter09.SurfaceLoops
 import Kinsey.TopologyOfSurfaces.Chapter09.PuncturedPolygons

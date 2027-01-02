@@ -19,11 +19,11 @@ Statements whose corrected version is unproved stay open.
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
-| Chapter09, §§9.1–9.2 | 190–204 | 109 | 13 | 4 | 8 | 134 | 13/13 fully drafted |
+| Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 212 | 4 | 10 | 32 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1731 | 61 | 58 | 106 | 1956 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
+| Book | 7–261 | 1734 | 61 | 60 | 103 | 1958 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -409,8 +409,11 @@ time slices, the supplied [end restriction](Chapter09/Ends.lean) and
 [chain argument](Chapter09/EndChains.lean) for Theorem 9.2 (`p192_l11`,
 `p192_l24`, p. 186) use the actual product approximation at any depth.
 Connectedness alone is insufficient for 9.15 and 9.17 (Errata Kinsey-001).
-The path-connected version of 9.15 is proved, but the degree-one Hurewicz
-comparison and the sphere recognition results remain open. The fundamental
+Both are proved for path-connected spaces: for 9.17 the
+[degree-one Hurewicz isomorphism](Chapter09/Hurewicz.lean) sends a loop to
+its homology class, and so the fundamental group determines first homology
+(`p203_l34_h1_corrected`, p. 197). The sphere recognition results in higher
+dimensions remain open. The fundamental
 group and the homology groups are [equally good](Chapter09/SurfaceLoops.lean)
 at telling the standard surfaces apart (`p203_l22`, p. 197). A nonempty
 compact connected surface whose first homology group is zero is
@@ -507,7 +510,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,956 distinct item IDs, 106 matching open issues, 58 corrected items and
+1,958 distinct item IDs, 103 matching open issues, 60 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -524,6 +527,6 @@ alone do not reproduce the heading breakdown.
 The largest gaps are in Chapters 4–5 (30 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
-identifications, Hurewicz and recognition results, separation and
+identifications, sphere recognition in higher dimensions, separation and
 ambient extension in higher dimensions, intrinsic index theory and geometric Stokes.
 The remaining work is issue resolution, not more pages.
