@@ -76,18 +76,26 @@ not give the usual topology.
 \field{Printed:} A space is connected if it cannot be written as a union of two
 non-empty disjoint open sets.
 \field{Problem:} The empty set is connected under this definition, and is an
-exception to four later results.
+exception to six later results.
 \field{Fix:} Keep the definition and add ``non-empty'' to those results.
 \field{Affects:} Exercise 3.11, p.~43 (PDF 49); Theorem 4.14, p.~79 (PDF 85);
-Theorem 4.17, p.~87 (PDF 93); Theorem 6.20, p.~136 (PDF 142).
+Theorem 4.17, p.~87 (PDF 93); Theorem 5.14, p.~107 (PDF 113);
+Theorem 6.20, p.~136 (PDF 142); the remark that a surface with trivial first
+homology is a sphere, p.~198 (PDF 204).
 \field{Lean:} \lean{exercise_3_11_counterexample},
 \lean{exercise_3_11_corrected} (\texttt{Chapter03/Connectedness.lean});
 \lean{theorem_4_14_counterexample} (\texttt{Chapter04/NormalForms.lean}),
-\lean{theorem_4_14_corrected} (\texttt{Chapter05/SurfaceClassification.lean}).
-\field{Status:} Proved for Exercise 3.11 and Theorem 4.14. Theorem 4.17 is
+\lean{theorem_4_14_corrected} (\texttt{Chapter05/SurfaceClassification.lean});
+\lean{theorem_5_14_counterexample},
+\lean{theorem_5_14_corrected} (\texttt{Chapter05/BandOrientation.lean});
+\lean{theorem_6_20_counterexample},
+\lean{theorem_6_20_corrected} (\texttt{Chapter06/SurfaceTopGroup.lean});
+\lean{p204_l08_counterexample},
+\lean{p204_l08_corrected} (\texttt{Chapter09/TrivialFirstGroup.lean}).
+\field{Status:} Proved for all but Theorem 4.17. Theorem 4.17 is
 proved for non-empty surfaces with a given finite triangulation
-(\lean{theorem_4_17_triangulated}), not yet in general. Theorem 6.20 is not yet proved. The exceptions to 4.17 and 6.20 are not
-yet recorded in Lean.
+(\lean{theorem_4_17_triangulated}), not yet in general, and the exception to
+it is not yet recorded in Lean.
 
 \erratum{Kinsey-025}{Cover of $(0,1)$, p.~44 (PDF 50)}
 \field{Printed:} $\{(\tfrac1n,1):n\in\mathbb Z\}$ has no finite subcover.

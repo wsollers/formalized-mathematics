@@ -197,6 +197,17 @@ import Kinsey.TopologyOfSurfaces.Chapter04.CurveWords
 import Kinsey.TopologyOfSurfaces.Chapter04.SurfaceTriangulation
 import Kinsey.TopologyOfSurfaces.Chapter05.SurfaceClassification
 import Kinsey.TopologyOfSurfaces.Chapter09.TrivialFirstGroup
+import Kinsey.TopologyOfSurfaces.Chapter10.FilledNets
+import Kinsey.TopologyOfSurfaces.Chapter10.PlaneNets
+import Kinsey.TopologyOfSurfaces.Chapter10.Annuli
+import Kinsey.TopologyOfSurfaces.Chapter04.Domain
+import Kinsey.TopologyOfSurfaces.Chapter04.DiscMoves
+import Kinsey.TopologyOfSurfaces.Chapter04.CircleTurns
+import Kinsey.TopologyOfSurfaces.Chapter04.SumUnique
+import Kinsey.TopologyOfSurfaces.Chapter05.BandSplit
+import Kinsey.TopologyOfSurfaces.Chapter05.BandCriterion
+import Kinsey.TopologyOfSurfaces.Chapter05.BandOrientation
+import Kinsey.TopologyOfSurfaces.Chapter06.SurfaceTopGroup
 import Kinsey.TopologyOfSurfaces.Chapter04.PastedPoints
 import Kinsey.TopologyOfSurfaces.Chapter05.PastedCells
 import Kinsey.TopologyOfSurfaces.Chapter05.FlagTables

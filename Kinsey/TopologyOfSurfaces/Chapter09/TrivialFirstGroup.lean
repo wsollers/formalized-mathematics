@@ -108,8 +108,9 @@ lemma differences_of_trivial (zero : Subsingleton (First T)) (link : Linked T)
   exact sub_eq_zero.mp this
 
 /-- A compact connected surface without boundary whose first homology group is zero is a sphere.
-The group is that of any finite triangulation, and there is at least one. -/
-theorem p204_l08 {X : Type} [TopologicalSpace X] [CompactSpace X] [ConnectedSpace X]
+The group is that of any finite triangulation, and there is at least one.
+-- Nonempty (in `ConnectedSpace`): added because of Errata Kinsey-002. -/
+theorem p204_l08_corrected {X : Type} [TopologicalSpace X] [CompactSpace X] [ConnectedSpace X]
     (h : Surface X) :
     (∃ m n, ∃ S : Triangulation (Fin m) (Fin n) X, ∃ s : Fin m → Corners n,
       (∀ i, Rising (s i)) ∧ S.labels = fun i => corners (s i)) ∧
@@ -152,7 +153,31 @@ theorem p204_l08 {X : Type} [TopologicalSpace X] [CompactSpace X] [ConnectedSpac
     have := crosscap_two (pos rfl)
     have := pos rfl
     omega
-abbrev TrivialFirstGroupOnlyOnSphere := @p204_l08
+abbrev TrivialFirstGroupOnlyOnSphere := @p204_l08_corrected
+
+/-- The empty surface has zero first homology group and is not a sphere. -/
+theorem p204_l08_counterexample :
+    ¬ ∀ (X : Type) [TopologicalSpace X], Surface X → CompactSpace X → PreconnectedSpace X →
+      ∀ (m n : ℕ) (S : Triangulation (Fin m) (Fin n) X) (s : Fin m → Corners n),
+        (∀ i, Rising (s i)) → (S.labels = fun i => corners (s i)) → Subsingleton (First s) →
+        Nonempty (X ≃ₜ Chapter02.UnitTwoSphere) := by
+  intro all
+  letI : TopologicalSpace Empty := ⊥
+  have hs : Surface Empty := ⟨inferInstance,fun x => nomatch x⟩
+  obtain ⟨m,n,⟨S⟩⟩ := p083_l04 hs
+  obtain ⟨s,us,es⟩ := rising_labels S (closed_incidence S hs)
+  have none : IsEmpty (Fin m) := by
+    refine ⟨fun i => ?_⟩
+    obtain ⟨v,hv⟩ := Finset.card_pos.mp (by rw [S.three i]; norm_num : 0 < (S.labels i).card)
+    haveI : Nonempty (S.labels i) := ⟨⟨v,hv⟩⟩
+    exact (S.chart i (Classical.arbitrary _)).elim
+  have edges : IsEmpty (Edge s) := ⟨fun e => by
+    obtain ⟨_,i,_⟩ := e.2
+    exact none.elim i⟩
+  have : Subsingleton (First s) := (Submodule.Quotient.mk_surjective _).subsingleton
+  obtain ⟨e⟩ := all Empty hs inferInstance inferInstance m n S s us es this
+  exact (e.symm (globeCoordinates (Chapter01.equator 1))).elim
+abbrev EmptySurfaceHasTrivialFirstGroup := p204_l08_counterexample
 
 end
 end Kinsey.TopologyOfSurfaces.Chapter09

@@ -315,6 +315,15 @@ of intermediate facts and imported Mathlib files are not separate book items.
 
 ## Chapter 5
 
+* `theorem_5_14_corrected` (p. 107, PDF 113:2–5) takes orientability from
+  Definition 4.7: no subspace is a Möbius band. The characteristic of a
+  surface is that of any finite complex of dimension two that fills it. The
+  surfaces are compact and connected without boundary, as printed, and
+  nonempty. In `theorem_5_14_counterexample` the empty surface is given the
+  complex without cells, whose characteristic is zero.
+* `p113_l14` (p. 107, PDF 113:6–16) reads "a twisted pair" as two equal
+  letters with the same direction in a polygon whose sides are paired. The
+  polygon need not be reduced first.
 * `p114_l08_topology` (p. 108, PDF 114:8–12) takes any surface with finitely
   many boundary circles and any parametrization of them, as Definition 5.16
   does. Its second part assumes a complex of dimension two that fills the
@@ -422,7 +431,7 @@ of intermediate facts and imported Mathlib files are not separate book items.
 * Exercise 5.10 asks to classify again with the results of 5.4. Each
   record states the counts of the realized presentation, excludes every
   other closed `Normal` form with these values, and repeats the named
-  space from Exercise 4.16 or 4.17. It does not use the unproved general
+  space from Exercise 4.16 or 4.17. It does not use the general
   Theorem 5.14. Corner classes are counted by `Vertices`.
 * The remark in Exercise 5.16 that the eight-vertex Klein bottle is not
   unique means up to renaming the vertices: no bijection of the vertices
@@ -524,7 +533,14 @@ of intermediate facts and imported Mathlib files are not separate book items.
   paths as edge coordinates; the corresponding reduced differential is
   the identity. `Sides` uses the sign of the first incidence as the
   reference on each edge and records whether the other one agrees.
-  Coherence of this signed system is not defined by a geometric band test.
+  Coherence of this signed system is not defined by a geometric band test;
+  for triangulated closed surfaces `p143_l04` proves that they agree.
+* `p143_l04` (p. 137, PDF 143:4–6) belongs to the proof of Theorem 6.20, so
+  the surface is compact and connected without boundary. That proof assumes a
+  triangulation (p. 136, PDF 142). The theorem holds for each finite one.
+* `theorem_6_20_corrected` computes H₂ from any finite triangulation, and
+  includes that one exists. Invariance under other complexes is the separate
+  record `p145_l07`.
 * `closedDisc` uses the Euclidean metric. Compactifying its interior by
   one point models the collapsed rim. `TripleSeam.Space` uses three
   sectors with the same base and cyclic radial identifications. Its
@@ -631,7 +647,8 @@ of intermediate facts and imported Mathlib files are not separate book items.
   nonorientable means that no choice of directions for the triangles is
   consistent along the edges. The printed sentence has none of these limits
   and names a surface with boundary among its examples, so its record stays
-  open. The equivalence with an embedded twisted band is not claimed.
+  open. On these surfaces it is
+  equivalent to an embedded twisted band (`p143_l04`).
 
 ## Chapter 8
 
@@ -768,7 +785,7 @@ of intermediate facts and imported Mathlib files are not separate book items.
   first and second groups; the group in degree zero is always infinite cyclic.
   `loops_identify_surface` extends the statement for the fundamental group to
   all triangulated closed connected surfaces.
-* `p204_l08` (p. 198, PDF 204:6–8) takes H₁ from the edges and triangles of
+* `p204_l08_corrected` (p. 198, PDF 204:6–8) takes H₁ from the edges and triangles of
   a finite triangulation, as Chapter 6 does for a complex. The surface is not
   assumed to be triangulated: the theorem includes that such a triangulation
   exists, and it holds for each one.
