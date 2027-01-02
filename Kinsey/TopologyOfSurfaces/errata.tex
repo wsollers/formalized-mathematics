@@ -152,6 +152,20 @@ in pairs represents a compact connected surface.
 \field{Status:} Our completion is proved. The printed sentence stays open in the
 ledger, since its claim is not known.
 
+\erratum{Kinsey-057}{Figure 4.44, p.~78 (PDF 84)}
+\field{Printed:} An infinite simplicial complex on $D^2(0,1)$ with the center
+removed, ``where the rings have radius $1,1/2,1/3,1/4,\dots$''.
+\field{Problem:} $D^2(0,1)$ does not include its perimeter (p.~8, PDF 14), so
+the ring of radius 1 is not in the space.
+\field{Fix:} Continue the rings outward as well, with radii
+$\dots,3/4,2/3,1/2,1/3,1/4,\dots$. Or add the perimeter and keep the printed
+rings; the space is then a surface with boundary.
+\field{Affects:} The figure only. The punctured disc is still a noncompact
+surface with an infinite triangulation.
+\field{Lean:} \lean{figure_4_44_counterexample},
+\lean{figure_4_44_corrected} (\texttt{Chapter04/RingPicture.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-003}{Theorem 4.13, p.~78 (PDF 84)}
 \field{Printed:} A surface is connected if and only if a triangulation can be
 arranged in order $T_1,\dots,T_n$ with each triangle meeting an earlier one

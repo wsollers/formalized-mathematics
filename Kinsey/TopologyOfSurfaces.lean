@@ -87,6 +87,12 @@ import Kinsey.TopologyOfSurfaces.Chapter04.Moves
 import Kinsey.TopologyOfSurfaces.Chapter04.Reduction
 import Kinsey.TopologyOfSurfaces.Chapter04.Slits
 import Kinsey.TopologyOfSurfaces.Chapter04.Collars
+import Kinsey.TopologyOfSurfaces.Chapter04.PuncturedRings
+import Kinsey.TopologyOfSurfaces.Chapter04.RingPicture
+import Kinsey.TopologyOfSurfaces.Chapter04.RimBelts
+import Kinsey.TopologyOfSurfaces.Chapter04.RimRows
+import Kinsey.TopologyOfSurfaces.Chapter04.RimCircuits
+import Kinsey.TopologyOfSurfaces.Chapter05.RimRings
 import Kinsey.TopologyOfSurfaces.Chapter04.Joins
 import Kinsey.TopologyOfSurfaces.Chapter04.WordSums
 import Kinsey.TopologyOfSurfaces.Chapter04.WordModels

@@ -625,3 +625,14 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Anything up to p. 110 (PDF 116) that makes "surface" mean "connected surface" by convention; "we assume" or "we consider only" connected surfaces or spaces; "all surfaces are"; "connected" near "surface" or "complex"; any limit in sections 5.4 and 5.5 on which surfaces carry maps or complexes, or on how many countries meet at a vertex.
 - What would change our mind: A statement before Lemma 5.20 that surfaces are connected, or that maps are drawn only on connected surfaces.
 - Verdict: error. The Home PC searched the text up to p. 110 (PDF 116), with the preface, the chapter openings and sections 5.4 and 5.5, and found no convention that surfaces are connected. The cited pages agree with our scan. Theorem 4.13 (p. 78, PDF 84) asks when a surface is connected, and its proof treats the case "If S is not connected". The closest thing to a convention is the summary on p. 90 (PDF 96), that all surfaces fall into three types. It recalls Theorem 4.14, which names connectedness, and it leaves out compactness in the same way, so it is a short form and not a convention. Page 109 (PDF 115) asks for connected countries, not a connected surface. With a connected surface and the vertex condition of Kinsey-005 the lemma is proved.
+
+## Kinsey-057: The outer ring of the punctured disc
+- Status: closed
+- Round: 1
+- Where: Figure 4.44 and the text before it, printed p. 78, PDF p. 84
+- Also affects: none
+- Book says: An infinite simplicial complex on D²(0,1), "where the rings have radius 1, 1/2, 1/3, 1/4, …". The text calls the punctured disc D²(0,1) − {0} a noncompact surface.
+- Why we doubt it: D²(x,r) is the set of points at distance less than r from x, "not including the perimeter" (p. 8, PDF 14). The ring of radius 1 is the perimeter, so its corners and sides are not in the space.
+- Please search for: Nothing needed.
+- What would change our mind: A definition of D²(x,r) that includes the perimeter.
+- Verdict: error. Page 8 (PDF 14) defines the notation D²(x,r) with a strict inequality and says in words that the perimeter is left out. Definition 4.1 (p. 56, PDF 62) uses the strict inequality again for the n-disc. With the perimeter added the printed rings do triangulate the space, but then it has a boundary and is not a surface in the sense of Definition 4.5. For the open disc the rings must also continue outward, for example with radii 2/3, 3/4, 4/5, …. The point of the figure, an infinite complex on a noncompact surface, stands.

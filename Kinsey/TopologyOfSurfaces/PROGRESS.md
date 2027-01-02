@@ -14,7 +14,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter01, §1.1 | 7–12 | 46 | 2 | 1 | 0 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 201 | 0 | 4 | 15 | 220 | 18/21 fully drafted |
+| Chapter04, §§4.1–4.5 | 61–95 | 204 | 0 | 5 | 13 | 222 | 18/21 fully drafted |
 | Chapter05, §§5.1–5.5 | 96–121 | 177 | 1 | 6 | 15 | 199 | 19/20 fully drafted |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
@@ -23,7 +23,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 212 | 4 | 10 | 32 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1734 | 61 | 60 | 103 | 1958 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
+| Book | 7–261 | 1737 | 61 | 61 | 101 | 1960 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -125,6 +125,8 @@ The neighborhoods of [Figures 4.10 and 4.11](Chapter04/PatchPictures.lean)
 common radius: half-discs at an edge point, sectors at a vertex. A connected
 triangulated surface with boundary has a polygon diagram with
 [all its holes in the middle](Chapter05/HolesInside.lean) (`figure_4_61`, p. 88).
+The triangles that touch a piece of the boundary are drawn as a
+[plane ring](Chapter05/RimRings.lean) around it (`figure_4_60`, pp. 87–88).
 
 The supplied charts for the sphere zipper (`figure_4_18`, p. 65) and
 the torus vertex (`p072_l02`, pp. 65–66) identify the two half-discs
@@ -510,7 +512,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,958 distinct item IDs, 103 matching open issues, 60 corrected items and
+1,960 distinct item IDs, 101 matching open issues, 61 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -524,7 +526,7 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 7 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (30 open items): the
+The largest gaps are in Chapters 4–5 (28 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, sphere recognition in higher dimensions, separation and
