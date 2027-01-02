@@ -5112,3 +5112,26 @@ the difference between the values at its original tag
 and each intersection tag is less than 2ε. Empty
 intersections have zero weight. Additivity bounds
 the total remaining volume by that of I.
+
+PDF 130:40–47. Choose a positive bound M, enlarging
+any given bound B to |B| + 1 if needed. The strict
+cover volume bound then gives a strict inequality
+in the comparison with the common sum. Use the smaller
+of the diameter and oscillation thresholds. For empty
+boundaries use the positive uniform margin instead of
+taking a real infimum over an empty family. Symmetry
+of the intersection tags and volumes makes the two
+comparison sums identical. The triangle inequality
+gives the factor 4(3ⁿM + |I|).
+
+To apply the Cauchy criterion of §9.6 in the complete
+real line, divide half the requested tolerance by
+that positive factor. The supremum of differences
+of the fine sums is then at most half the tolerance.
+This proves sufficiency without a restriction on I.
+
+PDF 128:46–47. Combining this with the proof of
+almost-everywhere continuity and the corrected
+Proposition 1 gives the full criterion on nondegenerate
+intervals. Keep the printed assertion and its flat
+counterexample separate from this correction.

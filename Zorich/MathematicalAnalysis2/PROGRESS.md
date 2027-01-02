@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through the two sum estimates in Theorem 1 (printed pp. 1–113, PDF 18:1–130:39).
-The next passage begins at PDF 130:40.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Theorem 1 (printed pp. 1–113, PDF 18:1–130:47).
+The next passage begins at PDF 131:1.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through the two sum estimates in Theorem 1 | 126–130 | 30 | 4 | 2 | 36 |
-| Cumulative | 18–130 | 1047 | 31 | 67 | 1145 |
+| §11.1.2 Through Theorem 1 | 126–130 | 33 | 4 | 2 | 39 |
+| Cumulative | 18–130 | 1050 | 31 | 67 | 1148 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1859,6 +1859,13 @@ in replacing a tagged sum by the common subdivision
 sum splits by original cell. The first part uses the
 tripled cover (`p130_l34`) and the second uses the
 compact remainder (`p130_l37`).
+
+§11.1.2 Lebesgue’s criterion (`theorem_11_1_corrected`)
+is proved for every interval of positive volume.
+The Cauchy estimate (`p130_l40`) and sufficiency
+(`p130_l45`) also hold on flat intervals. The printed
+equivalence (`theorem_11_1`) remains open because its
+boundedness implication fails on a flat rectangle.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
