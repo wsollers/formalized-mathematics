@@ -405,6 +405,12 @@ import Kinsey.TopologyOfSurfaces.Chapter11.CutPieces
 import Kinsey.TopologyOfSurfaces.Chapter11.CutPictures
 import Kinsey.TopologyOfSurfaces.Chapter11.CutFigures
 import Kinsey.TopologyOfSurfaces.Chapter11.IndexDiscs
+import Kinsey.TopologyOfSurfaces.Chapter11.Displacements
+import Kinsey.TopologyOfSurfaces.Chapter11.Coasts
+import Kinsey.TopologyOfSurfaces.Chapter11.Extrema
+import Kinsey.TopologyOfSurfaces.Chapter11.Passes
+import Kinsey.TopologyOfSurfaces.Chapter11.LakeFills
+import Kinsey.TopologyOfSurfaces.Chapter11.IslandCount
 import Kinsey.TopologyOfSurfaces.Appendix.Groups
 import Kinsey.TopologyOfSurfaces.Appendix.Presentations
 import Kinsey.TopologyOfSurfaces.Appendix.Subgroups

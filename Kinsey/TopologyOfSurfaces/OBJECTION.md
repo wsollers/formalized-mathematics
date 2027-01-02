@@ -520,7 +520,7 @@ marked `closed` have a verdict and need no reply.
 - Status: closed
 - Round: 1
 - Where: Islands, printed pp. 231-232, PDF pp. 237-238
-- Also affects: none
+- Also affects: the results on p. 232 that use this field: Exercise 11.15, the index of peaks, pits and passes, the count after it, and Exercise 11.17. They are proved with this condition.
 - Book says: A continuous height function h gives the vector field (dh/dy, -dh/dx), which is tangent to the coast.
 - Why we doubt it: A continuous function need not have derivatives, and if they are both zero at a point of the coast the vector is zero there.
 - Please search for: Nothing needed.

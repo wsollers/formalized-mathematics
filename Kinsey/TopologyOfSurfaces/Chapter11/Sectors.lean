@@ -183,15 +183,6 @@ theorem p237_l20 (v : C(ℂ,ℂ)) {m j : ℕ} (outer : Chain (Edge v))
   exact sum_eq_zero fun i _ => patch_zero v _ (ht i)
 abbrev CutDiscIndexSum := p237_l20
 
-theorem p238_l12 (peaks pits passes : ℕ)
-    (i : Fin peaks ⊕ Fin pits ⊕ Fin passes → ℤ)
-    (hp : ∀ a, i (.inl a) = 1) (hq : ∀ a, i (.inr (.inl a)) = 1)
-    (hr : ∀ a, i (.inr (.inr a)) = -1) (hs : ∑ a, i a = 1) :
-    (peaks : ℤ) + pits - passes = 1 := by
-  simp [Fintype.sum_sum_type,hp,hq,hr] at hs
-  omega
-abbrev IslandIndexArithmetic := p238_l12
-
 theorem exercise_11_17_fill (peaks pits passes lakes : ℕ)
     (h : (peaks : ℤ) + (pits + lakes : ℕ) - passes = 1) :
     (peaks : ℤ) + pits - passes + lakes = 1 := by omega

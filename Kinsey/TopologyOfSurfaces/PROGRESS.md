@@ -21,9 +21,9 @@ Statements whose corrected version is unproved stay open.
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 220 | 4 | 11 | 26 | 261 | 19/25 drafted, 1 repaired, 5 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 223 | 4 | 11 | 23 | 261 | 21/25 drafted, 1 repaired, 3 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1745 | 61 | 62 | 95 | 1963 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
+| Book | 7–261 | 1748 | 61 | 62 | 92 | 1963 | 203/218 as printed, 5 repaired, 5 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -462,9 +462,9 @@ The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
 Chapter 11 covers all 25 exercise headings. Of 84 records of kind
-`exercise`, 74 have drafts, 2 are corrected and 8 are open (420 of 443 drafted
+`exercise`, 76 have drafts, 2 are corrected and 6 are open (422 of 443 drafted
 cumulatively). Applying d twice in 11.25(1) and (2) is corrected for C²
-coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.15, 11.17, 11.21 and 11.22
+coefficients, as is 11.23(1) (Errata Kinsey-007). Exercises 11.12, 11.21 and 11.22
 have partial results. The sketch exercises use formulas, directed
 trajectories and contour data rather than drawings. The six readings in
 11.13 apply the supplied sector rule, not a proof of that rule.
@@ -494,6 +494,11 @@ with [edges](Chapter11/CutFigures.lean) to the boundary (`p237_l03`,
 Kinsey-058). A tube or an edge without zeros
 [does not change the winding](Chapter11/IndexDiscs.lean) (`p237_l18`).
 
+The [island results](Chapter11/IslandCount.lean) on p. 232 are proved for
+coasts of any shape: the flow winds once (`exercise_11_15`), peaks and pits
+have index one and passes minus one (`p238_l07`), and the count is one, also
+with lakes (`p238_l12`, `exercise_11_17`).
+
 The drafts distinguish continuous fields from locally unique C¹
 flows (`p228_l26`, Errata Kinsey-027), planar turns from degree in a homology coordinate, and smooth
 cubical Stokes from integration on arbitrary cells. Major gaps include
@@ -522,13 +527,13 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,963 distinct item IDs, 95 matching open issues, 62 corrected items and
+1,963 distinct item IDs, 92 matching open issues, 62 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
 counted as a proof of the original.
 
-Of 468 records of kind `exercise`, 445 have drafts, 9 are corrected
+Of 468 records of kind `exercise`, 447 have drafts, 9 are corrected
 and 14 are open.
 At heading level, 201 are fully drafted as stated. Five more have
 separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 7 are partial and

@@ -1044,6 +1044,19 @@ of intermediate facts and imported Mathlib files are not separate book items.
   boundary of `D` in one end point each. `Tubing` says the same of solid tubes, which
   meet them in balls of one dimension less. The printed region $D'$ for the
   tubes is disconnected (Errata Kinsey-058); `leftover` removes the whole tubes.
+* An island (pp. 231–232) is a set `D` with a homeomorphism from the closed
+  disc; `p230_l27` gives one for any coast. `flow h` is the field
+  $(\partial h/\partial y,-\partial h/\partial x)$. The height has continuous first
+  derivatives that are not both zero on the coast (Errata Kinsey-047), and the
+  critical points are isolated, as the book asks whenever it uses an index.
+  Windings are compared with `orientation d u`, so they are 1 for a
+  counterclockwise coast. Peaks and pits are local maxima and minima, with no
+  condition on second derivatives. At a `Pass` the height is a saddle
+  $a^2-b^2$ after a homeomorphic change of the plane near the point, which is the
+  contour picture of Figure 11.16.
+* In Exercise 11.17 the lakes are finitely many disjoint closed discs inside
+  the island, and each shore is a regular level curve at its own height. The
+  height is used only on the land, and critical points are counted there.
 * Planar turns use a continuous logarithm along a positively traversed
   circuit, divided by $2\pi i$ after taking the endpoint difference.
   An edge contributes an integer after removal of the principal-log
