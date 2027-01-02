@@ -192,6 +192,11 @@ of intermediate facts and imported Mathlib files are not separate book items.
   closed disc with open core. Connected sums remove only the cores and
   use the supplied circle homeomorphism; independence of choices is not
   assumed. The two capping arguments use the actual remaining hemisphere.
+  `exercise_4_7_surface` and `exercise_4_7_arbitrary` (p. 72, PDF 78) allow
+  every pair of patches and every matching of the rims, and do not assume
+  that the surfaces are compact or connected. `exercise_4_18_surface` (p. 86,
+  PDF 92) takes two disjoint patches of one surface, which may lie in
+  different components. It answers only whether the result is a surface.
 * Figure 4.18 turns the squared transverse coordinate of `Oval` by a
   half-turn. In the resulting open disc the two signs of the imaginary
   coordinate select opposite banks of the zipper; the diameter has both
@@ -301,6 +306,12 @@ of intermediate facts and imported Mathlib files are not separate book items.
 
 ## Chapter 5
 
+* `p114_l08_topology` (p. 108, PDF 114:8–12) takes any surface with finitely
+  many boundary circles and any parametrization of them, as Definition 5.16
+  does. Its second part assumes a complex of dimension two that fills the
+  surface. The old cells keep their faces; each new disc has as faces the
+  cells lying on its circle. `p114_l08_any` adds that for a compact connected
+  surface the count is the same for every complex on either space.
 * `HasDiagram X a` says that `X` is the closed surface of the polygon `a` with
   `a.holes` disjoint discs opened, and that the boundary of `X` consists of
   that many circles. `p110_l26_refinement` (p. 104) assumes of each complex
@@ -796,8 +807,13 @@ of intermediate facts and imported Mathlib files are not separate book items.
   A line missing the polygon has one unbounded component, not two.
   The snowflake starts at index one, with directed edges and outward
   equilateral bumps. Ambient straightening gives both complementary
-  components and their closures; only the bounded convex case supplies such
-  a straightening here.
+  components and their closures (`p217_l05`). Theorem 10.16 supplies such a
+  straightening for every Jordan curve, as stated in `p217_l05_curves`.
+* Theorem 10.16 (p. 211, PDF 217:2–4) takes any homeomorphism from the circle
+  onto a subset of the plane. The proof fills the curve first: the round
+  disc and the inside of the curve are cut into matching tiles bounded by
+  Jordan curves, whose diameters tend to zero on both sides. The outside
+  follows by inversion at an inner point.
 * Theorem 10.14 (p. 208, PDF 214) is proved for every planar set
   homeomorphic to the circle, not only for the polygons treated in the
   book. `separates C A B` says that `A` and `B` are the unbounded and the
@@ -853,6 +869,9 @@ of intermediate facts and imported Mathlib files are not separate book items.
 
 ## Chapter 11
 
+* `p230_l27` (p. 224, PDF 230:27–30) says that the bounded component of the
+  complement of a Jordan curve, together with the curve, is a disc. It is
+  proved with Theorem 10.16 in `Chapter10/Schoenflies.lean`.
 * `VectorFieldOn` uses the ambient dimension, not the dimension of the
   domain. `IsolatedZeros` concerns the zero set in the relative topology.
   In plane coordinates `Plot` keeps the base and tip at **every** point;
