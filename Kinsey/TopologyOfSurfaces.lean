@@ -395,6 +395,16 @@ import Kinsey.TopologyOfSurfaces.Chapter11.Forms
 import Kinsey.TopologyOfSurfaces.Chapter11.Cohomology
 import Kinsey.TopologyOfSurfaces.Chapter11.Stokes
 import Kinsey.TopologyOfSurfaces.Chapter11.Integrals
+import Kinsey.TopologyOfSurfaces.Chapter11.SplitSphere
+import Kinsey.TopologyOfSurfaces.Chapter11.ZeroCount
+import Kinsey.TopologyOfSurfaces.Chapter11.DiscDomains
+import Kinsey.TopologyOfSurfaces.Chapter11.IndexTheorem
+import Kinsey.TopologyOfSurfaces.Chapter11.CutModels
+import Kinsey.TopologyOfSurfaces.Chapter11.CutLayout
+import Kinsey.TopologyOfSurfaces.Chapter11.CutPieces
+import Kinsey.TopologyOfSurfaces.Chapter11.CutPictures
+import Kinsey.TopologyOfSurfaces.Chapter11.CutFigures
+import Kinsey.TopologyOfSurfaces.Chapter11.IndexDiscs
 import Kinsey.TopologyOfSurfaces.Appendix.Groups
 import Kinsey.TopologyOfSurfaces.Appendix.Presentations
 import Kinsey.TopologyOfSurfaces.Appendix.Subgroups

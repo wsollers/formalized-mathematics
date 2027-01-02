@@ -1028,8 +1028,22 @@ of intermediate facts and imported Mathlib files are not separate book items.
   winding construction uses a closed $(n+1)$-ball with an oriented
   $n$-sphere rim. Transporting the rim parametrization is essential in
   11.10. Index on a chosen disc requires an interior zero and no other
-  zero, including on the rim. Independence is proved for concentric
-  round discs with the same orientation.
+  zero, including on the rim.
+* `rimWinding v d u` is the winding of `v` on the boundary of a set `D`, for
+  `d` from the closed ball to `D` and `u` from the sphere to itself. It is
+  computed with `complexDegree`. `orientation d u` is the winding of the field
+  that points away from the centre of `D`. It is always 1 or −1, and every disc
+  has boundary charts with either value (`both_orientations`). `IndexDisc v x D`
+  says that `D` is a neighborhood of `x` with no zero of `v` but `x`. Theorem
+  11.10 (p. 230) and the independence of the index (p. 228) are stated with
+  these, for discs of the same orientation. Two limits come from the book's own
+  definitions: dimension one is left out because the degree of a map of $S^0$ is
+  not defined, and a zero on the boundary is excluded because the winding there
+  needs $v\neq 0$.
+* In `figure_11_14` and `p237_l03` the edge `A x` meets the disc `P x` and the
+  boundary of `D` in one end point each. `Tubing` says the same of solid tubes, which
+  meet them in balls of one dimension less. The printed region $D'$ for the
+  tubes is disconnected (Errata Kinsey-058); `leftover` removes the whole tubes.
 * Planar turns use a continuous logarithm along a positively traversed
   circuit, divided by $2\pi i$ after taking the endpoint difference.
   An edge contributes an integer after removal of the principal-log

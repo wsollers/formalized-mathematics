@@ -21,9 +21,9 @@ Statements whose corrected version is unproved stay open.
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
-| Chapter11, §§11.1–11.4 | 227–252 | 212 | 4 | 10 | 32 | 258 | 19/25 drafted, 1 repaired, 5 partial |
+| Chapter11, §§11.1–11.4 | 227–252 | 220 | 4 | 11 | 26 | 261 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1737 | 61 | 61 | 101 | 1960 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
+| Book | 7–261 | 1745 | 61 | 62 | 95 | 1963 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -484,6 +484,16 @@ pp. 235–236). The planar winding number is this degree
 Figure 11.8 has its [radial triangulation](Chapter11/SwappedSimplex.lean)
 (`figure_11_8`). The same statements for singular homology are not proved.
 
+The [Poincaré index theorem](Chapter11/IndexTheorem.lean) for the disc
+(`theorem_11_10`, p. 230) is proved for discs of any shape in every dimension
+from two on, and the index does not depend on the disc (`p234_l12`, p. 228).
+The proof moves the zeros apart and counts them with signs; it does not use
+the cuts of the printed proof. Those are built separately: disjoint discs
+with [edges](Chapter11/CutFigures.lean) to the boundary (`p237_l03`,
+`figure_11_14`, p. 231) and with solid tubes (`figure_11_15_corrected`, Errata
+Kinsey-058). A tube or an edge without zeros
+[does not change the winding](Chapter11/IndexDiscs.lean) (`p237_l18`).
+
 The drafts distinguish continuous fields from locally unique C¹
 flows (`p228_l26`, Errata Kinsey-027), planar turns from degree in a homology coordinate, and smooth
 cubical Stokes from integration on arbitrary cells. Major gaps include
@@ -512,7 +522,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,960 distinct item IDs, 101 matching open issues, 61 corrected items and
+1,963 distinct item IDs, 95 matching open issues, 62 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not

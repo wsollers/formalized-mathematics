@@ -565,6 +565,18 @@ $n$-dimensional ball, with boundary $\mathbb S^n$.
 (\texttt{Chapter11/Degree.lean}), \lean{theorem_11_6}.
 \field{Status:} Corrected definition in place; Theorem 11.6 is proved for it.
 
+\erratum{Kinsey-058}{Proof of Theorem 11.10 and Figure 11.15, p.~231 (PDF 237)}
+\field{Printed:} $D'=D-\bigcup\partial(\mathrm{tube}_i)-\bigcup D_i$ is
+homeomorphic to the $n$-ball.
+\field{Problem:} The inside of each tube stays in $D'$ as a separate piece, so
+$D'$ is disconnected.
+\field{Fix:} Remove the whole tubes, and take the closure of what is left:
+$D'=\overline{D-\bigcup\mathrm{tube}_i-\bigcup D_i}$.
+\field{Affects:} This step of the proof only. Theorem 11.10 is right.
+\field{Lean:} \lean{figure_11_15_counterexample},
+\lean{figure_11_15_corrected} (\texttt{Chapter11/CutFigures.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-047}{Height function of an island, pp.~231--232 (PDF 237--238)}
 \field{Printed:} A continuous height $h$ gives the vector field $(\partial
 h/\partial y,-\partial h/\partial x)$, tangent to the coast.

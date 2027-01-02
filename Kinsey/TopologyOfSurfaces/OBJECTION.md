@@ -636,3 +636,14 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Nothing needed.
 - What would change our mind: A definition of D²(x,r) that includes the perimeter.
 - Verdict: error. Page 8 (PDF 14) defines the notation D²(x,r) with a strict inequality and says in words that the perimeter is left out. Definition 4.1 (p. 56, PDF 62) uses the strict inequality again for the n-disc. With the perimeter added the printed rings do triangulate the space, but then it has a boundary and is not a surface in the sense of Definition 4.5. For the open disc the rings must also continue outward, for example with radii 2/3, 3/4, 4/5, …. The point of the figure, an infinite complex on a noncompact surface, stands.
+
+## Kinsey-058: What is removed with the tubes
+- Status: closed
+- Round: 1
+- Where: Proof of Theorem 11.10 and Figure 11.15, printed p. 231, PDF p. 237
+- Also affects: none. Theorem 11.10 is right, and our proof does not use this step.
+- Book says: In higher dimensions D′ is D without the boundaries of the solid tubes and without the discs D_i, "which is homeomorphic to the n-ball".
+- Why we doubt it: If only the boundary of a tube is removed, its inside stays in D′ as a separate piece. So D′ is disconnected as soon as there is one zero.
+- Please search for: Nothing needed.
+- What would change our mind: A reading of the formula in which the inside of the tubes is removed too.
+- Verdict: error. Misprint: the figure and the next paragraph, where the tubes are part of the boundary of D′, show that the whole tubes are meant. With the tubes and the discs removed and the closure taken, D′ is a closed ball. The claim for dimension 2 on the same page, with edges, is right as printed.
