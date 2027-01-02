@@ -1,3 +1,4 @@
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ContinuityCriteria
 import Lebl.BasicAnalysis1.Chapter07.DerivativeOperator
 import Lebl.BasicAnalysis1.Chapter07.Parameters
 import Lebl.BasicAnalysis1.Chapter07.Limits
@@ -6,9 +7,6 @@ noncomputable section
 namespace Lebl.GuideToCultivatingComplexAnalysis.AppendixA
 open Lebl.BasicAnalysis1.Chapter07 Set Metric Filter
 variable {X Y : Type*} [MetricSpace X] [MetricSpace Y]
-
-abbrev definition_A_5_1 := @definition_7_5_1
-abbrev MetricContinuityAtPoint := @definition_A_5_1 -- 257:21-26
 
 abbrev p257_l27 := @p288_l13
 abbrev ContinuityAtAllPoints := @p257_l27 -- 257:27-27

@@ -259,6 +259,7 @@ import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Sequences
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Cauchy
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.OpenCovers
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Compact
+import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.ContinuityCriteria
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Continuity
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixA.Lipschitz
 import Lebl.GuideToCultivatingComplexAnalysis.AppendixB.Uniform
