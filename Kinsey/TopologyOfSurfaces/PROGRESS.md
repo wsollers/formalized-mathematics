@@ -17,13 +17,13 @@ Statements whose corrected version is unproved stay open.
 | Chapter04, §§4.1–4.5 | 61–95 | 204 | 0 | 5 | 13 | 222 | 18/21 fully drafted |
 | Chapter05, §§5.1–5.5 | 96–121 | 177 | 1 | 6 | 15 | 199 | 19/20 fully drafted |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
-| Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
+| Chapter07, §§7.1–7.4 | 150–175 | 160 | 4 | 6 | 4 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 230 | 4 | 11 | 16 | 261 | 23/25 drafted, 1 repaired, 1 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1755 | 61 | 62 | 85 | 1963 | 205/218 as printed, 5 repaired, 3 partial, 5 outstanding |
+| Book | 7–261 | 1756 | 61 | 62 | 84 | 1963 | 205/218 as printed, 5 repaired, 3 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -367,9 +367,11 @@ and one more subdivision to fit closed simplices in basic neighborhoods.
 refinement: it lifts the open cells of any complex and compares the counts
 through the invariance of the Euler number. Triangulations of closed
 surfaces [lift](Chapter07/LiftedMesh.lean) to finite covers, and every
-triangulated triangulated closed surface whose triangles cannot be directed has an
-[orientable two-fold cover](Chapter07/OrientationCover.lean); the printed
-claim for any nonorientable surface (`p173_l09`) stays open.
+triangulated closed surface whose triangles cannot be directed has an
+[orientable two-fold cover](Chapter07/OrientationCover.lean) with one handle
+fewer than the surface has crosscaps. The printed claim (`p173_l09`, p. 167) is
+proved for [every surface](Chapter07/OrientedSurfaces.lean), compact or not,
+with boundary or without.
 The supplied proof that sphere loops
 contract (`p172_l22_homotopy`, p. 166) uses the Chapter 9 chart argument,
 not vanishing first homology.
@@ -538,7 +540,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,963 distinct item IDs, 85 matching open issues, 62 corrected items and
+1,963 distinct item IDs, 84 matching open issues, 62 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not

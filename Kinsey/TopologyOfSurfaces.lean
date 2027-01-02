@@ -304,6 +304,10 @@ import Kinsey.TopologyOfSurfaces.Chapter07.CoverEuler
 import Kinsey.TopologyOfSurfaces.Chapter07.SphereCovers
 import Kinsey.TopologyOfSurfaces.Chapter07.LiftedMesh
 import Kinsey.TopologyOfSurfaces.Chapter07.OrientationCover
+import Kinsey.TopologyOfSurfaces.Chapter07.PatchSigns
+import Kinsey.TopologyOfSurfaces.Chapter07.OrientationBundle
+import Kinsey.TopologyOfSurfaces.Chapter07.TurnedStrips
+import Kinsey.TopologyOfSurfaces.Chapter07.OrientedSurfaces
 import Kinsey.TopologyOfSurfaces.Chapter07.GenusTwoCovers
 import Kinsey.TopologyOfSurfaces.Chapter07.HandleCuts
 import Kinsey.TopologyOfSurfaces.Chapter08.Triangle

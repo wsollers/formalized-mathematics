@@ -362,9 +362,9 @@ variable {m n : ℕ}
 
 /-- A connected closed surface with a finite triangulation whose triangles cannot be directed
 consistently has a two-fold cover whose lifted triangles can. The cover is connected, and a surface
-with `g` crosscaps is covered by the surface with `g-1` handles. The printed claim is for every
-nonorientable surface, with boundary or without a given triangulation too. -/
-theorem p173_l09 {X : Type} [TopologicalSpace X] [ConnectedSpace X] [T2Space X]
+with `g` crosscaps is covered by the surface with `g-1` handles. `p173_l09` in OrientedSurfaces.lean
+covers every surface, without a given triangulation. -/
+theorem p173_l09_triangulated {X : Type} [TopologicalSpace X] [ConnectedSpace X] [T2Space X]
     (T : Triangulation (Fin m) (Fin n) X) (hT : TriangulatedSurface T) {R : Fin m → Corners n}
     (up : ∀ i, Rising (R i)) (hR : T.labels = fun i => corners (R i)) (non : ¬Directed R) :
     ∃ (E : Type) (_ : TopologicalSpace E) (p : E → X) (a b : Normal)
@@ -415,7 +415,7 @@ theorem p173_l09 {X : Type} [TopologicalSpace X] [ConnectedSpace X] [T2Space X]
   simp only [Normal.chi,fb,tw,ha,hb] at c
   simp at c
   omega
-abbrev OrientableTwofoldCover := @p173_l09
+abbrev TriangulatedOrientableCover := @p173_l09_triangulated
 
 end
 end Kinsey.TopologyOfSurfaces.Chapter07

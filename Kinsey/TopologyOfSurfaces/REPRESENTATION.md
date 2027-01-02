@@ -728,12 +728,19 @@ of intermediate facts and imported Mathlib files are not separate book items.
 * That convention does not make coverings finite, since Exercises 7.6 and
   7.12 use infinite ones. Theorem `exercise_7_11_3` treats compact covering
   spaces, connected or not; the record stays open for the noncompact ones.
-* Theorem `p173_l09` takes a closed surface with a finite triangulation, and
+* Theorem `p173_l09` (p. 167, PDF 173) is about surfaces in the sense of
+  Definition 4.6, with boundary or without, and uses no triangulation or
+  compactness. Nonorientable has the meaning of Definition 4.7: the surface
+  contains a Möbius band. The points of the cover are the points of the surface
+  together with one of two local orientations, and the sign that compares two
+  embedded discs is the degree of one in the other. Definition 7.15 speaks of
+  manifolds without boundary, so for a surface with boundary the theorem gives
+  a covering with exactly two points over each point (`Double`), as in
+  Example 7.18.
+* `p173_l09_triangulated` is the closed case with a finite triangulation. There
   nonorientable means that no choice of directions for the triangles is
-  consistent along the edges. The printed sentence has none of these limits
-  and names a surface with boundary among its examples, so its record stays
-  open. On these surfaces it is
-  equivalent to an embedded twisted band (`p143_l04`).
+  consistent along the edges, which is equivalent to an embedded twisted band
+  (`p143_l04`), and the theorem also counts the handles of the cover.
 
 ## Chapter 8
 
