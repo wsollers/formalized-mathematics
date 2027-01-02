@@ -15,7 +15,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
 | Chapter04, §§4.1–4.5 | 61–95 | 194 | 0 | 4 | 22 | 220 | 18/21 fully drafted |
-| Chapter05, §§5.1–5.5 | 96–121 | 175 | 1 | 5 | 16 | 197 | 19/20 fully drafted |
+| Chapter05, §§5.1–5.5 | 96–121 | 177 | 1 | 6 | 15 | 199 | 19/20 fully drafted |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 159 | 4 | 6 | 5 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
@@ -23,7 +23,7 @@ Statements whose corrected version is unproved stay open.
 | Chapter10, §§10.1–10.3 | 205–226 | 112 | 2 | 5 | 15 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 212 | 4 | 10 | 32 | 258 | 19/25 drafted, 1 repaired, 5 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1722 | 61 | 57 | 114 | 1954 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
+| Book | 7–261 | 1724 | 61 | 58 | 113 | 1956 | 201/218 as printed, 5 repaired, 7 partial, 5 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -255,7 +255,9 @@ Euler number and a consistent direction or a twisted pair, shows that only
 one normal form has these values, and names the surface by Chapter 4.
 
 For coloring, the average-side estimate (`lemma_5_21`) is corrected by
-asking for three edge ends at every vertex (Errata Kinsey-005). There are
+asking for three edge ends at every vertex (Errata Kinsey-005). Lemma 5.20 needs
+the same condition and a [connected surface](Chapter05/AverageSides.lean)
+(`lemma_5_20_corrected`, Errata Kinsey-056). There are
 also an induced-subgraph argument, the Heawood bound
 for incidence data of characteristic at most one, and a sharp seven-color
 incidence example at zero. A supplied construction for Exercise 5.19
@@ -491,7 +493,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,954 distinct item IDs, 114 matching open issues, 57 corrected items and
+1,956 distinct item IDs, 113 matching open issues, 58 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -505,7 +507,7 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 7 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (38 open items): the
+The largest gaps are in Chapters 4–5 (37 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
 identifications, Hurewicz and recognition results, separation and

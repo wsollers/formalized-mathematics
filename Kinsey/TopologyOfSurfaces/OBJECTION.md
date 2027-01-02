@@ -58,12 +58,12 @@ marked `closed` have a verdict and need no reply.
 - Status: closed
 - Round: 1
 - Where: Lemma 5.21, printed p. 111, PDF p. 117
-- Also affects: possibly Lemma 5.20 (p. 110, PDF 116) and the results depending on Definition 5.24 (p. 113, PDF 119)
+- Also affects: Lemma 5.20 (p. 110, PDF 116), see also Kinsey-056, and possibly the results depending on Definition 5.24 (p. 113, PDF 119)
 - Book says: The bound holds for any complex K on the surface S. The proof says each vertex is formed by gluing at least three polygons together.
 - Why we doubt it: That is not true of every complex. The sphere made by gluing the two halves of a disc's rim together has two vertices, one edge and one face, and breaks the bound.
 - Please search for: The definition of a "map" on a surface in Chapter 5; any rule that vertices of a map have at least three edges or polygons, or that vertices of degree two are removed; whether 5.20 and 5.21 are meant only for complexes that come from maps; any condition on two-sided or one-sided regions.
 - What would change our mind: A definition of map or complex in Chapter 5 that requires at least three edges at every vertex.
-- Verdict: error. Table 5.2 (p. 106, PDF 112) itself lists a sphere with one face, one edge and two vertices, which breaks the bound. The condition that three or more countries meet at each vertex appears only for maps, on p. 109 (PDF 115), and the lemma says any complex. Lemma 5.20 has a separate gap and stays open.
+- Verdict: error. Table 5.2 (p. 106, PDF 112) itself lists a sphere with one face, one edge and two vertices, which breaks the bound. The condition that three or more countries meet at each vertex appears only for maps, on p. 109 (PDF 115), and the lemma says any complex. Lemma 5.20 needs the same condition, and also a connected surface (Kinsey-056).
 
 ## Kinsey-006: Separation by a sphere fails in dimension one
 - Status: closed
@@ -614,3 +614,14 @@ marked `closed` have a verdict and need no reply.
 - Please search for: Nothing needed.
 - What would change our mind: A passage that lets a list be subdivided before the definition is applied.
 - Verdict: our misreading. The text after Figure 4.59 (p. 87) says that triangles may have to be divided to satisfy condition (3), and the proof of Theorem 4.17 starts with that step. Exercise 4.21 refers to "the entire process of Theorem 4.17", so its lists are the input and need not satisfy (3) yet. The question is about the surface, which subdividing does not change. Our proofs of both exercises do not use condition (3) and stand. Our note said that all four lists fail it; that was wrong for list (3) and is corrected.
+
+## Kinsey-056: The average number of sides on a surface in two pieces
+- Status: closed
+- Round: 1
+- Where: Lemma 5.20, printed p. 110, PDF p. 116
+- Also affects: none. Theorems 5.22 and 5.23 are about connected surfaces and are proved without this lemma.
+- Book says: If 2e/f < N "for all complexes K on S, then N colors are enough".
+- Why we doubt it: First, a side with a free end can be drawn into a country as often as one likes. This raises e and leaves f alone, so on a nonempty surface no N satisfies the hypothesis and the lemma says nothing. Second, if at least three corners must meet at each vertex, as for the maps on p. 109 (PDF 115), the hypothesis can hold, but the lemma fails for a torus with a separate sphere. There 2e/f < 6 for every such map, because each map must also cover the sphere, yet the seven hexagons on the torus need seven colors.
+- Please search for: Nothing needed.
+- What would change our mind: A statement before Lemma 5.20 that surfaces are connected.
+- Verdict: error. Definition 4.5 (p. 64, PDF 70) does not ask for a connected surface, and Theorems 4.14 and 5.14 name connectedness as a separate assumption. The induction step on p. 111 (PDF 117) shrinks a country to a point. If the country fills a whole piece of S, that piece is lost and the smaller complex is no longer on S. With a connected surface and the vertex condition of Kinsey-005 the lemma is proved.

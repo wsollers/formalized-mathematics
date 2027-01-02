@@ -509,6 +509,16 @@ of intermediate facts and imported Mathlib files are not separate book items.
   it, so they allow extra vertices and countries that border themselves. The
   sharp maps satisfy it. Theorems 5.22, 5.23 and Exercise 5.20 therefore
   state both versions.
+* `lemma_5_20_corrected` (p. 110, PDF 116) takes the average `2e/f` over all
+  maps with at least three corners at each vertex (`Trivalent`), the condition
+  of p. 109 (PDF 115). Without it the printed hypothesis holds on no nonempty
+  surface (`lemma_5_20_unbounded`), so the printed lemma is true only because
+  it says nothing. `lemma_5_20_counterexample` is therefore about the lemma
+  with the vertex condition, on a surface in two pieces. The proof does not
+  follow the printed induction, which contracts a country (Figure 5.29, still
+  open). It uses the classification: for each type of surface one map shows how
+  large `N` must be, and the color bounds already proved are at most that.
+  The empty surface has no countries and is left out.
 * A `PlaneMap` is a pile with one inner point of one country removed and a
   homeomorphism from the rest onto the plane. That country is the "sort of
   ocean surrounding the other countries" on p. 110 (PDF 116), and it is

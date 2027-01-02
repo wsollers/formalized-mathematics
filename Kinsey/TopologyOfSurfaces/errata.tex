@@ -197,6 +197,21 @@ trees with six vertices are homeomorphic.
 (\texttt{Chapter05/TreeCatalogue.lean}).
 \field{Status:} Proved.
 
+\erratum{Kinsey-056}{Lemma 5.20, p.~110 (PDF 116)}
+\field{Printed:} If $2e/f<N$ for all complexes $K$ on the surface $S$, then $N$
+colors are enough for all maps on $S$.
+\field{Problem:} Edges with a free end can be added to a complex without changing
+$f$, so on a nonempty surface no $N$ satisfies the hypothesis. If at least three
+corners must meet at each vertex (Kinsey-005), the hypothesis can hold, but the
+lemma fails on a torus with a separate sphere: $2e/f<6$ for every such map, and
+seven hexagons on the torus need seven colors.
+\field{Fix:} Take $S$ connected, and use only complexes with at least three corners
+at each vertex.
+\field{Affects:} The lemma only. Theorems 5.22 and 5.23 do not need it.
+\field{Lean:} \lean{lemma_5_20_unbounded}, \lean{lemma_5_20_counterexample},
+\lean{lemma_5_20_corrected} (\texttt{Chapter05/AverageSides.lean}).
+\field{Status:} Proved.
+
 \erratum{Kinsey-005}{Lemma 5.21, p.~111 (PDF 117)}
 \field{Printed:} $2e/f\le 6(1-\chi(S)/f)$ for any complex on the surface $S$.
 \field{Problem:} The proof uses $3v\le 2e$, which needs at least three edge ends
@@ -204,7 +219,7 @@ at every vertex. The sphere with $f=1$, $e=1$, $v=2$ in Table 5.2, p.~106
 (PDF 112), breaks the bound.
 \field{Fix:} Assume that at least three edge ends meet at each vertex, as in the
 maps described on p.~109 (PDF 115).
-\field{Affects:} The lemma. Any use in the coloring theorems, pp.~112--114
+\field{Affects:} The lemma, and Lemma 5.20 (see Kinsey-056). Any use in the coloring theorems, pp.~112--114
 (PDF 118--120), has to check this condition.
 \field{Lean:} \lean{lemma_5_21_counterexample}, \lean{lemma_5_21_corrected}
 (\texttt{Chapter05/Heawood.lean}).

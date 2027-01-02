@@ -219,6 +219,8 @@ import Kinsey.TopologyOfSurfaces.Chapter05.SplitSeams
 import Kinsey.TopologyOfSurfaces.Chapter05.SumTable
 import Kinsey.TopologyOfSurfaces.Chapter05.DoubleSeams
 import Kinsey.TopologyOfSurfaces.Chapter05.SumEuler
+import Kinsey.TopologyOfSurfaces.Chapter04.DisjointPiles
+import Kinsey.TopologyOfSurfaces.Chapter05.AverageSides
 import Kinsey.TopologyOfSurfaces.Chapter04.PastedPoints
 import Kinsey.TopologyOfSurfaces.Chapter05.PastedCells
 import Kinsey.TopologyOfSurfaces.Chapter05.FlagTables
