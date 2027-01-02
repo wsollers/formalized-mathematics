@@ -74,7 +74,7 @@ marked `closed` have a verdict and need no reply.
 - Why we doubt it: For n = 1 the sphere is two points, and removing two points from the line leaves three pieces, two of them unbounded.
 - Please search for: Any statement in Section 10.1 or later that n is at least 2; how the (n-1)-sphere is defined and whether the 0-sphere is ever allowed; later uses of 10.15.
 - What would change our mind: A condition n >= 2 that applies to this theorem.
-- Verdict: edge case. Example 6.18 (pp. 133-134, PDF 139-140) uses the 0-sphere as two points, and the theorem gives no lower bound on n. The sentence before it says "higher dimensions", so n >= 2 was probably meant.
+- Verdict: edge case. Example 6.18 (pp. 133-134, PDF 139-140) uses the 0-sphere as two points, and the theorem gives no lower bound on n. The sentence before it says "higher dimensions", so n >= 2 was probably meant. Proved for n >= 2 (theorem_10_15_corrected).
 
 ## Kinsey-007: The second exterior derivative needs twice-differentiable functions
 - Status: closed

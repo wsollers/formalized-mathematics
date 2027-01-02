@@ -14,16 +14,16 @@ Statements whose corrected version is unproved stay open.
 | Chapter01, §1.1 | 7–12 | 46 | 2 | 1 | 0 | 49 | 1/1 drafted |
 | Chapter02, §§2.1–2.6 | 13–41 | 187 | 11 | 2 | 0 | 200 | 34/34 drafted |
 | Chapter03, §§3.1–3.5 | 42–60 | 158 | 8 | 5 | 0 | 171 | 34/36 as printed, 2 repaired |
-| Chapter04, §§4.1–4.5 | 61–95 | 205 | 0 | 5 | 12 | 222 | 19/21 fully drafted |
+| Chapter04, §§4.1–4.5 | 61–95 | 207 | 0 | 5 | 10 | 222 | 19/21 fully drafted |
 | Chapter05, §§5.1–5.5 | 96–121 | 179 | 1 | 6 | 14 | 200 | 19/20 fully drafted |
 | Chapter06, §§6.1–6.4 | 122–149 | 158 | 4 | 8 | 7 | 177 | 17/18 fully drafted, 1 repaired |
 | Chapter07, §§7.1–7.4 | 150–175 | 160 | 4 | 6 | 4 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
-| Chapter10, §§10.1–10.3 | 205–226 | 115 | 2 | 5 | 12 | 134 | 9/9 fully drafted |
+| Chapter10, §§10.1–10.3 | 205–226 | 116 | 2 | 6 | 11 | 135 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 246 | 4 | 12 | 1 | 263 | 24/25 drafted, 1 repaired |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1778 | 61 | 63 | 64 | 1966 | 207/218 as printed, 5 repaired, 2 partial, 4 outstanding |
+| Book | 7–261 | 1781 | 61 | 64 | 61 | 1967 | 207/218 as printed, 5 repaired, 2 partial, 4 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -138,7 +138,9 @@ The supplied [free-side charts](Chapter04/FreeSides.lean) for Figure 4.20
 intrinsic boundary with two circles on the cylinder and one on the band.
 The supplied disc-chart proofs for the Klein bottle (`p073_l16`, p. 67)
 and projective plane (`p077_l04`, p. 71) descend charts along the double
-covers of Chapter 7. The chapter includes the compactness argument for a given triangulation,
+covers of Chapter 7. [Neither surface fits into
+three-space](Chapter10/Nonembedding.lean) without crossing itself (`p073_l08`,
+p. 67; `p077_l07`, p. 71). The chapter includes the compactness argument for a given triangulation,
 the finite edge-order criterion, quotient models and the local separation
 example. The exact-layer assertion (`p064_l20`) and the finite ordering of
 an arbitrary surface (`theorem_4_13`) are corrected (Errata Kinsey-016 and
@@ -442,7 +444,7 @@ obstruction by logarithm lifting and simultaneous bisection by continuous
 selection of median planes. They also cover convex planar separation,
 half-ball charts, the three-torus, the twisted cube in 10.7 and the
 incidence-count part of the Euler argument. Open items include gaps in
-the cellular proof, separation and ambient extension in higher dimensions, the
+the cellular proof, ambient extension in higher dimensions, the
 horned sphere, general geometric links and the manifold recognition claims.
 The full [Jordan curve theorem](Chapter10/Jordan.lean) is proved for every
 embedded circle in the plane (`theorem_10_14`, p. 208), by lifting
@@ -470,6 +472,10 @@ The projection in Figure 10.6 (`p210_l02`, p. 204) now has all six cell
 images. Supplied proofs identify the complementary intervals on the
 transverse line (`p214_l23`, pp. 208–209) and contract loops in the round
 exterior (Figure 10.14, `figure_10_14`, pp. 211–212).
+The [separation theorem](Chapter10/JordanBrouwer.lean) for a sphere in n-space
+(Theorem 10.15, p. 210) is proved for n at least two (`theorem_10_15_corrected`,
+Errata Kinsey-006), from singular chains in the
+[complement of a sphere](Chapter10/SphereComplements.lean).
 The degree-zero groups, the ray from a boundary point and the loop that turns
 back are corrected (Errata Kinsey-043 to Kinsey-045).
 
@@ -569,7 +575,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,966 distinct item IDs, 64 matching open issues, 63 corrected items and
+1,967 distinct item IDs, 61 matching open issues, 64 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not
@@ -583,9 +589,9 @@ separate repairs (3.6, 3.11, 6.6, 8.7 and 11.25), 2 are partial and
 only under repairs. This is why status counts on exercise records
 alone do not reproduce the heading breakdown.
 
-The largest gaps are in Chapters 4–5 (26 open items): the
+The largest gaps are in Chapters 4–5 (24 open items): the
 cavities and handles of Table 4.1, and map coloring.
 Later gaps include general cellular invariance and refinements, spine
-identifications, sphere recognition in higher dimensions, separation and
+identifications, sphere recognition in higher dimensions,
 ambient extension in higher dimensions, and Stokes on arbitrary cells.
 The remaining work is issue resolution, not more pages.

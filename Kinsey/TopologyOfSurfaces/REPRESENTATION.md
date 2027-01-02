@@ -967,6 +967,22 @@ of intermediate facts and imported Mathlib files are not separate book items.
   is the boundary of both sides is an addition of ours, proved separately
   as `jordan_boundary`. The proof of 10.14 follows logarithms of zero-free
   functions around the curve instead of detours.
+* Theorem 10.15 (p. 210, PDF 216:18–23) is proved for every subset of n-space
+  homeomorphic to the unit sphere in n-space, with n at least two (Errata
+  Kinsey-006). `Divides S A B` says that `A` and `B` are the unbounded and the
+  bounded component and that there are no others; it says nothing about boundaries.
+  The proof uses singular chains on subsets of one space. A chain is a
+  finite sum of maps from a simplex, and `Cyc`, `Bounds` and `Clear` are the reduced
+  cycles, the boundaries and the vanishing of the reduced group of an open set.
+  Subdivision gives the exact sequence for two open sets
+  (`Chapter09/Cycles.lean`), and the sphere is built up from its hemispheres.
+* The Klein bottle and the projective plane (pp. 67 and 71, PDF 73 and 77) are
+  not in three-space in the strong sense that no continuous map is one-to-one.
+  The proof works in the three-sphere. A cycle around the rim of a twisted band
+  is twice a cycle around its middle, up to a boundary. The Klein bottle is two such bands
+  with a common rim, and the projective plane is a band and a disc. In both cases
+  the rim is a knot whose first group has one free generator, and the generator
+  would be even.
 * A `SimplePolygon` (pp. 208–210, PDF 214–216) is a cyclic list of at least
   three distinct corners whose distinct sides meet only in shared corners.
   Its `trace` is shown to be an embedded circle. A ray is permitted

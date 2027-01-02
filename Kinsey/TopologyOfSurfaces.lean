@@ -485,3 +485,13 @@ import Kinsey.TopologyOfSurfaces.Chapter11.Bearings
 import Kinsey.TopologyOfSurfaces.Chapter11.CurvedSectors
 import Kinsey.TopologyOfSurfaces.Chapter11.CurvedIndex
 import Kinsey.TopologyOfSurfaces.Chapter11.PhaseFigures
+import Kinsey.TopologyOfSurfaces.Chapter09.TupleChains
+import Kinsey.TopologyOfSurfaces.Chapter09.ChainMaps
+import Kinsey.TopologyOfSurfaces.Chapter09.SmallChains
+import Kinsey.TopologyOfSurfaces.Chapter09.Cycles
+import Kinsey.TopologyOfSurfaces.Chapter10.CubeComplements
+import Kinsey.TopologyOfSurfaces.Chapter10.PointClasses
+import Kinsey.TopologyOfSurfaces.Chapter10.SphereComplements
+import Kinsey.TopologyOfSurfaces.Chapter10.JordanBrouwer
+import Kinsey.TopologyOfSurfaces.Chapter10.TwistedBands
+import Kinsey.TopologyOfSurfaces.Chapter10.Nonembedding
