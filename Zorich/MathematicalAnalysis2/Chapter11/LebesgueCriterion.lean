@@ -29,22 +29,27 @@ private theorem cellThreshold {ι : Type} [Fintype ι] (J : ι → CoordinateInt
     exact interior_subset (margin x (interior_subset inner) y near)
   · exact Or.inr fun x hx => ⟨inside hx, fun inner => meets ⟨x, hx, inner⟩⟩
 
+section
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : I.points → E}
+
+-- The normed-space proof in Remark 2 includes the real case.
 -- PDF 130:40–45. Take a positive bound M, as we are free to
 -- enlarge any given bound. The strict cover estimate then gives
 -- a strict bound for the comparison with the common subdivision.
-theorem p130_l40 {M : ℝ} (positiveBound : 0 < M) (bounded : ∀ x, |f x| ≤ M)
+theorem normedFineSumEstimate {M : ℝ} (positiveBound : 0 < M) (bounded : ∀ x, ‖f x‖ ≤ M)
     (continuous : AlmostEverywhereOn I.points (ContinuousAt f)) {ε : ℝ} (positive : 0 < ε) :
     ∃ r > 0, ∀ T U : TaggedPartition I, T.partition.mesh < r → U.partition.mesh < r →
-      |RiemannSum f T - RiemannSum f U| < 4 * (3 ^ n * M + I.volume) * ε := by
+      ‖RiemannSum f T - RiemannSum f U‖ < 4 * (3 ^ n * M + I.volume) * ε := by
   obtain ⟨_, _, ι, finite, J, proper, interiors, small⟩ := p129_l39 continuous positive
   letI : Fintype ι := finite
   have cover : oscillationLevel f ε ⊆ ⋃ i, (J i).points :=
     interiors.trans (iUnion_mono fun _ => interior_subset)
   obtain ⟨d, gap, alternative⟩ := cellThreshold J proper I
-  obtain ⟨_, _, δ, radius, close⟩ := p130_l15 positive cover proper
+  obtain ⟨_, _, δ, radius, close⟩ := metricRemainderEstimate positive cover proper
+  simp only [dist_eq_norm] at close
   have compare (T : TaggedPartition I) (Q : IntervalPartition I)
       (fine : T.partition.mesh < min d δ) :
-      |RiemannSum f T - T.partition.commonSum Q f| < (2 * M * 3 ^ n + 2 * I.volume) * ε := by
+      ‖RiemannSum f T - T.partition.normedCommonSum Q f‖ < (2 * M * 3 ^ n + 2 * I.volume) * ε := by
     obtain ⟨narrow, short⟩ := lt_min_iff.mp fine
     have split (i : T.partition.Index) :
         (T.partition.cell i).points ⊆ tripledCover J ∨
@@ -52,32 +57,33 @@ theorem p130_l40 {M : ℝ} (positiveBound : 0 < M) (bounded : ∀ x, |f x| ≤ M
       have diameter : (T.partition.cell i).diameter ≤ T.partition.mesh :=
         Finset.le_sup' (fun j => (T.partition.cell j).diameter) (Finset.mem_univ i)
       exact alternative _ (T.partition.cellSubset i) (diameter.trans_lt narrow)
-    have first := p130_l34 f T Q J bounded
-    have second := p130_l37 f T Q J positive short split close
+    have first := normedCoverEstimate f T Q J bounded
+    have second := normedRemainderEstimate f T Q J positive short split close
     have strict : 2 * M * (3 ^ n * ∑ k, (J k).volume) < 2 * M * (3 ^ n * ε) :=
       mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left small (by positivity)) (by positivity)
-    have estimate := p130_l27 f T Q (fun i => (T.partition.cell i).points ⊆ tripledCover J)
+    have estimate := normedComparisonByRows f T Q (fun i => (T.partition.cell i).points ⊆ tripledCover J)
     apply (estimate.trans_lt (add_lt_add_of_lt_of_le (first.trans_lt strict) second)).trans_eq
     ring
   refine ⟨min d δ, lt_min gap radius, fun T U fineT fineU => ?_⟩
   have first := compare T U.partition fineT
   have second := compare U T.partition fineU
-  rw [IntervalPartition.commonSum_comm, abs_sub_comm] at second
-  apply ((abs_sub_le _ _ _).trans_lt (add_lt_add first second)).trans_eq
+  rw [IntervalPartition.normedCommonSum_comm, norm_sub_rev] at second
+  have triangle := dist_triangle (RiemannSum f T) (T.partition.normedCommonSum U.partition f)
+    (RiemannSum f U)
+  simp only [dist_eq_norm] at triangle
+  apply (triangle.trans_lt (add_lt_add first second)).trans_eq
   ring
 
-abbrev CauchyBoundForFineRiemannSums := @p130_l40
-
--- PDF 130:45–47. Apply the Cauchy criterion of §9.6 to the
+-- PDF 130:45–47 and 131:3–6. Apply the Cauchy criterion of §9.6 to the
 -- partition basis. Aim for half the tolerance before taking
 -- the supremum of differences.
-theorem p130_l45 (bounded : ∃ M : ℝ, ∀ x, |f x| ≤ M)
+theorem remark_11_1_2_sufficiency [CompleteSpace E] (bounded : ∃ M : ℝ, ∀ x, ‖f x‖ ≤ M)
     (continuous : AlmostEverywhereOn I.points (ContinuousAt f)) :
-    f ∈ RiemannIntegrableFunctions I := by
+    ∃ A : E, HasRiemannIntegral f A := by
   obtain ⟨B, bound⟩ := bounded
   let M := |B| + 1
   have positiveBound : 0 < M := by unfold M; positivity
-  have enlarged (x) : |f x| ≤ M :=
+  have enlarged (x) : ‖f x‖ ≤ M :=
     (bound x).trans ((le_abs_self B).trans (le_add_of_nonneg_right zero_le_one))
   let C := 4 * (3 ^ n * M + I.volume)
   have positiveFactor : 0 < C := by
@@ -85,18 +91,36 @@ theorem p130_l45 (bounded : ∃ M : ℝ, ∀ x, |f x| ≤ M)
     unfold C
     positivity
   letI : (PartitionMeshBasis I).filter.NeBot := p125_l24 I
-  letI : CompleteSpace ℝ := example_9_5_1
   apply (proposition_9_6_2 (B := PartitionMeshBasis I) (RiemannSum f)).mpr
   intro η tolerance
   have positive := div_pos (half_pos tolerance) positiveFactor
-  obtain ⟨r, radius, estimate⟩ := p130_l40 positiveBound enlarged continuous positive
+  obtain ⟨r, radius, estimate⟩ := normedFineSumEstimate positiveBound enlarged continuous positive
   refine ⟨{T | T.partition.mesh < r}, ⟨r, radius, rfl⟩, ?_⟩
   apply lt_of_le_of_lt _ ((ENNReal.ofReal_lt_ofReal_iff tolerance).mpr (half_lt_self tolerance))
   apply Metric.ediam_image_le_iff.mpr
   intro T fineT U fineU
-  rw [edist_dist, Real.dist_eq]
+  rw [edist_dist, dist_eq_norm]
   apply ENNReal.ofReal_le_ofReal
   exact (estimate T U fineT fineU).le.trans_eq (mul_div_cancel₀ _ positiveFactor.ne')
+
+abbrev LebesgueSufficiencyForCompleteNormedSpaces := @remark_11_1_2_sufficiency
+
+end
+
+-- PDF 130:40–47. For real-valued functions, the norm is absolute value.
+theorem p130_l40 {M : ℝ} (positiveBound : 0 < M) (bounded : ∀ x, |f x| ≤ M)
+    (continuous : AlmostEverywhereOn I.points (ContinuousAt f)) {ε : ℝ} (positive : 0 < ε) :
+    ∃ r > 0, ∀ T U : TaggedPartition I, T.partition.mesh < r → U.partition.mesh < r →
+      |RiemannSum f T - RiemannSum f U| < 4 * (3 ^ n * M + I.volume) * ε :=
+  normedFineSumEstimate positiveBound bounded continuous positive
+
+abbrev CauchyBoundForFineRiemannSums := @p130_l40
+
+theorem p130_l45 (bounded : ∃ M : ℝ, ∀ x, |f x| ≤ M)
+    (continuous : AlmostEverywhereOn I.points (ContinuousAt f)) :
+    f ∈ RiemannIntegrableFunctions I := by
+  letI : CompleteSpace ℝ := example_9_5_1
+  exact remark_11_1_2_sufficiency bounded continuous
 
 abbrev BoundedAndContinuousAlmostEverywhereImpliesIntegrable := @p130_l45
 

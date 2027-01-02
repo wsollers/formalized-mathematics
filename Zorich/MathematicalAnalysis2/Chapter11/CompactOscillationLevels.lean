@@ -4,12 +4,12 @@ import Zorich.MathematicalAnalysis2.Chapter11.InteriorMeasureZeroCovers
 namespace Zorich.MathematicalAnalysis2.Chapter11
 open Set Filter Topology Metric Chapter09
 
-variable {n : ℕ} {I : CoordinateInterval n} {f : I.points → ℝ} {ε : ℝ}
+variable {Y : Type*} [MetricSpace Y] {n : ℕ} {I : CoordinateInterval n} {f : I.points → Y} {ε : ℝ}
 
 -- PDF 129:41. Supply the closedness argument. If the oscillation
 -- at x is small, one relative ball about x has small oscillation.
 -- This same open ball is a neighborhood of each of its points.
-theorem closedOscillationLevelInInterval (f : I.points → ℝ) (ε : ℝ) :
+theorem closedOscillationLevelInInterval (f : I.points → Y) (ε : ℝ) :
     IsClosed {x | ENNReal.ofReal ε ≤ oscillation f x} := by
   apply isOpen_compl_iff.mp
   apply isOpen_iff_mem_nhds.mpr
@@ -24,7 +24,7 @@ theorem closedOscillationLevelInInterval (f : I.points → ℝ) (ε : ℝ) :
       (mem_of_superset (isOpen_ball.mem_nhds member) (subset_preimage_image f _)))
   exact (bound.trans_lt narrow).not_ge
 
-theorem compactOscillationLevel (f : I.points → ℝ) (ε : ℝ) :
+theorem compactOscillationLevel (f : I.points → Y) (ε : ℝ) :
     IsCompact (oscillationLevel f ε) := by
   letI : CompactSpace I.points := isCompact_iff_compactSpace.mp I.compact
   exact (closedOscillationLevelInInterval f ε).isCompact.image continuous_subtype_val

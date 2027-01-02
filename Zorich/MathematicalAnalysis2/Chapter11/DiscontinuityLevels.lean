@@ -30,10 +30,10 @@ abbrev LebesgueCriterionFailsOnFlatRectangle := theorem_11_1_obstruction
 variable {M : Set (Fin n → ℝ)}
 
 /-- The set Eε of points of M where oscillation relative to M is at least ε. -/
-def oscillationLevel (f : M → ℝ) (ε : ℝ) : Set (Fin n → ℝ) :=
+def oscillationLevel {Y : Type*} [MetricSpace Y] (f : M → Y) (ε : ℝ) : Set (Fin n → ℝ) :=
   Subtype.val '' {x : M | ENNReal.ofReal ε ≤ oscillation f x}
 
-theorem oscillationLevelSubsetDiscontinuities (f : M → ℝ) {ε : ℝ} (positive : 0 < ε) :
+theorem oscillationLevelSubsetDiscontinuities {Y : Type*} [MetricSpace Y] (f : M → Y) {ε : ℝ} (positive : 0 < ε) :
     oscillationLevel f ε ⊆ Subtype.val '' {x : M | ¬ ContinuousAt f x} := by
   rintro _ ⟨x, large, rfl⟩
   refine ⟨x, fun continuous => ?_, rfl⟩

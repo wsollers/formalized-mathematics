@@ -8,14 +8,14 @@ variable {n : ℕ} {I : CoordinateInterval n} {ι : Type} {J : ι → Coordinate
 
 -- PDF 130:15–17. Take K in the relative metric of I, so point
 -- oscillations are still computed on the original domain of f.
-theorem p130_l15 (positive : 0 < ε)
+theorem metricRemainderEstimate {Y : Type*} [MetricSpace Y] {f : I.points → Y} (positive : 0 < ε)
     (cover : oscillationLevel f ε ⊆ ⋃ i, (J i).points)
     (proper : ∀ i, (J i).Nondegenerate) :
     oscillationLevel f ε ⊆ I.points \ remainingPart I J ∧
     (∀ x : I.points, x.val ∈ remainingPart I J → oscillation f x < ENNReal.ofReal ε) ∧
     ∃ δ > 0, ∀ x : I.points, x.val ∈ remainingPart I J →
       ∀ y : I.points, y.val ∈ remainingPart I J →
-        dist (WithLp.toLp 2 x.val) (WithLp.toLp 2 y.val) ≤ δ → |f x - f y| < 2 * ε := by
+        dist (WithLp.toLp 2 x.val) (WithLp.toLp 2 y.val) ≤ δ → dist (f x) (f y) < 2 * ε := by
   have inside := cover.trans (coverInsideDoubled J proper)
   have below (x : I.points) (member : x.val ∈ remainingPart I J) :
       oscillation f x < ENNReal.ofReal ε := by
@@ -44,8 +44,18 @@ theorem p130_l15 (positive : 0 < ε)
   have bound := Metric.edist_le_ediam_of_mem (mem_image_of_mem f (mem_ball_self radius))
     (mem_image_of_mem f neighbor)
   have gap := bound.trans_lt (small x hx)
-  rw [edist_dist, Real.dist_eq, ENNReal.ofReal_lt_ofReal_iff twice] at gap
+  rw [edist_dist, ENNReal.ofReal_lt_ofReal_iff twice] at gap
   exact gap
+
+theorem p130_l15 (positive : 0 < ε)
+    (cover : oscillationLevel f ε ⊆ ⋃ i, (J i).points)
+    (proper : ∀ i, (J i).Nondegenerate) :
+    oscillationLevel f ε ⊆ I.points \ remainingPart I J ∧
+    (∀ x : I.points, x.val ∈ remainingPart I J → oscillation f x < ENNReal.ofReal ε) ∧
+    ∃ δ > 0, ∀ x : I.points, x.val ∈ remainingPart I J →
+      ∀ y : I.points, y.val ∈ remainingPart I J →
+        dist (WithLp.toLp 2 x.val) (WithLp.toLp 2 y.val) ≤ δ → |f x - f y| < 2 * ε := by
+  simpa only [Real.dist_eq] using metricRemainderEstimate positive cover proper
 
 abbrev NearbyValuesOnCompactRemainder := @p130_l15
 

@@ -5135,3 +5135,20 @@ almost-everywhere continuity and the corrected
 Proposition 1 gives the full criterion on nondegenerate
 intervals. Keep the printed assertion and its flat
 counterexample separate from this correction.
+
+PDF 131:3–6. The real scalar action suffices since
+each volume is real. Point oscillation, relative
+balls and compact level sets use only a metric on the
+target. For a normed space, the norm of an intersection
+volume times a difference of values equals the volume
+times the norm of the difference. Volumes are nonnegative.
+The two sums therefore admit the same estimates as
+before. Reversing the order of the partitions leaves
+the common sum unchanged, and the triangle inequality
+gives the same Cauchy bound. Completeness is used to
+deduce a limit from the Cauchy criterion of §9.6.
+
+The real statements remain available by taking the
+norm to be absolute value. The necessity argument
+that orders a pair of real values on each selected
+cell is separate from this extension.

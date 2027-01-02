@@ -19,8 +19,8 @@ abbrev SetAndPointOscillation := @p128_l27
 -- Keep the balls in X even if only their centers are restricted
 -- to a compact set. This also applies to relative balls when X
 -- is the domain of f equipped with its subspace metric.
-theorem uniformOscillationOnCompactPart {K : Set X} (compact : IsCompact K)
-    (f : X → ℝ) {threshold : ℝ≥0∞}
+theorem uniformOscillationOnCompactPart {Y : Type*} [MetricSpace Y] {K : Set X} (compact : IsCompact K)
+    (f : X → Y) {threshold : ℝ≥0∞}
     (below : ∀ x ∈ K, oscillation f x < threshold) :
     ∃ δ > 0, ∀ x ∈ K, osc f (ball x δ) < threshold := by
   rcases K.eq_empty_or_nonempty with rfl | ⟨a, member⟩

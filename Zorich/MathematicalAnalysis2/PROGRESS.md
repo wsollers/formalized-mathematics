@@ -1,7 +1,7 @@
 # Mathematical Analysis II
 
-The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through Theorem 1 (printed pp. 1–113, PDF 18:1–130:47).
-The next passage begins at PDF 131:1.
+The source pass covers Chapters 9 and 10, §11.1.1 and §11.1.2 through sufficiency in Remark 2 (printed pp. 1–114, PDF 18:1–131:6).
+The next passage begins at PDF 131:4.
 Unreviewed material is outside the current counts.
 
 | Unit | PDF | Implemented | Referenced | Open | Total |
@@ -59,8 +59,8 @@ Unreviewed material is outside the current counts.
 | §10.7.1 Problems and exercises | 121–123 | 26 | 0 | 5 | 31 |
 | Chapter 10 | 58–123 | 508 | 21 | 39 | 568 |
 | §11.1.1 Definition of the integral | 124–126 | 17 | 1 | 1 | 19 |
-| §11.1.2 Through Theorem 1 | 126–130 | 33 | 4 | 2 | 39 |
-| Cumulative | 18–130 | 1050 | 31 | 67 | 1148 |
+| §11.1.2 Through sufficiency in Remark 2 | 126–131 | 34 | 4 | 2 | 40 |
+| Cumulative | 18–131 | 1051 | 31 | 67 | 1149 |
 
 The open original in §9.1.1 is the printed symmetry clause (`p018_l17`).
 Its obstruction and the corrected definition are separate entries.
@@ -1866,6 +1866,12 @@ The Cauchy estimate (`p130_l40`) and sufficiency
 (`p130_l45`) also hold on flat intervals. The printed
 equivalence (`theorem_11_1`) remains open because its
 boundedness implication fails on a flat rectangle.
+
+§11.1.2 Remark 2 (`remark_11_1_2_sufficiency`).
+The sufficiency proof now covers complete normed
+vector spaces. The scalar sufficiency result is its real
+specialization. The parenthetical comment about
+necessity on line 4 is a separate claim.
 
 [Source](SOURCE.md) · [Representation](REPRESENTATION.md) ·
 [Inventory](coverage/manifest.json) · [Issues and exclusions](coverage/issues.json)
