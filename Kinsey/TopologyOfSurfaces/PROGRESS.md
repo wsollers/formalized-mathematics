@@ -20,10 +20,10 @@ Statements whose corrected version is unproved stay open.
 | Chapter07, §§7.1–7.4 | 150–175 | 160 | 4 | 6 | 4 | 174 | 14/15 fully drafted, 1 partial |
 | Chapter08, §§8.1–8.2 | 176–189 | 105 | 1 | 6 | 9 | 121 | 10/13 fully drafted, 1 repaired, 1 partial |
 | Chapter09, §§9.1–9.2 | 190–204 | 112 | 13 | 6 | 5 | 136 | 13/13 fully drafted |
-| Chapter10, §§10.1–10.3 | 205–226 | 113 | 2 | 5 | 14 | 134 | 9/9 fully drafted |
+| Chapter10, §§10.1–10.3 | 205–226 | 115 | 2 | 5 | 12 | 134 | 9/9 fully drafted |
 | Chapter11, §§11.1–11.4 | 227–252 | 231 | 4 | 11 | 15 | 261 | 23/25 drafted, 1 repaired, 1 partial |
 | Appendix, groups | 253–261 | 107 | 11 | 1 | 0 | 119 | 13/13 drafted |
-| Book | 7–261 | 1759 | 61 | 62 | 81 | 1963 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
+| Book | 7–261 | 1761 | 61 | 62 | 79 | 1963 | 206/218 as printed, 5 repaired, 3 partial, 4 outstanding |
 
 Exercise 1.1 covers all 26 capitals and 10 digits in one pairwise
 classification. The stroke conventions are in `REPRESENTATION.md`.
@@ -452,8 +452,9 @@ addition; the book does not state it. The
 of the plane (`theorem_10_16`, p. 211) is proved by cutting the inside into
 ever smaller pieces in step with the round disc. The
 [snowflake curve](Chapter10/Snowflake.lean) is an embedded circle
-(`p216_l14`, p. 210). The detours drawn in Figures 10.10 and 10.11 are not
-constructed.
+(`p216_l14`, p. 210). The [detours](Chapter10/Detours.lean) drawn in
+Figures 10.10 and 10.11 (`figure_10_10`, `figure_10_11`, pp. 209–210) run
+along [polygons parallel](Chapter10/ParallelPolygons.lean) to the given one.
 In the untwisted cube, the supplied displacement charts identify the
 interior and face balls (`figure_10_17`, p. 214), the four edge lunes
 (`figure_10_18`, pp. 214–215) and the eight vertex triangles (`p222_l04`,
@@ -550,7 +551,7 @@ the domain of rank in A.6, with no commutativity assumed of the target.
 
 The inventory reaches the end of the mathematical text at PDF 261.
 PDF 262–270 are references and index, not another unit. There are
-1,963 distinct item IDs, 81 matching open issues, 62 corrected items and
+1,963 distinct item IDs, 79 matching open issues, 62 corrected items and
 84 exclusions with reasons. Exclusions are outside the item totals. Open
 items still include literal claims with counterexamples, because their
 verdict or their corrected proof is outstanding. A correction is not

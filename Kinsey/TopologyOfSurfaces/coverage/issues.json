@@ -54,8 +54,6 @@
     {"id":"p204_l12","pdf":[204,204],"lines":[12,12],"issue":"Four-dimensional topological sphere recognition is not formalized; a smooth classification is not asserted."},
     {"id":"p209_l26","pdf":[209,210],"lines":[25,3],"issue":"Ordinary cellular approximation does not by itself preserve equivariance. The logarithm proof avoids this step."},
     {"id":"p211_l02","pdf":[211,211],"lines":[2,5],"issue":"The geometric representatives and their comparison with the concrete two-edge matrices are missing. The algebraic obstruction is separate."},
-    {"id":"figure_10_10","pdf":[215,215],"lines":[22,32],"issue":"The separation by parity is proved (theorem_10_14_polygon), but from the general Theorem 10.14. The explicit paths along the polygon drawn in this figure are not constructed."},
-    {"id":"figure_10_11","pdf":[215,216],"lines":[22,4],"issue":"Theorem 10.14 joins the endpoints without these detours (theorem_10_14_polygon). The detours around corners and overlapping sides, and their pasting into one path, are not constructed."},
     {"id":"theorem_10_15","pdf":[216,216],"lines":[18,23],"issue":"The one-dimensional instance fails. In the plane this is theorem_10_14, proved with logarithms. General Jordan–Brouwer separation for ambient dimension at least three remains unproved.","counterexample":"theorem_10_15_counterexample"},
     {"id":"theorem_10_17","pdf":[217,217],"lines":[8,10],"issue":"Missing ambient straightening and the tameness or local flatness argument. Abstract finiteness alone is not a geometric embedding hypothesis."},
     {"id":"figure_10_13","pdf":[217,217],"lines":[11,13],"issue":"No explicit embedded stages or quantitative separation of their branching arms."},

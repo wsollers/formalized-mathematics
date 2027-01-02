@@ -439,6 +439,8 @@ import Kinsey.TopologyOfSurfaces.Chapter04.FoldedCells
 import Kinsey.TopologyOfSurfaces.Chapter10.ConePoints
 import Kinsey.TopologyOfSurfaces.Chapter10.FlippedCube
 import Kinsey.TopologyOfSurfaces.Chapter10.FlippedCells
+import Kinsey.TopologyOfSurfaces.Chapter10.ParallelPolygons
+import Kinsey.TopologyOfSurfaces.Chapter10.Detours
 import Kinsey.TopologyOfSurfaces.Appendix.Groups
 import Kinsey.TopologyOfSurfaces.Appendix.Presentations
 import Kinsey.TopologyOfSurfaces.Appendix.Subgroups

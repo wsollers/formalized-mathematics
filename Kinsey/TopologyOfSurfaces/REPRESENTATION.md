@@ -961,8 +961,17 @@ of intermediate facts and imported Mathlib files are not separate book items.
   Its `trace` is shown to be an embedded circle. A ray is permitted
   (`Generic`) when the line containing it misses every corner. `crossings` counts points, not sides. `Inside` and `Outside`
   are defined by parity, as in the book. That each is connected comes from
-  the general Theorem 10.14, so the paths of Figures 10.10 and 10.11 stay
-  separate open records.
+  the general Theorem 10.14 and not from the detours below.
+* `figure_10_10` and `figure_10_11` (pp. 209–210, PDF 215–216) move every side
+  of the polygon by the same small distance, which gives a `ParallelCopy`. A
+  `Detour` leaves the segment shortly before a given piece, runs along that
+  copy and comes back shortly after the piece, always on the chosen side. In
+  Figure 10.10 the line misses every corner and the pieces are the sections
+  on the other side. In Figure 10.11 a piece may be one corner, a whole edge or
+  a longer part. One copy serves all pieces at once. Which side a copy lies
+  on is read from the general Theorem 10.14 and `jordan_boundary`, so these
+  two results explain the book's pictures but don't give a second proof
+  of the theorem.
 * The snowflake (p. 210, PDF 216) is the uniform limit of parametrizations
   of the stages `p216_l09 (n+1)`. Every stage and the limit run through each
   quarter of an edge in a quarter of its time. Injectivity of the limit
